@@ -1,5 +1,5 @@
-const CACHE_NAME = 'neetora-offline-v1'
-const PRECACHE_URLS = ['/', '/index.html', '/manifest.webmanifest', '/favicon.svg']
+const CACHE_NAME = 'neetora-offline-v2'
+const PRECACHE_URLS = ['/manifest.webmanifest', '/favicon.svg']
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -28,6 +28,23 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return
   if (url.pathname.startsWith('/api/')) return
 
+  // Network-first for HTML navigations so new deploys appear immediately
+  if (request.mode === 'navigate' || url.pathname === '/' || url.pathname.endsWith('.html')) {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone()
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy))
+          }
+          return response
+        })
+        .catch(() => caches.match(request).then((c) => c || caches.match('/index.html'))),
+    )
+    return
+  }
+
+  // Stale-while-revalidate for versioned static assets
   event.respondWith(
     caches.match(request).then((cached) => {
       const networkFetch = fetch(request)
@@ -38,7 +55,7 @@ self.addEventListener('fetch', (event) => {
           }
           return response
         })
-        .catch(() => cached || caches.match('/index.html'))
+        .catch(() => cached)
 
       return cached || networkFetch
     }),

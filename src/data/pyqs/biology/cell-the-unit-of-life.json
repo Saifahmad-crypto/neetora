@@ -158,5 +158,645 @@
     "correctIndex": 1,
     "ncertExplanation": "According to the fluid mosaic model, the quasi-fluid nature of lipid enables lateral movement of proteins within the overall bilayer; this ability to move within the membrane is measured as its fluidity.",
     "ncertRef": "Class 11 Biology · Ch 8 (Cell Membrane)"
+  },
+  {
+    "id": "bio-cul-11",
+    "year": 2020,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "Who first explained that cells divide and new cells are formed from pre-existing cells (Omnis cellula-e cellula)?",
+    "options": [
+      "Matthias Schleiden (1838)",
+      "Theodore Schwann (1839)",
+      "Rudolf Virchow (1855)",
+      "Robert Brown (1831)"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Rudolf Virchow (1855) first explained that cells divided and new cells are formed from pre-existing cells (Omnis cellula-e cellula), modifying the hypothesis of Schleiden and Schwann to give the cell theory a final shape.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Cell Theory)"
+  },
+  {
+    "id": "bio-cul-12",
+    "year": 2019,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "Who first saw and described a live cell under a microscope?",
+    "options": [
+      "Robert Hooke",
+      "Anton Von Leeuwenhoek",
+      "Robert Brown",
+      "Camillo Golgi"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Anton Von Leeuwenhoek first saw and described a live cell. Robert Brown later discovered the nucleus.",
+    "ncertRef": "Class 11 Biology · Ch 8 (What is a Cell?)"
+  },
+  {
+    "id": "bio-cul-13",
+    "year": 2025,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "Which of the following represents the correct order of cell sizes from smallest to largest?",
+    "options": [
+      "Mycoplasma (0.3 µm) < Typical bacteria (3–5 µm) < Human RBC (7.0 µm) < Egg of an ostrich",
+      "Typical bacteria (3–5 µm) < Mycoplasma (0.3 µm) < Human RBC (7.0 µm) < Egg of an ostrich",
+      "Mycoplasma (0.3 µm) < Human RBC (7.0 µm) < Typical bacteria (3–5 µm) < Egg of an ostrich",
+      "Human RBC (7.0 µm) < Typical bacteria (3–5 µm) < Mycoplasma (0.3 µm) < Egg of an ostrich"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Mycoplasmas are the smallest cells (only 0.3 µm in length), bacteria could be 3 to 5 µm, human red blood cells are about 7.0 µm in diameter, and the largest isolated single cell is the egg of an ostrich.",
+    "ncertRef": "Class 11 Biology · Ch 8 (An Overview of Cell)"
+  },
+  {
+    "id": "bio-cul-14",
+    "year": 2021,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "In prokaryotic cells, small circular DNA molecules present outside the genomic DNA that confer unique phenotypic characters such as antibiotic resistance are called:",
+    "options": [
+      "Chromatophores",
+      "Plasmids",
+      "Mesosomes",
+      "Polysomes"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Many bacteria have small circular DNA outside the genomic DNA called plasmids, which confer certain unique phenotypic characters to such bacteria, such as resistance to antibiotics.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Prokaryotic Cells)"
+  },
+  {
+    "id": "bio-cul-15",
+    "year": 2022,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "When the glycocalyx of a bacterial cell envelope is in the form of a loose sheath, it is called:",
+    "options": [
+      "Capsule",
+      "Slime layer",
+      "Peptidoglycan layer",
+      "Pellicle"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Glycocalyx differs in composition and thickness among different bacteria. It could be a loose sheath called the slime layer in some, while in others it may be thick and tough, called the capsule.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Cell Envelope and its Modifications)"
+  },
+  {
+    "id": "bio-cul-16",
+    "year": 2023,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "Which of the following is NOT a function of bacterial fimbriae?",
+    "options": [
+      "Attaching bacteria to rocks in streams",
+      "Attaching bacteria to host tissues",
+      "Propelling the bacterial cell through liquid medium",
+      "Existing as small bristle-like fibres sprouting out of the cell"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Pili and fimbriae are surface structures of bacteria that do not play a role in motility. Fimbriae are small bristle-like fibres sprouting out of the cell that help attach bacteria to rocks in streams and to host tissues.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Prokaryotic Cells)"
+  },
+  {
+    "id": "bio-cul-17",
+    "year": 2020,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "The three parts of a bacterial flagellum are:",
+    "options": [
+      "Filament, hook and basal body",
+      "Axoneme, radial spoke and basal body",
+      "Pilus, fimbria and hook",
+      "Filament, centromere and kinetochore"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Bacterial flagellum is composed of three parts – filament, hook and basal body. The filament is the longest portion and extends from the cell surface to the outside.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Prokaryotic Cells)"
+  },
+  {
+    "id": "bio-cul-18",
+    "year": 2024,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "In prokaryotes, several ribosomes may attach to a single mRNA and form a chain called:",
+    "options": [
+      "Peroxisome",
+      "Polyribosome (polysome)",
+      "Dictyosome",
+      "Glyoxysome"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Several ribosomes may attach to a single mRNA and form a chain called polyribosomes or polysome. The ribosomes of a polysome translate the mRNA into proteins.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Ribosomes and Inclusion Bodies)"
+  },
+  {
+    "id": "bio-cul-19",
+    "year": 2019,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "Which of the following is true about prokaryotic ribosomes?",
+    "options": [
+      "They are 80S type made of 60S and 40S subunits",
+      "They are 70S type made of 50S and 30S subunits",
+      "They are surrounded by a single unit membrane",
+      "They are restricted to the nucleoid region only"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In prokaryotes, ribosomes are associated with the plasma membrane of the cell, are about 15 nm by 20 nm in size, and are of the 70S type made of two subunits – 50S and 30S.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Ribosomes and Inclusion Bodies)"
+  },
+  {
+    "id": "bio-cul-20",
+    "year": 2025,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "In human beings, the membrane of the erythrocyte (RBC) consists of approximately:",
+    "options": [
+      "40% protein and 52% lipids",
+      "52% protein and 40% lipids",
+      "80% protein and 20% lipids",
+      "20% protein and 80% lipids"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The ratio of protein and lipid varies considerably in different cell types. In human beings, the membrane of the erythrocyte has approximately 52 per cent protein and 40 per cent lipids.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Cell Membrane)"
+  },
+  {
+    "id": "bio-cul-21",
+    "year": 2022,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "Why are polar molecules unable to pass directly through the nonpolar lipid bilayer of the plasma membrane?",
+    "options": [
+      "They require carrier proteins of the membrane to facilitate their transport across the membrane",
+      "They are too small to diffuse across phospholipids",
+      "They dissolve completely in the hydrophobic tail region",
+      "The plasma membrane lacks any transport proteins"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "As the polar molecules cannot pass through the nonpolar lipid bilayer, they require a carrier protein of the membrane to facilitate their transport across the membrane.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Cell Membrane)"
+  },
+  {
+    "id": "bio-cul-22",
+    "year": 2021,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "The Na+/K+ pump in the cell membrane is an example of:",
+    "options": [
+      "Simple diffusion",
+      "Facilitated diffusion",
+      "Osmosis",
+      "Active transport"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "A few ions or molecules are transported across the membrane against their concentration gradient (from lower to higher concentration); such a transport is an energy-dependent (ATP-utilising) process called active transport, e.g., Na+/K+ Pump.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Cell Membrane)"
+  },
+  {
+    "id": "bio-cul-23",
+    "year": 2023,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "Which component mainly forms the middle lamella that holds or glues different neighbouring plant cells together?",
+    "options": [
+      "Calcium carbonate",
+      "Calcium pectate",
+      "Suberin",
+      "Mannans and galactans"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The middle lamella is a layer mainly of calcium pectate which holds or glues the different neighbouring plant cells together.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Cell Wall)"
+  },
+  {
+    "id": "bio-cul-24",
+    "year": 2020,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "Algae have a cell wall made of:",
+    "options": [
+      "Peptidoglycan and teichoic acid",
+      "Cellulose, galactans, mannans and minerals like calcium carbonate",
+      "Chitin and glucans only",
+      "Hemicellulose and lignin only"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Algae have cell wall made of cellulose, galactans, mannans and minerals like calcium carbonate, while in other plants it consists of cellulose, hemicellulose, pectins and proteins.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Cell Wall)"
+  },
+  {
+    "id": "bio-cul-25",
+    "year": 2024,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "In plant cells, the secondary cell wall is formed on the:",
+    "options": [
+      "Outer side of the primary wall",
+      "Inner (towards membrane) side of the cell",
+      "Outside of the middle lamella",
+      "Exterior of plasmodesmata only"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The cell wall of a young plant cell (the primary wall) is capable of growth, which gradually diminishes as the cell matures and the secondary wall is formed on the inner (towards membrane) side of the cell.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Cell Wall)"
+  },
+  {
+    "id": "bio-cul-26",
+    "year": 2019,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "In animal cells, lipid-like steroidal hormones are synthesised in the:",
+    "options": [
+      "Rough endoplasmic reticulum",
+      "Smooth endoplasmic reticulum",
+      "Golgi cisternae",
+      "Peroxisomes"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The smooth endoplasmic reticulum (SER) is the major site for synthesis of lipid. In animal cells, lipid-like steroidal hormones are synthesised in SER.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Endoplasmic Reticulum)"
+  },
+  {
+    "id": "bio-cul-27",
+    "year": 2025,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "Regarding the Golgi apparatus, which of the following statements is INCORRECT?",
+    "options": [
+      "It was first observed by Camillo Golgi in 1898 as densely stained reticular structures near the nucleus",
+      "It consists of flat, disc-shaped sacs or cisternae of 0.5 µm to 1.0 µm diameter",
+      "The cis (forming) face and trans (maturing) face are identical in structure and completely unconnected",
+      "Materials to be packaged in the form of vesicles from ER fuse with the cis face and move towards the maturing face"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "The cis and the trans faces of the Golgi organelle are entirely different, but interconnected.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Golgi Apparatus)"
+  },
+  {
+    "id": "bio-cul-28",
+    "year": 2022,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "The hydrolytic enzymes (lipases, proteases, carbohydrases) found in lysosomes are optimally active at:",
+    "options": [
+      "Basic pH",
+      "Neutral pH",
+      "Acidic pH",
+      "Extremely alkaline pH (>10)"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Lysosomes are membrane-bound vesicular structures formed by the process of packaging in the Golgi apparatus; their isolated lysosomal vesicles are very rich in hydrolytic enzymes (hydrolases – lipases, proteases, carbohydrases) optimally active at the acidic pH.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Lysosomes)"
+  },
+  {
+    "id": "bio-cul-29",
+    "year": 2021,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "In plant cells, the concentration of ions is significantly higher in the vacuole than in the cytoplasm because:",
+    "options": [
+      "The tonoplast facilitates transport of a number of ions and other materials against concentration gradients into the vacuole",
+      "Ions enter the vacuole strictly by simple diffusion along the gradient",
+      "Vacuoles have a double membrane that prevents exit of water",
+      "Cytoplasm lacks all mineral ions"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "In plants, the single membrane bounding the vacuole is called tonoplast, which facilitates the transport of a number of ions and other materials against concentration gradients into the vacuole; hence their concentration is significantly higher in the vacuole than in the cytoplasm.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Vacuoles)"
+  },
+  {
+    "id": "bio-cul-30",
+    "year": 2023,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "In Amoeba, the contractile vacuole is important for:",
+    "options": [
+      "Photosynthesis and buoyancy",
+      "Osmoregulation and excretion",
+      "Protein synthesis",
+      "Engulfing food particles"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In Amoeba, the contractile vacuole is important for osmoregulation and excretion. In many cells, as in protists, food vacuoles are formed by engulfing the food particles.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Vacuoles)"
+  },
+  {
+    "id": "bio-cul-31",
+    "year": 2020,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "Which of the following statements about mitochondria is INCORRECT?",
+    "options": [
+      "The inner membrane forms a number of infoldings called cristae towards the matrix",
+      "Cristae decrease the surface area for enzyme action",
+      "The matrix possesses a single circular DNA molecule, a few RNA molecules and 70S ribosomes",
+      "Mitochondria divide by fission"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The inner membrane of mitochondrion forms a number of infoldings called the cristae towards the matrix; the cristae INCREASE the surface area.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Mitochondria)"
+  },
+  {
+    "id": "bio-cul-32",
+    "year": 2024,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "Match the type of leucoplast with the nutrient it stores:\n1. Amyloplast — (a) Oils and fats\n2. Elaioplast — (b) Proteins\n3. Aleuroplast — (c) Carbohydrates (starch)",
+    "options": [
+      "1-(c), 2-(a), 3-(b)",
+      "1-(a), 2-(c), 3-(b)",
+      "1-(c), 2-(b), 3-(a)",
+      "1-(b), 2-(a), 3-(c)"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Leucoplasts are colourless plastids of varied shapes and sizes with stored nutrients: amyloplasts store carbohydrates (starch, e.g., potato), elaioplasts store oils and fats, and aleuroplasts store proteins.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Plastids)"
+  },
+  {
+    "id": "bio-cul-33",
+    "year": 2019,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "Chromoplasts give plant parts yellow, orange or red colour because they contain:",
+    "options": [
+      "Water-soluble anthocyanin pigments",
+      "Fat-soluble carotenoid pigments like carotene and xanthophylls",
+      "Chlorophyll a and chlorophyll b only",
+      "Phycobilins only"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In chromoplasts, fat-soluble carotenoid pigments like carotene, xanthophylls and others are present, giving the part of the plant a yellow, orange or red colour.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Plastids)"
+  },
+  {
+    "id": "bio-cul-34",
+    "year": 2025,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "Which statement is true regarding the chloroplast?",
+    "options": [
+      "The outer chloroplast membrane is less permeable than the inner chloroplast membrane",
+      "Mesophyll cells of leaves usually contain 20–40 chloroplasts per cell",
+      "The stroma of chloroplast contains 80S ribosomes and linear single-stranded DNA",
+      "Stroma lamellae are present inside the lumen of grana thylakoids"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Chloroplasts are found mainly in mesophyll cells of leaves (20–40 per cell). The inner membrane is relatively less permeable, the stroma contains small double-stranded circular DNA and 70S ribosomes, and stroma lamellae are flat membranous tubules connecting the thylakoids of different grana.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Plastids)"
+  },
+  {
+    "id": "bio-cul-35",
+    "year": 2022,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "Ribosomes were first observed under the electron microscope as dense particles by:",
+    "options": [
+      "Camillo Golgi (1898)",
+      "George Palade (1953)",
+      "Singer and Nicolson (1972)",
+      "Flemming (1879)"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Ribosomes are the granular structures first observed under the electron microscope as dense particles by George Palade (1953).",
+    "ncertRef": "Class 11 Biology · Ch 8 (Ribosomes)"
+  },
+  {
+    "id": "bio-cul-36",
+    "year": 2021,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "In the designation of eukaryotic ribosomes as 80S (with 60S and 40S subunits), 'S' stands for:",
+    "options": [
+      "Surface area unit",
+      "Svedberg's unit (sedimentation coefficient)",
+      "Structural protein unit",
+      "Soluble RNA unit"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In ribosomes, 'S' (Svedberg's Unit) stands for the sedimentation coefficient; it is indirectly a measure of density and size.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Ribosomes)"
+  },
+  {
+    "id": "bio-cul-37",
+    "year": 2023,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "In the axoneme of eukaryotic cilia and flagella, how many radial spokes connect the central sheath to one of the tubules of each peripheral doublet?",
+    "options": [
+      "2 radial spokes",
+      "6 radial spokes",
+      "9 radial spokes",
+      "18 radial spokes"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In eukaryotic cilia and flagella, the central tubules are connected by bridges and enclosed by a central sheath, which is connected to one of the tubules of each peripheral doublet by a radial spoke. Thus, there are nine radial spokes.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Cilia and Flagella)"
+  },
+  {
+    "id": "bio-cul-38",
+    "year": 2020,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "Which of the following correctly describes the organisation of a centriole?",
+    "options": [
+      "9 + 2 arrangement of microtubule doublets",
+      "Cartwheel-like organisation with nine evenly spaced peripheral triplet fibrils of tubulin and a central proteinaceous hub",
+      "Eight peripheral singlet fibrils connected to a central lipid core",
+      "Surrounded by a double-layered nuclear-like membrane"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "A centriole has an organisation like a cartwheel: nine evenly spaced peripheral fibrils of tubulin protein, where each peripheral fibril is a triplet, and the central part of the proximal region is proteinaceous (the hub) connected with tubules of peripheral triplets by radial spokes.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Centrosome and Centrioles)"
+  },
+  {
+    "id": "bio-cul-39",
+    "year": 2024,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "In a centrosome, the two cylindrical centrioles lie:",
+    "options": [
+      "Parallel to each other inside the nucleolus",
+      "Perpendicular to each other surrounded by amorphous pericentriolar materials",
+      "End-to-end attached to the plasma membrane",
+      "Inside the cristae of mitochondria"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Centrosome is an organelle usually containing two cylindrical structures called centrioles, surrounded by amorphous pericentriolar materials. Both the centrioles in a centrosome lie perpendicular to each other.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Centrosome and Centrioles)"
+  },
+  {
+    "id": "bio-cul-40",
+    "year": 2019,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "The space between the two parallel membranes of the nuclear envelope (perinuclear space) measures approximately:",
+    "options": [
+      "1 to 5 nm",
+      "10 to 50 nm",
+      "100 to 500 nm",
+      "1 to 5 µm"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Electron microscopy has revealed that the nuclear envelope consists of two parallel membranes with a space between (10 to 50 nm) called the perinuclear space.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Nucleus)"
+  },
+  {
+    "id": "bio-cul-41",
+    "year": 2025,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "Which of the following is NOT true about the nucleolus?",
+    "options": [
+      "It is a spherical structure present in the nucleoplasm",
+      "Its content is continuous with the rest of the nucleoplasm as it is not a membrane-bound structure",
+      "It is a site for active ribosomal RNA (rRNA) synthesis",
+      "Cells actively carrying out protein synthesis have smaller and fewer nucleoli"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Larger and more numerous nucleoli are present in cells actively carrying out protein synthesis, because the nucleolus is a site for active ribosomal RNA synthesis.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Nucleus)"
+  },
+  {
+    "id": "bio-cul-42",
+    "year": 2022,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "Which pair of mature cells normally lacks a nucleus in multicellular organisms?",
+    "options": [
+      "Skeletal muscle cells and hepatocytes",
+      "Erythrocytes of many mammals and sieve tube cells of vascular plants",
+      "Guard cells and companion cells",
+      "Neutrophils and chondrocytes"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Normally, there is only one nucleus per cell, though some mature cells even lack nucleus, e.g., erythrocytes of many mammals and sieve tube cells of vascular plants.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Nucleus)"
+  },
+  {
+    "id": "bio-cul-43",
+    "year": 2021,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "The material of the nucleus stained by the basic dyes was given the name 'chromatin' by:",
+    "options": [
+      "Robert Brown",
+      "Flemming",
+      "Rudolf Virchow",
+      "Theodor Schwann"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The material of the nucleus stained by the basic dyes was given the name chromatin by Flemming.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Nucleus)"
+  },
+  {
+    "id": "bio-cul-44",
+    "year": 2023,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "During cell division, spindle fibres attach to which disc-shaped structures located on the sides of the centromere?",
+    "options": [
+      "Telomeres",
+      "Kinetochores",
+      "Satellites",
+      "Chromomeres"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Every chromosome essentially has a primary constriction or the centromere on the sides of which disc-shaped structures called kinetochores are present.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Nucleus – Chromosomes)"
+  },
+  {
+    "id": "bio-cul-45",
+    "year": 2020,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "A chromosome having a terminal centromere (centromere situated at the very tip) is called:",
+    "options": [
+      "Metacentric",
+      "Sub-metacentric",
+      "Acrocentric",
+      "Telocentric"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Based on the position of the centromere, a telocentric chromosome has a terminal centromere. A sub-metacentric chromosome has the centromere slightly away from the middle resulting in one shorter arm and one longer arm.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Nucleus – Chromosomes)"
+  },
+  {
+    "id": "bio-cul-46",
+    "year": 2024,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "Non-staining secondary constrictions at a constant location in a few chromosomes give the appearance of a small fragment called:",
+    "options": [
+      "Kinetochore",
+      "Satellite",
+      "Centrosome",
+      "Perinuclear body"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Sometimes a few chromosomes have non-staining secondary constrictions at a constant location. This gives the appearance of a small fragment called the satellite.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Nucleus – Chromosomes)"
+  },
+  {
+    "id": "bio-cul-47",
+    "year": 2019,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "What is the approximate total length of DNA distributed among the 46 chromosomes of a single human cell?",
+    "options": [
+      "About 2 micrometres",
+      "About 2 millimetres",
+      "About 2 metres",
+      "About 20 metres"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "A single human cell has approximately two metre long thread of DNA distributed among its forty-six (twenty-three pairs) chromosomes.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Nucleus – Chromosomes)"
+  },
+  {
+    "id": "bio-cul-48",
+    "year": 2025,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "Which of the following is true regarding microbodies?",
+    "options": [
+      "They are non-membrane bound inclusions found only in prokaryotes",
+      "They are membrane-bound minute vesicles containing various enzymes, present in both plant and animal cells",
+      "They are formed by the fusion of nuclear pores",
+      "They contain 70S ribosomes and circular DNA"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Many membrane-bound minute vesicles called microbodies that contain various enzymes are present in both plant and animal cells.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Microbodies)"
+  },
+  {
+    "id": "bio-cul-49",
+    "year": 2022,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "Which of the following is NOT present in chromatin?",
+    "options": [
+      "DNA",
+      "Basic proteins called histones",
+      "Non-histone proteins and RNA",
+      "Peptidoglycan"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Chromatin contains DNA and some basic proteins called histones, some non-histone proteins and also RNA. Peptidoglycan is a bacterial cell wall component, not a part of chromatin.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Nucleus)"
+  },
+  {
+    "id": "bio-cul-50",
+    "year": 2021,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "In eukaryotic cells, the outer nuclear membrane is usually continuous with which organelle and also bears ribosomes on it?",
+    "options": [
+      "Lysosome",
+      "Endoplasmic reticulum",
+      "Peroxisome",
+      "Chloroplast"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The outer membrane of the nuclear envelope usually remains continuous with the endoplasmic reticulum and also bears ribosomes on it.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Nucleus)"
   }
 ]

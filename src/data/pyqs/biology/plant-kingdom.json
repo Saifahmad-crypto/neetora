@@ -138,5 +138,605 @@
     "correctIndex": 1,
     "ncertExplanation": "In mosses, the first stage is the protonema stage (creeping, green, branched, frequently filamentous) which develops directly from a spore, followed by the leafy stage.",
     "ncertRef": "Class 11 Biology · Ch 3 (Mosses)"
+  },
+  {
+    "id": "bio-pk-11",
+    "year": 2019,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "Which system of classification gave equal weightage to vegetative and sexual characteristics and was proposed by Linnaeus based mainly on androecium structure?",
+    "options": [
+      "Natural classification system",
+      "Phylogenetic classification system",
+      "Artificial classification system",
+      "Chemotaxonomic system"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Artificial systems (such as the one given by Linnaeus using mainly the androecium structure) used only gross superficial morphological characters and gave equal weightage to vegetative and sexual characteristics.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Classification Systems)"
+  },
+  {
+    "id": "bio-pk-12",
+    "year": 2020,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "The natural classification system for flowering plants, based on natural affinities including ultrastructure, anatomy, embryology, and phytochemistry, was given by:",
+    "options": [
+      "Carolus Linnaeus",
+      "George Bentham and Joseph Dalton Hooker",
+      "R.H. Whittaker",
+      "Engler and Prantl"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Natural classification systems were based on natural affinities among organisms considering external as well as internal features (ultrastructure, anatomy, embryology, phytochemistry); for flowering plants, such a classification was given by George Bentham and Joseph Dalton Hooker.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Classification Systems)"
+  },
+  {
+    "id": "bio-pk-13",
+    "year": 2022,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "Which branch of taxonomy is based on cytological information like chromosome number, structure, and behaviour?",
+    "options": [
+      "Numerical taxonomy",
+      "Chemotaxonomy",
+      "Cytotaxonomy",
+      "Phylogenetic taxonomy"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Cytotaxonomy is based on cytological information like chromosome number, structure, and behaviour; numerical taxonomy uses computers to assign numbers and codes to all observable characters, and chemotaxonomy uses chemical constituents of plants.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Classification Systems)"
+  },
+  {
+    "id": "bio-pk-14",
+    "year": 2021,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "In algae, isogamous sexual reproduction involving non-flagellated (non-motile) but similar-sized gametes is seen in:",
+    "options": ["Ulothrix", "Spirogyra", "Volvox", "Eudorina"],
+    "correctIndex": 1,
+    "ncertExplanation": "In Spirogyra, the gametes are non-flagellated (non-motile) but similar in size (isogamous). In Ulothrix, gametes are flagellated and similar in size.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Algae)"
+  },
+  {
+    "id": "bio-pk-15",
+    "year": 2023,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "Which of the following pairs of algae exhibits oogamous sexual reproduction (fusion between one large, non-motile female gamete and a smaller, motile male gamete)?",
+    "options": [
+      "Ulothrix and Spirogyra",
+      "Eudorina and Ulothrix",
+      "Volvox and Fucus",
+      "Spirogyra and Eudorina"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Fusion between one large, non-motile (static) female gamete and a smaller, motile male gamete is termed oogamous, as seen in Volvox and Fucus. Eudorina shows anisogamous reproduction.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Algae)"
+  },
+  {
+    "id": "bio-pk-16",
+    "year": 2024,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "Which set of marine algae includes species widely used as food?",
+    "options": [
+      "Porphyra, Laminaria, and Sargassum",
+      "Chara, Volvox, and Ulothrix",
+      "Gelidium, Polysiphonia, and Spirogyra",
+      "Ectocarpus, Chlamydomonas, and Dictyota"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Many species of Porphyra, Laminaria, and Sargassum are among the 70 species of marine algae used as food.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Algae)"
+  },
+  {
+    "id": "bio-pk-17",
+    "year": 2020,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "Which unicellular green alga is rich in proteins and used as a food supplement even by space travellers?",
+    "options": ["Spirogyra", "Chlorella", "Volvox", "Gracilaria"],
+    "correctIndex": 1,
+    "ncertExplanation": "Chlorella, a unicellular alga rich in proteins, is used as a food supplement even by space travellers.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Algae)"
+  },
+  {
+    "id": "bio-pk-18",
+    "year": 2022,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "Most members of Chlorophyceae have one or more storage bodies called pyrenoids located in the chloroplasts. Pyrenoids contain:",
+    "options": [
+      "Lipids besides floridean starch",
+      "Protein besides starch",
+      "Mannitol besides cellulose",
+      "Algin besides glycogen"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Members of Chlorophyceae (green algae) possess chlorophyll a and b, and most have storage bodies called pyrenoids in their chloroplasts; pyrenoids contain protein besides starch.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Chlorophyceae)"
+  },
+  {
+    "id": "bio-pk-19",
+    "year": 2019,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "Green algae (Chlorophyceae) usually have a rigid cell wall made of:",
+    "options": [
+      "An inner layer of pectose and an outer layer of algin",
+      "An inner layer of cellulose and an outer layer of pectose",
+      "Only chitin and polysulphate esters",
+      "An inner layer of lignin and an outer layer of suberin"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Green algae usually have a rigid cell wall made of an inner layer of cellulose and an outer layer of pectose.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Chlorophyceae)"
+  },
+  {
+    "id": "bio-pk-20",
+    "year": 2025,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "Which of the following lists contains ONLY members of Class Chlorophyceae (green algae)?",
+    "options": [
+      "Chlamydomonas, Volvox, Ulothrix, Spirogyra, Chara",
+      "Ectocarpus, Dictyota, Laminaria, Sargassum, Fucus",
+      "Polysiphonia, Porphyra, Gracilaria, Gelidium, Chara",
+      "Volvox, Fucus, Ulothrix, Dictyota, Spirogyra"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Commonly found green algae (Chlorophyceae) cited in NCERT are Chlamydomonas, Volvox, Ulothrix, Spirogyra, and Chara.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Chlorophyceae)"
+  },
+  {
+    "id": "bio-pk-21",
+    "year": 2021,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "The variation in colour of brown algae (Phaeophyceae) from olive green to various shades of brown depends upon the amount of:",
+    "options": [
+      "Phycoerythrin and chlorophyll d",
+      "Xanthophyll pigment, fucoxanthin",
+      "Phycocyanin and chlorophyll b",
+      "Anthocyanin and carotene"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Phaeophyceae possess chlorophyll a, c, carotenoids, and xanthophylls; they vary in colour from olive green to various shades of brown depending upon the amount of the xanthophyll pigment, fucoxanthin, present in them.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Phaeophyceae)"
+  },
+  {
+    "id": "bio-pk-22",
+    "year": 2023,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "In Phaeophyceae, the plant body is usually attached to the substratum by a _____, has a stalk called _____, and a leaf-like photosynthetic organ called _____.",
+    "options": [
+      "rhizoid; seta; capsule",
+      "holdfast; stipe; frond",
+      "foot; stipe; prothallus",
+      "holdfast; stolon; thallus"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In brown algae, the plant body is usually attached to the substratum by a holdfast, has a stalk (the stipe), and a leaf-like photosynthetic organ (the frond), with a cellulosic cell wall covered on the outside by a gelatinous coating of algin.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Phaeophyceae)"
+  },
+  {
+    "id": "bio-pk-23",
+    "year": 2024,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "In Phaeophyceae (brown algae), asexual zoospores and sexual gametes are typically:",
+    "options": [
+      "Spherical with 2–8 equal apical flagella",
+      "Pear-shaped (pyriform) bearing two unequal laterally attached flagella",
+      "Non-flagellated and amoeboid",
+      "Oval with a single posterior flagellum"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In brown algae, asexual reproduction in most members is by biflagellate zoospores that are pear-shaped (pyriform) and have two unequal laterally attached flagella; gametes are also pyriform and bear two laterally attached flagella.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Phaeophyceae)"
+  },
+  {
+    "id": "bio-pk-24",
+    "year": 2019,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "Which of the following is NOT a member of Phaeophyceae (brown algae)?",
+    "options": ["Ectocarpus", "Dictyota", "Polysiphonia", "Sargassum"],
+    "correctIndex": 2,
+    "ncertExplanation": "Ectocarpus, Dictyota, Laminaria, Sargassum, and Fucus are common brown algae (Phaeophyceae). Polysiphonia is a red alga (Rhodophyceae).",
+    "ncertRef": "Class 11 Biology · Ch 3 (Phaeophyceae)"
+  },
+  {
+    "id": "bio-pk-25",
+    "year": 2022,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "Red algae (Rhodophyceae) are red in colour due to the predominance of which pigment in their body?",
+    "options": [
+      "Fucoxanthin along with chlorophyll a and c",
+      "r-phycoerythrin along with chlorophyll a and d",
+      "Chlorophyll a and b along with xanthophyll",
+      "Bacteriochlorophyll and phycobilin"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Members of Rhodophyceae are commonly called red algae because of the predominance of the red pigment, r-phycoerythrin, in their body; their major pigments are chlorophyll a, d, and phycoerythrin.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Rhodophyceae)"
+  },
+  {
+    "id": "bio-pk-26",
+    "year": 2025,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "Floridean starch, the stored food in Rhodophyceae, is very similar in structure to:",
+    "options": [
+      "Cellulose and chitin",
+      "Amylopectin and glycogen",
+      "Laminarin and mannitol",
+      "Inulin and peptidoglycan"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In Rhodophyceae, the food is stored as floridean starch which is very similar to amylopectin and glycogen in structure.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Rhodophyceae)"
+  },
+  {
+    "id": "bio-pk-27",
+    "year": 2020,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "Which statement accurately describes reproduction and flagella in Rhodophyceae?",
+    "options": [
+      "Asexual reproduction is by multiflagellate zoospores and sexual reproduction is isogamous",
+      "Flagella are absent; both spores and gametes are non-motile, and sexual reproduction is oogamous",
+      "Zoospores have two unequal lateral flagella",
+      "Sexual reproduction is anisogamous without post-fertilisation developments"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In Rhodophyceae, flagella are completely absent. Red algae reproduce vegetatively by fragmentation, asexually by non-motile spores, and sexually by non-motile gametes; sexual reproduction is oogamous and accompanied by complex post-fertilisation developments.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Rhodophyceae)"
+  },
+  {
+    "id": "bio-pk-28",
+    "year": 2023,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "The cell wall of red algae (Rhodophyceae) is composed of:",
+    "options": [
+      "Cellulose and algin only",
+      "Cellulose, pectin, and polysulphate esters",
+      "Cellulose and pectose only",
+      "Silica and peptidoglycan"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "According to the NCERT comparative table of algae classes, the cell wall of Rhodophyceae is composed of cellulose, pectin, and polysulphate esters.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Rhodophyceae)"
+  },
+  {
+    "id": "bio-pk-29",
+    "year": 2021,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "In bryophytes, the sex organs are multicellular. The male sex organ is called _____, which produces _____ antherozoids.",
+    "options": [
+      "archegonium; non-motile",
+      "antheridium; biflagellate",
+      "antheridium; multiflagellate",
+      "sporangium; uniflagellate"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In bryophytes, the male sex organ is called antheridium (producing biflagellate antherozoids) and the female sex organ called archegonium is flask-shaped and produces a single egg.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Bryophytes)"
+  },
+  {
+    "id": "bio-pk-30",
+    "year": 2024,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "Which of the following is true regarding the sporophyte of bryophytes?",
+    "options": [
+      "It is free-living, independent, and photosynthetic",
+      "It is attached to the photosynthetic gametophyte and derives nourishment from it",
+      "It is haploid and produces gametes by mitosis",
+      "It lacks a capsule and never undergoes meiosis"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In bryophytes, the zygotes do not undergo reduction division immediately; they produce a multicellular body called a sporophyte, which is not free-living but attached to the photosynthetic gametophyte and derives nourishment from it. Some cells of the sporophyte undergo meiosis to produce haploid spores.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Bryophytes)"
+  },
+  {
+    "id": "bio-pk-31",
+    "year": 2019,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "In Marchantia (a liverwort), which statement is correct?",
+    "options": [
+      "Male and female sex organs are always borne on the same thallus",
+      "Male and female sex organs are produced on different thalli, and the sporophyte is differentiated into a foot, seta, and capsule",
+      "The plant body is an erect radially symmetrical stem with spirally arranged leaves",
+      "Spores are produced inside gemma cups by meiosis"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In liverworts, the thallus is dorsiventral and closely appressed to the substrate. In Marchantia, male and female sex organs are produced on different thalli (dioecious), and the sporophyte is differentiated into a foot, seta, and capsule, with spores produced within the capsule after meiosis.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Liverworts)"
+  },
+  {
+    "id": "bio-pk-32",
+    "year": 2022,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "In mosses, the leafy stage develops from the secondary protonema as a lateral bud and is attached to the soil through:",
+    "options": [
+      "Unicellular and unbranched rhizoids",
+      "Multicellular and branched rhizoids",
+      "Adventitious roots with root caps",
+      "Coralloid roots"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In mosses, the leafy stage consists of upright, slender axes bearing spirally arranged leaves, and is attached to the soil through multicellular and branched rhizoids. Vegetative reproduction occurs by fragmentation and budding in the secondary protonema.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Mosses)"
+  },
+  {
+    "id": "bio-pk-33",
+    "year": 2025,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "Which of the following is NOT an example of a moss?",
+    "options": ["Funaria", "Polytrichum", "Sphagnum", "Marchantia"],
+    "correctIndex": 3,
+    "ncertExplanation": "Common examples of mosses are Funaria, Polytrichum, and Sphagnum, whereas Marchantia is a liverwort.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Mosses)"
+  },
+  {
+    "id": "bio-pk-34",
+    "year": 2020,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "Evolutionarily, which group represents the first terrestrial plants to possess vascular tissues (xylem and phloem)?",
+    "options": ["Bryophytes", "Pteridophytes", "Algae", "Gymnosperms"],
+    "correctIndex": 1,
+    "ncertExplanation": "Pteridophytes are the first terrestrial plants to possess vascular tissues—xylem and phloem—and their main plant body is a sporophyte differentiated into true root, stem, and leaves.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Pteridophytes)"
+  },
+  {
+    "id": "bio-pk-35",
+    "year": 2023,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "In pteridophytes, small leaves (microphylls) and large leaves (macrophylls) are seen respectively in:",
+    "options": [
+      "Ferns and Selaginella",
+      "Selaginella and ferns",
+      "Equisetum and Lycopodium",
+      "Adiantum and Psilotum"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The leaves in pteridophyta are small (microphylls) as in Selaginella or large (macrophylls) as in ferns.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Pteridophytes)"
+  },
+  {
+    "id": "bio-pk-36",
+    "year": 2021,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "In which pair of pteridophytes do sporophylls form distinct compact structures called strobili or cones?",
+    "options": [
+      "Dryopteris and Pteris",
+      "Selaginella and Equisetum",
+      "Adiantum and Salvinia",
+      "Psilotum and Pteris"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In some pteridophytes like Selaginella and Equisetum, sporophylls may form distinct compact structures called strobili or cones.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Pteridophytes)"
+  },
+  {
+    "id": "bio-pk-37",
+    "year": 2024,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "What is the 'prothallus' in the life cycle of homosporous pteridophytes?",
+    "options": [
+      "A diploid, dependent sporophyte",
+      "An inconspicuous, small, multicellular, free-living, mostly photosynthetic thalloid gametophyte",
+      "A multicellular asexual bud formed in gemma cups",
+      "A compact cone formed by megasporophylls"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In pteridophytes, the spores germinate to give rise to inconspicuous, small but multicellular, free-living, mostly photosynthetic thalloid gametophytes called prothallus, which require cool, damp, shady places to grow.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Pteridophytes)"
+  },
+  {
+    "id": "bio-pk-38",
+    "year": 2022,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "Why is heterospory in Selaginella and Salvinia considered an important step in evolution towards the seed habit?",
+    "options": [
+      "Their male gametes do not require water for fertilisation",
+      "The female gametophytes are retained on the parent sporophytes for variable periods and zygotes develop into young embryos within the female gametophytes",
+      "They produce true flowers and fruits",
+      "Their spores directly fuse to form a diploid seed"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In heterosporous pteridophytes (Selaginella, Salvinia), the female gametophytes are retained on the parent sporophytes for variable periods; the development of the zygotes into young embryos takes place within the female gametophytes. This event is a precursor to the seed habit.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Pteridophytes)"
+  },
+  {
+    "id": "bio-pk-39",
+    "year": 2025,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "Match the pteridophyte classes with their correct representative genus: Psilopsida, Lycopsida, Sphenopsida, Pteropsida.",
+    "options": [
+      "Psilotum, Selaginella, Equisetum, Adiantum",
+      "Equisetum, Psilotum, Selaginella, Dryopteris",
+      "Selaginella, Lycopodium, Pteris, Equisetum",
+      "Psilotum, Equisetum, Lycopodium, Pteris"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "The four classes of pteridophytes are: Psilopsida (Psilotum), Lycopsida (Selaginella, Lycopodium), Sphenopsida (Equisetum), and Pteropsida (Dryopteris, Pteris, Adiantum).",
+    "ncertRef": "Class 11 Biology · Ch 3 (Pteridophytes)"
+  },
+  {
+    "id": "bio-pk-40",
+    "year": 2019,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "Gymnosperms are plants in which:",
+    "options": [
+      "Ovules are enclosed by an ovary wall before fertilisation only",
+      "Ovules are not enclosed by any ovary wall and remain exposed both before and after fertilisation",
+      "Seeds are always enclosed inside fleshy fruits",
+      "Male and female gametophytes have an independent free-living existence"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Gymnosperms (gymnos = naked, sperma = seeds) are plants in which the ovules are not enclosed by any ovary wall and remain exposed, both before and after fertilisation. Seeds that develop post-fertilisation are naked.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Gymnosperms)"
+  },
+  {
+    "id": "bio-pk-41",
+    "year": 2020,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "Which of the following is the giant redwood tree, one of the tallest tree species belonging to gymnosperms?",
+    "options": ["Cycas", "Pinus", "Sequoia", "Cedrus"],
+    "correctIndex": 2,
+    "ncertExplanation": "Gymnosperms include medium-sized trees or tall trees and shrubs; one of the gymnosperms, the giant redwood tree Sequoia, is one of the tallest tree species.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Gymnosperms)"
+  },
+  {
+    "id": "bio-pk-42",
+    "year": 2023,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "Which combination of features is characteristic of conifers like Pinus?",
+    "options": [
+      "Unbranched stem and pinnate leaves persisting for a few years",
+      "Branched stem, needle-like leaves with thick cuticle and sunken stomata, and mycorrhizal roots",
+      "Coralloid roots and broad net-veined leaves",
+      "Herbaceous stem and absence of tap root"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In gymnosperms, stems are unbranched in Cycas and branched in Pinus and Cedrus; Pinus has fungal association in the form of mycorrhiza. In conifers, needle-like leaves reduce the surface area, and their thick cuticle and sunken stomata help to reduce water loss.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Gymnosperms)"
+  },
+  {
+    "id": "bio-pk-43",
+    "year": 2021,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "Regarding the distribution of male and female cones/sporophylls in gymnosperms:",
+    "options": [
+      "Both Cycas and Pinus have male and female cones on the same tree",
+      "In Pinus, male and female cones are borne on the same tree; in Cycas, male cones and megasporophylls are borne on different trees",
+      "In Cycas, male and female cones are on the same tree; in Pinus, they are on different trees",
+      "Neither Cycas nor Pinus produces cones"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In Pinus, the male or female cones or strobili may be borne on the same tree (monoecious). However, in Cycas, male cones and megasporophylls are borne on different trees (dioecious).",
+    "ncertRef": "Class 11 Biology · Ch 3 (Gymnosperms)"
+  },
+  {
+    "id": "bio-pk-44",
+    "year": 2024,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "In gymnosperms, the highly reduced male gametophyte consisting of only a limited number of cells is called:",
+    "options": [
+      "Prothallus",
+      "Pollen grain",
+      "Embryo sac",
+      "Nucellus"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In gymnosperms, the microspores develop into a male gametophytic generation which is highly reduced and is confined to only a limited number of cells; this reduced gametophyte is called a pollen grain.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Gymnosperms)"
+  },
+  {
+    "id": "bio-pk-45",
+    "year": 2022,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "In gymnosperms, how many functional megaspores from the megaspore tetrad develop into a multicellular female gametophyte bearing two or more archegonia?",
+    "options": ["Four", "Two", "One", "Three"],
+    "correctIndex": 2,
+    "ncertExplanation": "In gymnosperms, the megaspore mother cell divides meiotically to form four megaspores. One of the megaspores enclosed within the megasporangium (nucellus) develops into a multicellular female gametophyte that bears two or more archegonia (female sex organs).",
+    "ncertRef": "Class 11 Biology · Ch 3 (Gymnosperms)"
+  },
+  {
+    "id": "bio-pk-46",
+    "year": 2025,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "In angiosperms, the plants range in size from the smallest _____ to tall trees of _____ (over 100 metres).",
+    "options": [
+      "Sequoia; Wolffia",
+      "Wolffia; Eucalyptus",
+      "Chlamydomonas; Pinus",
+      "Lemna; Cedrus"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Angiosperms range in size from the smallest Wolffia to tall trees of Eucalyptus (over 100 metres).",
+    "ncertRef": "Class 11 Biology · Ch 3 (Angiosperms)"
+  },
+  {
+    "id": "bio-pk-47",
+    "year": 2019,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "A haplontic life cycle, in which meiosis occurs in the zygote to form haploid spores and the dominant photosynthetic phase is the free-living gametophyte, is found in:",
+    "options": [
+      "Fucus and Pinus",
+      "Volvox, Spirogyra, and some species of Chlamydomonas",
+      "Funaria and Selaginella",
+      "Ectocarpus and Polysiphonia"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In a haplontic life cycle, sporophytic generation is represented only by the one-celled zygote, meiosis in the zygote results in haploid spores, and the gametophyte is dominant—seen in many algae such as Volvox, Spirogyra, and some species of Chlamydomonas.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Plant Life Cycles)"
+  },
+  {
+    "id": "bio-pk-48",
+    "year": 2020,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "Which alga is an exception among algae in exhibiting a diplontic life cycle pattern?",
+    "options": ["Ectocarpus", "Polysiphonia", "Fucus", "Spirogyra"],
+    "correctIndex": 2,
+    "ncertExplanation": "While most algal genera are haplontic and some (Ectocarpus, Polysiphonia, kelps) are haplo-diplontic, Fucus (an alga) exhibits a diplontic life cycle, like all seed-bearing plants (gymnosperms and angiosperms).",
+    "ncertRef": "Class 11 Biology · Ch 3 (Plant Life Cycles)"
+  },
+  {
+    "id": "bio-pk-49",
+    "year": 2023,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "Which group of organisms all exhibit a haplo-diplontic life cycle?",
+    "options": [
+      "Volvox, Spirogyra, and Fucus",
+      "Bryophytes, Pteridophytes, Ectocarpus, Polysiphonia, and kelps",
+      "Gymnosperms, Angiosperms, and Chlamydomonas",
+      "Pinus, Cycas, and Spirogyra"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Bryophytes and pteridophytes exhibit a haplo-diplontic life cycle, and among algae, Ectocarpus, Polysiphonia, and kelps are also haplo-diplontic.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Plant Life Cycles)"
+  },
+  {
+    "id": "bio-pk-50",
+    "year": 2024,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "Approximately what fraction of the total carbon dioxide fixation on earth is carried out by algae through photosynthesis?",
+    "options": [
+      "Less than one-tenth",
+      "About one-fourth",
+      "At least half",
+      "Nearly ninety percent"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Algae are useful to man in a variety of ways: at least half of the total carbon dioxide fixation on earth is carried out by algae through photosynthesis, increasing the level of dissolved oxygen in their immediate environment.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Algae)"
   }
 ]

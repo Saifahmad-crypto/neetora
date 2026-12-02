@@ -158,5 +158,645 @@
     "correctIndex": 1,
     "ncertExplanation": "In B-DNA, the two strands of polynucleotides are antiparallel and the backbone is formed by the sugar–phosphate–sugar chain, with nitrogen bases projecting more or less perpendicular to this backbone.",
     "ncertRef": "Class 11 Biology · Ch 9 (Nature of Bond Linking Monomers)"
+  },
+  {
+    "id": "bio-bm-11",
+    "year": 2025,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "During chemical analysis of a living tissue, which acid is used to grind the tissue to obtain the acid-soluble and acid-insoluble fractions?",
+    "options": [
+      "Hydrochloric acid (HCl)",
+      "Trichloroacetic acid (Cl3CCOOH)",
+      "Acetic acid (CH3COOH)",
+      "Sulphuric acid (H2SO4)"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "To analyse chemical composition of living tissue, the tissue is ground in trichloroacetic acid (Cl3CCOOH) using a mortar and pestle to obtain a thick slurry, which is strained through cheesecloth into filtrate (acid-soluble pool) and retentate (acid-insoluble fraction).",
+    "ncertRef": "Class 11 Biology · Ch 9 (How to Analyse Chemical Composition)"
+  },
+  {
+    "id": "bio-bm-12",
+    "year": 2020,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "When a small amount of living tissue is dried and fully burnt, all carbon compounds are oxidised to gaseous form and the remaining 'ash' contains:",
+    "options": [
+      "Only polysaccharides and proteins",
+      "Inorganic elements like calcium and magnesium",
+      "Amino acids and nucleotides",
+      "Fatty acids and glycerol"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "When dried living tissue is fully burnt, all carbon compounds are oxidised to gaseous form (CO2, water vapour) and removed. The remaining ash contains inorganic elements such as calcium, magnesium, etc.",
+    "ncertRef": "Class 11 Biology · Ch 9 (How to Analyse Chemical Composition)"
+  },
+  {
+    "id": "bio-bm-13",
+    "year": 2021,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "Which element is abundant in the Earth's crust (about 27.7% by weight) but is present in negligible amounts in the human body?",
+    "options": [
+      "Carbon",
+      "Calcium",
+      "Silicon",
+      "Nitrogen"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "According to the comparison of elements in non-living and living matter, silicon constitutes about 27.7% of the Earth's crust by weight, whereas its presence in the human body is negligible.",
+    "ncertRef": "Class 11 Biology · Ch 9 (How to Analyse Chemical Composition)"
+  },
+  {
+    "id": "bio-bm-14",
+    "year": 2019,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "Biomicromolecules found in the acid-soluble pool generally have molecular weights ranging approximately from:",
+    "options": [
+      "18 to 800 Daltons",
+      "1,000 to 10,000 Daltons",
+      "10,000 to 50,000 Daltons",
+      "Above 1,00,000 Daltons"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "The acid-soluble pool contains biomicromolecules whose molecular weights range from 18 to around 800 Daltons (Da) approximately.",
+    "ncertRef": "Class 11 Biology · Ch 9 (Biomacromolecules)"
+  },
+  {
+    "id": "bio-bm-15",
+    "year": 2023,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "Although lipids have molecular weights not exceeding 800 Da, they come under the acid-insoluble fraction because:",
+    "options": [
+      "They are true polymers of fatty acids",
+      "They form water-insoluble membrane vesicles during grinding",
+      "They bind covalently to cellulose in cell walls",
+      "They have molecular weights above 10,000 Da in vivo"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "When a tissue is ground, cell membranes and other membranes are broken into pieces and form vesicles that are not water soluble. Therefore, membrane fragments containing lipids get separated along with the acid-insoluble macromolecular fraction.",
+    "ncertRef": "Class 11 Biology · Ch 9 (Biomacromolecules)"
+  },
+  {
+    "id": "bio-bm-16",
+    "year": 2024,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "Which of the following correctly represents the decreasing order of average percentage composition of cellular components in a living cell?",
+    "options": [
+      "Water > Proteins > Carbohydrates > Nucleic acids > Lipids > Ions",
+      "Water > Proteins > Nucleic acids > Carbohydrates > Lipids > Ions",
+      "Water > Nucleic acids > Proteins > Lipids > Carbohydrates > Ions",
+      "Water > Lipids > Proteins > Nucleic acids > Carbohydrates > Ions"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The average composition of cells (as % of total cellular mass) is: Water (70–90%), Proteins (10–15%), Nucleic acids (5–7%), Carbohydrates (3%), Lipids (2%), and Ions (1%).",
+    "ncertRef": "Class 11 Biology · Ch 9 (Biomacromolecules)"
+  },
+  {
+    "id": "bio-bm-17",
+    "year": 2022,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "In the amino acids glycine, alanine, and serine, the variable R-groups attached to the alpha-carbon are respectively:",
+    "options": [
+      "Methyl, hydrogen, and hydroxymethyl",
+      "Hydrogen, methyl, and hydroxymethyl",
+      "Hydroxymethyl, methyl, and hydrogen",
+      "Hydrogen, ethyl, and carboxyl"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Amino acids are substituted methanes. The R-group is a hydrogen in glycine, a methyl group in alanine, and a hydroxy methyl group in serine.",
+    "ncertRef": "Class 11 Biology · Ch 9 (Amino Acids)"
+  },
+  {
+    "id": "bio-bm-18",
+    "year": 2020,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "Which of the following sets consists exclusively of aromatic amino acids?",
+    "options": [
+      "Glycine, alanine, valine",
+      "Tyrosine, phenylalanine, tryptophan",
+      "Glutamic acid, lysine, serine",
+      "Valine, leucine, isoleucine"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Tyrosine, phenylalanine, and tryptophan are aromatic amino acids because their side chains (R-groups) contain aromatic ring structures.",
+    "ncertRef": "Class 11 Biology · Ch 9 (Amino Acids)"
+  },
+  {
+    "id": "bio-bm-19",
+    "year": 2025,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "The number of carbon atoms (including the carboxyl carbon) present in palmitic acid and arachidonic acid respectively are:",
+    "options": [
+      "14 and 18",
+      "16 and 20",
+      "18 and 22",
+      "15 and 19"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Palmitic acid has 16 carbons including carboxyl carbon, while arachidonic acid has 20 carbon atoms including the carboxyl carbon.",
+    "ncertRef": "Class 11 Biology · Ch 9 (Lipids)"
+  },
+  {
+    "id": "bio-bm-20",
+    "year": 2021,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "Chemically, glycerol is:",
+    "options": [
+      "Dihydroxy ethane",
+      "Trihydroxy propane",
+      "Tetrahydroxy butane",
+      "Monohydroxy methane"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Glycerol is a simple lipid whose chemical structure is trihydroxy propane.",
+    "ncertRef": "Class 11 Biology · Ch 9 (Lipids)"
+  },
+  {
+    "id": "bio-bm-21",
+    "year": 2019,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "Gingelly oil remains liquid even in winter whereas fats solidify because oils have:",
+    "options": [
+      "Higher melting point than fats",
+      "Lower melting point than fats",
+      "Only saturated fatty acids",
+      "No ester bonds with glycerol"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Fats and oils are differentiated based on melting point. Oils have a lower melting point (e.g., gingelly oil) and hence remain as oil in winters.",
+    "ncertRef": "Class 11 Biology · Ch 9 (Lipids)"
+  },
+  {
+    "id": "bio-bm-22",
+    "year": 2023,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "Lecithin, a component commonly found in cell membranes, is an example of a:",
+    "options": [
+      "Simple triglyceride",
+      "Phospholipid",
+      "Homopolysaccharide",
+      "Polypeptide"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Some lipids have phosphorous and a phosphorylated organic compound in them; these are phospholipids found in cell membranes, and lecithin is one such example.",
+    "ncertRef": "Class 11 Biology · Ch 9 (Lipids)"
+  },
+  {
+    "id": "bio-bm-23",
+    "year": 2024,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "Which of the following pairs correctly matches a nucleoside and its corresponding nucleotide?",
+    "options": [
+      "Adenine and Adenosine",
+      "Adenosine and Adenylic acid",
+      "Uridylic acid and Uridine",
+      "Cytosine and Guanosine"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "When a nitrogenous base is attached to a sugar, it forms a nucleoside (e.g., adenosine, guanosine, thymidine, uridine, cytidine). When a phosphate group is also esterified to the sugar, it forms a nucleotide (e.g., adenylic acid).",
+    "ncertRef": "Class 11 Biology · Ch 9 (Nitrogen Bases, Nucleosides and Nucleotides)"
+  },
+  {
+    "id": "bio-bm-24",
+    "year": 2022,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "Identify the INCORRECT match between the secondary metabolite and its category:",
+    "options": [
+      "Morphine — Alkaloid",
+      "Anthocyanins — Pigment",
+      "Vinblastin — Toxin",
+      "Monoterpenes — Terpenoid"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Vinblastin and curcumin are classified under drugs, whereas abrin and ricin are toxins. Morphine (alkaloid), anthocyanins (pigment), and monoterpenes (terpenoid) are correctly matched.",
+    "ncertRef": "Class 11 Biology · Ch 9 (Primary and Secondary Metabolites)"
+  },
+  {
+    "id": "bio-bm-25",
+    "year": 2020,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "Which of the following proteins enables glucose transport into cells?",
+    "options": [
+      "Collagen",
+      "Trypsin",
+      "GLUT-4",
+      "Insulin"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "GLUT-4 is a protein that enables glucose transport into cells, whereas collagen acts as intercellular ground substance, trypsin is an enzyme, and insulin is a hormone.",
+    "ncertRef": "Class 11 Biology · Ch 9 (Proteins)"
+  },
+  {
+    "id": "bio-bm-26",
+    "year": 2025,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "Which level of protein structure gives a 3-dimensional view resembling a hollow woolen ball and is absolutely necessary for many biological activities of proteins?",
+    "options": [
+      "Primary structure",
+      "Secondary structure",
+      "Tertiary structure",
+      "Quaternary structure"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In tertiary structure, the long protein chain is folded upon itself like a hollow woolen ball, giving a 3-dimensional view of a protein. Tertiary structure is absolutely necessary for the many biological activities of proteins.",
+    "ncertRef": "Class 11 Biology · Ch 9 (Structure of Proteins)"
+  },
+  {
+    "id": "bio-bm-27",
+    "year": 2021,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "Adult human haemoglobin exhibits quaternary structure and consists of:",
+    "options": [
+      "Two subunits of alpha type only",
+      "Four subunits: two alpha type and two beta type",
+      "Four identical beta subunits",
+      "Three subunits: two alpha and one gamma"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Adult human haemoglobin consists of 4 subunits—two of these are identical to each other (alpha type) and two others are identical to each other (beta type)—together constituting human haemoglobin (Hb).",
+    "ncertRef": "Class 11 Biology · Ch 9 (Structure of Proteins)"
+  },
+  {
+    "id": "bio-bm-28",
+    "year": 2019,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "In the primary structure of a protein, represented as a linear chain of amino acids:",
+    "options": [
+      "The left end represents the C-terminal amino acid",
+      "The right end represents the N-terminal amino acid",
+      "The first amino acid at the left end is the N-terminal amino acid and the last at the right end is the C-terminal amino acid",
+      "Both ends contain free carboxyl groups"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In a protein, the left end is represented by the first amino acid (called the N-terminal amino acid) and the right end is represented by the last amino acid (called the C-terminal amino acid).",
+    "ncertRef": "Class 11 Biology · Ch 9 (Structure of Proteins)"
+  },
+  {
+    "id": "bio-bm-29",
+    "year": 2023,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "Which statement is TRUE regarding the helical secondary structure of proteins?",
+    "options": [
+      "Both left-handed and right-handed helices occur equally in proteins",
+      "In proteins, only right-handed helices are observed",
+      "Helices in proteins are formed by phosphodiester bonds",
+      "Only left-handed helices are observed in proteins"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "A protein thread does not exist throughout as an extended rigid rod; regions of the thread are folded in the form of a helix, and in proteins, only right-handed helices are observed.",
+    "ncertRef": "Class 11 Biology · Ch 9 (Structure of Proteins)"
+  },
+  {
+    "id": "bio-bm-30",
+    "year": 2024,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "Inulin is a homopolysaccharide composed of repeating units of:",
+    "options": [
+      "Glucose",
+      "Fructose",
+      "Galactose",
+      "N-acetyl glucosamine"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Inulin is a polymer of fructose, whereas cellulose, starch, and glycogen are polymers of glucose, and chitin is made of N-acetyl glucosamine.",
+    "ncertRef": "Class 11 Biology · Ch 9 (Polysaccharides)"
+  },
+  {
+    "id": "bio-bm-31",
+    "year": 2022,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "In a branched polysaccharide chain such as glycogen:",
+    "options": [
+      "Both ends are reducing ends",
+      "The right end is called the reducing end and the left end is called the non-reducing end",
+      "The left end is called the reducing end and the right end is called the non-reducing end",
+      "Both ends are non-reducing ends"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In a polysaccharide chain (say glycogen), the right end is called the reducing end and the left end is called the non-reducing end.",
+    "ncertRef": "Class 11 Biology · Ch 9 (Polysaccharides)"
+  },
+  {
+    "id": "bio-bm-32",
+    "year": 2020,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "Paper made from plant pulp and cotton fibre is predominantly composed of:",
+    "options": [
+      "Glycogen",
+      "Cellulose",
+      "Chitin",
+      "Inulin"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Plant cell walls are made of cellulose; paper made from plant pulp and cotton fibre is cellulosic.",
+    "ncertRef": "Class 11 Biology · Ch 9 (Polysaccharides)"
+  },
+  {
+    "id": "bio-bm-33",
+    "year": 2025,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "In a nucleic acid chain, a phosphodiester bond links the phosphate moiety between:",
+    "options": [
+      "1'-carbon of one sugar and 5'-carbon of the succeeding sugar",
+      "3'-carbon of one sugar of a nucleotide to the 5'-carbon of the sugar of the succeeding nucleotide",
+      "2'-carbon of one sugar and 3'-carbon of the succeeding sugar",
+      "Nitrogenous base of one nucleotide and phosphate of another"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In a nucleic acid, a phosphate moiety links the 3'-carbon of one sugar of one nucleotide to the 5'-carbon of the sugar of the succeeding nucleotide, forming a phosphodiester bond.",
+    "ncertRef": "Class 11 Biology · Ch 9 (Nature of Bond Linking Monomers in a Polymer)"
+  },
+  {
+    "id": "bio-bm-34",
+    "year": 2021,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "In the Watson–Crick model of B-DNA, one full turn of the helical strand involves 10 base pairs with a pitch of:",
+    "options": [
+      "3.4 Å and rise per base pair of 0.34 Å",
+      "34 Å and rise per base pair of 3.4 Å",
+      "20 Å and rise per base pair of 2.0 Å",
+      "340 Å and rise per base pair of 34 Å"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In B-DNA, one full turn of the helical strand involves ten steps (10 base pairs), each turn (pitch) is 34 Å, and the rise per base pair is 3.4 Å.",
+    "ncertRef": "Class 11 Biology · Ch 9 (Nature of Bond Linking Monomers in a Polymer)"
+  },
+  {
+    "id": "bio-bm-35",
+    "year": 2019,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "In a B-DNA double helix, the number of hydrogen bonds between Adenine and Thymine, and between Guanine and Cytosine, are respectively:",
+    "options": [
+      "3 and 2",
+      "2 and 3",
+      "1 and 2",
+      "2 and 2"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In B-DNA, Adenine (A) pairs with Thymine (T) by two hydrogen bonds, while Guanine (G) pairs with Cytosine (C) by three hydrogen bonds.",
+    "ncertRef": "Class 11 Biology · Ch 9 (Nature of Bond Linking Monomers in a Polymer)"
+  },
+  {
+    "id": "bio-bm-36",
+    "year": 2023,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "From a thermodynamic perspective, the 'living state' of an organism is best defined as:",
+    "options": [
+      "An equilibrium steady-state unable to perform work",
+      "A non-equilibrium steady-state to be able to perform work",
+      "A static equilibrium state without metabolic flux",
+      "A state where all metabolic reactions have stopped"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "As systems at equilibrium cannot perform work, living organisms work continuously and cannot afford to reach equilibrium. Hence, the living state is a non-equilibrium steady-state to be able to perform work.",
+    "ncertRef": "Class 11 Biology · Ch 9 (The Living State)"
+  },
+  {
+    "id": "bio-bm-37",
+    "year": 2024,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "Which of the following exceptions proves that not all enzymes are proteinaceous in nature?",
+    "options": [
+      "Carbonic anhydrase",
+      "Ribozymes",
+      "Carboxypeptidase",
+      "Catalase"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Almost all enzymes are proteins, but there are some nucleic acids that behave like enzymes; these are called ribozymes.",
+    "ncertRef": "Class 11 Biology · Ch 9 (Enzymes)"
+  },
+  {
+    "id": "bio-bm-38",
+    "year": 2022,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "Enzymes isolated from organisms living under extremely high temperatures (such as hot vents and sulphur springs) are special because:",
+    "options": [
+      "They denature immediately above 40°C",
+      "They are stable and retain catalytic power even at 80°–90°C",
+      "They are inorganic catalysts",
+      "They function only at 0°C"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Normally enzymes get damaged at high temperatures (above 40°C), whereas enzymes isolated from thermophilic organisms (from hot vents and sulphur springs) are stable and retain their catalytic power even at high temperatures (up to 80°–90°C).",
+    "ncertRef": "Class 11 Biology · Ch 9 (Enzymes)"
+  },
+  {
+    "id": "bio-bm-39",
+    "year": 2020,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "By using the enzyme carbonic anhydrase, the formation of carbonic acid from CO2 and H2O accelerates dramatically to about:",
+    "options": [
+      "200 molecules per hour",
+      "6,00,000 molecules every second",
+      "1,000 molecules per minute",
+      "60 molecules every second"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In the absence of enzyme, only about 200 molecules of H2CO3 are formed in an hour. With carbonic anhydrase present inside cytoplasm, the reaction speeds dramatically with about 6,00,000 molecules being formed every second (accelerating the rate by about 10 million times).",
+    "ncertRef": "Class 11 Biology · Ch 9 (How do Enzymes bring about such High Rates of Chemical Conversions?)"
+  },
+  {
+    "id": "bio-bm-40",
+    "year": 2025,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "In an enzyme-catalysed exothermic reaction, how does the enzyme affect the energy profile of the reaction?",
+    "options": [
+      "It raises the energy level of the substrate",
+      "It lowers the activation energy barrier between substrate and transition state",
+      "It lowers the energy level of the product to increase yield",
+      "It increases the energy of the transition state"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The difference in average energy content of the substrate (S) from that of the transition state is called activation energy. Enzymes eventually bring down this energy barrier, making the transition of 'S' to 'P' much easier.",
+    "ncertRef": "Class 11 Biology · Ch 9 (Concept of Activation Energy)"
+  },
+  {
+    "id": "bio-bm-41",
+    "year": 2021,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "According to the general rule of thumb for chemical reactions, for every 10°C change in temperature in either direction, the rate of reaction:",
+    "options": [
+      "Increases ten-fold or decreases to one-tenth",
+      "Doubles or decreases by half",
+      "Remains completely unchanged",
+      "Triples or decreases to one-third"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "A general rule of thumb is that rate doubles or decreases by half for every 10°C change in either direction.",
+    "ncertRef": "Class 11 Biology · Ch 9 (Chemical Reactions)"
+  },
+  {
+    "id": "bio-bm-42",
+    "year": 2019,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "In enzyme kinetics, the Michaelis constant (Km) is defined as the substrate concentration at which:",
+    "options": [
+      "The enzyme gets completely denatured",
+      "The velocity of the enzymatic reaction reaches half of its maximum velocity (Vmax/2)",
+      "The reaction reaches maximum velocity (Vmax)",
+      "Competitive inhibition completely stops the reaction"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "With increasing substrate concentration, enzymatic activity rises until it reaches maximum velocity (Vmax). The substrate concentration at which the reaction attains half of its maximum velocity (Vmax/2) is denoted as Km.",
+    "ncertRef": "Class 11 Biology · Ch 9 (Factors Affecting Enzyme Activity)"
+  },
+  {
+    "id": "bio-bm-43",
+    "year": 2023,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "In the presence of a competitive inhibitor that closely resembles the substrate in molecular structure:",
+    "options": [
+      "Vmax decreases and Km remains unchanged",
+      "Vmax remains unchanged and apparent Km increases",
+      "Both Vmax and Km decrease",
+      "Both Vmax and Km remain unchanged"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In competitive inhibition, the inhibitor competes with the substrate for the substrate-binding site. At sufficiently high substrate concentration, the substrate outcompetes the inhibitor so Vmax can still be reached (unchanged), while apparent Km increases.",
+    "ncertRef": "Class 11 Biology · Ch 9 (Factors Affecting Enzyme Activity)"
+  },
+  {
+    "id": "bio-bm-44",
+    "year": 2024,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "Which class of enzymes catalyses the removal of groups from substrates by mechanisms other than hydrolysis, leaving double bonds?",
+    "options": [
+      "Hydrolases",
+      "Transferases",
+      "Lyases",
+      "Ligases"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Lyases are enzymes that catalyse removal of groups from substrates by mechanisms other than hydrolysis, leaving double bonds.",
+    "ncertRef": "Class 11 Biology · Ch 9 (Classification and Nomenclature of Enzymes)"
+  },
+  {
+    "id": "bio-bm-45",
+    "year": 2022,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "Enzymes that catalyse the linking together of two compounds, such as joining of C–O, C–S, C–N, or P–O bonds, belong to the class:",
+    "options": [
+      "Isomerases",
+      "Oxidoreductases",
+      "Ligases",
+      "Lyases"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Ligases are enzymes catalysing the linking together of 2 compounds, e.g., enzymes which catalyse joining of C-O, C-S, C-N, P-O etc. bonds.",
+    "ncertRef": "Class 11 Biology · Ch 9 (Classification and Nomenclature of Enzymes)"
+  },
+  {
+    "id": "bio-bm-46",
+    "year": 2020,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "The reaction S–G + S' → S + S'–G (where G is a group other than hydrogen) is catalysed by which class of enzymes?",
+    "options": [
+      "Oxidoreductases",
+      "Transferases",
+      "Hydrolases",
+      "Isomerases"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Transferases are enzymes catalysing a transfer of a group, G (other than hydrogen) between a pair of substrates S and S': S–G + S' → S + S'–G.",
+    "ncertRef": "Class 11 Biology · Ch 9 (Classification and Nomenclature of Enzymes)"
+  },
+  {
+    "id": "bio-bm-47",
+    "year": 2025,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "Which metal ion acts as a cofactor for the proteolytic enzyme carboxypeptidase by forming coordination bonds with both active-site side chains and the substrate?",
+    "options": [
+      "Magnesium",
+      "Iron",
+      "Zinc",
+      "Copper"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "A number of enzymes require metal ions for their activity which form coordination bonds with side chains at the active site and at the same time form one or more coordination bonds with the substrate, e.g., zinc is a cofactor for the proteolytic enzyme carboxypeptidase.",
+    "ncertRef": "Class 11 Biology · Ch 9 (Cofactors)"
+  },
+  {
+    "id": "bio-bm-48",
+    "year": 2021,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "The coenzymes NAD and NADP contain which vitamin as their essential chemical component?",
+    "options": [
+      "Riboflavin",
+      "Niacin",
+      "Thiamine",
+      "Ascorbic acid"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The essential chemical components of many coenzymes are vitamins; for example, coenzyme nicotinamide adenine dinucleotide (NAD) and NADP contain the vitamin niacin.",
+    "ncertRef": "Class 11 Biology · Ch 9 (Cofactors)"
+  },
+  {
+    "id": "bio-bm-49",
+    "year": 2019,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "In the enzymes peroxidase and catalase, which catalyse the breakdown of hydrogen peroxide to water and oxygen, the tightly bound prosthetic group is:",
+    "options": [
+      "NAD",
+      "Zinc",
+      "Haem",
+      "Niacin"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In peroxidase and catalase, which catalyse the breakdown of hydrogen peroxide to water and oxygen, haem is the prosthetic group and it is a part of the active site of the enzyme.",
+    "ncertRef": "Class 11 Biology · Ch 9 (Cofactors)"
+  },
+  {
+    "id": "bio-bm-50",
+    "year": 2024,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "When a cofactor is removed from a holoenzyme, the remaining protein portion is called the ________, and catalytic activity is ________.",
+    "options": [
+      "coenzyme; enhanced",
+      "apoenzyme; lost",
+      "prosthetic group; unchanged",
+      "ribozyme; retained"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The protein portion of such enzymes is called the apoenzyme, and the non-protein constituent is the cofactor. Catalytic activity is lost when the cofactor is removed from the enzyme.",
+    "ncertRef": "Class 11 Biology · Ch 9 (Cofactors)"
   }
 ]

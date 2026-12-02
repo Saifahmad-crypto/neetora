@@ -148,5 +148,645 @@
     "correctIndex": 2,
     "ncertExplanation": "Both words in a biological name, when handwritten, are SEPARATELY underlined, or printed in italics to indicate their Latin origin.",
     "ncertRef": "Class 11 Biology · Ch 1 (Universal Rules of Nomenclature)"
+  },
+  {
+    "id": "bio-lw-11",
+    "year": 2019,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "Who is known as 'The Darwin of the 20th century' and pioneered the currently accepted definition of a biological species?",
+    "options": [
+      "Carolus Linnaeus",
+      "R.H. Whittaker",
+      "Ernst Mayr",
+      "Julian Huxley"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Ernst Mayr (1904–2004), an evolutionary biologist called 'The Darwin of the 20th century', pioneered the currently accepted definition of a biological species.",
+    "ncertRef": "Class 11 Biology · Ch 1 (Ernst Mayr)"
+  },
+  {
+    "id": "bio-lw-12",
+    "year": 2020,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "Which of the following is considered a defining property of all living organisms without any exception?",
+    "options": [
+      "Increase in body mass",
+      "Reproduction",
+      "Consciousness",
+      "Extrinsic accumulation of material"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Consciousness (ability to sense surroundings and respond to environmental stimuli) is the defining property of living organisms, whereas growth and reproduction have exceptions.",
+    "ncertRef": "Class 11 Biology · Ch 1 (What is Living?)"
+  },
+  {
+    "id": "bio-lw-13",
+    "year": 2021,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "In which of the following groups does multiplication occur easily by fragmentation?",
+    "options": [
+      "Bacteria, yeast and Amoeba",
+      "Fungi, filamentous algae and protonema of mosses",
+      "Hydra, mules and sterile worker bees",
+      "Mango, wheat and housefly"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "As per NCERT, fungi, filamentous algae and the protonema of mosses all easily multiply by fragmentation.",
+    "ncertRef": "Class 11 Biology · Ch 1 (What is Living?)"
+  },
+  {
+    "id": "bio-lw-14",
+    "year": 2022,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "Why can reproduction NOT be considered an all-inclusive defining characteristic of living organisms?",
+    "options": [
+      "Many organisms such as mules, sterile worker bees and infertile human couples do not reproduce",
+      "Non-living objects also reproduce sexually",
+      "Unicellular organisms cannot reproduce",
+      "Reproduction only occurs in aquatic animals"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "There are many living organisms which do not reproduce, such as mules, sterile worker bees and infertile human couples; hence reproduction cannot be an all-inclusive defining characteristic of living organisms.",
+    "ncertRef": "Class 11 Biology · Ch 1 (What is Living?)"
+  },
+  {
+    "id": "bio-lw-15",
+    "year": 2023,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "Which statement correctly describes isolated metabolic reactions demonstrated outside the body in cell-free systems?",
+    "options": [
+      "They are living things",
+      "They are non-living reactions",
+      "They occur spontaneously in rocks and mountains",
+      "They are neither living nor non-living things, but surely living reactions"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "An isolated metabolic reaction outside the body of an organism, performed in a test tube, is neither living nor non-living; isolated metabolic reactions in vitro are not living things but surely living reactions.",
+    "ncertRef": "Class 11 Biology · Ch 1 (What is Living?)"
+  },
+  {
+    "id": "bio-lw-16",
+    "year": 2024,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "Which organism is the only one known to possess self-consciousness (awareness of itself)?",
+    "options": [
+      "Human being",
+      "Chimpanzee",
+      "Dolphin",
+      "Elephant"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Human being is the only organism who is aware of himself, i.e., has self-consciousness.",
+    "ncertRef": "Class 11 Biology · Ch 1 (What is Living?)"
+  },
+  {
+    "id": "bio-lw-17",
+    "year": 2025,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "Approximately how many species are known and described so far according to NCERT?",
+    "options": [
+      "0.5–0.8 million",
+      "1.7–1.8 million",
+      "5.0–6.0 million",
+      "10–12 million"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "NCERT states that the number of species that are known and described ranges between 1.7–1.8 million, referring to biodiversity.",
+    "ncertRef": "Class 11 Biology · Ch 1 (Diversity in the Living World)"
+  },
+  {
+    "id": "bio-lw-18",
+    "year": 2019,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "Animal taxonomists have evolved which code for naming animals?",
+    "options": [
+      "ICBN",
+      "ICVN",
+      "ICZN",
+      "ICNP"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Animal taxonomists have evolved International Code of Zoological Nomenclature (ICZN) for naming animals.",
+    "ncertRef": "Class 11 Biology · Ch 1 (Diversity in the Living World)"
+  },
+  {
+    "id": "bio-lw-19",
+    "year": 2020,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "The process of standardising the naming of living organisms such that a particular organism is known by the same name all over the world is called:",
+    "options": [
+      "Nomenclature",
+      "Classification",
+      "Characterisation",
+      "Phylogeny"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "There is a need to standardise the naming of living organisms such that a particular organism is known by the same name all over the world; this process is called nomenclature.",
+    "ncertRef": "Class 11 Biology · Ch 1 (Diversity in the Living World)"
+  },
+  {
+    "id": "bio-lw-20",
+    "year": 2021,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "Before naming an organism, it must be correctly described so we know to what organism the name is attached. This is known as:",
+    "options": [
+      "Taxonomic hierarchy",
+      "Systematics",
+      "Typification",
+      "Identification"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Nomenclature or naming is only possible when the organism is described correctly and we know to what organism the name is attached to; this is identification.",
+    "ncertRef": "Class 11 Biology · Ch 1 (Diversity in the Living World)"
+  },
+  {
+    "id": "bio-lw-21",
+    "year": 2022,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "Carolus Linnaeus used which of the following as the title of his publication?",
+    "options": [
+      "Genera Plantarum",
+      "Systema Naturae",
+      "Historia Plantarum",
+      "Origin of Species"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Linnaeus used 'Systema Naturae' as the title of his publication, derived from the Latin word 'systema' meaning systematic arrangement of organisms.",
+    "ncertRef": "Class 11 Biology · Ch 1 (Systematics)"
+  },
+  {
+    "id": "bio-lw-22",
+    "year": 2023,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "In addition to identification, nomenclature and classification, the scope of systematics also takes into account:",
+    "options": [
+      "Only economic importance of plants",
+      "Only geological age of fossils",
+      "Evolutionary relationships between organisms",
+      "Cellular respiration pathways only"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "The scope of systematics was later enlarged to include identification, nomenclature and classification; systematics takes into account evolutionary relationships between organisms.",
+    "ncertRef": "Class 11 Biology · Ch 1 (Systematics)"
+  },
+  {
+    "id": "bio-lw-23",
+    "year": 2024,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "Which of the following four processes are basic to taxonomy?",
+    "options": [
+      "Characterisation, identification, classification and nomenclature",
+      "Replication, transcription, translation and mutation",
+      "Collection, drying, pressing and mounting",
+      "Assimilation, respiration, excretion and reproduction"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Characterisation, identification, classification and nomenclature are the processes that are basic to taxonomy.",
+    "ncertRef": "Class 11 Biology · Ch 1 (Taxonomy)"
+  },
+  {
+    "id": "bio-lw-24",
+    "year": 2025,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "In the binomial name 'Solanum tuberosum', the first word and the second word represent respectively:",
+    "options": [
+      "Specific epithet and Genus",
+      "Genus and Specific epithet",
+      "Family and Genus",
+      "Order and Species"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Each binomial name has two components: the Generic name (first word, e.g., Solanum) and the specific epithet (second word, e.g., tuberosum).",
+    "ncertRef": "Class 11 Biology · Ch 1 (Binomial Nomenclature)"
+  },
+  {
+    "id": "bio-lw-25",
+    "year": 2019,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "Which of the following is the correct scientific name of brinjal?",
+    "options": [
+      "Solanum tuberosum",
+      "Solanum nigrum",
+      "Mangifera indica",
+      "Solanum melongena"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "In NCERT Ch 1, Solanum melongena is brinjal, Solanum tuberosum is potato, and Solanum nigrum is makoi.",
+    "ncertRef": "Class 11 Biology · Ch 1 (Genus)"
+  },
+  {
+    "id": "bio-lw-26",
+    "year": 2020,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "Potato (Solanum tuberosum) and brinjal (Solanum melongena) are two different species that belong to the same:",
+    "options": [
+      "Genus",
+      "Specific epithet",
+      "Subspecies",
+      "Variety"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Potato and brinjal are two different species (tuberosum and melongena) but both belong to the genus Solanum.",
+    "ncertRef": "Class 11 Biology · Ch 1 (Genus)"
+  },
+  {
+    "id": "bio-lw-27",
+    "year": 2021,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "Genus Panthera (comprising lion, tiger, leopard) is put along with which genus in the family Felidae?",
+    "options": [
+      "Canis",
+      "Homo",
+      "Felis",
+      "Musca"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Genus Panthera (lion, tiger, leopard) is put along with genus Felis (cats) in the family Felidae.",
+    "ncertRef": "Class 11 Biology · Ch 1 (Family)"
+  },
+  {
+    "id": "bio-lw-28",
+    "year": 2022,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "Dogs and cats belong to which two different families respectively?",
+    "options": [
+      "Felidae and Canidae",
+      "Canidae and Felidae",
+      "Hominidae and Muscidae",
+      "Muscidae and Canidae"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "A cat and a dog show similarities and differences; they are separated into two different families — Felidae (cats) and Canidae (dogs), respectively.",
+    "ncertRef": "Class 11 Biology · Ch 1 (Family)"
+  },
+  {
+    "id": "bio-lw-29",
+    "year": 2023,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "Animal families Felidae and Canidae are included in which taxonomic order?",
+    "options": [
+      "Primata",
+      "Diptera",
+      "Sapindales",
+      "Carnivora"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "The animal order Carnivora includes families like Felidae and Canidae.",
+    "ncertRef": "Class 11 Biology · Ch 1 (Order)"
+  },
+  {
+    "id": "bio-lw-30",
+    "year": 2024,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "Order Primata (comprising monkey, gorilla and gibbon) and order Carnivora (comprising tiger, cat and dog) are both placed in class:",
+    "options": [
+      "Mammalia",
+      "Chordata",
+      "Insecta",
+      "Amphibia"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Order Primata and order Carnivora are both included in class Mammalia.",
+    "ncertRef": "Class 11 Biology · Ch 1 (Class)"
+  },
+  {
+    "id": "bio-lw-31",
+    "year": 2025,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "In the classification of plants, classes with a few similar characters are assigned to a higher category equivalent to Phylum in animals, called:",
+    "options": [
+      "Cohort",
+      "Order",
+      "Division",
+      "Kingdom"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In case of plants, classes with a few similar characters are assigned to a higher category called Division (equivalent to Phylum in animals).",
+    "ncertRef": "Class 11 Biology · Ch 1 (Phylum)"
+  },
+  {
+    "id": "bio-lw-32",
+    "year": 2019,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "According to NCERT Table 1.1, which organism belongs to Class Insecta and Phylum Arthropoda?",
+    "options": [
+      "Homo sapiens",
+      "Musca domestica",
+      "Triticum aestivum",
+      "Panthera leo"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Housefly (Musca domestica) belongs to Family Muscidae, Order Diptera, Class Insecta and Phylum Arthropoda.",
+    "ncertRef": "Class 11 Biology · Ch 1 (Table 1.1 Taxonomic Categories)"
+  },
+  {
+    "id": "bio-lw-33",
+    "year": 2020,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "Identify the correct family and order of Mango (Mangifera indica) respectively:",
+    "options": [
+      "Anacardiaceae and Sapindales",
+      "Poaceae and Poales",
+      "Solanaceae and Polymoniales",
+      "Anacardiaceae and Poales"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "As per NCERT Table 1.1, Mango (Mangifera indica) belongs to Family Anacardiaceae, Order Sapindales, Class Dicotyledonae and Division Angiospermae.",
+    "ncertRef": "Class 11 Biology · Ch 1 (Table 1.1 Taxonomic Categories)"
+  },
+  {
+    "id": "bio-lw-34",
+    "year": 2021,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "In NCERT Table 1.1, Man (Homo sapiens) belongs to which family and order respectively?",
+    "options": [
+      "Muscidae and Diptera",
+      "Felidae and Carnivora",
+      "Hominidae and Carnivora",
+      "Hominidae and Primata"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Man (Homo sapiens) belongs to Genus Homo, Family Hominidae, Order Primata, Class Mammalia and Phylum Chordata.",
+    "ncertRef": "Class 11 Biology · Ch 1 (Table 1.1 Taxonomic Categories)"
+  },
+  {
+    "id": "bio-lw-35",
+    "year": 2022,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "Wheat (Triticum aestivum) and Mango (Mangifera indica) belong to the same:",
+    "options": [
+      "Family",
+      "Order",
+      "Class",
+      "Division"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Wheat belongs to Class Monocotyledonae and Mango belongs to Class Dicotyledonae, but both belong to the same Division Angiospermae.",
+    "ncertRef": "Class 11 Biology · Ch 1 (Table 1.1 Taxonomic Categories)"
+  },
+  {
+    "id": "bio-lw-36",
+    "year": 2023,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "Classes comprising animals like fishes, amphibians, reptiles, birds along with mammals constitute the next higher category called Phylum Chordata based on the common features like:",
+    "options": [
+      "Presence of chitinous exoskeleton and jointed appendages",
+      "Presence of notochord and dorsal hollow neural system",
+      "Presence of mammary glands and body hair",
+      "Presence of gills and scales throughout life"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Classes of fishes, amphibians, reptiles, birds and mammals are included in Phylum Chordata based on common features like presence of notochord and dorsal hollow neural system.",
+    "ncertRef": "Class 11 Biology · Ch 1 (Phylum)"
+  },
+  {
+    "id": "bio-lw-37",
+    "year": 2024,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "Why does the problem of determining the relationship to other taxa at the same level become more difficult at higher taxonomic categories?",
+    "options": [
+      "Higher categories contain only extinct species",
+      "Higher categories have identical organisms with no variations",
+      "Fewer characteristics are shared in common among members at higher categories",
+      "Binomial nomenclature cannot be applied to higher categories"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Higher the category, greater is the difficulty of determining the relationship to other taxa at the same level because the number of common characteristics decreases.",
+    "ncertRef": "Class 11 Biology · Ch 1 (Taxonomic Categories)"
+  },
+  {
+    "id": "bio-lw-38",
+    "year": 2025,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "In unicellular organisms like bacteria, unicellular algae or Amoeba, reproduction is synonymous with:",
+    "options": [
+      "Growth (increase in number of cells)",
+      "Photosynthesis",
+      "Fragmentation",
+      "Metamorphosis"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "When it comes to unicellular organisms like bacteria, unicellular algae or Amoeba, reproduction is synonymous with growth, i.e., increase in number of cells.",
+    "ncertRef": "Class 11 Biology · Ch 1 (What is Living?)"
+  },
+  {
+    "id": "bio-lw-39",
+    "year": 2019,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "In which organism is 'true regeneration' observed, where a fragmented organism regenerates the lost part of its body and becomes a new organism?",
+    "options": [
+      "Yeast",
+      "Amoeba",
+      "Planaria",
+      "Hydra"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In Planaria (flat worms), we observe true regeneration, i.e., a fragmented organism regenerates the lost part of its body and becomes a new organism.",
+    "ncertRef": "Class 11 Biology · Ch 1 (What is Living?)"
+  },
+  {
+    "id": "bio-lw-40",
+    "year": 2020,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "Which statement accurately differentiates growth in plants from growth in animals?",
+    "options": [
+      "In animals, growth by cell division occurs continuously throughout life",
+      "In plants, growth by cell division occurs continuously throughout their life span, whereas in animals it is seen only up to a certain age",
+      "Neither plants nor animals show cell division after embryonic stage",
+      "Growth in plants occurs by accumulation of material on the outer surface"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In plants, growth by cell division occurs continuously throughout their life span. In animals, this growth is seen only up to a certain age, though cell division occurs in certain tissues to replace lost cells.",
+    "ncertRef": "Class 11 Biology · Ch 1 (What is Living?)"
+  },
+  {
+    "id": "bio-lw-41",
+    "year": 2021,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "Which taxonomical aid is a store house of collected plant specimens that are dried, pressed and preserved on sheets?",
+    "options": [
+      "Herbarium",
+      "Botanical garden",
+      "Museum",
+      "Zoological park"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Herbarium is a store house of collected plant specimens that are dried, pressed and preserved on sheets, serving as a quick referral system in taxonomical studies.",
+    "ncertRef": "Class 11 Biology · Ch 1 (Taxonomical Aids - Herbarium)"
+  },
+  {
+    "id": "bio-lw-42",
+    "year": 2022,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "The label on a herbarium sheet does NOT carry information about:",
+    "options": [
+      "Date and place of collection",
+      "Collector's name and family",
+      "English, local and botanical names",
+      "Height of the plant"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Herbarium sheets carry a label providing information about date and place of collection, English, local and botanical names, family, collector's name — not the height of the plant.",
+    "ncertRef": "Class 11 Biology · Ch 1 (Taxonomical Aids - Herbarium)"
+  },
+  {
+    "id": "bio-lw-43",
+    "year": 2023,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "The famous Indian Botanical Garden is located at:",
+    "options": [
+      "Lucknow",
+      "Howrah",
+      "Dehradun",
+      "Bengaluru"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "According to NCERT, the famous botanical gardens are at Kew (England), Indian Botanical Garden, Howrah (India) and at National Botanical Research Institute, Lucknow (India).",
+    "ncertRef": "Class 11 Biology · Ch 1 (Botanical Gardens)"
+  },
+  {
+    "id": "bio-lw-44",
+    "year": 2024,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "National Botanical Research Institute (NBRI) is situated in:",
+    "options": [
+      "Howrah",
+      "New Delhi",
+      "Lucknow",
+      "Kolkata"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "National Botanical Research Institute (NBRI) is located in Lucknow (India), where collections of living plants are maintained for reference.",
+    "ncertRef": "Class 11 Biology · Ch 1 (Botanical Gardens)"
+  },
+  {
+    "id": "bio-lw-45",
+    "year": 2025,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "Which of the following is NOT a typical feature of biological museums?",
+    "options": [
+      "Specimens preserved in containers or jars in preservative solutions",
+      "Insects preserved in insect boxes after collecting, killing and pinning",
+      "Larger animals like birds and mammals stuffed and preserved",
+      "Collection of living plants labelled with botanical names and families"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Collections of living plants for reference with botanical names and families on labels are characteristic of Botanical Gardens, whereas museums house preserved (non-living) specimens and skeletons.",
+    "ncertRef": "Class 11 Biology · Ch 1 (Museum & Botanical Gardens)"
+  },
+  {
+    "id": "bio-lw-46",
+    "year": 2019,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "In a taxonomic key, contrasting characters generally in a pair are called ______ and each statement in the key is called a ______.",
+    "options": [
+      "couplet; lead",
+      "lead; couplet",
+      "taxon; category",
+      "flora; monograph"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Taxonomic keys are based on the contrasting characters generally in a pair called couplet, and each statement in the key is called a lead.",
+    "ncertRef": "Class 11 Biology · Ch 1 (Key)"
+  },
+  {
+    "id": "bio-lw-47",
+    "year": 2020,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "Which taxonomical aid contains comprehensive information on any ONE taxon?",
+    "options": [
+      "Flora",
+      "Manual",
+      "Monograph",
+      "Catalogue"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Monographs contain information on any one taxon.",
+    "ncertRef": "Class 11 Biology · Ch 1 (Taxonomical Aids)"
+  },
+  {
+    "id": "bio-lw-48",
+    "year": 2021,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "Which taxonomical aid contains the actual account of habitat and distribution of plants of a given area and provides an index to the plant species found there?",
+    "options": [
+      "Monograph",
+      "Flora",
+      "Key",
+      "Herbarium"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Flora contains the actual account of habitat and distribution of plants of a given area and provides the index to the plant species found in a particular area.",
+    "ncertRef": "Class 11 Biology · Ch 1 (Taxonomical Aids)"
+  },
+  {
+    "id": "bio-lw-49",
+    "year": 2022,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "Which taxonomical aid is useful in providing information for identification of names of species found in an area?",
+    "options": [
+      "Catalogue",
+      "Monograph",
+      "Museum",
+      "Manuals"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Manuals are useful in providing information for identification of names of species found in an area.",
+    "ncertRef": "Class 11 Biology · Ch 1 (Taxonomical Aids)"
+  },
+  {
+    "id": "bio-lw-50",
+    "year": 2023,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "In taxonomic classification, what does a 'taxon' represent?",
+    "options": [
+      "A rank or category representing a unit of classification at any level",
+      "Only the lowest rank of classification (species)",
+      "A manual listing all endangered animal species",
+      "An analytical key used exclusively for plant identification"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "In NCERT Ch 1, each rank or taxon represents a unit of classification; these taxonomic groups/categories are distinct biological entities at any level (e.g., Dogs, Mammals, Wheat, Animals).",
+    "ncertRef": "Class 11 Biology · Ch 1 (Taxonomic Categories)"
   }
 ]

@@ -158,5 +158,645 @@
     "correctIndex": 2,
     "ncertExplanation": "During aestivation (summer sleep) and hibernation (winter sleep), gaseous exchange in frogs takes place through skin (cutaneous respiration).",
     "ncertRef": "Class 11 Biology · Ch 7 (Frog – Respiratory System)"
+  },
+  {
+    "id": "bio-soa-11",
+    "year": 2020,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "Simple squamous epithelium is found in the walls of blood vessels and air sacs of lungs mainly because it:",
+    "options": [
+      "Provides protection against chemical and mechanical stresses",
+      "Forms a diffusion boundary",
+      "Secretes mucus continuously",
+      "Propels dust particles out of the tract"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Simple squamous epithelium consists of a single thin layer of flattened cells with irregular boundaries and is found in the walls of blood vessels and air sacs of lungs where it forms a diffusion boundary.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Epithelial Tissue)"
+  },
+  {
+    "id": "bio-soa-12",
+    "year": 2021,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "The epithelium of proximal convoluted tubule (PCT) of nephron in the kidney has:",
+    "options": [
+      "Cilia on columnar cells",
+      "Microvilli on cuboidal cells",
+      "Stratified squamous cells",
+      "Keratinised compound epithelium"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Cuboidal epithelium is commonly found in ducts of glands and tubular parts of nephrons in kidneys; the epithelium of proximal convoluted tubule (PCT) of nephron has microvilli.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Epithelial Tissue)"
+  },
+  {
+    "id": "bio-soa-13",
+    "year": 2019,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "Compound epithelium is NOT found in which of the following locations?",
+    "options": [
+      "Dry surface of the skin",
+      "Moist surface of buccal cavity",
+      "Inner lining of ducts of salivary glands",
+      "Air sacs (alveoli) of lungs"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Compound epithelium covers the dry surface of the skin, moist surface of buccal cavity, pharynx, inner lining of ducts of salivary glands and of pancreatic ducts. Air sacs of lungs are lined by simple squamous epithelium.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Epithelial Tissue)"
+  },
+  {
+    "id": "bio-soa-14",
+    "year": 2025,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "Which type of cell junction helps to stop substances from leaking across a tissue?",
+    "options": [
+      "Gap junctions",
+      "Adhering junctions",
+      "Tight junctions",
+      "Intercalated discs"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Tight junctions help to stop substances from leaking across a tissue, whereas adhering junctions perform cementing to keep neighbouring cells together.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Cell Junctions)"
+  },
+  {
+    "id": "bio-soa-15",
+    "year": 2022,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "Which of the following secretions is NOT released by exocrine glands?",
+    "options": [
+      "Earwax",
+      "Digestive enzymes",
+      "Mucus",
+      "Insulin"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Exocrine glands secrete mucus, saliva, earwax, oil, milk, digestive enzymes and other cell products through ducts or tubes. Hormones like insulin are secreted by endocrine (ductless) glands.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Glandular Epithelium)"
+  },
+  {
+    "id": "bio-soa-16",
+    "year": 2023,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "Which of the following statements is INCORRECT regarding connective tissues?",
+    "options": [
+      "In all connective tissues including blood, cells secrete fibres of structural proteins called collagen or elastin",
+      "Areolar tissue is present beneath the skin and contains fibroblasts, macrophages and mast cells",
+      "Adipose tissue is a type of loose connective tissue specialised to store fats",
+      "Collagen fibres provide strength, elasticity and flexibility to the tissue"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "In all connective tissues EXCEPT blood, the cells secrete fibres of structural proteins called collagen or elastin.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Connective Tissue)"
+  },
+  {
+    "id": "bio-soa-17",
+    "year": 2020,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "Dense irregular connective tissue, which has fibroblasts and many fibres (mostly collagen) oriented differently, is present in:",
+    "options": [
+      "Tendons",
+      "Ligaments",
+      "Skin",
+      "Bone marrow"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Dense irregular connective tissue has fibroblasts and many fibres (mostly collagen) that are oriented differently and is present in the skin.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Connective Tissue)"
+  },
+  {
+    "id": "bio-soa-18",
+    "year": 2024,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "Which statement correctly distinguishes cartilage from bone?",
+    "options": [
+      "Cartilage has a hard and non-pliable ground substance rich in calcium salts",
+      "Chondrocytes are enclosed in small cavities within the matrix secreted by them",
+      "Cartilage is present in the diaphysis of long bones as the site of blood cell production",
+      "Intercellular material of cartilage cannot resist compression"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The intercellular material of cartilage is solid and pliable and resists compression. Cells of this tissue (chondrocytes) are enclosed in small cavities within the matrix secreted by them.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Specialised Connective Tissue)"
+  },
+  {
+    "id": "bio-soa-19",
+    "year": 2021,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "In adults, cartilage is present in all of the following sites EXCEPT:",
+    "options": [
+      "Tip of nose",
+      "Outer ear joints",
+      "Between adjacent bones of the vertebral column",
+      "Wall of stomach"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "In adults, cartilage is present in the tip of nose, outer ear joints, between adjacent bones of the vertebral column, limbs and hands. The wall of the stomach contains smooth muscle, not cartilage.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Specialised Connective Tissue)"
+  },
+  {
+    "id": "bio-soa-20",
+    "year": 2019,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "Bone cells (osteocytes) are present in the spaces called:",
+    "options": [
+      "Lamellae",
+      "Lacunae",
+      "Canaliculi",
+      "Osteons"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In bones, the bone cells (osteocytes) are present in the spaces called lacunae. Bone marrow in some bones is the site of production of blood cells.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Specialised Connective Tissue)"
+  },
+  {
+    "id": "bio-soa-21",
+    "year": 2025,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "Which of the following correctly describes skeletal muscle fibres?",
+    "options": [
+      "Fusiform, unbranched, uninucleated and involuntary",
+      "Cylindrical, branched, striated and involuntary",
+      "Cylindrical, unbranched, striated and voluntary",
+      "Spindle-shaped, non-striated and under involuntary control"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Skeletal muscle tissue is closely attached to skeletal bones. Its fibres are bundled together in a parallel fashion, are cylindrical, unbranched, striated, multinucleated and voluntary.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Muscular Tissue)"
+  },
+  {
+    "id": "bio-soa-22",
+    "year": 2022,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "Which cells make up more than one-half the volume of neural tissue in our body and protect and support neurons?",
+    "options": [
+      "Mast cells",
+      "Neuroglial cells",
+      "Schwann cells only",
+      "Macrophages"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Neuroglia make up more than one-half the volume of neural tissue in our body. They protect and support neurons, which are excitable cells.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Neural Tissue)"
+  },
+  {
+    "id": "bio-soa-23",
+    "year": 2023,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "In Periplaneta americana, the hardened plates of the chitinous exoskeleton are called sclerites, which are joined to each other by a thin and flexible membrane known as:",
+    "options": [
+      "Tergite",
+      "Sternite",
+      "Arthrodial membrane",
+      "Peritrophic membrane"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In each segment of cockroach, the exoskeleton has hardened plates called sclerites (tergites dorsally and sternites ventrally) that are joined to each other by a thin and flexible articular membrane called arthrodial membrane.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Cockroach – Morphology)"
+  },
+  {
+    "id": "bio-soa-24",
+    "year": 2020,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "In cockroach, the mouthpart that acts as a tongue (a median flexible lobe) is:",
+    "options": [
+      "Labrum",
+      "Labium",
+      "Maxilla",
+      "Hypopharynx"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "The mouthparts of cockroach consist of a labrum (upper lip), a pair of mandibles, a pair of maxillae, a labium (lower lip), and a median flexible lobe acting as tongue (hypopharynx).",
+    "ncertRef": "Class 11 Biology · Ch 7 (Cockroach – Morphology)"
+  },
+  {
+    "id": "bio-soa-25",
+    "year": 2024,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "In cockroach, tegmina (forewings) arise from:",
+    "options": [
+      "Prothorax",
+      "Mesothorax",
+      "Metathorax",
+      "First abdominal segment"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The first pair of wings in cockroach arises from mesothorax and is called tegmina (opaque, dark and leathery), which covers the hind wings when at rest. The hind wings arise from metathorax and are used in flight.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Cockroach – Morphology)"
+  },
+  {
+    "id": "bio-soa-26",
+    "year": 2021,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "Which of the following is the correct sequence of parts in the alimentary canal of cockroach?",
+    "options": [
+      "Mouth → Pharynx → Oesophagus → Gizzard → Crop → Midgut → Hindgut",
+      "Mouth → Pharynx → Oesophagus → Crop → Gizzard → Midgut → Hindgut",
+      "Mouth → Oesophagus → Pharynx → Crop → Midgut → Gizzard → Hindgut",
+      "Mouth → Pharynx → Crop → Oesophagus → Gizzard → Hindgut → Midgut"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In cockroach, the foregut consists of mouth, pharynx, oesophagus, a sac-like crop (for storing food) and gizzard/proventriculus (for grinding food particles), followed by midgut (mesenteron) and hindgut (ileum, colon, rectum).",
+    "ncertRef": "Class 11 Biology · Ch 7 (Cockroach – Anatomy)"
+  },
+  {
+    "id": "bio-soa-27",
+    "year": 2019,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "In cockroach, a ring of 6–8 blind tubules called hepatic or gastric caeca is present at the junction of:",
+    "options": [
+      "Crop and gizzard",
+      "Foregut and midgut",
+      "Midgut and hindgut",
+      "Ileum and colon"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "A ring of 6–8 blind tubules called hepatic or gastric caeca is present at the junction of foregut and midgut in cockroach and secretes digestive juice.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Cockroach – Anatomy)"
+  },
+  {
+    "id": "bio-soa-28",
+    "year": 2023,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "In cockroach, Malpighian tubules are present at the junction of midgut and hindgut and help in:",
+    "options": [
+      "Grinding of food particles",
+      "Secretion of digestive enzymes",
+      "Removal of excretory products from haemolymph",
+      "Exchange of respiratory gases"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "At the junction of midgut and hindgut is present a ring of 100–150 yellow coloured thin filamentous Malpighian tubules, which help in removal of excretory products from haemolymph.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Cockroach – Excretory System)"
+  },
+  {
+    "id": "bio-soa-29",
+    "year": 2022,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "Which structure is present in male cockroaches ONLY and absent in female cockroaches?",
+    "options": [
+      "Jointed filamentous anal cerci on the 10th segment",
+      "Short, thread-like anal styles on the 9th sternum",
+      "Compound eyes with hexagonal ommatidia",
+      "10 pairs of spiracles"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In cockroach, males bear a pair of short, thread-like anal styles which are absent in females. In both sexes, the 10th segment bears a pair of jointed filamentous structures called anal cerci.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Cockroach – Morphology)"
+  },
+  {
+    "id": "bio-soa-30",
+    "year": 2025,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "Which of the following is NOT true regarding the nervous system and sense organs of cockroach?",
+    "options": [
+      "Three ganglia lie in the thorax and six in the abdomen",
+      "If the head of a cockroach is cut off, it will still live for as long as one week",
+      "Each compound eye consists of about 2000 hexagonal ommatidia",
+      "Compound eyes produce mosaic vision with less sensitivity and higher resolution"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "With the help of several ommatidia, a cockroach can receive several images of an object. This kind of vision is known as mosaic vision with MORE sensitivity but LESS resolution, being common during night (nocturnal vision).",
+    "ncertRef": "Class 11 Biology · Ch 7 (Cockroach – Nervous System)"
+  },
+  {
+    "id": "bio-soa-31",
+    "year": 2020,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "In male cockroaches, a characteristic mushroom-shaped gland functioning as an accessory reproductive gland is present in the:",
+    "options": [
+      "4th–5th abdominal segments",
+      "6th–7th abdominal segments",
+      "2nd–6th abdominal segments",
+      "9th–10th abdominal segments"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In male cockroaches, a characteristic mushroom-shaped gland is present in the 6th–7th abdominal segments which functions as an accessory reproductive gland. (Ovaries in females lie in the 2nd–6th abdominal segments.)",
+    "ncertRef": "Class 11 Biology · Ch 7 (Cockroach – Reproductive System)"
+  },
+  {
+    "id": "bio-soa-32",
+    "year": 2024,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "In Periplaneta americana, the development is paurometabolous, meaning:",
+    "options": [
+      "Direct development without any larval stage",
+      "Development through a nymphal stage where the nymph moults about 13 times to reach adult form",
+      "Complete metamorphosis involving egg, caterpillar, pupa and adult",
+      "Development inside the ootheca directly into winged adults"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The development of P. americana is paurometabolous, meaning there is development through nymphal stage. The nymphs look very much like adults and grow by moulting about 13 times to reach the adult form.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Cockroach – Reproductive System)"
+  },
+  {
+    "id": "bio-soa-33",
+    "year": 2021,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "How can a male frog be externally distinguished from a female frog?",
+    "options": [
+      "Presence of tympanum and nictitating membrane",
+      "Presence of sound-producing vocal sacs and a copulatory pad on the first digit of the forelimbs",
+      "Presence of five webbed digits on the forelimbs",
+      "Uniformly olive green ventral skin"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Frogs exhibit sexual dimorphism: male frogs can be distinguished by the presence of sound-producing vocal sacs and also a copulatory pad on the first digit of the forelimbs which are absent in female frogs.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Frog – Morphology)"
+  },
+  {
+    "id": "bio-soa-34",
+    "year": 2023,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "Which of the following statements about the external morphology of frog (Rana tigrina) is INCORRECT?",
+    "options": [
+      "The skin is smooth and slippery due to the presence of mucus",
+      "Frogs never drink water but absorb it through the skin",
+      "Forelimbs end in five digits while hindlimbs end in four digits",
+      "Neck and tail are absent; the body is divisible into head and trunk"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In frogs, hindlimbs end in five digits and they are larger and muscular than forelimbs that end in four digits. Feet have webbed digits that help in swimming.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Frog – Morphology)"
+  },
+  {
+    "id": "bio-soa-35",
+    "year": 2019,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "The alimentary canal of frog is short because frogs are:",
+    "options": [
+      "Herbivores",
+      "Carnivores",
+      "Omnivores",
+      "Detritivores"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The alimentary canal of frog is short because frogs are carnivores and hence the length of intestine is reduced.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Frog – Digestive System)"
+  },
+  {
+    "id": "bio-soa-36",
+    "year": 2025,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "In frog, food is captured by the:",
+    "options": [
+      "Maxillary teeth",
+      "Bilobed tongue",
+      "Vomerine teeth",
+      "Muscular pharynx"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In frog, food is captured by the bilobed tongue. Digestion takes place by HCl and gastric juices secreted from the walls of the stomach.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Frog – Digestive System)"
+  },
+  {
+    "id": "bio-soa-37",
+    "year": 2022,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "In the heart of a frog, a triangular structure that joins the right atrium and receives blood through the major veins called vena cava is:",
+    "options": [
+      "Conus arteriosus",
+      "Sinus venosus",
+      "Truncus arteriosus",
+      "Auricular appendage"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In frog, a triangular structure called sinus venosus joins the right atrium and receives blood through the major veins called vena cava. The ventricle opens into a sac-like conus arteriosus on the ventral side of the heart.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Frog – Circulatory System)"
+  },
+  {
+    "id": "bio-soa-38",
+    "year": 2020,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "Which special venous connections are present in frog?",
+    "options": [
+      "Hepatic portal system only",
+      "Renal portal system only",
+      "Both hepatic portal system and renal portal system",
+      "Neither hepatic nor renal portal system"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Special venous connections between liver and intestine (hepatic portal system) as well as the kidney and lower parts of the body (renal portal system) are present in frogs.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Frog – Circulatory System)"
+  },
+  {
+    "id": "bio-soa-39",
+    "year": 2024,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "With respect to nitrogenous waste excretion, adult frogs are:",
+    "options": [
+      "Ammonotelic",
+      "Ureotelic",
+      "Uricotelic",
+      "Aminotelic"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The frog excretes urea and thus is a ureotelic animal. Excretory wastes are carried by blood into the kidney where it is separated and excreted.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Frog – Excretory System)"
+  },
+  {
+    "id": "bio-soa-40",
+    "year": 2021,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "How many pairs of cranial nerves arise from the brain of a frog?",
+    "options": [
+      "8 pairs",
+      "10 pairs",
+      "12 pairs",
+      "14 pairs"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In frog, ten pairs of cranial nerves arise from the brain. The brain is enclosed in a bony structure called brain box (cranium).",
+    "ncertRef": "Class 11 Biology · Ch 7 (Frog – Nervous System)"
+  },
+  {
+    "id": "bio-soa-41",
+    "year": 2023,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "In frogs, the midbrain is characterised by a pair of:",
+    "options": [
+      "Olfactory lobes",
+      "Cerebral hemispheres",
+      "Optic lobes",
+      "Unpaired diencephalon"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In frog, forebrain includes olfactory lobes, paired cerebral hemispheres and unpaired diencephalon. The midbrain is characterised by a pair of optic lobes. Hindbrain consists of cerebellum and medulla oblongata.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Frog – Nervous System)"
+  },
+  {
+    "id": "bio-soa-42",
+    "year": 2019,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "In male frogs, the testes are found adhered to the upper part of kidneys by a double fold of peritoneum called:",
+    "options": [
+      "Mesovarium",
+      "Mesorchium",
+      "Bidder's canal",
+      "Cloacal aperture"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Male reproductive organs consist of a pair of yellowish ovoid testes, which are found adhered to the upper part of kidneys by a double fold of peritoneum called mesorchium.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Frog – Reproductive System)"
+  },
+  {
+    "id": "bio-soa-43",
+    "year": 2025,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "Which of the following is true regarding the female reproductive system of frog?",
+    "options": [
+      "Ovaries have a direct functional connection with kidneys",
+      "A mature female can lay 2500 to 3000 ova at a time",
+      "Fertilisation is internal and takes place in oviducts",
+      "Oviducts open directly into the urinary bladder"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In female frogs, ovaries are situated near kidneys and there is no functional connection with kidneys. A mature female can lay 2500 to 3000 ova at a time, and fertilisation is external in water.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Frog – Reproductive System)"
+  },
+  {
+    "id": "bio-soa-44",
+    "year": 2022,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "Which of the following is NOT a sense organ present in frogs?",
+    "options": [
+      "Sensory papillae for touch",
+      "Taste buds for taste",
+      "Nasal epithelium for smell",
+      "External pinna for hearing"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Frog has organs of touch (sensory papillae), taste (taste buds), smell (nasal epithelium), vision (eyes) and hearing (tympanum with internal ears). External ear (pinna) is absent in frogs; only tympanum can be seen externally.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Frog – Sensory Organs)"
+  },
+  {
+    "id": "bio-soa-45",
+    "year": 2020,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "In frogs, the lungs are:",
+    "options": [
+      "A pair of elongated, pink coloured sac-like structures present in the upper part of the trunk (thorax)",
+      "Thick-walled cartilaginous chambers located in the abdomen",
+      "Used for respiration only during aquatic life",
+      "Absent in adult frogs; cutaneous respiration is the sole mode"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "On land, the buccal cavity, skin and lungs act as the respiratory organs in frogs. The lungs are a pair of elongated, pink coloured sac-like structures present in the upper part of the trunk region (thorax).",
+    "ncertRef": "Class 11 Biology · Ch 7 (Frog – Respiratory System)"
+  },
+  {
+    "id": "bio-soa-46",
+    "year": 2024,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "In cockroach, besides Malpighian tubules, excretion is also assisted by:",
+    "options": [
+      "Flame cells, green glands and nephridia",
+      "Fat body, nephrocytes and urecose glands",
+      "Hepatic caeca, crop and gizzard",
+      "Collaterial glands and phallic glands"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In cockroach, Malpighian tubules convert nitrogenous waste products into uric acid which is excreted out through the hindgut (uricotelic). In addition, the fat body, nephrocytes and urecose glands also help in excretion.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Cockroach – Excretory System)"
+  },
+  {
+    "id": "bio-soa-47",
+    "year": 2021,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "In cockroach, the gizzard (proventriculus) helps in grinding the food particles with the help of:",
+    "options": [
+      "Eight blind hepatic caeca",
+      "Six highly chitinous plates called teeth",
+      "Four pairs of mandibles",
+      "100–150 Malpighian tubules"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In cockroach, the crop is followed by gizzard or proventriculus, which has an outer layer of thick circular muscles and thick inner cuticle forming six highly chitinous plates called teeth to help in grinding food particles.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Cockroach – Anatomy)"
+  },
+  {
+    "id": "bio-soa-48",
+    "year": 2023,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "Which statement is correct regarding the respiratory system of Periplaneta americana?",
+    "options": [
+      "It consists of a network of trachea that open through 10 pairs of spiracles on the lateral side of the body",
+      "Oxygen is transported to tissues by haemoglobin dissolved in haemolymph",
+      "Opening of spiracles is unregulated and remains permanently open",
+      "Exchange of gases takes place at the tracheoles by active transport"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "The respiratory system of cockroach consists of a network of trachea that open through 10 pairs of small holes called spiracles present on the lateral side of the body. Opening of the spiracles is regulated by sphincters, and exchange of gases takes place at the tracheoles by diffusion.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Cockroach – Respiratory System)"
+  },
+  {
+    "id": "bio-soa-49",
+    "year": 2019,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "Which of the following is a correct match of epithelial tissue type and its location?",
+    "options": [
+      "Columnar epithelium — Lining of stomach and intestine",
+      "Squamous epithelium — Inner lining of ducts of salivary glands",
+      "Compound epithelium — Tubular parts of nephrons",
+      "Cuboidal epithelium — Walls of blood vessels"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Columnar epithelium is composed of a single layer of tall and slender cells with nuclei located at the base, and is found in the lining of stomach and intestine where it helps in secretion and absorption.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Epithelial Tissue)"
+  },
+  {
+    "id": "bio-soa-50",
+    "year": 2025,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "In female cockroaches, each ovary is formed of a group of:",
+    "options": [
+      "Two ovarioles",
+      "Four ovarioles",
+      "Eight ovarioles",
+      "Sixteen ovarioles"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "The female reproductive system of cockroach consists of two large ovaries lying laterally in the 2nd–6th abdominal segments. Each ovary is formed of a group of eight ovarian tubules or ovarioles, containing a chain of developing ova.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Cockroach – Reproductive System)"
   }
 ]

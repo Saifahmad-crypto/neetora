@@ -138,5 +138,645 @@
     "correctIndex": 1,
     "ncertExplanation": "Some cyanobacteria like Nostoc and Anabaena can fix atmospheric nitrogen in specialised cells called heterocysts.",
     "ncertRef": "Class 11 Biology · Ch 2 (Eubacteria)"
+  },
+  {
+    "id": "bio-bc-11",
+    "year": 2019,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "Who was the earliest to attempt a more scientific basis for classification using simple morphological characters to classify plants into trees, shrubs and herbs?",
+    "options": [
+      "Carolus Linnaeus",
+      "Aristotle",
+      "R.H. Whittaker",
+      "Theophrastus"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Aristotle was the earliest to attempt a more scientific basis for classification; he classified plants into trees, shrubs and herbs, and divided animals into two groups (with and without red blood).",
+    "ncertRef": "Class 11 Biology · Ch 2 (Introduction)"
+  },
+  {
+    "id": "bio-bc-12",
+    "year": 2020,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "In the Five Kingdom classification, Chlamydomonas and Chlorella (earlier placed in Algae within Plants) were brought together with Paramoecium and Amoeba into Kingdom:",
+    "options": [
+      "Monera",
+      "Fungi",
+      "Protista",
+      "Plantae"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Five Kingdom classification put together organisms like Chlamydomonas and Chlorella (which have cell walls) with Paramoecium and Amoeba (which lack cell walls) in Kingdom Protista because all are unicellular eukaryotes.",
+    "ncertRef": "Class 11 Biology · Ch 2 (Five Kingdom Classification)"
+  },
+  {
+    "id": "bio-bc-13",
+    "year": 2021,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "Earlier classification systems grouped Fungi and Green Plants together under 'Plants' because both possessed a cell wall, overlooking the fact that:",
+    "options": [
+      "Fungi have chitin in their cell walls while green plants have a cellulosic cell wall",
+      "Fungi have peptidoglycan in their cell walls while green plants have silica",
+      "Green plants lack a cell wall whereas fungi have a cellulose wall",
+      "Fungi are prokaryotic whereas green plants are eukaryotic"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "The fungi had chitin in their walls while the green plants had a cellulosic cell wall; when such characteristics were considered, fungi were placed in a separate kingdom — Kingdom Fungi.",
+    "ncertRef": "Class 11 Biology · Ch 2 (Introduction)"
+  },
+  {
+    "id": "bio-bc-14",
+    "year": 2022,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "Which group of organisms shows the most extensive metabolic diversity despite having a very simple cellular structure?",
+    "options": [
+      "Fungi",
+      "Protists",
+      "Animalia",
+      "Bacteria"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Though bacterial structure is very simple, they are very complex in behaviour; compared to many other organisms, bacteria as a group show the most extensive metabolic diversity.",
+    "ncertRef": "Class 11 Biology · Ch 2 (Kingdom Monera)"
+  },
+  {
+    "id": "bio-bc-15",
+    "year": 2023,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "Bacteria are grouped under four categories based on their shape. Comma-shaped bacteria are known as:",
+    "options": [
+      "Coccus",
+      "Vibrium",
+      "Bacillus",
+      "Spirillum"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Bacteria are grouped into four categories based on shape: spherical Coccus, rod-shaped Bacillus, comma-shaped Vibrium and spiral Spirillum.",
+    "ncertRef": "Class 11 Biology · Ch 2 (Kingdom Monera)"
+  },
+  {
+    "id": "bio-bc-16",
+    "year": 2024,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "Archaebacteria are able to survive in extreme habitats such as hot springs and extreme salty areas because they differ from other bacteria in having a different:",
+    "options": [
+      "Nuclear membrane composition",
+      "Mitochondrial cristae",
+      "Cell wall structure",
+      "Golgi apparatus"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Archaebacteria differ from other bacteria in having a different cell wall structure and this feature is responsible for their survival in extreme conditions.",
+    "ncertRef": "Class 11 Biology · Ch 2 (Archaebacteria)"
+  },
+  {
+    "id": "bio-bc-17",
+    "year": 2025,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "Which of the following correctly matches the three groups of archaebacteria with their typical habitats?",
+    "options": [
+      "Halophiles – extreme salty areas; Thermoacidophiles – hot springs; Methanogens – marshy areas",
+      "Halophiles – hot springs; Thermoacidophiles – marshy areas; Methanogens – extreme salty areas",
+      "Halophiles – marshy areas; Thermoacidophiles – extreme salty areas; Methanogens – hot springs",
+      "Halophiles – fresh water; Thermoacidophiles – Arctic ice; Methanogens – ocean floor only"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Archaebacteria live in harsh habitats such as extreme salty areas (halophiles), hot springs (thermoacidophiles) and marshy areas (methanogens).",
+    "ncertRef": "Class 11 Biology · Ch 2 (Archaebacteria)"
+  },
+  {
+    "id": "bio-bc-18",
+    "year": 2019,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "Cyanobacteria (blue-green algae) are photosynthetic autotrophs because they possess which pigment similar to green plants?",
+    "options": [
+      "Bacteriochlorophyll only",
+      "Chlorophyll a",
+      "Phycobilin only without chlorophyll",
+      "Chlorophyll c"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The cyanobacteria (also referred to as blue-green algae) have chlorophyll a similar to green plants and are photosynthetic autotrophs.",
+    "ncertRef": "Class 11 Biology · Ch 2 (Eubacteria)"
+  },
+  {
+    "id": "bio-bc-19",
+    "year": 2020,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "Chemosynthetic autotrophic bacteria produce ATP by:",
+    "options": [
+      "Using solar energy through chlorophyll a",
+      "Fermenting dead organic matter anaerobically",
+      "Engulfing smaller protists by phagocytosis",
+      "Oxidising various inorganic substances such as nitrates, nitrites and ammonia"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Chemosynthetic autotrophic bacteria oxidise various inorganic substances such as nitrates, nitrites and ammonia and use the released energy for their ATP production.",
+    "ncertRef": "Class 11 Biology · Ch 2 (Eubacteria)"
+  },
+  {
+    "id": "bio-bc-20",
+    "year": 2021,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "Which type of bacteria plays a great role in recycling nutrients like nitrogen, phosphorous, iron and sulphur?",
+    "options": [
+      "Mycoplasmas",
+      "Parasitic heterotrophic bacteria",
+      "Chemosynthetic autotrophic bacteria",
+      "Halophilic archaebacteria"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Chemosynthetic autotrophic bacteria play a great role in recycling nutrients like nitrogen, phosphorous, iron and sulphur.",
+    "ncertRef": "Class 11 Biology · Ch 2 (Eubacteria)"
+  },
+  {
+    "id": "bio-bc-21",
+    "year": 2022,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "Which of the following diseases is NOT caused by bacteria?",
+    "options": [
+      "Potato spindle tuber disease",
+      "Cholera",
+      "Typhoid",
+      "Citrus canker"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Cholera, typhoid, tetanus and citrus canker are well-known diseases caused by different bacteria, whereas potato spindle tuber disease is caused by a viroid.",
+    "ncertRef": "Class 11 Biology · Ch 2 (Eubacteria & Viroids)"
+  },
+  {
+    "id": "bio-bc-22",
+    "year": 2023,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "How do bacteria mainly reproduce, and how do they perform a sort of sexual reproduction?",
+    "options": [
+      "Mainly by budding; sexual reproduction via meiosis and gamete fusion",
+      "Mainly by fission; sexual reproduction by adopting a primitive type of DNA transfer from one bacterium to another",
+      "Mainly by conidia; sexual reproduction via dikaryon formation",
+      "Mainly by fragmentation; sexual reproduction via zoospores"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Bacteria reproduce mainly by fission; sometimes under unfavourable conditions they produce spores, and they also reproduce by a sort of sexual reproduction by adopting a primitive type of DNA transfer from one bacterium to the other.",
+    "ncertRef": "Class 11 Biology · Ch 2 (Eubacteria)"
+  },
+  {
+    "id": "bio-bc-23",
+    "year": 2024,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "In Chrysophytes (which include diatoms and golden algae/desmids), the cell walls:",
+    "options": [
+      "Are completely absent and replaced by a proteinaceous pellicle",
+      "Are made of stiff cellulose plates on the outer surface",
+      "Are composed exclusively of chitin and polysaccharides",
+      "Form two thin overlapping shells that fit together as in a soap box"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "In diatoms (Chrysophytes), the cell walls form two thin overlapping shells, which fit together as in a soap box.",
+    "ncertRef": "Class 11 Biology · Ch 2 (Chrysophytes)"
+  },
+  {
+    "id": "bio-bc-24",
+    "year": 2025,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "Being gritty in nature, diatomaceous earth is commonly used for:",
+    "options": [
+      "Polishing, and filtration of oils and syrups",
+      "Biogas production in anaerobic digesters",
+      "Manufacturing antibiotics and alcoholic beverages",
+      "Nitrogen fixation in leguminous crops"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Accumulation of diatom cell wall deposits over billions of years is referred to as 'diatomaceous earth'; being gritty this soil is used in polishing, filtration of oils and syrups.",
+    "ncertRef": "Class 11 Biology · Ch 2 (Chrysophytes)"
+  },
+  {
+    "id": "bio-bc-25",
+    "year": 2019,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "Which group of protists has stiff cellulose plates on the outer surface of the cell wall and usually possesses two flagella — one longitudinal and the other transverse in a furrow?",
+    "options": [
+      "Chrysophytes",
+      "Euglenoids",
+      "Dinoflagellates",
+      "Slime moulds"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Dinoflagellates have stiff cellulose plates on the outer surface of their cell wall; most have two flagella: one lies longitudinally and the other transversely in a furrow between the wall plates.",
+    "ncertRef": "Class 11 Biology · Ch 2 (Dinoflagellates)"
+  },
+  {
+    "id": "bio-bc-26",
+    "year": 2020,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "Instead of a cell wall, euglenoids possess a protein-rich layer that makes their body flexible. This layer is called:",
+    "options": [
+      "Capsid",
+      "Pellicle",
+      "Silica frustule",
+      "Gelatinous sheath"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Instead of a cell wall, euglenoids have a protein-rich layer called pellicle which makes their body flexible.",
+    "ncertRef": "Class 11 Biology · Ch 2 (Euglenoids)"
+  },
+  {
+    "id": "bio-bc-27",
+    "year": 2021,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "Which statement correctly describes the mode of nutrition in Euglena?",
+    "options": [
+      "They are strictly chemoautotrophic in all conditions",
+      "They are strictly saprophytic decomposers on decaying twigs",
+      "They lack photosynthetic pigments completely",
+      "They are photosynthetic in sunlight, and behave as heterotrophs by predating on smaller organisms when deprived of sunlight"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Though euglenoids are photosynthetic in the presence of sunlight, when deprived of sunlight they behave like heterotrophs by predating on other smaller organisms.",
+    "ncertRef": "Class 11 Biology · Ch 2 (Euglenoids)"
+  },
+  {
+    "id": "bio-bc-28",
+    "year": 2022,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "Under suitable conditions, saprophytic protists called slime moulds form an aggregation that may grow and spread over several feet, known as:",
+    "options": [
+      "Plasmodium",
+      "Mycelium",
+      "Protonema",
+      "Coenobium"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Under suitable conditions, slime moulds form an aggregation called plasmodium which may grow and spread over several feet.",
+    "ncertRef": "Class 11 Biology · Ch 2 (Slime Moulds)"
+  },
+  {
+    "id": "bio-bc-29",
+    "year": 2023,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "Which of the following is true about the spores formed by slime moulds during unfavourable conditions?",
+    "options": [
+      "They lack cell walls and perish quickly in dry air",
+      "They are motile zoospores dispersed exclusively by water currents",
+      "They possess true walls, are extremely resistant and are dispersed by air currents",
+      "They are produced inside asci in ascocarps"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "During unfavourable conditions, the plasmodium differentiates and forms fruiting bodies bearing spores at their tips; the spores possess true walls, are extremely resistant, survive for many years and are dispersed by air currents.",
+    "ncertRef": "Class 11 Biology · Ch 2 (Slime Moulds)"
+  },
+  {
+    "id": "bio-bc-30",
+    "year": 2024,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "Which group of protozoans includes marine forms with silica shells on their surface and parasitic forms such as Entamoeba?",
+    "options": [
+      "Flagellated protozoans",
+      "Amoeboid protozoans",
+      "Ciliated protozoans",
+      "Sporozoans"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Amoeboid protozoans move and capture prey using pseudopodia; marine forms have silica shells on their surface, and some such as Entamoeba are parasites.",
+    "ncertRef": "Class 11 Biology · Ch 2 (Protozoans)"
+  },
+  {
+    "id": "bio-bc-31",
+    "year": 2025,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "Sleeping sickness is caused by which flagellated protozoan?",
+    "options": [
+      "Plasmodium",
+      "Entamoeba",
+      "Paramoecium",
+      "Trypanosoma"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Flagellated protozoans are either free-living or parasitic; the parasitic forms cause diseases such as sleeping sickness (Example: Trypanosoma).",
+    "ncertRef": "Class 11 Biology · Ch 2 (Protozoans)"
+  },
+  {
+    "id": "bio-bc-32",
+    "year": 2019,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "In ciliated protozoans like Paramoecium, the coordinated movement of rows of cilia steers water laden with food into a cavity opening to the outside of the cell surface called:",
+    "options": [
+      "Gullet",
+      "Pseudopodium",
+      "Heterocyst",
+      "Ascus"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Ciliated protozoans have a cavity (gullet) that opens to the outside of the cell surface; coordinated movement of rows of cilia causes water laden with food to be steered into the gullet.",
+    "ncertRef": "Class 11 Biology · Ch 2 (Protozoans)"
+  },
+  {
+    "id": "bio-bc-33",
+    "year": 2020,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "Which group of protozoans includes diverse organisms that have an infectious spore-like stage in their life cycle, such as the malarial parasite Plasmodium?",
+    "options": [
+      "Amoeboid protozoans",
+      "Ciliated protozoans",
+      "Sporozoans",
+      "Flagellated protozoans"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Sporozoans include diverse organisms that have an infectious spore-like stage in their life cycle; the most notorious is Plasmodium (malarial parasite).",
+    "ncertRef": "Class 11 Biology · Ch 2 (Protozoans)"
+  },
+  {
+    "id": "bio-bc-34",
+    "year": 2021,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "White spots seen on mustard leaves are caused by which parasitic fungus belonging to Phycomycetes?",
+    "options": [
+      "Puccinia",
+      "Albugo",
+      "Ustilago",
+      "Penicillium"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "White spots seen on mustard leaves are due to a parasitic fungus, Albugo (a member of Phycomycetes).",
+    "ncertRef": "Class 11 Biology · Ch 2 (Kingdom Fungi & Phycomycetes)"
+  },
+  {
+    "id": "bio-bc-35",
+    "year": 2022,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "Fungal hyphae that are continuous tubes filled with multinucleated cytoplasm without cross walls are called:",
+    "options": [
+      "Septate hyphae",
+      "Dikaryotic hyphae",
+      "Conidiophores",
+      "Coenocytic hyphae"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Some fungal hyphae are continuous tubes filled with multinucleated cytoplasm — these are called coenocytic hyphae (characteristic of Phycomycetes).",
+    "ncertRef": "Class 11 Biology · Ch 2 (Kingdom Fungi)"
+  },
+  {
+    "id": "bio-bc-36",
+    "year": 2023,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "Which of the following represents the correct sequence of the three steps in the sexual cycle of fungi?",
+    "options": [
+      "Plasmogamy → Karyogamy → Meiosis in zygote",
+      "Karyogamy → Plasmogamy → Meiosis in zygote",
+      "Meiosis → Plasmogamy → Karyogamy",
+      "Plasmogamy → Meiosis → Karyogamy"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "The sexual cycle in fungi involves three steps: (i) Plasmogamy (fusion of protoplasms), (ii) Karyogamy (fusion of two nuclei), and (iii) Meiosis in zygote resulting in haploid spores.",
+    "ncertRef": "Class 11 Biology · Ch 2 (Kingdom Fungi)"
+  },
+  {
+    "id": "bio-bc-37",
+    "year": 2024,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "In Phycomycetes (e.g., Mucor, Rhizopus, Albugo), asexual reproduction takes place by:",
+    "options": [
+      "Conidia produced exogenously on conidiophores",
+      "Basidiospores produced exogenously on basidia",
+      "Zoospores (motile) or aplanospores (non-motile), produced endogenously in sporangium",
+      "Ascospores produced endogenously in asci"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In Phycomycetes, asexual reproduction takes place by zoospores (motile) or by aplanospores (non-motile); these spores are endogenously produced in sporangium.",
+    "ncertRef": "Class 11 Biology · Ch 2 (Phycomycetes)"
+  },
+  {
+    "id": "bio-bc-38",
+    "year": 2025,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "In Ascomycetes, asexual spores are ______ produced ______ on conidiophores, whereas sexual spores are ______ produced ______ in sac-like asci.",
+    "options": [
+      "zoospores, endogenously; basidiospores, exogenously",
+      "conidia, exogenously; ascospores, endogenously",
+      "aplanospores, endogenously; conidia, exogenously",
+      "basidiospores, exogenously; ascospores, endogenously"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In Ascomycetes (sac-fungi), asexual spores are conidia produced exogenously on conidiophores, while sexual spores are called ascospores produced endogenously in sac-like asci.",
+    "ncertRef": "Class 11 Biology · Ch 2 (Ascomycetes)"
+  },
+  {
+    "id": "bio-bc-39",
+    "year": 2019,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "Which ascomycete fungus is used extensively in biochemical and genetic work?",
+    "options": [
+      "Claviceps",
+      "Aspergillus",
+      "Agaricus",
+      "Neurospora"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Neurospora (an ascomycete) is used extensively in biochemical and genetic work.",
+    "ncertRef": "Class 11 Biology · Ch 2 (Ascomycetes)"
+  },
+  {
+    "id": "bio-bc-40",
+    "year": 2020,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "Morels and truffles are edible fungi considered delicacies. They belong to which fungal class?",
+    "options": [
+      "Ascomycetes",
+      "Phycomycetes",
+      "Basidiomycetes",
+      "Deuteromycetes"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Many members of Ascomycetes like morels and truffles are edible and are considered delicacies.",
+    "ncertRef": "Class 11 Biology · Ch 2 (Ascomycetes)"
+  },
+  {
+    "id": "bio-bc-41",
+    "year": 2021,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "In Basidiomycetes, karyogamy and meiosis take place in the basidium to produce:",
+    "options": [
+      "Eight ascospores endogenously",
+      "Two zoospores endogenously",
+      "Four basidiospores exogenously on the basidium",
+      "Numerous conidia exogenously"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In Basidiomycetes, karyogamy and meiosis take place in the basidium producing four basidiospores; the basidiospores are exogenously produced on the basidium.",
+    "ncertRef": "Class 11 Biology · Ch 2 (Basidiomycetes)"
+  },
+  {
+    "id": "bio-bc-42",
+    "year": 2022,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "Which of the following is a Basidiomycete fungus known for causing wheat rust?",
+    "options": [
+      "Ustilago",
+      "Puccinia",
+      "Rhizopus",
+      "Colletotrichum"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Puccinia (rust fungus) causes wheat rust and belongs to Basidiomycetes, along with Agaricus (mushroom) and Ustilago (smut).",
+    "ncertRef": "Class 11 Biology · Ch 2 (Basidiomycetes)"
+  },
+  {
+    "id": "bio-bc-43",
+    "year": 2023,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "Alternaria, Colletotrichum and Trichoderma reproduce only by asexual spores known as conidia and are major decomposers of litter helping in mineral cycling. They belong to:",
+    "options": [
+      "Phycomycetes",
+      "Ascomycetes",
+      "Basidiomycetes",
+      "Deuteromycetes"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Alternaria, Colletotrichum and Trichoderma are examples of Deuteromycetes, which reproduce only by conidia and largely act as decomposers of litter helping in mineral cycling.",
+    "ncertRef": "Class 11 Biology · Ch 2 (Deuteromycetes)"
+  },
+  {
+    "id": "bio-bc-44",
+    "year": 2024,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "In Kingdom Plantae, Bladderwort and Venus fly trap are examples of ______ plants, whereas Cuscuta is a ______ plant.",
+    "options": [
+      "insectivorous; parasitic",
+      "parasitic; insectivorous",
+      "saprophytic; symbiotic",
+      "chemosynthetic; holozoic"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "A few members of Kingdom Plantae are partially heterotrophic such as the insectivorous plants (Bladderwort and Venus fly trap) or parasites (Cuscuta).",
+    "ncertRef": "Class 11 Biology · Ch 2 (Kingdom Plantae)"
+  },
+  {
+    "id": "bio-bc-45",
+    "year": 2025,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "Who demonstrated in 1898 that the extract of infected tobacco plants could cause infection in healthy plants and named the fluid 'Contagium vivum fluidum'?",
+    "options": [
+      "Dmitri Ivanowsky",
+      "W.M. Stanley",
+      "M.W. Beijerinck",
+      "T.O. Diener"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "M.W. Beijerinck (1898) demonstrated that the extract of the infected plants of tobacco could cause infection in healthy plants and named the new pathogen 'virus' and called the fluid Contagium vivum fluidum (infectious living fluid).",
+    "ncertRef": "Class 11 Biology · Ch 2 (Viruses)"
+  },
+  {
+    "id": "bio-bc-46",
+    "year": 2019,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "Who showed in 1935 that viruses could be crystallised and that crystals consist largely of proteins?",
+    "options": [
+      "M.W. Beijerinck",
+      "W.M. Stanley",
+      "Dmitri Ivanowsky",
+      "Louis Pasteur"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "W.M. Stanley (1935) showed that viruses could be crystallised and crystals consist largely of proteins.",
+    "ncertRef": "Class 11 Biology · Ch 2 (Viruses)"
+  },
+  {
+    "id": "bio-bc-47",
+    "year": 2020,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "Which statement accurately describes the genetic material of viruses?",
+    "options": [
+      "All viruses contain both DNA and RNA together",
+      "Plant-infecting viruses usually contain double-stranded DNA",
+      "Bacteriophages usually contain single-stranded RNA",
+      "Plant-infecting viruses generally have single-stranded RNA, while bacteriophages are usually double-stranded DNA viruses"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "No virus contains both RNA and DNA. In general, viruses that infect plants have single-stranded RNA, animal viruses have ssRNA, dsRNA or dsDNA, and bacteriophages are usually double-stranded DNA viruses.",
+    "ncertRef": "Class 11 Biology · Ch 2 (Viruses)"
+  },
+  {
+    "id": "bio-bc-48",
+    "year": 2021,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "The protein coat of a virus is called ______, which is made of small subunits called ______ arranged in helical or polyhedral geometric forms.",
+    "options": [
+      "capsid; capsomeres",
+      "pellicle; frustules",
+      "capsomere; capsids",
+      "plasmodium; hyphae"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "The protein coat called capsid made of small subunits called capsomeres protects the nucleic acid; these capsomeres are arranged in helical or polyhedral geometric forms.",
+    "ncertRef": "Class 11 Biology · Ch 2 (Viruses)"
+  },
+  {
+    "id": "bio-bc-49",
+    "year": 2022,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "Bovine spongiform encephalopathy (BSE) in cattle and Cr–Jacob disease (CJD) in humans are notable neurological diseases caused by:",
+    "options": [
+      "Viroids",
+      "Bacteriophages",
+      "Prions",
+      "Mycoplasmas"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "The most notable diseases caused by prions are bovine spongiform encephalopathy (BSE), commonly called mad cow disease in cattle, and its analogous variant Cr–Jacob disease (CJD) in humans.",
+    "ncertRef": "Class 11 Biology · Ch 2 (Prions)"
+  },
+  {
+    "id": "bio-bc-50",
+    "year": 2023,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "In lichens, the algal and fungal partners are respectively known as ______ and ______, and lichens act as very good indicators of:",
+    "options": [
+      "mycobiont; phycobiont; soil salinity",
+      "phycobiont; mycobiont; pollution",
+      "saprophyte; parasite; water pH",
+      "heterocyst; akinete; ozone depletion"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Lichens are symbiotic associations between algae (phycobiont, autotrophic) and fungi (mycobiont, heterotrophic); lichens are very good pollution indicators as they do not grow in polluted areas.",
+    "ncertRef": "Class 11 Biology · Ch 2 (Lichens)"
   }
 ]

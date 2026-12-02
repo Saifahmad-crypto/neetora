@@ -128,5 +128,645 @@
     "correctIndex": 2,
     "ncertExplanation": "A flower is asymmetric (irregular) if it cannot be divided into two similar halves by any vertical plane passing through the centre, as in Canna.",
     "ncertRef": "Class 11 Biology · Ch 5 (The Flower)"
+  },
+  {
+    "id": "bio-mfp-11",
+    "year": 2020,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "In monocotyledonous plants like wheat, the primary root is short-lived and is replaced by a large number of roots originating from the base of the stem. This root system is called:",
+    "options": [
+      "Tap root system",
+      "Fibrous root system",
+      "Adventitious root system",
+      "Pneumatophore system"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In monocotyledonous plants such as wheat, the primary root is short lived and is replaced by a large number of roots originating from the base of the stem, constituting the fibrous root system.",
+    "ncertRef": "Class 11 Biology · Ch 5 (The Root)"
+  },
+  {
+    "id": "bio-mfp-12",
+    "year": 2022,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "Roots arising from parts of the plant other than the radicle, as seen in grass, Monstera, and the banyan tree, are termed:",
+    "options": [
+      "Primary roots",
+      "Fibrous roots",
+      "Adventitious roots",
+      "Tap roots"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In some plants like grass, Monstera and the banyan tree, roots arise from parts of the plant other than the radicle and are called adventitious roots.",
+    "ncertRef": "Class 11 Biology · Ch 5 (The Root)"
+  },
+  {
+    "id": "bio-mfp-13",
+    "year": 2021,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "Which of the following correctly describes the cells of the region of meristematic activity in a root?",
+    "options": [
+      "Large, elongated cells with thick lignified walls",
+      "Very small, thin-walled cells with dense protoplasm that divide repeatedly",
+      "Differentiated epidermal cells bearing root hairs",
+      "Dead, suberised cells forming the protective root cap"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "A few millimetres above the root cap is the region of meristematic activity; its cells are very small, thin-walled, with dense protoplasm and divide repeatedly.",
+    "ncertRef": "Class 11 Biology · Ch 5 (Regions of the Root)"
+  },
+  {
+    "id": "bio-mfp-14",
+    "year": 2023,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "Supporting roots coming out of the lower nodes of the stem in maize and sugarcane are called:",
+    "options": [
+      "Prop roots",
+      "Stilt roots",
+      "Pneumatophores",
+      "Haustorial roots"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The stems of maize and sugarcane have supporting roots coming out of the lower nodes of the stem, which are called stilt roots (whereas hanging supporting structures in banyan are prop roots).",
+    "ncertRef": "Class 11 Biology · Ch 5 (Modifications of Root)"
+  },
+  {
+    "id": "bio-mfp-15",
+    "year": 2019,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "In Rhizophora growing in swampy areas, many roots come out of the ground and grow vertically upwards. These modified roots are called:",
+    "options": [
+      "Prop roots",
+      "Stilt roots",
+      "Pneumatophores",
+      "Assimilatory roots"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In plants such as Rhizophora growing in swampy areas, many roots come out of the ground and grow vertically upwards; called pneumatophores, they help to get oxygen for respiration.",
+    "ncertRef": "Class 11 Biology · Ch 5 (Modifications of Root)"
+  },
+  {
+    "id": "bio-mfp-16",
+    "year": 2024,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "Which pair correctly represents food-storing modified tap root and food-storing modified adventitious root respectively?",
+    "options": [
+      "Sweet potato and carrot",
+      "Turnip and sweet potato",
+      "Potato and ginger",
+      "Carrot and turnip"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Tap roots of carrot and turnip, and adventitious roots of sweet potato, get swollen and store food (potato and ginger are underground modified stems).",
+    "ncertRef": "Class 11 Biology · Ch 5 (Modifications of Root)"
+  },
+  {
+    "id": "bio-mfp-17",
+    "year": 2020,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "Underground stems of potato, ginger, turmeric, zaminkand, and Colocasia are modified to store food and also act as:",
+    "options": [
+      "Organs of perennation to tide over unfavourable conditions",
+      "Organs for gaseous exchange in waterlogged soils",
+      "Structures for climbing onto support",
+      "Protective spines against herbivores"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Underground stems of potato, ginger, turmeric, zaminkand and Colocasia are modified to store food and also act as organs of perennation to tide over conditions unfavourable for growth.",
+    "ncertRef": "Class 11 Biology · Ch 5 (Modifications of Stem)"
+  },
+  {
+    "id": "bio-mfp-18",
+    "year": 2022,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "Stem tendrils, which develop from axillary buds and help plants to climb, are found in:",
+    "options": [
+      "Citrus and Bougainvillea",
+      "Gourds (cucumber, pumpkins, watermelon) and grapevines",
+      "Opuntia and Euphorbia",
+      "Pistia and Eichhornia"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Stem tendrils develop from axillary buds as slender, spirally coiled structures that help plants to climb, as in gourds (cucumber, pumpkins, watermelon) and grapevines.",
+    "ncertRef": "Class 11 Biology · Ch 5 (Modifications of Stem)"
+  },
+  {
+    "id": "bio-mfp-19",
+    "year": 2021,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "Axillary buds of stems modified into woody, straight, and pointed thorns to protect plants from browsing animals are found in:",
+    "options": [
+      "Pea and grapevine",
+      "Citrus and Bougainvillea",
+      "Opuntia and Acacia",
+      "Jasmine and mint"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Axillary buds of stems may get modified into woody, straight and pointed thorns found in many plants such as Citrus and Bougainvillea; they protect plants from browsing animals.",
+    "ncertRef": "Class 11 Biology · Ch 5 (Modifications of Stem)"
+  },
+  {
+    "id": "bio-mfp-20",
+    "year": 2025,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "In arid regions, which pair of plants modifies its stem into flattened and fleshy cylindrical photosynthetic structures respectively?",
+    "options": [
+      "Euphorbia and Opuntia",
+      "Opuntia and Euphorbia",
+      "Colocasia and zaminkand",
+      "Asparagus and Ruscus"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Some plants of arid regions modify their stems into flattened (Opuntia) or fleshy cylindrical (Euphorbia) structures containing chlorophyll to carry out photosynthesis.",
+    "ncertRef": "Class 11 Biology · Ch 5 (Modifications of Stem)"
+  },
+  {
+    "id": "bio-mfp-21",
+    "year": 2023,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "A lateral branch with short internodes and each node bearing a rosette of leaves and a tuft of roots, found in aquatic plants like Pistia and Eichhornia, is known as:",
+    "options": [
+      "Stolon",
+      "Sucker",
+      "Offset",
+      "Runner"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In aquatic plants like Pistia and Eichhornia, an offset is a lateral branch with short internodes and each node bearing a rosette of leaves and a tuft of roots.",
+    "ncertRef": "Class 11 Biology · Ch 5 (Modifications of Stem)"
+  },
+  {
+    "id": "bio-mfp-22",
+    "year": 2019,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "In banana, pineapple, and Chrysanthemum, the lateral branches originate from the basal and underground portion of the main stem, grow horizontally beneath the soil, and come out obliquely upward giving rise to leafy shoots. These are called:",
+    "options": [
+      "Offsets",
+      "Stolons",
+      "Suckers",
+      "Phylloclades"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In banana, pineapple and Chrysanthemum, lateral branches called suckers originate from the basal underground portion of the main stem, grow horizontally beneath the soil and then come out obliquely upward to form leafy shoots.",
+    "ncertRef": "Class 11 Biology · Ch 5 (Modifications of Stem)"
+  },
+  {
+    "id": "bio-mfp-23",
+    "year": 2024,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "In some leguminous plants, the swollen leaf base is known as:",
+    "options": [
+      "Stipule",
+      "Pulvinus",
+      "Rachis",
+      "Petiole"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In some leguminous plants the leaf base may become swollen, which is called the pulvinus (whereas in monocotyledons, the leaf base expands into a sheath covering the stem partially or wholly).",
+    "ncertRef": "Class 11 Biology · Ch 5 (The Leaf)"
+  },
+  {
+    "id": "bio-mfp-24",
+    "year": 2021,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "Compare pinnately and palmately compound leaves. Which of the following statements is correct?",
+    "options": [
+      "In silk cotton, leaflets are present on a common axis called rachis",
+      "In neem, leaflets are attached at a common point at the tip of the petiole",
+      "In neem, leaflets are present on a common axis (rachis), while in silk cotton they are attached at the tip of the petiole",
+      "Both neem and silk cotton bear axillary buds in the axil of every leaflet"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In a pinnately compound leaf (e.g., neem), a number of leaflets are present on a common axis, the rachis. In palmately compound leaves (e.g., silk cotton), the leaflets are attached at a common point, i.e., at the tip of petiole. An axillary bud is present in the axil of the petiole of both simple and compound leaves, but not in the axil of leaflets.",
+    "ncertRef": "Class 11 Biology · Ch 5 (Types of Leaves)"
+  },
+  {
+    "id": "bio-mfp-25",
+    "year": 2022,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "Alternate phyllotaxy, where a single leaf arises at each node in an alternate manner, is observed in:",
+    "options": [
+      "Calotropis and guava",
+      "China rose, mustard and sunflower",
+      "Alstonia and Nerium",
+      "Guava and Alstonia"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In alternate type of phyllotaxy, a single leaf arises at each node in alternate manner, as in china rose, mustard and sun flower plants.",
+    "ncertRef": "Class 11 Biology · Ch 5 (Phyllotaxy)"
+  },
+  {
+    "id": "bio-mfp-26",
+    "year": 2020,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "In Australian Acacia, the leaves are small and short-lived, while which part expands, becomes green, and synthesises food?",
+    "options": [
+      "Stipule",
+      "Petiole",
+      "Rachis",
+      "Axillary bud"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In some plants such as Australian acacia, the leaves are small and short-lived, and the petioles in these plants expand, become green and synthesise food.",
+    "ncertRef": "Class 11 Biology · Ch 5 (Modifications of Leaves)"
+  },
+  {
+    "id": "bio-mfp-27",
+    "year": 2023,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "Which of the following pairs correctly matches leaf modifications with their examples?",
+    "options": [
+      "Tendrils for climbing – Peas; Spines for defence – Cacti; Fleshy leaves for food storage – Onion and garlic",
+      "Tendrils for climbing – Cucumber; Spines for defence – Bougainvillea; Fleshy leaves – Potato",
+      "Tendrils for climbing – Grapevine; Spines for defence – Citrus; Fleshy leaves – Ginger",
+      "Tendrils for climbing – Peas; Spines for defence – Opuntia stem; Fleshy leaves – Sweet potato"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Leaves are converted into tendrils for climbing as in peas, into spines for defence as in cacti, and fleshy leaves of onion and garlic store food.",
+    "ncertRef": "Class 11 Biology · Ch 5 (Modifications of Leaves)"
+  },
+  {
+    "id": "bio-mfp-28",
+    "year": 2025,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "In cymose inflorescence:",
+    "options": [
+      "The main axis continues to grow indefinitely and flowers are borne acropetally",
+      "The main axis terminates in a flower, hence is limited in growth, and flowers are borne in a basipetal order",
+      "The youngest flowers are at the apex and oldest at the base",
+      "Flowers are sessile and never arise laterally"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In cymose type of inflorescence, the main axis terminates in a flower, hence is limited in growth; the flowers are borne in a basipetal order (unlike racemose, which has indefinite growth and acropetal succession).",
+    "ncertRef": "Class 11 Biology · Ch 5 (The Inflorescence)"
+  },
+  {
+    "id": "bio-mfp-29",
+    "year": 2019,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "In which of the following plants are all flowers zygomorphic (bilaterally symmetrical)?",
+    "options": [
+      "Mustard, datura, chilli",
+      "Pea, gulmohur, bean, Cassia",
+      "Canna, lily, brinjal",
+      "China rose, tomato, datura"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "When a flower can be divided into two similar halves only in one particular vertical plane, it is zygomorphic, e.g., pea, gulmohur, bean, Cassia. Mustard, datura and chilli are actinomorphic.",
+    "ncertRef": "Class 11 Biology · Ch 5 (The Flower)"
+  },
+  {
+    "id": "bio-mfp-30",
+    "year": 2024,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "If the gynoecium is situated in the centre and other parts of the flower are located on the rim of the thalamus almost at the same level, the flower is called:",
+    "options": [
+      "Hypogynous with superior ovary",
+      "Perigynous with half inferior ovary",
+      "Epigynous with inferior ovary",
+      "Asymmetric with apocarpous ovary"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "If gynoecium is situated in the centre and other parts of the flower are located on the rim of the thalamus almost at the same level, it is called perigynous. The ovary here is said to be half inferior, as in plum, rose and peach.",
+    "ncertRef": "Class 11 Biology · Ch 5 (The Flower)"
+  },
+  {
+    "id": "bio-mfp-31",
+    "year": 2022,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "Which group of plants possesses hypogynous flowers (superior ovary)?",
+    "options": [
+      "Plum, rose, peach",
+      "Guava, cucumber, sunflower ray florets",
+      "Mustard, china rose, brinjal",
+      "Peach, guava, cucumber"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In a hypogynous flower, the gynoecium occupies the highest position while the other parts are situated below it; the ovary is said to be superior, e.g., mustard, china rose and brinjal.",
+    "ncertRef": "Class 11 Biology · Ch 5 (The Flower)"
+  },
+  {
+    "id": "bio-mfp-32",
+    "year": 2020,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "In some flowers like lily, the calyx and corolla are not distinct and are together termed as:",
+    "options": [
+      "Bract",
+      "Thalamus",
+      "Perianth",
+      "Epicalyx"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In some flowers like lily, the calyx and corolla are not distinct and are termed as perianth (individual units are called tepals).",
+    "ncertRef": "Class 11 Biology · Ch 5 (The Flower)"
+  },
+  {
+    "id": "bio-mfp-33",
+    "year": 2021,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "Valvate aestivation, in which sepals or petals in a whorl just touch one another at the margin without overlapping, is found in:",
+    "options": [
+      "China rose",
+      "Calotropis",
+      "Cassia",
+      "Pea"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "When sepals or petals in a whorl just touch one another at the margin, without overlapping, as in Calotropis, it is said to be valvate.",
+    "ncertRef": "Class 11 Biology · Ch 5 (Aestivation)"
+  },
+  {
+    "id": "bio-mfp-34",
+    "year": 2023,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "Twisted aestivation is characteristic of the corolla in:",
+    "options": [
+      "Calotropis, bean, pea",
+      "Cassia and gulmohur",
+      "China rose, lady's finger, and cotton",
+      "Mustard and Dianthus"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "If one margin of the appendage overlaps that of the next one and so on, as in china rose, lady's finger and cotton, it is called twisted aestivation.",
+    "ncertRef": "Class 11 Biology · Ch 5 (Aestivation)"
+  },
+  {
+    "id": "bio-mfp-35",
+    "year": 2025,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "When the margins of sepals or petals overlap one another but not in any particular direction, the aestivation is called:",
+    "options": [
+      "Valvate, as in Calotropis",
+      "Twisted, as in cotton",
+      "Imbricate, as in Cassia and gulmohur",
+      "Vexillary, as in bean"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "If the margins of sepals or petals overlap one another but not in any particular direction, as in Cassia and gulmohur, the aestivation is called imbricate.",
+    "ncertRef": "Class 11 Biology · Ch 5 (Aestivation)"
+  },
+  {
+    "id": "bio-mfp-36",
+    "year": 2019,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "Match the following staminal conditions with their correct examples:\n(A) Monoadelphous  (B) Polyadelphous  (C) Epiphyllous  (D) Variation in filament length",
+    "options": [
+      "A–Citrus, B–China rose, C–Lily, D–Pea",
+      "A–China rose, B–Citrus, C–Lily, D–Salvia and mustard",
+      "A–Pea, B–Citrus, C–Brinjal, D–China rose",
+      "A–China rose, B–Pea, C–Brinjal, D–Salvia"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Stamens are united into one bundle (monoadelphous) in china rose, more than two bundles (polyadelphous) in Citrus, attached to perianth (epiphyllous) in lily, and show variation in filament length in Salvia and mustard.",
+    "ncertRef": "Class 11 Biology · Ch 5 (Androecium)"
+  },
+  {
+    "id": "bio-mfp-37",
+    "year": 2024,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "A sterile stamen incapable of producing functional pollen is termed:",
+    "options": [
+      "Pistillode",
+      "Staminode",
+      "Carpellode",
+      "Epiphyllous stamen"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "According to NCERT, a sterile stamen is called a staminode.",
+    "ncertRef": "Class 11 Biology · Ch 5 (Androecium)"
+  },
+  {
+    "id": "bio-mfp-38",
+    "year": 2022,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "When more than one carpel is present and they are free from one another, the gynoecium is called apocarpous. This is seen in:",
+    "options": [
+      "Mustard and tomato",
+      "Lotus and rose",
+      "China rose and lemon",
+      "Brinjal and pea"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "When more than one carpel is present, they may be free (apocarpous) as in lotus and rose, or fused (syncarpous) as in mustard and tomato.",
+    "ncertRef": "Class 11 Biology · Ch 5 (Gynoecium)"
+  },
+  {
+    "id": "bio-mfp-39",
+    "year": 2021,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "In which type of placentation is the ovary one-chambered initially, but becomes two-chambered due to the formation of a false septum?",
+    "options": [
+      "Axile placentation in China rose and tomato",
+      "Parietal placentation in mustard and Argemone",
+      "Marginal placentation in pea",
+      "Basal placentation in sunflower and marigold"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In parietal placentation, the ovules develop on the inner wall of the ovary or on peripheral part; ovary is one-chambered but becomes two-chambered due to formation of the false septum, e.g., mustard and Argemone.",
+    "ncertRef": "Class 11 Biology · Ch 5 (Placentation)"
+  },
+  {
+    "id": "bio-mfp-40",
+    "year": 2020,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "Axile placentation, where the placenta is axial and the ovules are attached to it in a multilocular ovary, occurs in:",
+    "options": [
+      "Mustard and Argemone",
+      "Sunflower and marigold",
+      "China rose, tomato, and lemon",
+      "Dianthus and Primrose"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "When the placenta is axial and the ovules are attached to it in a multilocular ovary, the placentation is said to be axile, as in china rose, tomato and lemon.",
+    "ncertRef": "Class 11 Biology · Ch 5 (Placentation)"
+  },
+  {
+    "id": "bio-mfp-41",
+    "year": 2023,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "Basal placentation, in which the placenta develops at the base of the ovary and a single ovule is attached to it, is found in:",
+    "options": [
+      "Pea and bean",
+      "Sunflower and marigold",
+      "Tomato and lemon",
+      "Mustard and Argemone"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In basal placentation, the placenta develops at the base of ovary and a single ovule is attached to it, as in sunflower and marigold.",
+    "ncertRef": "Class 11 Biology · Ch 5 (Placentation)"
+  },
+  {
+    "id": "bio-mfp-42",
+    "year": 2025,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "In marginal placentation (e.g., pea):",
+    "options": [
+      "Ovules are borne on a central axis without septa",
+      "The placenta forms a ridge along the ventral suture of the ovary and ovules are borne on this ridge forming two rows",
+      "A single ovule is attached at the base of a unilocular ovary",
+      "Ovules develop on the peripheral inner wall with a false septum"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In marginal placentation, the placenta forms a ridge along the ventral suture of the ovary and the ovules are borne on this ridge forming two rows, as in pea.",
+    "ncertRef": "Class 11 Biology · Ch 5 (Placentation)"
+  },
+  {
+    "id": "bio-mfp-43",
+    "year": 2019,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "A fruit formed without fertilisation of the ovary is called a:",
+    "options": [
+      "True fruit",
+      "False fruit",
+      "Parthenocarpic fruit",
+      "Drupe"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "If a fruit is formed without fertilisation of the ovary, it is called a parthenocarpic fruit.",
+    "ncertRef": "Class 11 Biology · Ch 5 (The Fruit)"
+  },
+  {
+    "id": "bio-mfp-44",
+    "year": 2022,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "In mango and coconut, how does the mesocarp differ between the two drupes?",
+    "options": [
+      "Mango has a fibrous mesocarp, whereas coconut has a fleshy edible mesocarp",
+      "Mango has a fleshy edible mesocarp, whereas coconut has a fibrous mesocarp",
+      "Both mango and coconut have stony hard mesocarps",
+      "In both, the mesocarp is absent and only epicarp and endocarp are present"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In mango, the pericarp is well differentiated into an outer thin epicarp, a middle fleshy edible mesocarp and an inner stony hard endocarp. In coconut, which is also a drupe, the mesocarp is fibrous.",
+    "ncertRef": "Class 11 Biology · Ch 5 (The Fruit)"
+  },
+  {
+    "id": "bio-mfp-45",
+    "year": 2020,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "On a dicotyledonous seed coat, the scar through which the developing seeds were attached to the fruit is called the:",
+    "options": [
+      "Micropyle",
+      "Hilum",
+      "Raphe",
+      "Chalaza"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The hilum is a scar on the seed coat through which the developing seeds were attached to the fruit; above the hilum is a small pore called the micropyle.",
+    "ncertRef": "Class 11 Biology · Ch 5 (Structure of a Dicotyledonous Seed)"
+  },
+  {
+    "id": "bio-mfp-46",
+    "year": 2024,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "Which of the following correctly pairs an endospermic dicot seed and a non-endospermic monocot seed?",
+    "options": [
+      "Pea and maize",
+      "Castor and orchid",
+      "Gram and wheat",
+      "Bean and coconut"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In dicots like castor, the endosperm formed as a result of double fertilisation is a food-storing tissue (endospermic seed), whereas bean, gram and pea are non-endospermous. Generally, monocotyledonous seeds are endospermic, but some as in orchids are non-endospermic.",
+    "ncertRef": "Class 11 Biology · Ch 5 (The Seed)"
+  },
+  {
+    "id": "bio-mfp-47",
+    "year": 2021,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "In a maize grain, the outer covering of the endosperm that separates the embryo by a proteinaceous layer is called:",
+    "options": [
+      "Scutellum",
+      "Coleoptile",
+      "Aleurone layer",
+      "Tegmen"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In monocotyledonous seeds such as maize, the endosperm is bulky and stores food; the outer covering of endosperm separates the embryo by a proteinous layer called aleurone layer.",
+    "ncertRef": "Class 11 Biology · Ch 5 (Structure of a Monocotyledonous Seed)"
+  },
+  {
+    "id": "bio-mfp-48",
+    "year": 2023,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "In monocotyledonous seeds, the protective sheaths enclosing the plumule and the radicle are respectively:",
+    "options": [
+      "Coleorhiza and coleoptile",
+      "Coleoptile and coleorhiza",
+      "Testa and tegmen",
+      "Scutellum and aleurone"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In a monocot seed embryo, the plumule and radicle are enclosed in sheaths which are called coleoptile and coleorhiza respectively.",
+    "ncertRef": "Class 11 Biology · Ch 5 (Structure of a Monocotyledonous Seed)"
+  },
+  {
+    "id": "bio-mfp-49",
+    "year": 2025,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "Persistent calyx, epipetalous stamens, and a bicarpellary, obliquely placed syncarpous superior ovary with a swollen placenta bearing many ovules on axile placentation are diagnostic features of:",
+    "options": [
+      "Fabaceae",
+      "Solanaceae",
+      "Liliaceae",
+      "Brassicaceae"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Family Solanaceae (potato family) is characterised by a persistent valvate calyx, epipetalous stamens, and a bicarpellary, obliquely placed, syncarpous superior bilocular ovary with a swollen placenta and many ovules in axile placentation.",
+    "ncertRef": "Class 11 Biology · Ch 5 (Description of Some Important Families - Solanaceae)"
+  },
+  {
+    "id": "bio-mfp-50",
+    "year": 2019,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "Which family is characterised by trimerous flowers, perianth of six tepals (3+3) often united into a tube, six epiphyllous stamens (3+3), and a tricarpellary syncarpous superior ovary with axile placentation?",
+    "options": [
+      "Solanaceae",
+      "Fabaceae",
+      "Liliaceae",
+      "Malvaceae"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Family Liliaceae (Lily family) has actinomorphic, bisexual, trimerous flowers with perianth P(3+3), six epiphyllous stamens A3+3, and a tricarpellary, syncarpous, superior trilocular ovary with many ovules in axile placentation.",
+    "ncertRef": "Class 11 Biology · Ch 5 (Description of Some Important Families - Liliaceae)"
   }
 ]

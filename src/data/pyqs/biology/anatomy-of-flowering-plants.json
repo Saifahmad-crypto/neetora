@@ -153,5 +153,645 @@
     "correctIndex": 1,
     "ncertExplanation": "In a dicot stem, the hypodermis consists of a few layers of collenchymatous cells just below the epidermis, providing mechanical strength to the young stem (monocot stem hypodermis is sclerenchymatous).",
     "ncertRef": "Class 11 Biology · Ch 6 (Dicotyledonous Stem)"
+  },
+  {
+    "id": "bio-afp-11",
+    "year": 2020,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "The meristem which occurs between mature tissues and helps regenerate parts removed by grazing herbivores in grasses is:",
+    "options": [
+      "Apical meristem",
+      "Intercalary meristem",
+      "Lateral meristem",
+      "Cork cambium"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The meristem which occurs between mature tissues is known as intercalary meristem; it occurs in grasses and regenerates parts removed by the grazing herbivores.",
+    "ncertRef": "Class 11 Biology · Ch 6 (Meristematic Tissues)"
+  },
+  {
+    "id": "bio-afp-12",
+    "year": 2021,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "Fascicular vascular cambium, interfascicular cambium, and cork-cambium are examples of:",
+    "options": [
+      "Primary meristems",
+      "Apical meristems",
+      "Lateral meristems",
+      "Intercalary meristems"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Fascicular vascular cambium, interfascicular cambium and cork-cambium are examples of lateral (secondary) meristems that appear later in the life of a plant and produce secondary tissues.",
+    "ncertRef": "Class 11 Biology · Ch 6 (Meristematic Tissues)"
+  },
+  {
+    "id": "bio-afp-13",
+    "year": 2019,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "During the formation of leaves and elongation of stem, some cells 'left behind' from shoot apical meristem constitute the:",
+    "options": [
+      "Root apical meristem",
+      "Axillary bud",
+      "Interfascicular cambium",
+      "Phellogen"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Some cells 'left behind' from shoot apical meristem during the formation of leaves and elongation of stem constitute the axillary bud, which are present in the axils of leaves and capable of forming a branch or a flower.",
+    "ncertRef": "Class 11 Biology · Ch 6 (Meristematic Tissues)"
+  },
+  {
+    "id": "bio-afp-14",
+    "year": 2022,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "Which simple permanent tissue has cells that are much thickened at the corners due to deposition of cellulose, hemicellulose, and pectin?",
+    "options": [
+      "Parenchyma",
+      "Collenchyma",
+      "Sclerenchyma",
+      "Aerenchyma"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Collenchyma occurs in layers below the epidermis in most dicotyledonous plants; its cells are much thickened at the corners due to a deposition of cellulose, hemicellulose and pectin, and intercellular spaces are absent.",
+    "ncertRef": "Class 11 Biology · Ch 6 (Permanent Tissues)"
+  },
+  {
+    "id": "bio-afp-15",
+    "year": 2023,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "Spherical, oval, or cylindrical, highly thickened dead cells with very narrow cavities (lumen), commonly found in the fruit walls of nuts and pulp of guava, pear, and sapota, are called:",
+    "options": [
+      "Tracheids",
+      "Sclereids",
+      "Bast fibres",
+      "Companion cells"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Sclereids are spherical, oval or cylindrical, highly thickened dead cells with very narrow cavities (lumen), commonly found in the fruit walls of nuts, pulp of fruits like guava, pear and sapota, seed coats of legumes and leaves of tea.",
+    "ncertRef": "Class 11 Biology · Ch 6 (Permanent Tissues)"
+  },
+  {
+    "id": "bio-afp-16",
+    "year": 2024,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "Which xylem element is a long cylindrical tube-like structure made up of many cells with lignified walls and a large central cavity, and whose presence is a characteristic feature of angiosperms?",
+    "options": [
+      "Tracheids",
+      "Vessels",
+      "Xylem fibres",
+      "Xylem parenchyma"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "A vessel is a long cylindrical tube-like structure made up of many cells called vessel members, interconnected through perforations in their common walls; the presence of vessels is a characteristic feature of angiosperms.",
+    "ncertRef": "Class 11 Biology · Ch 6 (Complex Tissues - Xylem)"
+  },
+  {
+    "id": "bio-afp-17",
+    "year": 2020,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "Which is the only living component of xylem tissue, and helps in the radial conduction of water through ray parenchymatous cells?",
+    "options": [
+      "Tracheids",
+      "Vessel members",
+      "Xylem fibres",
+      "Xylem parenchyma"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Xylem parenchyma cells are living and thin-walled with cellulosic cell walls; they store food materials (starch, fat, tannins) and ray parenchymatous cells carry out radial conduction of water.",
+    "ncertRef": "Class 11 Biology · Ch 6 (Complex Tissues - Xylem)"
+  },
+  {
+    "id": "bio-afp-18",
+    "year": 2021,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "Phloem parenchyma is absent in:",
+    "options": [
+      "Most dicotyledons",
+      "Most monocotyledons",
+      "Gymnosperms",
+      "Both dicot stems and dicot roots"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Phloem parenchyma is made up of elongated, tapering cylindrical cells with dense cytoplasm and nucleus, and is absent in most of the monocotyledons.",
+    "ncertRef": "Class 11 Biology · Ch 6 (Complex Tissues - Phloem)"
+  },
+  {
+    "id": "bio-afp-19",
+    "year": 2025,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "Which statement about phloem fibres (bast fibres) is INCORRECT?",
+    "options": [
+      "They are made up of sclerenchymatous cells",
+      "They are generally absent in primary phloem but found in secondary phloem",
+      "They are living cells with thin cellulosic walls and large central vacuoles",
+      "Phloem fibres of jute, flax, and hemp are used commercially"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Phloem fibres (bast fibres) are made of sclerenchymatous cells, generally absent in primary phloem but found in secondary phloem; at maturity these fibres lose their protoplasm and become dead (not living).",
+    "ncertRef": "Class 11 Biology · Ch 6 (Complex Tissues - Phloem)"
+  },
+  {
+    "id": "bio-afp-20",
+    "year": 2019,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "In grasses, the guard cells of stomata are:",
+    "options": [
+      "Bean-shaped",
+      "Dumb-bell shaped",
+      "Spherical",
+      "Polygonal"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In dicots, guard cells are bean-shaped (kidney-shaped), whereas in grasses (monocots), the guard cells are dumb-bell shaped.",
+    "ncertRef": "Class 11 Biology · Ch 6 (Epidermal Tissue System)"
+  },
+  {
+    "id": "bio-afp-21",
+    "year": 2022,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "Regarding the cell walls of guard cells surrounding a stomatal pore, which statement is true?",
+    "options": [
+      "Both outer and inner walls are uniformly thin",
+      "Outer walls (away from the stomatal pore) are thin and inner walls (towards the stomatal pore) are highly thickened",
+      "Outer walls are highly thickened and inner walls are thin",
+      "Guard cells lack chloroplasts and cannot regulate stomatal opening"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The outer walls of guard cells (away from the stomatal pore) are thin and the inner walls (towards the stomatal pore) are highly thickened; guard cells possess chloroplasts and regulate the opening and closing of stomata.",
+    "ncertRef": "Class 11 Biology · Ch 6 (Epidermal Tissue System)"
+  },
+  {
+    "id": "bio-afp-22",
+    "year": 2023,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "How do trichomes on the shoot system differ from root hairs?",
+    "options": [
+      "Root hairs are multicellular, while trichomes are always unicellular",
+      "Root hairs are unicellular elongations of epidermal cells, whereas trichomes on stems are usually multicellular",
+      "Both root hairs and trichomes are covered by a thick waxy cuticle",
+      "Trichomes absorb minerals from soil, while root hairs prevent transpiration"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Root hairs are unicellular elongations of the epidermal cells and help absorb water and minerals from the soil. On the stem, the epidermal hairs are called trichomes; they are usually multicellular, may be branched or unbranched, and help prevent water loss due to transpiration.",
+    "ncertRef": "Class 11 Biology · Ch 6 (Epidermal Tissue System)"
+  },
+  {
+    "id": "bio-afp-23",
+    "year": 2020,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "The waxy thick layer on the outside of the epidermis that prevents loss of water, and is absent in roots, is the:",
+    "options": [
+      "Periderm",
+      "Cuticle",
+      "Hypodermis",
+      "Suberin strip"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The outside of the epidermis is often covered with a waxy thick layer called the cuticle which prevents the loss of water; cuticle is absent in roots.",
+    "ncertRef": "Class 11 Biology · Ch 6 (Epidermal Tissue System)"
+  },
+  {
+    "id": "bio-afp-24",
+    "year": 2024,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "In leaves, the ground tissue consists of thin-walled chloroplast-containing cells and is called:",
+    "options": [
+      "Cortex",
+      "Pericycle",
+      "Mesophyll",
+      "Conjunctive tissue"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "All tissues except epidermis and vascular bundles constitute the ground tissue; in leaves, the ground tissue consists of thin-walled chloroplast containing cells and is called mesophyll.",
+    "ncertRef": "Class 11 Biology · Ch 6 (The Ground Tissue System)"
+  },
+  {
+    "id": "bio-afp-25",
+    "year": 2021,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "When xylem and phloem within a vascular bundle are arranged in an alternate manner along different radii, the arrangement is called radial and is characteristic of:",
+    "options": [
+      "Stems",
+      "Leaves",
+      "Roots",
+      "Flowers"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In radial vascular bundles, xylem and phloem within a vascular bundle are arranged in an alternate manner along the different radii, as seen in roots.",
+    "ncertRef": "Class 11 Biology · Ch 6 (The Vascular Tissue System)"
+  },
+  {
+    "id": "bio-afp-26",
+    "year": 2025,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "In a vascular bundle, the presence of cambium between phloem and xylem allows the bundle to form secondary xylem and phloem tissues. Such a vascular bundle is called:",
+    "options": [
+      "Closed vascular bundle",
+      "Open vascular bundle",
+      "Radial vascular bundle",
+      "Bicollateral closed bundle"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In dicotyledonous stems, cambium is present between phloem and xylem; such vascular bundles because of the presence of cambium possess the ability to form secondary xylem and phloem tissues, and hence are called open vascular bundles.",
+    "ncertRef": "Class 11 Biology · Ch 6 (The Vascular Tissue System)"
+  },
+  {
+    "id": "bio-afp-27",
+    "year": 2019,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "All tissues on the inner side of the endodermis, such as pericycle, vascular bundles, and pith, together constitute the:",
+    "options": [
+      "Cortex",
+      "Stele",
+      "Periderm",
+      "Conjunctive tissue"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "All tissues on the innerside of the endodermis such as pericycle, vascular bundles and pith constitute the stele.",
+    "ncertRef": "Class 11 Biology · Ch 6 (Dicotyledonous Root)"
+  },
+  {
+    "id": "bio-afp-28",
+    "year": 2022,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "In a dicotyledonous root, the parenchymatous cells which lie between the xylem and the phloem are called:",
+    "options": [
+      "Medullary rays",
+      "Conjunctive tissue",
+      "Mesophyll",
+      "Bulliform cells"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In a dicot root, the parenchymatous cells which lie between the xylem and the phloem are called conjuctive (conjunctive) tissue.",
+    "ncertRef": "Class 11 Biology · Ch 6 (Dicotyledonous Root)"
+  },
+  {
+    "id": "bio-afp-29",
+    "year": 2023,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "In a dicotyledonous root, initiation of lateral roots and vascular cambium during secondary growth takes place in the cells of the:",
+    "options": [
+      "Epiblema",
+      "Endodermis",
+      "Pericycle",
+      "Pith"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Next to endodermis in a dicot root lies a few layers of thick-walled parenchymatous cells referred to as pericycle; initiation of lateral roots and vascular cambium during secondary growth takes place in these cells.",
+    "ncertRef": "Class 11 Biology · Ch 6 (Dicotyledonous Root)"
+  },
+  {
+    "id": "bio-afp-30",
+    "year": 2024,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "How does a monocotyledonous root differ anatomically from a dicotyledonous root?",
+    "options": [
+      "Monocot root has a small or inconspicuous pith and undergoes extensive secondary growth",
+      "Monocot root has a large, well-developed pith and does not undergo secondary growth",
+      "Monocot root has 2–4 xylem bundles and lacks Casparian strips",
+      "Monocot root has conjoint open vascular bundles arranged in a ring"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Unlike dicot roots (which have small/inconspicuous pith, 2–4 xylem patches, and undergo secondary growth), monocot roots have more than six (polyarch) xylem bundles, a large and well-developed pith, and do not undergo any secondary growth.",
+    "ncertRef": "Class 11 Biology · Ch 6 (Monocotyledonous Root)"
+  },
+  {
+    "id": "bio-afp-31",
+    "year": 2020,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "The 'ring' arrangement of vascular bundles, where each vascular bundle is conjoint, open, and has endarch protoxylem, is a characteristic feature of:",
+    "options": [
+      "Monocot stem",
+      "Dicot stem",
+      "Dicot root",
+      "Monocot root"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In a dicotyledonous stem, a large number of vascular bundles are arranged in a ring; the 'ring' arrangement of vascular bundles is a characteristic of dicot stem, and each bundle is conjoint, open, and with endarch protoxylem.",
+    "ncertRef": "Class 11 Biology · Ch 6 (Dicotyledonous Stem)"
+  },
+  {
+    "id": "bio-afp-32",
+    "year": 2021,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "Which of the following features is characteristic of a monocotyledonous stem?",
+    "options": [
+      "Collenchymatous hypodermis and vascular bundles arranged in a ring",
+      "Sclerenchymatous hypodermis, scattered vascular bundles, and water-containing cavities within vascular bundles",
+      "Well-defined endodermis forming a starch sheath and semi-lunar pericycle",
+      "Open vascular bundles with abundant phloem parenchyma"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The monocot stem has a sclerenchymatous hypodermis, a large number of scattered vascular bundles (peripheral smaller than central), absence of phloem parenchyma, and water-containing cavities present within the vascular bundles.",
+    "ncertRef": "Class 11 Biology · Ch 6 (Monocotyledonous Stem)"
+  },
+  {
+    "id": "bio-afp-33",
+    "year": 2025,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "In a dorsiventral (dicotyledonous) leaf, the mesophyll is differentiated into:",
+    "options": [
+      "Adaxially placed spongy parenchyma and abaxially placed palisade parenchyma",
+      "Adaxially placed elongated palisade parenchyma and abaxially placed loosely arranged spongy parenchyma",
+      "Undifferentiated chlorenchyma with bulliform cells on the upper surface",
+      "Sclerenchymatous hypodermis and parenchymatous pith"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In a dorsiventral leaf, the mesophyll has two types of cells: adaxially placed palisade parenchyma (elongated cells arranged vertically and parallel) and oval/round loosely arranged spongy parenchyma situated below the palisade cells extending to the lower epidermis.",
+    "ncertRef": "Class 11 Biology · Ch 6 (Dorsiventral Dicotyledonous Leaf)"
+  },
+  {
+    "id": "bio-afp-34",
+    "year": 2019,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "Which statement correctly compares a dorsiventral (dicot) leaf with an isobilateral (monocot) leaf?",
+    "options": [
+      "In a dorsiventral leaf, stomata are equal on both surfaces, while in an isobilateral leaf they are only on the lower epidermis",
+      "In an isobilateral leaf, stomata are present on both surfaces of the epidermis and the mesophyll is not differentiated into palisade and spongy parenchyma",
+      "In an isobilateral leaf, the size of vascular bundles varies greatly from midrib to margin, unlike dicot leaves",
+      "Bulliform cells are characteristic of dorsiventral dicot leaves"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In an isobilateral (monocot) leaf, stomata are present on both surfaces of the epidermis and the mesophyll is not differentiated into palisade and spongy parenchyma; furthermore, parallel venation gives nearly similar sizes to vascular bundles (except in main veins).",
+    "ncertRef": "Class 11 Biology · Ch 6 (Isobilateral Monocotyledonous Leaf)"
+  },
+  {
+    "id": "bio-afp-35",
+    "year": 2022,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "In a dorsiventral leaf, the abaxial epidermis generally bears:",
+    "options": [
+      "No stomata at all",
+      "More stomata than the adaxial epidermis",
+      "Fewer stomata than the adaxial epidermis",
+      "Only bulliform cells and no guard cells"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In a dorsiventral (dicot) leaf, the abaxial (lower) epidermis generally bears more stomata than the adaxial (upper) epidermis; the latter may even lack stomata.",
+    "ncertRef": "Class 11 Biology · Ch 6 (Dorsiventral Dicotyledonous Leaf)"
+  },
+  {
+    "id": "bio-afp-36",
+    "year": 2023,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "In a dicotyledonous stem, the continuous cambial ring is formed by the joining of:",
+    "options": [
+      "Phellogen and phelloderm",
+      "Intrafascicular cambium and interfascicular cambium (from medullary ray cells)",
+      "Primary xylem and primary phloem",
+      "Pericycle and endodermis"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In dicot stems, the cells of cambium present between primary xylem and primary phloem is the intrafascicular cambium. The cells of medullary rays adjoining these intrafascicular cambium become meristematic and form the interfascicular cambium, forming a continuous ring of cambium.",
+    "ncertRef": "Class 11 Biology · Ch 6 (Secondary Growth - Vascular Cambium)"
+  },
+  {
+    "id": "bio-afp-37",
+    "year": 2024,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "During secondary growth in a dicot stem, the vascular cambium is generally:",
+    "options": [
+      "Equally active on both inner and outer sides",
+      "More active on the inner side than on the outer side, producing more secondary xylem than secondary phloem",
+      "More active on the outer side, producing more secondary phloem than secondary xylem",
+      "Active only towards the outer side, forming cork"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The cambium is generally more active on the inner side than on the outer; as a result, the amount of secondary xylem produced is more than secondary phloem and soon forms a compact mass, gradually crushing primary and earlier secondary phloem.",
+    "ncertRef": "Class 11 Biology · Ch 6 (Secondary Growth - Vascular Cambium)"
+  },
+  {
+    "id": "bio-afp-38",
+    "year": 2020,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "At some places, the vascular cambium forms a narrow band of parenchyma that passes radially through the secondary xylem and secondary phloem. These structures are called:",
+    "options": [
+      "Lenticels",
+      "Secondary medullary rays",
+      "Casparian strips",
+      "Tyloses"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "At some places, the cambium forms a narrow band of parenchyma, which passes through the secondary xylem and the secondary phloem in the radial directions; these are the secondary medullary rays.",
+    "ncertRef": "Class 11 Biology · Ch 6 (Secondary Growth - Vascular Cambium)"
+  },
+  {
+    "id": "bio-afp-39",
+    "year": 2021,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "Which of the following correctly distinguishes spring wood (early wood) from autumn wood (late wood)?",
+    "options": [
+      "Spring wood has fewer xylary elements with narrow vessels and is darker in colour",
+      "Spring wood is formed by very active cambium producing many xylary elements with wider vessels, is lighter in colour, and has lower density",
+      "Autumn wood has wider vessel cavities and lower density than spring wood",
+      "Annual rings are formed only in tropical trees with uniform climate throughout the year"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In the spring season, cambium is very active and produces a large number of xylary elements having vessels with wider cavities (spring wood or early wood), which is lighter in colour and has a lower density. In winter, cambium is less active and forms fewer xylary elements with narrow vessels (autumn wood or late wood), which is darker and has higher density.",
+    "ncertRef": "Class 11 Biology · Ch 6 (Spring Wood and Autumn Wood)"
+  },
+  {
+    "id": "bio-afp-40",
+    "year": 2025,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "In old trees, the greater part of secondary xylem is dark brown, hard, durable, and resistant to microorganisms and insects due to deposition of tannins, resins, oils, and gums. This region is called:",
+    "options": [
+      "Sapwood, which actively conducts water",
+      "Heartwood, which does not conduct water but gives mechanical support",
+      "Early wood, which has lower density",
+      "Phelloderm, which stores starch"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Heartwood comprises dead elements with highly lignified walls and organic deposits (tannins, resins, oils, gums, aromatic substances, essential oils) in the central/innermost layers; it does not conduct water but gives mechanical support to the stem (whereas peripheral sapwood conducts water and minerals).",
+    "ncertRef": "Class 11 Biology · Ch 6 (Heartwood and Sapwood)"
+  },
+  {
+    "id": "bio-afp-41",
+    "year": 2019,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "The peripheral region of the secondary xylem, which is lighter in colour and involved in the conduction of water and minerals from root to leaf, is known as:",
+    "options": [
+      "Heartwood",
+      "Sapwood",
+      "Phellem",
+      "Pericycle"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The peripheral region of the secondary xylem is lighter in colour and is known as the sapwood; it is involved in the conduction of water and minerals from root to leaf.",
+    "ncertRef": "Class 11 Biology · Ch 6 (Heartwood and Sapwood)"
+  },
+  {
+    "id": "bio-afp-42",
+    "year": 2022,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "Phellogen, phellem, and phelloderm are collectively known as:",
+    "options": [
+      "Stele",
+      "Bark",
+      "Periderm",
+      "Ground tissue"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Phellogen (cork cambium), phellem (cork), and phelloderm (secondary cortex) are collectively known as periderm.",
+    "ncertRef": "Class 11 Biology · Ch 6 (Cork Cambium)"
+  },
+  {
+    "id": "bio-afp-43",
+    "year": 2023,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "Cork (phellem) is impervious to water because of the deposition of which substance in the cell wall?",
+    "options": [
+      "Lignin",
+      "Suberin",
+      "Pectin",
+      "Cutin"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The outer cells differentiated from phellogen become cork or phellem; the cork is impervious to water due to suberin deposition in the cell wall.",
+    "ncertRef": "Class 11 Biology · Ch 6 (Cork Cambium)"
+  },
+  {
+    "id": "bio-afp-44",
+    "year": 2024,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "In woody trees, lens-shaped openings formed by the rupture of epidermis where phellogen cuts off closely arranged parenchymatous cells instead of cork cells are called:",
+    "options": [
+      "Stomata",
+      "Hydathodes",
+      "Lenticels",
+      "Bulliform cells"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "At certain regions, phellogen cuts off closely arranged parenchymatous cells on the outer side instead of cork cells; these rupture the epidermis forming lens-shaped openings called lenticels, which permit exchange of gases between outer atmosphere and internal tissue of the stem.",
+    "ncertRef": "Class 11 Biology · Ch 6 (Cork Cambium - Lenticels)"
+  },
+  {
+    "id": "bio-afp-45",
+    "year": 2020,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "Which statement best defines 'bark' in plant anatomy?",
+    "options": [
+      "Only the dead outer cork (phellem) formed by phellogen",
+      "A non-technical term referring to all tissues exterior to the vascular cambium, including secondary phloem",
+      "All tissues interior to the endodermis",
+      "Only the phellogen and phelloderm layers"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Bark is a non-technical term that refers to all tissues exterior to the vascular cambium, therefore including secondary phloem (and periderm).",
+    "ncertRef": "Class 11 Biology · Ch 6 (Cork Cambium)"
+  },
+  {
+    "id": "bio-afp-46",
+    "year": 2021,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "In a dicotyledonous root, the vascular cambium during secondary growth is:",
+    "options": [
+      "Partly primary and partly secondary in origin",
+      "Completely secondary in origin, originating from tissue just below phloem bundles and pericycle above protoxylem",
+      "Derived solely from the epidermis",
+      "Absent because roots lack secondary growth"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In the dicot root, the vascular cambium is completely secondary in origin; it originates from the tissue located just below the phloem bundles, a portion of pericycle tissue, above the protoxylem forming a complete and continuous wavy ring, which later becomes circular.",
+    "ncertRef": "Class 11 Biology · Ch 6 (Secondary Growth in Roots)"
+  },
+  {
+    "id": "bio-afp-47",
+    "year": 2025,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "In a monocotyledonous stem, the ground tissue is:",
+    "options": [
+      "Differentiated into cortex, endodermis, pericycle, and pith",
+      "A large, conspicuous parenchymatous tissue without differentiation into cortex, endodermis, pericycle, and pith",
+      "Made entirely of collenchymatous cells containing chloroplasts",
+      "Restricted to thin-walled palisade layers"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "A monocotyledonous stem has a sclerenchymatous hypodermis, a large number of scattered vascular bundles, and a large, conspicuous parenchymatous ground tissue (not differentiated into cortex, endodermis, pericycle, and pith as in dicot stems).",
+    "ncertRef": "Class 11 Biology · Ch 6 (Monocotyledonous Stem)"
+  },
+  {
+    "id": "bio-afp-48",
+    "year": 2019,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "In a dicotyledonous stem, the pericycle is present on the inner side of the endodermis and above the phloem in the form of:",
+    "options": [
+      "A continuous single layer of suberised cells",
+      "Semi-lunar patches of sclerenchyma",
+      "Chlorenchymatous starch sheath",
+      "Concentric layers of collenchyma"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In a dicot stem, the pericycle is present on the inner side of the endodermis and above the phloem in the form of semi-lunar patches of sclerenchyma.",
+    "ncertRef": "Class 11 Biology · Ch 6 (Dicotyledonous Stem)"
+  },
+  {
+    "id": "bio-afp-49",
+    "year": 2023,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "Which of the following statements about epidermal cells is correct according to NCERT?",
+    "options": [
+      "Epidermal cells are sclerenchymatous with thick lignified walls and no vacuole",
+      "Epidermal cells are parenchymatous with a small amount of cytoplasm lining the cell wall and a large vacuole",
+      "Epidermis is always multilayered in all flowering plants",
+      "Epidermal cells of roots are covered by a thick waxy cuticle"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Epidermis is usually single-layered; epidermal cells are parenchymatous with a small amount of cytoplasm lining the cell wall and a large vacuole.",
+    "ncertRef": "Class 11 Biology · Ch 6 (Epidermal Tissue System)"
+  },
+  {
+    "id": "bio-afp-50",
+    "year": 2024,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "Why are apical meristems and intercalary meristems classified as primary meristems?",
+    "options": [
+      "They only arise from permanent tissues after secondary growth begins",
+      "They appear early in the life of a plant and contribute to the formation of the primary plant body",
+      "They produce only cork and secondary cortex",
+      "They are present exclusively in the mature regions of roots and shoots of woody plants"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Both apical meristems and intercalary meristems are primary meristems because they appear early in life of a plant and contribute to the formation of the primary plant body.",
+    "ncertRef": "Class 11 Biology · Ch 6 (Meristematic Tissues)"
   }
 ]

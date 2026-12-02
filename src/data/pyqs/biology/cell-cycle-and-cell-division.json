@@ -5,7 +5,12 @@
     "chapter": "Cell Cycle & Cell Division",
     "class": "11",
     "question": "During which substage of Prophase I does crossing over between non-sister chromatids of homologous chromosomes occur?",
-    "options": ["Leptotene", "Zygotene", "Pachytene", "Diplotene"],
+    "options": [
+      "Leptotene",
+      "Zygotene",
+      "Pachytene",
+      "Diplotene"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Crossing over is the exchange of genetic material between two homologous chromosomes mediated by the enzyme recombinase during the pachytene stage of prophase I.",
     "ncertRef": "Class 11 Biology · Ch 10 (Meiosis I)"
@@ -16,7 +21,12 @@
     "chapter": "Cell Cycle & Cell Division",
     "class": "11",
     "question": "In which phase of the cell cycle does DNA replication take place?",
-    "options": ["G1 phase", "S phase", "G2 phase", "M phase"],
+    "options": [
+      "G1 phase",
+      "S phase",
+      "G2 phase",
+      "M phase"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "S or synthesis phase marks the period during which DNA synthesis or replication takes place; the amount of DNA per cell doubles from 2C to 4C, while chromosome number remains unchanged.",
     "ncertRef": "Class 11 Biology · Ch 10 (Phases of Cell Cycle)"
@@ -27,7 +37,12 @@
     "chapter": "Cell Cycle & Cell Division",
     "class": "11",
     "question": "Dissolution of the synaptonemal complex and appearance of X-shaped chiasmata are characteristic of:",
-    "options": ["Zygotene", "Pachytene", "Diplotene", "Diakinesis"],
+    "options": [
+      "Zygotene",
+      "Pachytene",
+      "Diplotene",
+      "Diakinesis"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "The beginning of diplotene is recognised by the dissolution of the synaptonemal complex and the tendency of the recombined homologous chromosomes to separate except at the sites of crossovers (chiasmata).",
     "ncertRef": "Class 11 Biology · Ch 10 (Meiosis I)"
@@ -38,7 +53,12 @@
     "chapter": "Cell Cycle & Cell Division",
     "class": "11",
     "question": "Spindle fibres attach to which structure of chromosomes during metaphase?",
-    "options": ["Telomere", "Kinetochore", "Satellite", "Chromatid arm"],
+    "options": [
+      "Telomere",
+      "Kinetochore",
+      "Satellite",
+      "Chromatid arm"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Small disc-shaped structures at the surface of the centromeres called kinetochores serve as the sites of attachment of spindle fibres to the chromosomes.",
     "ncertRef": "Class 11 Biology · Ch 10 (Metaphase)"
@@ -65,7 +85,12 @@
     "chapter": "Cell Cycle & Cell Division",
     "class": "11",
     "question": "Which of the following stages of meiosis involves division of centromere?",
-    "options": ["Metaphase I", "Metaphase II", "Anaphase I", "Anaphase II"],
+    "options": [
+      "Metaphase I",
+      "Metaphase II",
+      "Anaphase I",
+      "Anaphase II"
+    ],
     "correctIndex": 3,
     "ncertExplanation": "Anaphase II begins with the simultaneous splitting of the centromere of each chromosome (which was holding the sister chromatids together), allowing them to move toward opposite poles of the cell.",
     "ncertRef": "Class 11 Biology · Ch 10 (Meiosis II)"
@@ -92,7 +117,12 @@
     "chapter": "Cell Cycle & Cell Division",
     "class": "11",
     "question": "Which stage of meiotic prophase shows terminalisation of chiasmata as its distinctive feature?",
-    "options": ["Zygotene", "Diakinesis", "Pachytene", "Leptotene"],
+    "options": [
+      "Zygotene",
+      "Diakinesis",
+      "Pachytene",
+      "Leptotene"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "The final stage of meiotic prophase I is diakinesis, which is marked by terminalisation of chiasmata.",
     "ncertRef": "Class 11 Biology · Ch 10 (Meiosis I)"
@@ -103,7 +133,12 @@
     "chapter": "Cell Cycle & Cell Division",
     "class": "11",
     "question": "Splitting of centromere and movement of daughter chromatids to opposite poles occurs in:",
-    "options": ["Prophase", "Metaphase", "Anaphase", "Telophase"],
+    "options": [
+      "Prophase",
+      "Metaphase",
+      "Anaphase",
+      "Telophase"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "During anaphase of mitosis, centromeres split and chromatids separate, moving to opposite poles.",
     "ncertRef": "Class 11 Biology · Ch 10 (Anaphase)"
@@ -114,9 +149,654 @@
     "chapter": "Cell Cycle & Cell Division",
     "class": "11",
     "question": "In oocytes of some vertebrates, which stage of Prophase I can last for months or years?",
-    "options": ["Leptotene", "Zygotene", "Pachytene", "Diplotene"],
+    "options": [
+      "Leptotene",
+      "Zygotene",
+      "Pachytene",
+      "Diplotene"
+    ],
     "correctIndex": 3,
     "ncertExplanation": "In oocytes of some vertebrates, diplotene can last for months or years.",
     "ncertRef": "Class 11 Biology · Ch 10 (Meiosis I)"
+  },
+  {
+    "id": "bio-cc-11",
+    "year": 2025,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "A typical eukaryotic human cell in culture divides approximately once every ________, whereas yeast can progress through the cell cycle in only about ________.",
+    "options": [
+      "90 minutes; 24 hours",
+      "24 hours; 90 minutes",
+      "12 hours; 60 minutes",
+      "48 hours; 20 minutes"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Human cells in culture divide once in approximately every 24 hours, whereas yeast can progress through the cell cycle in only about 90 minutes.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Phases of Cell Cycle)"
+  },
+  {
+    "id": "bio-cc-12",
+    "year": 2020,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "In a 24-hour average duration of the cell cycle of a human cell, the interphase lasts for:",
+    "options": [
+      "About 1 hour (less than 5%)",
+      "Exactly 12 hours (50%)",
+      "More than 95% of the duration of cell cycle",
+      "About 25% of the duration of cell cycle"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In a 24-hour average duration of cell cycle of a human cell, cell division proper (M phase) lasts for only about an hour, while the interphase lasts more than 95% of the duration of cell cycle.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Phases of Cell Cycle)"
+  },
+  {
+    "id": "bio-cc-13",
+    "year": 2021,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "During the G1 (Gap 1) phase of interphase, a cell:",
+    "options": [
+      "Replicates its nuclear DNA continuously",
+      "Is metabolically active and continuously grows but does not replicate its DNA",
+      "Separates sister chromatids towards opposite poles",
+      "Undergoes cytokinesis"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "G1 phase corresponds to the interval between mitosis and initiation of DNA replication. During G1 phase the cell is metabolically active and continuously grows but does not replicate its DNA.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Phases of Cell Cycle)"
+  },
+  {
+    "id": "bio-cc-14",
+    "year": 2019,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "In animal cells, during S phase of the cell cycle:",
+    "options": [
+      "DNA replication occurs in cytoplasm and centriole duplicates in nucleus",
+      "DNA replication begins in the nucleus and centriole duplicates in the cytoplasm",
+      "Both DNA replication and centriole duplication occur inside the nucleus",
+      "Centrioles duplicate only during G2 phase"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In animal cells, during the S phase, DNA replication begins in the nucleus, and the centriole duplicates in the cytoplasm.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Phases of Cell Cycle)"
+  },
+  {
+    "id": "bio-cc-15",
+    "year": 2023,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "If a diploid cell has 2n = 16 chromosomes and 2C DNA content at the G1 phase, what will be the chromosome number and DNA content respectively at the G2 phase?",
+    "options": [
+      "32 chromosomes and 4C DNA",
+      "16 chromosomes and 4C DNA",
+      "16 chromosomes and 2C DNA",
+      "8 chromosomes and 4C DNA"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "During S phase, the amount of DNA per cell doubles (from 2C to 4C), while there is no increase in the chromosome number. Thus, at G2 phase, the cell still has 16 chromosomes (2n) and 4C DNA content.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Phases of Cell Cycle)"
+  },
+  {
+    "id": "bio-cc-16",
+    "year": 2024,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "Which event is characteristic of the G2 phase of interphase?",
+    "options": [
+      "Duplication of centrioles in animal cells",
+      "Synthesis of proteins in preparation for mitosis while cell growth continues",
+      "Pairing of homologous chromosomes",
+      "Disintegration of the nuclear envelope"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "During the G2 phase, proteins are synthesised in preparation for mitosis while cell growth continues.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Phases of Cell Cycle)"
+  },
+  {
+    "id": "bio-cc-17",
+    "year": 2022,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "Which of the following statements is CORRECT regarding the ploidy of cells undergoing mitosis?",
+    "options": [
+      "In both plants and animals, mitosis is strictly restricted to diploid cells",
+      "Plants can show mitotic divisions in both haploid and diploid cells",
+      "Animals never show mitosis in any haploid cell, including male honeybees",
+      "Haploid cells undergo meiosis to produce diploid cells"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In animals, mitotic cell division is only seen in diploid somatic cells (though there are few exceptions like male honeybees where haploid cells divide by mitosis). Against this, plants can show mitotic divisions in both haploid and diploid cells.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Phases of Cell Cycle)"
+  },
+  {
+    "id": "bio-cc-18",
+    "year": 2020,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "During mitotic prophase in animal cells, each centrosome radiates out microtubules called asters. The two asters together with spindle fibres form the:",
+    "options": [
+      "Synaptonemal complex",
+      "Mitotic apparatus",
+      "Phragmoplast",
+      "Kinetochore"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "During prophase, each centrosome radiates out microtubules called asters. The two asters together with spindle fibres form the mitotic apparatus.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Prophase)"
+  },
+  {
+    "id": "bio-cc-19",
+    "year": 2025,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "Cells at the end of mitotic prophase, when viewed under the microscope, do NOT show:",
+    "options": [
+      "Condensed chromosomes",
+      "Golgi complexes, endoplasmic reticulum, nucleolus, and nuclear envelope",
+      "Two chromatids attached at centromere",
+      "Centrosomes at opposite poles"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Cells at the end of prophase, when viewed under the microscope, do not show Golgi complexes, endoplasmic reticulum, nucleolus, and the nuclear envelope.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Prophase)"
+  },
+  {
+    "id": "bio-cc-20",
+    "year": 2021,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "Which event marks the start of the second phase of mitosis (Metaphase)?",
+    "options": [
+      "Initiation of condensation of chromosomal material",
+      "Complete disintegration of the nuclear envelope",
+      "Splitting of centromeres",
+      "Reappearance of nucleolus"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The complete disintegration of the nuclear envelope marks the start of the second phase of mitosis (metaphase), hence the chromosomes are spread through the cytoplasm of the cell.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Metaphase)"
+  },
+  {
+    "id": "bio-cc-21",
+    "year": 2019,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "At which stage of mitosis is the condensation of chromosomes completed, making chromosome morphology most easily studied?",
+    "options": [
+      "Prophase",
+      "Metaphase",
+      "Anaphase",
+      "Telophase"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "By metaphase, condensation of chromosomes is completed and they can be observed clearly under the microscope. This is the stage at which morphology of chromosomes is most easily studied.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Metaphase)"
+  },
+  {
+    "id": "bio-cc-22",
+    "year": 2023,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "During mitotic metaphase, the alignment of chromosomes at the equatorial plane is known as the metaphase plate because:",
+    "options": [
+      "Only one chromatid of each chromosome attaches to spindle fibres",
+      "One chromatid is connected by its kinetochore to spindle fibres from one pole and its sister chromatid to spindle fibres from the opposite pole",
+      "Homologous chromosomes pair up as bivalents at the equator",
+      "Nuclear envelope forms a plate-like structure around the equator"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "During metaphase, all chromosomes lie at the equator with one chromatid of each chromosome connected by its kinetochore to spindle fibres from one pole and its sister chromatid connected by its kinetochore to spindle fibres from the opposite pole.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Metaphase)"
+  },
+  {
+    "id": "bio-cc-23",
+    "year": 2024,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "During mitotic anaphase, as each chromosome moves away from the equatorial plate towards the poles:",
+    "options": [
+      "The chromosome arms lead while the centromere trails behind",
+      "The centromere of each chromosome remains directed towards the pole (at the leading edge) with arms trailing behind",
+      "The centromere stays at the equator while chromatid arms detach",
+      "Homologous chromosomes move together without splitting"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "As each chromosome moves away from the equatorial plate during anaphase, the centromere of each chromosome remains directed towards the pole and hence at the leading edge, with the arms of the chromosome trailing behind.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Anaphase)"
+  },
+  {
+    "id": "bio-cc-24",
+    "year": 2022,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "Decondensation of chromosomes, loss of their individuality as discrete elements, and reformation of nuclear envelope, nucleolus, Golgi complex, and ER occur during:",
+    "options": [
+      "Prophase",
+      "Metaphase",
+      "Anaphase",
+      "Telophase"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "At the beginning of telophase, chromosomes decondense and lose their individuality. Nuclear envelope develops around chromosome clusters at each pole, and nucleolus, Golgi complex, and ER reform.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Telophase)"
+  },
+  {
+    "id": "bio-cc-25",
+    "year": 2020,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "In plant cells, cytokinesis occurs differently from animal cells because plant cells are enclosed by a relatively inextensible cell wall. In plant cells, wall formation:",
+    "options": [
+      "Occurs by furrowing of the plasma membrane from outside inwards",
+      "Starts in the centre of the cell as a cell-plate and grows outward to meet existing lateral walls",
+      "Does not occur, always producing a syncytium",
+      "Takes place before karyokinesis begins"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In plant cells, wall formation starts in the centre of the cell and grows outward to meet the existing lateral walls. The formation of the new cell wall begins with the formation of a simple precursor, called the cell-plate that represents the middle lamella between the walls of two adjacent cells.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Cytokinesis)"
+  },
+  {
+    "id": "bio-cc-26",
+    "year": 2025,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "Liquid endosperm in coconut is an example of a multinucleate condition called syncytium, which arises when:",
+    "options": [
+      "Cytokinesis occurs without karyokinesis",
+      "Karyokinesis is not followed by cytokinesis",
+      "Cells remain arrested in G0 phase",
+      "Meiosis occurs without DNA replication"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In some organisms, karyokinesis is not followed by cytokinesis as a result of which multinucleate condition arises leading to the formation of syncytium (e.g., liquid endosperm in coconut).",
+    "ncertRef": "Class 11 Biology · Ch 10 (Cytokinesis)"
+  },
+  {
+    "id": "bio-cc-27",
+    "year": 2021,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "At the time of cytoplasmic division (cytokinesis), organelles such as mitochondria and plastids:",
+    "options": [
+      "Completely disintegrate and are resynthesised in G1",
+      "Get distributed between the two daughter cells",
+      "Remain exclusively in one daughter cell",
+      "Fuse with the nuclear envelope"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "At the time of cytoplasmic division, organelles like mitochondria and plastids get distributed between the two daughter cells.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Cytokinesis)"
+  },
+  {
+    "id": "bio-cc-28",
+    "year": 2019,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "Which of the following is a significant role of mitosis in multicellular organisms?",
+    "options": [
+      "Reduction of chromosome number by half in gametes",
+      "Restoration of the nucleo-cytoplasmic ratio and cell repair",
+      "Generation of genetic variation through crossing over",
+      "Formation of haploid spores from diploid spore mother cells"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Cell growth results in disturbing the ratio between the nucleus and the cytoplasm; it therefore becomes essential for the cell to divide to restore the nucleo-cytoplasmic ratio. A very significant contribution of mitosis is cell repair (replacing upper epidermis, gut lining, and blood cells).",
+    "ncertRef": "Class 11 Biology · Ch 10 (Significance of Mitosis)"
+  },
+  {
+    "id": "bio-cc-29",
+    "year": 2023,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "Which of the following correctly describes the key feature of meiosis?",
+    "options": [
+      "Two cycles of DNA replication followed by one cycle of nuclear division",
+      "Two sequential cycles of nuclear and cell division (meiosis I and II) but only a single cycle of DNA replication",
+      "One cycle of nuclear division producing two diploid cells",
+      "DNA replication occurs before meiosis I and again before meiosis II"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Meiosis involves two sequential cycles of nuclear and cell division called meiosis I and meiosis II, but only a single cycle of DNA replication.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Meiosis)"
+  },
+  {
+    "id": "bio-cc-30",
+    "year": 2024,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "During which substage of Prophase I do chromosomes become gradually visible under the light microscope as compaction continues throughout the stage?",
+    "options": [
+      "Leptotene",
+      "Zygotene",
+      "Diplotene",
+      "Diakinesis"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "During leptotene stage, the chromosomes become gradually visible under the light microscope. The compaction of chromosomes continues throughout leptotene.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Meiosis I)"
+  },
+  {
+    "id": "bio-cc-31",
+    "year": 2022,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "The pairing of homologous chromosomes called synapsis, accompanied by the formation of the synaptonemal complex, takes place during:",
+    "options": [
+      "Leptotene",
+      "Zygotene",
+      "Pachytene",
+      "Diplotene"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "During zygotene, chromosomes start pairing together and this process of association is called synapsis. Electron micrographs show that chromosome synapsis is accompanied by the formation of a complex structure called synaptonemal complex.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Meiosis I)"
+  },
+  {
+    "id": "bio-cc-32",
+    "year": 2020,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "The complex formed by a pair of synapsed homologous chromosomes during zygotene is called a:",
+    "options": [
+      "Monovalent or dyad",
+      "Bivalent or tetrad",
+      "Chiasma",
+      "Recombination nodule"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The complex formed by a pair of synapsed homologous chromosomes is called a bivalent or a tetrad (which becomes more clearly visible as a tetrad during pachytene).",
+    "ncertRef": "Class 11 Biology · Ch 10 (Meiosis I)"
+  },
+  {
+    "id": "bio-cc-33",
+    "year": 2025,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "Crossing over between non-sister chromatids of homologous chromosomes is an enzyme-mediated process. The enzyme involved is:",
+    "options": [
+      "DNA ligase",
+      "Recombinase",
+      "RNA polymerase",
+      "Topoisomerase"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Crossing over is the exchange of genetic material between two homologous chromosomes. It is an enzyme-mediated process and the enzyme involved is called recombinase.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Meiosis I)"
+  },
+  {
+    "id": "bio-cc-34",
+    "year": 2021,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "By the end of pachytene, recombination between homologous chromosomes is completed, leaving the chromosomes:",
+    "options": [
+      "Completely separated at opposite poles",
+      "Linked at the sites of crossing over",
+      "Attached only by the synaptonemal complex without chiasmata",
+      "Unpaired as monovalents"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Crossing over leads to recombination of genetic material on the two chromosomes. Recombination between homologous chromosomes is completed by the end of pachytene, leaving the chromosomes linked at the sites of crossing over.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Meiosis I)"
+  },
+  {
+    "id": "bio-cc-35",
+    "year": 2019,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "Which substage of Prophase I represents the transition to metaphase, marked by fully condensed chromosomes, assembly of meiotic spindle, disappearance of nucleolus, and breakdown of nuclear envelope?",
+    "options": [
+      "Pachytene",
+      "Diplotene",
+      "Diakinesis",
+      "Zygotene"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "During diakinesis, the chromosomes are fully condensed and the meiotic spindle is assembled to prepare the homologous chromosomes for separation. By the end of diakinesis, the nucleolus disappears and the nuclear envelope also breaks down. Diakinesis represents transition to metaphase.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Meiosis I)"
+  },
+  {
+    "id": "bio-cc-36",
+    "year": 2023,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "Identify the correct chronological sequence of substages of Prophase I of meiosis:",
+    "options": [
+      "Zygotene → Leptotene → Pachytene → Diplotene → Diakinesis",
+      "Leptotene → Zygotene → Pachytene → Diplotene → Diakinesis",
+      "Leptotene → Pachytene → Zygotene → Diakinesis → Diplotene",
+      "Leptotene → Zygotene → Diplotene → Pachytene → Diakinesis"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Prophase of the first meiotic division has been subdivided into five phases based on chromosomal behaviour in the sequence: Leptotene, Zygotene, Pachytene, Diplotene, and Diakinesis.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Meiosis I)"
+  },
+  {
+    "id": "bio-cc-37",
+    "year": 2024,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "During Metaphase I of meiosis:",
+    "options": [
+      "Individual univalent chromosomes align on the equator and sister chromatids attach to opposite poles",
+      "Bivalent chromosomes align on the equatorial plate and microtubules from opposite poles attach to the kinetochore of homologous chromosomes",
+      "Centromeres split to separate sister chromatids",
+      "Synaptonemal complex begins to form"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In Metaphase I, the bivalent chromosomes align on the equatorial plate, and microtubules from the opposite poles of the spindle attach to the kinetochore of homologous chromosomes.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Meiosis I)"
+  },
+  {
+    "id": "bio-cc-38",
+    "year": 2022,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "Which of the following events occurs during Anaphase I of meiosis?",
+    "options": [
+      "Centromeres split and sister chromatids separate",
+      "Homologous chromosomes separate, while sister chromatids remain associated at their centromeres",
+      "Bivalent chromosomes align at the equatorial plate",
+      "Nuclear envelope reforms around haploid nuclei"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "During Anaphase I, the homologous chromosomes separate, while sister chromatids remain associated at their centromeres.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Meiosis I)"
+  },
+  {
+    "id": "bio-cc-39",
+    "year": 2020,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "At the end of Telophase I followed by cytokinesis in meiosis, the resulting two-cell stage is called:",
+    "options": [
+      "Tetrad of cells",
+      "Dyad of cells",
+      "Syncytium",
+      "Bivalent"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In Telophase I, the nuclear membrane and nucleolus reappear, cytokinesis follows and this is called as dyad of cells.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Meiosis I)"
+  },
+  {
+    "id": "bio-cc-40",
+    "year": 2025,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "Which statement is CORRECT about interkinesis, the stage between Meiosis I and Meiosis II?",
+    "options": [
+      "DNA replication takes place during interkinesis",
+      "It is generally short-lived and there is no replication of DNA during interkinesis",
+      "It lasts longer than the entire Meiosis I",
+      "Homologous chromosomes undergo crossing over during interkinesis"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The stage between the two meiotic divisions is called interkinesis and is generally short-lived. There is no replication of DNA during interkinesis, and it is followed by prophase II.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Meiosis I)"
+  },
+  {
+    "id": "bio-cc-41",
+    "year": 2021,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "Which stage of meiosis is initiated immediately after cytokinesis I, usually before the chromosomes have fully elongated, and resembles a normal mitosis?",
+    "options": [
+      "Prophase I",
+      "Prophase II",
+      "Metaphase I",
+      "Telophase II"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Meiosis II is initiated immediately after cytokinesis, usually before the chromosomes have fully elongated. In contrast to meiosis I, meiosis II resembles a normal mitosis, beginning with prophase II.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Meiosis II)"
+  },
+  {
+    "id": "bio-cc-42",
+    "year": 2019,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "During Metaphase II of meiosis, microtubules from opposite poles of the spindle get attached to:",
+    "options": [
+      "Kinetochores of homologous chromosomes as bivalents",
+      "Kinetochores of sister chromatids",
+      "Telomeres of chromosomes",
+      "Synaptonemal complex"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "At Metaphase II, the chromosomes align at the equator and the microtubules from opposite poles of the spindle get attached to the kinetochores of sister chromatids.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Meiosis II)"
+  },
+  {
+    "id": "bio-cc-43",
+    "year": 2023,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "Meiosis ends with Telophase II followed by cytokinesis, resulting in the formation of:",
+    "options": [
+      "Two diploid daughter cells",
+      "A dyad of haploid cells",
+      "A tetrad of cells (four haploid daughter cells)",
+      "Four diploid daughter cells"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Meiosis ends with telophase II, in which the two groups of chromosomes once again get enclosed by a nuclear envelope; cytokinesis follows resulting in the formation of tetrad of cells, i.e., four haploid daughter cells.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Meiosis II)"
+  },
+  {
+    "id": "bio-cc-44",
+    "year": 2024,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "What is the key biological significance of meiosis in sexually reproducing organisms?",
+    "options": [
+      "It doubles the chromosome number in every generation",
+      "It conserves the specific chromosome number of each species across generations and increases genetic variability",
+      "It produces genetically identical somatic cells for tissue repair",
+      "It eliminates all mutations from the population"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Meiosis is the mechanism by which conservation of specific chromosome number of each species is achieved across generations in sexually reproducing organisms, and it also increases the genetic variability in the population of organisms from one generation to the next.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Significance of Meiosis)"
+  },
+  {
+    "id": "bio-cc-45",
+    "year": 2022,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "If a diploid cell (2n) has 2C DNA content in G1 phase and undergoes meiosis, each of the four haploid cells formed at the end of Telophase II will have:",
+    "options": [
+      "n chromosomes and 2C DNA",
+      "n chromosomes and 1C DNA",
+      "2n chromosomes and 1C DNA",
+      "n chromosomes and 4C DNA"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In S phase, DNA doubles from 2C to 4C while chromosomes remain 2n. Meiosis I separates homologous chromosomes (reducing each dyad cell to n chromosomes and 2C DNA), and Meiosis II separates sister chromatids without DNA replication, yielding four haploid cells each with n chromosomes and 1C DNA.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Meiosis)"
+  },
+  {
+    "id": "bio-cc-46",
+    "year": 2020,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "Mitosis is called 'equational division' because:",
+    "options": [
+      "It occurs only in equatorial plants",
+      "The number of chromosomes in the parent and progeny cells is the same",
+      "It takes equal time for interphase and M phase",
+      "Cytokinesis always divides cytoplasm unequally"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Since the number of chromosomes in the parent and progeny cells is the same, mitosis is called equational division.",
+    "ncertRef": "Class 11 Biology · Ch 10 (M Phase)"
+  },
+  {
+    "id": "bio-cc-47",
+    "year": 2025,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "Continuous growth of plants throughout their life is made possible by mitotic divisions in:",
+    "options": [
+      "Permanent xylem vessels only",
+      "Meristematic tissues—the apical and the lateral cambium",
+      "Mature cork cells",
+      "Dead sclerenchyma fibres"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Mitotic divisions in the meristematic tissues—the apical and the lateral cambium—result in a continuous growth of plants throughout their life.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Significance of Mitosis)"
+  },
+  {
+    "id": "bio-cc-48",
+    "year": 2021,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "Which of the following statements is TRUE regarding the state of chromosomes during Telophase I of meiosis?",
+    "options": [
+      "Chromosomes always reach the extremely extended state of the interphase nucleus",
+      "Although chromosomes undergo some dispersion, they do not reach the extremely extended state of the interphase nucleus",
+      "Chromosomes remain maximally condensed without any dispersion",
+      "Sister chromatids separate at the centromere during Telophase I"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In Telophase I, although in many cases the chromosomes do undergo some dispersion, they do not reach the extremely extended state of the interphase nucleus.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Meiosis I)"
+  },
+  {
+    "id": "bio-cc-49",
+    "year": 2019,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "In adult animals, which of the following cells do NOT appear to exhibit division and exit G1 phase to enter the quiescent stage (G0)?",
+    "options": [
+      "Cells of the upper layer of epidermis",
+      "Heart cells",
+      "Cells of the lining of the gut",
+      "Blood-forming precursor cells"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Some cells in adult animals do not appear to exhibit division (e.g., heart cells) and exit G1 phase to enter an inactive stage called quiescent stage (G0), whereas cells of the upper layer of epidermis, lining of the gut, and blood cells are being constantly replaced by mitosis.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Phases of Cell Cycle)"
+  },
+  {
+    "id": "bio-cc-50",
+    "year": 2024,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "Which statement correctly describes the progression of the M phase of the eukaryotic cell cycle?",
+    "options": [
+      "It begins with cytokinesis and ends with karyokinesis",
+      "It starts with nuclear division (karyokinesis), corresponding to the separation of daughter chromosomes, and usually ends with division of cytoplasm (cytokinesis)",
+      "It consists solely of DNA replication and cell growth",
+      "Very clear-cut, abrupt boundaries separate prophase, metaphase, anaphase, and telophase"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The M phase starts with the nuclear division, corresponding to the separation of daughter chromosomes (karyokinesis) and usually ends with division of cytoplasm (cytokinesis). Cell division is a progressive process and very clear-cut lines cannot be drawn between various stages.",
+    "ncertRef": "Class 11 Biology · Ch 10 (M Phase)"
   }
 ]

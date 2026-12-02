@@ -1,0 +1,152 @@
+[
+  {
+    "id": "bio-lm-1",
+    "year": 2023,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "Which of the following proteins are present in the thin filament of a skeletal muscle fibre?",
+    "options": [
+      "Myosin, actin, and troponin",
+      "Actin, tropomyosin, and troponin",
+      "Myosin, meromyosin, and tropomyosin",
+      "Only heavy meromyosin"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Each actin (thin) filament is made of two 'F' (filamentous) actins helically wound to each other, two filaments of another protein, tropomyosin, and a complex protein troponin distributed at regular intervals on the tropomyosin.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Structure of Contractile Proteins)"
+  },
+  {
+    "id": "bio-lm-2",
+    "year": 2022,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "During muscular contraction, which of the following events occurs?",
+    "options": [
+      "Length of 'A' band decreases",
+      "Length of 'I' band increases",
+      "Length of 'H' zone reduces and may disappear",
+      "Length of actin and myosin filaments decreases"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "During muscle contraction, the 'I' bands get reduced and the 'H' zone reduces (may disappear), whereas the 'A' bands retain their length and neither actin nor myosin filaments shorten.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Mechanism of Muscle Contraction)"
+  },
+  {
+    "id": "bio-lm-3",
+    "year": 2021,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "Chronic auto-immune disorder affecting neuromuscular junction leading to fatigue, weakening and paralysis of skeletal muscle is called:",
+    "options": [
+      "Muscular dystrophy",
+      "Myasthenia gravis",
+      "Tetany",
+      "Gout"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Myasthenia gravis is an auto-immune disorder affecting neuromuscular junction leading to fatigue, weakening and paralysis of skeletal muscle.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Disorders of Muscular and Skeletal System)"
+  },
+  {
+    "id": "bio-lm-4",
+    "year": 2020,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "Which of the following is NOT a characteristic of red muscle fibres?",
+    "options": [
+      "High myoglobin content",
+      "Plenty of mitochondria",
+      "Depend primarily on anaerobic process for energy",
+      "Also called aerobic muscles"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Red muscle fibres have high myoglobin content and plenty of mitochondria to utilise large amounts of oxygen for ATP production (aerobic muscles), whereas white fibres depend on anaerobic process for energy.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Skeletal Muscle)"
+  },
+  {
+    "id": "bio-lm-5",
+    "year": 2024,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "The pivot joint is present between:",
+    "options": [
+      "Carpals",
+      "Atlas and axis",
+      "Humerus and pectoral girdle",
+      "Carpal and metacarpal of thumb"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Pivot joint is a synovial joint present between atlas and axis vertebrae.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Joints)"
+  },
+  {
+    "id": "bio-lm-6",
+    "year": 2019,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "Which of the following muscular disorders is a genetic (inherited) disorder resulting in progressive degeneration of skeletal muscle?",
+    "options": [
+      "Myasthenia gravis",
+      "Muscular dystrophy",
+      "Tetany",
+      "Osteoporosis"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Muscular dystrophy is the progressive degeneration of skeletal muscle mostly due to genetic disorder.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Disorders of Muscular and Skeletal System)"
+  },
+  {
+    "id": "bio-lm-7",
+    "year": 2021,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "The 8th, 9th and 10th pairs of ribs are called vertebrochondral (false) ribs because they:",
+    "options": [
+      "Are attached directly to the sternum ventrally",
+      "Are not connected ventrally at all",
+      "Join the seventh rib with the help of hyaline cartilage",
+      "Articulate only with the lumbar vertebrae"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "The 8th, 9th and 10th pairs of ribs do not articulate directly with the sternum but join the seventh rib with the help of hyaline cartilage; these are called vertebrochondral (false) ribs.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Skeletal System)"
+  },
+  {
+    "id": "bio-lm-8",
+    "year": 2023,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "Which ion binds to a subunit of troponin on actin filaments during muscle contraction, thereby removing the masking of active sites for myosin?",
+    "options": ["Na+", "K+", "Ca2+", "Mg2+"],
+    "correctIndex": 2,
+    "ncertExplanation": "Increase in Ca2+ level leads to the binding of calcium with a subunit of troponin on actin filaments and thereby removes the masking of active sites for myosin.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Mechanism of Muscle Contraction)"
+  },
+  {
+    "id": "bio-lm-9",
+    "year": 2022,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "Inflammation of joints due to accumulation of uric acid crystals is called:",
+    "options": ["Osteoporosis", "Gout", "Arthritis", "Tetany"],
+    "correctIndex": 1,
+    "ncertExplanation": "Gout is the inflammation of joints due to accumulation of uric acid crystals.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Disorders of Muscular and Skeletal System)"
+  },
+  {
+    "id": "bio-lm-10",
+    "year": 2024,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "Glenoid cavity of the scapula articulates with:",
+    "options": [
+      "Clavicle to form acromioclavicular joint",
+      "Head of the humerus to form the shoulder joint",
+      "Head of the femur to form the hip joint",
+      "Sternum to form sternoclavicular joint"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Below the acromion of the scapula is a depression called the glenoid cavity which articulates with the head of the humerus to form the shoulder joint.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Skeletal System)"
+  }
+]

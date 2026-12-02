@@ -7,9 +7,13 @@ import bodyFluids from './body-fluids-and-circulation.json'
 import breathingGases from './breathing-and-exchange-of-gases.json'
 import cellCycle from './cell-cycle-and-cell-division.json'
 import cellUnitOfLife from './cell-the-unit-of-life.json'
+import chemicalCoordination from './chemical-coordination-and-integration.json'
+import excretoryProducts from './excretory-products-and-their-elimination.json'
 import humanRepro from './human-reproduction.json'
+import locomotionMovement from './locomotion-and-movement.json'
 import molecularInheritance from './molecular-basis-of-inheritance.json'
 import morphologyFloweringPlants from './morphology-of-flowering-plants.json'
+import neuralControl from './neural-control-and-coordination.json'
 import photosynthesis from './photosynthesis-in-higher-plants.json'
 import plantGrowth from './plant-growth-and-development.json'
 import plantKingdom from './plant-kingdom.json'
@@ -127,6 +131,30 @@ export const BIOLOGY_CHAPTER_CATALOG: BiologyChapterEntry[] = [
     chapter: 'Body Fluids and Circulation',
     class: '11',
     items: bodyFluids as BiologyPyqJson[],
+  },
+  {
+    slug: 'excretory-products-and-their-elimination',
+    chapter: 'Excretory Products and their Elimination',
+    class: '11',
+    items: excretoryProducts as BiologyPyqJson[],
+  },
+  {
+    slug: 'locomotion-and-movement',
+    chapter: 'Locomotion and Movement',
+    class: '11',
+    items: locomotionMovement as BiologyPyqJson[],
+  },
+  {
+    slug: 'neural-control-and-coordination',
+    chapter: 'Neural Control and Coordination',
+    class: '11',
+    items: neuralControl as BiologyPyqJson[],
+  },
+  {
+    slug: 'chemical-coordination-and-integration',
+    chapter: 'Chemical Coordination and Integration',
+    class: '11',
+    items: chemicalCoordination as BiologyPyqJson[],
   },
   {
     slug: 'human-reproduction',

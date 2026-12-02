@@ -1,0 +1,147 @@
+[
+  {
+    "id": "bio-epe-1",
+    "year": 2023,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "Which of the following statements is INCORRECT regarding the Loop of Henle?",
+    "options": [
+      "The descending limb is permeable to water but almost impermeable to electrolytes",
+      "The ascending limb is impermeable to water but allows transport of electrolytes",
+      "The filtrate becomes concentrated as it moves down the descending limb",
+      "The ascending limb concentrates the filtrate as it moves upward"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "The ascending limb is impermeable to water but allows transport of electrolytes actively or passively. Therefore, as the concentrated filtrate passes upward, it gets diluted due to the passage of electrolytes to the medullary fluid.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Function of the Tubules)"
+  },
+  {
+    "id": "bio-epe-2",
+    "year": 2022,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "Nitrogenous waste is excreted in the form of pellet or paste by:",
+    "options": ["Ornithorhynchus", "Salamandra", "Hippocampus", "Pavo"],
+    "correctIndex": 3,
+    "ncertExplanation": "Reptiles, birds (e.g., Pavo/peacock), land snails and insects excrete nitrogenous wastes as uric acid in the form of pellet or paste with a minimum loss of water and are called uricotelic animals.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Excretory Products)"
+  },
+  {
+    "id": "bio-epe-3",
+    "year": 2021,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "Presence of which of the following conditions in urine are indicative of Diabetes Mellitus?",
+    "options": [
+      "Uremia and Renal Calculi",
+      "Ketonuria and Glycosuria",
+      "Renal Calculi and Hyperglycaemia",
+      "Uremia and Ketonuria"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Presence of glucose (Glycosuria) and ketone bodies (Ketonuria) in urine are indicative of Diabetes mellitus.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Disorders of the Excretory System)"
+  },
+  {
+    "id": "bio-epe-4",
+    "year": 2020,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "Which of the following factors is responsible for the formation of concentrated urine in humans?",
+    "options": [
+      "Low levels of antidiuretic hormone (ADH)",
+      "Maintaining hyperosmolarity towards inner medullary interstitium in the kidneys",
+      "Secretion of erythropoietin by juxtaglomerular complex",
+      "Hydrostatic pressure during glomerular filtration"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Mammals have the ability to produce concentrated urine. The Henle's loop and vasa recta play a significant role in maintaining an increasing osmolarity towards the inner medullary interstitium (from 300 mOsmolL⁻¹ in cortex to about 1200 mOsmolL⁻¹ in inner medulla).",
+    "ncertRef": "Class 11 Biology · Ch 16 (Mechanism of Concentration of the Filtrate)"
+  },
+  {
+    "id": "bio-epe-5",
+    "year": 2024,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "Atrial Natriuretic Factor (ANF) secreted by the atria of the heart in response to an increase in blood flow causes:",
+    "options": [
+      "Vasoconstriction and increase in blood pressure",
+      "Vasodilation and decrease in blood pressure",
+      "Release of aldosterone from adrenal cortex",
+      "Conversion of angiotensinogen to angiotensin I"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "An increase in blood flow to the atria of the heart can cause the release of Atrial Natriuretic Factor (ANF), which causes vasodilation (dilation of blood vessels) and thereby decreases the blood pressure.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Regulation of Kidney Function)"
+  },
+  {
+    "id": "bio-epe-6",
+    "year": 2019,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "Which part of the nephron allows passage of small amounts of urea into the medullary interstitium to keep up the osmolarity?",
+    "options": [
+      "Proximal convoluted tubule",
+      "Distal convoluted tubule",
+      "Collecting duct",
+      "Bowman's capsule"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "The collecting duct allows passage of small amounts of urea into the medullary interstitium to keep up the osmolarity, and also plays a role in maintenance of pH and ionic balance of blood.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Function of the Tubules)"
+  },
+  {
+    "id": "bio-epe-7",
+    "year": 2021,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "Reabsorption of nearly 70–80% of electrolytes and water takes place in which segment of the nephron?",
+    "options": [
+      "Proximal convoluted tubule (PCT)",
+      "Distal convoluted tubule (DCT)",
+      "Ascending limb of Henle's loop",
+      "Collecting duct"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "PCT is lined by simple cuboidal brush border epithelium which increases the surface area for reabsorption; nearly all essential nutrients and 70–80 per cent of electrolytes and water are reabsorbed by this segment.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Function of the Tubules)"
+  },
+  {
+    "id": "bio-epe-8",
+    "year": 2023,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "Flame cells (protonephridia) are the excretory structures in:",
+    "options": [
+      "Annelids",
+      "Platyhelminthes (Flatworms)",
+      "Crustaceans",
+      "Insects"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Protonephridia or flame cells are the excretory structures in Platyhelminthes (Flatworms, e.g., Planaria), rotifers, some annelids and the cephalochordate – Amphioxus.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Human Excretory System)"
+  },
+  {
+    "id": "bio-epe-9",
+    "year": 2022,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "A fall in glomerular blood flow / GFR activates JG cells to release which enzyme that converts angiotensinogen in blood to angiotensin I?",
+    "options": ["Aldosterone", "Renin", "Vasopressin", "Angiotensin II"],
+    "correctIndex": 1,
+    "ncertExplanation": "A fall in glomerular blood flow/glomerular blood pressure/GFR can activate the JG cells to release renin which converts angiotensinogen in blood to angiotensin I and further to angiotensin II.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Regulation of Kidney Function)"
+  },
+  {
+    "id": "bio-epe-10",
+    "year": 2024,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "On an average, how much urea is excreted out per day by a healthy adult human?",
+    "options": ["5–10 gm", "25–30 gm", "50–60 gm", "100–120 gm"],
+    "correctIndex": 1,
+    "ncertExplanation": "An adult human excretes, on an average, 1 to 1.5 litres of urine per day, and on an average, 25–30 gm of urea is excreted out per day.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Micturition)"
+  }
+]

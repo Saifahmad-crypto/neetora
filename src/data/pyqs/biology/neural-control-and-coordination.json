@@ -1,0 +1,157 @@
+[
+  {
+    "id": "bio-ncc-1",
+    "year": 2023,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "Which part of the brain contains centres which control respiration, cardiovascular reflexes, and gastric secretions?",
+    "options": ["Cerebellum", "Medulla oblongata", "Hypothalamus", "Pons"],
+    "correctIndex": 1,
+    "ncertExplanation": "The medulla of the brain is connected to the spinal cord and contains centres which control respiration, cardiovascular reflexes and gastric secretions.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Hindbrain)"
+  },
+  {
+    "id": "bio-ncc-2",
+    "year": 2022,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "Select the INCORRECT statement regarding synapses:",
+    "options": [
+      "Impulse transmission across an electrical synapse is always faster than across a chemical synapse",
+      "The membranes of pre- and post-synaptic neurons are in very close proximity at an electrical synapse",
+      "Electrical synapses are very common in the human central nervous system",
+      "Chemical synapses use neurotransmitters released into the synaptic cleft"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Electrical synapses are rare in our system, whereas chemical synapses are common and transmit impulses using neurotransmitters across a fluid-filled synaptic cleft.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Transmission of Impulses)"
+  },
+  {
+    "id": "bio-ncc-3",
+    "year": 2021,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "During resting state of a neuron, the axonal membrane is:",
+    "options": [
+      "Comparatively more permeable to Na+ ions and nearly impermeable to K+ ions",
+      "Comparatively more permeable to K+ ions and nearly impermeable to Na+ ions",
+      "Equally permeable to both Na+ and K+ ions",
+      "Impermeable to both Na+ and K+ ions"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "When a neuron is not conducting any impulse (resting state), the axonal membrane is comparatively more permeable to potassium ions (K+) and nearly impermeable to sodium ions (Na+).",
+    "ncertRef": "Class 11 Biology · Ch 18 (Generation and Conduction of Nerve Impulse)"
+  },
+  {
+    "id": "bio-ncc-4",
+    "year": 2020,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "Nissl's granules found in the cell body and dendrites of a neuron are involved in:",
+    "options": [
+      "Lipid storage",
+      "Protein synthesis",
+      "Impulse conduction",
+      "Neurotransmitter breakdown"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The cell body contains cytoplasm with typical cell organelles and certain granular bodies called Nissl's granules (rough ER and ribosomes), which are involved in protein synthesis.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Neuron)"
+  },
+  {
+    "id": "bio-ncc-5",
+    "year": 2024,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "Which part of the human brain regulates body temperature, urge for eating and drinking, and contains neurosecretory cells that secrete hypothalamic hormones?",
+    "options": [
+      "Thalamus",
+      "Hypothalamus",
+      "Cerebellum",
+      "Corpora quadrigemina"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The hypothalamus lies at the base of the thalamus and contains centres which control body temperature, urge for eating and drinking, as well as several groups of neurosecretory cells that secrete hypothalamic hormones.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Forebrain)"
+  },
+  {
+    "id": "bio-ncc-6",
+    "year": 2019,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "In the resting state of an axon, the sodium-potassium pump transports:",
+    "options": [
+      "2 Na+ outwards for 3 K+ into the cell",
+      "3 Na+ outwards for 2 K+ into the cell",
+      "3 Na+ into the cell for 2 K+ outwards",
+      "2 Na+ into the cell for 3 K+ outwards"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Ionic gradients across the resting membrane are maintained by the active transport of ions by the sodium-potassium pump which transports 3 Na+ outwards for 2 K+ into the cell.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Generation and Conduction of Nerve Impulse)"
+  },
+  {
+    "id": "bio-ncc-7",
+    "year": 2021,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "The gaps between two adjacent myelin sheaths on a myelinated axon are called:",
+    "options": [
+      "Synaptic clefts",
+      "Nodes of Ranvier",
+      "Synaptic knobs",
+      "Axon terminals"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The gaps between two adjacent myelin sheaths are called nodes of Ranvier.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Neuron)"
+  },
+  {
+    "id": "bio-ncc-8",
+    "year": 2023,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "Which system is formed by the inner parts of cerebral hemispheres and a group of associated deep structures like amygdala and hippocampus, involved in regulation of sexual behaviour and expression of emotional reactions?",
+    "options": [
+      "Brain stem",
+      "Limbic system",
+      "Corpus callosum",
+      "Association areas"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The inner parts of cerebral hemispheres and a group of associated deep structures like amygdala, hippocampus, etc., form a complex structure called the limbic lobe or limbic system, which along with hypothalamus is involved in regulation of sexual behaviour and emotional reactions.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Forebrain)"
+  },
+  {
+    "id": "bio-ncc-9",
+    "year": 2022,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "Unmyelinated nerve fibres are enclosed by Schwann cells that do NOT form a myelin sheath around the axon, and are commonly found in:",
+    "options": [
+      "Spinal and cranial nerves",
+      "Autonomous and somatic neural systems",
+      "Optic nerve only",
+      "Corpus callosum only"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Unmyelinated nerve fibre is enclosed by a Schwann cell that does not form a myelin sheath around the axon, and is commonly found in autonomous and the somatic neural systems.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Neuron)"
+  },
+  {
+    "id": "bio-ncc-10",
+    "year": 2024,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "The tract of nerve fibres that connects the two cerebral hemispheres is called:",
+    "options": [
+      "Corpora quadrigemina",
+      "Corpus callosum",
+      "Pons",
+      "Cerebral aqueduct"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "A deep cleft divides the cerebrum longitudinally into two halves (left and right cerebral hemispheres), which are connected by a tract of nerve fibres called corpus callosum.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Forebrain)"
+  }
+]

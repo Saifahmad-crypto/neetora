@@ -1,0 +1,147 @@
+[
+  {
+    "id": "bio-cci-1",
+    "year": 2023,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "Which of the following hormones is NOT secreted by the pars distalis (anterior pituitary)?",
+    "options": [
+      "Growth Hormone (GH)",
+      "Prolactin (PRL)",
+      "Oxytocin",
+      "Adrenocorticotrophic Hormone (ACTH)"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Oxytocin and vasopressin are actually synthesised by the hypothalamus and transported axonally to neurohypophysis (posterior pituitary), whereas GH, PRL, TSH, ACTH, LH and FSH are secreted by pars distalis.",
+    "ncertRef": "Class 11 Biology · Ch 19 (The Pituitary Gland)"
+  },
+  {
+    "id": "bio-cci-2",
+    "year": 2022,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "Erythropoietin, a peptide hormone which stimulates erythropoiesis (formation of RBCs), is produced by:",
+    "options": [
+      "Atrial wall of heart",
+      "Juxtaglomerular cells of kidney",
+      "Alpha cells of pancreas",
+      "Parafollicular cells of thyroid"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The juxtaglomerular cells of kidney produce a peptide hormone called erythropoietin which stimulates erythropoiesis (formation of RBC).",
+    "ncertRef": "Class 11 Biology · Ch 19 (Hormones of Heart, Kidney and GI Tract)"
+  },
+  {
+    "id": "bio-cci-3",
+    "year": 2021,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "Which of the following hormones plays a major role in the differentiation of T-lymphocytes, which provide cell-mediated immunity?",
+    "options": ["Melatonin", "Thymosins", "Thyroxine", "Cortisol"],
+    "correctIndex": 1,
+    "ncertExplanation": "The thymus gland secretes peptide hormones called thymosins, which play a major role in the differentiation of T-lymphocytes that provide cell-mediated immunity.",
+    "ncertRef": "Class 11 Biology · Ch 19 (Thymus)"
+  },
+  {
+    "id": "bio-cci-4",
+    "year": 2020,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "Which of the following conditions is NOT linked to deficiency of thyroid hormones (hypothyroidism)?",
+    "options": [
+      "Cretinism in growing baby",
+      "Irregular menstrual cycle in adult women",
+      "Exophthalmic goitre (Graves' disease)",
+      "Simple goitre due to iodine deficiency"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Exophthalmic goitre (Graves' disease) is a form of hyperthyroidism (excess secretion of thyroid hormones), characterised by enlargement of thyroid gland, protrusion of eyeballs, increased basal metabolic rate and weight loss.",
+    "ncertRef": "Class 11 Biology · Ch 19 (Thyroid Gland)"
+  },
+  {
+    "id": "bio-cci-5",
+    "year": 2024,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "Which hormone regulates the 24-hour (diurnal) rhythm of our body, sleep-wake cycle, and body temperature?",
+    "options": ["Thyroxine", "Melatonin", "Aldosterone", "Prolactin"],
+    "correctIndex": 1,
+    "ncertExplanation": "The pineal gland secretes a hormone called melatonin, which plays a very important role in the regulation of a 24-hour (diurnal) rhythm of our body (sleep-wake cycle, body temperature).",
+    "ncertRef": "Class 11 Biology · Ch 19 (Pineal Gland)"
+  },
+  {
+    "id": "bio-cci-6",
+    "year": 2019,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "How does a steroid hormone (such as estrogen or cortisol) exert its effect on target cells?",
+    "options": [
+      "By binding to membrane-bound receptors and generating cAMP",
+      "By entering the target cell, binding to intracellular receptors, and regulating gene expression",
+      "By opening voltage-gated sodium channels directly",
+      "By acting only as an extracellular enzyme"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Hormones which interact with intracellular receptors (e.g., steroid hormones, iodothyronines) mostly regulate gene expression or chromosome function by the interaction of hormone-receptor complex with the genome.",
+    "ncertRef": "Class 11 Biology · Ch 19 (Mechanism of Hormone Action)"
+  },
+  {
+    "id": "bio-cci-7",
+    "year": 2021,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "Parathyroid hormone (PTH) increases Ca2+ levels in the blood (hypercalcemic hormone) by:",
+    "options": [
+      "Inhibiting bone resorption",
+      "Stimulating bone resorption, reabsorption of Ca2+ by renal tubules, and Ca2+ absorption from digested food",
+      "Decreasing Ca2+ absorption in the intestine",
+      "Promoting excretion of Ca2+ in urine"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "PTH acts on bones and stimulates the process of bone resorption, stimulates reabsorption of Ca2+ by the renal tubules, and increases Ca2+ absorption from the digested food.",
+    "ncertRef": "Class 11 Biology · Ch 19 (Parathyroid Gland)"
+  },
+  {
+    "id": "bio-cci-8",
+    "year": 2023,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "Which of the following hormones is a hyperglycemic hormone secreted by alpha cells of Islets of Langerhans?",
+    "options": ["Insulin", "Glucagon", "Somatostatin", "Gastrin"],
+    "correctIndex": 1,
+    "ncertExplanation": "Glucagon is a peptide hormone secreted by alpha cells of Islets of Langerhans; it acts mainly on liver cells (hepatocytes) and stimulates glycogenolysis resulting in increased blood sugar (hyperglycemia).",
+    "ncertRef": "Class 11 Biology · Ch 19 (Pancreas)"
+  },
+  {
+    "id": "bio-cci-9",
+    "year": 2022,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "Cholecystokinin (CCK) acts on both pancreas and gall bladder and stimulates the secretion of:",
+    "options": [
+      "HCl and pepsinogen",
+      "Pancreatic enzymes and bile juice respectively",
+      "Water and bicarbonate ions only",
+      "Insulin and glucagon"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "CCK acts on both pancreas and gall bladder and stimulates the secretion of pancreatic enzymes and bile juice, respectively.",
+    "ncertRef": "Class 11 Biology · Ch 19 (Hormones of Gastrointestinal Tract)"
+  },
+  {
+    "id": "bio-cci-10",
+    "year": 2024,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "Underproduction of hormones by the adrenal cortex alters carbohydrate metabolism causing acute weakness and fatigue leading to a disease called:",
+    "options": [
+      "Cushing's syndrome",
+      "Addison's disease",
+      "Graves' disease",
+      "Acromegaly"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Underproduction of hormones by the adrenal cortex alters carbohydrate metabolism causing acute weakness and fatigue leading to a disease called Addison's disease.",
+    "ncertRef": "Class 11 Biology · Ch 19 (Adrenal Gland)"
+  }
+]

@@ -152,6 +152,11 @@ export function LoginPage() {
           Create an account
         </Link>
       </p>
+      <p className="mt-2 text-center text-xs text-[#6b7280]">
+        <Link to="/dashboard" className="hover:underline">
+          Continue free without login →
+        </Link>
+      </p>
     </AuthLayout>
   )
 }

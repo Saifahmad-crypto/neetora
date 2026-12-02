@@ -419,23 +419,43 @@ export function AppShell({
               </div>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5 sm:gap-3">
               <PomodoroWidget />
               {actions}
-              <div className="hidden text-right sm:block">
-                <p className="text-[13px] font-semibold">
-                  {profile?.full_name ?? 'NEET Aspirant'}
-                </p>
-                <p className="text-[11px] text-[#6b7280] dark:text-slate-400">
-                  NEET {profile?.neet_attempt_year ?? 2027} · NEETORA
-                </p>
-              </div>
-              <div
-                aria-hidden="true"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#e8908c] text-xs font-bold text-[#111111] shadow-xs"
-              >
-                {initials}
-              </div>
+              {user ? (
+                <>
+                  <div className="hidden text-right sm:block">
+                    <p className="text-[13px] font-semibold">
+                      {profile?.full_name ?? 'NEET Aspirant'}
+                    </p>
+                    <p className="text-[11px] text-[#6b7280] dark:text-slate-400">
+                      NEET {profile?.neet_attempt_year ?? 2027} · NEETORA
+                    </p>
+                  </div>
+                  <div
+                    aria-hidden="true"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#e8908c] text-xs font-bold text-[#111111] shadow-xs"
+                  >
+                    {initials}
+                  </div>
+                </>
+              ) : (
+                <div className="flex items-center gap-1.5">
+                  <Link
+                    to="/login"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#111111] shadow-2xs transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-100"
+                  >
+                    <LogIn className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Log in</span>
+                  </Link>
+                  <Link
+                    to="/signup"
+                    className="hidden rounded-full bg-[#111111] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#27272a] sm:inline-flex dark:bg-violet-600 dark:hover:bg-violet-500"
+                  >
+                    Sign up
+                  </Link>
+                </div>
+              )}
             </div>
           </header>
 

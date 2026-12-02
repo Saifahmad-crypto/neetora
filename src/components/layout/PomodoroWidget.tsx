@@ -38,14 +38,15 @@ export function PomodoroWidget() {
           window.clearInterval(id)
           setRunning(false)
           setSessionsDone((c) => c + 1)
-          awardXp(20)
+          const earnedXp = presetMinutes === 50 ? 20 : 10
+          awardXp(earnedXp)
           playCompleteSound()
           if (
             typeof Notification !== 'undefined' &&
             Notification.permission === 'granted'
           ) {
             new Notification('NEETORA Focus Session Complete!', {
-              body: `${presetMinutes} min focus block done (+20 XP). Take a 5 min break!`,
+              body: `${presetMinutes} min focus block done (+${earnedXp} XP). Take a 5 min break!`,
             })
           }
           return presetMinutes * 60
@@ -168,7 +169,8 @@ export function PomodoroWidget() {
             {String(mins).padStart(2, '0')}:{String(secs).padStart(2, '0')}
           </p>
           <p className="text-center text-[11px] text-slate-500 dark:text-slate-400">
-            {sessionsDone} session{sessionsDone === 1 ? '' : 's'} done (+20 XP each)
+            {sessionsDone} session{sessionsDone === 1 ? '' : 's'} done (+
+            {presetMinutes === 50 ? 20 : 10} XP for {presetMinutes}m)
           </p>
 
           <div className="mt-3 flex items-center justify-center gap-2">

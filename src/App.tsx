@@ -68,6 +68,7 @@ export function App() {
                 </ProtectedRoute>
               }
             />
+            <Route path="/preview" element={<DashboardPage previewMode />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </AuthProvider>

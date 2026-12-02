@@ -12,10 +12,28 @@ import { SubjectFocusCard } from '../components/dashboard/SubjectFocusCard'
 import { Topbar } from '../components/dashboard/Topbar'
 import { useAuth } from '../context/AuthContext'
 import { TIME_RANGES, type TimeRangeKey } from '../data/dashboardContent'
+import type { StudentProfile } from '../types/database'
 
-export function DashboardPage() {
+const PREVIEW_PROFILE: StudentProfile = {
+  id: 'preview',
+  full_name: 'Aarav Sharma',
+  neet_attempt_year: 2027,
+  preparation_mode: 'both',
+  preferred_language: 'English',
+  daily_study_hours: 8,
+  onboarding_completed: true,
+  created_at: '',
+  updated_at: '',
+}
+
+export function DashboardPage({
+  previewMode = false,
+}: {
+  previewMode?: boolean
+}) {
   const { user, profile, signOut } = useAuth()
   const navigate = useNavigate()
+  const activeProfile = previewMode ? PREVIEW_PROFILE : profile
 
   const [activeSection, setActiveSection] =
     useState<DashboardSectionId>('overview')
@@ -25,6 +43,10 @@ export function DashboardPage() {
   const [signingOut, setSigningOut] = useState(false)
 
   const handleSignOut = async () => {
+    if (previewMode) {
+      navigate('/', { replace: true })
+      return
+    }
     setSigningOut(true)
     await signOut()
     navigate('/', { replace: true })
@@ -54,8 +76,8 @@ export function DashboardPage() {
 
         <div className="flex min-w-0 flex-1 flex-col px-4 py-5 sm:px-6 lg:pr-8 lg:pl-4">
           <Topbar
-            profile={profile}
-            userEmail={user?.email}
+            profile={activeProfile}
+            userEmail={previewMode ? 'preview@neetora.in' : user?.email}
             searchQuery={searchQuery}
             onSearchChange={setSearchQuery}
             onOpenMobileMenu={() => setMobileMenuOpen(true)}
@@ -65,17 +87,17 @@ export function DashboardPage() {
           <div className="mt-6 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6b7280]">
-                NEETORA · NEET {profile?.neet_attempt_year ?? 2027} ·{' '}
-                {profile?.preferred_language ?? 'English'}
+                NEETORA · NEET {activeProfile?.neet_attempt_year ?? 2027} ·{' '}
+                {activeProfile?.preferred_language ?? 'English'}
               </p>
               <h1 className="mt-1 text-3xl tracking-tight text-[#111111] sm:text-[34px]">
                 <span className="font-bold">Student</span>{' '}
                 <span className="font-light text-[#4b5563]">home</span>
               </h1>
               <p className="mt-1 text-xs text-[#6b7280]">
-                {profile?.daily_study_hours ?? 6}h daily study target ·{' '}
+                {activeProfile?.daily_study_hours ?? 6}h daily study target ·{' '}
                 <span className="capitalize">
-                  {profile?.preparation_mode ?? 'self-study'}
+                  {activeProfile?.preparation_mode ?? 'self-study'}
                 </span>{' '}
                 mode
               </p>
@@ -120,7 +142,7 @@ export function DashboardPage() {
 
           {/* Horizontal Status Strip */}
           <div className="mt-5">
-            <StatusStrip profile={profile} />
+            <StatusStrip profile={activeProfile} />
           </div>
 
           {/* Main 2-Column Workspace (Center 66% + Right Rail 34%) */}

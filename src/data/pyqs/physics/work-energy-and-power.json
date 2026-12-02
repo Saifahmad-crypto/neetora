@@ -1,0 +1,127 @@
+[
+  {
+    "id": "phy-wep-1",
+    "year": 2023,
+    "chapter": "Work, Energy & Power",
+    "class": "11",
+    "question": "The potential energy of a long spring when stretched by 2 cm is U. If the spring is stretched by 8 cm, the potential energy stored in it will be:",
+    "options": ["4 U", "8 U", "16 U", "2 U"],
+    "correctIndex": 2,
+    "ncertExplanation": "Spring potential energy U = ½kx², so U ∝ x². When x increases 4 times (from 2 cm to 8 cm), potential energy becomes 4² = 16 U.",
+    "ncertRef": "Class 11 Physics · Ch 5 (Potential Energy of a Spring)"
+  },
+  {
+    "id": "phy-wep-2",
+    "year": 2022,
+    "chapter": "Work, Energy & Power",
+    "class": "11",
+    "question": "An electric lift with a maximum load of 2000 kg (lift + passengers) is moving up with a constant speed of 1.5 m/s. The frictional force opposing the motion is 3000 N. The minimum power delivered by the motor to the lift is (g = 10 m/s²):",
+    "options": ["23,000 W", "30,000 W", "34,500 W", "20,000 W"],
+    "correctIndex": 2,
+    "ncertExplanation": "Total downward force F = mg + f = 2000(10) + 3000 = 23,000 N. Minimum power P = F·v = 23,000 × 1.5 = 34,500 W.",
+    "ncertRef": "Class 11 Physics · Ch 5 (Power)"
+  },
+  {
+    "id": "phy-wep-3",
+    "year": 2021,
+    "chapter": "Work, Energy & Power",
+    "class": "11",
+    "question": "A particle is released from height S from the surface of the Earth. At a certain height its kinetic energy is three times its potential energy. The height from the surface of earth and the speed of the particle at that instant are respectively:",
+    "options": [
+      "S/4, √(3gS / 2)",
+      "S/2, √(3gS / 2)",
+      "S/4, 3gS / 2",
+      "S/4, √(gS / 2)"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Total energy = mgS. At height h, K = 3U = 3mgh, so K + U = 4mgh = mgS ⇒ h = S/4. Then ½mv² = (3/4)mgS ⇒ v = √(3gS / 2).",
+    "ncertRef": "Class 11 Physics · Ch 5 (Conservation of Mechanical Energy)"
+  },
+  {
+    "id": "phy-wep-4",
+    "year": 2020,
+    "chapter": "Work, Energy & Power",
+    "class": "11",
+    "question": "If the linear momentum of a body increases by 50%, its kinetic energy increases by:",
+    "options": ["50%", "100%", "125%", "225%"],
+    "correctIndex": 2,
+    "ncertExplanation": "K = p² / (2m). New p′ = 1.5p, so K′ = (1.5)² K = 2.25 K, which is a 125% increase.",
+    "ncertRef": "Class 11 Physics · Ch 5 (Kinetic Energy)"
+  },
+  {
+    "id": "phy-wep-5",
+    "year": 2024,
+    "chapter": "Work, Energy & Power",
+    "class": "11",
+    "question": "A body of mass 1 kg begins to move under the action of a time-dependent force F = (2t î + 3t² ĵ) N, where î and ĵ are unit vectors along x and y axes. What power will be developed by the force at time t?",
+    "options": [
+      "(2t² + 3t³) W",
+      "(2t³ + 3t⁴) W",
+      "(2t³ + 3t⁵) W",
+      "(2t² + 3t⁴) W"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Acceleration a = F/m = 2t î + 3t² ĵ. Velocity v = ∫a dt = t² î + t³ ĵ. Power P = F·v = (2t)(t²) + (3t²)(t³) = (2t³ + 3t⁵) W.",
+    "ncertRef": "Class 11 Physics · Ch 5 (Power)"
+  },
+  {
+    "id": "phy-wep-6",
+    "year": 2019,
+    "chapter": "Work, Energy & Power",
+    "class": "11",
+    "question": "A force F = 20 + 10y acts on a particle in y-direction where F is in newton and y in metre. Work done by this force to move the particle from y = 0 to y = 1 m is:",
+    "options": ["20 J", "25 J", "30 J", "5 J"],
+    "correctIndex": 1,
+    "ncertExplanation": "W = ∫₀¹ (20 + 10y) dy = [20y + 5y²]₀¹ = 20 + 5 = 25 J.",
+    "ncertRef": "Class 11 Physics · Ch 5 (Work Done by a Variable Force)"
+  },
+  {
+    "id": "phy-wep-7",
+    "year": 2021,
+    "chapter": "Work, Energy & Power",
+    "class": "11",
+    "question": "A body of mass 4 kg initially at rest is subject to a force of 16 N. What is the kinetic energy acquired by the body at the end of 10 s?",
+    "options": ["1600 J", "3200 J", "6400 J", "800 J"],
+    "correctIndex": 1,
+    "ncertExplanation": "a = F/m = 16/4 = 4 m/s². After 10 s, v = 4 × 10 = 40 m/s. K = ½mv² = 0.5 × 4 × 1600 = 3200 J.",
+    "ncertRef": "Class 11 Physics · Ch 5 (Work-Energy Theorem)"
+  },
+  {
+    "id": "phy-wep-8",
+    "year": 2023,
+    "chapter": "Work, Energy & Power",
+    "class": "11",
+    "question": "In a head-on elastic collision of a moving body of mass m with a stationary body of equal mass m, after collision:",
+    "options": [
+      "Both bodies move together with half the initial speed",
+      "The first body comes to rest and the second body moves with the initial velocity of the first",
+      "The first body rebounds with the same speed",
+      "Total kinetic energy is halved"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In a 1D elastic collision between two identical masses, the bodies exchange their velocities: the moving body comes to rest and the stationary body moves with the initial velocity of the first.",
+    "ncertRef": "Class 11 Physics · Ch 5 (Collisions)"
+  },
+  {
+    "id": "phy-wep-9",
+    "year": 2022,
+    "chapter": "Work, Energy & Power",
+    "class": "11",
+    "question": "A bob of mass m suspended by a light string of length L is given a horizontal velocity v₀ at the lowest point such that it just completes a vertical circle. The minimum velocity v₀ required at the lowest point is:",
+    "options": ["√(2gL)", "√(3gL)", "√(4gL)", "√(5gL)"],
+    "correctIndex": 3,
+    "ncertExplanation": "To just complete a vertical circle, tension at the topmost point is zero (v_top = √(gL)). By energy conservation, ½mv₀² = ½mgL + 2mgL ⇒ v₀ = √(5gL).",
+    "ncertRef": "Class 11 Physics · Ch 5 (Motion in a Vertical Circle)"
+  },
+  {
+    "id": "phy-wep-10",
+    "year": 2024,
+    "chapter": "Work, Energy & Power",
+    "class": "11",
+    "question": "A particle moves from position r₁ = (3î + 2ĵ − 6k̂) m to position r₂ = (14î + 13ĵ + 9k̂) m under the action of a force F = (4î + ĵ + 3k̂) N. The work done by the force is:",
+    "options": ["50 J", "75 J", "100 J", "125 J"],
+    "correctIndex": 2,
+    "ncertExplanation": "Displacement Δr = r₂ − r₁ = 11î + 11ĵ + 15k̂. Work W = F·Δr = 4(11) + 1(11) + 3(15) = 44 + 11 + 45 = 100 J.",
+    "ncertRef": "Class 11 Physics · Ch 5 (Work)"
+  }
+]

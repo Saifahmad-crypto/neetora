@@ -1,0 +1,117 @@
+[
+  {
+    "id": "phy-mp-1",
+    "year": 2023,
+    "chapter": "Motion in a Plane",
+    "class": "11",
+    "question": "A bullet is fired from a gun at the speed of 280 m/s in the direction 30° above the horizontal. The maximum height attained by the bullet is (g = 9.8 m/s², sin 30° = 0.5):",
+    "options": ["2000 m", "1000 m", "3000 m", "2800 m"],
+    "correctIndex": 1,
+    "ncertExplanation": "Maximum height H = u² sin²θ / (2g) = (280² × 0.5²) / (2 × 9.8) = (78400 × 0.25) / 19.6 = 19600 / 19.6 = 1000 m.",
+    "ncertRef": "Class 11 Physics · Ch 3 (Projectile Motion)"
+  },
+  {
+    "id": "phy-mp-2",
+    "year": 2022,
+    "chapter": "Motion in a Plane",
+    "class": "11",
+    "question": "A cricket ball is thrown by a player at a speed of 20 m/s in a direction 30° above the horizontal. The maximum height attained by the ball during its motion is (g = 10 m/s²):",
+    "options": ["5 m", "10 m", "20 m", "25 m"],
+    "correctIndex": 0,
+    "ncertExplanation": "H = u² sin²θ / (2g) = (20² × 0.5²) / (2 × 10) = 100 / 20 = 5 m.",
+    "ncertRef": "Class 11 Physics · Ch 3 (Projectile Motion)"
+  },
+  {
+    "id": "phy-mp-3",
+    "year": 2021,
+    "chapter": "Motion in a Plane",
+    "class": "11",
+    "question": "A particle moving in a circle of radius R with a uniform speed takes a time T to complete one revolution. If this particle were projected with the same speed at an angle 'θ' to the horizontal, the maximum height attained by it equals 4R. The angle of projection θ is given by:",
+    "options": [
+      "θ = cos⁻¹(gT² / π²R)^(1/2)",
+      "θ = sin⁻¹(2gT² / π²R)^(1/2)",
+      "θ = sin⁻¹(gT² / π²R)^(1/2)",
+      "θ = cos⁻¹(2gT² / π²R)^(1/2)"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Speed v = 2πR/T. Maximum height H = v² sin²θ / (2g) = 4R ⇒ (4π²R²/T²) sin²θ / (2g) = 4R ⇒ sin²θ = 2gT² / (π²R) ⇒ θ = sin⁻¹(2gT² / π²R)^(1/2).",
+    "ncertRef": "Class 11 Physics · Ch 3 (Circular & Projectile Motion)"
+  },
+  {
+    "id": "phy-mp-4",
+    "year": 2020,
+    "chapter": "Motion in a Plane",
+    "class": "11",
+    "question": "The speed of a swimmer in still water is 20 m/s. The speed of river water is 10 m/s and is flowing due east. If he is standing on the south bank and wishes to cross the river along the shortest path, the angle at which he should make his strokes w.r.t. north is:",
+    "options": ["30° west", "0°", "60° west", "45° west"],
+    "correctIndex": 0,
+    "ncertExplanation": "For the shortest path (straight north), the westward component of swimmer's velocity must cancel the eastward river velocity: v_s sin θ = v_r ⇒ sin θ = 10/20 = 0.5 ⇒ θ = 30° west of north.",
+    "ncertRef": "Class 11 Physics · Ch 3 (Relative Velocity in Two Dimensions)"
+  },
+  {
+    "id": "phy-mp-5",
+    "year": 2024,
+    "chapter": "Motion in a Plane",
+    "class": "11",
+    "question": "A particle executes uniform circular motion in a horizontal circle of radius 0.2 m with an angular speed of 10 rad/s. The magnitude of its centripetal acceleration is:",
+    "options": ["2 m/s²", "10 m/s²", "20 m/s²", "50 m/s²"],
+    "correctIndex": 2,
+    "ncertExplanation": "Centripetal acceleration a_c = ω²r = 10² × 0.2 = 20 m/s².",
+    "ncertRef": "Class 11 Physics · Ch 3 (Uniform Circular Motion)"
+  },
+  {
+    "id": "phy-mp-6",
+    "year": 2019,
+    "chapter": "Motion in a Plane",
+    "class": "11",
+    "question": "When an object is shot from the bottom of a long smooth inclined plane kept at an angle 60° with horizontal, it can travel a distance x₁ along the plane. When the inclination is decreased to 30° and the same object is shot with the same velocity, it can travel x₂ distance. Then x₁ : x₂ will be:",
+    "options": ["1 : √2", "√2 : 1", "1 : √3", "1 : 2√3"],
+    "correctIndex": 2,
+    "ncertExplanation": "Stopping distance up a smooth incline of angle θ is x = u² / (2g sin θ). Thus x₁/x₂ = sin 30° / sin 60° = (1/2) / (√3/2) = 1 : √3.",
+    "ncertRef": "Class 11 Physics · Ch 3 (Motion in a Plane)"
+  },
+  {
+    "id": "phy-mp-7",
+    "year": 2021,
+    "chapter": "Motion in a Plane",
+    "class": "11",
+    "question": "For two projectiles thrown with the same speed at complementary angles θ and (90° − θ), the ratio of their horizontal ranges is:",
+    "options": ["1 : 1", "tan²θ : 1", "sin θ : cos θ", "1 : 2"],
+    "correctIndex": 0,
+    "ncertExplanation": "Horizontal range R = u² sin(2θ)/g. Replacing θ with (90° − θ) gives sin(180° − 2θ) = sin(2θ), so both projectiles have the exact same horizontal range (1 : 1).",
+    "ncertRef": "Class 11 Physics · Ch 3 (Projectile Motion)"
+  },
+  {
+    "id": "phy-mp-8",
+    "year": 2023,
+    "chapter": "Motion in a Plane",
+    "class": "11",
+    "question": "What is the angle between two non-zero vectors A and B if |A + B| = |A − B|?",
+    "options": ["0°", "45°", "90°", "180°"],
+    "correctIndex": 2,
+    "ncertExplanation": "Squaring both sides: A² + B² + 2AB cos θ = A² + B² − 2AB cos θ ⇒ 4AB cos θ = 0 ⇒ cos θ = 0 ⇒ θ = 90°.",
+    "ncertRef": "Class 11 Physics · Ch 3 (Vectors)"
+  },
+  {
+    "id": "phy-mp-9",
+    "year": 2022,
+    "chapter": "Motion in a Plane",
+    "class": "11",
+    "question": "At the highest point of the trajectory of an oblique projectile, the angle between its velocity vector and acceleration vector is:",
+    "options": ["0°", "45°", "90°", "180°"],
+    "correctIndex": 2,
+    "ncertExplanation": "At the highest point, the vertical component of velocity is zero, so velocity is purely horizontal while acceleration due to gravity g acts vertically downward, making the angle 90°.",
+    "ncertRef": "Class 11 Physics · Ch 3 (Projectile Motion)"
+  },
+  {
+    "id": "phy-mp-10",
+    "year": 2024,
+    "chapter": "Motion in a Plane",
+    "class": "11",
+    "question": "The horizontal range of a projectile is 4√3 times its maximum height. The angle of projection is:",
+    "options": ["30°", "45°", "60°", "90°"],
+    "correctIndex": 0,
+    "ncertExplanation": "Since R / H = 4 / tan θ, we have 4 / tan θ = 4√3 ⇒ tan θ = 1/√3 ⇒ θ = 30°.",
+    "ncertRef": "Class 11 Physics · Ch 3 (Projectile Motion)"
+  }
+]

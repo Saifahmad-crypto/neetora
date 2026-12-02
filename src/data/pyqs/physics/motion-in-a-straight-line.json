@@ -1,0 +1,142 @@
+[
+  {
+    "id": "phy-msl-1",
+    "year": 2023,
+    "chapter": "Motion in a Straight Line",
+    "class": "11",
+    "question": "A vehicle travels half the distance with speed v₁ and the other half with speed v₂. Its average speed is:",
+    "options": [
+      "(v₁ + v₂) / 2",
+      "(2 v₁ v₂) / (v₁ + v₂)",
+      "(v₁ v₂) / (v₁ + v₂)",
+      "(v₁ + v₂) / (v₁ v₂)"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Total distance = d; total time t = (d/2)/v₁ + (d/2)/v₂ = d(v₁ + v₂)/(2v₁v₂). Average speed = d / t = 2v₁v₂ / (v₁ + v₂).",
+    "ncertRef": "Class 11 Physics · Ch 2 (Average Speed)"
+  },
+  {
+    "id": "phy-msl-2",
+    "year": 2022,
+    "chapter": "Motion in a Straight Line",
+    "class": "11",
+    "question": "A ball is thrown vertically downward with a velocity of 20 m/s from the top of a tower. It hits the ground after some time with a velocity of 80 m/s. The height of the tower is (g = 10 m/s²):",
+    "options": ["360 m", "340 m", "320 m", "300 m"],
+    "correctIndex": 3,
+    "ncertExplanation": "Using v² = u² + 2gh: 80² = 20² + 2(10)h ⇒ 6400 − 400 = 20h ⇒ h = 6000 / 20 = 300 m.",
+    "ncertRef": "Class 11 Physics · Ch 2 (Kinematic Equations)"
+  },
+  {
+    "id": "phy-msl-3",
+    "year": 2021,
+    "chapter": "Motion in a Straight Line",
+    "class": "11",
+    "question": "A small block slides down on a smooth inclined plane, starting from rest at time t = 0. Let Sₙ be the distance travelled by the block in the interval t = n − 1 to t = n. Then, the ratio Sₙ / Sₙ₊₁ is:",
+    "options": [
+      "(2n − 1) / (2n + 1)",
+      "(2n + 1) / (2n − 1)",
+      "2n / (2n + 1)",
+      "(2n − 1) / 2n"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "For a body starting from rest with constant acceleration a, Sₙ = (a/2)(2n − 1) and Sₙ₊₁ = (a/2)(2n + 1). Hence Sₙ / Sₙ₊₁ = (2n − 1) / (2n + 1).",
+    "ncertRef": "Class 11 Physics · Ch 2 (Uniformly Accelerated Motion)"
+  },
+  {
+    "id": "phy-msl-4",
+    "year": 2020,
+    "chapter": "Motion in a Straight Line",
+    "class": "11",
+    "question": "A ball is thrown vertically upward with velocity u. The ratio of distances travelled by it in the first half of its ascent time and the second half of its ascent time is:",
+    "options": ["1 : 1", "2 : 1", "3 : 1", "4 : 1"],
+    "correctIndex": 2,
+    "ncertExplanation": "Time of ascent T = u/g, max height H = u²/(2g). In the second half of ascent (from T/2 to T), distance covered is ½g(T/2)² = H/4. Thus distance in first half = 3H/4, giving ratio 3 : 1.",
+    "ncertRef": "Class 11 Physics · Ch 2 (Motion Under Gravity)"
+  },
+  {
+    "id": "phy-msl-5",
+    "year": 2024,
+    "chapter": "Motion in a Straight Line",
+    "class": "11",
+    "question": "The velocity-time (v-t) graph of a particle moving in a straight line is a straight line inclined to the time axis. The area under the v-t graph between t₁ and t₂ represents:",
+    "options": [
+      "Acceleration of the particle",
+      "Displacement of the particle",
+      "Change in acceleration",
+      "Impulse"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The area under the velocity-time curve between instants t₁ and t₂ equals the displacement of the object during that time interval.",
+    "ncertRef": "Class 11 Physics · Ch 2 (Kinematic Equations)"
+  },
+  {
+    "id": "phy-msl-6",
+    "year": 2019,
+    "chapter": "Motion in a Straight Line",
+    "class": "11",
+    "question": "A particle starts from rest with uniform acceleration. Its velocity after n seconds is v. The displacement of the particle in the last two seconds is:",
+    "options": [
+      "2v(n − 1) / n",
+      "v(n − 1) / n",
+      "v(n + 1) / n",
+      "2v(2n + 1) / n"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Acceleration a = v/n. Displacement in last 2 s = s(n) − s(n − 2) = ½a[n² − (n − 2)²] = ½(v/n)(4n − 4) = 2v(n − 1)/n.",
+    "ncertRef": "Class 11 Physics · Ch 2 (Kinematic Equations)"
+  },
+  {
+    "id": "phy-msl-7",
+    "year": 2021,
+    "chapter": "Motion in a Straight Line",
+    "class": "11",
+    "question": "The displacement x of a particle varies with time t as x = ae⁻ᵅᵗ + beᵝᵗ, where a, b, α and β are positive constants. The velocity of the particle will:",
+    "options": [
+      "Be independent of β",
+      "Drop to zero when α = β",
+      "Go on decreasing with time",
+      "Go on increasing with time"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Velocity v = dx/dt = −aαe⁻ᵅᵗ + bβeᵝᵗ. As t increases, −aαe⁻ᵅᵗ becomes less negative and bβeᵝᵗ increases exponentially, so velocity continuously increases with time.",
+    "ncertRef": "Class 11 Physics · Ch 2 (Instantaneous Velocity)"
+  },
+  {
+    "id": "phy-msl-8",
+    "year": 2023,
+    "chapter": "Motion in a Straight Line",
+    "class": "11",
+    "question": "A car moving along a straight highway with speed of 126 km/h is brought to a stop within a distance of 200 m. What is the retardation of the car (assumed uniform)?",
+    "options": ["3.06 m/s²", "2.05 m/s²", "4.06 m/s²", "1.53 m/s²"],
+    "correctIndex": 0,
+    "ncertExplanation": "u = 126 km/h = 126 × 5/18 = 35 m/s. Using v² = u² + 2as with v = 0, a = −35² / (2 × 200) = −1225 / 400 = −3.06 m/s².",
+    "ncertRef": "Class 11 Physics · Ch 2 (NCERT Example 2.6)"
+  },
+  {
+    "id": "phy-msl-9",
+    "year": 2022,
+    "chapter": "Motion in a Straight Line",
+    "class": "11",
+    "question": "The ratio of the distances travelled by a freely falling body (starting from rest) in the 1st, 2nd, 3rd and 4th second is:",
+    "options": [
+      "1 : 2 : 3 : 4",
+      "1 : 4 : 9 : 16",
+      "1 : 3 : 5 : 7",
+      "1 : 1 : 1 : 1"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "By Galileo's law of odd numbers, distances traversed during equal intervals of time by a body falling from rest stand to one another in the ratio 1 : 3 : 5 : 7.",
+    "ncertRef": "Class 11 Physics · Ch 2 (Free Fall)"
+  },
+  {
+    "id": "phy-msl-10",
+    "year": 2024,
+    "chapter": "Motion in a Straight Line",
+    "class": "11",
+    "question": "If the position of a particle is given by x(t) = 4t² − 16t + 20 (in metres), at what time t is its instantaneous velocity zero?",
+    "options": ["1 s", "2 s", "4 s", "8 s"],
+    "correctIndex": 1,
+    "ncertExplanation": "Instantaneous velocity v = dx/dt = 8t − 16. Setting v = 0 gives 8t = 16 ⇒ t = 2 s.",
+    "ncertRef": "Class 11 Physics · Ch 2 (Instantaneous Velocity)"
+  }
+]

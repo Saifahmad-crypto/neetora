@@ -1,0 +1,127 @@
+[
+  {
+    "id": "phy-lm-1",
+    "year": 2023,
+    "chapter": "Laws of Motion",
+    "class": "11",
+    "question": "A football player is moving southward and suddenly turns eastward with the same speed to avoid an opponent. The force that acts on the player while turning is:",
+    "options": [
+      "Along north-east",
+      "Along south-west",
+      "Along north-west",
+      "Along south-east"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Initial velocity v_i = −vĵ (south) and final velocity v_f = vî (east). Change in velocity Δv = v_f − v_i = vî + vĵ, which points along north-east. Hence the force acts along north-east.",
+    "ncertRef": "Class 11 Physics · Ch 4 (Newton's Second Law)"
+  },
+  {
+    "id": "phy-lm-2",
+    "year": 2022,
+    "chapter": "Laws of Motion",
+    "class": "11",
+    "question": "A block of mass m rests on a rough horizontal surface with coefficient of static friction μ. The minimum horizontal force required to just move it is:",
+    "options": ["μmg / 2", "mg / μ", "μmg", "2μmg"],
+    "correctIndex": 2,
+    "ncertExplanation": "Limiting static friction f_max = μN = μmg on a horizontal surface.",
+    "ncertRef": "Class 11 Physics · Ch 4 (Friction)"
+  },
+  {
+    "id": "phy-lm-3",
+    "year": 2021,
+    "chapter": "Laws of Motion",
+    "class": "11",
+    "question": "A ball of mass 0.15 kg is dropped from a height 10 m, strikes the ground and rebounds to the same height. The magnitude of impulse imparted to the ball is (g = 10 m/s²):",
+    "options": ["0 kg·m/s", "4.2 kg·m/s", "2.1 kg·m/s", "1.4 kg·m/s"],
+    "correctIndex": 1,
+    "ncertExplanation": "Speed before impact v = √(2gh) = √(200) = 10√2 ≈ 14.14 m/s. Since it rebounds to the same height, Δp = 2mv = 2 × 0.15 × 14.14 ≈ 4.2 kg·m/s.",
+    "ncertRef": "Class 11 Physics · Ch 4 (Impulse)"
+  },
+  {
+    "id": "phy-lm-4",
+    "year": 2020,
+    "chapter": "Laws of Motion",
+    "class": "11",
+    "question": "Two bodies of mass 4 kg and 6 kg are tied to the ends of a massless string. The string passes over a pulley which is frictionless. The acceleration of the system in terms of acceleration due to gravity (g) is:",
+    "options": ["g", "g / 2", "g / 5", "g / 10"],
+    "correctIndex": 2,
+    "ncertExplanation": "Acceleration of Atwood's machine a = (m₂ − m₁)g / (m₁ + m₂) = (6 − 4)g / (6 + 4) = 2g / 10 = g / 5.",
+    "ncertRef": "Class 11 Physics · Ch 4 (Equilibrium & Connected Bodies)"
+  },
+  {
+    "id": "phy-lm-5",
+    "year": 2024,
+    "chapter": "Laws of Motion",
+    "class": "11",
+    "question": "A car negotiates a banked curve of radius 90 m on a frictionless road. If the banking angle is 45°, the optimum speed of the car is (g = 10 m/s²):",
+    "options": ["20 m/s", "30 m/s", "15 m/s", "10 m/s"],
+    "correctIndex": 1,
+    "ncertExplanation": "Optimum speed on a banked frictionless road is v = √(rg tan θ) = √(90 × 10 × tan 45°) = √900 = 30 m/s.",
+    "ncertRef": "Class 11 Physics · Ch 4 (Circular Motion – Banking of Roads)"
+  },
+  {
+    "id": "phy-lm-6",
+    "year": 2019,
+    "chapter": "Laws of Motion",
+    "class": "11",
+    "question": "A truck is stationary and has a bob suspended by a light string in a frame attached to the truck. The truck suddenly moves to the right with an acceleration a. The pendulum will tilt:",
+    "options": [
+      "To the left and angle of inclination with the vertical is sin⁻¹(g/a)",
+      "To the left and angle of inclination with the vertical is tan⁻¹(a/g)",
+      "To the left and angle of inclination with the vertical is tan⁻¹(g/a)",
+      "To the right and angle of inclination with the vertical is tan⁻¹(a/g)"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In the non-inertial frame of the truck accelerating to the right, a pseudo force ma acts to the left on the bob. Equilibrium gives tan θ = ma / mg = a / g ⇒ θ = tan⁻¹(a/g) to the left.",
+    "ncertRef": "Class 11 Physics · Ch 4 (Newton's Second Law)"
+  },
+  {
+    "id": "phy-lm-7",
+    "year": 2021,
+    "chapter": "Laws of Motion",
+    "class": "11",
+    "question": "A block of mass 10 kg is in contact against the inner wall of a hollow cylindrical drum of radius 1 m. The coefficient of friction between the block and the inner wall is 0.1. The minimum angular velocity needed for the cylinder to keep the block stationary when the cylinder is vertical and rotating about its axis is (g = 10 m/s²):",
+    "options": ["10 rad/s", "10 / 2π rad/s", "√10 rad/s", "10π rad/s"],
+    "correctIndex": 0,
+    "ncertExplanation": "Normal reaction N = mω²r. For no slipping, μN ≥ mg ⇒ μmω²r ≥ mg ⇒ ω_min = √(g / μr) = √(10 / (0.1 × 1)) = 10 rad/s.",
+    "ncertRef": "Class 11 Physics · Ch 4 (Circular Motion & Friction)"
+  },
+  {
+    "id": "phy-lm-8",
+    "year": 2023,
+    "chapter": "Laws of Motion",
+    "class": "11",
+    "question": "A block of mass 2 kg is placed on an inclined plane of angle 30°. If the coefficient of static friction is 0.8, what is the frictional force acting on the block (g = 10 m/s²)?",
+    "options": ["8√3 N", "10 N", "16 N", "20 N"],
+    "correctIndex": 1,
+    "ncertExplanation": "Downward component mg sin 30° = 2 × 10 × 0.5 = 10 N. Limiting friction f_max = μmg cos 30° = 0.8 × 20 × (√3/2) ≈ 13.86 N > 10 N. Since the block stays at rest, static friction equals 10 N.",
+    "ncertRef": "Class 11 Physics · Ch 4 (Friction)"
+  },
+  {
+    "id": "phy-lm-9",
+    "year": 2022,
+    "chapter": "Laws of Motion",
+    "class": "11",
+    "question": "A bullet of mass 10 g moving with a velocity of 100 m/s hits a wooden block and comes to rest after penetrating 5 cm into it. The average resistive force offered by the wooden block is:",
+    "options": ["100 N", "500 N", "1000 N", "2000 N"],
+    "correctIndex": 2,
+    "ncertExplanation": "Using work-energy theorem: F·s = ½mv² ⇒ F = (0.5 × 0.01 × 100²) / 0.05 = 50 / 0.05 = 1000 N.",
+    "ncertRef": "Class 11 Physics · Ch 4 (Newton's Second Law)"
+  },
+  {
+    "id": "phy-lm-10",
+    "year": 2024,
+    "chapter": "Laws of Motion",
+    "class": "11",
+    "question": "A rocket with a lift-off mass 20,000 kg is blasted upwards with an initial acceleration of 5.0 m/s². The initial thrust of the blast is (g = 9.8 m/s²):",
+    "options": [
+      "1.96 × 10⁵ N",
+      "2.96 × 10⁵ N",
+      "1.0 × 10⁵ N",
+      "3.96 × 10⁵ N"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Thrust T = m(g + a) = 20,000 × (9.8 + 5.0) = 20,000 × 14.8 = 2.96 × 10⁵ N.",
+    "ncertRef": "Class 11 Physics · Ch 4 (NCERT Exercise)"
+  }
+]

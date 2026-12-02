@@ -1,0 +1,132 @@
+[
+  {
+    "id": "phy-um-1",
+    "year": 2023,
+    "chapter": "Units and Measurements",
+    "class": "11",
+    "question": "The dimensional formula of Planck's constant (h) is:",
+    "options": ["[M L² T⁻¹]", "[M L² T⁻²]", "[M L T⁻¹]", "[M L² T⁻³]"],
+    "correctIndex": 0,
+    "ncertExplanation": "From E = hν, h = E/ν = [M L² T⁻²] / [T⁻¹] = [M L² T⁻¹].",
+    "ncertRef": "Class 11 Physics · Ch 1 (Dimensional Formulae)"
+  },
+  {
+    "id": "phy-um-2",
+    "year": 2022,
+    "chapter": "Units and Measurements",
+    "class": "11",
+    "question": "A physical quantity P is related to four observables a, b, c and d as P = a³b² / (√c · d). The percentage errors of measurement in a, b, c and d are 1%, 3%, 4% and 2%, respectively. What is the percentage error in the quantity P?",
+    "options": ["10%", "13%", "15%", "12%"],
+    "correctIndex": 1,
+    "ncertExplanation": "ΔP/P × 100% = 3(Δa/a) + 2(Δb/b) + (1/2)(Δc/c) + (Δd/d) = 3(1%) + 2(3%) + 0.5(4%) + 2% = 3% + 6% + 2% + 2% = 13%.",
+    "ncertRef": "Class 11 Physics · Ch 1 (Combination of Errors)"
+  },
+  {
+    "id": "phy-um-3",
+    "year": 2021,
+    "chapter": "Units and Measurements",
+    "class": "11",
+    "question": "The number of significant figures in 0.002300 is:",
+    "options": ["2", "4", "6", "7"],
+    "correctIndex": 1,
+    "ncertExplanation": "If a number is less than 1, the zero(s) on the right of decimal point but to the left of the first non-zero digit are not significant, while trailing zeros in a number with a decimal point are significant. Thus 0.002300 has 4 significant figures (2, 3, 0, 0).",
+    "ncertRef": "Class 11 Physics · Ch 1 (Significant Figures)"
+  },
+  {
+    "id": "phy-um-4",
+    "year": 2020,
+    "chapter": "Units and Measurements",
+    "class": "11",
+    "question": "Which of the following pairs of physical quantities has the SAME dimensions?",
+    "options": [
+      "Torque and Work",
+      "Momentum and Planck's constant",
+      "Stress and Strain",
+      "Force and Power"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Both Torque (r × F) and Work (F · d) have the same dimensional formula [M L² T⁻²].",
+    "ncertRef": "Class 11 Physics · Ch 1 (Dimensions of Physical Quantities)"
+  },
+  {
+    "id": "phy-um-5",
+    "year": 2024,
+    "chapter": "Units and Measurements",
+    "class": "11",
+    "question": "A screw gauge has a least count of 0.01 mm and there are 50 divisions in its circular scale. The pitch of the screw gauge is:",
+    "options": ["0.01 mm", "0.25 mm", "0.5 mm", "1.0 mm"],
+    "correctIndex": 2,
+    "ncertExplanation": "Least count = Pitch / Number of divisions on circular scale. Therefore, Pitch = 0.01 mm × 50 = 0.5 mm.",
+    "ncertRef": "Class 11 Physics · Ch 1 (Measurement of Length)"
+  },
+  {
+    "id": "phy-um-6",
+    "year": 2019,
+    "chapter": "Units and Measurements",
+    "class": "11",
+    "question": "In a vernier callipers, N divisions of vernier scale coincide with (N − 1) divisions of main scale (in which 1 division represents 1 mm). The least count of the instrument in cm is:",
+    "options": ["1 / N", "1 / (10N)", "1 / (N − 1)", "N / 10"],
+    "correctIndex": 1,
+    "ncertExplanation": "1 VSD = ((N − 1)/N) MSD. Least count = 1 MSD − 1 VSD = (1/N) mm = 1/(10N) cm.",
+    "ncertRef": "Class 11 Physics · Ch 1 (Measurement of Length)"
+  },
+  {
+    "id": "phy-um-7",
+    "year": 2021,
+    "chapter": "Units and Measurements",
+    "class": "11",
+    "question": "Taking into account the significant figures, what is the value of 9.99 m − 0.0099 m?",
+    "options": ["9.98 m", "9.980 m", "9.9 m", "9.9801 m"],
+    "correctIndex": 0,
+    "ncertExplanation": "9.99 − 0.0099 = 9.9801. In subtraction, the final result should retain as many decimal places as are there in the number with the least decimal places (2 decimal places in 9.99), giving 9.98 m.",
+    "ncertRef": "Class 11 Physics · Ch 1 (Significant Figures)"
+  },
+  {
+    "id": "phy-um-8",
+    "year": 2023,
+    "chapter": "Units and Measurements",
+    "class": "11",
+    "question": "The dimensional formula for universal gravitational constant G is:",
+    "options": [
+      "[M⁻¹ L³ T⁻²]",
+      "[M L³ T⁻²]",
+      "[M⁻¹ L² T⁻²]",
+      "[M L⁻¹ T⁻²]"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "From F = G m₁ m₂ / r², G = F r² / (m₁ m₂) = [M L T⁻²][L²] / [M²] = [M⁻¹ L³ T⁻²].",
+    "ncertRef": "Class 11 Physics · Ch 1 (Dimensional Analysis)"
+  },
+  {
+    "id": "phy-um-9",
+    "year": 2022,
+    "chapter": "Units and Measurements",
+    "class": "11",
+    "question": "Plane angle and solid angle have:",
+    "options": [
+      "Both units and dimensions",
+      "Units but no dimensions",
+      "Dimensions but no units",
+      "Neither units nor dimensions"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Plane angle (radian) and solid angle (steradian) are dimensionless quantities because they are ratios of like quantities, yet they have SI units.",
+    "ncertRef": "Class 11 Physics · Ch 1 (The International System of Units)"
+  },
+  {
+    "id": "phy-um-10",
+    "year": 2024,
+    "chapter": "Units and Measurements",
+    "class": "11",
+    "question": "The dimensional formula of coefficient of viscosity (η) is:",
+    "options": [
+      "[M L⁻¹ T⁻¹]",
+      "[M L T⁻¹]",
+      "[M L⁻¹ T⁻²]",
+      "[M L⁻² T⁻¹]"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "From Stokes' law F = 6πηrv, η = F / (6πrv) = [M L T⁻²] / ([L][L T⁻¹]) = [M L⁻¹ T⁻¹].",
+    "ncertRef": "Class 11 Physics · Ch 1 (Dimensional Formulae)"
+  }
+]

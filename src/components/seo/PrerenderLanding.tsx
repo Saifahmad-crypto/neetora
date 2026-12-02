@@ -173,6 +173,33 @@ export function PrerenderPage({ meta }: { meta: RouteSeoMeta }) {
           </div>
         </section>
 
+        {meta.path === '/about' && (
+          <section className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div>
+              <h2 className="text-lg font-bold text-white">Why NEETORA</h2>
+              <p className="mt-1 text-sm text-slate-300">
+                100% free, NCERT-focused, and no login required.
+              </p>
+            </div>
+            <div>
+              <h2 className="text-lg font-bold text-white">What&apos;s inside</h2>
+              <p className="mt-1 text-sm text-slate-300">
+                Chapter-wise PYQs, mock tests, AI doubt solver, and flashcards.
+              </p>
+            </div>
+            <div>
+              <h2 className="text-lg font-bold text-white">Feedback</h2>
+              <p className="mt-1 text-sm text-slate-300">
+                We read every message via{' '}
+                <a href="/contact" className="text-teal-400 underline">
+                  /contact
+                </a>
+                .
+              </p>
+            </div>
+          </section>
+        )}
+
         {isHome && (
           <>
             <section aria-labelledby="features-heading" className="mt-12">

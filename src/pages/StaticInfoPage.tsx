@@ -22,6 +22,44 @@ export function StaticInfoPage({ kind }: { kind: StaticPageKind }) {
             student from Bihar. I built NEETORA to give NEET aspirants free,
             NCERT-focused practice, no subscriptions, no login.
           </p>
+
+          <div className="grid grid-cols-1 gap-4 pt-2 sm:grid-cols-3">
+            <section className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-[#131d38]">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                Why NEETORA
+              </h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                100% free, strictly NCERT-focused, and zero login friction so
+                you can start practicing immediately.
+              </p>
+            </section>
+
+            <section className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-[#131d38]">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                What&apos;s inside
+              </h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                Chapter-wise PYQs, NTA-style mock tests, NCERT-grounded AI doubt
+                solver, and quick-revision flashcards.
+              </p>
+            </section>
+
+            <section className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-[#131d38]">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                Feedback
+              </h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                We read every message sent via{' '}
+                <Link
+                  to="/contact"
+                  className="font-semibold text-teal-600 hover:underline dark:text-teal-400"
+                >
+                  /contact
+                </Link>{' '}
+                to fix mistakes and improve fast.
+              </p>
+            </section>
+          </div>
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <Link
               to="/ncert-practice"

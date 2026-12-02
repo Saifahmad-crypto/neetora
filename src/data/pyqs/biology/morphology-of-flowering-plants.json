@@ -1,0 +1,132 @@
+[
+  {
+    "id": "bio-mfp-1",
+    "year": 2022,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "Which type of placentation is found in Dianthus and Primrose?",
+    "options": ["Axile", "Parietal", "Free central", "Basal"],
+    "correctIndex": 2,
+    "ncertExplanation": "When the ovules are borne on the central axis and septa are absent, as in Dianthus and Primrose, the placentation is called free central.",
+    "ncertRef": "Class 11 Biology · Ch 5 (Placentation)"
+  },
+  {
+    "id": "bio-mfp-2",
+    "year": 2023,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "Diadelphous stamens (9+1 arrangement) are characteristic of which plant family?",
+    "options": ["Brassicaceae", "Solanaceae", "Fabaceae", "Liliaceae"],
+    "correctIndex": 2,
+    "ncertExplanation": "In Pea (Family Fabaceae), the stamens are diadelphous—united into two bundles (9)+1. China rose has monoadelphous and Citrus has polyadelphous stamens.",
+    "ncertRef": "Class 11 Biology · Ch 5 (Androecium)"
+  },
+  {
+    "id": "bio-mfp-3",
+    "year": 2021,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "In vexillary aestivation (papilionaceous corolla), the largest posterior petal is called:",
+    "options": ["Wing", "Keel", "Standard (vexillum)", "Bract"],
+    "correctIndex": 2,
+    "ncertExplanation": "In pea and bean flowers (vexillary aestivation), there are five petals: the largest (standard) overlaps the two lateral petals (wings) which in turn overlap the two smallest anterior petals (keel).",
+    "ncertRef": "Class 11 Biology · Ch 5 (Aestivation)"
+  },
+  {
+    "id": "bio-mfp-4",
+    "year": 2024,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "Epipetalous stamens (stamens attached to petals) are found in:",
+    "options": ["Lily", "Brinjal", "Mustard", "Pea"],
+    "correctIndex": 1,
+    "ncertExplanation": "When stamens are attached to the petals, they are epipetalous as in brinjal (Solanaceae), or epiphyllous when attached to the perianth as in the flowers of lily.",
+    "ncertRef": "Class 11 Biology · Ch 5 (Androecium)"
+  },
+  {
+    "id": "bio-mfp-5",
+    "year": 2020,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "The region of the root from where root hairs arise is:",
+    "options": [
+      "Root cap",
+      "Region of meristematic activity",
+      "Region of elongation",
+      "Region of maturation"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "From the region of maturation, some of the epidermal cells form very fine and delicate, thread-like structures called root hairs which absorb water and minerals.",
+    "ncertRef": "Class 11 Biology · Ch 5 (Regions of the Root)"
+  },
+  {
+    "id": "bio-mfp-6",
+    "year": 2019,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "In monocotyledonous seeds (e.g., maize), the single large shield-shaped cotyledon is known as:",
+    "options": ["Coleoptile", "Coleorhiza", "Scutellum", "Aleurone layer"],
+    "correctIndex": 2,
+    "ncertExplanation": "The embryo of monocotyledonous seeds consists of one large and shield-shaped cotyledon known as scutellum and a short axis with a plumule (enclosed in coleoptile) and a radicle (enclosed in coleorhiza).",
+    "ncertRef": "Class 11 Biology · Ch 5 (Structure of a Monocotyledonous Seed)"
+  },
+  {
+    "id": "bio-mfp-7",
+    "year": 2023,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "Which of the following is an example of an epigynous flower (inferior ovary)?",
+    "options": [
+      "Mustard and China rose",
+      "Plum, rose and peach",
+      "Guava, cucumber and ray florets of sunflower",
+      "Brinjal and pea"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In epigynous flowers, the margin of thalamus grows upward enclosing the ovary completely and getting fused with it (inferior ovary), as in guava, cucumber, and ray florets of sunflower.",
+    "ncertRef": "Class 11 Biology · Ch 5 (The Flower)"
+  },
+  {
+    "id": "bio-mfp-8",
+    "year": 2022,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "Whorled phyllotaxy (more than two leaves arise at a node and form a whorl) is seen in:",
+    "options": ["China rose", "Calotropis", "Alstonia", "Guava"],
+    "correctIndex": 2,
+    "ncertExplanation": "In whorled phyllotaxy, more than two leaves arise at a node and form a whorl, as in Alstonia (Calotropis and guava show opposite; China rose shows alternate).",
+    "ncertRef": "Class 11 Biology · Ch 5 (Phyllotaxy)"
+  },
+  {
+    "id": "bio-mfp-9",
+    "year": 2024,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "In coconut and mango, the fruit is a drupe which develops from:",
+    "options": [
+      "Multicarpellary apocarpous ovaries",
+      "Monocarpellary superior ovaries and is one-seeded",
+      "Inferior bicarpellary ovaries",
+      "Polycarpellary syncarpous ovaries"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In mango and coconut, the fruit is known as a drupe; they develop from monocarpellary superior ovaries and are one-seeded.",
+    "ncertRef": "Class 11 Biology · Ch 5 (The Fruit)"
+  },
+  {
+    "id": "bio-mfp-10",
+    "year": 2025,
+    "chapter": "Morphology of Flowering Plants",
+    "class": "11",
+    "question": "Which floral symmetry is shown by Canna?",
+    "options": [
+      "Actinomorphic (radial)",
+      "Zygomorphic (bilateral)",
+      "Asymmetric (irregular)",
+      "Pentamerous radial"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "A flower is asymmetric (irregular) if it cannot be divided into two similar halves by any vertical plane passing through the centre, as in Canna.",
+    "ncertRef": "Class 11 Biology · Ch 5 (The Flower)"
+  }
+]

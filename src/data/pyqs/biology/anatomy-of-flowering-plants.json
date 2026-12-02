@@ -1,0 +1,157 @@
+[
+  {
+    "id": "bio-afp-1",
+    "year": 2022,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "In grasses, certain adaxial epidermal cells along the veins modify themselves into large, empty, colourless cells called:",
+    "options": [
+      "Subsidiary cells",
+      "Bulliform cells",
+      "Companion cells",
+      "Passage cells"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In grasses, bulliform cells absorb water and become turgid so the leaf surface is exposed; when flaccid due to water stress, they make the leaves curl inwards to minimise water loss.",
+    "ncertRef": "Class 11 Biology · Ch 6 (Isobilateral Monocot Leaf)"
+  },
+  {
+    "id": "bio-afp-2",
+    "year": 2023,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "Casparian strips, composed of waxy suberin material, are present on the tangential and radial walls of:",
+    "options": [
+      "Epidermis",
+      "Pericycle",
+      "Endodermis of roots",
+      "Hypodermis"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "The tangential as well as radial walls of the endodermal cells in roots have a deposition of water-impermeable, waxy material suberin in the form of casparian strips.",
+    "ncertRef": "Class 11 Biology · Ch 6 (Dicotyledonous Root)"
+  },
+  {
+    "id": "bio-afp-3",
+    "year": 2021,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "Conjoint, collateral, and closed vascular bundles with a sclerenchymatous bundle sheath are characteristic of:",
+    "options": [
+      "Dicotyledonous stem",
+      "Monocotyledonous stem",
+      "Dicotyledonous root",
+      "Monocotyledonous root"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Monocot stems have scattered vascular bundles, each surrounded by a sclerenchymatous bundle sheath, and the vascular bundles are conjoint and closed (lack cambium).",
+    "ncertRef": "Class 11 Biology · Ch 6 (Monocotyledonous Stem)"
+  },
+  {
+    "id": "bio-afp-4",
+    "year": 2020,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "Which cells lack a nucleus at maturity and have their functions controlled by the nucleus of companion cells?",
+    "options": [
+      "Xylem parenchyma",
+      "Sieve tube elements",
+      "Tracheids",
+      "Bast fibres"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "A mature sieve tube element possesses a peripheral cytoplasm and a large vacuole but lacks a nucleus; its functions are controlled by the nucleus of companion cells.",
+    "ncertRef": "Class 11 Biology · Ch 6 (Phloem)"
+  },
+  {
+    "id": "bio-afp-5",
+    "year": 2024,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "In a monocotyledonous root, how many xylem bundles are usually present?",
+    "options": [
+      "2 to 4 (diarch to tetrarch)",
+      "More than six (polyarch)",
+      "Always one (monarch)",
+      "Absent"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Compared to dicot roots (which have fewer xylem bundles, 2–4), there are usually more than six (polyarch) xylem bundles in the monocot root, along with a large and well-developed pith.",
+    "ncertRef": "Class 11 Biology · Ch 6 (Monocotyledonous Root)"
+  },
+  {
+    "id": "bio-afp-6",
+    "year": 2019,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "The stomatal apparatus consists of:",
+    "options": [
+      "Guard cells only",
+      "Stomatal aperture, guard cells, and surrounding subsidiary cells",
+      "Lenticels and guard cells",
+      "Trichomes and epidermal cells"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The stomatal aperture, guard cells, and the surrounding subsidiary cells are together called stomatal apparatus.",
+    "ncertRef": "Class 11 Biology · Ch 6 (Epidermal Tissue System)"
+  },
+  {
+    "id": "bio-afp-7",
+    "year": 2023,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "In roots, the arrangement of primary xylem with protoxylem towards the periphery and metaxylem towards the centre is called:",
+    "options": ["Endarch", "Exarch", "Mesarch", "Polyarch"],
+    "correctIndex": 1,
+    "ncertExplanation": "In stems, protoxylem lies towards the centre (pith) and metaxylem towards the periphery (endarch). In roots, protoxylem lies towards periphery and metaxylem towards the centre (exarch).",
+    "ncertRef": "Class 11 Biology · Ch 6 (Xylem)"
+  },
+  {
+    "id": "bio-afp-8",
+    "year": 2022,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "In a dicotyledonous stem, the 'starch sheath' refers to the:",
+    "options": [
+      "Hypodermis",
+      "Endodermis (innermost layer of cortex)",
+      "Pericycle",
+      "Pith"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In a dicot stem, the innermost layer of the cortex is called the endodermis; the cells of the endodermis are rich in starch grains and the layer is also referred to as the starch sheath.",
+    "ncertRef": "Class 11 Biology · Ch 6 (Dicotyledonous Stem)"
+  },
+  {
+    "id": "bio-afp-9",
+    "year": 2024,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "In gymnosperms, which phloem elements are present in place of sieve tubes and companion cells?",
+    "options": [
+      "Tracheids and vessels",
+      "Albuminous cells and sieve cells",
+      "Sclereids and fibres",
+      "Collenchyma and parenchyma"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Gymnosperms have albuminous cells and sieve cells; they lack sieve tubes and companion cells.",
+    "ncertRef": "Class 11 Biology · Ch 6 (Phloem)"
+  },
+  {
+    "id": "bio-afp-10",
+    "year": 2025,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "The hypodermis of a dicotyledonous stem is composed of which tissue?",
+    "options": [
+      "Sclerenchyma",
+      "Collenchyma",
+      "Aerenchyma",
+      "Chlorenchyma"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In a dicot stem, the hypodermis consists of a few layers of collenchymatous cells just below the epidermis, providing mechanical strength to the young stem (monocot stem hypodermis is sclerenchymatous).",
+    "ncertRef": "Class 11 Biology · Ch 6 (Dicotyledonous Stem)"
+  }
+]

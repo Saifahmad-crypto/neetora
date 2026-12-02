@@ -1,0 +1,127 @@
+[
+  {
+    "id": "bio-ak-1",
+    "year": 2021,
+    "chapter": "Animal Kingdom",
+    "class": "11",
+    "question": "Bilaterally symmetrical and acoelomate animals are exemplified by:",
+    "options": ["Ctenophora", "Platyhelminthes", "Aschelminthes", "Annelida"],
+    "correctIndex": 1,
+    "ncertExplanation": "Platyhelminthes (flatworms) are bilaterally symmetrical, triploblastic, and acoelomate animals with organ level of organisation.",
+    "ncertRef": "Class 11 Biology · Ch 4 (Phylum Platyhelminthes)"
+  },
+  {
+    "id": "bio-ak-2",
+    "year": 2023,
+    "chapter": "Animal Kingdom",
+    "class": "11",
+    "question": "Which of the following is NOT a characteristic feature of Phylum Ctenophora?",
+    "options": [
+      "Eight external rows of ciliated comb plates",
+      "Bioluminescence",
+      "Presence of cnidoblasts",
+      "Exclusively marine habitat"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Cnidoblasts (stinging cells) are characteristic of Phylum Cnidaria (Coelenterata), whereas ctenophores are exclusively marine, show bioluminescence, and bear eight rows of ciliated comb plates.",
+    "ncertRef": "Class 11 Biology · Ch 4 (Phylum Ctenophora)"
+  },
+  {
+    "id": "bio-ak-3",
+    "year": 2022,
+    "chapter": "Animal Kingdom",
+    "class": "11",
+    "question": "In which phylum is a water vascular system present, helping in locomotion, capture and transport of food, and respiration?",
+    "options": ["Porifera", "Echinodermata", "Mollusca", "Hemichordata"],
+    "correctIndex": 1,
+    "ncertExplanation": "The most distinctive feature of echinoderms is the presence of a water vascular system (Note: Porifera has a water transport or canal system).",
+    "ncertRef": "Class 11 Biology · Ch 4 (Phylum Echinodermata)"
+  },
+  {
+    "id": "bio-ak-4",
+    "year": 2020,
+    "chapter": "Animal Kingdom",
+    "class": "11",
+    "question": "Which class of vertebrates has a jawless circular mouth for sucking, 6–15 pairs of gill slits, and lacks scales and paired fins?",
+    "options": ["Chondrichthyes", "Osteichthyes", "Cyclostomata", "Amphibia"],
+    "correctIndex": 2,
+    "ncertExplanation": "All living members of the class Cyclostomata (e.g., Petromyzon, Myxine) are ectoparasites on some fishes, have an elongated body with 6–15 pairs of gill slits, a sucking circular mouth without jaws, and lack scales and paired fins.",
+    "ncertRef": "Class 11 Biology · Ch 4 (Class Cyclostomata)"
+  },
+  {
+    "id": "bio-ak-5",
+    "year": 2024,
+    "chapter": "Animal Kingdom",
+    "class": "11",
+    "question": "Which of the following pairs of animals belongs to Class Chondrichthyes (cartilaginous fishes) with placoid scales and no air bladder?",
+    "options": [
+      "Exocoetus and Hippocampus",
+      "Scoliodon and Pristis",
+      "Labeo and Catla",
+      "Betta and Pterophyllum"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Scoliodon (Dog fish) and Pristis (Saw fish) are Chondrichthyes with cartilaginous endoskeleton, placoid scales, and no air bladder (so they must swim constantly to avoid sinking).",
+    "ncertRef": "Class 11 Biology · Ch 4 (Class Chondrichthyes)"
+  },
+  {
+    "id": "bio-ak-6",
+    "year": 2019,
+    "chapter": "Animal Kingdom",
+    "class": "11",
+    "question": "Malpighian tubules serve as excretory organs in which phylum?",
+    "options": ["Annelida", "Arthropoda", "Mollusca", "Aschelminthes"],
+    "correctIndex": 1,
+    "ncertExplanation": "In Phylum Arthropoda, excretion takes place through malpighian tubules, whereas Annelida uses nephridia and Platyhelminthes uses flame cells.",
+    "ncertRef": "Class 11 Biology · Ch 4 (Phylum Arthropoda)"
+  },
+  {
+    "id": "bio-ak-7",
+    "year": 2023,
+    "chapter": "Animal Kingdom",
+    "class": "11",
+    "question": "Radula, a file-like rasping organ for feeding, is present in the mouth of members of:",
+    "options": ["Arthropoda", "Mollusca", "Annelida", "Echinodermata"],
+    "correctIndex": 1,
+    "ncertExplanation": "In Phylum Mollusca, the mouth contains a file-like rasping organ for feeding, called radula.",
+    "ncertRef": "Class 11 Biology · Ch 4 (Phylum Mollusca)"
+  },
+  {
+    "id": "bio-ak-8",
+    "year": 2022,
+    "chapter": "Animal Kingdom",
+    "class": "11",
+    "question": "Metamerism (true segmentation where the body is externally and internally divided into segments with serial repetition of at least some organs) is observed in:",
+    "options": ["Earthworm (Annelida)", "Taenia", "Asterias", "Pila"],
+    "correctIndex": 0,
+    "ncertExplanation": "In some animals, the body is externally and internally divided into segments with a serial repetition of at least some organs—for example, in earthworm (Annelida), this phenomenon is known as metamerism.",
+    "ncertRef": "Class 11 Biology · Ch 4 (Segmentation)"
+  },
+  {
+    "id": "bio-ak-9",
+    "year": 2025,
+    "chapter": "Animal Kingdom",
+    "class": "11",
+    "question": "Which mammalian feature is an exception in Ornithorhynchus (Platypus)?",
+    "options": [
+      "Presence of mammary glands",
+      "Presence of hair on skin",
+      "Oviparous (egg-laying) reproduction",
+      "Four-chambered heart"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Most mammals are viviparous with a few exceptions—Ornithorhynchus (Platypus) is oviparous (egg-laying).",
+    "ncertRef": "Class 11 Biology · Ch 4 (Class Mammalia)"
+  },
+  {
+    "id": "bio-ak-10",
+    "year": 2021,
+    "chapter": "Animal Kingdom",
+    "class": "11",
+    "question": "Pneumatic (hollow with air cavities) long bones and air sacs connected to lungs are characteristic of:",
+    "options": ["Reptilia", "Aves", "Amphibia", "Mammalia"],
+    "correctIndex": 1,
+    "ncertExplanation": "In Class Aves, the endoskeleton is fully ossified and the long bones are hollow with air cavities (pneumatic), and air sacs connected to lungs supplement respiration.",
+    "ncertRef": "Class 11 Biology · Ch 4 (Class Aves)"
+  }
+]

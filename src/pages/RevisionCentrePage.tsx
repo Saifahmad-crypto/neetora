@@ -13,6 +13,7 @@ import {
 import { AppShell } from '../components/layout/AppShell'
 import { useAuth } from '../context/AuthContext'
 import { NCERT_QUESTION_BANK } from '../data/ncertQuestions'
+import { NEET_SYLLABUS } from '../data/neetSyllabus'
 import {
   FLASHCARDS_DATA,
   FORMULA_MNEMONICS,
@@ -33,6 +34,9 @@ export function RevisionCentrePage() {
   const [tab, setTab] = useState<'flashcards' | 'sheets' | 'bookmarks' | 'queue'>(
     'flashcards',
   )
+  const [cardSubject, setCardSubject] = useState<'All' | NeetSubject>('All')
+  const [cardClass, setCardClass] = useState<'All' | '11' | '12'>('All')
+  const [cardChapter, setCardChapter] = useState<string>('All')
   const [cardIndex, setCardIndex] = useState(0)
   const [flipped, setFlipped] = useState(false)
   const [sheetFilter, setSheetFilter] = useState<'All' | NeetSubject>('All')
@@ -104,7 +108,26 @@ export function RevisionCentrePage() {
     }
   }
 
-  const activeCard = FLASHCARDS_DATA[cardIndex]
+  const flashcardChapterOptions = NEET_SYLLABUS.filter(
+    (item) =>
+      (cardSubject === 'All' || item.subject === cardSubject) &&
+      (cardClass === 'All' || item.classLevel === cardClass),
+  ).map((item) => ({
+    ...item,
+    hasData: FLASHCARDS_DATA.some(
+      (fc) => fc.subject === item.subject && fc.chapter === item.chapter,
+    ),
+  }))
+
+  const filteredCards = FLASHCARDS_DATA.filter(
+    (fc) =>
+      (cardSubject === 'All' || fc.subject === cardSubject) &&
+      (cardChapter === 'All' || fc.chapter === cardChapter),
+  )
+
+  const safeCardIndex =
+    filteredCards.length > 0 ? cardIndex % filteredCards.length : 0
+  const activeCard = filteredCards[safeCardIndex]
   const bookmarkedQuestions = NCERT_QUESTION_BANK.filter((q) =>
     bookmarkIds.includes(q.id),
   )
@@ -162,55 +185,127 @@ export function RevisionCentrePage() {
       )}
 
       {tab === 'flashcards' && (
-        <div className="mx-auto max-w-xl space-y-4">
-          <button
-            type="button"
-            onClick={() => setFlipped((f) => !f)}
-            className="flex min-h-[240px] w-full cursor-pointer flex-col justify-between rounded-3xl border border-slate-200 bg-white p-7 text-left shadow-sm transition-transform hover:scale-[1.01] dark:border-slate-800 dark:bg-[#0d152a]"
-          >
-            <div className="flex w-full items-center justify-between">
-              <span className="rounded-full bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-700 dark:text-teal-300">
-                {activeCard.subject} · {activeCard.chapter}
-              </span>
-              <span className="text-xs text-slate-400">
-                {flipped ? 'Answer' : 'Tap to flip'}
-              </span>
-            </div>
+        <div className="mx-auto max-w-2xl space-y-4">
+          <div className="flex flex-wrap items-center gap-2">
+            {(['All', ...SUBJECTS] as const).map((subj) => (
+              <button
+                key={subj}
+                type="button"
+                onClick={() => {
+                  setCardSubject(subj)
+                  setCardChapter('All')
+                  setCardIndex(0)
+                  setFlipped(false)
+                }}
+                className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium ${
+                  cardSubject === subj
+                    ? 'bg-[#111111] text-white dark:bg-teal-600'
+                    : 'bg-white text-slate-600 dark:bg-[#0d152a] dark:text-slate-300'
+                }`}
+              >
+                {subj}
+              </button>
+            ))}
 
-            <p className="my-6 text-lg font-medium leading-relaxed">
-              {flipped ? activeCard.back : activeCard.front}
-            </p>
-
-            <span className="text-xs text-slate-400">
-              Card {cardIndex + 1} of {FLASHCARDS_DATA.length}
-            </span>
-          </button>
-
-          <div className="flex items-center justify-between">
-            <button
-              type="button"
-              onClick={() => {
+            <select
+              aria-label="Filter flashcards by class"
+              value={cardClass}
+              onChange={(e) => {
+                setCardClass(e.target.value as 'All' | '11' | '12')
+                setCardChapter('All')
+                setCardIndex(0)
                 setFlipped(false)
-                setCardIndex(
-                  (i) =>
-                    (i - 1 + FLASHCARDS_DATA.length) % FLASHCARDS_DATA.length,
-                )
               }}
-              className="cursor-pointer rounded-full border border-slate-200 bg-white px-5 py-2 text-xs font-semibold dark:border-slate-700 dark:bg-[#0d152a]"
+              className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-200"
             >
-              Previous
-            </button>
-            <button
-              type="button"
-              onClick={() => {
+              <option value="All">All Classes</option>
+              <option value="11">Class 11</option>
+              <option value="12">Class 12</option>
+            </select>
+
+            <select
+              aria-label="Filter flashcards by chapter"
+              value={cardChapter}
+              onChange={(e) => {
+                setCardChapter(e.target.value)
+                setCardIndex(0)
                 setFlipped(false)
-                setCardIndex((i) => (i + 1) % FLASHCARDS_DATA.length)
               }}
-              className="cursor-pointer rounded-full bg-violet-600 px-5 py-2 text-xs font-semibold text-white hover:bg-violet-500"
+              className="max-w-[230px] rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-200"
             >
-              Next Card
-            </button>
+              <option value="All">All Available Chapters</option>
+              {flashcardChapterOptions.map((ch) => (
+                <option
+                  key={`${ch.subject}-${ch.chapter}`}
+                  value={ch.chapter}
+                  disabled={!ch.hasData}
+                >
+                  {ch.hasData
+                    ? `${ch.chapter} (Class ${ch.classLevel})`
+                    : `${ch.chapter} (Coming soon)`}
+                </option>
+              ))}
+            </select>
           </div>
+
+          {!activeCard ? (
+            <div className="rounded-3xl border border-dashed border-slate-200 bg-white p-10 text-center dark:border-slate-800 dark:bg-[#0d152a]">
+              <p className="text-sm font-semibold">
+                Flashcards for this chapter are coming soon
+              </p>
+            </div>
+          ) : (
+            <>
+              <button
+                type="button"
+                onClick={() => setFlipped((f) => !f)}
+                className="flex min-h-[240px] w-full cursor-pointer flex-col justify-between rounded-3xl border border-slate-200 bg-white p-7 text-left shadow-sm transition-transform hover:scale-[1.01] dark:border-slate-800 dark:bg-[#0d152a]"
+              >
+                <div className="flex w-full items-center justify-between">
+                  <span className="rounded-full bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-700 dark:text-teal-300">
+                    {activeCard.subject} · {activeCard.chapter}
+                  </span>
+                  <span className="text-xs text-slate-400">
+                    {flipped ? 'Answer' : 'Tap to flip'}
+                  </span>
+                </div>
+
+                <p className="my-6 text-lg font-medium leading-relaxed">
+                  {flipped ? activeCard.back : activeCard.front}
+                </p>
+
+                <span className="text-xs text-slate-400">
+                  Card {safeCardIndex + 1} of {filteredCards.length}
+                </span>
+              </button>
+
+              <div className="flex items-center justify-between">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFlipped(false)
+                    setCardIndex(
+                      (i) =>
+                        (i - 1 + filteredCards.length) % filteredCards.length,
+                    )
+                  }}
+                  className="cursor-pointer rounded-full border border-slate-200 bg-white px-5 py-2 text-xs font-semibold dark:border-slate-700 dark:bg-[#0d152a]"
+                >
+                  Previous
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFlipped(false)
+                    setCardIndex((i) => (i + 1) % filteredCards.length)
+                  }}
+                  className="cursor-pointer rounded-full bg-violet-600 px-5 py-2 text-xs font-semibold text-white hover:bg-violet-500"
+                >
+                  Next Card
+                </button>
+              </div>
+            </>
+          )}
         </div>
       )}
 

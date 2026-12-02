@@ -11,6 +11,7 @@ import {
 import { AppShell } from '../components/layout/AppShell'
 import { useAuth } from '../context/AuthContext'
 import { NCERT_QUESTION_BANK, type NcertMcq } from '../data/ncertQuestions'
+import { NEET_SYLLABUS } from '../data/neetSyllabus'
 import { BIOLOGY_CHAPTER_CATALOG } from '../data/pyqs/biology'
 import {
   checkInDailyStreak,
@@ -68,21 +69,23 @@ export function NcertPracticePage() {
   )
 
   const chapters = useMemo(() => {
-    if (selectedSubject === 'Biology') {
-      return BIOLOGY_CHAPTER_CATALOG.filter(
-        (c) => selectedClass === 'All' || c.class === selectedClass,
-      ).map((c) => ({
-        name: c.chapter,
-        hasData: c.items.length > 0,
-      }))
-    }
-    const list = NCERT_QUESTION_BANK.filter(
-      (q) =>
-        q.subject === selectedSubject &&
-        (selectedClass === 'All' || q.classLevel === selectedClass),
-    ).map((q) => q.chapter)
-    return Array.from(new Set(list)).map((name) => ({ name, hasData: true }))
-  }, [selectedSubject, selectedClass])
+    const pool =
+      selectedSubject === 'Biology'
+        ? biologyQuestions
+        : NCERT_QUESTION_BANK.filter((q) => q.subject === selectedSubject)
+
+    const chaptersWithData = new Set(pool.map((q) => q.chapter))
+
+    return NEET_SYLLABUS.filter(
+      (item) =>
+        item.subject === selectedSubject &&
+        (selectedClass === 'All' || item.classLevel === selectedClass),
+    ).map((item) => ({
+      name: item.chapter,
+      classLevel: item.classLevel,
+      hasData: chaptersWithData.has(item.chapter),
+    }))
+  }, [biologyQuestions, selectedSubject, selectedClass])
 
   const questions = useMemo(() => {
     const pool =

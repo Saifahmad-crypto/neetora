@@ -10,6 +10,9 @@ import {
 } from 'lucide-react'
 import { AppShell } from '../components/layout/AppShell'
 import { useAuth } from '../context/AuthContext'
+import { NCERT_QUESTION_BANK } from '../data/ncertQuestions'
+import { NEET_SYLLABUS } from '../data/neetSyllabus'
+import { BIOLOGY_CHAPTER_CATALOG } from '../data/pyqs/biology'
 import {
   checkInDailyStreak,
   getStreakState,
@@ -216,7 +219,10 @@ export function StudyPlannerPage() {
                   <select
                     id="task-subject"
                     value={subject}
-                    onChange={(e) => setSubject(e.target.value as NeetSubject)}
+                    onChange={(e) => {
+                      setSubject(e.target.value as NeetSubject)
+                      setChapter('')
+                    }}
                     className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#131d38]"
                   >
                     {SUBJECTS.map((s) => (
@@ -246,6 +252,45 @@ export function StudyPlannerPage() {
                     <option value="low">Low</option>
                   </select>
                 </div>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="task-chapter"
+                  className="block text-xs font-medium text-slate-600 dark:text-slate-300"
+                >
+                  NCERT Chapter
+                </label>
+                <select
+                  id="task-chapter"
+                  value={chapter}
+                  onChange={(e) => setChapter(e.target.value)}
+                  className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#131d38]"
+                >
+                  <option value="">Select chapter (optional)</option>
+                  {NEET_SYLLABUS.filter((item) => item.subject === subject).map(
+                    (item) => {
+                      const hasPyq =
+                        item.subject === 'Biology'
+                          ? BIOLOGY_CHAPTER_CATALOG.some(
+                              (b) =>
+                                b.chapter === item.chapter &&
+                                b.items.length > 0,
+                            )
+                          : NCERT_QUESTION_BANK.some(
+                              (q) =>
+                                q.subject === item.subject &&
+                                q.chapter === item.chapter,
+                            )
+                      return (
+                        <option key={item.chapter} value={item.chapter}>
+                          Class {item.classLevel} · {item.chapter}
+                          {hasPyq ? '' : ' (PYQs coming soon)'}
+                        </option>
+                      )
+                    },
+                  )}
+                </select>
               </div>
 
               <div className="grid grid-cols-2 gap-3">

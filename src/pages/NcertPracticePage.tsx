@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
   AlertCircle,
+  ArrowLeft,
   Bookmark,
   BookOpen,
   CheckCircle2,
@@ -116,17 +117,24 @@ export function NcertPracticePage() {
           ? physicsQuestions
           : chemistryQuestions
 
-    const chaptersWithData = new Set(pool.map((q) => q.chapter))
+    const countByChapter = new Map<string, number>()
+    for (const q of pool) {
+      countByChapter.set(q.chapter, (countByChapter.get(q.chapter) ?? 0) + 1)
+    }
 
     return NEET_SYLLABUS.filter(
       (item) =>
         item.subject === selectedSubject &&
         (selectedClass === 'All' || item.classLevel === selectedClass),
-    ).map((item) => ({
-      name: item.chapter,
-      classLevel: item.classLevel,
-      hasData: chaptersWithData.has(item.chapter),
-    }))
+    ).map((item) => {
+      const count = countByChapter.get(item.chapter) ?? 0
+      return {
+        name: item.chapter,
+        classLevel: item.classLevel,
+        hasData: count > 0,
+        count,
+      }
+    })
   }, [biologyQuestions, physicsQuestions, chemistryQuestions, selectedSubject, selectedClass])
 
   const questions = useMemo(() => {
@@ -254,6 +262,9 @@ export function NcertPracticePage() {
     setError(null)
   }
 
+  const showChapterDirectory =
+    selectedChapter === 'All' && selectedYear === 'All' && !bookmarkedOnly
+
   const correctCount = questions.filter(
     (q) => answers[q.id] === q.correctIndex,
   ).length
@@ -303,10 +314,10 @@ export function NcertPracticePage() {
             onChange={(e) => handleReset(undefined, undefined, e.target.value)}
             className="rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-200"
           >
-            <option value="All">All Available Chapters</option>
+            <option value="All">All Chapters (Select to Practice)</option>
             {chapters.map((ch) => (
               <option key={ch.name} value={ch.name} disabled={!ch.hasData}>
-                {ch.hasData ? ch.name : `${ch.name} (Coming soon)`}
+                {ch.hasData ? `${ch.name} (${ch.count})` : `${ch.name} (Coming soon)`}
               </option>
             ))}
           </select>
@@ -387,7 +398,62 @@ export function NcertPracticePage() {
         </div>
       )}
 
-      {questions.length === 0 ? (
+      {showChapterDirectory ? (
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-base font-semibold text-slate-900 dark:text-white">
+                {selectedSubject} · Chapter-wise PYQs
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Select any chapter below to practice its NEET PYQs one chapter at a time.
+              </p>
+            </div>
+            <span className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-300">
+              {chapters.length} Chapters · {questions.length} PYQs
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {chapters.map((ch, idx) => (
+              <button
+                key={ch.name}
+                type="button"
+                disabled={!ch.hasData}
+                onClick={() => handleReset(undefined, undefined, ch.name)}
+                className={`group flex flex-col justify-between rounded-2xl border p-4 text-left transition-all ${
+                  ch.hasData
+                    ? 'cursor-pointer border-slate-200 bg-white hover:border-teal-500/60 hover:shadow-sm dark:border-slate-800 dark:bg-[#0d152a] dark:hover:border-teal-500/50'
+                    : 'cursor-not-allowed border-dashed border-slate-200 bg-slate-50/70 opacity-60 dark:border-slate-800 dark:bg-[#0d152a]/50'
+                }`}
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <span className="inline-flex rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                    Class {ch.classLevel} · Ch {idx + 1}
+                  </span>
+                  <span
+                    className={`text-[11px] font-semibold ${
+                      ch.hasData
+                        ? 'text-teal-600 dark:text-teal-400'
+                        : 'text-slate-400'
+                    }`}
+                  >
+                    {ch.hasData ? `${ch.count} PYQs` : 'Coming soon'}
+                  </span>
+                </div>
+                <p className="mt-2.5 text-sm font-semibold text-slate-900 group-hover:text-teal-700 dark:text-white dark:group-hover:text-teal-300">
+                  {ch.name}
+                </p>
+                {ch.hasData && (
+                  <span className="mt-3 text-xs font-medium text-slate-500 group-hover:text-teal-600 dark:text-slate-400 dark:group-hover:text-teal-400">
+                    Practice Chapter →
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : questions.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-8 text-center dark:border-slate-800 dark:bg-[#0d152a]">
           <p className="text-sm font-semibold">
             {selectedSubject === 'Biology' && biologyQuestions.length === 0
@@ -426,6 +492,23 @@ export function NcertPracticePage() {
         </div>
       ) : (
         <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-[#0d152a]">
+            <button
+              type="button"
+              onClick={() => {
+                setBookmarkedOnly(false)
+                handleReset(undefined, undefined, 'All', 'All')
+              }}
+              className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-teal-700 hover:underline dark:text-teal-400"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>All {selectedSubject} Chapters</span>
+            </button>
+            <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
+              {selectedChapter !== 'All' ? selectedChapter : 'Filtered PYQs'} ·{' '}
+              <strong>{questions.length}</strong> Qs
+            </span>
+          </div>
           {questions.map((q, index) => {
             const picked = answers[q.id]
             const isBookmarked = bookmarks.includes(q.id)

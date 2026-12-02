@@ -3,12 +3,18 @@ import {
   AlertCircle,
   CheckCircle2,
   Clock,
+  Flame,
   Loader2,
   Plus,
   Trash2,
 } from 'lucide-react'
 import { AppShell } from '../components/layout/AppShell'
 import { useAuth } from '../context/AuthContext'
+import {
+  checkInDailyStreak,
+  getStreakState,
+  type StreakState,
+} from '../services/localStore'
 import {
   createStudyTask,
   deleteStudyTask,
@@ -23,6 +29,7 @@ const SUBJECTS: NeetSubject[] = ['Physics', 'Chemistry', 'Biology']
 export function StudyPlannerPage() {
   const { user } = useAuth()
   const [tasks, setTasks] = useState<StudyTask[]>([])
+  const [streak, setStreak] = useState<StreakState>(() => getStreakState())
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
@@ -149,7 +156,17 @@ export function StudyPlannerPage() {
   return (
     <AppShell
       title="Smart Study Planner"
-      subtitle="Plan daily NEET chapters and log your focused study blocks"
+      subtitle="Plan daily NEET chapters, log study blocks & maintain your daily streak"
+      actions={
+        <button
+          type="button"
+          onClick={() => setStreak(checkInDailyStreak())}
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-amber-500/15 px-3.5 py-1.5 text-xs font-semibold text-amber-700 hover:bg-amber-500/25 dark:text-amber-300"
+        >
+          <Flame className="h-4 w-4 text-amber-500" aria-hidden="true" />
+          <span>{streak.streakDays} day streak</span>
+        </button>
+      }
     >
       {error && (
         <div

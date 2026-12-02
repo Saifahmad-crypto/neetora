@@ -22,9 +22,9 @@ const STORAGE_KEY = 'neetora-theme'
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(() => {
-    if (typeof window === 'undefined') return 'light'
+    if (typeof window === 'undefined') return 'dark'
     const stored = window.localStorage.getItem(STORAGE_KEY)
-    return stored === 'dark' ? 'dark' : 'light'
+    return stored === 'light' || stored === 'dark' ? stored : 'dark'
   })
 
   useEffect(() => {

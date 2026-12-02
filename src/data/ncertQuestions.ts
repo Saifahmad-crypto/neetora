@@ -5,6 +5,8 @@ export interface NcertMcq {
   subject: NeetSubject
   classLevel: '11' | '12'
   chapter: string
+  year: number
+  ncertRef: string
   question: string
   options: string[]
   correctIndex: number
@@ -12,12 +14,13 @@ export interface NcertMcq {
 }
 
 export const NCERT_QUESTION_BANK: NcertMcq[] = [
-  // --- PHYSICS (Class 11 & 12) ---
   {
     id: 'phy-1',
     subject: 'Physics',
     classLevel: '12',
     chapter: 'Electrostatics',
+    year: 2023,
+    ncertRef: 'Class 12 Physics · Ch 1 (Electric Charges & Fields)',
     question:
       'Two point charges +q and -q are placed at distance d apart. What is the electric field at the midpoint between them?',
     options: [
@@ -35,6 +38,8 @@ export const NCERT_QUESTION_BANK: NcertMcq[] = [
     subject: 'Physics',
     classLevel: '11',
     chapter: 'Laws of Motion',
+    year: 2021,
+    ncertRef: 'Class 11 Physics · Ch 5 (Friction)',
     question:
       'A block of mass m rests on a rough horizontal surface with coefficient of static friction μ. The minimum horizontal force required to just move it is:',
     options: ['μmg / 2', 'mg / μ', 'μmg', '2μmg'],
@@ -47,6 +52,8 @@ export const NCERT_QUESTION_BANK: NcertMcq[] = [
     subject: 'Physics',
     classLevel: '12',
     chapter: 'Modern Physics',
+    year: 2024,
+    ncertRef: 'Class 12 Physics · Ch 12 (Atoms)',
     question:
       'In the Bohr model of the hydrogen atom, the energy of an electron in the nth orbit is proportional to:',
     options: ['n²', '1 / n', '-1 / n²', 'n'],
@@ -59,6 +66,8 @@ export const NCERT_QUESTION_BANK: NcertMcq[] = [
     subject: 'Physics',
     classLevel: '11',
     chapter: 'Work, Energy & Power',
+    year: 2020,
+    ncertRef: 'Class 11 Physics · Ch 6 (Kinetic Energy)',
     question:
       'If the linear momentum of a body increases by 50%, its kinetic energy increases by:',
     options: ['50%', '100%', '125%', '225%'],
@@ -71,6 +80,8 @@ export const NCERT_QUESTION_BANK: NcertMcq[] = [
     subject: 'Physics',
     classLevel: '12',
     chapter: 'Current Electricity',
+    year: 2022,
+    ncertRef: 'Class 12 Physics · Ch 3 (Ohm’s Law & Resistivity)',
     question:
       'A wire of resistance R is stretched to double its length, keeping volume constant. Its new resistance becomes:',
     options: ['R / 2', '2R', '4R', '8R'],
@@ -83,6 +94,8 @@ export const NCERT_QUESTION_BANK: NcertMcq[] = [
     subject: 'Physics',
     classLevel: '12',
     chapter: 'Ray Optics',
+    year: 2023,
+    ncertRef: 'Class 12 Physics · Ch 9 (Refraction by Spherical Lenses)',
     question:
       'The focal length of an equiconvex lens of refractive index 1.5 and radius of curvature R for both surfaces is:',
     options: ['R / 2', 'R', '1.5R', '2R'],
@@ -95,6 +108,8 @@ export const NCERT_QUESTION_BANK: NcertMcq[] = [
     subject: 'Physics',
     classLevel: '11',
     chapter: 'Gravitation',
+    year: 2019,
+    ncertRef: 'Class 11 Physics · Ch 8 (Escape Speed)',
     question:
       'The escape velocity from the surface of a planet of mass M and radius R is proportional to:',
     options: ['√(M / R)', 'M / R²', '√(M R)', 'M / R'],
@@ -106,6 +121,8 @@ export const NCERT_QUESTION_BANK: NcertMcq[] = [
     subject: 'Physics',
     classLevel: '12',
     chapter: 'Semiconductors',
+    year: 2024,
+    ncertRef: 'Class 12 Physics · Ch 14 (p-n Junction)',
     question:
       'In a p-n junction diode under forward bias, the width of the depletion layer:',
     options: [
@@ -118,13 +135,13 @@ export const NCERT_QUESTION_BANK: NcertMcq[] = [
     explanation:
       'Forward bias opposes the built-in barrier potential, reducing the depletion region width.',
   },
-
-  // --- CHEMISTRY (Class 11 & 12) ---
   {
     id: 'chem-1',
     subject: 'Chemistry',
     classLevel: '11',
     chapter: 'Chemical Bonding',
+    year: 2022,
+    ncertRef: 'Class 11 Chemistry · Ch 4 (VSEPR Theory)',
     question:
       'According to VSEPR theory, which molecule has a trigonal pyramidal geometry?',
     options: ['BF₃', 'NH₃', 'CH₄', 'SF₆'],
@@ -137,6 +154,8 @@ export const NCERT_QUESTION_BANK: NcertMcq[] = [
     subject: 'Chemistry',
     classLevel: '12',
     chapter: 'Aldehydes & Ketones',
+    year: 2023,
+    ncertRef: 'Class 12 Chemistry · Ch 12 (Aldehydes, Ketones)',
     question:
       'Which reagent distinguishes propanal from propanone in a single test?',
     options: [
@@ -154,6 +173,8 @@ export const NCERT_QUESTION_BANK: NcertMcq[] = [
     subject: 'Chemistry',
     classLevel: '11',
     chapter: 'Equilibrium',
+    year: 2021,
+    ncertRef: 'Class 11 Chemistry · Ch 7 (Gibbs Energy & K)',
     question:
       'For a reaction at equilibrium, if ΔG° < 0, then the equilibrium constant K satisfies:',
     options: ['K < 1', 'K = 0', 'K > 1', 'K = 1'],
@@ -165,6 +186,8 @@ export const NCERT_QUESTION_BANK: NcertMcq[] = [
     subject: 'Chemistry',
     classLevel: '11',
     chapter: 'Thermodynamics',
+    year: 2024,
+    ncertRef: 'Class 11 Chemistry · Ch 6 (First Law)',
     question:
       'For an ideal gas undergoing an isothermal reversible expansion, which quantity is equal to zero?',
     options: ['q', 'w', 'ΔU', 'ΔS'],
@@ -177,6 +200,8 @@ export const NCERT_QUESTION_BANK: NcertMcq[] = [
     subject: 'Chemistry',
     classLevel: '12',
     chapter: 'Electrochemistry',
+    year: 2020,
+    ncertRef: 'Class 12 Chemistry · Ch 3 (Kohlrausch Law)',
     question:
       'According to Kohlrausch’s law, the limiting molar conductivity of an electrolyte is:',
     options: [
@@ -194,6 +219,8 @@ export const NCERT_QUESTION_BANK: NcertMcq[] = [
     subject: 'Chemistry',
     classLevel: '12',
     chapter: 'Coordination Compounds',
+    year: 2023,
+    ncertRef: 'Class 12 Chemistry · Ch 9 (Coordination Number)',
     question:
       'What is the coordination number of the central metal ion in [Co(en)₃]³⁺?',
     options: ['3', '4', '6', '2'],
@@ -206,6 +233,8 @@ export const NCERT_QUESTION_BANK: NcertMcq[] = [
     subject: 'Chemistry',
     classLevel: '11',
     chapter: 'Atomic Structure',
+    year: 2019,
+    ncertRef: 'Class 11 Chemistry · Ch 2 (Quantum Numbers)',
     question:
       'The maximum number of electrons that can be accommodated in a subshell with azimuthal quantum number l = 2 is:',
     options: ['2', '6', '10', '14'],
@@ -218,8 +247,9 @@ export const NCERT_QUESTION_BANK: NcertMcq[] = [
     subject: 'Chemistry',
     classLevel: '12',
     chapter: 'Chemical Kinetics',
-    question:
-      'The half-life (t₁/₂) of a first-order reaction is:',
+    year: 2022,
+    ncertRef: 'Class 12 Chemistry · Ch 4 (Half-Life of a Reaction)',
+    question: 'The half-life (t₁/₂) of a first-order reaction is:',
     options: [
       'Directly proportional to initial concentration',
       'Inversely proportional to initial concentration',
@@ -230,13 +260,13 @@ export const NCERT_QUESTION_BANK: NcertMcq[] = [
     explanation:
       'For a first-order reaction, t₁/₂ = 0.693 / k, which does not depend on initial concentration [R]₀.',
   },
-
-  // --- BIOLOGY (Class 11 & 12) ---
   {
     id: 'bio-1',
     subject: 'Biology',
     classLevel: '12',
     chapter: 'Molecular Basis of Inheritance',
+    year: 2024,
+    ncertRef: 'Class 12 Biology · Ch 6 (Transcription)',
     question:
       'In eukaryotes, RNA Polymerase III is responsible for transcribing:',
     options: [
@@ -254,6 +284,8 @@ export const NCERT_QUESTION_BANK: NcertMcq[] = [
     subject: 'Biology',
     classLevel: '11',
     chapter: 'Cell Cycle & Division',
+    year: 2023,
+    ncertRef: 'Class 11 Biology · Ch 10 (Meiosis I)',
     question:
       'Crossing over between non-sister chromatids of homologous chromosomes occurs during which substage of Prophase I?',
     options: ['Leptotene', 'Zygotene', 'Pachytene', 'Diplotene'],
@@ -266,6 +298,8 @@ export const NCERT_QUESTION_BANK: NcertMcq[] = [
     subject: 'Biology',
     classLevel: '11',
     chapter: 'Human Physiology',
+    year: 2022,
+    ncertRef: 'Class 11 Biology · Ch 19 (Function of the Tubules)',
     question:
       'Which part of the human nephron is impermeable to water but allows transport of electrolytes actively or passively?',
     options: [
@@ -283,8 +317,9 @@ export const NCERT_QUESTION_BANK: NcertMcq[] = [
     subject: 'Biology',
     classLevel: '11',
     chapter: 'Photosynthesis in Higher Plants',
-    question:
-      'In C₄ plants, the primary CO₂ acceptor is:',
+    year: 2021,
+    ncertRef: 'Class 11 Biology · Ch 13 (The C4 Pathway)',
+    question: 'In C₄ plants, the primary CO₂ acceptor is:',
     options: [
       'RuBP (5-carbon)',
       'PEP (3-carbon)',
@@ -300,8 +335,9 @@ export const NCERT_QUESTION_BANK: NcertMcq[] = [
     subject: 'Biology',
     classLevel: '12',
     chapter: 'Biotechnology: Principles & Processes',
-    question:
-      'In pBR322 vector, the selectable markers confer resistance to:',
+    year: 2023,
+    ncertRef: 'Class 12 Biology · Ch 11 (Cloning Vectors)',
+    question: 'In pBR322 vector, the selectable markers confer resistance to:',
     options: [
       'Kanamycin and Streptomycin',
       'Ampicillin and Tetracycline',
@@ -317,6 +353,8 @@ export const NCERT_QUESTION_BANK: NcertMcq[] = [
     subject: 'Biology',
     classLevel: '12',
     chapter: 'Human Reproduction',
+    year: 2020,
+    ncertRef: 'Class 12 Biology · Ch 3 (Menstrual Cycle)',
     question:
       'The hormone that reaches peak levels in the middle of the menstrual cycle to trigger ovulation is:',
     options: ['Progesterone', 'FSH', 'LH', 'Oxytocin'],
@@ -329,6 +367,8 @@ export const NCERT_QUESTION_BANK: NcertMcq[] = [
     subject: 'Biology',
     classLevel: '11',
     chapter: 'Plant Kingdom',
+    year: 2019,
+    ncertRef: 'Class 11 Biology · Ch 3 (Bryophytes)',
     question:
       'Which group of plants is known as the "amphibians of the plant kingdom"?',
     options: ['Algae', 'Bryophytes', 'Pteridophytes', 'Gymnosperms'],
@@ -341,8 +381,9 @@ export const NCERT_QUESTION_BANK: NcertMcq[] = [
     subject: 'Biology',
     classLevel: '12',
     chapter: 'Ecology & Environment',
-    question:
-      'In a terrestrial ecosystem, the pyramid of energy is always:',
+    year: 2024,
+    ncertRef: 'Class 12 Biology · Ch 14 (Ecological Pyramids)',
+    question: 'In a terrestrial ecosystem, the pyramid of energy is always:',
     options: [
       'Inverted',
       'Spindle-shaped',

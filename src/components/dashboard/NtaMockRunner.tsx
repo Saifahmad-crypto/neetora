@@ -1,0 +1,293 @@
+import { useCallback, useEffect, useState } from 'react'
+import { CheckCircle2, Clock, Flag, RotateCcw } from 'lucide-react'
+import { NCERT_QUESTION_BANK } from '../../data/ncertQuestions'
+import { checkInDailyStreak, saveLocalAttempt } from '../../services/localStore'
+
+interface NtaMockRunnerProps {
+  onComplete: () => void
+}
+
+export function NtaMockRunner({ onComplete }: NtaMockRunnerProps) {
+  const questions = NCERT_QUESTION_BANK
+  const totalSeconds = 20 * 60
+
+  const [currentIndex, setCurrentIndex] = useState(0)
+  const [answers, setAnswers] = useState<Record<string, number>>({})
+  const [marked, setMarked] = useState<Record<string, boolean>>({})
+  const [visited, setVisited] = useState<Record<string, boolean>>({
+    [questions[0].id]: true,
+  })
+  const [timeLeft, setTimeLeft] = useState(totalSeconds)
+  const [submitted, setSubmitted] = useState(false)
+
+  const submitMock = useCallback(() => {
+    if (submitted) return
+    let correct = 0
+    let wrong = 0
+    for (const q of questions) {
+      const pick = answers[q.id]
+      if (pick === undefined) continue
+      if (pick === q.correctIndex) correct += 1
+      else wrong += 1
+    }
+    const score = correct * 4 - wrong
+    const spent = Math.max(1, totalSeconds - timeLeft)
+
+    saveLocalAttempt({
+      id: `nta-${Date.now()}`,
+      subject: 'Biology',
+      chapter: 'NTA Full Mock (24 Qs)',
+      totalQuestions: questions.length,
+      correct,
+      wrong,
+      score,
+      secondsSpent: spent,
+      createdAt: new Date().toISOString(),
+    })
+    checkInDailyStreak()
+    setSubmitted(true)
+    onComplete()
+  }, [answers, onComplete, questions, submitted, timeLeft, totalSeconds])
+
+  useEffect(() => {
+    if (submitted) return
+    const timer = window.setInterval(() => {
+      setTimeLeft((prev) => {
+        if (prev <= 1) {
+          window.clearInterval(timer)
+          submitMock()
+          return 0
+        }
+        return prev - 1
+      })
+    }, 1000)
+    return () => window.clearInterval(timer)
+  }, [submitMock, submitted])
+
+  const currentQ = questions[currentIndex]
+
+  const goToQuestion = (idx: number) => {
+    setCurrentIndex(idx)
+    setVisited((prev) => ({ ...prev, [questions[idx].id]: true }))
+  }
+
+  const toggleMark = () => {
+    setMarked((prev) => ({ ...prev, [currentQ.id]: !prev[currentQ.id] }))
+  }
+
+  const clearResponse = () => {
+    setAnswers((prev) => {
+      const next = { ...prev }
+      delete next[currentQ.id]
+      return next
+    })
+  }
+
+  const resetMock = () => {
+    setCurrentIndex(0)
+    setAnswers({})
+    setMarked({})
+    setVisited({ [questions[0].id]: true })
+    setTimeLeft(totalSeconds)
+    setSubmitted(false)
+  }
+
+  const correctCount = questions.filter(
+    (q) => answers[q.id] === q.correctIndex,
+  ).length
+  const wrongCount = questions.filter(
+    (q) => answers[q.id] !== undefined && answers[q.id] !== q.correctIndex,
+  ).length
+  const score = correctCount * 4 - wrongCount
+
+  if (submitted) {
+    return (
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#0d152a]">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <CheckCircle2 className="h-8 w-8 text-teal-500" aria-hidden="true" />
+            <div>
+              <h3 className="text-xl font-bold">NTA Mock Test Completed</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Score: <strong>{score}</strong> / {questions.length * 4} ·{' '}
+                {correctCount} Correct · {wrongCount} Wrong ·{' '}
+                {questions.length - correctCount - wrongCount} Unattempted
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={resetMock}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-violet-600 px-4 py-2 text-xs font-semibold text-white hover:bg-violet-500"
+          >
+            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Retake NTA Mock</span>
+          </button>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+      {/* Left: Question Area */}
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 lg:col-span-8 dark:border-slate-800 dark:bg-[#0d152a]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
+          <span className="text-xs font-semibold text-teal-600 dark:text-teal-400">
+            Question {currentIndex + 1} of {questions.length} ·{' '}
+            {currentQ.subject} ({currentQ.chapter})
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-500/15 px-3 py-1 font-mono text-xs font-bold text-violet-700 dark:text-violet-300">
+            <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>
+              {String(Math.floor(timeLeft / 60)).padStart(2, '0')}:
+              {String(timeLeft % 60).padStart(2, '0')}
+            </span>
+          </span>
+        </div>
+
+        <p className="mt-4 text-base font-medium leading-relaxed">
+          {currentQ.question}
+        </p>
+
+        <div className="mt-4 space-y-2.5">
+          {currentQ.options.map((opt, idx) => {
+            const selected = answers[currentQ.id] === idx
+            return (
+              <button
+                key={opt}
+                type="button"
+                onClick={() =>
+                  setAnswers((prev) => ({ ...prev, [currentQ.id]: idx }))
+                }
+                className={`flex w-full cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-left text-sm transition-colors ${
+                  selected
+                    ? 'border-violet-600 bg-violet-600/15 font-medium text-violet-900 dark:text-violet-200'
+                    : 'border-slate-200 bg-slate-50 hover:border-violet-400 dark:border-slate-700 dark:bg-[#131d38]'
+                }`}
+              >
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-current text-xs font-bold">
+                  {String.fromCharCode(65 + idx)}
+                </span>
+                <span>{opt}</span>
+              </button>
+            )
+          })}
+        </div>
+
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-4 dark:border-slate-800">
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={toggleMark}
+              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium ${
+                marked[currentQ.id]
+                  ? 'bg-purple-600 text-white'
+                  : 'border border-slate-200 dark:border-slate-700'
+              }`}
+            >
+              <Flag className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{marked[currentQ.id] ? 'Marked' : 'Mark for Review'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={clearResponse}
+              className="cursor-pointer rounded-full border border-slate-200 px-3.5 py-2 text-xs font-medium dark:border-slate-700"
+            >
+              Clear
+            </button>
+          </div>
+
+          <div className="flex gap-2">
+            <button
+              type="button"
+              disabled={currentIndex === 0}
+              onClick={() => goToQuestion(currentIndex - 1)}
+              className="cursor-pointer rounded-full border border-slate-200 px-4 py-2 text-xs font-medium disabled:opacity-40 dark:border-slate-700"
+            >
+              Prev
+            </button>
+            {currentIndex < questions.length - 1 ? (
+              <button
+                type="button"
+                onClick={() => goToQuestion(currentIndex + 1)}
+                className="cursor-pointer rounded-full bg-violet-600 px-4 py-2 text-xs font-semibold text-white hover:bg-violet-500"
+              >
+                Save &amp; Next
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={submitMock}
+                className="cursor-pointer rounded-full bg-teal-600 px-5 py-2 text-xs font-semibold text-white hover:bg-teal-500"
+              >
+                Submit Mock
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Right: NTA OMR Question Palette */}
+      <aside className="rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-4 dark:border-slate-800 dark:bg-[#0d152a]">
+        <h3 className="text-sm font-semibold">OMR Question Palette</h3>
+        <div className="mt-3 grid grid-cols-6 gap-2">
+          {questions.map((q, idx) => {
+            const isAnswered = answers[q.id] !== undefined
+            const isMarked = Boolean(marked[q.id])
+            const isVisited = Boolean(visited[q.id])
+
+            let cls =
+              'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300' // Not visited
+            if (isMarked && isAnswered) {
+              cls = 'bg-purple-600 text-white ring-2 ring-teal-400'
+            } else if (isMarked) {
+              cls = 'bg-purple-600 text-white'
+            } else if (isAnswered) {
+              cls = 'bg-teal-600 text-white'
+            } else if (isVisited) {
+              cls = 'bg-red-500/20 text-red-700 dark:text-red-300'
+            }
+
+            return (
+              <button
+                key={q.id}
+                type="button"
+                onClick={() => goToQuestion(idx)}
+                className={`flex h-9 w-full cursor-pointer items-center justify-center rounded-lg text-xs font-bold transition-transform ${cls} ${
+                  idx === currentIndex ? 'ring-2 ring-amber-400' : ''
+                }`}
+              >
+                {idx + 1}
+              </button>
+            )
+          })}
+        </div>
+
+        <div className="mt-4 grid grid-cols-2 gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+          <span className="flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-sm bg-teal-600" /> Answered
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-sm bg-purple-600" /> Marked
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-sm bg-red-500/30" /> Not Answered
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-sm bg-slate-300 dark:bg-slate-700" />{' '}
+            Not Visited
+          </span>
+        </div>
+
+        <button
+          type="button"
+          onClick={submitMock}
+          className="mt-5 w-full cursor-pointer rounded-full bg-[#111111] py-2.5 text-xs font-semibold text-white hover:bg-[#27272a] dark:bg-teal-600 dark:hover:bg-teal-500"
+        >
+          Submit NTA Mock Test
+        </button>
+      </aside>
+    </div>
+  )
+}

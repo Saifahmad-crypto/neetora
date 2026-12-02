@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { AlertCircle, Bot, Loader2, Send, Trash2, User } from 'lucide-react'
 import { AppShell } from '../components/layout/AppShell'
 import { useAuth } from '../context/AuthContext'
+import { resolveOfflineNcertDoubt } from '../data/revisionMockData'
 import {
   askAiTutorStream,
   clearAiMessages,
@@ -59,12 +60,38 @@ export function AiTutorPage() {
 
   const handleSend = async (e: FormEvent) => {
     e.preventDefault()
-    if (!user || !session?.access_token) return
     const text = input.trim()
     if (!text || sending) return
 
     setError(null)
     setInput('')
+
+    // Offline / Unauthenticated NCERT-grounded mode
+    if (!user || !session?.access_token) {
+      const match = resolveOfflineNcertDoubt(text, subject)
+      const now = new Date().toISOString()
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `u-${Date.now()}`,
+          user_id: 'guest',
+          role: 'user',
+          subject,
+          content: text,
+          created_at: now,
+        },
+        {
+          id: `a-${Date.now() + 1}`,
+          user_id: 'guest',
+          role: 'assistant',
+          subject,
+          content: `[${match.ncertRef}]\n\n${match.answer}`,
+          created_at: now,
+        },
+      ])
+      return
+    }
+
     setSending(true)
 
     const tempAiId = `streaming-${Date.now()}`

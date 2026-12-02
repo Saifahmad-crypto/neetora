@@ -1,29 +1,51 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
   AlertCircle,
+  Bookmark,
   BookOpen,
   CheckCircle2,
+  Clock,
   RotateCcw,
   XCircle,
 } from 'lucide-react'
 import { AppShell } from '../components/layout/AppShell'
 import { useAuth } from '../context/AuthContext'
 import { NCERT_QUESTION_BANK } from '../data/ncertQuestions'
+import {
+  checkInDailyStreak,
+  getBookmarkedIds,
+  saveLocalAttempt,
+  toggleBookmarkId,
+} from '../services/localStore'
 import { logStudySession, savePracticeAttempt } from '../services/studyService'
 import type { NeetSubject } from '../types/database'
 
 const SUBJECTS: NeetSubject[] = ['Biology', 'Physics', 'Chemistry']
+const YEARS = ['All', '2024', '2023', '2022', '2021', '2020', '2019'] as const
 
 export function NcertPracticePage() {
   const { user } = useAuth()
   const [selectedSubject, setSelectedSubject] = useState<NeetSubject>('Biology')
   const [selectedClass, setSelectedClass] = useState<'All' | '11' | '12'>('All')
   const [selectedChapter, setSelectedChapter] = useState<string>('All')
+  const [selectedYear, setSelectedYear] = useState<string>('All')
+  const [bookmarkedOnly, setBookmarkedOnly] = useState(false)
+  const [bookmarks, setBookmarks] = useState<string[]>(() => getBookmarkedIds())
+
   const [answers, setAnswers] = useState<Record<string, number>>({})
   const [submitted, setSubmitted] = useState(false)
+  const [secondsSpent, setSecondsSpent] = useState(0)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [savedBanner, setSavedBanner] = useState(false)
+
+  useEffect(() => {
+    if (submitted) return
+    const timer = window.setInterval(() => {
+      setSecondsSpent((s) => s + 1)
+    }, 1000)
+    return () => window.clearInterval(timer)
+  }, [submitted])
 
   const chapters = useMemo(() => {
     const list = NCERT_QUESTION_BANK.filter(
@@ -40,10 +62,23 @@ export function NcertPracticePage() {
         (q) =>
           q.subject === selectedSubject &&
           (selectedClass === 'All' || q.classLevel === selectedClass) &&
-          (selectedChapter === 'All' || q.chapter === selectedChapter),
+          (selectedChapter === 'All' || q.chapter === selectedChapter) &&
+          (selectedYear === 'All' || String(q.year) === selectedYear) &&
+          (!bookmarkedOnly || bookmarks.includes(q.id)),
       ),
-    [selectedSubject, selectedClass, selectedChapter],
+    [
+      selectedSubject,
+      selectedClass,
+      selectedChapter,
+      selectedYear,
+      bookmarkedOnly,
+      bookmarks,
+    ],
   )
+
+  const handleToggleBookmark = (id: string) => {
+    setBookmarks(toggleBookmarkId(id))
+  }
 
   const handleSelectOption = (questionId: string, optionIndex: number) => {
     if (submitted) return
@@ -63,6 +98,22 @@ export function NcertPracticePage() {
       else wrong += 1
     }
     const score = correct * 4 - wrong
+    const chapterLabel =
+      selectedChapter === 'All' ? `${selectedSubject} PYQs` : selectedChapter
+
+    // Always persist locally for offline analytics & daily streak
+    saveLocalAttempt({
+      id: `loc-${Date.now()}`,
+      subject: selectedSubject,
+      chapter: chapterLabel,
+      totalQuestions: questions.length,
+      correct,
+      wrong,
+      score,
+      secondsSpent: Math.max(1, secondsSpent),
+      createdAt: new Date().toISOString(),
+    })
+    checkInDailyStreak()
 
     if (!user) {
       setSubmitted(true)
@@ -74,10 +125,7 @@ export function NcertPracticePage() {
       await Promise.all([
         savePracticeAttempt(user.id, {
           subject: selectedSubject,
-          chapter:
-            selectedChapter === 'All'
-              ? `${selectedSubject} NCERT Set`
-              : selectedChapter,
+          chapter: chapterLabel,
           total_questions: questions.length,
           correct_count: correct,
           wrong_count: wrong,
@@ -85,8 +133,8 @@ export function NcertPracticePage() {
         }),
         logStudySession(user.id, {
           subject: selectedSubject,
-          topic: `${selectedSubject} NCERT Practice`,
-          duration_minutes: Math.max(5, questions.length * 2),
+          topic: chapterLabel,
+          duration_minutes: Math.max(1, Math.round(secondsSpent / 60)),
           questions_solved: correct + wrong,
           session_date: new Date().toISOString().slice(0, 10),
         }),
@@ -97,6 +145,7 @@ export function NcertPracticePage() {
       setError(
         err instanceof Error ? err.message : 'Failed to save practice attempt.',
       )
+      setSubmitted(true)
     } finally {
       setSaving(false)
     }
@@ -106,6 +155,7 @@ export function NcertPracticePage() {
     nextSubject?: NeetSubject,
     nextClass?: 'All' | '11' | '12',
     nextChapter?: string,
+    nextYear?: string,
   ) => {
     if (nextSubject) {
       setSelectedSubject(nextSubject)
@@ -115,11 +165,11 @@ export function NcertPracticePage() {
       setSelectedClass(nextClass)
       setSelectedChapter('All')
     }
-    if (nextChapter) {
-      setSelectedChapter(nextChapter)
-    }
+    if (nextChapter) setSelectedChapter(nextChapter)
+    if (nextYear) setSelectedYear(nextYear)
     setAnswers({})
     setSubmitted(false)
+    setSecondsSpent(0)
     setSavedBanner(false)
     setError(null)
   }
@@ -134,8 +184,8 @@ export function NcertPracticePage() {
 
   return (
     <AppShell
-      title="NCERT Practice Arena"
-      subtitle="Class 11 & 12 NCERT MCQs (+4 / -1 NEET marking)"
+      title="Chapter-wise PYQs & NCERT Practice"
+      subtitle="Filter by subject, class, chapter & NEET year · +4 / -1 marking"
     >
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
@@ -154,28 +204,24 @@ export function NcertPracticePage() {
             </button>
           ))}
 
-          <div className="inline-flex rounded-full border border-slate-200 bg-white p-0.5 dark:border-slate-700 dark:bg-[#0d152a]">
-            {(['All', '11', '12'] as const).map((cls) => (
-              <button
-                key={cls}
-                type="button"
-                onClick={() => handleReset(undefined, cls)}
-                className={`cursor-pointer rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
-                  selectedClass === cls
-                    ? 'bg-[#111111] text-white dark:bg-teal-600'
-                    : 'text-slate-600 dark:text-slate-300'
-                }`}
-              >
-                {cls === 'All' ? 'All Classes' : `Class ${cls}`}
-              </button>
-            ))}
-          </div>
+          <select
+            aria-label="Filter by class"
+            value={selectedClass}
+            onChange={(e) =>
+              handleReset(undefined, e.target.value as 'All' | '11' | '12')
+            }
+            className="rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-200"
+          >
+            <option value="All">All Classes</option>
+            <option value="11">Class 11</option>
+            <option value="12">Class 12</option>
+          </select>
 
           <select
             aria-label="Filter by chapter"
             value={selectedChapter}
             onChange={(e) => handleReset(undefined, undefined, e.target.value)}
-            className="rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 focus:outline-none dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-200"
+            className="rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-200"
           >
             {chapters.map((ch) => (
               <option key={ch} value={ch}>
@@ -183,11 +229,43 @@ export function NcertPracticePage() {
               </option>
             ))}
           </select>
+
+          <select
+            aria-label="Filter by NEET year"
+            value={selectedYear}
+            onChange={(e) =>
+              handleReset(undefined, undefined, undefined, e.target.value)
+            }
+            className="rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-200"
+          >
+            {YEARS.map((yr) => (
+              <option key={yr} value={yr}>
+                {yr === 'All' ? 'All Years' : `NEET ${yr}`}
+              </option>
+            ))}
+          </select>
+
+          <button
+            type="button"
+            onClick={() => setBookmarkedOnly((b) => !b)}
+            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium ${
+              bookmarkedOnly
+                ? 'bg-amber-500 text-slate-950'
+                : 'border border-slate-200 bg-white text-slate-600 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-300'
+            }`}
+          >
+            <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Saved ({bookmarks.length})</span>
+          </button>
         </div>
 
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-            {questions.length} MCQs
+        <div className="flex items-center gap-3">
+          <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 dark:text-slate-400">
+            <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>
+              {Math.floor(secondsSpent / 60)}:
+              {String(secondsSpent % 60).padStart(2, '0')}
+            </span>
           </span>
           {submitted && (
             <button
@@ -196,7 +274,7 @@ export function NcertPracticePage() {
               className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-teal-600 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-500"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Retry Set</span>
+              <span>Retry</span>
             </button>
           )}
         </div>
@@ -212,94 +290,139 @@ export function NcertPracticePage() {
         </div>
       )}
 
-      {(submitted || savedBanner) && (
+      {submitted && (
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-teal-500/30 bg-teal-500/10 p-4 text-sm">
           <div className="flex items-center gap-2.5">
             <BookOpen className="h-5 w-5 text-teal-600 dark:text-teal-400" aria-hidden="true" />
             <span>
               Score: <strong>{score}</strong> / {questions.length * 4} (
-              {correctCount} correct, {wrongCount} wrong)
-              {savedBanner
-                ? ' — saved to your dashboard & analytics.'
-                : ' — log in anytime to save progress to your account.'}
+              {correctCount} correct, {wrongCount} wrong ·{' '}
+              {questions.length > 0
+                ? `${Math.round(secondsSpent / Math.max(1, correctCount + wrongCount))}s/Q`
+                : '0s'}
+              ){savedBanner ? ' · Synced to cloud' : ' · Saved offline'}
             </span>
           </div>
         </div>
       )}
 
-      <div className="space-y-4">
-        {questions.map((q, index) => {
-          const picked = answers[q.id]
-          return (
-            <article
-              key={q.id}
-              className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-[#0d152a]"
-            >
-              <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-                <span>
-                  Q{index + 1} · Class {q.classLevel} · {q.chapter}
-                </span>
-                <span>+4 / -1</span>
-              </div>
-              <h2 className="mt-2 text-base font-medium leading-relaxed">
-                {q.question}
-              </h2>
-
-              <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                {q.options.map((opt, idx) => {
-                  const isSelected = picked === idx
-                  const isCorrect = q.correctIndex === idx
-
-                  let style =
-                    'border-slate-200 bg-slate-50 hover:border-violet-400 dark:border-slate-700 dark:bg-[#131d38]'
-                  if (submitted) {
-                    if (isCorrect) {
-                      style =
-                        'border-teal-500 bg-teal-500/15 text-teal-800 dark:text-teal-200'
-                    } else if (isSelected && !isCorrect) {
-                      style =
-                        'border-red-500 bg-red-500/15 text-red-800 dark:text-red-200'
-                    }
-                  } else if (isSelected) {
-                    style =
-                      'border-violet-600 bg-violet-600/15 text-violet-900 dark:text-violet-200'
-                  }
-
-                  return (
+      {questions.length === 0 ? (
+        <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-10 text-center dark:border-slate-800 dark:bg-[#0d152a]">
+          <p className="text-sm font-semibold">
+            No PYQs match the selected filters
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setSelectedClass('All')
+              setSelectedChapter('All')
+              setSelectedYear('All')
+              setBookmarkedOnly(false)
+            }}
+            className="mt-3 cursor-pointer rounded-full bg-violet-600 px-4 py-2 text-xs font-semibold text-white"
+          >
+            Reset Filters
+          </button>
+        </div>
+      ) : (
+        <div className="space-y-4">
+          {questions.map((q, index) => {
+            const picked = answers[q.id]
+            const isBookmarked = bookmarks.includes(q.id)
+            return (
+              <article
+                key={q.id}
+                className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-[#0d152a]"
+              >
+                <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+                  <span>
+                    Q{index + 1} · NEET {q.year} · Class {q.classLevel} ·{' '}
+                    {q.chapter}
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <span>+4 / -1</span>
                     <button
-                      key={opt}
                       type="button"
-                      disabled={submitted}
-                      onClick={() => handleSelectOption(q.id, idx)}
-                      className={`flex cursor-pointer items-center justify-between rounded-xl border px-4 py-3 text-left text-sm transition-colors ${style}`}
+                      onClick={() => handleToggleBookmark(q.id)}
+                      aria-label={isBookmarked ? 'Remove bookmark' : 'Bookmark PYQ'}
+                      className={`cursor-pointer rounded-lg p-1 ${
+                        isBookmarked
+                          ? 'text-amber-500'
+                          : 'text-slate-400 hover:text-slate-600'
+                      }`}
                     >
-                      <span>{opt}</span>
-                      {submitted && isCorrect && (
-                        <CheckCircle2
-                          className="h-4 w-4 shrink-0 text-teal-500"
-                          aria-hidden="true"
-                        />
-                      )}
-                      {submitted && isSelected && !isCorrect && (
-                        <XCircle
-                          className="h-4 w-4 shrink-0 text-red-500"
-                          aria-hidden="true"
-                        />
-                      )}
+                      <Bookmark
+                        className={`h-4 w-4 ${isBookmarked ? 'fill-amber-500' : ''}`}
+                        aria-hidden="true"
+                      />
                     </button>
-                  )
-                })}
-              </div>
+                  </div>
+                </div>
+                <h2 className="mt-2 text-base font-medium leading-relaxed">
+                  {q.question}
+                </h2>
 
-              {submitted && (
-                <p className="mt-4 rounded-xl bg-slate-100 p-3.5 text-xs leading-relaxed text-slate-700 dark:bg-[#131d38] dark:text-slate-300">
-                  <strong>Explanation:</strong> {q.explanation}
-                </p>
-              )}
-            </article>
-          )
-        })}
-      </div>
+                <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  {q.options.map((opt, idx) => {
+                    const isSelected = picked === idx
+                    const isCorrect = q.correctIndex === idx
+
+                    let style =
+                      'border-slate-200 bg-slate-50 hover:border-violet-400 dark:border-slate-700 dark:bg-[#131d38]'
+                    if (submitted) {
+                      if (isCorrect) {
+                        style =
+                          'border-teal-500 bg-teal-500/15 text-teal-800 dark:text-teal-200'
+                      } else if (isSelected && !isCorrect) {
+                        style =
+                          'border-red-500 bg-red-500/15 text-red-800 dark:text-red-200'
+                      }
+                    } else if (isSelected) {
+                      style =
+                        'border-violet-600 bg-violet-600/15 text-violet-900 dark:text-violet-200'
+                    }
+
+                    return (
+                      <button
+                        key={opt}
+                        type="button"
+                        disabled={submitted}
+                        onClick={() => handleSelectOption(q.id, idx)}
+                        className={`flex cursor-pointer items-center justify-between rounded-xl border px-4 py-3 text-left text-sm transition-colors ${style}`}
+                      >
+                        <span>{opt}</span>
+                        {submitted && isCorrect && (
+                          <CheckCircle2
+                            className="h-4 w-4 shrink-0 text-teal-500"
+                            aria-hidden="true"
+                          />
+                        )}
+                        {submitted && isSelected && !isCorrect && (
+                          <XCircle
+                            className="h-4 w-4 shrink-0 text-red-500"
+                            aria-hidden="true"
+                          />
+                        )}
+                      </button>
+                    )
+                  })}
+                </div>
+
+                {submitted && (
+                  <div className="mt-4 space-y-1 rounded-xl bg-slate-100 p-3.5 text-xs leading-relaxed text-slate-700 dark:bg-[#131d38] dark:text-slate-300">
+                    <p className="font-semibold text-teal-600 dark:text-teal-400">
+                      {q.ncertRef}
+                    </p>
+                    <p>
+                      <strong>Explanation:</strong> {q.explanation}
+                    </p>
+                  </div>
+                )}
+              </article>
+            )
+          })}
+        </div>
+      )}
 
       {!submitted && questions.length > 0 && (
         <div className="mt-6 flex justify-end">
@@ -309,7 +432,7 @@ export function NcertPracticePage() {
             onClick={handleSubmit}
             className="cursor-pointer rounded-full bg-[#111111] px-6 py-3 text-sm font-semibold text-white hover:bg-[#27272a] disabled:opacity-50 dark:bg-violet-600 dark:hover:bg-violet-500"
           >
-            {saving ? 'Saving results...' : 'Submit Practice Set'}
+            {saving ? 'Saving...' : 'Submit Practice Set'}
           </button>
         </div>
       )}

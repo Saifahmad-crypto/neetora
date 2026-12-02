@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import {
   Archive,
   BarChart3,
@@ -21,6 +21,7 @@ import {
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { useTheme } from '../../context/ThemeContext'
+import { CHAPTER_META_INDEX } from '../../data/pyqs/lazyCatalog'
 import { PomodoroWidget } from './PomodoroWidget'
 
 interface AppShellProps {
@@ -78,6 +79,46 @@ export function AppShell({
 
   const [mobileOpen, setMobileOpen] = useState(false)
   const [signingOut, setSigningOut] = useState(false)
+  const [localQuery, setLocalQuery] = useState(searchQuery)
+  const [searchOpen, setSearchOpen] = useState(false)
+  const searchInputRef = useRef<HTMLInputElement | null>(null)
+
+  const activeQuery = onSearchChange ? searchQuery : localQuery
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        searchInputRef.current?.focus()
+        setSearchOpen(true)
+      } else if (e.key === 'Escape') {
+        setSearchOpen(false)
+        searchInputRef.current?.blur()
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [])
+
+  const quickResults = useMemo(() => {
+    const q = activeQuery.trim().toLowerCase()
+    if (!q) {
+      return {
+        pages: STUDENT_NAV.slice(0, 4),
+        chapters: [] as typeof CHAPTER_META_INDEX,
+      }
+    }
+    return {
+      pages: STUDENT_NAV.filter((p) =>
+        p.label.toLowerCase().includes(q),
+      ).slice(0, 4),
+      chapters: CHAPTER_META_INDEX.filter(
+        (c) =>
+          c.chapter.toLowerCase().includes(q) ||
+          c.subject.toLowerCase().includes(q),
+      ).slice(0, 6),
+    }
+  }, [activeQuery])
 
   const handleSignOut = async () => {
     setSigningOut(true)
@@ -283,23 +324,93 @@ export function AppShell({
                 <Menu className="h-4.5 w-4.5" aria-hidden="true" />
               </button>
 
-              <label className="relative flex w-full max-w-sm items-center">
-                <span className="sr-only">Search anything</span>
-                <Search
-                  className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#6b7280]"
-                  aria-hidden="true"
-                />
-                <input
-                  type="search"
-                  value={searchQuery}
-                  onChange={(e) => onSearchChange?.(e.target.value)}
-                  placeholder="Search..."
-                  className="h-10 w-full rounded-full border border-white/90 bg-white/85 pr-4 pl-10 text-sm text-[#111111] shadow-[0_6px_20px_-10px_rgba(17,19,21,0.12)] backdrop-blur-md placeholder:text-[#6b7280] focus:border-[#111111]/25 focus:bg-white focus:outline-none sm:pr-12 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-100"
-                />
-                <kbd className="pointer-events-none absolute right-3 hidden rounded-md bg-black/[0.05] px-1.5 py-0.5 font-sans text-[10px] font-medium text-[#6b7280] sm:inline-block dark:bg-slate-800 dark:text-slate-400">
-                  ⌘K
-                </kbd>
-              </label>
+              <div className="relative w-full max-w-sm">
+                <label className="relative flex w-full items-center">
+                  <span className="sr-only">Search chapters or pages</span>
+                  <Search
+                    className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#6b7280]"
+                    aria-hidden="true"
+                  />
+                  <input
+                    ref={searchInputRef}
+                    type="search"
+                    value={activeQuery}
+                    onFocus={() => setSearchOpen(true)}
+                    onBlur={() => window.setTimeout(() => setSearchOpen(false), 160)}
+                    onChange={(e) => {
+                      const val = e.target.value
+                      setLocalQuery(val)
+                      onSearchChange?.(val)
+                      setSearchOpen(true)
+                    }}
+                    placeholder="Search..."
+                    className="h-10 w-full rounded-full border border-white/90 bg-white/85 pr-4 pl-10 text-sm text-[#111111] shadow-[0_6px_20px_-10px_rgba(17,19,21,0.12)] backdrop-blur-md placeholder:text-[#6b7280] focus:border-[#111111]/25 focus:bg-white focus:outline-none sm:pr-12 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-100"
+                  />
+                  <kbd className="pointer-events-none absolute right-3 hidden rounded-md bg-black/[0.05] px-1.5 py-0.5 font-sans text-[10px] font-medium text-[#6b7280] sm:inline-block dark:bg-slate-800 dark:text-slate-400">
+                    ⌘K
+                  </kbd>
+                </label>
+
+                {searchOpen &&
+                  (quickResults.pages.length > 0 ||
+                    quickResults.chapters.length > 0) && (
+                    <div className="absolute top-12 right-0 left-0 z-40 max-h-80 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-2 shadow-xl dark:border-slate-700 dark:bg-[#0d152a]">
+                      {quickResults.pages.length > 0 && (
+                        <div className="mb-1">
+                          <p className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            Pages
+                          </p>
+                          {quickResults.pages.map((p) => (
+                            <button
+                              key={p.to}
+                              type="button"
+                              onMouseDown={(e) => {
+                                e.preventDefault()
+                                setSearchOpen(false)
+                                navigate(p.to)
+                              }}
+                              className="flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-left text-xs font-medium text-slate-800 hover:bg-slate-100 dark:text-slate-100 dark:hover:bg-slate-800"
+                            >
+                              <span>{p.label}</span>
+                              <span className="text-[11px] text-teal-600 dark:text-teal-400">
+                                Open →
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+                      )}
+
+                      {quickResults.chapters.length > 0 && (
+                        <div>
+                          <p className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            NCERT Chapters
+                          </p>
+                          {quickResults.chapters.map((ch) => (
+                            <button
+                              key={`${ch.subject}-${ch.slug}`}
+                              type="button"
+                              onMouseDown={(e) => {
+                                e.preventDefault()
+                                setSearchOpen(false)
+                                navigate(
+                                  `/ncert-practice?subject=${encodeURIComponent(ch.subject)}&chapter=${encodeURIComponent(ch.chapter)}`,
+                                )
+                              }}
+                              className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-xs hover:bg-slate-100 dark:hover:bg-slate-800"
+                            >
+                              <span className="truncate font-medium text-slate-800 dark:text-slate-100">
+                                {ch.chapter}
+                              </span>
+                              <span className="shrink-0 rounded-full bg-teal-500/15 px-2 py-0.5 text-[10px] font-semibold text-teal-700 dark:text-teal-300">
+                                {ch.subject} · {ch.count} PYQs
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
+              </div>
             </div>
 
             <div className="flex items-center gap-3">

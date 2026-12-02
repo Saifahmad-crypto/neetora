@@ -1,0 +1,290 @@
+import { getSupabaseClient } from '../lib/supabase'
+import type {
+  Exam,
+  ExamAntiCheatLog,
+  ExamAttempt,
+  ExamQuestion,
+} from '../types/database'
+
+export async function fetchPublishedExams(): Promise<Exam[]> {
+  const supabase = getSupabaseClient()
+  const { data, error } = await supabase
+    .from('exams')
+    .select('*')
+    .eq('status', 'published')
+    .order('created_at', { ascending: false })
+
+  if (error) throw new Error(error.message)
+  return (data ?? []) as Exam[]
+}
+
+export async function fetchAllExamsAdmin(): Promise<Exam[]> {
+  const supabase = getSupabaseClient()
+  const { data, error } = await supabase
+    .from('exams')
+    .select('*')
+    .order('created_at', { ascending: false })
+
+  if (error) throw new Error(error.message)
+  return (data ?? []) as Exam[]
+}
+
+export async function createExam(
+  adminId: string,
+  input: Omit<Exam, 'id' | 'created_by' | 'created_at'>,
+): Promise<Exam> {
+  const supabase = getSupabaseClient()
+  const { data, error } = await supabase
+    .from('exams')
+    .insert({ ...input, created_by: adminId })
+    .select()
+    .single()
+
+  if (error) throw new Error(error.message)
+  return data as Exam
+}
+
+export async function updateExamStatus(
+  examId: string,
+  status: Exam['status'],
+): Promise<void> {
+  const supabase = getSupabaseClient()
+  const { error } = await supabase
+    .from('exams')
+    .update({ status })
+    .eq('id', examId)
+  if (error) throw new Error(error.message)
+}
+
+export async function deleteExam(examId: string): Promise<void> {
+  const supabase = getSupabaseClient()
+  const { error } = await supabase.from('exams').delete().eq('id', examId)
+  if (error) throw new Error(error.message)
+}
+
+export async function fetchExamQuestions(
+  examId: string,
+): Promise<ExamQuestion[]> {
+  const supabase = getSupabaseClient()
+  const { data, error } = await supabase
+    .from('exam_questions')
+    .select('*')
+    .eq('exam_id', examId)
+    .order('order_index', { ascending: true })
+
+  if (error) throw new Error(error.message)
+  return (data ?? []) as ExamQuestion[]
+}
+
+export async function createExamQuestion(
+  input: Omit<ExamQuestion, 'id'>,
+): Promise<ExamQuestion> {
+  const supabase = getSupabaseClient()
+  const { data, error } = await supabase
+    .from('exam_questions')
+    .insert(input)
+    .select()
+    .single()
+
+  if (error) throw new Error(error.message)
+  return data as ExamQuestion
+}
+
+export async function deleteExamQuestion(questionId: string): Promise<void> {
+  const supabase = getSupabaseClient()
+  const { error } = await supabase
+    .from('exam_questions')
+    .delete()
+    .eq('id', questionId)
+  if (error) throw new Error(error.message)
+}
+
+export async function uploadQuestionImage(file: File): Promise<string> {
+  const supabase = getSupabaseClient()
+  const ext = file.name.split('.').pop() || 'png'
+  const path = `questions/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`
+
+  const { error } = await supabase.storage
+    .from('exam-assets')
+    .upload(path, file, { upsert: false })
+
+  if (error) throw new Error(error.message)
+
+  const { data } = supabase.storage.from('exam-assets').getPublicUrl(path)
+  return data.publicUrl
+}
+
+export async function fetchMyAttempts(userId: string): Promise<ExamAttempt[]> {
+  const supabase = getSupabaseClient()
+  const { data, error } = await supabase
+    .from('exam_attempts')
+    .select('*')
+    .eq('user_id', userId)
+    .order('started_at', { ascending: false })
+
+  if (error) throw new Error(error.message)
+  return (data ?? []) as ExamAttempt[]
+}
+
+export async function startOrResumeAttempt(
+  exam: Exam,
+  userId: string,
+): Promise<ExamAttempt> {
+  const supabase = getSupabaseClient()
+  const { data: existing, error: fetchErr } = await supabase
+    .from('exam_attempts')
+    .select('*')
+    .eq('exam_id', exam.id)
+    .eq('user_id', userId)
+    .eq('status', 'in_progress')
+    .maybeSingle()
+
+  if (fetchErr) throw new Error(fetchErr.message)
+  if (existing) return existing as ExamAttempt
+
+  const { data, error } = await supabase
+    .from('exam_attempts')
+    .insert({
+      exam_id: exam.id,
+      user_id: userId,
+      answers: {},
+      time_remaining_seconds: exam.duration_minutes * 60,
+      status: 'in_progress',
+    })
+    .select()
+    .single()
+
+  if (error) throw new Error(error.message)
+  return data as ExamAttempt
+}
+
+export async function autosaveAttempt(
+  attemptId: string,
+  answers: Record<string, number>,
+  timeRemainingSeconds: number,
+): Promise<void> {
+  const supabase = getSupabaseClient()
+  const { error } = await supabase
+    .from('exam_attempts')
+    .update({
+      answers,
+      time_remaining_seconds: Math.max(0, timeRemainingSeconds),
+      auto_saved_at: new Date().toISOString(),
+    })
+    .eq('id', attemptId)
+
+  if (error) throw new Error(error.message)
+}
+
+export async function submitAttempt(
+  attemptId: string,
+  answers: Record<string, number>,
+  timeRemainingSeconds: number,
+  questions: ExamQuestion[],
+): Promise<ExamAttempt> {
+  const supabase = getSupabaseClient()
+
+  let rawScore = 0
+  for (const q of questions) {
+    const selected = answers[q.id]
+    if (selected === undefined) continue
+    if (selected === q.correct_option) {
+      rawScore += q.marks
+    } else {
+      rawScore -= q.negative_marks
+    }
+  }
+
+  const { data, error } = await supabase
+    .from('exam_attempts')
+    .update({
+      answers,
+      time_remaining_seconds: Math.max(0, timeRemainingSeconds),
+      submitted_at: new Date().toISOString(),
+      auto_saved_at: new Date().toISOString(),
+      status: 'submitted',
+      raw_score: rawScore,
+    })
+    .eq('id', attemptId)
+    .select()
+    .single()
+
+  if (error) throw new Error(error.message)
+  return data as ExamAttempt
+}
+
+export async function logAntiCheatEvent(
+  attemptId: string,
+  userId: string,
+  eventType: ExamAntiCheatLog['event_type'],
+  details?: string,
+): Promise<void> {
+  const supabase = getSupabaseClient()
+  await supabase.from('exam_anti_cheat_logs').insert({
+    attempt_id: attemptId,
+    user_id: userId,
+    event_type: eventType,
+    details: details ?? null,
+  })
+}
+
+export async function incrementAttemptViolation(
+  attemptId: string,
+  field: 'tab_switches' | 'fullscreen_exits',
+  nextValue: number,
+): Promise<void> {
+  const supabase = getSupabaseClient()
+  await supabase
+    .from('exam_attempts')
+    .update({ [field]: nextValue })
+    .eq('id', attemptId)
+}
+
+export interface AdminAttemptRow extends ExamAttempt {
+  student_profiles?: { full_name: string } | null
+  exams?: { title: string; total_marks: number } | null
+}
+
+export async function fetchAllAttemptsAdmin(): Promise<AdminAttemptRow[]> {
+  const supabase = getSupabaseClient()
+  const { data, error } = await supabase
+    .from('exam_attempts')
+    .select('*, exams(title, total_marks)')
+    .neq('status', 'in_progress')
+    .order('submitted_at', { ascending: false })
+
+  if (error) throw new Error(error.message)
+  return (data ?? []) as AdminAttemptRow[]
+}
+
+export async function fetchAttemptAntiCheatLogs(
+  attemptId: string,
+): Promise<ExamAntiCheatLog[]> {
+  const supabase = getSupabaseClient()
+  const { data, error } = await supabase
+    .from('exam_anti_cheat_logs')
+    .select('*')
+    .eq('attempt_id', attemptId)
+    .order('created_at', { ascending: false })
+
+  if (error) throw new Error(error.message)
+  return (data ?? []) as ExamAntiCheatLog[]
+}
+
+export async function verifyAndReleaseAttempt(
+  attemptId: string,
+  verifiedScore: number,
+  adminNotes: string,
+): Promise<void> {
+  const supabase = getSupabaseClient()
+  const { error } = await supabase
+    .from('exam_attempts')
+    .update({
+      verified_score: verifiedScore,
+      admin_notes: adminNotes.trim() || null,
+      status: 'released',
+    })
+    .eq('id', attemptId)
+
+  if (error) throw new Error(error.message)
+}

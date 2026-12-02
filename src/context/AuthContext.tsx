@@ -22,6 +22,7 @@ interface AuthContextValue {
   user: User | null
   session: Session | null
   profile: StudentProfile | null
+  isAdmin: boolean
   loading: boolean
   profileLoading: boolean
   isConfigured: boolean
@@ -174,6 +175,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       user,
       session,
       profile,
+      isAdmin: profile?.role === 'admin',
       loading,
       profileLoading,
       isConfigured: isSupabaseConfigured,

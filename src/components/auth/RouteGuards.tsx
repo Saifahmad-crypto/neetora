@@ -8,10 +8,13 @@ function FullPageSpinner() {
     <div
       role="status"
       aria-live="polite"
-      className="flex min-h-svh flex-col items-center justify-center gap-3 bg-[#f6f7f8] text-[#111315]"
+      className="flex min-h-svh flex-col items-center justify-center gap-3 bg-slate-50 text-slate-900 dark:bg-[#080e1f] dark:text-slate-100"
     >
-      <Loader2 className="h-7 w-7 animate-spin text-[#144d2b]" aria-hidden="true" />
-      <p className="text-sm font-medium text-[#5f666d]">
+      <Loader2
+        className="h-7 w-7 animate-spin text-teal-500"
+        aria-hidden="true"
+      />
+      <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
         Checking your session...
       </p>
     </div>
@@ -59,6 +62,28 @@ export function PublicOnlyRoute({ children }: { children: ReactNode }) {
         replace
       />
     )
+  }
+
+  return <>{children}</>
+}
+
+export function AdminRoute({ children }: { children: ReactNode }) {
+  const { user, profile, isAdmin, loading, profileLoading } = useAuth()
+
+  if (loading || (user && profileLoading)) {
+    return <FullPageSpinner />
+  }
+
+  if (!user) {
+    return <Navigate to="/login" replace />
+  }
+
+  if (!profile?.onboarding_completed) {
+    return <Navigate to="/onboarding" replace />
+  }
+
+  if (!isAdmin) {
+    return <Navigate to="/dashboard" replace />
   }
 
   return <>{children}</>

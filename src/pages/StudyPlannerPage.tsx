@@ -95,23 +95,30 @@ export function StudyPlannerPage() {
   }
 
   const handleToggleStatus = async (task: StudyTask) => {
+    const prevStatus = task.status
     const next: StudyTask['status'] =
       task.status === 'completed' ? 'pending' : 'completed'
+    // Optimistic update
+    setTasks((prev) =>
+      prev.map((t) => (t.id === task.id ? { ...t, status: next } : t)),
+    )
     try {
       await updateStudyTaskStatus(task.id, next)
-      setTasks((prev) =>
-        prev.map((t) => (t.id === task.id ? { ...t, status: next } : t)),
-      )
     } catch (err) {
+      setTasks((prev) =>
+        prev.map((t) => (t.id === task.id ? { ...t, status: prevStatus } : t)),
+      )
       setError(err instanceof Error ? err.message : 'Failed to update task.')
     }
   }
 
   const handleDelete = async (id: string) => {
+    const previous = tasks
+    setTasks((prev) => prev.filter((t) => t.id !== id))
     try {
       await deleteStudyTask(id)
-      setTasks((prev) => prev.filter((t) => t.id !== id))
     } catch (err) {
+      setTasks(previous)
       setError(err instanceof Error ? err.message : 'Failed to delete task.')
     }
   }

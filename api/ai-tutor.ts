@@ -4,12 +4,16 @@ interface Req {
   body?: {
     message?: string
     subject?: string
+    stream?: boolean
     history?: Array<{ role: 'user' | 'assistant'; content: string }>
   }
 }
 
 interface Res {
   status: (code: number) => Res
+  setHeader: (name: string, value: string) => void
+  write: (chunk: string) => void
+  end: () => void
   json: (body: unknown) => void
 }
 
@@ -33,10 +37,9 @@ export default async function handler(req: Req, res: Res) {
       : ''
 
   if (!token) {
-    return res.status(401).json({ error: 'Missing authentication token.' })
+    return res.status(401).json({ error: 'Please log in to use AI Tutor.' })
   }
 
-  // Verify the caller's Supabase JWT before invoking Gemini
   const supabaseUrl = process.env.VITE_SUPABASE_URL
   const supabaseAnonKey = process.env.VITE_SUPABASE_ANON_KEY
   if (!supabaseUrl || !supabaseAnonKey) {
@@ -57,6 +60,7 @@ export default async function handler(req: Req, res: Res) {
 
     const message = req.body?.message?.trim()
     const subject = req.body?.subject?.trim() || 'General'
+    const shouldStream = req.body?.stream !== false
     const history = Array.isArray(req.body?.history) ? req.body.history : []
 
     if (!message) {
@@ -79,46 +83,107 @@ export default async function handler(req: Req, res: Res) {
       { role: 'user', parts: [{ text: message }] },
     ]
 
-    const geminiRes = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiApiKey)}`,
+    const payload = {
+      systemInstruction: { parts: [{ text: systemInstruction }] },
+      contents,
+      generationConfig: {
+        temperature: 0.4,
+        maxOutputTokens: 1024,
+      },
+    }
+
+    if (!shouldStream) {
+      const geminiRes = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiApiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        },
+      )
+
+      if (!geminiRes.ok) {
+        const errBody = await geminiRes.text()
+        return res.status(502).json({
+          error: `Gemini API error (${geminiRes.status}): ${errBody.slice(0, 200)}`,
+        })
+      }
+
+      const data = (await geminiRes.json()) as {
+        candidates?: Array<{
+          content?: { parts?: Array<{ text?: string }> }
+        }>
+      }
+      const reply =
+        data.candidates?.[0]?.content?.parts
+          ?.map((p) => p.text ?? '')
+          .join('')
+          .trim() || ''
+
+      if (!reply) {
+        return res.status(502).json({ error: 'Empty response from Gemini.' })
+      }
+      return res.status(200).json({ reply })
+    }
+
+    // Real-time SSE streaming
+    const geminiStream = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent?alt=sse&key=${encodeURIComponent(geminiApiKey)}`,
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: systemInstruction }] },
-          contents,
-          generationConfig: {
-            temperature: 0.4,
-            maxOutputTokens: 1024,
-          },
-        }),
+        body: JSON.stringify(payload),
       },
     )
 
-    if (!geminiRes.ok) {
-      const errBody = await geminiRes.text()
+    if (!geminiStream.ok || !geminiStream.body) {
+      const errBody = await geminiStream.text()
       return res.status(502).json({
-        error: `Gemini API error (${geminiRes.status}): ${errBody.slice(0, 200)}`,
+        error: `Gemini stream error (${geminiStream.status}): ${errBody.slice(0, 200)}`,
       })
     }
 
-    const data = (await geminiRes.json()) as {
-      candidates?: Array<{
-        content?: { parts?: Array<{ text?: string }> }
-      }>
+    res.setHeader('Content-Type', 'text/event-stream; charset=utf-8')
+    res.setHeader('Cache-Control', 'no-cache, no-transform')
+    res.setHeader('Connection', 'keep-alive')
+
+    const reader = geminiStream.body.getReader()
+    const decoder = new TextDecoder()
+    let buffer = ''
+
+    while (true) {
+      const { value, done } = await reader.read()
+      if (done) break
+      buffer += decoder.decode(value, { stream: true })
+      const lines = buffer.split('\n')
+      buffer = lines.pop() ?? ''
+
+      for (const line of lines) {
+        const trimmed = line.trim()
+        if (!trimmed.startsWith('data:')) continue
+        const jsonStr = trimmed.slice(5).trim()
+        if (!jsonStr || jsonStr === '[DONE]') continue
+        try {
+          const parsed = JSON.parse(jsonStr) as {
+            candidates?: Array<{
+              content?: { parts?: Array<{ text?: string }> }
+            }>
+          }
+          const delta =
+            parsed.candidates?.[0]?.content?.parts
+              ?.map((p) => p.text ?? '')
+              .join('') ?? ''
+          if (delta) {
+            res.write(`data: ${JSON.stringify({ delta })}\n\n`)
+          }
+        } catch {
+          // Ignore partial SSE JSON lines
+        }
+      }
     }
 
-    const reply =
-      data.candidates?.[0]?.content?.parts
-        ?.map((p) => p.text ?? '')
-        .join('')
-        .trim() || ''
-
-    if (!reply) {
-      return res.status(502).json({ error: 'Empty response from Gemini.' })
-    }
-
-    return res.status(200).json({ reply })
+    res.write('data: [DONE]\n\n')
+    res.end()
   } catch (err) {
     return res.status(500).json({
       error: err instanceof Error ? err.message : 'AI request failed.',

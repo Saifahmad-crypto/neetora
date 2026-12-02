@@ -3,7 +3,7 @@ import { AlertCircle, Bot, Loader2, Send, Trash2, User } from 'lucide-react'
 import { AppShell } from '../components/layout/AppShell'
 import { useAuth } from '../context/AuthContext'
 import {
-  askAiTutor,
+  askAiTutorStream,
   clearAiMessages,
   fetchAiMessages,
   saveAiMessage,
@@ -67,30 +67,53 @@ export function AiTutorPage() {
     setInput('')
     setSending(true)
 
+    const tempAiId = `streaming-${Date.now()}`
+
     try {
       const userMsg = await saveAiMessage(user.id, 'user', subject, text)
-      setMessages((prev) => [...prev, userMsg])
+      setMessages((prev) => [
+        ...prev,
+        userMsg,
+        {
+          id: tempAiId,
+          user_id: user.id,
+          role: 'assistant',
+          subject,
+          content: '',
+          created_at: new Date().toISOString(),
+        },
+      ])
 
       const historyPayload = messages.slice(-8).map((m) => ({
         role: m.role,
         content: m.content,
       }))
 
-      const replyText = await askAiTutor(
+      const fullReply = await askAiTutorStream(
         session.access_token,
         text,
         subject,
         historyPayload,
+        (delta) => {
+          setMessages((prev) =>
+            prev.map((m) =>
+              m.id === tempAiId ? { ...m, content: m.content + delta } : m,
+            ),
+          )
+        },
       )
 
-      const aiMsg = await saveAiMessage(
+      const savedAi = await saveAiMessage(
         user.id,
         'assistant',
         subject,
-        replyText,
+        fullReply,
       )
-      setMessages((prev) => [...prev, aiMsg])
+      setMessages((prev) =>
+        prev.map((m) => (m.id === tempAiId ? savedAi : m)),
+      )
     } catch (err) {
+      setMessages((prev) => prev.filter((m) => m.id !== tempAiId))
       setError(
         err instanceof Error ? err.message : 'Failed to reach AI Tutor.',
       )

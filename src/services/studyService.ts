@@ -327,11 +327,12 @@ export async function clearAiMessages(userId: string): Promise<void> {
   if (error) throw new Error(error.message)
 }
 
-export async function askAiTutor(
+export async function askAiTutorStream(
   accessToken: string,
   message: string,
   subject: NeetSubject | 'General',
   history: Array<{ role: 'user' | 'assistant'; content: string }>,
+  onChunk: (delta: string) => void,
 ): Promise<string> {
   const res = await fetch('/api/ai-tutor', {
     method: 'POST',
@@ -339,17 +340,46 @@ export async function askAiTutor(
       'Content-Type': 'application/json',
       Authorization: `Bearer ${accessToken}`,
     },
-    body: JSON.stringify({ message, subject, history }),
+    body: JSON.stringify({ message, subject, history, stream: true }),
   })
 
-  const body = (await res.json().catch(() => ({}))) as {
-    reply?: string
-    error?: string
-  }
-
-  if (!res.ok || !body.reply) {
+  if (!res.ok || !res.body) {
+    const body = (await res.json().catch(() => ({}))) as { error?: string }
     throw new Error(body.error || 'AI Tutor could not respond right now.')
   }
 
-  return body.reply
+  const reader = res.body.getReader()
+  const decoder = new TextDecoder()
+  let buffer = ''
+  let fullText = ''
+
+  while (true) {
+    const { value, done } = await reader.read()
+    if (done) break
+    buffer += decoder.decode(value, { stream: true })
+    const lines = buffer.split('\n')
+    buffer = lines.pop() ?? ''
+
+    for (const line of lines) {
+      const trimmed = line.trim()
+      if (!trimmed.startsWith('data:')) continue
+      const payload = trimmed.slice(5).trim()
+      if (!payload || payload === '[DONE]') continue
+      try {
+        const parsed = JSON.parse(payload) as { delta?: string }
+        if (parsed.delta) {
+          fullText += parsed.delta
+          onChunk(parsed.delta)
+        }
+      } catch {
+        // Ignore partial frames
+      }
+    }
+  }
+
+  if (!fullText.trim()) {
+    throw new Error('Empty response from AI Tutor.')
+  }
+
+  return fullText
 }

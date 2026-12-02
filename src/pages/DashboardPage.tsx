@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { useMemo, useState } from 'react'
 import {
   AlertTriangle,
   ArrowUpRight,
@@ -33,48 +34,43 @@ const SUBJECTS: NeetSubject[] = ['Physics', 'Chemistry', 'Biology']
 
 export function DashboardPage() {
   const { user, profile } = useAuth()
-  const [loading, setLoading] = useState(true)
   const [timeRange, setTimeRange] = useState<TimeRangeKey>('7d')
   const [subjectFilter, setSubjectFilter] = useState<'All' | NeetSubject>('All')
   const [searchQuery, setSearchQuery] = useState('')
 
-  const [tasks, setTasks] = useState<StudyTask[]>([])
-  const [sessions, setSessions] = useState<StudySession[]>([])
-  const [practices, setPractices] = useState<PracticeAttempt[]>([])
-  const [revisions, setRevisions] = useState<RevisionItem[]>([])
-  const [backlog, setBacklog] = useState<BacklogItem[]>([])
-  const [exams, setExams] = useState<Exam[]>([])
+  const { data, isLoading: loading } = useQuery({
+    queryKey: ['dashboard-data', user?.id ?? 'guest'],
+    enabled: Boolean(user?.id),
+    queryFn: async () => {
+      if (!user) {
+        return {
+          tasks: [] as StudyTask[],
+          sessions: [] as StudySession[],
+          practices: [] as PracticeAttempt[],
+          revisions: [] as RevisionItem[],
+          backlog: [] as BacklogItem[],
+          exams: [] as Exam[],
+        }
+      }
+      const [tasks, sessions, practices, revisions, backlog, exams] =
+        await Promise.all([
+          fetchStudyTasks(user.id).catch(() => []),
+          fetchStudySessions(user.id).catch(() => []),
+          fetchPracticeAttempts(user.id).catch(() => []),
+          fetchRevisionItems(user.id).catch(() => []),
+          fetchBacklogItems(user.id).catch(() => []),
+          fetchPublishedExams().catch(() => []),
+        ])
+      return { tasks, sessions, practices, revisions, backlog, exams }
+    },
+  })
 
-  useEffect(() => {
-    if (!user) {
-      setLoading(false)
-      return
-    }
-    let active = true
-    Promise.all([
-      fetchStudyTasks(user.id).catch(() => []),
-      fetchStudySessions(user.id).catch(() => []),
-      fetchPracticeAttempts(user.id).catch(() => []),
-      fetchRevisionItems(user.id).catch(() => []),
-      fetchBacklogItems(user.id).catch(() => []),
-      fetchPublishedExams().catch(() => []),
-    ])
-      .then(([t, s, p, r, b, e]) => {
-        if (!active) return
-        setTasks(t)
-        setSessions(s)
-        setPractices(p)
-        setRevisions(r)
-        setBacklog(b)
-        setExams(e)
-      })
-      .finally(() => {
-        if (active) setLoading(false)
-      })
-    return () => {
-      active = false
-    }
-  }, [user])
+  const tasks = data?.tasks ?? []
+  const sessions = data?.sessions ?? []
+  const practices = data?.practices ?? []
+  const revisions = data?.revisions ?? []
+  const backlog = data?.backlog ?? []
+  const exams = data?.exams ?? []
 
   const todayStr = new Date().toISOString().slice(0, 10)
   const dailyGoalHours = profile?.daily_study_hours ?? 6

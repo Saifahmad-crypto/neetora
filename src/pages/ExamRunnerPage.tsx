@@ -174,16 +174,24 @@ export function ExamRunnerPage() {
     }
   }, [attempt, loading, submitted, user])
 
-  const handleAnswer = async (questionId: string, optionIdx: number) => {
+  const saveDebounceRef = useRef<number | null>(null)
+
+  const handleAnswer = (questionId: string, optionIdx: number) => {
     if (submitted || !attempt) return
     const next = { ...answers, [questionId]: optionIdx }
     setAnswers(next)
-    try {
-      await autosaveAttempt(attempt.id, next, timeRemaining)
-      setLastSaved(new Date().toLocaleTimeString())
-    } catch {
-      // Periodic autosave will catch up
+
+    if (saveDebounceRef.current) {
+      window.clearTimeout(saveDebounceRef.current)
     }
+    saveDebounceRef.current = window.setTimeout(async () => {
+      try {
+        await autosaveAttempt(attempt.id, next, timeRef.current)
+        setLastSaved(new Date().toLocaleTimeString())
+      } catch {
+        // Periodic autosave will catch up
+      }
+    }, 800)
   }
 
   if (loading) {

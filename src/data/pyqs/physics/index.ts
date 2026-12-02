@@ -1,10 +1,15 @@
+import currentElectricity from './current-electricity.json'
+import electrostaticPotential from './electrostatic-potential-and-capacitance.json'
+import electrostatics from './electrostatics.json'
 import gravitation from './gravitation.json'
 import kineticTheory from './kinetic-theory.json'
 import lawsOfMotion from './laws-of-motion.json'
+import magnetismMatter from './magnetism-and-matter.json'
 import mechanicalFluids from './mechanical-properties-of-fluids.json'
 import mechanicalSolids from './mechanical-properties-of-solids.json'
 import motionInAPlane from './motion-in-a-plane.json'
 import motionInAStraightLine from './motion-in-a-straight-line.json'
+import movingCharges from './moving-charges-and-magnetism.json'
 import oscillations from './oscillations.json'
 import systemRotational from './system-of-particles-and-rotational-motion.json'
 import thermalProperties from './thermal-properties-of-matter.json'
@@ -116,5 +121,35 @@ export const PHYSICS_CHAPTER_CATALOG: PhysicsChapterEntry[] = [
     chapter: 'Waves',
     class: '11',
     items: waves as PhysicsPyqJson[],
+  },
+  {
+    slug: 'electrostatics',
+    chapter: 'Electrostatics',
+    class: '12',
+    items: electrostatics as PhysicsPyqJson[],
+  },
+  {
+    slug: 'electrostatic-potential-and-capacitance',
+    chapter: 'Electrostatic Potential & Capacitance',
+    class: '12',
+    items: electrostaticPotential as PhysicsPyqJson[],
+  },
+  {
+    slug: 'current-electricity',
+    chapter: 'Current Electricity',
+    class: '12',
+    items: currentElectricity as PhysicsPyqJson[],
+  },
+  {
+    slug: 'moving-charges-and-magnetism',
+    chapter: 'Moving Charges & Magnetism',
+    class: '12',
+    items: movingCharges as PhysicsPyqJson[],
+  },
+  {
+    slug: 'magnetism-and-matter',
+    chapter: 'Magnetism & Matter',
+    class: '12',
+    items: magnetismMatter as PhysicsPyqJson[],
   },
 ]

@@ -1,0 +1,137 @@
+[
+  {
+    "id": "phy-ce-1",
+    "year": 2023,
+    "chapter": "Current Electricity",
+    "class": "12",
+    "question": "A wire of resistance R is stretched to double its length, keeping its volume constant. Its new resistance becomes:",
+    "options": ["R / 2", "2R", "4R", "8R"],
+    "correctIndex": 2,
+    "ncertExplanation": "R = ρL/A. When L doubles and volume AL stays constant, A halves, so R' = ρ(2L)/(A/2) = 4R.",
+    "ncertRef": "Class 12 Physics · Ch 3 (Resistivity)"
+  },
+  {
+    "id": "phy-ce-2",
+    "year": 2022,
+    "chapter": "Current Electricity",
+    "class": "12",
+    "question": "A cell of emf 2 V and internal resistance 0.5 Ω is connected to an external resistor of 3.5 Ω. The terminal potential difference across the cell is:",
+    "options": ["1.50 V", "1.75 V", "2.00 V", "0.25 V"],
+    "correctIndex": 1,
+    "ncertExplanation": "Current I = E / (R + r) = 2 / (3.5 + 0.5) = 0.5 A. Terminal voltage V = IR = 0.5 × 3.5 = 1.75 V.",
+    "ncertRef": "Class 12 Physics · Ch 3 (Cells, EMF, Internal Resistance)"
+  },
+  {
+    "id": "phy-ce-3",
+    "year": 2021,
+    "chapter": "Current Electricity",
+    "class": "12",
+    "question": "In a Wheatstone bridge, the four arms have resistances P = 10 Ω, Q = 20 Ω, R = 15 Ω, and S = 30 Ω. The bridge is:",
+    "options": [
+      "Unbalanced with current flowing from B to D",
+      "Balanced with zero current through the galvanometer",
+      "Unbalanced with current flowing from D to B",
+      "Short-circuited"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Since P/Q = 10/20 = 1/2 and R/S = 15/30 = 1/2, the balance condition P/Q = R/S is satisfied and zero current flows through the galvanometer.",
+    "ncertRef": "Class 12 Physics · Ch 3 (Wheatstone Bridge)"
+  },
+  {
+    "id": "phy-ce-4",
+    "year": 2020,
+    "chapter": "Current Electricity",
+    "class": "12",
+    "question": "With an increase in temperature, the electrical resistivity of a typical metal ________ and that of a semiconductor ________.",
+    "options": [
+      "Increases, increases",
+      "Decreases, decreases",
+      "Increases, decreases",
+      "Decreases, increases"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In metals, higher temperature increases lattice collisions (decreasing relaxation time τ), so resistivity increases. In semiconductors, carrier concentration n increases rapidly with temperature, so resistivity decreases.",
+    "ncertRef": "Class 12 Physics · Ch 3 (Temperature Dependence of Resistivity)"
+  },
+  {
+    "id": "phy-ce-5",
+    "year": 2024,
+    "chapter": "Current Electricity",
+    "class": "12",
+    "question": "Kirchhoff's junction rule (first rule) and loop rule (second rule) are based respectively on the conservation of:",
+    "options": [
+      "Energy and Charge",
+      "Charge and Energy",
+      "Momentum and Charge",
+      "Mass and Energy"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Kirchhoff's junction rule reflects conservation of electric charge, while the loop rule reflects conservation of energy.",
+    "ncertRef": "Class 12 Physics · Ch 3 (Kirchhoff's Rules)"
+  },
+  {
+    "id": "phy-ce-6",
+    "year": 2019,
+    "chapter": "Current Electricity",
+    "class": "12",
+    "question": "An electric heater is rated 1000 W, 220 V. The resistance of its heating element is:",
+    "options": ["22 Ω", "48.4 Ω", "100 Ω", "220 Ω"],
+    "correctIndex": 1,
+    "ncertExplanation": "Using P = V² / R, resistance R = V² / P = 220² / 1000 = 48,400 / 1000 = 48.4 Ω.",
+    "ncertRef": "Class 12 Physics · Ch 3 (Electrical Energy, Power)"
+  },
+  {
+    "id": "phy-ce-7",
+    "year": 2021,
+    "chapter": "Current Electricity",
+    "class": "12",
+    "question": "The magnitude of drift velocity v_d of free electrons in a conductor under electric field E and relaxation time τ is:",
+    "options": [
+      "v_d = (e E / m) τ",
+      "v_d = (m E / e) τ",
+      "v_d = e m E τ",
+      "v_d = (e E) / (m τ)"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Acceleration of an electron is a = eE/m, so average drift speed v_d = (eE / m) τ.",
+    "ncertRef": "Class 12 Physics · Ch 3 (Drift of Electrons)"
+  },
+  {
+    "id": "phy-ce-8",
+    "year": 2023,
+    "chapter": "Current Electricity",
+    "class": "12",
+    "question": "Two identical cells each of emf E and internal resistance r are connected in parallel across an external resistance R. The equivalent emf of the combination is:",
+    "options": ["E / 2", "E", "2E", "E / r"],
+    "correctIndex": 1,
+    "ncertExplanation": "For two identical cells in parallel, E_eq = (E/r + E/r) / (1/r + 1/r) = E, with equivalent internal resistance r/2.",
+    "ncertRef": "Class 12 Physics · Ch 3 (Cells in Series and in Parallel)"
+  },
+  {
+    "id": "phy-ce-9",
+    "year": 2022,
+    "chapter": "Current Electricity",
+    "class": "12",
+    "question": "A current of 3.2 A flows through a copper wire. How many electrons cross any cross-section of the wire per second? (e = 1.6 × 10⁻¹⁹ C)",
+    "options": ["2 × 10¹⁸", "2 × 10¹⁹", "2 × 10²⁰", "5 × 10¹⁸"],
+    "correctIndex": 1,
+    "ncertExplanation": "Number of electrons per second n/t = I / e = 3.2 / (1.6 × 10⁻¹⁹) = 2 × 10¹⁹.",
+    "ncertRef": "Class 12 Physics · Ch 3 (Electric Current)"
+  },
+  {
+    "id": "phy-ce-10",
+    "year": 2024,
+    "chapter": "Current Electricity",
+    "class": "12",
+    "question": "A carbon resistor has colour bands in the sequence: Red, Black, Orange, Gold. Its resistance value is:",
+    "options": [
+      "20 kΩ ± 5%",
+      "20 kΩ ± 10%",
+      "2 kΩ ± 5%",
+      "200 kΩ ± 5%"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Red = 2, Black = 0, Orange multiplier = 10³, Gold tolerance = ±5%. Resistance = 20 × 10³ Ω ± 5% = 20 kΩ ± 5%.",
+    "ncertRef": "Class 12 Physics · Ch 3 (Colour Code for Resistors)"
+  }
+]

@@ -1,0 +1,137 @@
+[
+  {
+    "id": "phy-mcm-1",
+    "year": 2023,
+    "chapter": "Moving Charges & Magnetism",
+    "class": "12",
+    "question": "The magnetic field at the centre of a circular coil of radius R, having N turns and carrying current I, is:",
+    "options": [
+      "μ₀ N I / (2π R)",
+      "μ₀ N I / (2 R)",
+      "μ₀ N I / (4π R)",
+      "μ₀ N I / R"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "By Biot-Savart law, the magnetic field at the centre of an N-turn circular coil of radius R is B = μ₀ N I / (2R).",
+    "ncertRef": "Class 12 Physics · Ch 4 (Magnetic Field on the Axis of a Circular Current Loop)"
+  },
+  {
+    "id": "phy-mcm-2",
+    "year": 2022,
+    "chapter": "Moving Charges & Magnetism",
+    "class": "12",
+    "question": "A proton enters a uniform magnetic field B perpendicular to its velocity v. The trajectory followed by the proton is:",
+    "options": ["Straight line", "Parabolic", "Circular", "Elliptical"],
+    "correctIndex": 2,
+    "ncertExplanation": "When velocity is perpendicular to a uniform magnetic field, the Lorentz force qvB acts perpendicular to v and provides constant centripetal force, resulting in a circular path.",
+    "ncertRef": "Class 12 Physics · Ch 4 (Motion in a Magnetic Field)"
+  },
+  {
+    "id": "phy-mcm-3",
+    "year": 2021,
+    "chapter": "Moving Charges & Magnetism",
+    "class": "12",
+    "question": "Two long parallel straight wires separated by a distance d carry currents I₁ and I₂ in the same direction. The magnetic force between them is:",
+    "options": [
+      "Repulsive, proportional to I₁ I₂ / d",
+      "Attractive, proportional to I₁ I₂ / d",
+      "Zero",
+      "Attractive, proportional to I₁ I₂ / d²"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Parallel currents in the same direction attract each other with force per unit length f = μ₀ I₁ I₂ / (2π d).",
+    "ncertRef": "Class 12 Physics · Ch 4 (Force between Two Parallel Currents)"
+  },
+  {
+    "id": "phy-mcm-4",
+    "year": 2020,
+    "chapter": "Moving Charges & Magnetism",
+    "class": "12",
+    "question": "A moving coil galvanometer is converted into an ammeter by connecting:",
+    "options": [
+      "A high resistance in series",
+      "A low resistance in series",
+      "A low resistance (shunt) in parallel",
+      "A high resistance in parallel"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "To convert a galvanometer into an ammeter, a small shunt resistance r_s is connected in parallel with the galvanometer coil.",
+    "ncertRef": "Class 12 Physics · Ch 4 (The Moving Coil Galvanometer)"
+  },
+  {
+    "id": "phy-mcm-5",
+    "year": 2024,
+    "chapter": "Moving Charges & Magnetism",
+    "class": "12",
+    "question": "A long solenoid of length 0.5 m has 500 turns and carries a current of 2 A. The magnetic field inside the solenoid near its centre is (μ₀ = 4π × 10⁻⁷ T·m/A):",
+    "options": [
+      "2.51 × 10⁻⁴ T",
+      "2.51 × 10⁻³ T",
+      "1.26 × 10⁻³ T",
+      "5.02 × 10⁻³ T"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Turn density n = 500 / 0.5 = 1000 turns/m. B = μ₀ n I = (4π × 10⁻⁷) × 1000 × 2 = 8π × 10⁻⁴ ≈ 2.51 × 10⁻³ T.",
+    "ncertRef": "Class 12 Physics · Ch 4 (The Solenoid)"
+  },
+  {
+    "id": "phy-mcm-6",
+    "year": 2019,
+    "chapter": "Moving Charges & Magnetism",
+    "class": "12",
+    "question": "Work done by a static magnetic field on a moving charged particle is always:",
+    "options": ["Positive", "Negative", "Zero", "Equal to ½mv²"],
+    "correctIndex": 2,
+    "ncertExplanation": "Magnetic Lorentz force F = q(v × B) is always perpendicular to velocity v, so instantaneous power F · v = 0 and work done is always zero.",
+    "ncertRef": "Class 12 Physics · Ch 4 (Magnetic Force)"
+  },
+  {
+    "id": "phy-mcm-7",
+    "year": 2021,
+    "chapter": "Moving Charges & Magnetism",
+    "class": "12",
+    "question": "The cyclotron frequency ν_c of a particle of charge q and mass m in a uniform magnetic field B is:",
+    "options": ["qB / m", "qB / (2π m)", "2π m / (qB)", "m / (qB)"],
+    "correctIndex": 1,
+    "ncertExplanation": "Cyclotron frequency ν_c = ω / (2π) = qB / (2π m), which is independent of the particle's speed.",
+    "ncertRef": "Class 12 Physics · Ch 4 (Motion in a Magnetic Field)"
+  },
+  {
+    "id": "phy-mcm-8",
+    "year": 2023,
+    "chapter": "Moving Charges & Magnetism",
+    "class": "12",
+    "question": "A galvanometer of resistance 50 Ω gives full-scale deflection for a current of 2 mA. What series resistance is required to convert it into a voltmeter of range 0–10 V?",
+    "options": ["4950 Ω", "5000 Ω", "5050 Ω", "4900 Ω"],
+    "correctIndex": 0,
+    "ncertExplanation": "Series resistance R = (V / I_g) − G = (10 / 0.002) − 50 = 5000 − 50 = 4950 Ω.",
+    "ncertRef": "Class 12 Physics · Ch 4 (The Moving Coil Galvanometer)"
+  },
+  {
+    "id": "phy-mcm-9",
+    "year": 2022,
+    "chapter": "Moving Charges & Magnetism",
+    "class": "12",
+    "question": "A straight wire of length 0.5 m carrying a current of 4 A is placed perpendicular to a uniform magnetic field of 0.2 T. The magnitude of magnetic force acting on the wire is:",
+    "options": ["0.2 N", "0.4 N", "0.8 N", "1.6 N"],
+    "correctIndex": 1,
+    "ncertExplanation": "Force F = I L B sin 90° = 4 × 0.5 × 0.2 × 1 = 0.4 N.",
+    "ncertRef": "Class 12 Physics · Ch 4 (Magnetic Force on a Current-Carrying Conductor)"
+  },
+  {
+    "id": "phy-mcm-10",
+    "year": 2024,
+    "chapter": "Moving Charges & Magnetism",
+    "class": "12",
+    "question": "Ampere's circuital law states that the line integral of magnetic field B around any closed loop is equal to:",
+    "options": [
+      "μ₀ times the total charge enclosed",
+      "μ₀ times the total current threading the loop",
+      "Total current divided by μ₀",
+      "Zero for all loops"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Ampere's circuital law states ∮ B · dl = μ₀ I_enclosed.",
+    "ncertRef": "Class 12 Physics · Ch 4 (Ampere's Circuital Law)"
+  }
+]

@@ -1,0 +1,127 @@
+[
+  {
+    "id": "phy-epc-1",
+    "year": 2023,
+    "chapter": "Electrostatic Potential & Capacitance",
+    "class": "12",
+    "question": "A parallel plate capacitor with air between the plates has a capacitance of 8 pF. If the distance between the plates is halved and the space between them is filled with a dielectric of dielectric constant K = 6, the new capacitance is:",
+    "options": ["24 pF", "48 pF", "96 pF", "192 pF"],
+    "correctIndex": 2,
+    "ncertExplanation": "C' = K ε₀ A / (d/2) = 2K (ε₀ A / d) = 2 × 6 × 8 pF = 96 pF.",
+    "ncertRef": "Class 12 Physics · Ch 2 (Parallel Plate Capacitor)"
+  },
+  {
+    "id": "phy-epc-2",
+    "year": 2022,
+    "chapter": "Electrostatic Potential & Capacitance",
+    "class": "12",
+    "question": "The angle between electric field lines and an equipotential surface is always:",
+    "options": ["0°", "45°", "90°", "180°"],
+    "correctIndex": 2,
+    "ncertExplanation": "Since no work is done in moving a charge along an equipotential surface (E · dl = 0), the electric field is always normal (90°) to the equipotential surface.",
+    "ncertRef": "Class 12 Physics · Ch 2 (Equipotential Surfaces)"
+  },
+  {
+    "id": "phy-epc-3",
+    "year": 2021,
+    "chapter": "Electrostatic Potential & Capacitance",
+    "class": "12",
+    "question": "Three capacitors each of capacitance 3 μF are connected in series. Their equivalent capacitance is:",
+    "options": ["1 μF", "3 μF", "6 μF", "9 μF"],
+    "correctIndex": 0,
+    "ncertExplanation": "In series, 1/C_eq = 1/3 + 1/3 + 1/3 = 1 ⇒ C_eq = 1 μF.",
+    "ncertRef": "Class 12 Physics · Ch 2 (Combination of Capacitors)"
+  },
+  {
+    "id": "phy-epc-4",
+    "year": 2020,
+    "chapter": "Electrostatic Potential & Capacitance",
+    "class": "12",
+    "question": "A 12 pF capacitor is connected to a 50 V battery. How much electrostatic energy is stored in the capacitor?",
+    "options": [
+      "1.5 × 10⁻⁸ J",
+      "3.0 × 10⁻⁸ J",
+      "6.0 × 10⁻⁸ J",
+      "1.5 × 10⁻⁷ J"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Stored energy U = (1/2) C V² = 0.5 × (12 × 10⁻¹²) × 50² = 6 × 10⁻¹² × 2500 = 1.5 × 10⁻⁸ J.",
+    "ncertRef": "Class 12 Physics · Ch 2 (Energy Stored in a Capacitor)"
+  },
+  {
+    "id": "phy-epc-5",
+    "year": 2024,
+    "chapter": "Electrostatic Potential & Capacitance",
+    "class": "12",
+    "question": "What is the electrostatic potential at the midpoint of an electric dipole (+q and −q separated by 2a)?",
+    "options": ["kq / a", "2kq / a", "Zero", "−kq / a"],
+    "correctIndex": 2,
+    "ncertExplanation": "At the midpoint (equatorial plane), V = kq/a + k(−q)/a = 0.",
+    "ncertRef": "Class 12 Physics · Ch 2 (Potential due to an Electric Dipole)"
+  },
+  {
+    "id": "phy-epc-6",
+    "year": 2019,
+    "chapter": "Electrostatic Potential & Capacitance",
+    "class": "12",
+    "question": "If the electrostatic potential V in a region is constant everywhere, then the electric field E in that region is:",
+    "options": [
+      "Uniform and non-zero",
+      "Zero",
+      "Infinite",
+      "Proportional to V"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Since E = −∇V (or E = −dV/dr), if V is constant everywhere, its spatial derivative is zero, so E = 0.",
+    "ncertRef": "Class 12 Physics · Ch 2 (Relation between Field and Potential)"
+  },
+  {
+    "id": "phy-epc-7",
+    "year": 2021,
+    "chapter": "Electrostatic Potential & Capacitance",
+    "class": "12",
+    "question": "A 600 pF capacitor is charged by a 200 V supply. It is then disconnected from the supply and connected to another uncharged 600 pF capacitor. How much electrostatic energy is lost in the process?",
+    "options": ["3 × 10⁻⁶ J", "6 × 10⁻⁶ J", "1.2 × 10⁻⁵ J", "Zero"],
+    "correctIndex": 1,
+    "ncertExplanation": "Initial energy U_i = ½(600×10⁻¹²)(200²) = 1.2 × 10⁻⁵ J. After sharing charge equally, V_f = 100 V and total C = 1200 pF, so U_f = ½(1200×10⁻¹²)(100²) = 0.6 × 10⁻⁵ J. Energy lost = 6 × 10⁻⁶ J.",
+    "ncertRef": "Class 12 Physics · Ch 2 (NCERT Exercise)"
+  },
+  {
+    "id": "phy-epc-8",
+    "year": 2023,
+    "chapter": "Electrostatic Potential & Capacitance",
+    "class": "12",
+    "question": "Work done in moving a charge of 2 C across two points having a potential difference of 12 V is:",
+    "options": ["6 J", "12 J", "24 J", "48 J"],
+    "correctIndex": 2,
+    "ncertExplanation": "Work done W = q ΔV = 2 C × 12 V = 24 J.",
+    "ncertRef": "Class 12 Physics · Ch 2 (Electrostatic Potential)"
+  },
+  {
+    "id": "phy-epc-9",
+    "year": 2022,
+    "chapter": "Electrostatic Potential & Capacitance",
+    "class": "12",
+    "question": "Two charges +5 μC and −5 μC are placed at (0, 0, −a) and (0, 0, +a). The work done in moving a test charge from (5, 0, 0) to (−7, 0, 0) along the x-axis is:",
+    "options": ["Zero", "Positive", "Negative", "Depends on path"],
+    "correctIndex": 0,
+    "ncertExplanation": "Both (5, 0, 0) and (−7, 0, 0) lie on the equatorial plane of the dipole where electrostatic potential V = 0. Thus ΔV = 0 and work done W = qΔV = 0.",
+    "ncertRef": "Class 12 Physics · Ch 2 (Potential due to an Electric Dipole)"
+  },
+  {
+    "id": "phy-epc-10",
+    "year": 2024,
+    "chapter": "Electrostatic Potential & Capacitance",
+    "class": "12",
+    "question": "The electrostatic energy density (energy per unit volume) in an electric field E in vacuum is:",
+    "options": [
+      "(1/2) ε₀ E",
+      "(1/2) ε₀ E²",
+      "ε₀ E²",
+      "E² / (2 ε₀)"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Energy stored per unit volume in an electric field E is u = (1/2) ε₀ E².",
+    "ncertRef": "Class 12 Physics · Ch 2 (Energy Stored in a Capacitor)"
+  }
+]

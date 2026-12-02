@@ -1,0 +1,137 @@
+[
+  {
+    "id": "phy-mm-1",
+    "year": 2023,
+    "chapter": "Magnetism & Matter",
+    "class": "12",
+    "question": "Which type of magnetic material has a small negative magnetic susceptibility (χ < 0) and is weakly repelled by a magnet?",
+    "options": [
+      "Paramagnetic",
+      "Ferromagnetic",
+      "Diamagnetic",
+      "Ferrimagnetic"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Diamagnetic substances have small negative susceptibility (−1 ≤ χ < 0) and tend to move from stronger to weaker parts of a non-uniform magnetic field.",
+    "ncertRef": "Class 12 Physics · Ch 5 (Magnetic Properties of Materials)"
+  },
+  {
+    "id": "phy-mm-2",
+    "year": 2022,
+    "chapter": "Magnetism & Matter",
+    "class": "12",
+    "question": "According to Curie's law, the magnetic susceptibility χ of a paramagnetic material varies with absolute temperature T as:",
+    "options": [
+      "χ ∝ T",
+      "χ ∝ 1 / T",
+      "χ ∝ T²",
+      "χ is independent of T"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Curie's law states that the magnetisation and susceptibility of a paramagnetic material are inversely proportional to absolute temperature T (χ = C μ₀ / T).",
+    "ncertRef": "Class 12 Physics · Ch 5 (Paramagnetism)"
+  },
+  {
+    "id": "phy-mm-3",
+    "year": 2021,
+    "chapter": "Magnetism & Matter",
+    "class": "12",
+    "question": "According to Gauss's law for magnetism, the net magnetic flux through any closed surface is always:",
+    "options": ["μ₀ I", "Zero", "μ₀ m", "B · A"],
+    "correctIndex": 1,
+    "ncertExplanation": "Because isolated magnetic monopoles do not exist, the net magnetic flux through any closed surface is always zero (∮ B · dS = 0).",
+    "ncertRef": "Class 12 Physics · Ch 5 (Magnetism and Gauss's Law)"
+  },
+  {
+    "id": "phy-mm-4",
+    "year": 2020,
+    "chapter": "Magnetism & Matter",
+    "class": "12",
+    "question": "A bar magnet of magnetic dipole moment M is placed in a uniform magnetic field B. Its potential energy is minimum (most stable equilibrium) when the angle θ between M and B is:",
+    "options": ["0°", "90°", "180°", "45°"],
+    "correctIndex": 0,
+    "ncertExplanation": "Potential energy U = −M B cos θ, which has its minimum value −MB when θ = 0° (M aligned parallel to B).",
+    "ncertRef": "Class 12 Physics · Ch 5 (The Bar Magnet)"
+  },
+  {
+    "id": "phy-mm-5",
+    "year": 2024,
+    "chapter": "Magnetism & Matter",
+    "class": "12",
+    "question": "Materials suitable for making permanent magnets should have:",
+    "options": [
+      "Low retentivity and low coercivity",
+      "High retentivity and low coercivity",
+      "High retentivity and high coercivity",
+      "Zero retentivity"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Permanent magnets require high retentivity (to retain strong magnetism) and high coercivity (so magnetisation is not easily erased by stray fields or temperature).",
+    "ncertRef": "Class 12 Physics · Ch 5 (Ferromagnetism)"
+  },
+  {
+    "id": "phy-mm-6",
+    "year": 2019,
+    "chapter": "Magnetism & Matter",
+    "class": "12",
+    "question": "If a bar magnet of magnetic moment M is cut into two equal halves perpendicular to its axis, the magnetic moment of each half is:",
+    "options": ["M", "M / 2", "M / 4", "2M"],
+    "correctIndex": 1,
+    "ncertExplanation": "Cutting perpendicular to the axis halves the magnetic length (L/2) while keeping pole strength m unchanged, so M' = m(L/2) = M / 2.",
+    "ncertRef": "Class 12 Physics · Ch 5 (The Bar Magnet)"
+  },
+  {
+    "id": "phy-mm-7",
+    "year": 2021,
+    "chapter": "Magnetism & Matter",
+    "class": "12",
+    "question": "Relative permeability μ_r and magnetic susceptibility χ of a material are related by:",
+    "options": [
+      "μ_r = 1 − χ",
+      "μ_r = 1 + χ",
+      "μ_r = χ",
+      "μ_r = 1 / χ"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Relative magnetic permeability μ_r = 1 + χ.",
+    "ncertRef": "Class 12 Physics · Ch 5 (Magnetisation and Magnetic Intensity)"
+  },
+  {
+    "id": "phy-mm-8",
+    "year": 2023,
+    "chapter": "Magnetism & Matter",
+    "class": "12",
+    "question": "Which of the following is an example of a paramagnetic substance?",
+    "options": ["Bismuth", "Copper", "Aluminium", "Water"],
+    "correctIndex": 2,
+    "ncertExplanation": "Aluminium (along with sodium, calcium, oxygen, and copper chloride) is paramagnetic, whereas bismuth, copper, and water are diamagnetic.",
+    "ncertRef": "Class 12 Physics · Ch 5 (Magnetic Properties of Materials)"
+  },
+  {
+    "id": "phy-mm-9",
+    "year": 2022,
+    "chapter": "Magnetism & Matter",
+    "class": "12",
+    "question": "A closely wound solenoid of 800 turns and area of cross-section 2.5 × 10⁻⁴ m² carries a current of 3.0 A. Its associated magnetic moment is:",
+    "options": ["0.30 A·m²", "0.60 A·m²", "1.20 A·m²", "2.40 A·m²"],
+    "correctIndex": 1,
+    "ncertExplanation": "Magnetic moment M = N I A = 800 × 3.0 × (2.5 × 10⁻⁴) = 0.60 A·m².",
+    "ncertRef": "Class 12 Physics · Ch 5 (NCERT Exercise)"
+  },
+  {
+    "id": "phy-mm-10",
+    "year": 2024,
+    "chapter": "Magnetism & Matter",
+    "class": "12",
+    "question": "Above the Curie temperature, a ferromagnetic material undergoes a transition and becomes:",
+    "options": [
+      "Diamagnetic",
+      "Paramagnetic",
+      "Superconducting",
+      "Non-magnetic insulator"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "At high temperatures above the Curie temperature T_c, domain alignment breaks down and a ferromagnetic material becomes paramagnetic.",
+    "ncertRef": "Class 12 Physics · Ch 5 (Ferromagnetism)"
+  }
+]

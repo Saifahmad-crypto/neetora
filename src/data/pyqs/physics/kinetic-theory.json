@@ -1,0 +1,137 @@
+[
+  {
+    "id": "phy-kt-1",
+    "year": 2023,
+    "chapter": "Kinetic Theory",
+    "class": "11",
+    "question": "The average translational kinetic energy of a gas molecule at absolute temperature T is:",
+    "options": [
+      "(1/2) k_B T",
+      "k_B T",
+      "(3/2) k_B T",
+      "(5/2) k_B T"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "A gas molecule has 3 translational degrees of freedom, each contributing (1/2)k_B T, so total average translational kinetic energy is (3/2) k_B T.",
+    "ncertRef": "Class 11 Physics · Ch 12 (Kinetic Interpretation of Temperature)"
+  },
+  {
+    "id": "phy-kt-2",
+    "year": 2022,
+    "chapter": "Kinetic Theory",
+    "class": "11",
+    "question": "The ratio of specific heats γ = C_p / C_v for a monatomic ideal gas is:",
+    "options": ["7 / 5", "5 / 3", "4 / 3", "9 / 7"],
+    "correctIndex": 1,
+    "ncertExplanation": "For a monatomic gas (f = 3), C_v = (3/2)R and C_p = (5/2)R, so γ = C_p / C_v = 5 / 3.",
+    "ncertRef": "Class 11 Physics · Ch 12 (Specific Heat Capacity)"
+  },
+  {
+    "id": "phy-kt-3",
+    "year": 2021,
+    "chapter": "Kinetic Theory",
+    "class": "11",
+    "question": "At what temperature will the root-mean-square (rms) speed of oxygen molecules be double its value at 300 K?",
+    "options": ["600 K", "900 K", "1200 K", "1500 K"],
+    "correctIndex": 2,
+    "ncertExplanation": "Since v_rms = √(3RT/M), v_rms ∝ √T. To double v_rms, temperature T must become 2² = 4 times: 4 × 300 K = 1200 K.",
+    "ncertRef": "Class 11 Physics · Ch 12 (Kinetic Theory of an Ideal Gas)"
+  },
+  {
+    "id": "phy-kt-4",
+    "year": 2020,
+    "chapter": "Kinetic Theory",
+    "class": "11",
+    "question": "How many degrees of freedom does a rigid diatomic gas molecule (such as N₂ or O₂ at room temperature) have?",
+    "options": ["3", "5", "6", "7"],
+    "correctIndex": 1,
+    "ncertExplanation": "A rigid diatomic molecule has 3 translational degrees of freedom and 2 rotational degrees of freedom, giving a total of 5 degrees of freedom.",
+    "ncertRef": "Class 11 Physics · Ch 12 (Law of Equipartition of Energy)"
+  },
+  {
+    "id": "phy-kt-5",
+    "year": 2024,
+    "chapter": "Kinetic Theory",
+    "class": "11",
+    "question": "Mean free path λ of a gas molecule of diameter d and number density n is given by:",
+    "options": [
+      "1 / (π n d²)",
+      "1 / (√2 π n d²)",
+      "√2 π n d²",
+      "1 / (2 π n d)"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The mean free path of a gas molecule is λ = 1 / (√2 π n d²).",
+    "ncertRef": "Class 11 Physics · Ch 12 (Mean Free Path)"
+  },
+  {
+    "id": "phy-kt-6",
+    "year": 2019,
+    "chapter": "Kinetic Theory",
+    "class": "11",
+    "question": "If the pressure of an ideal gas is doubled at constant temperature, the root-mean-square speed of its molecules:",
+    "options": [
+      "Becomes double",
+      "Becomes √2 times",
+      "Becomes half",
+      "Remains unchanged"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "The rms speed v_rms = √(3RT / M) depends only on absolute temperature T and molar mass M, so it remains unchanged at constant temperature.",
+    "ncertRef": "Class 11 Physics · Ch 12 (Kinetic Interpretation of Temperature)"
+  },
+  {
+    "id": "phy-kt-7",
+    "year": 2021,
+    "chapter": "Kinetic Theory",
+    "class": "11",
+    "question": "The ratio of rms speed of hydrogen (M = 2 g/mol) to that of oxygen (M = 32 g/mol) at the same temperature is:",
+    "options": ["1 : 4", "4 : 1", "1 : 16", "16 : 1"],
+    "correctIndex": 1,
+    "ncertExplanation": "At constant temperature, v_rms ∝ 1 / √M. Thus v_H₂ / v_O₂ = √(32 / 2) = √16 = 4 : 1.",
+    "ncertRef": "Class 11 Physics · Ch 12 (Kinetic Theory of an Ideal Gas)"
+  },
+  {
+    "id": "phy-kt-8",
+    "year": 2023,
+    "chapter": "Kinetic Theory",
+    "class": "11",
+    "question": "According to the law of equipartition of energy, the average energy associated with each degree of freedom per molecule at temperature T is:",
+    "options": [
+      "(1/2) k_B T",
+      "k_B T",
+      "(3/2) k_B T",
+      "2 k_B T"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "In thermal equilibrium, the total energy is equally distributed among all degrees of freedom, and each degree of freedom contributes (1/2) k_B T per molecule.",
+    "ncertRef": "Class 11 Physics · Ch 12 (Law of Equipartition of Energy)"
+  },
+  {
+    "id": "phy-kt-9",
+    "year": 2022,
+    "chapter": "Kinetic Theory",
+    "class": "11",
+    "question": "A real gas behaves most closely like an ideal gas under conditions of:",
+    "options": [
+      "High pressure and low temperature",
+      "Low pressure and high temperature",
+      "High pressure and high temperature",
+      "Low pressure and low temperature"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "At low pressures and high temperatures, intermolecular forces and molecular volume become negligible, so real gases obey the ideal gas equation PV = nRT closely.",
+    "ncertRef": "Class 11 Physics · Ch 12 (Behaviour of Gases)"
+  },
+  {
+    "id": "phy-kt-10",
+    "year": 2024,
+    "chapter": "Kinetic Theory",
+    "class": "11",
+    "question": "Molar specific heat at constant volume C_v for a rigid diatomic gas is:",
+    "options": ["(3/2) R", "(5/2) R", "(7/2) R", "3 R"],
+    "correctIndex": 1,
+    "ncertExplanation": "For a rigid diatomic gas (f = 5), internal energy U = (5/2)RT per mole, so C_v = dU/dT = (5/2) R.",
+    "ncertRef": "Class 11 Physics · Ch 12 (Specific Heat Capacity)"
+  }
+]

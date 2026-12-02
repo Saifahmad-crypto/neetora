@@ -1,12 +1,16 @@
 import gravitation from './gravitation.json'
+import kineticTheory from './kinetic-theory.json'
 import lawsOfMotion from './laws-of-motion.json'
 import mechanicalFluids from './mechanical-properties-of-fluids.json'
 import mechanicalSolids from './mechanical-properties-of-solids.json'
 import motionInAPlane from './motion-in-a-plane.json'
 import motionInAStraightLine from './motion-in-a-straight-line.json'
+import oscillations from './oscillations.json'
 import systemRotational from './system-of-particles-and-rotational-motion.json'
 import thermalProperties from './thermal-properties-of-matter.json'
+import thermodynamics from './thermodynamics.json'
 import unitsAndMeasurements from './units-and-measurements.json'
+import waves from './waves.json'
 import workEnergyPower from './work-energy-and-power.json'
 
 export interface PhysicsPyqJson {
@@ -88,5 +92,29 @@ export const PHYSICS_CHAPTER_CATALOG: PhysicsChapterEntry[] = [
     chapter: 'Thermal Properties of Matter',
     class: '11',
     items: thermalProperties as PhysicsPyqJson[],
+  },
+  {
+    slug: 'thermodynamics',
+    chapter: 'Thermodynamics',
+    class: '11',
+    items: thermodynamics as PhysicsPyqJson[],
+  },
+  {
+    slug: 'kinetic-theory',
+    chapter: 'Kinetic Theory',
+    class: '11',
+    items: kineticTheory as PhysicsPyqJson[],
+  },
+  {
+    slug: 'oscillations',
+    chapter: 'Oscillations',
+    class: '11',
+    items: oscillations as PhysicsPyqJson[],
+  },
+  {
+    slug: 'waves',
+    chapter: 'Waves',
+    class: '11',
+    items: waves as PhysicsPyqJson[],
   },
 ]

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "phy-wav-1",
+    "year": 2023,
+    "chapter": "Waves",
+    "class": "11",
+    "question": "The speed of a transverse wave on a stretched string of tension T and linear mass density μ is:",
+    "options": ["√(μ / T)", "√(T / μ)", "T / μ", "√(T μ)"],
+    "correctIndex": 1,
+    "ncertExplanation": "Speed of a transverse wave on a stretched string is v = √(T / μ).",
+    "ncertRef": "Class 11 Physics · Ch 14 (Speed of a Travelling Wave)"
+  },
+  {
+    "id": "phy-wav-2",
+    "year": 2022,
+    "chapter": "Waves",
+    "class": "11",
+    "question": "According to Laplace's correction, the speed of sound v in an ideal gas of pressure P and density ρ (with γ = C_p / C_v) is:",
+    "options": ["√(P / ρ)", "√(γ P / ρ)", "√(ρ / γ P)", "γ P / ρ"],
+    "correctIndex": 1,
+    "ncertExplanation": "Sound propagation in a gas is adiabatic, so bulk modulus B = γP, giving v = √(γ P / ρ).",
+    "ncertRef": "Class 11 Physics · Ch 14 (Speed of Sound)"
+  },
+  {
+    "id": "phy-wav-3",
+    "year": 2021,
+    "chapter": "Waves",
+    "class": "11",
+    "question": "An organ pipe closed at one end has length L and speed of sound v. Its fundamental frequency is:",
+    "options": ["v / (2L)", "v / (4L)", "v / L", "2v / L"],
+    "correctIndex": 1,
+    "ncertExplanation": "In a pipe closed at one end, the fundamental mode has L = λ/4 ⇒ λ = 4L, so fundamental frequency ν₁ = v / (4L).",
+    "ncertRef": "Class 11 Physics · Ch 14 (Standing Waves)"
+  },
+  {
+    "id": "phy-wav-4",
+    "year": 2020,
+    "chapter": "Waves",
+    "class": "11",
+    "question": "Two tuning forks of frequencies 256 Hz and 260 Hz are sounded together. The number of beats heard per second is:",
+    "options": ["2", "4", "8", "516"],
+    "correctIndex": 1,
+    "ncertExplanation": "Beat frequency ν_beat = |ν₁ − ν₂| = |260 − 256| = 4 beats per second.",
+    "ncertRef": "Class 11 Physics · Ch 14 (Beats)"
+  },
+  {
+    "id": "phy-wav-5",
+    "year": 2024,
+    "chapter": "Waves",
+    "class": "11",
+    "question": "A progressive wave is represented by y = 0.04 sin(20πt − 0.5πx) in SI units. Its wavelength λ is:",
+    "options": ["1 m", "2 m", "4 m", "8 m"],
+    "correctIndex": 2,
+    "ncertExplanation": "Comparing with y = A sin(ωt − kx), propagation constant k = 0.5π = 2π / λ ⇒ λ = 2π / (0.5π) = 4 m.",
+    "ncertRef": "Class 11 Physics · Ch 14 (Displacement Relation in a Progressive Wave)"
+  },
+  {
+    "id": "phy-wav-6",
+    "year": 2019,
+    "chapter": "Waves",
+    "class": "11",
+    "question": "In a stationary wave, the distance between two consecutive nodes is:",
+    "options": ["λ / 4", "λ / 2", "λ", "2λ"],
+    "correctIndex": 1,
+    "ncertExplanation": "In a standing wave, the distance between two adjacent nodes (or two adjacent antinodes) is λ / 2.",
+    "ncertRef": "Class 11 Physics · Ch 14 (Standing Waves)"
+  },
+  {
+    "id": "phy-wav-7",
+    "year": 2021,
+    "chapter": "Waves",
+    "class": "11",
+    "question": "When a sound wave travels from air into water, which quantity remains unchanged?",
+    "options": [
+      "Speed",
+      "Wavelength",
+      "Frequency",
+      "Both speed and wavelength"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Frequency is determined by the source and remains unchanged when a wave passes from one medium to another, while speed and wavelength change.",
+    "ncertRef": "Class 11 Physics · Ch 14 (Travelling Waves)"
+  },
+  {
+    "id": "phy-wav-8",
+    "year": 2023,
+    "chapter": "Waves",
+    "class": "11",
+    "question": "In an organ pipe open at both ends, the ratio of frequencies of the first three harmonics is:",
+    "options": [
+      "1 : 3 : 5",
+      "1 : 2 : 3",
+      "1 : 4 : 9",
+      "2 : 4 : 6"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "An open pipe supports all harmonics (ν_n = nv / (2L)), so the first three harmonics are in the ratio 1 : 2 : 3.",
+    "ncertRef": "Class 11 Physics · Ch 14 (Standing Waves)"
+  },
+  {
+    "id": "phy-wav-9",
+    "year": 2022,
+    "chapter": "Waves",
+    "class": "11",
+    "question": "If the tension in a stretched string is increased to 4 times its initial value (keeping linear mass density constant), the speed of transverse waves along the string becomes:",
+    "options": ["Half", "2 times", "4 times", "16 times"],
+    "correctIndex": 1,
+    "ncertExplanation": "Since v = √(T / μ), increasing tension T by 4 times increases wave speed v by √4 = 2 times.",
+    "ncertRef": "Class 11 Physics · Ch 14 (Speed of a Travelling Wave)"
+  },
+  {
+    "id": "phy-wav-10",
+    "year": 2024,
+    "chapter": "Waves",
+    "class": "11",
+    "question": "At a rigid boundary (such as a fixed end of a string), a reflected wave suffers a phase change of:",
+    "options": ["0", "π / 2", "π", "2π"],
+    "correctIndex": 2,
+    "ncertExplanation": "When a wave pulse is reflected at a rigid boundary, it gets inverted and suffers a phase change of π radians (180°).",
+    "ncertRef": "Class 11 Physics · Ch 14 (Reflection of Waves)"
+  }
+]

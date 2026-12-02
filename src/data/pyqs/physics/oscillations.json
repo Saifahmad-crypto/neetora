@@ -1,0 +1,132 @@
+[
+  {
+    "id": "phy-osc-1",
+    "year": 2023,
+    "chapter": "Oscillations",
+    "class": "11",
+    "question": "The time period of a simple pendulum of length L on the surface of the Earth is T. If its length is made 4L, its new time period becomes:",
+    "options": ["T / 2", "T", "2T", "4T"],
+    "correctIndex": 2,
+    "ncertExplanation": "Time period T = 2π√(L/g), so T ∝ √L. When length becomes 4L, time period becomes √4 = 2 times (2T).",
+    "ncertRef": "Class 11 Physics · Ch 13 (The Simple Pendulum)"
+  },
+  {
+    "id": "phy-osc-2",
+    "year": 2022,
+    "chapter": "Oscillations",
+    "class": "11",
+    "question": "A particle executes simple harmonic motion (SHM) with amplitude A. At what displacement x from the mean position are its kinetic energy and potential energy equal?",
+    "options": ["A / 2", "A / √2", "A / 4", "√3 A / 2"],
+    "correctIndex": 1,
+    "ncertExplanation": "Setting K = U gives ½k(A² − x²) = ½kx² ⇒ A² = 2x² ⇒ x = A / √2.",
+    "ncertRef": "Class 11 Physics · Ch 13 (Energy in SHM)"
+  },
+  {
+    "id": "phy-osc-3",
+    "year": 2021,
+    "chapter": "Oscillations",
+    "class": "11",
+    "question": "The phase difference between displacement and acceleration of a particle executing SHM is:",
+    "options": ["0 rad", "π/2 rad", "π rad", "2π rad"],
+    "correctIndex": 2,
+    "ncertExplanation": "In SHM, a = −ω²x = ω²A sin(ωt + φ + π), so acceleration is opposite in direction to displacement, corresponding to a phase difference of π rad.",
+    "ncertRef": "Class 11 Physics · Ch 13 (Velocity and Acceleration in SHM)"
+  },
+  {
+    "id": "phy-osc-4",
+    "year": 2020,
+    "chapter": "Oscillations",
+    "class": "11",
+    "question": "A mass m suspended from a spring of spring constant k oscillates vertically with time period T. If the spring is cut into two equal halves and the same mass m is suspended from one half, the new time period is:",
+    "options": ["T / 2", "T / √2", "√2 T", "2T"],
+    "correctIndex": 1,
+    "ncertExplanation": "Cutting a spring into two equal halves doubles its spring constant to 2k. Thus T' = 2π√(m / 2k) = T / √2.",
+    "ncertRef": "Class 11 Physics · Ch 13 (Force Law for SHM)"
+  },
+  {
+    "id": "phy-osc-5",
+    "year": 2024,
+    "chapter": "Oscillations",
+    "class": "11",
+    "question": "A particle executes SHM according to x = 5 sin(2πt + π/4) cm. Its maximum speed is:",
+    "options": ["5π cm/s", "10π cm/s", "2.5π cm/s", "20π cm/s"],
+    "correctIndex": 1,
+    "ncertExplanation": "Here amplitude A = 5 cm and angular frequency ω = 2π rad/s. Maximum speed v_max = ωA = 2π × 5 = 10π cm/s.",
+    "ncertRef": "Class 11 Physics · Ch 13 (Velocity and Acceleration in SHM)"
+  },
+  {
+    "id": "phy-osc-6",
+    "year": 2019,
+    "chapter": "Oscillations",
+    "class": "11",
+    "question": "In simple harmonic motion, at the extreme position:",
+    "options": [
+      "Both velocity and acceleration are zero",
+      "Velocity is maximum and acceleration is zero",
+      "Velocity is zero and acceleration is maximum",
+      "Both velocity and acceleration are maximum"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "At the extreme position (x = ±A), velocity v = ω√(A² − x²) = 0, while magnitude of acceleration |a| = ω²A is maximum.",
+    "ncertRef": "Class 11 Physics · Ch 13 (Simple Harmonic Motion)"
+  },
+  {
+    "id": "phy-osc-7",
+    "year": 2021,
+    "chapter": "Oscillations",
+    "class": "11",
+    "question": "What is the length of a seconds pendulum (time period = 2 s) at a place where g = π² m/s²?",
+    "options": ["0.5 m", "1.0 m", "1.5 m", "2.0 m"],
+    "correctIndex": 1,
+    "ncertExplanation": "T = 2π√(L / g) ⇒ 2 = 2π√(L / π²) ⇒ 1 = √L ⇒ L = 1.0 m.",
+    "ncertRef": "Class 11 Physics · Ch 13 (The Simple Pendulum)"
+  },
+  {
+    "id": "phy-osc-8",
+    "year": 2023,
+    "chapter": "Oscillations",
+    "class": "11",
+    "question": "If a simple pendulum is placed inside a lift accelerating upward with acceleration a, its time period:",
+    "options": [
+      "Increases",
+      "Decreases",
+      "Remains unchanged",
+      "Becomes infinite"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In an upward accelerating lift, effective gravity g_eff = g + a increases, so time period T = 2π√(L / (g + a)) decreases.",
+    "ncertRef": "Class 11 Physics · Ch 13 (The Simple Pendulum)"
+  },
+  {
+    "id": "phy-osc-9",
+    "year": 2022,
+    "chapter": "Oscillations",
+    "class": "11",
+    "question": "Total mechanical energy of a particle of mass m executing SHM with amplitude A and angular frequency ω is:",
+    "options": [
+      "(1/2) m ω A",
+      "(1/2) m ω² A",
+      "(1/2) m ω² A²",
+      "m ω² A²"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Total mechanical energy in SHM is E = (1/2)kA² = (1/2)mω²A².",
+    "ncertRef": "Class 11 Physics · Ch 13 (Energy in SHM)"
+  },
+  {
+    "id": "phy-osc-10",
+    "year": 2024,
+    "chapter": "Oscillations",
+    "class": "11",
+    "question": "Two springs of force constants k₁ and k₂ are connected in parallel to a block of mass m. The effective spring constant of the combination is:",
+    "options": [
+      "k₁ + k₂",
+      "(k₁ k₂) / (k₁ + k₂)",
+      "|k₁ − k₂|",
+      "√(k₁ k₂)"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "When two springs are connected in parallel, both undergo the same displacement x, so total restoring force F = −(k₁ + k₂)x, giving k_eff = k₁ + k₂.",
+    "ncertRef": "Class 11 Physics · Ch 13 (Oscillations due to a Spring)"
+  }
+]

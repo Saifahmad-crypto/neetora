@@ -39,3 +39,9 @@
     outline-offset: 3px;
   }
 }
+
+.font-kpi-display {
+  font-family: 'DotGothic16', 'Plus Jakarta Sans', monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}

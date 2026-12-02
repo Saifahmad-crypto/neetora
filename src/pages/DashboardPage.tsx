@@ -1,13 +1,27 @@
 import { useState } from 'react'
-import { CheckCircle2, Loader2, LogOut } from 'lucide-react'
+import { Plus } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
-import { BrandLogo } from '../components/common/BrandLogo'
-import { Button } from '../components/common/Button'
+import { KpiGrid } from '../components/dashboard/KpiGrid'
+import { NeedsAttentionRail } from '../components/dashboard/NeedsAttentionRail'
+import {
+  Sidebar,
+  type DashboardSectionId,
+} from '../components/dashboard/Sidebar'
+import { StatusStrip } from '../components/dashboard/StatusStrip'
+import { SubjectFocusCard } from '../components/dashboard/SubjectFocusCard'
+import { Topbar } from '../components/dashboard/Topbar'
 import { useAuth } from '../context/AuthContext'
+import { TIME_RANGES, type TimeRangeKey } from '../data/dashboardContent'
 
 export function DashboardPage() {
   const { user, profile, signOut } = useAuth()
   const navigate = useNavigate()
+
+  const [activeSection, setActiveSection] =
+    useState<DashboardSectionId>('overview')
+  const [timeRange, setTimeRange] = useState<TimeRangeKey>('7d')
+  const [searchQuery, setSearchQuery] = useState('')
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [signingOut, setSigningOut] = useState(false)
 
   const handleSignOut = async () => {
@@ -16,88 +30,139 @@ export function DashboardPage() {
     navigate('/', { replace: true })
   }
 
+  const activeRangeLabel =
+    TIME_RANGES.find((r) => r.key === timeRange)?.label.toUpperCase() ??
+    'LAST 7 DAYS'
+
   return (
-    <div className="flex min-h-svh flex-col bg-[#f6f7f8] text-[#111315]">
-      <header className="border-b border-[#111315]/8 bg-white">
-        <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <BrandLogo />
+    <div className="relative min-h-svh overflow-x-hidden bg-[#eceeef] text-[#111111]">
+      {/* Warm champagne / peach-gold radial ambient glow at top-right */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-28 right-[-8%] h-[420px] w-[720px] rounded-full bg-[radial-gradient(circle,#fff6e8_0%,#f2d8b8_45%,transparent_72%)] opacity-85 blur-3xl"
+      />
 
-          <div className="flex items-center gap-3">
-            {user?.email && (
-              <span className="hidden text-sm text-[#5f666d] sm:inline">
-                {user.email}
-              </span>
-            )}
-            <Button
-              variant="secondary"
-              size="sm"
-              disabled={signingOut}
-              onClick={handleSignOut}
-            >
-              {signingOut ? (
-                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-              ) : (
-                <LogOut className="h-4 w-4" aria-hidden="true" />
-              )}
-              <span>Log out</span>
-            </Button>
+      <div className="relative mx-auto flex min-h-svh max-w-[1440px]">
+        <Sidebar
+          activeSection={activeSection}
+          onSelectSection={setActiveSection}
+          onSignOut={handleSignOut}
+          signingOut={signingOut}
+          mobileOpen={mobileMenuOpen}
+          onCloseMobile={() => setMobileMenuOpen(false)}
+        />
+
+        <div className="flex min-w-0 flex-1 flex-col px-4 py-5 sm:px-6 lg:pr-8 lg:pl-4">
+          <Topbar
+            profile={profile}
+            userEmail={user?.email}
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+            onOpenMobileMenu={() => setMobileMenuOpen(true)}
+          />
+
+          {/* Hero Header Row */}
+          <div className="mt-6 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6b7280]">
+                NEETORA · NEET {profile?.neet_attempt_year ?? 2027} ·{' '}
+                {profile?.preferred_language ?? 'English'}
+              </p>
+              <h1 className="mt-1 text-3xl tracking-tight text-[#111111] sm:text-[34px]">
+                <span className="font-bold">Student</span>{' '}
+                <span className="font-light text-[#4b5563]">home</span>
+              </h1>
+              <p className="mt-1 text-xs text-[#6b7280]">
+                {profile?.daily_study_hours ?? 6}h daily study target ·{' '}
+                <span className="capitalize">
+                  {profile?.preparation_mode ?? 'self-study'}
+                </span>{' '}
+                mode
+              </p>
+            </div>
+
+            {/* Time Range Segmented Pill + Primary CTA */}
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div
+                role="group"
+                aria-label="Select time range"
+                className="inline-flex flex-wrap rounded-full border border-white/90 bg-white/80 p-1 shadow-xs backdrop-blur-md"
+              >
+                {TIME_RANGES.map((range) => {
+                  const isActive = timeRange === range.key
+                  return (
+                    <button
+                      key={range.key}
+                      type="button"
+                      aria-pressed={isActive}
+                      onClick={() => setTimeRange(range.key)}
+                      className={`cursor-pointer rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
+                        isActive
+                          ? 'bg-[#111111] text-white'
+                          : 'text-[#52525b] hover:text-[#111111]'
+                      }`}
+                    >
+                      {range.label}
+                    </button>
+                  )
+                })}
+              </div>
+
+              <button
+                type="button"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#111111] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#27272a]"
+              >
+                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Start practice</span>
+              </button>
+            </div>
           </div>
-        </div>
-      </header>
 
-      <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-12 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-[#111315]/8 bg-white p-7 shadow-[0_18px_45px_-22px_rgba(17,19,21,0.16)] sm:p-10">
-          <div className="inline-flex items-center gap-2 rounded-full bg-[#f6ee62] px-3 py-1 text-xs font-semibold text-[#111315]">
-            <CheckCircle2 className="h-3.5 w-3.5 text-[#144d2b]" aria-hidden="true" />
-            <span>Authenticated Student Workspace</span>
+          {/* Horizontal Status Strip */}
+          <div className="mt-5">
+            <StatusStrip profile={profile} />
           </div>
 
-          <h1 className="mt-4 text-3xl font-semibold tracking-tight text-[#111315]">
-            Welcome, {profile?.full_name ?? 'Student'}
-          </h1>
-          <p className="mt-2 text-base text-[#5f666d]">
-            Your NEETORA account and onboarding profile are saved securely.
-            Study modules and dashboard features will be added here next.
-          </p>
+          {/* Main 2-Column Workspace (Center 66% + Right Rail 34%) */}
+          {activeSection === 'overview' ? (
+            <main className="mt-6 grid flex-1 grid-cols-1 gap-5 xl:grid-cols-12">
+              <div className="space-y-6 xl:col-span-8">
+                <KpiGrid
+                  timeRange={timeRange}
+                  rangeLabel={activeRangeLabel}
+                />
+                <SubjectFocusCard searchQuery={searchQuery} />
+              </div>
 
-          {profile && (
-            <dl className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="rounded-2xl border border-[#111315]/8 bg-[#f6f7f8] p-4">
-                <dt className="text-xs font-medium text-[#5f666d]">
-                  Target Attempt
-                </dt>
-                <dd className="mt-1 text-base font-semibold text-[#111315]">
-                  NEET {profile.neet_attempt_year}
-                </dd>
+              <div className="xl:col-span-4">
+                <NeedsAttentionRail />
               </div>
-              <div className="rounded-2xl border border-[#111315]/8 bg-[#f6f7f8] p-4">
-                <dt className="text-xs font-medium text-[#5f666d]">
-                  Preparation Mode
-                </dt>
-                <dd className="mt-1 text-base font-semibold capitalize text-[#111315]">
-                  {profile.preparation_mode}
-                </dd>
+            </main>
+          ) : (
+            <main className="mt-6 flex-1">
+              <div className="rounded-[20px] bg-white p-8 shadow-[0_14px_34px_-18px_rgba(17,19,21,0.12)]">
+                <span className="inline-block rounded-full bg-[#d9f53b] px-3 py-1 text-xs font-semibold text-[#111111]">
+                  Module Ready Next
+                </span>
+                <h2 className="mt-4 text-2xl font-bold capitalize text-[#111111]">
+                  {activeSection} workspace
+                </h2>
+                <p className="mt-2 max-w-xl text-sm text-[#6b7280]">
+                  This section will be connected to your personalized NEET
+                  study engine in the next milestone.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setActiveSection('overview')}
+                  className="mt-6 cursor-pointer rounded-full bg-[#111111] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#27272a]"
+                >
+                  Back to Overview
+                </button>
               </div>
-              <div className="rounded-2xl border border-[#111315]/8 bg-[#f6f7f8] p-4">
-                <dt className="text-xs font-medium text-[#5f666d]">
-                  Preferred Language
-                </dt>
-                <dd className="mt-1 text-base font-semibold text-[#111315]">
-                  {profile.preferred_language}
-                </dd>
-              </div>
-              <div className="rounded-2xl border border-[#111315]/8 bg-[#f6f7f8] p-4">
-                <dt className="text-xs font-medium text-[#5f666d]">
-                  Daily Study Goal
-                </dt>
-                <dd className="mt-1 text-base font-semibold text-[#144d2b]">
-                  {profile.daily_study_hours} hrs / day
-                </dd>
-              </div>
-            </dl>
+            </main>
           )}
         </div>
-      </main>
+      </div>
     </div>
   )
 }

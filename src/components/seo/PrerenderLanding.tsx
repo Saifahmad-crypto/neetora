@@ -115,15 +115,56 @@ export function PrerenderPage({ meta }: { meta: RouteSeoMeta }) {
 
   return (
     <div className="min-h-svh bg-[#eceeef] text-[#111111]">
-      <header className="border-b border-slate-200 bg-white/80 px-6 py-4 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between">
-          <a href="/" className="text-lg font-bold tracking-tight text-[#111111]">
-            neetora
-          </a>
-          <nav
-            aria-label="Primary"
-            className="flex flex-wrap gap-6 text-sm text-slate-600"
-          >
+      {/* Seamless App-Shell Skeleton matching Dashboard/App UI */}
+      <div className="mx-auto flex min-h-svh max-w-[1440px]">
+        <aside className="hidden w-[220px] shrink-0 py-6 pr-4 pl-5 lg:block">
+          <div className="flex items-center gap-2.5 py-1">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#111111]">
+              <span className="h-3.5 w-3.5 rounded-sm bg-[#d9f53b]" />
+            </span>
+            <span className="text-lg font-bold tracking-tight text-[#111111]">
+              neetora
+            </span>
+          </div>
+          <div className="mt-7 space-y-2">
+            {[1, 2, 3, 4, 5, 6].map((n) => (
+              <div
+                key={n}
+                className="h-9 animate-pulse rounded-full bg-white/70"
+              />
+            ))}
+          </div>
+        </aside>
+
+        <div className="flex min-w-0 flex-1 flex-col px-4 py-5 sm:px-6 lg:pr-8 lg:pl-4">
+          <div className="flex items-center justify-between gap-4">
+            <div className="h-10 w-full max-w-sm animate-pulse rounded-full bg-white/85" />
+            <div className="flex items-center gap-3">
+              <div className="h-8 w-20 animate-pulse rounded-full bg-white/85" />
+              <div className="h-9 w-9 animate-pulse rounded-full bg-[#e8908c]/70" />
+            </div>
+          </div>
+
+          <div className="mt-6 space-y-4">
+            <div className="h-10 w-64 animate-pulse rounded-xl bg-white/80" />
+            <div className="h-14 animate-pulse rounded-2xl bg-white/80" />
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-3">
+              {[1, 2, 3, 4, 5, 6].map((n) => (
+                <div
+                  key={n}
+                  className="h-36 animate-pulse rounded-[20px] bg-white/80"
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Semantic SEO Content for Search Crawlers */}
+      <div className="sr-only">
+        <header>
+          <a href="/">NEETORA</a>
+          <nav aria-label="Primary">
             <a href="/ncert-practice">Chapter-wise PYQs</a>
             <a href="/mock-tests">Mock Tests</a>
             <a href="/analytics">Analytics</a>
@@ -131,195 +172,121 @@ export function PrerenderPage({ meta }: { meta: RouteSeoMeta }) {
             <a href="/revision-centre">Revision Tools</a>
             <a href="/study-planner">Study Planner</a>
           </nav>
-        </div>
-      </header>
+        </header>
 
-      <main className="mx-auto max-w-6xl px-6 py-12">
-        <section aria-labelledby="hero-heading">
-          <p className="text-xs font-semibold uppercase tracking-widest text-teal-700">
-            AI-Powered NEET UG Preparation · 100% free, no login needed
-          </p>
-          <h1
-            id="hero-heading"
-            className="mt-3 text-4xl font-extrabold tracking-tight text-[#111111] sm:text-5xl"
-          >
-            {meta.heading}
-          </h1>
-          <p className="mt-4 max-w-2xl text-base text-slate-600">
-            {meta.summary}
-          </p>
-
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <a
-              href="/ncert-practice"
-              className="inline-flex items-center rounded-full bg-[#111111] px-6 py-3 text-sm font-bold text-white"
-            >
-              Start Practicing Free
-            </a>
-            <a
-              href="/mock-tests"
-              className="inline-flex items-center rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-[#111111]"
-            >
-              Take a Mock Test
-            </a>
-            {meta.path === '/about' && (
-              <a
-                href="/contact"
-                className="text-sm font-semibold text-teal-700 underline"
-              >
-                Found a mistake? Tell us
-              </a>
-            )}
-          </div>
-        </section>
-
-        {meta.path === '/about' && (
-          <section className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div>
-              <h2 className="text-lg font-bold text-[#111111]">Why NEETORA</h2>
-              <p className="mt-1 text-sm text-slate-600">
-                100% free, NCERT-focused, and no login required.
-              </p>
-            </div>
-            <div>
-              <h2 className="text-lg font-bold text-[#111111]">What&apos;s inside</h2>
-              <p className="mt-1 text-sm text-slate-600">
-                Chapter-wise PYQs, mock tests, AI doubt solver, and flashcards.
-              </p>
-            </div>
-            <div>
-              <h2 className="text-lg font-bold text-[#111111]">Feedback</h2>
-              <p className="mt-1 text-sm text-slate-600">
-                We read every message via{' '}
-                <a href="/contact" className="text-teal-700 underline">
-                  /contact
-                </a>
-                .
-              </p>
-            </div>
+        <main>
+          <section aria-labelledby="hero-heading">
+            <h1 id="hero-heading">{meta.heading}</h1>
+            <p>{meta.summary}</p>
+            <a href="/ncert-practice">Start Practicing Free</a>
+            <a href="/mock-tests">Take a Mock Test</a>
           </section>
-        )}
 
-        {isHome && (
-          <>
-            <section aria-labelledby="features-heading" className="mt-12">
-              <h2
-                id="features-heading"
-                className="text-2xl font-bold text-[#111111]"
-              >
-                Key Features for NEET Aspirants
-              </h2>
-              <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                <li className="rounded-2xl border border-white/80 bg-white/85 p-5">
-                  <h3 className="font-semibold text-[#111111]">Chapter-wise NCERT PYQs</h3>
-                  <p className="mt-1 text-sm text-slate-600">
-                    Filter previous year NEET questions by subject, Class 11 or
-                    12, chapter, and exam year (2019–2025) with +4/-1 marking
-                    and detailed NCERT explanations.
-                  </p>
-                </li>
-                <li className="rounded-2xl border border-white/80 bg-white/85 p-5">
-                  <h3 className="font-semibold text-[#111111]">NTA-Style OMR Mock Tests</h3>
-                  <p className="mt-1 text-sm text-slate-600">
-                    Practice under real exam pressure with a live countdown
-                    timer, interactive OMR question palette, mark-for-review
-                    controls, and instant scorecards.
-                  </p>
-                </li>
-                <li className="rounded-2xl border border-white/80 bg-white/85 p-5">
-                  <h3 className="font-semibold text-[#111111]">Weak-Chapter &amp; Speed Analytics</h3>
-                  <p className="mt-1 text-sm text-slate-600">
-                    Track overall accuracy, average time per question, and
-                    chapters below 75% accuracy so you focus revision where it
-                    counts most.
-                  </p>
-                </li>
-                <li className="rounded-2xl border border-white/80 bg-white/85 p-5">
-                  <h3 className="font-semibold text-[#111111]">NCERT-Grounded AI Doubt Solver</h3>
-                  <p className="mt-1 text-sm text-slate-600">
-                    Get step-by-step explanations with exact NCERT Class and
-                    Chapter references powered by Gemini AI and offline concept
-                    lookup.
-                  </p>
-                </li>
-                <li className="rounded-2xl border border-white/80 bg-white/85 p-5">
-                  <h3 className="font-semibold text-[#111111]">Revision Tools: Flashcards &amp; Mnemonics</h3>
-                  <p className="mt-1 text-sm text-slate-600">
-                    Flip NCERT flashcards, review high-yield formula and
-                    mnemonic sheets, and revisit bookmarked PYQs anytime.
-                  </p>
-                </li>
-                <li className="rounded-2xl border border-white/80 bg-white/85 p-5">
-                  <h3 className="font-semibold text-[#111111]">Smart Study Planner &amp; Daily Streak</h3>
-                  <p className="mt-1 text-sm text-slate-600">
-                    Schedule daily Physics, Chemistry, and Biology blocks, track
-                    your study hours, and build consistency with daily streaks.
-                  </p>
-                </li>
-              </ul>
-            </section>
+          {isHome && (
+            <>
+              <section aria-labelledby="features-heading">
+                <h2 id="features-heading">Key Features for NEET Aspirants</h2>
+                <ul>
+                  <li>
+                    <h3>Chapter-wise NCERT PYQs</h3>
+                    <p>
+                      Filter previous year NEET questions by subject, Class 11
+                      or 12, chapter, and exam year (2019–2025) with +4/-1
+                      marking and detailed NCERT explanations.
+                    </p>
+                  </li>
+                  <li>
+                    <h3>NTA-Style OMR Mock Tests</h3>
+                    <p>
+                      Practice under real exam pressure with a live countdown
+                      timer, interactive OMR question palette, mark-for-review
+                      controls, and instant scorecards.
+                    </p>
+                  </li>
+                  <li>
+                    <h3>Weak-Chapter &amp; Speed Analytics</h3>
+                    <p>
+                      Track overall accuracy, average time per question, and
+                      chapters below 75% accuracy so you focus revision where it
+                      counts most.
+                    </p>
+                  </li>
+                  <li>
+                    <h3>NCERT-Grounded AI Doubt Solver</h3>
+                    <p>
+                      Get step-by-step explanations with exact NCERT Class and
+                      Chapter references powered by Gemini AI and offline
+                      concept lookup.
+                    </p>
+                  </li>
+                  <li>
+                    <h3>Revision Tools: Flashcards &amp; Mnemonics</h3>
+                    <p>
+                      Flip NCERT flashcards, review high-yield formula and
+                      mnemonic sheets, and revisit bookmarked PYQs anytime.
+                    </p>
+                  </li>
+                  <li>
+                    <h3>Smart Study Planner &amp; Daily Streak</h3>
+                    <p>
+                      Schedule daily Physics, Chemistry, and Biology blocks,
+                      track your study hours, and build consistency with daily
+                      streaks.
+                    </p>
+                  </li>
+                </ul>
+              </section>
 
-            <section aria-labelledby="faq-heading" className="mt-12">
-              <h2 id="faq-heading" className="text-2xl font-bold text-[#111111]">
-                Frequently Asked Questions
-              </h2>
-              <dl className="mt-6 space-y-4">
-                <div>
-                  <dt className="font-semibold text-[#111111]">
-                    How much does NEETORA cost?
-                  </dt>
-                  <dd className="mt-1 text-sm text-slate-600">
-                    NEETORA is 100% free, no login needed to practice
-                    chapter-wise PYQs, take NTA-style OMR mock tests, use
-                    flashcards, or check analytics.
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-semibold text-[#111111]">
-                    Is NEETORA aligned with the latest NCERT syllabus?
-                  </dt>
-                  <dd className="mt-1 text-sm text-slate-600">
-                    Yes. Every PYQ (2019–2025), flashcard, formula sheet, and AI
-                    doubt response is grounded in NCERT Class 11 and Class 12
-                    Physics, Chemistry, and Biology.
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-semibold text-[#111111]">
-                    Does NEETORA work offline and on low mobile data?
-                  </dt>
-                  <dd className="mt-1 text-sm text-slate-600">
-                    Yes. NEETORA is an installable Progressive Web App (PWA)
-                    with Service Worker caching and code-split bundles so it
-                    loads fast even on 3G/4G networks.
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-semibold text-[#111111]">
-                    How does NTA-style marking work in mock tests?
-                  </dt>
-                  <dd className="mt-1 text-sm text-slate-600">
-                    Mock tests and PYQ sets award +4 marks for every correct
-                    answer, deduct -1 mark for incorrect answers, and 0 marks
-                    for unattempted questions.
-                  </dd>
-                </div>
-              </dl>
-            </section>
-          </>
-        )}
-      </main>
+              <section aria-labelledby="faq-heading">
+                <h2 id="faq-heading">Frequently Asked Questions</h2>
+                <dl>
+                  <div>
+                    <dt>How much does NEETORA cost?</dt>
+                    <dd>
+                      NEETORA is 100% free, no login needed to practice
+                      chapter-wise PYQs, take NTA-style OMR mock tests, use
+                      flashcards, or check analytics.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Is NEETORA aligned with the latest NCERT syllabus?</dt>
+                    <dd>
+                      Yes. Every PYQ (2019–2025), flashcard, formula sheet, and
+                      AI doubt response is grounded in NCERT Class 11 and Class
+                      12 Physics, Chemistry, and Biology.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Does NEETORA work offline and on low mobile data?</dt>
+                    <dd>
+                      Yes. NEETORA is an installable Progressive Web App (PWA)
+                      with Service Worker caching and code-split bundles so it
+                      loads fast even on 3G/4G networks.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>How does NTA-style marking work in mock tests?</dt>
+                    <dd>
+                      Mock tests and PYQ sets award +4 marks for every correct
+                      answer, deduct -1 mark for incorrect answers, and 0 marks
+                      for unattempted questions.
+                    </dd>
+                  </div>
+                </dl>
+              </section>
+            </>
+          )}
+        </main>
 
-      <footer className="border-t border-slate-200 px-6 py-6 text-xs text-slate-600">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
+        <footer>
           <span>&copy; {new Date().getFullYear()} NEETORA</span>
-          <nav aria-label="Footer" className="flex gap-5">
+          <nav aria-label="Footer">
             <a href="/about">About</a>
             <a href="/privacy">Privacy Policy</a>
             <a href="/contact">Contact</a>
           </nav>
-        </div>
-      </footer>
+        </footer>
+      </div>
     </div>
   )
 }

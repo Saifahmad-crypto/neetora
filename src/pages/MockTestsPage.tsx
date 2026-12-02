@@ -1,12 +1,26 @@
 import { useEffect, useState } from 'react'
-import { AlertCircle, ArrowUpRight, Clock, Loader2, Play, Sparkles } from 'lucide-react'
+import {
+  AlertCircle,
+  ArrowUpRight,
+  Clock,
+  Loader2,
+  Play,
+  SlidersHorizontal,
+  Sparkles,
+  Trophy,
+} from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { NtaMockRunner } from '../components/dashboard/NtaMockRunner'
 import { AppShell } from '../components/layout/AppShell'
 import { useAuth } from '../context/AuthContext'
 import type { NcertMcq } from '../data/ncertQuestions'
-import { generatePyqMockSet } from '../data/pyqs/lazyCatalog'
+import {
+  CHAPTER_META_INDEX,
+  generateCustomChapterTest,
+  generatePyqMockSet,
+} from '../data/pyqs/lazyCatalog'
 import { fetchMyAttempts, fetchPublishedExams } from '../services/examService'
+import { estimateNeetRank } from '../services/neetRank'
 import type { Exam, ExamAttempt, NeetSubject } from '../types/database'
 
 export function MockTestsPage() {
@@ -23,7 +37,51 @@ export function MockTestsPage() {
     questions: NcertMcq[]
     key: number
   } | null>(null)
+  const [builderOpen, setBuilderOpen] = useState(false)
+  const [builderSubject, setBuilderSubject] = useState<NeetSubject>('Biology')
+  const [selectedChapters, setSelectedChapters] = useState<
+    Array<{ subject: NeetSubject; chapter: string }>
+  >([])
+  const [customCount, setCustomCount] = useState<20 | 45 | 90>(45)
+  const [simScore, setSimScore] = useState(640)
   const [error, setError] = useState<string | null>(null)
+
+  const toggleChapterSelection = (subject: NeetSubject, chapter: string) => {
+    setSelectedChapters((prev) => {
+      const exists = prev.some(
+        (p) => p.subject === subject && p.chapter === chapter,
+      )
+      return exists
+        ? prev.filter((p) => !(p.subject === subject && p.chapter === chapter))
+        : [...prev, { subject, chapter }]
+    })
+  }
+
+  const handleLaunchCustomTest = async () => {
+    if (selectedChapters.length === 0) return
+    setError(null)
+    setGeneratingMock(true)
+    try {
+      const qs = await generateCustomChapterTest(selectedChapters, customCount)
+      if (qs.length === 0) {
+        setError('No questions found for selected chapters.')
+        return
+      }
+      setGeneratedSet({
+        title: `Custom Test (${selectedChapters.length} ch · ${qs.length} Qs)`,
+        durationMinutes: qs.length,
+        questions: qs,
+        key: Date.now(),
+      })
+      setBuilderOpen(false)
+      setShowNtaMock(true)
+      setCompletedBanner(false)
+    } catch {
+      setError('Could not build custom test.')
+    } finally {
+      setGeneratingMock(false)
+    }
+  }
 
   const handleGenerateMock = async (mode: 'full' | NeetSubject) => {
     setError(null)
@@ -158,7 +216,134 @@ export function MockTestsPage() {
                 {subj} 45 Qs
               </button>
             ))}
+            <button
+              type="button"
+              onClick={() => setBuilderOpen((b) => !b)}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-violet-500/40 bg-violet-500/10 px-3.5 py-2 text-xs font-semibold text-violet-700 hover:bg-violet-500/20 dark:text-violet-300"
+            >
+              <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Custom Test Builder</span>
+            </button>
           </div>
+        </div>
+
+        {builderOpen && (
+          <div className="mt-4 space-y-3 border-t border-slate-200 pt-4 dark:border-slate-800">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap gap-1.5">
+                {(['Biology', 'Physics', 'Chemistry'] as const).map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    onClick={() => setBuilderSubject(s)}
+                    className={`cursor-pointer rounded-full px-3 py-1 text-xs font-semibold ${
+                      builderSubject === s
+                        ? 'bg-[#111111] text-white dark:bg-violet-600'
+                        : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+                    }`}
+                  >
+                    {s}
+                  </button>
+                ))}
+              </div>
+              <div className="flex items-center gap-2 text-xs">
+                <span className="text-slate-500">Questions:</span>
+                {([20, 45, 90] as const).map((cnt) => (
+                  <button
+                    key={cnt}
+                    type="button"
+                    onClick={() => setCustomCount(cnt)}
+                    className={`cursor-pointer rounded-full px-2.5 py-1 font-semibold ${
+                      customCount === cnt
+                        ? 'bg-teal-600 text-white'
+                        : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+                    }`}
+                  >
+                    {cnt}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid max-h-48 grid-cols-1 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-3">
+              {CHAPTER_META_INDEX.filter(
+                (m) => m.subject === builderSubject,
+              ).map((m) => {
+                const checked = selectedChapters.some(
+                  (p) => p.subject === m.subject && p.chapter === m.chapter,
+                )
+                return (
+                  <button
+                    key={`${m.subject}-${m.chapter}`}
+                    type="button"
+                    onClick={() => toggleChapterSelection(m.subject, m.chapter)}
+                    className={`cursor-pointer rounded-xl border px-3 py-2 text-left text-xs transition-colors ${
+                      checked
+                        ? 'border-teal-500 bg-teal-500/15 font-semibold text-teal-800 dark:text-teal-200'
+                        : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-[#131d38] dark:text-slate-300'
+                    }`}
+                  >
+                    {checked ? '✓ ' : ''}
+                    {m.chapter} ({m.count})
+                  </button>
+                )
+              })}
+            </div>
+
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs text-slate-500 dark:text-slate-400">
+                {selectedChapters.length} chapter{selectedChapters.length === 1 ? '' : 's'} selected
+              </span>
+              <button
+                type="button"
+                disabled={selectedChapters.length === 0 || generatingMock}
+                onClick={handleLaunchCustomTest}
+                className="cursor-pointer rounded-full bg-teal-600 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-500 disabled:opacity-50"
+              >
+                {generatingMock ? 'Building...' : `Launch ${customCount}-Q Custom Test`}
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Interactive NEET Rank & College Predictor */}
+      <div className="mb-6 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="min-w-[240px] flex-1">
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-600 dark:text-amber-400">
+              <Trophy className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>NEET Score → Expected AIR Predictor</span>
+            </div>
+            <div className="mt-2 flex items-center gap-3">
+              <input
+                type="range"
+                min={300}
+                max={720}
+                step={5}
+                value={simScore}
+                onChange={(e) => setSimScore(Number(e.target.value))}
+                aria-label="Simulate NEET score out of 720"
+                className="w-full accent-teal-600"
+              />
+              <span className="w-20 shrink-0 text-right text-sm font-bold tabular-nums text-slate-900 dark:text-white">
+                {simScore}/720
+              </span>
+            </div>
+          </div>
+          {(() => {
+            const est = estimateNeetRank(simScore)
+            return (
+              <div className="rounded-xl bg-slate-50 px-4 py-2.5 text-xs dark:bg-[#131d38]">
+                <p className="font-bold text-teal-600 dark:text-teal-400">
+                  {est.rankBand} ({est.percentile})
+                </p>
+                <p className="mt-0.5 text-slate-600 dark:text-slate-300">
+                  {est.seatOutlook}
+                </p>
+              </div>
+            )
+          })()}
         </div>
       </div>
 

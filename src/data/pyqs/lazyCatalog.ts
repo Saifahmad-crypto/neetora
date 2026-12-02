@@ -223,3 +223,14 @@ export async function generateDailySprintSet(): Promise<NcertMcq[]> {
     ...shuffleSlice(phy, 3),
   ]
 }
+
+export async function generateCustomChapterTest(
+  selections: Array<{ subject: NeetSubject; chapter: string }>,
+  count: number,
+): Promise<NcertMcq[]> {
+  if (selections.length === 0) return []
+  const lists = await Promise.all(
+    selections.map((s) => loadChapterQuestions(s.subject, s.chapter)),
+  )
+  return shuffleSlice(lists.flat(), count)
+}

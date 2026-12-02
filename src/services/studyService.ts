@@ -333,6 +333,11 @@ export async function askAiTutorStream(
   subject: NeetSubject | 'General',
   history: Array<{ role: 'user' | 'assistant'; content: string }>,
   onChunk: (delta: string) => void,
+  options?: {
+    languageMode?: 'English' | 'Hinglish'
+    imageBase64?: string
+    imageMimeType?: string
+  },
 ): Promise<string> {
   const res = await fetch('/api/ai-tutor', {
     method: 'POST',
@@ -340,7 +345,15 @@ export async function askAiTutorStream(
       'Content-Type': 'application/json',
       Authorization: `Bearer ${accessToken}`,
     },
-    body: JSON.stringify({ message, subject, history, stream: true }),
+    body: JSON.stringify({
+      message,
+      subject,
+      history,
+      stream: true,
+      languageMode: options?.languageMode ?? 'English',
+      imageBase64: options?.imageBase64,
+      imageMimeType: options?.imageMimeType,
+    }),
   })
 
   if (!res.ok || !res.body) {

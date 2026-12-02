@@ -1,7 +1,23 @@
 import { useCallback, useEffect, useState } from 'react'
-import { CheckCircle2, Clock, Flag, RotateCcw } from 'lucide-react'
+import {
+  CheckCircle2,
+  Clock,
+  Flag,
+  PenTool,
+  RotateCcw,
+  Share2,
+  Sparkles,
+} from 'lucide-react'
 import { NCERT_QUESTION_BANK, type NcertMcq } from '../../data/ncertQuestions'
-import { checkInDailyStreak, saveLocalAttempt } from '../../services/localStore'
+import {
+  checkInDailyStreak,
+  getStreakState,
+  saveLocalAttempt,
+} from '../../services/localStore'
+import { estimateNeetRank } from '../../services/neetRank'
+import { downloadOrShareScoreCard } from '../../services/shareCard'
+import { FormulaDrawer } from '../practice/FormulaDrawer'
+import { RoughPadDrawer } from '../practice/RoughPadDrawer'
 
 interface NtaMockRunnerProps {
   onComplete: () => void
@@ -30,6 +46,8 @@ export function NtaMockRunner({
   })
   const [timeLeft, setTimeLeft] = useState(totalSeconds)
   const [submitted, setSubmitted] = useState(false)
+  const [roughOpen, setRoughOpen] = useState(false)
+  const [formulaOpen, setFormulaOpen] = useState(false)
 
   const submitMock = useCallback(() => {
     if (submitted) return
@@ -112,35 +130,79 @@ export function NtaMockRunner({
   const score = correctCount * 4 - wrongCount
 
   if (submitted) {
+    const maxScore = questions.length * 4
+    const attempted = correctCount + wrongCount
+    const accuracyPct =
+      attempted > 0 ? Math.round((correctCount / attempted) * 100) : 0
+    const scaled720 = maxScore > 0 ? Math.round((score / maxScore) * 720) : 0
+    const rankEst = estimateNeetRank(scaled720)
+
     return (
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#0d152a]">
+      <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#0d152a]">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <CheckCircle2 className="h-8 w-8 text-teal-500" aria-hidden="true" />
             <div>
-              <h3 className="text-xl font-bold">NTA Mock Test Completed</h3>
+              <h3 className="text-xl font-bold">{mockTitle} Completed</h3>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Score: <strong>{score}</strong> / {questions.length * 4} ·{' '}
+                Score: <strong>{score}</strong> / {maxScore} ({accuracyPct}% acc) ·{' '}
                 {correctCount} Correct · {wrongCount} Wrong ·{' '}
                 {questions.length - correctCount - wrongCount} Unattempted
               </p>
             </div>
           </div>
-          <button
-            type="button"
-            onClick={resetMock}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-violet-600 px-4 py-2 text-xs font-semibold text-white hover:bg-violet-500"
-          >
-            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Retake NTA Mock</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() =>
+                downloadOrShareScoreCard({
+                  title: mockTitle,
+                  score,
+                  maxScore,
+                  accuracyPct,
+                  correct: correctCount,
+                  wrong: wrongCount,
+                  streakDays: getStreakState().streakDays,
+                })
+              }
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-teal-500/40 bg-teal-500/10 px-4 py-2 text-xs font-semibold text-teal-700 hover:bg-teal-500/20 dark:text-teal-300"
+            >
+              <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Share Score Card</span>
+            </button>
+            <button
+              type="button"
+              onClick={resetMock}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-violet-600 px-4 py-2 text-xs font-semibold text-white hover:bg-violet-500"
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Retake NTA Mock</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-[#131d38]">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-teal-600 dark:text-teal-400">
+                Estimated NEET Rank (Projected {scaled720} / 720)
+              </p>
+              <p className="mt-0.5 text-base font-bold text-slate-900 dark:text-white">
+                {rankEst.rankBand} · {rankEst.percentile}
+              </p>
+              <p className="text-xs text-slate-600 dark:text-slate-300">
+                {rankEst.seatOutlook}
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+    <>
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
       {/* Left: Question Area */}
       <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 lg:col-span-8 dark:border-slate-800 dark:bg-[#0d152a]">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
@@ -148,13 +210,31 @@ export function NtaMockRunner({
             Question {currentIndex + 1} of {questions.length} ·{' '}
             {currentQ.subject} ({currentQ.chapter})
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-500/15 px-3 py-1 font-mono text-xs font-bold text-violet-700 dark:text-violet-300">
-            <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>
-              {String(Math.floor(timeLeft / 60)).padStart(2, '0')}:
-              {String(timeLeft % 60).padStart(2, '0')}
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setRoughOpen(true)}
+              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-[#131d38] dark:text-slate-200"
+            >
+              <PenTool className="h-3 w-3" aria-hidden="true" />
+              <span>Rough Pad</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setFormulaOpen(true)}
+              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-[#131d38] dark:text-slate-200"
+            >
+              <Sparkles className="h-3 w-3" aria-hidden="true" />
+              <span>Formulas</span>
+            </button>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-500/15 px-3 py-1 font-mono text-xs font-bold text-violet-700 dark:text-violet-300">
+              <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>
+                {String(Math.floor(timeLeft / 60)).padStart(2, '0')}:
+                {String(timeLeft % 60).padStart(2, '0')}
+              </span>
             </span>
-          </span>
+          </div>
         </div>
 
         <p className="mt-4 text-base font-medium leading-relaxed">
@@ -300,5 +380,12 @@ export function NtaMockRunner({
         </button>
       </aside>
     </div>
+    <RoughPadDrawer open={roughOpen} onClose={() => setRoughOpen(false)} />
+    <FormulaDrawer
+      open={formulaOpen}
+      onClose={() => setFormulaOpen(false)}
+      defaultSubject={currentQ?.subject ?? 'All'}
+    />
+    </>
   )
 }

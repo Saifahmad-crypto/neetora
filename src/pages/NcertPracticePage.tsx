@@ -12,8 +12,10 @@ import {
   Flame,
   Layers,
   LayoutList,
+  PenTool,
   RotateCcw,
   Search,
+  Share2,
   Sparkles,
   Volume2,
   VolumeX,
@@ -22,6 +24,8 @@ import {
 } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
+import { FormulaDrawer } from '../components/practice/FormulaDrawer'
+import { RoughPadDrawer } from '../components/practice/RoughPadDrawer'
 import { useAuth } from '../context/AuthContext'
 import { type NcertMcq } from '../data/ncertQuestions'
 import { NEET_SYLLABUS } from '../data/neetSyllabus'
@@ -37,6 +41,7 @@ import {
   checkInDailyStreak,
   getBookmarkedIds,
   getChapterProgressMap,
+  getStreakState,
   saveLocalAttempt,
   toggleBookmarkId,
   updateChapterProgress,
@@ -51,6 +56,7 @@ import {
   playWrongSound,
   setSoundEnabled,
 } from '../services/soundFx'
+import { downloadOrShareScoreCard } from '../services/shareCard'
 import { logStudySession, savePracticeAttempt } from '../services/studyService'
 import type { NeetSubject } from '../types/database'
 
@@ -108,6 +114,8 @@ export function NcertPracticePage() {
   const [comboCount, setComboCount] = useState(0)
   const [sessionXp, setSessionXp] = useState(0)
   const [soundOn, setSoundOn] = useState(() => isSoundEnabled())
+  const [roughOpen, setRoughOpen] = useState(false)
+  const [formulaOpen, setFormulaOpen] = useState(false)
 
   const [loadedPool, setLoadedPool] = useState<NcertMcq[]>([])
   const [loadingQuestions, setLoadingQuestions] = useState(false)
@@ -769,6 +777,28 @@ export function NcertPracticePage() {
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() =>
+                downloadOrShareScoreCard({
+                  title: sprintMode
+                    ? '5-Min Daily Sprint (10 PYQs)'
+                    : selectedChapter !== 'All'
+                      ? selectedChapter
+                      : `${selectedSubject} PYQs`,
+                  score,
+                  maxScore: baseQuestions.length * 4,
+                  accuracyPct,
+                  correct: correctCount,
+                  wrong: wrongCount,
+                  streakDays: getStreakState().streakDays,
+                })
+              }
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-teal-500/40 bg-white px-3.5 py-1.5 text-xs font-semibold text-teal-700 hover:bg-teal-50 dark:bg-[#0d152a] dark:text-teal-300"
+            >
+              <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Share Card</span>
+            </button>
             {wrongCount > 0 && (
               <button
                 type="button"
@@ -969,6 +999,22 @@ export function NcertPracticePage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setRoughOpen(true)}
+                className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-[#131d38] dark:text-slate-200"
+              >
+                <PenTool className="h-3 w-3" aria-hidden="true" />
+                <span>Rough Pad</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setFormulaOpen(true)}
+                className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-[#131d38] dark:text-slate-200"
+              >
+                <Sparkles className="h-3 w-3" aria-hidden="true" />
+                <span>Formulas</span>
+              </button>
               <button
                 type="button"
                 onClick={() => {
@@ -1227,6 +1273,13 @@ export function NcertPracticePage() {
             </button>
           </div>
         )}
+
+      <RoughPadDrawer open={roughOpen} onClose={() => setRoughOpen(false)} />
+      <FormulaDrawer
+        open={formulaOpen}
+        onClose={() => setFormulaOpen(false)}
+        defaultSubject={selectedSubject}
+      />
     </AppShell>
   )
 }

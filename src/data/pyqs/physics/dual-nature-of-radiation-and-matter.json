@@ -1,0 +1,132 @@
+[
+  {
+    "id": "phy-dn-1",
+    "year": 2023,
+    "chapter": "Dual Nature of Radiation & Matter",
+    "class": "12",
+    "question": "According to Einstein's photoelectric equation, the maximum kinetic energy K_max of emitted photoelectrons for incident frequency ν and work function φ₀ is:",
+    "options": ["hν + φ₀", "hν − φ₀", "hν / φ₀", "φ₀ − hν"],
+    "correctIndex": 1,
+    "ncertExplanation": "Einstein's photoelectric equation states K_max = hν − φ₀.",
+    "ncertRef": "Class 12 Physics · Ch 11 (Einstein's Photoelectric Equation)"
+  },
+  {
+    "id": "phy-dn-2",
+    "year": 2022,
+    "chapter": "Dual Nature of Radiation & Matter",
+    "class": "12",
+    "question": "The de Broglie wavelength λ of an electron accelerated from rest through a potential difference V (in volts) is approximately:",
+    "options": [
+      "1.227 / V nm",
+      "1.227 / √V nm",
+      "12.27 / √V nm",
+      "0.1227 / √V nm"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Substituting electron mass and charge into λ = h / √(2meV) gives λ ≈ 1.227 / √V nm.",
+    "ncertRef": "Class 12 Physics · Ch 11 (Wave Nature of Matter)"
+  },
+  {
+    "id": "phy-dn-3",
+    "year": 2021,
+    "chapter": "Dual Nature of Radiation & Matter",
+    "class": "12",
+    "question": "In the photoelectric effect, if the intensity of incident light (above threshold frequency) is doubled while keeping frequency constant:",
+    "options": [
+      "Both saturation current and stopping potential double",
+      "Saturation current doubles and stopping potential remains unchanged",
+      "Stopping potential doubles and saturation current remains unchanged",
+      "Both remain unchanged"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Photocurrent is directly proportional to intensity of incident light, whereas stopping potential depends only on frequency and work function.",
+    "ncertRef": "Class 12 Physics · Ch 11 (Experimental Study of Photoelectric Effect)"
+  },
+  {
+    "id": "phy-dn-4",
+    "year": 2020,
+    "chapter": "Dual Nature of Radiation & Matter",
+    "class": "12",
+    "question": "The work function of a metal is 2.14 eV. If light of photon energy 3.5 eV is incident on it, the stopping potential V₀ is:",
+    "options": ["1.36 V", "2.14 V", "3.50 V", "5.64 V"],
+    "correctIndex": 0,
+    "ncertExplanation": "eV₀ = hν − φ₀ = 3.50 eV − 2.14 eV = 1.36 eV ⇒ V₀ = 1.36 V.",
+    "ncertRef": "Class 12 Physics · Ch 11 (Photoelectric Effect)"
+  },
+  {
+    "id": "phy-dn-5",
+    "year": 2024,
+    "chapter": "Dual Nature of Radiation & Matter",
+    "class": "12",
+    "question": "The slope of the straight-line graph between stopping potential V₀ (y-axis) and frequency ν of incident radiation (x-axis) is:",
+    "options": ["h", "h / e", "e / h", "h c"],
+    "correctIndex": 1,
+    "ncertExplanation": "From eV₀ = hν − φ₀, V₀ = (h/e)ν − φ₀/e, so the slope is h / e.",
+    "ncertRef": "Class 12 Physics · Ch 11 (Einstein's Photoelectric Equation)"
+  },
+  {
+    "id": "phy-dn-6",
+    "year": 2019,
+    "chapter": "Dual Nature of Radiation & Matter",
+    "class": "12",
+    "question": "A proton and an alpha particle are accelerated through the same potential difference V. The ratio of their de Broglie wavelengths λ_p : λ_α is:",
+    "options": ["2 : 1", "2√2 : 1", "1 : 2√2", "4 : 1"],
+    "correctIndex": 1,
+    "ncertExplanation": "λ = h / √(2mqV). With m_α = 4m_p and q_α = 2q_p, λ_p / λ_α = √(m_α q_α / m_p q_p) = √(4 × 2) = 2√2 : 1.",
+    "ncertRef": "Class 12 Physics · Ch 11 (Wave Nature of Matter)"
+  },
+  {
+    "id": "phy-dn-7",
+    "year": 2021,
+    "chapter": "Dual Nature of Radiation & Matter",
+    "class": "12",
+    "question": "The energy of a photon of wavelength 400 nm is approximately (hc ≈ 1240 eV·nm):",
+    "options": ["1.55 eV", "2.48 eV", "3.10 eV", "4.96 eV"],
+    "correctIndex": 2,
+    "ncertExplanation": "E = hc / λ ≈ 1240 / 400 = 3.10 eV.",
+    "ncertRef": "Class 12 Physics · Ch 11 (Particle Nature of Light)"
+  },
+  {
+    "id": "phy-dn-8",
+    "year": 2023,
+    "chapter": "Dual Nature of Radiation & Matter",
+    "class": "12",
+    "question": "Which experiment directly confirmed the wave nature of electrons (matter waves)?",
+    "options": [
+      "Rutherford's alpha-scattering experiment",
+      "Davisson-Germer experiment",
+      "Millikan's oil drop experiment",
+      "Franck-Hertz experiment"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The Davisson-Germer experiment demonstrated electron diffraction by nickel crystals, confirming de Broglie's hypothesis of matter waves.",
+    "ncertRef": "Class 12 Physics · Ch 11 (Davisson and Germer Experiment)"
+  },
+  {
+    "id": "phy-dn-9",
+    "year": 2022,
+    "chapter": "Dual Nature of Radiation & Matter",
+    "class": "12",
+    "question": "What is the rest mass of a photon?",
+    "options": [
+      "9.1 × 10⁻³¹ kg",
+      "1.67 × 10⁻²⁷ kg",
+      "Zero",
+      "h / (c λ)"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "A photon has zero rest mass and travels at speed c in vacuum with momentum p = h/λ.",
+    "ncertRef": "Class 12 Physics · Ch 11 (Particle Nature of Light)"
+  },
+  {
+    "id": "phy-dn-10",
+    "year": 2024,
+    "chapter": "Dual Nature of Radiation & Matter",
+    "class": "12",
+    "question": "If the kinetic energy of a free electron doubles, its de Broglie wavelength changes by a factor of:",
+    "options": ["2", "1 / 2", "√2", "1 / √2"],
+    "correctIndex": 3,
+    "ncertExplanation": "Since λ = h / √(2mK), λ ∝ 1 / √K. Doubling K changes λ by a factor of 1 / √2.",
+    "ncertRef": "Class 12 Physics · Ch 11 (Wave Nature of Matter)"
+  }
+]

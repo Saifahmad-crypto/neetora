@@ -1,5 +1,6 @@
 import alternatingCurrent from './alternating-current.json'
 import currentElectricity from './current-electricity.json'
+import dualNature from './dual-nature-of-radiation-and-matter.json'
 import electromagneticInduction from './electromagnetic-induction.json'
 import electromagneticWaves from './electromagnetic-waves.json'
 import electrostaticPotential from './electrostatic-potential-and-capacitance.json'
@@ -10,11 +11,14 @@ import lawsOfMotion from './laws-of-motion.json'
 import magnetismMatter from './magnetism-and-matter.json'
 import mechanicalFluids from './mechanical-properties-of-fluids.json'
 import mechanicalSolids from './mechanical-properties-of-solids.json'
+import modernPhysics from './modern-physics.json'
 import motionInAPlane from './motion-in-a-plane.json'
 import motionInAStraightLine from './motion-in-a-straight-line.json'
 import movingCharges from './moving-charges-and-magnetism.json'
+import nuclei from './nuclei.json'
 import oscillations from './oscillations.json'
 import rayOptics from './ray-optics.json'
+import semiconductors from './semiconductors.json'
 import systemRotational from './system-of-particles-and-rotational-motion.json'
 import thermalProperties from './thermal-properties-of-matter.json'
 import thermodynamics from './thermodynamics.json'
@@ -186,5 +190,29 @@ export const PHYSICS_CHAPTER_CATALOG: PhysicsChapterEntry[] = [
     chapter: 'Wave Optics',
     class: '12',
     items: waveOptics as PhysicsPyqJson[],
+  },
+  {
+    slug: 'dual-nature-of-radiation-and-matter',
+    chapter: 'Dual Nature of Radiation & Matter',
+    class: '12',
+    items: dualNature as PhysicsPyqJson[],
+  },
+  {
+    slug: 'modern-physics',
+    chapter: 'Modern Physics',
+    class: '12',
+    items: modernPhysics as PhysicsPyqJson[],
+  },
+  {
+    slug: 'nuclei',
+    chapter: 'Nuclei',
+    class: '12',
+    items: nuclei as PhysicsPyqJson[],
+  },
+  {
+    slug: 'semiconductors',
+    chapter: 'Semiconductors',
+    class: '12',
+    items: semiconductors as PhysicsPyqJson[],
   },
 ]

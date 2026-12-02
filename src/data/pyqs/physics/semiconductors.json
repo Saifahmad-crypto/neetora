@@ -1,0 +1,137 @@
+[
+  {
+    "id": "phy-sc-1",
+    "year": 2023,
+    "chapter": "Semiconductors",
+    "class": "12",
+    "question": "In a p-n junction diode under forward bias, the width of the depletion layer:",
+    "options": [
+      "Increases",
+      "Decreases",
+      "Remains unchanged",
+      "First increases then becomes infinite"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Forward bias opposes the built-in barrier potential, reducing the depletion region width.",
+    "ncertRef": "Class 12 Physics · Ch 14 (Semiconductor Diode)"
+  },
+  {
+    "id": "phy-sc-2",
+    "year": 2022,
+    "chapter": "Semiconductors",
+    "class": "12",
+    "question": "Which impurity is added to pure silicon to obtain an n-type semiconductor?",
+    "options": ["Boron", "Indium", "Phosphorus", "Gallium"],
+    "correctIndex": 2,
+    "ncertExplanation": "Doping silicon with a pentavalent (group 15) donor impurity like phosphorus, arsenic, or antimony produces an n-type semiconductor.",
+    "ncertRef": "Class 12 Physics · Ch 14 (Extrinsic Semiconductor)"
+  },
+  {
+    "id": "phy-sc-3",
+    "year": 2021,
+    "chapter": "Semiconductors",
+    "class": "12",
+    "question": "In a p-type semiconductor, the majority and minority charge carriers are respectively:",
+    "options": [
+      "Electrons and holes",
+      "Holes and electrons",
+      "Only electrons",
+      "Protons and electrons"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In a p-type semiconductor (doped with trivalent acceptors), holes are the majority carriers and electrons are the minority carriers.",
+    "ncertRef": "Class 12 Physics · Ch 14 (Extrinsic Semiconductor)"
+  },
+  {
+    "id": "phy-sc-4",
+    "year": 2020,
+    "chapter": "Semiconductors",
+    "class": "12",
+    "question": "For a full-wave rectifier using an AC mains input of frequency 50 Hz, the fundamental frequency of the output ripple is:",
+    "options": ["25 Hz", "50 Hz", "100 Hz", "200 Hz"],
+    "correctIndex": 2,
+    "ncertExplanation": "A full-wave rectifier conducts during both halves of the AC cycle, so the output ripple frequency is 2f = 2 × 50 = 100 Hz.",
+    "ncertRef": "Class 12 Physics · Ch 14 (Application of Junction Diode as a Rectifier)"
+  },
+  {
+    "id": "phy-sc-5",
+    "year": 2024,
+    "chapter": "Semiconductors",
+    "class": "12",
+    "question": "A Zener diode is primarily operated in which region when used as a voltage regulator?",
+    "options": [
+      "Forward active region",
+      "Reverse breakdown region",
+      "Zero-bias equilibrium",
+      "Cut-off region only"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "A Zener diode is designed to operate in the reverse breakdown region where its voltage remains nearly constant despite changes in current.",
+    "ncertRef": "Class 12 Physics · Ch 14 (Special Purpose p-n Junction Diodes)"
+  },
+  {
+    "id": "phy-sc-6",
+    "year": 2019,
+    "chapter": "Semiconductors",
+    "class": "12",
+    "question": "Which basic logic gate gives a HIGH (1) output ONLY when all of its inputs are HIGH (1)?",
+    "options": ["OR gate", "AND gate", "NAND gate", "XOR gate"],
+    "correctIndex": 1,
+    "ncertExplanation": "An AND gate outputs 1 only when all inputs are 1 (Y = A · B).",
+    "ncertRef": "Class 12 Physics · Ch 14 (Digital Electronics and Logic Gates)"
+  },
+  {
+    "id": "phy-sc-7",
+    "year": 2021,
+    "chapter": "Semiconductors",
+    "class": "12",
+    "question": "In an intrinsic (pure) semiconductor at room temperature, the number density of free electrons (n_e) and holes (n_h) are related as:",
+    "options": [
+      "n_e >> n_h",
+      "n_h >> n_e",
+      "n_e = n_h",
+      "n_e · n_h = 0"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In a pure intrinsic semiconductor, thermal excitation creates electron-hole pairs in equal numbers, so n_e = n_h = n_i.",
+    "ncertRef": "Class 12 Physics · Ch 14 (Intrinsic Semiconductor)"
+  },
+  {
+    "id": "phy-sc-8",
+    "year": 2023,
+    "chapter": "Semiconductors",
+    "class": "12",
+    "question": "A NAND gate followed by a NOT gate acts as:",
+    "options": ["OR gate", "AND gate", "NOR gate", "XOR gate"],
+    "correctIndex": 1,
+    "ncertExplanation": "Inverting the output of a NAND gate (¬(A · B)) yields A · B, which is an AND gate.",
+    "ncertRef": "Class 12 Physics · Ch 14 (Logic Gates)"
+  },
+  {
+    "id": "phy-sc-9",
+    "year": 2022,
+    "chapter": "Semiconductors",
+    "class": "12",
+    "question": "What is the approximate energy band gap (E_g) of pure silicon at 300 K?",
+    "options": ["0.2 eV", "0.7 eV", "1.1 eV", "5.4 eV"],
+    "correctIndex": 2,
+    "ncertExplanation": "Pure silicon has an energy band gap E_g ≈ 1.1 eV at room temperature (300 K).",
+    "ncertRef": "Class 12 Physics · Ch 14 (Classification of Metals, Conductors and Semiconductors)"
+  },
+  {
+    "id": "phy-sc-10",
+    "year": 2024,
+    "chapter": "Semiconductors",
+    "class": "12",
+    "question": "A photodiode used for detecting optical signals is normally operated under:",
+    "options": [
+      "Forward bias",
+      "Reverse bias",
+      "Zero bias only",
+      "Avalanche breakdown only"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "A photodiode is operated under reverse bias because the fractional change in reverse saturation current due to incident light is much easier to detect.",
+    "ncertRef": "Class 12 Physics · Ch 14 (Optoelectronic Junction Devices)"
+  }
+]

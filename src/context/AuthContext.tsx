@@ -30,10 +30,16 @@ interface AuthContextValue {
   signUp: (
     email: string,
     password: string,
+    age?: number,
   ) => Promise<{
     error: AuthError | null
     needsEmailConfirmation: boolean
   }>
+  verifySignUpOtp: (
+    email: string,
+    token: string,
+  ) => Promise<{ error: AuthError | null }>
+  resendSignUpOtp: (email: string) => Promise<{ error: AuthError | null }>
   sendPasswordReset: (email: string) => Promise<{ error: AuthError | null }>
   updatePassword: (newPassword: string) => Promise<{ error: AuthError | null }>
   signOut: () => Promise<void>
@@ -115,18 +121,43 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return { error }
   }, [])
 
-  const signUp = useCallback(async (email: string, password: string) => {
+  const signUp = useCallback(
+    async (email: string, password: string, age?: number) => {
+      const supabase = getSupabaseClient()
+      const emailRedirectTo = `${window.location.origin}/onboarding`
+      const { data, error } = await supabase.auth.signUp({
+        email: email.trim(),
+        password,
+        options: {
+          emailRedirectTo,
+          data: typeof age === 'number' ? { age } : undefined,
+        },
+      })
+      const needsEmailConfirmation = Boolean(
+        !error && data.user && !data.session,
+      )
+      return { error, needsEmailConfirmation }
+    },
+    [],
+  )
+
+  const verifySignUpOtp = useCallback(async (email: string, token: string) => {
     const supabase = getSupabaseClient()
-    const emailRedirectTo = `${window.location.origin}/onboarding`
-    const { data, error } = await supabase.auth.signUp({
+    const { error } = await supabase.auth.verifyOtp({
       email: email.trim(),
-      password,
-      options: { emailRedirectTo },
+      token: token.trim(),
+      type: 'signup',
     })
-    const needsEmailConfirmation = Boolean(
-      !error && data.user && !data.session,
-    )
-    return { error, needsEmailConfirmation }
+    return { error }
+  }, [])
+
+  const resendSignUpOtp = useCallback(async (email: string) => {
+    const supabase = getSupabaseClient()
+    const { error } = await supabase.auth.resend({
+      type: 'signup',
+      email: email.trim(),
+    })
+    return { error }
   }, [])
 
   const sendPasswordReset = useCallback(async (email: string) => {
@@ -181,6 +212,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isConfigured: isSupabaseConfigured,
       signIn,
       signUp,
+      verifySignUpOtp,
+      resendSignUpOtp,
       sendPasswordReset,
       updatePassword,
       signOut,
@@ -195,6 +228,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       profileLoading,
       signIn,
       signUp,
+      verifySignUpOtp,
+      resendSignUpOtp,
       sendPasswordReset,
       updatePassword,
       signOut,

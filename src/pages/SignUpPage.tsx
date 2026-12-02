@@ -1,21 +1,36 @@
-import { useState, type FormEvent } from 'react'
-import { AlertCircle, CheckCircle2, Eye, EyeOff, Loader2 } from 'lucide-react'
+import { useEffect, useState, type FormEvent } from 'react'
+import { AlertCircle, CheckCircle2, Eye, EyeOff, Loader2, ShieldCheck } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import { AuthLayout } from '../components/auth/AuthLayout'
 import { Button } from '../components/common/Button'
 import { useAuth } from '../context/AuthContext'
 
 export function SignUpPage() {
-  const { signUp, isConfigured } = useAuth()
+  const { signUp, verifySignUpOtp, resendSignUpOtp, isConfigured } = useAuth()
   const navigate = useNavigate()
 
   const [email, setEmail] = useState('')
+  const [age, setAge] = useState('')
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [confirmationSent, setConfirmationSent] = useState(false)
   const [submitting, setSubmitting] = useState(false)
+
+  const [otp, setOtp] = useState('')
+  const [verifyingOtp, setVerifyingOtp] = useState(false)
+  const [resending, setResending] = useState(false)
+  const [resendCooldown, setResendCooldown] = useState(0)
+  const [otpMessage, setOtpMessage] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (resendCooldown <= 0) return
+    const id = window.setInterval(() => {
+      setResendCooldown((c) => Math.max(0, c - 1))
+    }, 1000)
+    return () => window.clearInterval(id)
+  }, [resendCooldown])
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
@@ -28,6 +43,12 @@ export function SignUpPage() {
 
     if (!email.trim()) {
       setError('Please enter a valid email address.')
+      return
+    }
+
+    const parsedAge = Number(age)
+    if (!age.trim() || !Number.isInteger(parsedAge) || parsedAge < 13 || parsedAge > 45) {
+      setError('Please enter a valid age between 13 and 45.')
       return
     }
 
@@ -45,6 +66,7 @@ export function SignUpPage() {
     const { error: authError, needsEmailConfirmation } = await signUp(
       email,
       password,
+      parsedAge,
     )
     setSubmitting(false)
 
@@ -53,44 +75,153 @@ export function SignUpPage() {
       return
     }
 
+    try {
+      window.localStorage.setItem('neetora-user-age', String(parsedAge))
+    } catch {
+      // ignore
+    }
+
     if (needsEmailConfirmation) {
       setConfirmationSent(true)
+      setResendCooldown(30)
       return
     }
 
     navigate('/onboarding', { replace: true })
   }
 
+  const handleVerifyOtp = async (e: FormEvent) => {
+    e.preventDefault()
+    setError(null)
+    setOtpMessage(null)
+
+    const cleanOtp = otp.replace(/\D/g, '')
+    if (cleanOtp.length !== 6) {
+      setError('Please enter the 6-digit OTP sent to your email.')
+      return
+    }
+
+    setVerifyingOtp(true)
+    const { error: verifyError } = await verifySignUpOtp(email, cleanOtp)
+    setVerifyingOtp(false)
+
+    if (verifyError) {
+      setError(verifyError.message)
+      return
+    }
+
+    navigate('/onboarding', { replace: true })
+  }
+
+  const handleResendOtp = async () => {
+    if (resendCooldown > 0 || resending) return
+    setError(null)
+    setOtpMessage(null)
+    setResending(true)
+    const { error: resendErr } = await resendSignUpOtp(email)
+    setResending(false)
+
+    if (resendErr) {
+      setError(resendErr.message)
+      return
+    }
+    setResendCooldown(30)
+    setOtpMessage('A new 6-digit OTP has been sent to your email.')
+  }
+
   if (confirmationSent) {
     return (
       <AuthLayout
-        badge="Verify Email"
-        title="Check your inbox"
-        subtitle="We sent a confirmation link to activate your NEETORA account."
+        badge="Verify Email OTP"
+        title="Enter 6-digit OTP"
+        subtitle={`We sent a 6-digit verification code to ${email}`}
       >
-        <div
-          role="status"
-          aria-live="polite"
-          className="flex items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900"
-        >
-          <CheckCircle2
-            className="mt-0.5 h-5 w-5 shrink-0 text-[#144d2b]"
-            aria-hidden="true"
-          />
+        <form onSubmit={handleVerifyOtp} className="space-y-4" noValidate>
+          {error && (
+            <div
+              role="alert"
+              className="flex items-start gap-2.5 rounded-2xl border border-red-200 bg-red-50 p-3.5 text-sm text-red-800"
+            >
+              <AlertCircle
+                className="mt-0.5 h-4 w-4 shrink-0 text-red-600"
+                aria-hidden="true"
+              />
+              <span>{error}</span>
+            </div>
+          )}
+
+          {otpMessage && (
+            <div
+              role="status"
+              className="flex items-start gap-2.5 rounded-2xl border border-emerald-200 bg-emerald-50 p-3.5 text-sm text-emerald-900"
+            >
+              <CheckCircle2
+                className="mt-0.5 h-4 w-4 shrink-0 text-[#144d2b]"
+                aria-hidden="true"
+              />
+              <span>{otpMessage}</span>
+            </div>
+          )}
+
           <div>
-            <p className="font-semibold">Confirmation email sent</p>
-            <p className="mt-1 text-emerald-800">
-              Open the link sent to <strong>{email}</strong> to complete your
-              signup and start onboarding.
+            <label
+              htmlFor="signup-otp"
+              className="block text-sm font-medium text-[#111315]"
+            >
+              6-Digit Verification Code
+            </label>
+            <input
+              id="signup-otp"
+              type="text"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              maxLength={6}
+              required
+              value={otp}
+              onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
+              placeholder="000000"
+              className="mt-1.5 block w-full rounded-xl border border-[#111315]/15 bg-[#f6f7f8] px-4 py-3 text-center font-mono text-xl font-bold tracking-[0.45em] text-[#111315] placeholder:text-[#5f666d]/40 focus:border-[#144d2b] focus:bg-white focus:outline-none"
+            />
+            <p className="mt-1.5 text-xs text-[#5f666d]">
+              Check your inbox/spam for the 6-digit OTP (or click the confirmation link if shown).
             </p>
           </div>
-        </div>
 
-        <div className="mt-6 text-center">
-          <Link
-            to="/login"
-            className="text-sm font-semibold text-[#144d2b] hover:underline"
+          <Button
+            type="submit"
+            variant="primary"
+            size="lg"
+            disabled={verifyingOtp || otp.length !== 6}
+            className="w-full"
           >
+            {verifyingOtp ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                <span>Verifying OTP...</span>
+              </>
+            ) : (
+              <>
+                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                <span>Verify 6-Digit OTP</span>
+              </>
+            )}
+          </Button>
+        </form>
+
+        <div className="mt-5 flex items-center justify-between text-xs text-[#5f666d]">
+          <button
+            type="button"
+            disabled={resendCooldown > 0 || resending}
+            onClick={handleResendOtp}
+            className="cursor-pointer font-semibold text-[#144d2b] hover:underline disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {resending
+              ? 'Sending...'
+              : resendCooldown > 0
+                ? `Resend OTP in ${resendCooldown}s`
+                : 'Resend OTP'}
+          </button>
+          <Link to="/login" className="font-semibold text-[#144d2b] hover:underline">
             Go to Log in
           </Link>
         </div>
@@ -118,23 +249,45 @@ export function SignUpPage() {
           </div>
         )}
 
-        <div>
-          <label
-            htmlFor="signup-email"
-            className="block text-sm font-medium text-[#111315]"
-          >
-            Email address
-          </label>
-          <input
-            id="signup-email"
-            type="email"
-            autoComplete="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@example.com"
-            className="mt-1.5 block w-full rounded-xl border border-[#111315]/15 bg-[#f6f7f8] px-3.5 py-2.5 text-sm text-[#111315] placeholder:text-[#5f666d]/60 focus:border-[#144d2b] focus:bg-white focus:outline-none"
-          />
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="sm:col-span-2">
+            <label
+              htmlFor="signup-email"
+              className="block text-sm font-medium text-[#111315]"
+            >
+              Email address
+            </label>
+            <input
+              id="signup-email"
+              type="email"
+              autoComplete="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@example.com"
+              className="mt-1.5 block w-full rounded-xl border border-[#111315]/15 bg-[#f6f7f8] px-3.5 py-2.5 text-sm text-[#111315] placeholder:text-[#5f666d]/60 focus:border-[#144d2b] focus:bg-white focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="signup-age"
+              className="block text-sm font-medium text-[#111315]"
+            >
+              Age
+            </label>
+            <input
+              id="signup-age"
+              type="number"
+              min={13}
+              max={45}
+              required
+              value={age}
+              onChange={(e) => setAge(e.target.value)}
+              placeholder="18"
+              className="mt-1.5 block w-full rounded-xl border border-[#111315]/15 bg-[#f6f7f8] px-3.5 py-2.5 text-sm text-[#111315] placeholder:text-[#5f666d]/60 focus:border-[#144d2b] focus:bg-white focus:outline-none"
+            />
+          </div>
         </div>
 
         <div>

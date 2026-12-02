@@ -1,0 +1,117 @@
+[
+  {
+    "id": "phy-spr-1",
+    "year": 2023,
+    "chapter": "System of Particles & Rotational Motion",
+    "class": "11",
+    "question": "Two particles of masses 2 kg and 4 kg are placed at x = 0 m and x = 6 m respectively along the x-axis. The position of their centre of mass is:",
+    "options": ["2 m", "3 m", "4 m", "5 m"],
+    "correctIndex": 2,
+    "ncertExplanation": "Centre of mass x_cm = (m₁x₁ + m₂x₂) / (m₁ + m₂) = (2×0 + 4×6) / (2 + 4) = 24 / 6 = 4 m.",
+    "ncertRef": "Class 11 Physics · Ch 6 (Centre of Mass)"
+  },
+  {
+    "id": "phy-spr-2",
+    "year": 2022,
+    "chapter": "System of Particles & Rotational Motion",
+    "class": "11",
+    "question": "The moment of inertia of a uniform solid sphere of mass M and radius R about its diameter is:",
+    "options": ["(1/2) MR²", "(2/3) MR²", "(2/5) MR²", "(7/5) MR²"],
+    "correctIndex": 2,
+    "ncertExplanation": "For a uniform solid sphere of mass M and radius R, the moment of inertia about any diameter is (2/5) MR².",
+    "ncertRef": "Class 11 Physics · Ch 6 (Moment of Inertia)"
+  },
+  {
+    "id": "phy-spr-3",
+    "year": 2021,
+    "chapter": "System of Particles & Rotational Motion",
+    "class": "11",
+    "question": "A solid cylinder rolls without slipping down an inclined plane of angle 30°. Its linear acceleration down the incline is (g = 10 m/s²):",
+    "options": ["10/3 m/s²", "5 m/s²", "5/2 m/s²", "20/3 m/s²"],
+    "correctIndex": 0,
+    "ncertExplanation": "Acceleration of a rolling body a = g sin θ / (1 + I / MR²). For a solid cylinder, I = (1/2)MR², so a = (10 × 0.5) / (1 + 0.5) = 5 / 1.5 = 10/3 m/s².",
+    "ncertRef": "Class 11 Physics · Ch 6 (Rolling Motion)"
+  },
+  {
+    "id": "phy-spr-4",
+    "year": 2020,
+    "chapter": "System of Particles & Rotational Motion",
+    "class": "11",
+    "question": "If the net external torque acting on a rotating system is zero, which physical quantity remains conserved?",
+    "options": [
+      "Linear momentum",
+      "Angular velocity",
+      "Angular momentum",
+      "Rotational kinetic energy"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Since τ_ext = dL/dt, when net external torque is zero, dL/dt = 0, meaning angular momentum L remains constant.",
+    "ncertRef": "Class 11 Physics · Ch 6 (Conservation of Angular Momentum)"
+  },
+  {
+    "id": "phy-spr-5",
+    "year": 2024,
+    "chapter": "System of Particles & Rotational Motion",
+    "class": "11",
+    "question": "A uniform circular disc of mass M and radius R has moment of inertia (1/2)MR² about its central perpendicular axis. Using the parallel axis theorem, its moment of inertia about an axis tangent to the disc and perpendicular to its plane is:",
+    "options": ["(1/2) MR²", "MR²", "(3/2) MR²", "(5/2) MR²"],
+    "correctIndex": 2,
+    "ncertExplanation": "By the parallel axis theorem, I = I_cm + Md² = (1/2)MR² + MR² = (3/2)MR².",
+    "ncertRef": "Class 11 Physics · Ch 6 (Theorems of Perpendicular and Parallel Axes)"
+  },
+  {
+    "id": "phy-spr-6",
+    "year": 2019,
+    "chapter": "System of Particles & Rotational Motion",
+    "class": "11",
+    "question": "A wheel starting from rest acquires an angular velocity of 20 rad/s in 4 seconds under constant angular acceleration. The angular acceleration of the wheel is:",
+    "options": ["2 rad/s²", "4 rad/s²", "5 rad/s²", "10 rad/s²"],
+    "correctIndex": 2,
+    "ncertExplanation": "Using ω = ω₀ + αt with ω₀ = 0: α = 20 / 4 = 5 rad/s².",
+    "ncertRef": "Class 11 Physics · Ch 6 (Kinematics of Rotational Motion)"
+  },
+  {
+    "id": "phy-spr-7",
+    "year": 2021,
+    "chapter": "System of Particles & Rotational Motion",
+    "class": "11",
+    "question": "Torque τ produced by a force F = (2î + 3ĵ) N acting at position r = (î − ĵ) m from the origin is:",
+    "options": ["5k̂ N·m", "−5k̂ N·m", "k̂ N·m", "−k̂ N·m"],
+    "correctIndex": 0,
+    "ncertExplanation": "τ = r × F = (î − ĵ) × (2î + 3ĵ) = 3(î × ĵ) − 2(ĵ × î) = 3k̂ + 2k̂ = 5k̂ N·m.",
+    "ncertRef": "Class 11 Physics · Ch 6 (Torque)"
+  },
+  {
+    "id": "phy-spr-8",
+    "year": 2023,
+    "chapter": "System of Particles & Rotational Motion",
+    "class": "11",
+    "question": "A flywheel of moment of inertia 4 kg·m² rotates at an angular speed of 10 rad/s. Its rotational kinetic energy is:",
+    "options": ["100 J", "200 J", "400 J", "800 J"],
+    "correctIndex": 1,
+    "ncertExplanation": "Rotational kinetic energy K = (1/2)Iω² = 0.5 × 4 × 10² = 200 J.",
+    "ncertRef": "Class 11 Physics · Ch 6 (Rotational Kinetic Energy)"
+  },
+  {
+    "id": "phy-spr-9",
+    "year": 2022,
+    "chapter": "System of Particles & Rotational Motion",
+    "class": "11",
+    "question": "The radius of gyration of a uniform thin ring of radius R about its diameter is:",
+    "options": ["R", "R / 2", "R / √2", "√2 R"],
+    "correctIndex": 2,
+    "ncertExplanation": "Moment of inertia of a ring about its diameter is I = (1/2)MR² = Mk². Hence k = R / √2.",
+    "ncertRef": "Class 11 Physics · Ch 6 (Radius of Gyration)"
+  },
+  {
+    "id": "phy-spr-10",
+    "year": 2024,
+    "chapter": "System of Particles & Rotational Motion",
+    "class": "11",
+    "question": "If the ice at the polar caps of the Earth melts and flows towards the equator, the duration of the day will:",
+    "options": ["Decrease", "Increase", "Remain unchanged", "Become zero"],
+    "correctIndex": 1,
+    "ncertExplanation": "Mass moving towards the equator increases Earth's moment of inertia I. By conservation of angular momentum (L = Iω), angular speed ω decreases, so the time period T = 2π/ω (length of day) increases.",
+    "ncertRef": "Class 11 Physics · Ch 6 (Conservation of Angular Momentum)"
+  }
+]

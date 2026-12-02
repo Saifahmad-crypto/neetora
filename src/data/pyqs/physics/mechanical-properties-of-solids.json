@@ -1,0 +1,132 @@
+[
+  {
+    "id": "phy-mps-1",
+    "year": 2023,
+    "chapter": "Mechanical Properties of Solids",
+    "class": "11",
+    "question": "A wire of length L and cross-sectional area A stretches by ΔL under a tensile force F. Young's modulus Y of the wire material is:",
+    "options": [
+      "(F ΔL) / (A L)",
+      "(F L) / (A ΔL)",
+      "(A L) / (F ΔL)",
+      "(F A) / (L ΔL)"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Young's modulus Y = Tensile Stress / Longitudinal Strain = (F/A) / (ΔL/L) = (F L) / (A ΔL).",
+    "ncertRef": "Class 11 Physics · Ch 8 (Elastic Moduli)"
+  },
+  {
+    "id": "phy-mps-2",
+    "year": 2022,
+    "chapter": "Mechanical Properties of Solids",
+    "class": "11",
+    "question": "Two wires of the same material have lengths in the ratio 1 : 2 and radii in the ratio 2 : 1. If they are stretched by the same force, the ratio of their elongations is:",
+    "options": ["1 : 2", "1 : 4", "1 : 8", "8 : 1"],
+    "correctIndex": 2,
+    "ncertExplanation": "Elongation ΔL = FL / (πr²Y). Thus ΔL₁/ΔL₂ = (L₁/L₂)(r₂/r₁)² = (1/2)(1/2)² = 1 : 8.",
+    "ncertRef": "Class 11 Physics · Ch 8 (Young's Modulus)"
+  },
+  {
+    "id": "phy-mps-3",
+    "year": 2021,
+    "chapter": "Mechanical Properties of Solids",
+    "class": "11",
+    "question": "Elastic potential energy stored per unit volume (energy density) in a stretched wire with stress σ and strain ε is:",
+    "options": ["σ ε", "(1/2) σ ε", "2 σ ε", "σ / ε"],
+    "correctIndex": 1,
+    "ncertExplanation": "Elastic potential energy per unit volume u = (1/2) × stress × strain = (1/2) σ ε.",
+    "ncertRef": "Class 11 Physics · Ch 8 (Elastic Potential Energy)"
+  },
+  {
+    "id": "phy-mps-4",
+    "year": 2020,
+    "chapter": "Mechanical Properties of Solids",
+    "class": "11",
+    "question": "Which modulus of elasticity is involved when a liquid is subjected to uniform hydraulic pressure from all sides?",
+    "options": [
+      "Young's modulus",
+      "Shear modulus",
+      "Bulk modulus",
+      "Poisson's ratio"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "When a body or fluid is subjected to uniform hydraulic pressure causing volume strain, the ratio of hydraulic stress to volume strain is the Bulk modulus (B).",
+    "ncertRef": "Class 11 Physics · Ch 8 (Bulk Modulus)"
+  },
+  {
+    "id": "phy-mps-5",
+    "year": 2024,
+    "chapter": "Mechanical Properties of Solids",
+    "class": "11",
+    "question": "A copper wire of length 2 m and cross-sectional area 1 mm² is stretched by 1 mm. If Young's modulus of copper is 1.1 × 10¹¹ N/m², the force applied is:",
+    "options": ["27.5 N", "55 N", "110 N", "220 N"],
+    "correctIndex": 1,
+    "ncertExplanation": "F = Y A (ΔL / L) = (1.1 × 10¹¹) × (10⁻⁶) × (10⁻³ / 2) = 55 N.",
+    "ncertRef": "Class 11 Physics · Ch 8 (Young's Modulus)"
+  },
+  {
+    "id": "phy-mps-6",
+    "year": 2019,
+    "chapter": "Mechanical Properties of Solids",
+    "class": "11",
+    "question": "Which of the following materials has the highest Young's modulus?",
+    "options": ["Rubber", "Copper", "Aluminium", "Steel"],
+    "correctIndex": 3,
+    "ncertExplanation": "Steel has a higher Young's modulus (~2.0 × 10¹¹ N/m²) than copper, aluminium, and rubber, which is why steel is considered more elastic.",
+    "ncertRef": "Class 11 Physics · Ch 8 (Elastic Moduli)"
+  },
+  {
+    "id": "phy-mps-7",
+    "year": 2021,
+    "chapter": "Mechanical Properties of Solids",
+    "class": "11",
+    "question": "Poisson's ratio (σ) is defined as the ratio of:",
+    "options": [
+      "Longitudinal strain to lateral strain",
+      "Lateral strain to longitudinal strain",
+      "Shearing stress to shearing strain",
+      "Volume stress to volume strain"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Poisson's ratio is the ratio of lateral strain (Δd/d) to longitudinal strain (ΔL/L).",
+    "ncertRef": "Class 11 Physics · Ch 8 (Poisson's Ratio)"
+  },
+  {
+    "id": "phy-mps-8",
+    "year": 2023,
+    "chapter": "Mechanical Properties of Solids",
+    "class": "11",
+    "question": "If a wire of breaking stress 4 × 10⁸ N/m² has cross-sectional area 2 × 10⁻⁶ m², the maximum load it can support without breaking is:",
+    "options": ["200 N", "400 N", "800 N", "1600 N"],
+    "correctIndex": 2,
+    "ncertExplanation": "Maximum load F_max = Breaking stress × Area = (4 × 10⁸) × (2 × 10⁻⁶) = 800 N.",
+    "ncertRef": "Class 11 Physics · Ch 8 (Stress-Strain Curve)"
+  },
+  {
+    "id": "phy-mps-9",
+    "year": 2022,
+    "chapter": "Mechanical Properties of Solids",
+    "class": "11",
+    "question": "Compressibility (k) of a material is the reciprocal of its:",
+    "options": [
+      "Young's modulus",
+      "Shear modulus",
+      "Bulk modulus",
+      "Poisson's ratio"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "The reciprocal of the bulk modulus (1/B) is called compressibility.",
+    "ncertRef": "Class 11 Physics · Ch 8 (Bulk Modulus)"
+  },
+  {
+    "id": "phy-mps-10",
+    "year": 2024,
+    "chapter": "Mechanical Properties of Solids",
+    "class": "11",
+    "question": "A wire of length L and radius r is stretched by a force F, producing an elongation e. If both the radius and length of another wire of the same material are doubled and the same force F is applied, the new elongation is:",
+    "options": ["e / 2", "e", "2e", "4e"],
+    "correctIndex": 0,
+    "ncertExplanation": "e' = F(2L) / (π(2r)²Y) = (2/4) [FL / (πr²Y)] = e / 2.",
+    "ncertRef": "Class 11 Physics · Ch 8 (Young's Modulus)"
+  }
+]

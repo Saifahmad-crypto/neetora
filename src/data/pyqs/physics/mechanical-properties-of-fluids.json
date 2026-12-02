@@ -1,0 +1,122 @@
+[
+  {
+    "id": "phy-mpf-1",
+    "year": 2023,
+    "chapter": "Mechanical Properties of Fluids",
+    "class": "11",
+    "question": "Bernoulli's equation for steady, incompressible, non-viscous, irrotational fluid flow is a statement of conservation of:",
+    "options": ["Mass", "Linear momentum", "Energy", "Angular momentum"],
+    "correctIndex": 2,
+    "ncertExplanation": "Bernoulli's equation (P + ½ρv² + ρgh = constant) is derived from the work-energy theorem and represents conservation of energy for a flowing fluid.",
+    "ncertRef": "Class 11 Physics · Ch 9 (Bernoulli's Principle)"
+  },
+  {
+    "id": "phy-mpf-2",
+    "year": 2022,
+    "chapter": "Mechanical Properties of Fluids",
+    "class": "11",
+    "question": "A small spherical ball of radius r falls through a viscous medium with terminal velocity v_T. How does v_T depend on radius r?",
+    "options": ["v_T ∝ r", "v_T ∝ r²", "v_T ∝ 1/r", "v_T ∝ 1/r²"],
+    "correctIndex": 1,
+    "ncertExplanation": "From Stokes' law, v_T = 2r²(ρ − σ)g / (9η), so terminal velocity is directly proportional to r².",
+    "ncertRef": "Class 11 Physics · Ch 9 (Stokes' Law)"
+  },
+  {
+    "id": "phy-mpf-3",
+    "year": 2021,
+    "chapter": "Mechanical Properties of Fluids",
+    "class": "11",
+    "question": "The excess pressure inside a spherical soap bubble of radius R and surface tension T is:",
+    "options": ["T / R", "2T / R", "4T / R", "8T / R"],
+    "correctIndex": 2,
+    "ncertExplanation": "A soap bubble has two free spherical surfaces (inner and outer), so excess pressure ΔP = 4T / R.",
+    "ncertRef": "Class 11 Physics · Ch 9 (Surface Tension)"
+  },
+  {
+    "id": "phy-mpf-4",
+    "year": 2020,
+    "chapter": "Mechanical Properties of Fluids",
+    "class": "11",
+    "question": "A capillary tube of radius r is dipped in water and water rises to a height h. If another capillary tube of radius r/2 is dipped in water, the height to which water rises is:",
+    "options": ["h / 2", "h", "2h", "4h"],
+    "correctIndex": 2,
+    "ncertExplanation": "Capillary rise h = (2T cos θ) / (rρg), so h ∝ 1/r. Halving the radius doubles the height to 2h.",
+    "ncertRef": "Class 11 Physics · Ch 9 (Capillary Rise)"
+  },
+  {
+    "id": "phy-mpf-5",
+    "year": 2024,
+    "chapter": "Mechanical Properties of Fluids",
+    "class": "11",
+    "question": "A tank is filled with water up to a height H = 5 m. A small hole is made near the bottom of the tank. The speed of efflux of water from the hole is (g = 10 m/s²):",
+    "options": ["5 m/s", "10 m/s", "15 m/s", "20 m/s"],
+    "correctIndex": 1,
+    "ncertExplanation": "By Torricelli's law, speed of efflux v = √(2gH) = √(2 × 10 × 5) = √100 = 10 m/s.",
+    "ncertRef": "Class 11 Physics · Ch 9 (Speed of Efflux)"
+  },
+  {
+    "id": "phy-mpf-6",
+    "year": 2019,
+    "chapter": "Mechanical Properties of Fluids",
+    "class": "11",
+    "question": "In a hydraulic lift, the radii of the smaller and larger pistons are in the ratio 1 : 4. If a force of 50 N is applied on the smaller piston, the maximum load that can be lifted on the larger piston is:",
+    "options": ["200 N", "400 N", "800 N", "1600 N"],
+    "correctIndex": 2,
+    "ncertExplanation": "By Pascal's law, F₂ / F₁ = A₂ / A₁ = (r₂ / r₁)² = 4² = 16. Hence F₂ = 50 × 16 = 800 N.",
+    "ncertRef": "Class 11 Physics · Ch 9 (Pascal's Law)"
+  },
+  {
+    "id": "phy-mpf-7",
+    "year": 2021,
+    "chapter": "Mechanical Properties of Fluids",
+    "class": "11",
+    "question": "When 8 identical small spherical water drops of radius r coalesce to form a single large drop of radius R, the total surface energy:",
+    "options": [
+      "Increases to double",
+      "Decreases to half",
+      "Remains unchanged",
+      "Decreases to one-fourth"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "By volume conservation, (4/3)πR³ = 8 × (4/3)πr³ ⇒ R = 2r. Initial surface area = 8 × 4πr² = 32πr²; final surface area = 4π(2r)² = 16πr². Thus surface energy decreases to half.",
+    "ncertRef": "Class 11 Physics · Ch 9 (Surface Energy)"
+  },
+  {
+    "id": "phy-mpf-8",
+    "year": 2023,
+    "chapter": "Mechanical Properties of Fluids",
+    "class": "11",
+    "question": "With an increase in temperature, the viscosity of liquids generally ________ and that of gases ________.",
+    "options": [
+      "Increases, decreases",
+      "Decreases, increases",
+      "Increases, increases",
+      "Decreases, decreases"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The viscosity of liquids decreases with temperature (due to weakened cohesive forces), whereas it increases in the case of gases (due to increased molecular momentum transfer).",
+    "ncertRef": "Class 11 Physics · Ch 9 (Viscosity)"
+  },
+  {
+    "id": "phy-mpf-9",
+    "year": 2022,
+    "chapter": "Mechanical Properties of Fluids",
+    "class": "11",
+    "question": "Water flows through a horizontal pipe of varying cross-section. Where the cross-sectional area is 4 cm², the speed is 2 m/s. What is the speed where the cross-sectional area is 2 cm²?",
+    "options": ["1 m/s", "2 m/s", "4 m/s", "8 m/s"],
+    "correctIndex": 2,
+    "ncertExplanation": "By the equation of continuity, A₁v₁ = A₂v₂ ⇒ 4 × 2 = 2 × v₂ ⇒ v₂ = 4 m/s.",
+    "ncertRef": "Class 11 Physics · Ch 9 (Equation of Continuity)"
+  },
+  {
+    "id": "phy-mpf-10",
+    "year": 2024,
+    "chapter": "Mechanical Properties of Fluids",
+    "class": "11",
+    "question": "The angle of contact for pure water with clean glass is approximately:",
+    "options": ["0°", "90°", "135°", "180°"],
+    "correctIndex": 0,
+    "ncertExplanation": "Pure water wets clean glass completely, so its angle of contact is acute and approximately 0°.",
+    "ncertRef": "Class 11 Physics · Ch 9 (Angle of Contact)"
+  }
+]

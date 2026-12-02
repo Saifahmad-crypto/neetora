@@ -1,6 +1,11 @@
+import gravitation from './gravitation.json'
 import lawsOfMotion from './laws-of-motion.json'
+import mechanicalFluids from './mechanical-properties-of-fluids.json'
+import mechanicalSolids from './mechanical-properties-of-solids.json'
 import motionInAPlane from './motion-in-a-plane.json'
 import motionInAStraightLine from './motion-in-a-straight-line.json'
+import systemRotational from './system-of-particles-and-rotational-motion.json'
+import thermalProperties from './thermal-properties-of-matter.json'
 import unitsAndMeasurements from './units-and-measurements.json'
 import workEnergyPower from './work-energy-and-power.json'
 
@@ -53,5 +58,35 @@ export const PHYSICS_CHAPTER_CATALOG: PhysicsChapterEntry[] = [
     chapter: 'Work, Energy & Power',
     class: '11',
     items: workEnergyPower as PhysicsPyqJson[],
+  },
+  {
+    slug: 'system-of-particles-and-rotational-motion',
+    chapter: 'System of Particles & Rotational Motion',
+    class: '11',
+    items: systemRotational as PhysicsPyqJson[],
+  },
+  {
+    slug: 'gravitation',
+    chapter: 'Gravitation',
+    class: '11',
+    items: gravitation as PhysicsPyqJson[],
+  },
+  {
+    slug: 'mechanical-properties-of-solids',
+    chapter: 'Mechanical Properties of Solids',
+    class: '11',
+    items: mechanicalSolids as PhysicsPyqJson[],
+  },
+  {
+    slug: 'mechanical-properties-of-fluids',
+    chapter: 'Mechanical Properties of Fluids',
+    class: '11',
+    items: mechanicalFluids as PhysicsPyqJson[],
+  },
+  {
+    slug: 'thermal-properties-of-matter',
+    chapter: 'Thermal Properties of Matter',
+    class: '11',
+    items: thermalProperties as PhysicsPyqJson[],
   },
 ]

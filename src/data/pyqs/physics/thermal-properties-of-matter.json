@@ -1,0 +1,137 @@
+[
+  {
+    "id": "phy-tpm-1",
+    "year": 2023,
+    "chapter": "Thermal Properties of Matter",
+    "class": "11",
+    "question": "At what temperature do the Celsius and Fahrenheit scales show the exact same numerical reading?",
+    "options": ["−40°", "0°", "−32°", "+40°"],
+    "correctIndex": 0,
+    "ncertExplanation": "Using C/5 = (F − 32)/9 and setting C = F = x: x/5 = (x − 32)/9 ⇒ 9x = 5x − 160 ⇒ 4x = −160 ⇒ x = −40°.",
+    "ncertRef": "Class 11 Physics · Ch 10 (Measurement of Temperature)"
+  },
+  {
+    "id": "phy-tpm-2",
+    "year": 2022,
+    "chapter": "Thermal Properties of Matter",
+    "class": "11",
+    "question": "If the coefficient of linear expansion of an isotropic solid is α, then its coefficients of area expansion (β) and volume expansion (γ) are respectively:",
+    "options": [
+      "α and 2α",
+      "2α and 3α",
+      "3α and 2α",
+      "α/2 and α/3"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "For an isotropic solid, β = 2α and γ = 3α (so α : β : γ = 1 : 2 : 3).",
+    "ncertRef": "Class 11 Physics · Ch 10 (Thermal Expansion)"
+  },
+  {
+    "id": "phy-tpm-3",
+    "year": 2021,
+    "chapter": "Thermal Properties of Matter",
+    "class": "11",
+    "question": "According to Wien's displacement law, if the absolute temperature of a black body is doubled, the wavelength λ_m corresponding to maximum spectral emission becomes:",
+    "options": ["Double", "Half", "Four times", "One-fourth"],
+    "correctIndex": 1,
+    "ncertExplanation": "Wien's displacement law states λ_m T = constant. When T is doubled, λ_m becomes half.",
+    "ncertRef": "Class 11 Physics · Ch 10 (Wien's Displacement Law)"
+  },
+  {
+    "id": "phy-tpm-4",
+    "year": 2020,
+    "chapter": "Thermal Properties of Matter",
+    "class": "11",
+    "question": "If the absolute temperature of a black body is increased from T to 2T, the rate of heat radiation per unit area increases by a factor of:",
+    "options": ["2", "4", "8", "16"],
+    "correctIndex": 3,
+    "ncertExplanation": "By Stefan-Boltzmann law, radiant energy emitted per unit area per unit time H/A = σT⁴. Doubling T increases emission by 2⁴ = 16 times.",
+    "ncertRef": "Class 11 Physics · Ch 10 (Stefan-Boltzmann Law)"
+  },
+  {
+    "id": "phy-tpm-5",
+    "year": 2024,
+    "chapter": "Thermal Properties of Matter",
+    "class": "11",
+    "question": "How much heat is required to convert 10 g of ice at 0°C into water at 0°C? (Latent heat of fusion of ice = 80 cal/g)",
+    "options": ["80 cal", "400 cal", "800 cal", "5400 cal"],
+    "correctIndex": 2,
+    "ncertExplanation": "Q = m L_f = 10 g × 80 cal/g = 800 cal.",
+    "ncertRef": "Class 11 Physics · Ch 10 (Change of State)"
+  },
+  {
+    "id": "phy-tpm-6",
+    "year": 2019,
+    "chapter": "Thermal Properties of Matter",
+    "class": "11",
+    "question": "Water exhibits anomalous expansion (contracts on heating and reaches maximum density) in the temperature range:",
+    "options": [
+      "0°C to 4°C",
+      "4°C to 10°C",
+      "10°C to 20°C",
+      "96°C to 100°C"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Water exhibits anomalous behaviour: it contracts on heating between 0°C and 4°C, reaching its maximum density at 4°C.",
+    "ncertRef": "Class 11 Physics · Ch 10 (Thermal Expansion of Water)"
+  },
+  {
+    "id": "phy-tpm-7",
+    "year": 2021,
+    "chapter": "Thermal Properties of Matter",
+    "class": "11",
+    "question": "Two rods of the same length and cross-sectional area, with thermal conductivities K₁ and K₂, are joined in series. Their equivalent thermal conductivity is:",
+    "options": [
+      "(K₁ + K₂) / 2",
+      "(K₁ K₂) / (K₁ + K₂)",
+      "2 K₁ K₂ / (K₁ + K₂)",
+      "√(K₁ K₂)"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In series, thermal resistances add: 2L / (K_eq A) = L/(K₁A) + L/(K₂A) ⇒ K_eq = 2K₁K₂ / (K₁ + K₂).",
+    "ncertRef": "Class 11 Physics · Ch 10 (Thermal Conduction)"
+  },
+  {
+    "id": "phy-tpm-8",
+    "year": 2023,
+    "chapter": "Thermal Properties of Matter",
+    "class": "11",
+    "question": "A hot body cools from 80°C to 70°C in 2 minutes when the surrounding temperature is 30°C. Its average rate of cooling during this interval is:",
+    "options": ["2.5°C/min", "5°C/min", "10°C/min", "15°C/min"],
+    "correctIndex": 1,
+    "ncertExplanation": "Average rate of cooling = ΔT / Δt = (80 − 70)°C / 2 min = 5°C/min.",
+    "ncertRef": "Class 11 Physics · Ch 10 (Newton's Law of Cooling)"
+  },
+  {
+    "id": "phy-tpm-9",
+    "year": 2022,
+    "chapter": "Thermal Properties of Matter",
+    "class": "11",
+    "question": "Which mode of heat transfer does NOT require any material medium?",
+    "options": [
+      "Conduction",
+      "Convection",
+      "Radiation",
+      "Both conduction and convection"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Radiation is the transfer of heat by electromagnetic waves and requires no intervening material medium.",
+    "ncertRef": "Class 11 Physics · Ch 10 (Heat Transfer)"
+  },
+  {
+    "id": "phy-tpm-10",
+    "year": 2024,
+    "chapter": "Thermal Properties of Matter",
+    "class": "11",
+    "question": "Why does steam at 100°C cause more severe burns than boiling water at 100°C?",
+    "options": [
+      "Steam has higher specific heat capacity than water",
+      "Steam possesses additional latent heat of vaporisation compared to water at 100°C",
+      "Steam is at a higher temperature than 100°C",
+      "Steam conducts heat slower than water"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "At 100°C, steam carries extra latent heat of vaporisation (22.6 × 10⁵ J/kg or 540 cal/g) compared to boiling water at the same temperature.",
+    "ncertRef": "Class 11 Physics · Ch 10 (Change of State)"
+  }
+]

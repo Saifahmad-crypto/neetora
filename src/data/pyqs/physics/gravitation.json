@@ -1,0 +1,117 @@
+[
+  {
+    "id": "phy-grv-1",
+    "year": 2023,
+    "chapter": "Gravitation",
+    "class": "11",
+    "question": "The escape speed from the surface of a planet of mass M and radius R is proportional to:",
+    "options": ["√(M / R)", "M / R²", "√(M R)", "M / R"],
+    "correctIndex": 0,
+    "ncertExplanation": "Escape speed v_e = √(2GM / R), so it is proportional to √(M / R).",
+    "ncertRef": "Class 11 Physics · Ch 7 (Escape Speed)"
+  },
+  {
+    "id": "phy-grv-2",
+    "year": 2022,
+    "chapter": "Gravitation",
+    "class": "11",
+    "question": "At what height h above the Earth's surface (of radius R) does the acceleration due to gravity drop to one-fourth of its value at the surface?",
+    "options": ["R / 2", "R", "2R", "3R"],
+    "correctIndex": 1,
+    "ncertExplanation": "g(h) = g / (1 + h/R)². Setting g(h) = g/4 gives (1 + h/R)² = 4 ⇒ 1 + h/R = 2 ⇒ h = R.",
+    "ncertRef": "Class 11 Physics · Ch 7 (Acceleration due to Gravity)"
+  },
+  {
+    "id": "phy-grv-3",
+    "year": 2021,
+    "chapter": "Gravitation",
+    "class": "11",
+    "question": "According to Kepler's third law (law of periods), the square of the time period T of revolution of a planet around the Sun is proportional to (where r is the semi-major axis):",
+    "options": ["r", "r²", "r³", "1 / r²"],
+    "correctIndex": 2,
+    "ncertExplanation": "Kepler's third law states that the square of the time period of revolution of a planet is proportional to the cube of the semi-major axis of the ellipse traced out by the planet (T² ∝ r³).",
+    "ncertRef": "Class 11 Physics · Ch 7 (Kepler's Laws)"
+  },
+  {
+    "id": "phy-grv-4",
+    "year": 2020,
+    "chapter": "Gravitation",
+    "class": "11",
+    "question": "A body weighs 72 N on the surface of the Earth. What is the gravitational force on it at a height equal to half the radius of the Earth?",
+    "options": ["16 N", "24 N", "32 N", "48 N"],
+    "correctIndex": 2,
+    "ncertExplanation": "At h = R/2, g' = g / (1 + 0.5)² = g / (9/4) = (4/9)g. Weight = (4/9) × 72 = 32 N.",
+    "ncertRef": "Class 11 Physics · Ch 7 (Variation of g with Altitude)"
+  },
+  {
+    "id": "phy-grv-5",
+    "year": 2024,
+    "chapter": "Gravitation",
+    "class": "11",
+    "question": "The work done in lifting a body of mass m from the surface of the Earth (radius R) to a height h = R is:",
+    "options": ["mgR", "mgR / 2", "2mgR", "mgR / 4"],
+    "correctIndex": 1,
+    "ncertExplanation": "W = ΔU = −GMm/(2R) − (−GMm/R) = GMm/(2R). Since GM = gR², W = mgR / 2.",
+    "ncertRef": "Class 11 Physics · Ch 7 (Gravitational Potential Energy)"
+  },
+  {
+    "id": "phy-grv-6",
+    "year": 2019,
+    "chapter": "Gravitation",
+    "class": "11",
+    "question": "If a satellite orbits very close to the surface of Earth with orbital speed v₀, the escape speed v_e from Earth's surface is related to v₀ as:",
+    "options": [
+      "v_e = v₀",
+      "v_e = √2 v₀",
+      "v_e = 2 v₀",
+      "v_e = v₀ / √2"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Orbital speed near Earth's surface v₀ = √(GM/R), while escape speed v_e = √(2GM/R) = √2 v₀.",
+    "ncertRef": "Class 11 Physics · Ch 7 (Earth Satellites)"
+  },
+  {
+    "id": "phy-grv-7",
+    "year": 2021,
+    "chapter": "Gravitation",
+    "class": "11",
+    "question": "At what depth d below the Earth's surface (of radius R) does the acceleration due to gravity become half of its value at the surface?",
+    "options": ["R / 4", "R / 2", "3R / 4", "R"],
+    "correctIndex": 1,
+    "ncertExplanation": "g(d) = g(1 − d/R). Setting g(d) = g/2 gives 1 − d/R = 1/2 ⇒ d = R / 2.",
+    "ncertRef": "Class 11 Physics · Ch 7 (Variation of g with Depth)"
+  },
+  {
+    "id": "phy-grv-8",
+    "year": 2023,
+    "chapter": "Gravitation",
+    "class": "11",
+    "question": "Kepler's second law (law of areas) is a direct consequence of the conservation of:",
+    "options": ["Linear momentum", "Energy", "Angular momentum", "Mass"],
+    "correctIndex": 2,
+    "ncertExplanation": "Areal velocity dA/dt = L / (2m). Since gravitational force is a central force (zero torque), angular momentum L is conserved, making dA/dt constant.",
+    "ncertRef": "Class 11 Physics · Ch 7 (Kepler's Laws)"
+  },
+  {
+    "id": "phy-grv-9",
+    "year": 2022,
+    "chapter": "Gravitation",
+    "class": "11",
+    "question": "What is the gravitational potential at the centre of a uniform spherical shell of mass M and radius R?",
+    "options": ["Zero", "−GM / R", "−3GM / (2R)", "−GM / R²"],
+    "correctIndex": 1,
+    "ncertExplanation": "Inside a uniform spherical shell, gravitational field is zero, so gravitational potential is constant everywhere inside and equals its surface value −GM / R.",
+    "ncertRef": "Class 11 Physics · Ch 7 (Gravitational Potential)"
+  },
+  {
+    "id": "phy-grv-10",
+    "year": 2024,
+    "chapter": "Gravitation",
+    "class": "11",
+    "question": "The total mechanical energy of a satellite of mass m orbiting Earth (mass M) in a circular orbit of radius r is:",
+    "options": ["−GMm / r", "−GMm / (2r)", "+GMm / (2r)", "Zero"],
+    "correctIndex": 1,
+    "ncertExplanation": "For a circular orbit, K = GMm/(2r) and U = −GMm/r, so total energy E = K + U = −GMm / (2r).",
+    "ncertRef": "Class 11 Physics · Ch 7 (Energy of an Orbiting Satellite)"
+  }
+]

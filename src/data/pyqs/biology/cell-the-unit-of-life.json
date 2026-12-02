@@ -1,0 +1,162 @@
+[
+  {
+    "id": "bio-cul-1",
+    "year": 2023,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "Which of the following functions is carried out by cytoskeleton in a cell?",
+    "options": [
+      "Protein synthesis",
+      "Motility and mechanical support",
+      "Transportation of lipids",
+      "Nuclear division only"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The cytoskeleton in a cell is involved in many functions such as mechanical support, motility, and maintenance of the shape of the cell.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Cytoskeleton)"
+  },
+  {
+    "id": "bio-cul-2",
+    "year": 2021,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "Which of the following is an INCORRECT statement regarding the endomembrane system?",
+    "options": [
+      "Mitochondria and chloroplasts are part of the endomembrane system",
+      "Golgi apparatus is the important site of formation of glycoproteins and glycolipids",
+      "Vacuoles occupy up to 90% of the volume of a plant cell",
+      "Lysosomes are rich in almost all types of hydrolytic enzymes"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "The endomembrane system includes ER, Golgi complex, lysosomes and vacuoles. Since the functions of mitochondria, chloroplast and peroxisomes are not coordinated with these components, they are not considered part of the endomembrane system.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Endomembrane System)"
+  },
+  {
+    "id": "bio-cul-3",
+    "year": 2022,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "Which of the following statements with respect to Endoplasmic Reticulum is INCORRECT?",
+    "options": [
+      "RER has ribosomes attached to its outer surface",
+      "SER is devoid of ribosomes",
+      "In prokaryotes only RER is present",
+      "SER is the major site for synthesis of lipid"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Prokaryotic cells lack membrane-bound organelles, so neither RER nor SER is present in prokaryotes.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Endoplasmic Reticulum)"
+  },
+  {
+    "id": "bio-cul-4",
+    "year": 2020,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "Inclusion bodies of blue-green, purple and green photosynthetic bacteria include:",
+    "options": [
+      "Contractile vacuoles",
+      "Gas vacuoles",
+      "Centrosomes",
+      "Peroxisomes"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Gas vacuoles are found in blue green and purple and green photosynthetic bacteria as inclusion bodies in the cytoplasm.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Prokaryotic Cells)"
+  },
+  {
+    "id": "bio-cul-5",
+    "year": 2024,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "The chromosome in which the centromere is situated close to its end forming one extremely short and one very long arm is called:",
+    "options": [
+      "Metacentric",
+      "Sub-metacentric",
+      "Acrocentric",
+      "Telocentric"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In an acrocentric chromosome, the centromere is situated close to its end forming one extremely short and one very long arm.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Nucleus – Chromosomes)"
+  },
+  {
+    "id": "bio-cul-6",
+    "year": 2019,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "Which of the following cell organelles is present in the highest number in secretory cells?",
+    "options": [
+      "Lysosome",
+      "Mitochondria",
+      "Golgi complex",
+      "Peroxisome"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Golgi apparatus principally performs the function of packaging materials to be delivered either to the intra-cellular targets or secreted outside the cell, hence it is abundant in secretory cells.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Golgi Apparatus)"
+  },
+  {
+    "id": "bio-cul-7",
+    "year": 2021,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "When the centromere is situated in the middle of two equal arms of chromosomes, the chromosome is referred to as:",
+    "options": [
+      "Metacentric",
+      "Telocentric",
+      "Sub-metacentric",
+      "Acrocentric"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "The metacentric chromosome has a middle centromere forming two equal arms of the chromosome.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Nucleus – Chromosomes)"
+  },
+  {
+    "id": "bio-cul-8",
+    "year": 2023,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "In eukaryotic cells, the axoneme of cilia and flagella shows which arrangement of microtubules?",
+    "options": [
+      "9 + 0 arrangement",
+      "9 + 2 arrangement",
+      "9 + 4 arrangement",
+      "8 + 2 arrangement"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The axoneme of eukaryotic cilia and flagella usually has nine doublets of radially arranged peripheral microtubules, and a pair of centrally located microtubules—referred to as the 9 + 2 array.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Cilia and Flagella)"
+  },
+  {
+    "id": "bio-cul-9",
+    "year": 2022,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "Which of the following is NOT true for mesosomes in prokaryotes?",
+    "options": [
+      "They are extensions of plasma membrane into the cell",
+      "They help in cell wall formation and DNA replication",
+      "They contain photosynthetic pigments in all bacteria",
+      "They help in respiration and secretion processes"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Mesosomes help in cell wall formation, DNA replication and distribution to daughter cells, respiration, and secretion processes; photosynthetic pigments in prokaryotes like cyanobacteria are associated with chromatophores, not mesosomes in all bacteria.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Prokaryotic Cells)"
+  },
+  {
+    "id": "bio-cul-10",
+    "year": 2024,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "According to the fluid mosaic model of plasma membrane proposed by Singer and Nicolson (1972):",
+    "options": [
+      "Lipids are arranged in a monolayer",
+      "Quasi-fluid nature of lipid enables lateral movement of proteins within the overall bilayer",
+      "Peripheral proteins are embedded completely inside the bilayer",
+      "Carbohydrates are absent from the cell membrane"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "According to the fluid mosaic model, the quasi-fluid nature of lipid enables lateral movement of proteins within the overall bilayer; this ability to move within the membrane is measured as its fluidity.",
+    "ncertRef": "Class 11 Biology · Ch 8 (Cell Membrane)"
+  }
+]

@@ -1,14 +1,17 @@
 import anatomyFloweringPlants from './anatomy-of-flowering-plants.json'
 import animalKingdom from './animal-kingdom.json'
 import biologicalClassification from './biological-classification.json'
+import biomolecules from './biomolecules.json'
 import biotech from './biotechnology-principles-and-processes.json'
 import cellCycle from './cell-cycle-and-cell-division.json'
+import cellUnitOfLife from './cell-the-unit-of-life.json'
 import humanRepro from './human-reproduction.json'
 import molecularInheritance from './molecular-basis-of-inheritance.json'
 import morphologyFloweringPlants from './morphology-of-flowering-plants.json'
 import photosynthesis from './photosynthesis-in-higher-plants.json'
 import plantKingdom from './plant-kingdom.json'
 import principlesInheritance from './principles-of-inheritance-and-variation.json'
+import structuralOrganisation from './structural-organisation-in-animals.json'
 import theLivingWorld from './the-living-world.json'
 
 export interface BiologyPyqJson {
@@ -66,6 +69,24 @@ export const BIOLOGY_CHAPTER_CATALOG: BiologyChapterEntry[] = [
     chapter: 'Anatomy of Flowering Plants',
     class: '11',
     items: anatomyFloweringPlants as BiologyPyqJson[],
+  },
+  {
+    slug: 'structural-organisation-in-animals',
+    chapter: 'Structural Organisation in Animals',
+    class: '11',
+    items: structuralOrganisation as BiologyPyqJson[],
+  },
+  {
+    slug: 'cell-the-unit-of-life',
+    chapter: 'Cell: The Unit of Life',
+    class: '11',
+    items: cellUnitOfLife as BiologyPyqJson[],
+  },
+  {
+    slug: 'biomolecules',
+    chapter: 'Biomolecules',
+    class: '11',
+    items: biomolecules as BiologyPyqJson[],
   },
   {
     slug: 'cell-cycle-and-cell-division',

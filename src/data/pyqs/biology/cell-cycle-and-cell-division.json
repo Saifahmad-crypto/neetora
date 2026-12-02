@@ -58,5 +58,65 @@
     "correctIndex": 1,
     "ncertExplanation": "Cells that do not divide further exit G1 phase to enter an inactive stage called quiescent stage (G0); they remain metabolically active but no longer proliferate unless called on to do so.",
     "ncertRef": "Class 11 Biology · Ch 10 (Cell Cycle)"
+  },
+  {
+    "id": "bio-cc-6",
+    "year": 2023,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "Which of the following stages of meiosis involves division of centromere?",
+    "options": ["Metaphase I", "Metaphase II", "Anaphase I", "Anaphase II"],
+    "correctIndex": 3,
+    "ncertExplanation": "Anaphase II begins with the simultaneous splitting of the centromere of each chromosome (which was holding the sister chromatids together), allowing them to move toward opposite poles of the cell.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Meiosis II)"
+  },
+  {
+    "id": "bio-cc-7",
+    "year": 2022,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "The appearance of recombination nodules on homologous chromosomes during meiosis characterizes:",
+    "options": [
+      "Synaptonemal complex",
+      "Bivalent",
+      "Sites at which crossing over occurs",
+      "Terminalisation"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Pachytene stage is characterised by the appearance of recombination nodules, the sites at which crossing over occurs between non-sister chromatids of the homologous chromosomes.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Meiosis I)"
+  },
+  {
+    "id": "bio-cc-8",
+    "year": 2021,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "Which stage of meiotic prophase shows terminalisation of chiasmata as its distinctive feature?",
+    "options": ["Zygotene", "Diakinesis", "Pachytene", "Leptotene"],
+    "correctIndex": 1,
+    "ncertExplanation": "The final stage of meiotic prophase I is diakinesis, which is marked by terminalisation of chiasmata.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Meiosis I)"
+  },
+  {
+    "id": "bio-cc-9",
+    "year": 2020,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "Splitting of centromere and movement of daughter chromatids to opposite poles occurs in:",
+    "options": ["Prophase", "Metaphase", "Anaphase", "Telophase"],
+    "correctIndex": 2,
+    "ncertExplanation": "During anaphase of mitosis, centromeres split and chromatids separate, moving to opposite poles.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Anaphase)"
+  },
+  {
+    "id": "bio-cc-10",
+    "year": 2024,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "In oocytes of some vertebrates, which stage of Prophase I can last for months or years?",
+    "options": ["Leptotene", "Zygotene", "Pachytene", "Diplotene"],
+    "correctIndex": 3,
+    "ncertExplanation": "In oocytes of some vertebrates, diplotene can last for months or years.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Meiosis I)"
   }
 ]

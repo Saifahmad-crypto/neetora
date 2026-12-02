@@ -1,0 +1,162 @@
+[
+  {
+    "id": "bio-soa-1",
+    "year": 2022,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "Ciliated epithelial cells are required to move particles or mucus in a specific direction. In humans, these cells are mainly present in:",
+    "options": [
+      "Bile duct and bronchioles",
+      "Fallopian tubes and pancreatic duct",
+      "Eustachian tube and salivary duct",
+      "Bronchioles and Fallopian tubes"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Ciliated epithelium is mainly present in the inner surface of hollow organs like bronchioles and fallopian tubes to move particles or mucus in a specific direction over the epithelium.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Epithelial Tissue)"
+  },
+  {
+    "id": "bio-soa-2",
+    "year": 2023,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "Which of the following statements is INCORRECT regarding frog (Rana tigrina)?",
+    "options": [
+      "Heart has three chambers: two atria and one ventricle",
+      "RBCs are enucleated and contain haemoglobin",
+      "Fertilisation is external and takes place in water",
+      "Vasa efferentia are 10–12 in number arising from testes"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In frogs, RBCs (erythrocytes) are nucleated and contain red coloured pigment namely haemoglobin, unlike mature mammalian RBCs which are enucleated.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Frog)"
+  },
+  {
+    "id": "bio-soa-3",
+    "year": 2020,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "Goblet cells of alimentary canal are modified from:",
+    "options": [
+      "Squamous epithelial cells",
+      "Columnar epithelial cells",
+      "Chondrocytes",
+      "Compound epithelial cells"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Some of the columnar or cuboidal cells get specialised for secretion and are called glandular epithelium; unicellular glandular epithelium consists of isolated glandular cells such as goblet cells of the alimentary canal.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Glandular Epithelium)"
+  },
+  {
+    "id": "bio-soa-4",
+    "year": 2021,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "Which type of tissue correctly matches with its location?",
+    "options": [
+      "Areolar tissue — Tendons",
+      "Transitional epithelium — Tip of nose",
+      "Cuboidal epithelium — Lining of stomach",
+      "Smooth muscle — Wall of intestine"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Smooth muscle fibres taper at both ends (fusiform), do not show striations, and are found in the wall of internal organs such as the blood vessels, stomach and intestine.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Muscular Tissue)"
+  },
+  {
+    "id": "bio-soa-5",
+    "year": 2024,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "In male frogs, the ureters act as urinogenital duct which opens into the:",
+    "options": [
+      "Urinary bladder",
+      "Cloaca",
+      "Bidder's canal",
+      "Mesorchium"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In male frogs, the ureters act as urinogenital duct (carrying both sperms and urine) which opens into the cloaca.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Frog – Reproductive System)"
+  },
+  {
+    "id": "bio-soa-6",
+    "year": 2019,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "Which cell junctions facilitate the cells to communicate with each other by connecting the cytoplasm of adjoining cells for rapid transfer of ions and small molecules?",
+    "options": [
+      "Tight junctions",
+      "Adhering junctions",
+      "Gap junctions",
+      "Desmosomes"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Gap junctions facilitate the cells to communicate with each other by connecting the cytoplasm of adjoining cells, for rapid transfer of ions, small molecules and sometimes big molecules.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Cell Junctions)"
+  },
+  {
+    "id": "bio-soa-7",
+    "year": 2021,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "Which of the following is a dense regular connective tissue?",
+    "options": [
+      "Skin dermis",
+      "Tendon",
+      "Adipose tissue",
+      "Areolar tissue"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In dense regular connective tissues, collagen fibres are present in rows between many parallel bundles of fibres. Tendons (attach skeletal muscles to bones) and ligaments (attach one bone to another) are examples.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Connective Tissue)"
+  },
+  {
+    "id": "bio-soa-8",
+    "year": 2023,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "Intercalated discs (communication junctions) that allow cardiac muscle cells to contract as a unit are found in:",
+    "options": [
+      "Skeletal muscle",
+      "Smooth muscle",
+      "Cardiac muscle",
+      "All striated muscles"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Cardiac muscle tissue is a contractile tissue present only in the heart. Communication junctions (intercalated discs) at some fusion points allow the cells to contract as a unit.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Muscular Tissue)"
+  },
+  {
+    "id": "bio-soa-9",
+    "year": 2022,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "Which of the following statements is true for Periplaneta americana (cockroach)?",
+    "options": [
+      "Excretion is performed by flame cells",
+      "Heart consists of 13 chambers",
+      "Respiration occurs through book lungs",
+      "Development is direct without nymphal stages"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Heart of cockroach consists of an elongated muscular tube lying along mid dorsal line of thorax and abdomen, differentiated into funnel-shaped chambers (13 chambers) with ostia on either side.",
+    "ncertRef": "Class 11 Biology · Ch 7 (Cockroach)"
+  },
+  {
+    "id": "bio-soa-10",
+    "year": 2024,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "In frog, during aestivation and hibernation, gaseous exchange takes place through:",
+    "options": [
+      "Lungs only",
+      "Buccal cavity only",
+      "Skin (cutaneous respiration)",
+      "Gills"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "During aestivation (summer sleep) and hibernation (winter sleep), gaseous exchange in frogs takes place through skin (cutaneous respiration).",
+    "ncertRef": "Class 11 Biology · Ch 7 (Frog – Respiratory System)"
+  }
+]

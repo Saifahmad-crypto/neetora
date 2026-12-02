@@ -1,0 +1,162 @@
+[
+  {
+    "id": "bio-bm-1",
+    "year": 2023,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "Cellulose does not form blue colour with Iodine because:",
+    "options": [
+      "It is a helical molecule",
+      "It does not contain complex helices and hence cannot hold iodine molecules",
+      "It breaks down when iodine reacts with it",
+      "It is a disaccharide"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Starch forms helical secondary structures and can hold I2 molecules in the helical portion (giving blue colour), whereas cellulose does not contain complex helices and hence cannot hold I2.",
+    "ncertRef": "Class 11 Biology · Ch 9 (Polysaccharides)"
+  },
+  {
+    "id": "bio-bm-2",
+    "year": 2022,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "Which of the following is a secondary metabolite classified as a lectin?",
+    "options": [
+      "Ricin",
+      "Concanavalin A",
+      "Abrin",
+      "Curcumin"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Concanavalin A is a secondary metabolite categorised as a lectin, whereas abrin and ricin are toxins, and curcumin is a drug.",
+    "ncertRef": "Class 11 Biology · Ch 9 (Primary and Secondary Metabolites)"
+  },
+  {
+    "id": "bio-bm-3",
+    "year": 2021,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "Which of the following statements is CORRECT about enzymes?",
+    "options": [
+      "Enzymes increase the activation energy of a reaction",
+      "Inhibition of succinic dehydrogenase by malonate is an example of competitive inhibition",
+      "All enzymes are strictly lipids",
+      "Cofactors are always inorganic metal ions"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Inhibition of succinic dehydrogenase by malonate (which closely resembles the substrate succinate in structure) is a classic example of competitive inhibition.",
+    "ncertRef": "Class 11 Biology · Ch 9 (Enzymes)"
+  },
+  {
+    "id": "bio-bm-4",
+    "year": 2020,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "Identify the basic amino acid from the following:",
+    "options": [
+      "Valine",
+      "Tyrosine",
+      "Glutamic acid",
+      "Lysine"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Lysine is a basic amino acid, glutamic acid is an acidic amino acid, valine is a neutral amino acid, and tyrosine is an aromatic amino acid.",
+    "ncertRef": "Class 11 Biology · Ch 9 (Amino Acids)"
+  },
+  {
+    "id": "bio-bm-5",
+    "year": 2024,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "The most abundant protein in the whole of the biosphere is:",
+    "options": [
+      "Collagen",
+      "RuBisCO",
+      "Insulin",
+      "Trypsin"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Ribulose bisphosphate Carboxylase-Oxygenase (RuBisCO) is the most abundant protein in the whole of the biosphere.",
+    "ncertRef": "Class 11 Biology · Ch 9 (Proteins)"
+  },
+  {
+    "id": "bio-bm-6",
+    "year": 2019,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "Prosthetic groups differ from co-enzymes in that:",
+    "options": [
+      "They require metal ions for their activity",
+      "They (prosthetic groups) are tightly bound to the apoenzyme",
+      "Their association with apoenzyme is transient",
+      "They can serve as cofactors in a number of enzyme-catalyzed reactions"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Prosthetic groups are organic compounds distinguished from other cofactors in that they are tightly bound to the apoenzyme (e.g., haem in peroxidase and catalase), whereas co-enzymes associate only transiently.",
+    "ncertRef": "Class 11 Biology · Ch 9 (Cofactors)"
+  },
+  {
+    "id": "bio-bm-7",
+    "year": 2021,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "Which of the following is the most abundant protein in the animal world?",
+    "options": [
+      "RuBisCO",
+      "Haemoglobin",
+      "Collagen",
+      "Keratin"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Collagen is the most abundant protein in the animal world, whereas RuBisCO is the most abundant protein in the whole biosphere.",
+    "ncertRef": "Class 11 Biology · Ch 9 (Proteins)"
+  },
+  {
+    "id": "bio-bm-8",
+    "year": 2023,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "Which of the following is an example of a zwitterionic form of an amino acid?",
+    "options": [
+      "Positively charged only",
+      "Negatively charged only",
+      "Having both positive and negative charges at a particular pH",
+      "Completely uncharged at all pH values"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In solutions of different pH, the structure of amino acids changes due to the ionizable nature of -NH2 and -COOH groups; the form carrying both positive and negative charges (isoelectric state) is the zwitterionic form.",
+    "ncertRef": "Class 11 Biology · Ch 9 (Amino Acids)"
+  },
+  {
+    "id": "bio-bm-9",
+    "year": 2022,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "Exoskeleton of arthropods is made up of a complex polysaccharide called:",
+    "options": [
+      "Cellulose",
+      "Inulin",
+      "Chitin",
+      "Glycogen"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Exoskeletons of arthropods have a complex polysaccharide called chitin, which is a homopolymer (polymer of N-acetyl glucosamine).",
+    "ncertRef": "Class 11 Biology · Ch 9 (Polysaccharides)"
+  },
+  {
+    "id": "bio-bm-10",
+    "year": 2024,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "In a DNA molecule, the two strands of polynucleotides are antiparallel, and the backbone is formed by:",
+    "options": [
+      "Nitrogen base–sugar chain",
+      "Sugar–phosphate–sugar chain",
+      "Phosphate–nitrogen base chain",
+      "Hydrogen bonds between purines"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In B-DNA, the two strands of polynucleotides are antiparallel and the backbone is formed by the sugar–phosphate–sugar chain, with nitrogen bases projecting more or less perpendicular to this backbone.",
+    "ncertRef": "Class 11 Biology · Ch 9 (Nature of Bond Linking Monomers)"
+  }
+]

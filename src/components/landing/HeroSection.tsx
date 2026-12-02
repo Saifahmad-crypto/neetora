@@ -7,6 +7,8 @@ import {
   Star,
   Zap,
 } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
+import { useAuth } from '../../context/AuthContext'
 import { Button } from '../common/Button'
 
 type ClassTrack = 'Class 11' | 'Class 12'
@@ -29,6 +31,8 @@ const TRACK_TOPICS: Record<
 
 export function HeroSection() {
   const [selectedTrack, setSelectedTrack] = useState<ClassTrack>('Class 12')
+  const { user, profile } = useAuth()
+  const navigate = useNavigate()
 
   return (
     <section
@@ -65,12 +69,41 @@ export function HeroSection() {
           </p>
 
           <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button variant="primary" size="lg" className="w-full sm:w-auto">
-              Sign up free
-            </Button>
-            <Button variant="secondary" size="lg" className="w-full sm:w-auto">
-              Log in
-            </Button>
+            {user ? (
+              <Button
+                variant="primary"
+                size="lg"
+                className="w-full sm:w-auto"
+                onClick={() =>
+                  navigate(
+                    profile?.onboarding_completed ? '/dashboard' : '/onboarding',
+                  )
+                }
+              >
+                {profile?.onboarding_completed
+                  ? 'Go to Dashboard'
+                  : 'Complete Onboarding'}
+              </Button>
+            ) : (
+              <>
+                <Button
+                  variant="primary"
+                  size="lg"
+                  className="w-full sm:w-auto"
+                  onClick={() => navigate('/signup')}
+                >
+                  Sign up free
+                </Button>
+                <Button
+                  variant="secondary"
+                  size="lg"
+                  className="w-full sm:w-auto"
+                  onClick={() => navigate('/login')}
+                >
+                  Log in
+                </Button>
+              </>
+            )}
           </div>
         </motion.div>
       </div>

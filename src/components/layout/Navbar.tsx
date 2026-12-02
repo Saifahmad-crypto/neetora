@@ -1,13 +1,34 @@
 import { useState } from 'react'
 import { Menu, X } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
+import { useAuth } from '../../context/AuthContext'
 import { NAV_LINKS } from '../../data/landingContent'
 import { BrandLogo } from '../common/BrandLogo'
 import { Button } from '../common/Button'
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const { user, profile, signOut } = useAuth()
+  const navigate = useNavigate()
 
   const closeMenu = () => setMobileMenuOpen(false)
+
+  const goTo = (path: string) => {
+    closeMenu()
+    navigate(path)
+  }
+
+  const handleSignOut = async () => {
+    closeMenu()
+    await signOut()
+  }
+
+  const workspacePath = profile?.onboarding_completed
+    ? '/dashboard'
+    : '/onboarding'
+  const workspaceLabel = profile?.onboarding_completed
+    ? 'Dashboard'
+    : 'Complete setup'
 
   return (
     <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md">
@@ -30,12 +51,37 @@ export function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-2 md:flex">
-          <Button variant="ghost" size="sm">
-            Log in
-          </Button>
-          <Button variant="primary" size="sm">
-            Sign up
-          </Button>
+          {user ? (
+            <>
+              <Button variant="ghost" size="sm" onClick={handleSignOut}>
+                Log out
+              </Button>
+              <Button
+                variant="primary"
+                size="sm"
+                onClick={() => navigate(workspacePath)}
+              >
+                {workspaceLabel}
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => navigate('/login')}
+              >
+                Log in
+              </Button>
+              <Button
+                variant="primary"
+                size="sm"
+                onClick={() => navigate('/signup')}
+              >
+                Sign up
+              </Button>
+            </>
+          )}
         </div>
 
         <button
@@ -76,12 +122,37 @@ export function Navbar() {
           </nav>
 
           <div className="mt-4 grid grid-cols-2 gap-3 border-t border-slate-100 pt-4">
-            <Button variant="secondary" size="md" onClick={closeMenu}>
-              Log in
-            </Button>
-            <Button variant="primary" size="md" onClick={closeMenu}>
-              Sign up
-            </Button>
+            {user ? (
+              <>
+                <Button variant="secondary" size="md" onClick={handleSignOut}>
+                  Log out
+                </Button>
+                <Button
+                  variant="primary"
+                  size="md"
+                  onClick={() => goTo(workspacePath)}
+                >
+                  {workspaceLabel}
+                </Button>
+              </>
+            ) : (
+              <>
+                <Button
+                  variant="secondary"
+                  size="md"
+                  onClick={() => goTo('/login')}
+                >
+                  Log in
+                </Button>
+                <Button
+                  variant="primary"
+                  size="md"
+                  onClick={() => goTo('/signup')}
+                >
+                  Sign up
+                </Button>
+              </>
+            )}
           </div>
         </div>
       )}

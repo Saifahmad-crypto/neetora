@@ -1,11 +1,13 @@
+import { Link } from 'react-router-dom'
+
 interface BrandLogoProps {
   className?: string
 }
 
 export function BrandLogo({ className = '' }: BrandLogoProps) {
   return (
-    <a
-      href="#"
+    <Link
+      to="/"
       className={`inline-flex items-center gap-2 rounded-full py-1 pr-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#144d2b] ${className}`}
       aria-label="NEETORA Home"
     >
@@ -27,6 +29,6 @@ export function BrandLogo({ className = '' }: BrandLogoProps) {
       <span className="font-['Plus_Jakarta_Sans',sans-serif] text-base font-semibold tracking-tight text-[#111315]">
         NEETORA
       </span>
-    </a>
+    </Link>
   )
 }

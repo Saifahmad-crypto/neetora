@@ -1,0 +1,147 @@
+[
+  {
+    "id": "bio-bfc-1",
+    "year": 2023,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "Which of the following statements is INCORRECT about human blood groups (ABO system)?",
+    "options": [
+      "Individuals with AB blood group are called universal recipients",
+      "Individuals with O blood group have no antigens on RBCs",
+      "Individuals with A blood group have anti-B antibodies in plasma",
+      "Individuals with O blood group have no antibodies in plasma"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Individuals with blood group O have neither A nor B antigens on their RBCs, but their plasma contains both anti-A and anti-B antibodies.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Blood Groups)"
+  },
+  {
+    "id": "bio-bfc-2",
+    "year": 2022,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "Which of the following formed elements of blood is the most abundant and constitutes 60–65% of total WBCs?",
+    "options": ["Lymphocytes", "Monocytes", "Neutrophils", "Eosinophils"],
+    "correctIndex": 2,
+    "ncertExplanation": "Neutrophils are the most abundant cells (60–65 per cent) of the total WBCs and are phagocytic cells.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Formed Elements)"
+  },
+  {
+    "id": "bio-bfc-3",
+    "year": 2021,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "In a standard ECG, what does the QRS complex represent?",
+    "options": [
+      "Depolarisation of the atria",
+      "Depolarisation of the ventricles",
+      "Repolarisation of the ventricles",
+      "Repolarisation of the atria"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The QRS complex represents the depolarisation of the ventricles, which initiates the ventricular contraction.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Electrocardiograph – ECG)"
+  },
+  {
+    "id": "bio-bfc-4",
+    "year": 2020,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "The first heart sound 'lub' is associated with:",
+    "options": [
+      "Closure of semilunar valves",
+      "Closure of tricuspid and bicuspid valves",
+      "Opening of semilunar valves",
+      "Opening of tricuspid and bicuspid valves"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "During each cardiac cycle two prominent sounds are produced: the first heart sound (lub) is associated with the closure of the tricuspid and bicuspid valves, whereas the second heart sound (dub) is associated with the closure of the semilunar valves.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Cardiac Cycle)"
+  },
+  {
+    "id": "bio-bfc-5",
+    "year": 2024,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "Which enzyme converts inactive fibrinogen into active fibrin during blood coagulation?",
+    "options": ["Thrombokinase", "Prothrombin", "Thrombin", "Plasmin"],
+    "correctIndex": 2,
+    "ncertExplanation": "Fibrins are formed by the conversion of inactive fibrinogens in the plasma by the enzyme thrombin.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Coagulation of Blood)"
+  },
+  {
+    "id": "bio-bfc-6",
+    "year": 2019,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "What would be the heart rate of a person if the cardiac output is 5 L, blood volume in the ventricles at the end of diastole is 100 mL, and at the end of ventricular systole is 50 mL?",
+    "options": [
+      "50 beats per minute",
+      "75 beats per minute",
+      "100 beats per minute",
+      "125 beats per minute"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Stroke volume = End-diastolic volume − End-systolic volume = 100 − 50 = 50 mL. Cardiac output = Stroke volume × Heart rate, so Heart rate = 5000 mL / 50 mL = 100 beats per minute.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Cardiac Cycle)"
+  },
+  {
+    "id": "bio-bfc-7",
+    "year": 2021,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "Persons with 'AB' blood group are called 'Universal recipients'. This is due to:",
+    "options": [
+      "Absence of antigens A and B on the surface of RBCs",
+      "Absence of antibodies anti-A and anti-B in plasma",
+      "Presence of antibodies anti-A and anti-B in plasma",
+      "Presence of only antigen A on RBCs"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Individuals with AB blood group have both A and B antigens on their RBCs and no anti-A or anti-B antibodies in their plasma, so they can accept blood from persons with AB as well as the other groups of blood.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Blood Groups)"
+  },
+  {
+    "id": "bio-bfc-8",
+    "year": 2023,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "Which of the following WBCs are involved in inflammatory reactions and secrete histamine, serotonin, and heparin?",
+    "options": ["Neutrophils", "Basophils", "Eosinophils", "Monocytes"],
+    "correctIndex": 1,
+    "ncertExplanation": "Basophils are the least abundant (0.5–1 per cent) among WBCs and secrete histamine, serotonin, heparin, etc., and are involved in inflammatory reactions.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Formed Elements)"
+  },
+  {
+    "id": "bio-bfc-9",
+    "year": 2022,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "Which node is called the 'pacemaker' of the human heart because it can generate the maximum number of action potentials (70–75 min⁻¹)?",
+    "options": [
+      "Atrio-ventricular node (AVN)",
+      "Sino-atrial node (SAN)",
+      "Bundle of His",
+      "Purkinje fibres"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The SAN can generate the maximum number of action potentials, i.e., 70–75 min⁻¹, and is responsible for initiating and maintaining the rhythmic contractile activity of the heart. Therefore, it is called the pacemaker.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Human Circulatory System)"
+  },
+  {
+    "id": "bio-bfc-10",
+    "year": 2024,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "Erythroblastosis foetalis can occur in a second pregnancy when:",
+    "options": [
+      "Mother is Rh-positive and foetus is Rh-negative",
+      "Mother is Rh-negative and foetus is Rh-positive",
+      "Both mother and foetus are Rh-negative",
+      "Both mother and foetus are Rh-positive"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "If an Rh-negative mother carries an Rh-positive foetus, maternal Rh antibodies produced after first delivery can cross the placenta in subsequent pregnancies and destroy foetal RBCs, causing erythroblastosis foetalis.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Blood Groups – Rh Grouping)"
+  }
+]

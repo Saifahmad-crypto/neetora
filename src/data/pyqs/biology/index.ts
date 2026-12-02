@@ -3,14 +3,18 @@ import animalKingdom from './animal-kingdom.json'
 import biologicalClassification from './biological-classification.json'
 import biomolecules from './biomolecules.json'
 import biotech from './biotechnology-principles-and-processes.json'
+import bodyFluids from './body-fluids-and-circulation.json'
+import breathingGases from './breathing-and-exchange-of-gases.json'
 import cellCycle from './cell-cycle-and-cell-division.json'
 import cellUnitOfLife from './cell-the-unit-of-life.json'
 import humanRepro from './human-reproduction.json'
 import molecularInheritance from './molecular-basis-of-inheritance.json'
 import morphologyFloweringPlants from './morphology-of-flowering-plants.json'
 import photosynthesis from './photosynthesis-in-higher-plants.json'
+import plantGrowth from './plant-growth-and-development.json'
 import plantKingdom from './plant-kingdom.json'
 import principlesInheritance from './principles-of-inheritance-and-variation.json'
+import respirationPlants from './respiration-in-plants.json'
 import structuralOrganisation from './structural-organisation-in-animals.json'
 import theLivingWorld from './the-living-world.json'
 
@@ -99,6 +103,30 @@ export const BIOLOGY_CHAPTER_CATALOG: BiologyChapterEntry[] = [
     chapter: 'Photosynthesis in Higher Plants',
     class: '11',
     items: photosynthesis as BiologyPyqJson[],
+  },
+  {
+    slug: 'respiration-in-plants',
+    chapter: 'Respiration in Plants',
+    class: '11',
+    items: respirationPlants as BiologyPyqJson[],
+  },
+  {
+    slug: 'plant-growth-and-development',
+    chapter: 'Plant Growth and Development',
+    class: '11',
+    items: plantGrowth as BiologyPyqJson[],
+  },
+  {
+    slug: 'breathing-and-exchange-of-gases',
+    chapter: 'Breathing and Exchange of Gases',
+    class: '11',
+    items: breathingGases as BiologyPyqJson[],
+  },
+  {
+    slug: 'body-fluids-and-circulation',
+    chapter: 'Body Fluids and Circulation',
+    class: '11',
+    items: bodyFluids as BiologyPyqJson[],
   },
   {
     slug: 'human-reproduction',

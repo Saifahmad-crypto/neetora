@@ -1,0 +1,137 @@
+[
+  {
+    "id": "bio-rp-1",
+    "year": 2022,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "What is the net gain of ATP when each molecule of glucose is converted to two molecules of pyruvic acid during glycolysis?",
+    "options": ["Two ATP", "Four ATP", "Eight ATP", "Thirty-eight ATP"],
+    "correctIndex": 0,
+    "ncertExplanation": "During glycolysis, 2 ATP molecules are utilised in the preparatory phase and 4 ATP molecules are synthesised by substrate-level phosphorylation, giving a net gain of 2 ATP per glucose molecule.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Glycolysis)"
+  },
+  {
+    "id": "bio-rp-2",
+    "year": 2023,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "Which of the following enzymes catalyses the oxidative decarboxylation of pyruvic acid to acetyl CoA in the mitochondrial matrix?",
+    "options": [
+      "Hexokinase",
+      "Pyruvate dehydrogenase",
+      "Succinate dehydrogenase",
+      "Phosphofructokinase"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Pyruvic acid enters the mitochondrial matrix and undergoes oxidative decarboxylation catalysed by pyruvate dehydrogenase (requiring Mg2+ and several coenzymes including NAD+ and Coenzyme A) to form acetyl CoA.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Aerobic Respiration)"
+  },
+  {
+    "id": "bio-rp-3",
+    "year": 2021,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "Which of the following statements is INCORRECT regarding the Krebs' cycle (TCA cycle)?",
+    "options": [
+      "There are three points in the cycle where NAD+ is reduced to NADH + H+",
+      "There is one point where FAD+ is reduced to FADH2",
+      "Conversion of succinyl-CoA to succinic acid yields a molecule of GTP",
+      "All enzymes of TCA cycle are located in the cytosol of eukaryotes"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "In eukaryotes, the TCA cycle takes place in the mitochondrial matrix (with succinate dehydrogenase located on the inner mitochondrial membrane), not in the cytosol.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Tricarboxylic Acid Cycle)"
+  },
+  {
+    "id": "bio-rp-4",
+    "year": 2020,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "The number of substrate-level phosphorylations in one turn of citric acid cycle is:",
+    "options": ["Zero", "One", "Two", "Three"],
+    "correctIndex": 1,
+    "ncertExplanation": "In one turn of the citric acid cycle, there is only one substrate-level phosphorylation step, during the conversion of succinyl-CoA to succinic acid where a molecule of GTP is synthesised.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Tricarboxylic Acid Cycle)"
+  },
+  {
+    "id": "bio-rp-5",
+    "year": 2024,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "In the mitochondrial electron transport system (ETS), Complex IV refers to:",
+    "options": [
+      "NADH dehydrogenase",
+      "Cytochrome bc1 complex",
+      "Cytochrome c oxidase complex containing cytochromes a and a3, and two copper centres",
+      "ATP synthase"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Complex IV refers to cytochrome c oxidase complex containing cytochromes a and a3, and two copper centres, which transfers electrons to oxygen.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Electron Transport System)"
+  },
+  {
+    "id": "bio-rp-6",
+    "year": 2019,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "Respiratory Quotient (RQ) value of tripalmitin (a fatty acid) is:",
+    "options": ["1.0", "0.9", "0.7", "Greater than 1"],
+    "correctIndex": 2,
+    "ncertExplanation": "When fats are used in respiration, the RQ is less than 1. Calculations for a fatty acid, tripalmitin, show RQ = 102 CO2 / 145 O2 = 0.7.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Respiratory Quotient)"
+  },
+  {
+    "id": "bio-rp-7",
+    "year": 2021,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "In fermentation by yeast, the incomplete oxidation of glucose is achieved under anaerobic conditions by sets of reactions where pyruvic acid is converted to:",
+    "options": [
+      "Lactic acid and CO2",
+      "CO2 and ethanol",
+      "Acetyl CoA and water",
+      "Citric acid and ethanol"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In alcoholic fermentation by yeast, pyruvic acid is converted to CO2 and ethanol catalysed by pyruvic acid decarboxylase and alcohol dehydrogenase.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Fermentation)"
+  },
+  {
+    "id": "bio-rp-8",
+    "year": 2023,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "Which of the following acts as the final hydrogen acceptor in aerobic respiration?",
+    "options": ["NAD+", "FAD+", "Cytochrome c", "Oxygen"],
+    "correctIndex": 3,
+    "ncertExplanation": "Although the aerobic process of respiration takes place only in the presence of oxygen, the role of oxygen is limited to the terminal stage where it acts as the final hydrogen acceptor.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Electron Transport System)"
+  },
+  {
+    "id": "bio-rp-9",
+    "year": 2022,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "Which of the following statements is TRUE about the amphibolic pathway?",
+    "options": [
+      "Respiration is purely catabolic and never provides precursors for biosynthesis",
+      "Respiratory pathway is involved in both anabolism and catabolism, hence called amphibolic",
+      "Fats enter glycolysis directly as glucose-6-phosphate",
+      "Proteins are always converted to starch before entering respiration"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Because the respiratory pathway is involved in both anabolism (synthesis of fatty acids, amino acids, etc.) and catabolism (breakdown of substrates), it is better to consider it as an amphibolic pathway.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Amphibolic Pathway)"
+  },
+  {
+    "id": "bio-rp-10",
+    "year": 2024,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "During glycolysis, phosphorylation of glucose to glucose-6-phosphate is catalysed by:",
+    "options": ["Invertase", "Hexokinase", "Enolase", "Pyruvate kinase"],
+    "correctIndex": 1,
+    "ncertExplanation": "Glucose and fructose are phosphorylated to give rise to glucose-6-phosphate by the activity of the enzyme hexokinase.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Glycolysis)"
+  }
+]

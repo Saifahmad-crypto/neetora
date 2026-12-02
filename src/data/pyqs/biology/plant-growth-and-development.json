@@ -1,0 +1,127 @@
+[
+  {
+    "id": "bio-pgd-1",
+    "year": 2023,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "Which plant hormone promotes bolting (internode elongation just prior to flowering) in beet, cabbages and many plants with rosette habit?",
+    "options": ["Auxin", "Gibberellin", "Cytokinin", "Abscisic acid"],
+    "correctIndex": 1,
+    "ncertExplanation": "Gibberellins promote bolting (internode elongation just prior to flowering) in beet, cabbages and many plants with rosette habit.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Gibberellins)"
+  },
+  {
+    "id": "bio-pgd-2",
+    "year": 2022,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "Which of the following is NOT an effect of ethylene?",
+    "options": [
+      "Promotes senescence and abscission of plant organs",
+      "Enhances respiration rate during ripening of fruits",
+      "Maintains apical dominance in dicot stems",
+      "Breaks seed and bud dormancy and initiates germination in peanut seeds"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Maintaining apical dominance (where the growing apical bud inhibits the growth of lateral/axillary buds) is a characteristic effect of auxin, not ethylene.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Ethylene & Auxins)"
+  },
+  {
+    "id": "bio-pgd-3",
+    "year": 2021,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "Plants follow different pathways in response to environment or phases of life to form different kinds of structures. This ability is called:",
+    "options": ["Elasticity", "Plasticity", "Differentiation", "Dedifferentiation"],
+    "correctIndex": 1,
+    "ncertExplanation": "Plasticity is the ability of plants to follow different pathways in response to environment or phases of life to form different kinds of structures (e.g., heterophylly in cotton, coriander, larkspur, and buttercup).",
+    "ncertRef": "Class 11 Biology · Ch 13 (Plasticity)"
+  },
+  {
+    "id": "bio-pgd-4",
+    "year": 2020,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "Name the plant growth regulator which upon spraying on sugarcane crop increases the length of stem, thus increasing the yield of sugarcane crop:",
+    "options": ["Cytokinin", "Gibberellin", "Ethylene", "Abscisic acid"],
+    "correctIndex": 1,
+    "ncertExplanation": "Sugarcane stores carbohydrate as sugar in its stems. Spraying sugarcane crop with gibberellins increases the length of the stem, thus increasing the yield by as much as 20 tonnes per acre.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Gibberellins)"
+  },
+  {
+    "id": "bio-pgd-5",
+    "year": 2024,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "Which plant hormone is commonly known as the 'stress hormone' because it increases the tolerance of plants to various kinds of stresses and stimulates closure of stomata?",
+    "options": ["Auxin", "Cytokinin", "Abscisic acid (ABA)", "Gibberellic acid"],
+    "correctIndex": 2,
+    "ncertExplanation": "ABA stimulates the closure of stomata and increases the tolerance of plants to various kinds of stresses; therefore, it is also called the stress hormone.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Abscisic Acid)"
+  },
+  {
+    "id": "bio-pgd-6",
+    "year": 2019,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "It takes very long time for pineapple plants to produce flowers. Which combination of hormones can be applied to artificially induce flowering in pineapple plants throughout the year to increase yield?",
+    "options": [
+      "Auxin and Ethylene",
+      "Gibberellin and Cytokinin",
+      "Gibberellin and Abscisic acid",
+      "Cytokinin and Abscisic acid"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "According to NCERT, auxins promote flowering in pineapples, and ethylene is used to initiate flowering and for synchronising fruit-set in pineapples.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Auxins & Ethylene)"
+  },
+  {
+    "id": "bio-pgd-7",
+    "year": 2021,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "The phenomenon of apical dominance in higher plants is mainly controlled by:",
+    "options": ["Auxin", "Ethylene", "Abscisic acid", "Gibberellin"],
+    "correctIndex": 0,
+    "ncertExplanation": "In most higher plants, the growing apical bud inhibits the growth of the lateral (axillary) buds, a phenomenon called apical dominance controlled by auxin.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Auxins)"
+  },
+  {
+    "id": "bio-pgd-8",
+    "year": 2023,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "Which of the following plant growth regulators helps to overcome apical dominance and delays leaf senescence?",
+    "options": ["Abscisic acid", "Ethylene", "Cytokinin", "Auxin"],
+    "correctIndex": 2,
+    "ncertExplanation": "Cytokinins help overcome apical dominance and promote nutrient mobilisation which helps in the delay of leaf senescence.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Cytokinins)"
+  },
+  {
+    "id": "bio-pgd-9",
+    "year": 2022,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "Increase in female flowers and yield in cucumbers is promoted by which gaseous plant growth regulator?",
+    "options": ["Auxin", "Cytokinin", "Ethylene", "Gibberellin"],
+    "correctIndex": 2,
+    "ncertExplanation": "Ethylene promotes female flowers in cucumbers thereby increasing the yield.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Ethylene)"
+  },
+  {
+    "id": "bio-pgd-10",
+    "year": 2024,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "The phenomenon by which living differentiated cells regain the capacity to divide under certain conditions (e.g., formation of interfascicular cambium from parenchyma cells) is called:",
+    "options": [
+      "Differentiation",
+      "Dedifferentiation",
+      "Redifferentiation",
+      "Senescence"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The living differentiated cells that by now have lost the capacity to divide can regain the capacity of division under certain conditions; this phenomenon is termed dedifferentiation.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Differentiation, Dedifferentiation and Redifferentiation)"
+  }
+]

@@ -394,4 +394,51 @@ export const NCERT_QUESTION_BANK: NcertMcq[] = [
     explanation:
       'Energy flow is unidirectional and only ~10% transfers to the next trophic level, so the pyramid of energy is always upright.',
   },
+  {
+    id: 'phy-9',
+    subject: 'Physics',
+    classLevel: '12',
+    chapter: 'Electromagnetic Induction',
+    year: 2025,
+    ncertRef: 'Class 12 Physics · Ch 6 (Lenz’s Law)',
+    question:
+      'Lenz’s law is a direct consequence of the law of conservation of:',
+    options: ['Charge', 'Momentum', 'Energy', 'Angular momentum'],
+    correctIndex: 2,
+    explanation:
+      'Induced EMF opposes the change in magnetic flux that produces it, requiring mechanical work that converts into electrical energy.',
+  },
+  {
+    id: 'chem-9',
+    subject: 'Chemistry',
+    classLevel: '12',
+    chapter: 'Solutions',
+    year: 2025,
+    ncertRef: 'Class 12 Chemistry · Ch 2 (Raoult’s Law & Azeotropes)',
+    question:
+      'Which type of deviation from Raoult’s law is shown by a mixture of ethanol and acetone?',
+    options: [
+      'Negative deviation',
+      'Positive deviation',
+      'Ideal behaviour',
+      'Zero vapour pressure change',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Acetone molecules break hydrogen bonds between ethanol molecules, weakening intermolecular interactions and causing positive deviation.',
+  },
+  {
+    id: 'bio-9',
+    subject: 'Biology',
+    classLevel: '12',
+    chapter: 'Human Health & Disease',
+    year: 2025,
+    ncertRef: 'Class 12 Biology · Ch 8 (Immunity)',
+    question:
+      'Which immunoglobulin is the most abundant in human colostrum and provides passive immunity to the newborn?',
+    options: ['IgG', 'IgM', 'IgA', 'IgE'],
+    correctIndex: 2,
+    explanation:
+      'Colostrum secreted by the mother during the initial days of lactation has abundant IgA antibodies to protect the infant.',
+  },
 ]

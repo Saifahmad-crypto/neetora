@@ -157,7 +157,7 @@ export function DashboardPage() {
       value: overallAccuracy,
       badge: `${practices.length} sets`,
       caption: 'From NCERT Practice Arena',
-      to: '/test-analytics',
+      to: '/analytics',
       gradient: 'linear-gradient(135deg, #9aaae0 0%, #d8a2cc 100%)',
     },
     {
@@ -298,7 +298,7 @@ export function DashboardPage() {
             </span>
           </h1>
           <p className="mt-1 text-xs text-[#6b7280] dark:text-slate-400">
-            {dailyGoalHours}h daily goal ·{' '}
+            100% free, no login needed · {dailyGoalHours}h daily goal ·{' '}
             <span className="capitalize">
               {profile?.preparation_mode ?? 'self-study'}
             </span>{' '}
@@ -307,6 +307,19 @@ export function DashboardPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
+          <Link
+            to="/ncert-practice"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-5 py-2.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#27272a] dark:bg-violet-600 dark:hover:bg-violet-500"
+          >
+            <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Start Practicing Free</span>
+          </Link>
+          <Link
+            to="/mock-tests"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/90 bg-white/85 px-4 py-2.5 text-xs font-semibold text-[#111111] shadow-xs transition-colors hover:bg-white dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-100"
+          >
+            <span>Take a Mock Test</span>
+          </Link>
           <div
             role="group"
             aria-label="Select time range"
@@ -331,14 +344,6 @@ export function DashboardPage() {
               )
             })}
           </div>
-
-          <Link
-            to="/ncert-practice"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#27272a] dark:bg-teal-600 dark:hover:bg-teal-500"
-          >
-            <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Start practice</span>
-          </Link>
         </div>
       </div>
 

@@ -1,35 +1,23 @@
 import { useEffect, useMemo, useState } from 'react'
-import {
-  AlertCircle,
-  AlertTriangle,
-  ArrowUpRight,
-  Clock,
-  Loader2,
-  Play,
-} from 'lucide-react'
+import { AlertCircle, AlertTriangle, Loader2, Play } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { NtaMockRunner } from '../components/dashboard/NtaMockRunner'
 import { AppShell } from '../components/layout/AppShell'
 import { useAuth } from '../context/AuthContext'
-import { fetchMyAttempts, fetchPublishedExams } from '../services/examService'
 import {
   getLocalAttempts,
   type LocalAttemptRecord,
 } from '../services/localStore'
 import { fetchPracticeAttempts } from '../services/studyService'
-import type { Exam, ExamAttempt, PracticeAttempt } from '../types/database'
+import type { PracticeAttempt } from '../types/database'
 
 export function TestAnalyticsPage() {
   const { user } = useAuth()
-  const [exams, setExams] = useState<Exam[]>([])
-  const [examAttempts, setExamAttempts] = useState<ExamAttempt[]>([])
   const [practiceAttempts, setPracticeAttempts] = useState<PracticeAttempt[]>(
     [],
   )
-  const [localAttempts, setLocalAttempts] = useState<LocalAttemptRecord[]>(() =>
+  const [localAttempts] = useState<LocalAttemptRecord[]>(() =>
     getLocalAttempts(),
   )
-  const [showNtaMock, setShowNtaMock] = useState(false)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -39,21 +27,15 @@ export function TestAnalyticsPage() {
       return
     }
     let active = true
-    Promise.all([
-      fetchPublishedExams(),
-      fetchMyAttempts(user.id),
-      fetchPracticeAttempts(user.id),
-    ])
-      .then(([ex, myEx, myPrac]) => {
+    fetchPracticeAttempts(user.id)
+      .then((myPrac) => {
         if (!active) return
-        setExams(ex)
-        setExamAttempts(myEx)
         setPracticeAttempts(myPrac)
       })
       .catch((err) => {
         if (active) {
           setError(
-            err instanceof Error ? err.message : 'Could not load test data.',
+            err instanceof Error ? err.message : 'Could not load analytics.',
           )
         }
       })
@@ -123,17 +105,16 @@ export function TestAnalyticsPage() {
 
   return (
     <AppShell
-      title="NTA Mock Tests & Analytics"
-      subtitle="OMR-style timed tests (+4 / -1), weak chapters, accuracy & time per question"
+      title="Analytics Dashboard"
+      subtitle="Weak chapters, accuracy %, and average time per question"
       actions={
-        <button
-          type="button"
-          onClick={() => setShowNtaMock((s) => !s)}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-violet-600 px-4 py-2 text-xs font-semibold text-white hover:bg-violet-500"
+        <Link
+          to="/mock-tests"
+          className="inline-flex items-center gap-1.5 rounded-full bg-violet-600 px-4 py-2 text-xs font-semibold text-white hover:bg-violet-500"
         >
           <Play className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>{showNtaMock ? 'Close NTA Mock' : 'Start NTA Mock'}</span>
-        </button>
+          <span>Take a Mock Test</span>
+        </Link>
       }
     >
       {error && (
@@ -143,14 +124,6 @@ export function TestAnalyticsPage() {
         >
           <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{error}</span>
-        </div>
-      )}
-
-      {showNtaMock && (
-        <div className="mb-8">
-          <NtaMockRunner
-            onComplete={() => setLocalAttempts(getLocalAttempts())}
-          />
         </div>
       )}
 
@@ -238,65 +211,40 @@ export function TestAnalyticsPage() {
             )}
           </section>
 
-          {/* Admin Published Exams */}
-          <section>
-            <h2 className="text-lg font-semibold">Admin Custom Exams</h2>
-            {exams.length === 0 ? (
-              <div className="mt-3 rounded-2xl border border-dashed border-slate-200 bg-white p-6 text-center dark:border-slate-800 dark:bg-[#0d152a]">
-                <Clock
-                  className="mx-auto h-6 w-6 text-violet-500"
-                  aria-hidden="true"
-                />
-                <p className="mt-2 text-sm font-semibold">
-                  Use &ldquo;Start NTA Mock&rdquo; above or check back for Admin
-                  exams
-                </p>
-              </div>
+          {/* Recent Attempt History */}
+          <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+            <h2 className="text-base font-semibold">Recent Attempts</h2>
+            {combinedStats.source.length === 0 ? (
+              <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+                No attempts recorded yet. Start a PYQ set or NTA Mock Test to
+                track your performance.
+              </p>
             ) : (
-              <div className="mt-3 grid grid-cols-1 gap-4 md:grid-cols-2">
-                {exams.map((exam) => {
-                  const myAttempt = examAttempts.find(
-                    (a) => a.exam_id === exam.id,
-                  )
-                  return (
-                    <article
-                      key={exam.id}
-                      className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]"
-                    >
-                      <div>
-                        <h3 className="text-base font-semibold">
-                          {exam.title}
-                        </h3>
-                        <p className="mt-1 text-xs font-medium text-teal-600 dark:text-teal-400">
-                          {exam.duration_minutes} mins · {exam.total_marks} marks
-                        </p>
-                      </div>
-                      <div className="mt-4">
-                        {!myAttempt || myAttempt.status === 'in_progress' ? (
-                          <Link
-                            to={`/exam/${exam.id}`}
-                            className="inline-flex items-center gap-1.5 rounded-xl bg-violet-600 px-4 py-2 text-xs font-semibold text-white hover:bg-violet-500"
-                          >
-                            <span>
-                              {myAttempt ? 'Resume Exam' : 'Start Exam'}
-                            </span>
-                            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                          </Link>
-                        ) : myAttempt.status === 'released' ? (
-                          <span className="rounded-xl bg-teal-500/15 px-3 py-1.5 text-xs font-semibold text-teal-700 dark:text-teal-300">
-                            Verified Score: {myAttempt.verified_score} /{' '}
-                            {exam.total_marks}
-                          </span>
-                        ) : (
-                          <span className="rounded-full bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-700 dark:text-amber-300">
-                            Submitted · Pending Verification
-                          </span>
+              <ul className="mt-3 divide-y divide-slate-100 text-sm dark:divide-slate-800">
+                {combinedStats.source.slice(0, 8).map((item) => (
+                  <li
+                    key={item.id}
+                    className="flex items-center justify-between gap-3 py-3"
+                  >
+                    <div>
+                      <p className="font-medium">
+                        {item.subject} · {item.chapter}
+                      </p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                        {item.correct} correct · {item.wrong} wrong ·{' '}
+                        {Math.round(
+                          item.secondsSpent /
+                            Math.max(1, item.correct + item.wrong),
                         )}
-                      </div>
-                    </article>
-                  )
-                })}
-              </div>
+                        s/Q
+                      </p>
+                    </div>
+                    <span className="font-semibold text-teal-600 dark:text-teal-400">
+                      {item.score} pts
+                    </span>
+                  </li>
+                ))}
+              </ul>
             )}
           </section>
         </div>

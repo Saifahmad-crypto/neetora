@@ -218,10 +218,10 @@ export function ExamRunnerPage() {
             Admin.
           </p>
           <Link
-            to="/test-analytics"
+            to="/mock-tests"
             className="mt-6 inline-flex rounded-full bg-violet-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-violet-500"
           >
-            Go to Test &amp; Analytics
+            Go to Mock Tests
           </Link>
         </div>
       </div>

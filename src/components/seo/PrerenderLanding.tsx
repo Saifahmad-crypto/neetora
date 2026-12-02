@@ -6,9 +6,13 @@ export function PrerenderLanding() {
           <span className="text-lg font-bold tracking-tight text-white">
             NEETORA
           </span>
-          <nav aria-label="Primary" className="flex gap-6 text-sm text-slate-300">
+          <nav
+            aria-label="Primary"
+            className="flex flex-wrap gap-6 text-sm text-slate-300"
+          >
             <a href="/ncert-practice">Chapter-wise PYQs</a>
-            <a href="/test-analytics">NTA Mock Tests</a>
+            <a href="/mock-tests">Mock Tests</a>
+            <a href="/analytics">Analytics</a>
             <a href="/ai-tutor">AI Doubt Solver</a>
             <a href="/revision-centre">Revision Tools</a>
             <a href="/study-planner">Study Planner</a>
@@ -20,20 +24,35 @@ export function PrerenderLanding() {
         {/* Hero Section */}
         <section aria-labelledby="hero-heading">
           <p className="text-xs font-semibold uppercase tracking-widest text-teal-400">
-            AI-Powered NEET UG Preparation Platform
+            AI-Powered NEET UG Preparation · 100% free, no login needed
           </p>
           <h1
             id="hero-heading"
             className="mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-5xl"
           >
-            NEETORA — Prepare Smarter. Perform Better.
+            NEETORA – Free NEET PYQs, Mock Tests &amp; NCERT AI Doubt Solver
           </h1>
           <p className="mt-4 max-w-2xl text-base text-slate-300">
             Master NCERT Class 11 and 12 Physics, Chemistry, and Biology with
-            chapter-wise NEET PYQs, NTA-style OMR mock tests, weak-chapter
-            analytics, NCERT-grounded AI doubt solving, flashcards, and daily
-            study streaks.
+            chapter-wise NEET PYQs (2019–2025), NTA-style OMR mock tests,
+            weak-chapter analytics, NCERT-grounded AI doubt solving, flashcards,
+            and daily study streaks. 100% free, no login needed.
           </p>
+
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a
+              href="/ncert-practice"
+              className="inline-flex items-center rounded-full bg-violet-600 px-6 py-3 text-sm font-bold text-white"
+            >
+              Start Practicing Free
+            </a>
+            <a
+              href="/mock-tests"
+              className="inline-flex items-center rounded-full border border-slate-700 bg-slate-900 px-6 py-3 text-sm font-semibold text-slate-100"
+            >
+              Take a Mock Test
+            </a>
+          </div>
         </section>
 
         {/* Features Section */}
@@ -46,7 +65,7 @@ export function PrerenderLanding() {
               <h3>Chapter-wise NCERT PYQs</h3>
               <p>
                 Filter previous year NEET questions by subject, Class 11 or 12,
-                chapter, and exam year (2019–2024) with +4/-1 marking and
+                chapter, and exam year (2019–2025) with +4/-1 marking and
                 detailed NCERT explanations.
               </p>
             </li>
@@ -97,12 +116,22 @@ export function PrerenderLanding() {
           <dl className="mt-6 space-y-4">
             <div>
               <dt className="font-semibold text-white">
+                How much does NEETORA cost?
+              </dt>
+              <dd className="mt-1 text-sm text-slate-300">
+                NEETORA is 100% free, no login needed to practice chapter-wise
+                PYQs, take NTA-style OMR mock tests, use flashcards, or check
+                analytics.
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-white">
                 Is NEETORA aligned with the latest NCERT syllabus?
               </dt>
               <dd className="mt-1 text-sm text-slate-300">
-                Yes. Every PYQ, flashcard, formula sheet, and AI doubt response
-                is grounded in NCERT Class 11 and Class 12 Physics, Chemistry,
-                and Biology.
+                Yes. Every PYQ (2019–2025), flashcard, formula sheet, and AI
+                doubt response is grounded in NCERT Class 11 and Class 12
+                Physics, Chemistry, and Biology.
               </dd>
             </div>
             <div>

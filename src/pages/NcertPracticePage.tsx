@@ -21,7 +21,7 @@ import { logStudySession, savePracticeAttempt } from '../services/studyService'
 import type { NeetSubject } from '../types/database'
 
 const SUBJECTS: NeetSubject[] = ['Biology', 'Physics', 'Chemistry']
-const YEARS = ['All', '2024', '2023', '2022', '2021', '2020', '2019'] as const
+const YEARS = ['All', '2025', '2024', '2023', '2022', '2021', '2020', '2019'] as const
 
 export function NcertPracticePage() {
   const { user } = useAuth()

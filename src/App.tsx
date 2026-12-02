@@ -30,6 +30,9 @@ const ForgotPasswordPage = lazy(() =>
 const LoginPage = lazy(() =>
   import('./pages/LoginPage').then((m) => ({ default: m.LoginPage })),
 )
+const MockTestsPage = lazy(() =>
+  import('./pages/MockTestsPage').then((m) => ({ default: m.MockTestsPage })),
+)
 const NcertPracticePage = lazy(() =>
   import('./pages/NcertPracticePage').then((m) => ({
     default: m.NcertPracticePage,
@@ -103,7 +106,12 @@ export function App() {
                   <Route path="/ai-tutor" element={<AiTutorPage />} />
                   <Route path="/study-planner" element={<StudyPlannerPage />} />
                   <Route path="/ncert-practice" element={<NcertPracticePage />} />
-                  <Route path="/test-analytics" element={<TestAnalyticsPage />} />
+                  <Route path="/mock-tests" element={<MockTestsPage />} />
+                  <Route path="/analytics" element={<TestAnalyticsPage />} />
+                  <Route
+                    path="/test-analytics"
+                    element={<Navigate to="/mock-tests" replace />}
+                  />
                   <Route path="/revision-centre" element={<RevisionCentrePage />} />
                   <Route path="/notes-bank" element={<NotesBankPage />} />
                   <Route path="/backlog" element={<BacklogManagerPage />} />

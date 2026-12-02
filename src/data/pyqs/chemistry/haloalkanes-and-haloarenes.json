@@ -1,0 +1,147 @@
+[
+  {
+    "id": "chem-hh-1",
+    "year": 2023,
+    "chapter": "Haloalkanes and Haloarenes",
+    "class": "12",
+    "question": "Which of the following alkyl halides undergoes S_N1 reaction most rapidly?",
+    "options": ["CH₃–Br", "CH₃CH₂–Br", "(CH₃)₂CH–Br", "(CH₃)₃C–Br"],
+    "correctIndex": 3,
+    "ncertExplanation": "S_N1 reactivity depends on carbocation stability. (CH₃)₃C–Br forms the most stable tertiary carbocation (CH₃)₃C⁺, so it reacts fastest.",
+    "ncertRef": "Class 12 Chemistry · Ch 6 (Substitution Nucleophilic)"
+  },
+  {
+    "id": "chem-hh-2",
+    "year": 2022,
+    "chapter": "Haloalkanes and Haloarenes",
+    "class": "12",
+    "question": "An S_N2 reaction at an asymmetric (chiral) carbon centre proceeds with:",
+    "options": [
+      "Complete retention of configuration",
+      "Complete inversion of configuration",
+      "Racemisation",
+      "No change in stereochemistry"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In an S_N2 mechanism, the nucleophile attacks from the backside opposite to the leaving group, causing complete inversion of configuration (Walden inversion).",
+    "ncertRef": "Class 12 Chemistry · Ch 6 (Stereochemical Aspects of Nucleophilic Substitution)"
+  },
+  {
+    "id": "chem-hh-3",
+    "year": 2021,
+    "chapter": "Haloalkanes and Haloarenes",
+    "class": "12",
+    "question": "Which reagent converts ethanol (CH₃CH₂OH) into chloroethane (CH₃CH₂Cl) most cleanly with gaseous byproducts (SO₂ and HCl)?",
+    "options": ["NaCl / H₂O", "SOCl₂", "Cl₂ / hν", "PCl₃ only"],
+    "correctIndex": 1,
+    "ncertExplanation": "Thionyl chloride (SOCl₂) is preferred because the byproducts SO₂ and HCl are gases that escape, leaving pure chloroethane.",
+    "ncertRef": "Class 12 Chemistry · Ch 6 (Preparation of Haloalkanes)"
+  },
+  {
+    "id": "chem-hh-4",
+    "year": 2020,
+    "chapter": "Haloalkanes and Haloarenes",
+    "class": "12",
+    "question": "According to Zaitsev's (Saytzeff's) rule, dehydrohalogenation of 2-bromopentane with alcoholic KOH gives predominantly:",
+    "options": ["Pent-1-ene", "Pent-2-ene", "Pentan-2-ol", "Pent-2-yne"],
+    "correctIndex": 1,
+    "ncertExplanation": "In dehydrohalogenation, the preferred product is the alkene with the greater number of alkyl groups attached to the doubly bonded carbon atoms (pent-2-ene).",
+    "ncertRef": "Class 12 Chemistry · Ch 6 (Elimination Reactions)"
+  },
+  {
+    "id": "chem-hh-5",
+    "year": 2024,
+    "chapter": "Haloalkanes and Haloarenes",
+    "class": "12",
+    "question": "Why is chlorobenzene much less reactive towards nucleophilic substitution than chloroethane?",
+    "options": [
+      "Chlorobenzene has higher molar mass",
+      "Resonance imparts partial double-bond character to the C–Cl bond in chlorobenzene",
+      "Chloroethane has an sp² hybridised carbon",
+      "Chlorobenzene forms a stable carbocation easily"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In haloarenes, lone pairs on Cl conjugate with the benzene ring, giving the C–Cl bond partial double-bond character and making it stronger and harder to cleave.",
+    "ncertRef": "Class 12 Chemistry · Ch 6 (Reactions of Haloarenes)"
+  },
+  {
+    "id": "chem-hh-6",
+    "year": 2019,
+    "chapter": "Haloalkanes and Haloarenes",
+    "class": "12",
+    "question": "In the Finkelstein reaction, an alkyl chloride or bromide is converted into an alkyl iodide by heating with:",
+    "options": [
+      "NaI in water",
+      "NaI in dry acetone",
+      "AgF in ethanol",
+      "I₂ in CCl₄"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Alkyl iodides are prepared by the reaction of alkyl chlorides/bromides with NaI in dry acetone (Finkelstein reaction), where NaCl/NaBr precipitates out.",
+    "ncertRef": "Class 12 Chemistry · Ch 6 (Halogen Exchange)"
+  },
+  {
+    "id": "chem-hh-7",
+    "year": 2021,
+    "chapter": "Haloalkanes and Haloarenes",
+    "class": "12",
+    "question": "Reaction of an alkyl halide with alcoholic KCN gives mainly ________, whereas reaction with alcoholic AgCN gives mainly ________.",
+    "options": [
+      "Alkyl isocyanide, alkyl cyanide",
+      "Alkyl cyanide, alkyl isocyanide",
+      "Both give alkyl cyanide",
+      "Both give alkyl isocyanide"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "KCN is predominantly ionic and attacks through carbon to give alkyl cyanides (nitriles), whereas AgCN is covalent and attacks through nitrogen to give alkyl isocyanides.",
+    "ncertRef": "Class 12 Chemistry · Ch 6 (Nucleophilic Substitution)"
+  },
+  {
+    "id": "chem-hh-8",
+    "year": 2023,
+    "chapter": "Haloalkanes and Haloarenes",
+    "class": "12",
+    "question": "Which of the following compounds is chiral (optically active)?",
+    "options": [
+      "1-Bromobutane",
+      "2-Bromobutane",
+      "2-Bromopropane",
+      "1-Bromo-2-methylpropane"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In 2-bromobutane (CH₃–CH(Br)–CH₂CH₃), C-2 is attached to four different groups (–H, –Br, –CH₃, –C₂H₅), making it asymmetric and optically active.",
+    "ncertRef": "Class 12 Chemistry · Ch 6 (Optical Isomerism)"
+  },
+  {
+    "id": "chem-hh-9",
+    "year": 2022,
+    "chapter": "Haloalkanes and Haloarenes",
+    "class": "12",
+    "question": "Chloroform (CHCl₃) is slowly oxidised by air in the presence of light to form an extremely poisonous gas called:",
+    "options": [
+      "Carbon monoxide (CO)",
+      "Phosgene (COCl₂)",
+      "Mustard gas",
+      "Chlorine dioxide"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "2CHCl₃ + O₂ (light) → 2COCl₂ (phosgene) + 2HCl. Hence chloroform is stored in dark-coloured bottles completely filled up to the brim.",
+    "ncertRef": "Class 12 Chemistry · Ch 6 (Polyhalogen Compounds)"
+  },
+  {
+    "id": "chem-hh-10",
+    "year": 2024,
+    "chapter": "Haloalkanes and Haloarenes",
+    "class": "12",
+    "question": "The Swarts reaction is specifically used for the synthesis of:",
+    "options": [
+      "Alkyl iodides",
+      "Alkyl fluorides",
+      "Aryl chlorides",
+      "Alkenes"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Heating an alkyl chloride/bromide in the presence of a metallic fluoride such as AgF, Hg₂F₂, CoF₂, or SbF₃ yields alkyl fluorides (Swarts reaction).",
+    "ncertRef": "Class 12 Chemistry · Ch 6 (Halogen Exchange)"
+  }
+]

@@ -1,0 +1,157 @@
+[
+  {
+    "id": "chem-am-1",
+    "year": 2023,
+    "chapter": "Amines",
+    "class": "12",
+    "question": "Which reagent (Hinsberg's reagent) is used to distinguish primary, secondary, and tertiary amines?",
+    "options": [
+      "Acetyl chloride",
+      "Benzenesulphonyl chloride",
+      "Benzoyl chloride",
+      "Sodium nitrite + HCl only"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Benzenesulphonyl chloride (C₆H₅SO₂Cl) reacts with 1° amines to give an alkali-soluble sulphonamide, with 2° amines to give an alkali-insoluble sulphonamide, and does not react with 3° amines.",
+    "ncertRef": "Class 12 Chemistry · Ch 9 (Hinsberg's Test)"
+  },
+  {
+    "id": "chem-am-2",
+    "year": 2022,
+    "chapter": "Amines",
+    "class": "12",
+    "question": "In the Hoffmann bromamide degradation reaction, treating an amide (RCONH₂) with Br₂ and aqueous/ethanolic NaOH gives a primary amine with:",
+    "options": [
+      "Same number of carbon atoms",
+      "One carbon atom more than the parent amide",
+      "One carbon atom less than the parent amide",
+      "Two carbon atoms less than the parent amide"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "RCONH₂ + Br₂ + 4NaOH → RNH₂ + Na₂CO₃ + 2NaBr + 2H₂O; the amine formed contains one carbon atom less than the parent amide.",
+    "ncertRef": "Class 12 Chemistry · Ch 9 (Preparation of Amines)"
+  },
+  {
+    "id": "chem-am-3",
+    "year": 2021,
+    "chapter": "Amines",
+    "class": "12",
+    "question": "Which of the following is the strongest base in aqueous solution?",
+    "options": ["NH₃", "C₂H₅NH₂", "(C₂H₅)₂NH", "(C₂H₅)₃N"],
+    "correctIndex": 2,
+    "ncertExplanation": "In aqueous solution, combining +I effect, solvation (H-bonding), and steric hindrance makes secondary ethylamine (C₂H₅)₂NH the strongest base among the four.",
+    "ncertRef": "Class 12 Chemistry · Ch 9 (Basic Character of Amines)"
+  },
+  {
+    "id": "chem-am-4",
+    "year": 2020,
+    "chapter": "Amines",
+    "class": "12",
+    "question": "The carbylamine reaction (heating with CHCl₃ and ethanolic KOH to form foul-smelling isocyanides) is given by:",
+    "options": [
+      "Primary amines only",
+      "Secondary amines only",
+      "Tertiary amines only",
+      "Quaternary ammonium salts"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Both aliphatic and aromatic primary amines give the carbylamine test, whereas secondary and tertiary amines do not.",
+    "ncertRef": "Class 12 Chemistry · Ch 9 (Carbylamine Reaction)"
+  },
+  {
+    "id": "chem-am-5",
+    "year": 2024,
+    "chapter": "Amines",
+    "class": "12",
+    "question": "Gabriel phthalimide synthesis is used exclusively for the preparation of:",
+    "options": [
+      "Aromatic primary amines",
+      "Aliphatic primary amines",
+      "Secondary amines",
+      "Tertiary amines"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Gabriel synthesis yields pure aliphatic primary amines; aromatic primary amines cannot be prepared this way because aryl halides do not undergo nucleophilic substitution with potassium phthalimide.",
+    "ncertRef": "Class 12 Chemistry · Ch 9 (Gabriel Phthalimide Synthesis)"
+  },
+  {
+    "id": "chem-am-6",
+    "year": 2019,
+    "chapter": "Amines",
+    "class": "12",
+    "question": "Treatment of aniline with NaNO₂ and HCl at 273–278 K (0–5°C) yields:",
+    "options": [
+      "Nitrobenzene",
+      "Phenol",
+      "Benzenediazonium chloride",
+      "Chlorobenzene"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Diazotisation of aniline with nitrous acid (NaNO₂ + HCl) at 273–278 K forms benzenediazonium chloride (C₆H₅N₂⁺Cl⁻).",
+    "ncertRef": "Class 12 Chemistry · Ch 9 (Diazonium Salts)"
+  },
+  {
+    "id": "chem-am-7",
+    "year": 2021,
+    "chapter": "Amines",
+    "class": "12",
+    "question": "Why does aniline NOT undergo Friedel-Crafts alkylation or acylation?",
+    "options": [
+      "Aniline is a weak base",
+      "Aniline forms a salt with AlCl₃, giving a positively charged group that strongly deactivates the ring",
+      "Aniline has an ortho/para-directing group",
+      "AlCl₃ oxidises aniline"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Aniline reacts with the Lewis acid AlCl₃ to form a salt (C₆H₅NH₂⁺AlCl₃⁻); the positively charged nitrogen strongly deactivates the benzene ring towards electrophilic substitution.",
+    "ncertRef": "Class 12 Chemistry · Ch 9 (Electrophilic Substitution)"
+  },
+  {
+    "id": "chem-am-8",
+    "year": 2023,
+    "chapter": "Amines",
+    "class": "12",
+    "question": "Conversion of benzenediazonium chloride into chlorobenzene using Cu₂Cl₂ / HCl is called:",
+    "options": [
+      "Gattermann reaction",
+      "Sandmeyer reaction",
+      "Coupling reaction",
+      "Balz-Schiemann reaction"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Introduction of Cl⁻, Br⁻, or CN⁻ into the benzene ring from diazonium salts using Cu(I) salts (Cu₂Cl₂/HCl, Cu₂Br₂/HBr, CuCN/KCN) is the Sandmeyer reaction.",
+    "ncertRef": "Class 12 Chemistry · Ch 9 (Reactions of Diazonium Salts)"
+  },
+  {
+    "id": "chem-am-9",
+    "year": 2022,
+    "chapter": "Amines",
+    "class": "12",
+    "question": "Coupling of benzenediazonium chloride with phenol in mildly alkaline medium gives:",
+    "options": [
+      "Aniline",
+      "p-Hydroxyazobenzene (orange dye)",
+      "p-Aminoazobenzene (yellow dye)",
+      "Chlorobenzene"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Benzenediazonium chloride couples with phenol in mildly basic medium to form p-hydroxyazobenzene, an orange azo dye.",
+    "ncertRef": "Class 12 Chemistry · Ch 9 (Coupling Reactions)"
+  },
+  {
+    "id": "chem-am-10",
+    "year": 2024,
+    "chapter": "Amines",
+    "class": "12",
+    "question": "Why are aliphatic primary amines stronger bases than aniline (C₆H₅NH₂)?",
+    "options": [
+      "Aliphatic amines have higher molar mass",
+      "In aniline, the nitrogen lone pair is delocalised into the benzene ring by resonance",
+      "Aniline is more soluble in water",
+      "Aliphatic amines have −I effect"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In aniline, the lone pair of electrons on nitrogen is delocalised over the benzene ring through resonance, reducing its availability for protonation compared to aliphatic amines.",
+    "ncertRef": "Class 12 Chemistry · Ch 9 (Basicity of Arylamines)"
+  }
+]

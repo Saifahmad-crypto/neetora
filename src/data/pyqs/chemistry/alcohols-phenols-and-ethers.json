@@ -1,0 +1,152 @@
+[
+  {
+    "id": "chem-ape-1",
+    "year": 2023,
+    "chapter": "Alcohols, Phenols and Ethers",
+    "class": "12",
+    "question": "Which reagent (Lucas reagent) is used to distinguish primary, secondary, and tertiary alcohols?",
+    "options": [
+      "Dilute H₂SO₄ + K₂Cr₂O₇",
+      "Concentrated HCl + anhydrous ZnCl₂",
+      "Neutral FeCl₃ solution",
+      "Br₂ water"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Lucas reagent (conc. HCl + anhydrous ZnCl₂) produces immediate turbidity with tertiary alcohols, turbidity within ~5 minutes with secondary alcohols, and no turbidity at room temperature with primary alcohols.",
+    "ncertRef": "Class 12 Chemistry · Ch 7 (Chemical Reactions of Alcohols)"
+  },
+  {
+    "id": "chem-ape-2",
+    "year": 2022,
+    "chapter": "Alcohols, Phenols and Ethers",
+    "class": "12",
+    "question": "Reaction of phenol with chloroform (CHCl₃) in the presence of aqueous NaOH followed by acidification gives salicylaldehyde. This reaction is known as:",
+    "options": [
+      "Kolbe's reaction",
+      "Reimer-Tiemann reaction",
+      "Williamson synthesis",
+      "Friedel-Crafts acylation"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Treating phenol with CHCl₃ and aqueous NaOH introduces a –CHO group at the ortho position (salicylaldehyde) — the Reimer-Tiemann reaction.",
+    "ncertRef": "Class 12 Chemistry · Ch 7 (Reactions of Phenols)"
+  },
+  {
+    "id": "chem-ape-3",
+    "year": 2021,
+    "chapter": "Alcohols, Phenols and Ethers",
+    "class": "12",
+    "question": "Which of the following compounds is the most acidic?",
+    "options": [
+      "Ethanol",
+      "Phenol",
+      "p-Nitrophenol",
+      "p-Methoxyphenol"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "The strongly electron-withdrawing –NO₂ group (−R and −I) at the para position stabilises the phenoxide ion by dispersing negative charge, making p-nitrophenol the strongest acid among the four.",
+    "ncertRef": "Class 12 Chemistry · Ch 7 (Acidity of Phenols)"
+  },
+  {
+    "id": "chem-ape-4",
+    "year": 2020,
+    "chapter": "Alcohols, Phenols and Ethers",
+    "class": "12",
+    "question": "Williamson synthesis of tert-butyl methyl ether ((CH₃)₃C–O–CH₃) is best carried out using:",
+    "options": [
+      "tert-Butyl bromide + sodium methoxide",
+      "Sodium tert-butoxide + methyl bromide",
+      "tert-Butyl alcohol + methanol + H₂SO₄",
+      "Methyl bromide + potassium hydroxide"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Williamson synthesis proceeds via S_N2, requiring a primary alkyl halide (methyl bromide) and a tertiary alkoxide (sodium tert-butoxide); using tert-butyl bromide would give elimination (isobutylene).",
+    "ncertRef": "Class 12 Chemistry · Ch 7 (Preparation of Ethers)"
+  },
+  {
+    "id": "chem-ape-5",
+    "year": 2024,
+    "chapter": "Alcohols, Phenols and Ethers",
+    "class": "12",
+    "question": "Phenol reacts with bromine water to form a white precipitate of:",
+    "options": [
+      "o-Bromophenol",
+      "p-Bromophenol",
+      "2,4,6-Tribromophenol",
+      "m-Bromophenol"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In polar aqueous medium, phenoxide/phenol strongly activates the ring, yielding trisubstituted 2,4,6-tribromophenol as a white precipitate.",
+    "ncertRef": "Class 12 Chemistry · Ch 7 (Reactions of Phenols)"
+  },
+  {
+    "id": "chem-ape-6",
+    "year": 2019,
+    "chapter": "Alcohols, Phenols and Ethers",
+    "class": "12",
+    "question": "In Kolbe's reaction, sodium phenoxide treated with CO₂ followed by acidification yields:",
+    "options": [
+      "Salicylaldehyde",
+      "Salicylic acid",
+      "Benzoic acid",
+      "Picric acid"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Sodium phenoxide undergoes electrophilic substitution with CO₂ (a weak electrophile) to give 2-hydroxybenzoic acid (salicylic acid).",
+    "ncertRef": "Class 12 Chemistry · Ch 7 (Reactions of Phenols)"
+  },
+  {
+    "id": "chem-ape-7",
+    "year": 2021,
+    "chapter": "Alcohols, Phenols and Ethers",
+    "class": "12",
+    "question": "Heating ethanol with concentrated H₂SO₄ at 443 K (170°C) produces predominantly:",
+    "options": ["Ethoxyethane", "Ethene", "Ethanal", "Ethanoic acid"],
+    "correctIndex": 1,
+    "ncertExplanation": "Dehydration of ethanol with conc. H₂SO₄ at 443 K gives ethene (CH₂=CH₂), whereas at 413 K with excess ethanol it gives ethoxyethane.",
+    "ncertRef": "Class 12 Chemistry · Ch 7 (Dehydration of Alcohols)"
+  },
+  {
+    "id": "chem-ape-8",
+    "year": 2023,
+    "chapter": "Alcohols, Phenols and Ethers",
+    "class": "12",
+    "question": "Which reagent oxidises primary alcohols selectively to aldehydes without over-oxidation to carboxylic acids?",
+    "options": [
+      "Acidified KMnO₄",
+      "Acidified K₂Cr₂O₇",
+      "PCC (Pyridinium chlorochromate)",
+      "Concentrated HNO₃"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Pyridinium chlorochromate (PCC) in anhydrous CH₂Cl₂ is a mild oxidising agent that stops oxidation of primary alcohols at the aldehyde stage.",
+    "ncertRef": "Class 12 Chemistry · Ch 7 (Oxidation of Alcohols)"
+  },
+  {
+    "id": "chem-ape-9",
+    "year": 2022,
+    "chapter": "Alcohols, Phenols and Ethers",
+    "class": "12",
+    "question": "Cleavage of anisole (C₆H₅OCH₃) with HI gives:",
+    "options": [
+      "Iodobenzene and methanol",
+      "Phenol and iodomethane",
+      "Benzene and methanol",
+      "Phenol and methane"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Due to partial double-bond character of the C(sp²)–O bond, cleavage occurs at the weaker O–CH₃ bond to give phenol (C₆H₅OH) and iodomethane (CH₃I).",
+    "ncertRef": "Class 12 Chemistry · Ch 7 (Chemical Reactions of Ethers)"
+  },
+  {
+    "id": "chem-ape-10",
+    "year": 2024,
+    "chapter": "Alcohols, Phenols and Ethers",
+    "class": "12",
+    "question": "When phenol is heated with zinc dust, the major organic product formed is:",
+    "options": ["Toluene", "Benzene", "Benzoic acid", "Cyclohexanol"],
+    "correctIndex": 1,
+    "ncertExplanation": "Phenol is reduced to benzene on heating with zinc dust (C₆H₅OH + Zn → C₆H₆ + ZnO).",
+    "ncertRef": "Class 12 Chemistry · Ch 7 (Reactions of Phenols)"
+  }
+]

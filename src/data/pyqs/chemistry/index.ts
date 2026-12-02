@@ -1,10 +1,15 @@
+import alcoholsPhenolsEthers from './alcohols-phenols-and-ethers.json'
+import aldehydesKetones from './aldehydes-and-ketones.json'
+import amines from './amines.json'
 import atomicStructure from './atomic-structure.json'
+import biomolecules from './biomolecules.json'
 import chemicalBonding from './chemical-bonding.json'
 import chemicalKinetics from './chemical-kinetics.json'
 import classificationPeriodicity from './classification-of-elements-and-periodicity.json'
 import coordinationCompounds from './coordination-compounds.json'
 import electrochemistry from './electrochemistry.json'
 import equilibrium from './equilibrium.json'
+import haloalkanesHaloarenes from './haloalkanes-and-haloarenes.json'
 import hydrocarbons from './hydrocarbons.json'
 import organicBasicPrinciples from './organic-chemistry-basic-principles-and-techniques.json'
 import redoxReactions from './redox-reactions.json'
@@ -123,5 +128,35 @@ export const CHEMISTRY_CHAPTER_CATALOG: ChemistryChapterEntry[] = [
     chapter: 'Coordination Compounds',
     class: '12',
     items: coordinationCompounds as ChemistryPyqJson[],
+  },
+  {
+    slug: 'haloalkanes-and-haloarenes',
+    chapter: 'Haloalkanes and Haloarenes',
+    class: '12',
+    items: haloalkanesHaloarenes as ChemistryPyqJson[],
+  },
+  {
+    slug: 'alcohols-phenols-and-ethers',
+    chapter: 'Alcohols, Phenols and Ethers',
+    class: '12',
+    items: alcoholsPhenolsEthers as ChemistryPyqJson[],
+  },
+  {
+    slug: 'aldehydes-and-ketones',
+    chapter: 'Aldehydes & Ketones',
+    class: '12',
+    items: aldehydesKetones as ChemistryPyqJson[],
+  },
+  {
+    slug: 'amines',
+    chapter: 'Amines',
+    class: '12',
+    items: amines as ChemistryPyqJson[],
+  },
+  {
+    slug: 'biomolecules',
+    chapter: 'Biomolecules',
+    class: '12',
+    items: biomolecules as ChemistryPyqJson[],
   },
 ]

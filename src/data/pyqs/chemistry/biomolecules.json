@@ -1,0 +1,137 @@
+[
+  {
+    "id": "chem-bm-1",
+    "year": 2023,
+    "chapter": "Biomolecules",
+    "class": "12",
+    "question": "Which of the following is a non-reducing sugar?",
+    "options": ["Glucose", "Maltose", "Lactose", "Sucrose"],
+    "correctIndex": 3,
+    "ncertExplanation": "In sucrose, the reducing groups of glucose (C1) and fructose (C2) are involved in glycosidic bond formation, so sucrose is a non-reducing sugar.",
+    "ncertRef": "Class 12 Chemistry · Ch 10 (Disaccharides)"
+  },
+  {
+    "id": "chem-bm-2",
+    "year": 2022,
+    "chapter": "Biomolecules",
+    "class": "12",
+    "question": "Which nitrogenous base is present in RNA but NOT in DNA?",
+    "options": ["Adenine", "Guanine", "Cytosine", "Uracil"],
+    "correctIndex": 3,
+    "ncertExplanation": "DNA contains A, G, C, and T (thymine), whereas RNA contains A, G, C, and U (uracil).",
+    "ncertRef": "Class 12 Chemistry · Ch 10 (Nucleic Acids)"
+  },
+  {
+    "id": "chem-bm-3",
+    "year": 2021,
+    "chapter": "Biomolecules",
+    "class": "12",
+    "question": "Deficiency of which vitamin causes scurvy (bleeding gums)?",
+    "options": ["Vitamin A", "Vitamin B₁", "Vitamin C", "Vitamin D"],
+    "correctIndex": 2,
+    "ncertExplanation": "Deficiency of Vitamin C (ascorbic acid) causes scurvy.",
+    "ncertRef": "Class 12 Chemistry · Ch 10 (Vitamins)"
+  },
+  {
+    "id": "chem-bm-4",
+    "year": 2020,
+    "chapter": "Biomolecules",
+    "class": "12",
+    "question": "Which of the following naturally occurring α-amino acids is optically inactive?",
+    "options": ["Alanine", "Glycine", "Valine", "Serine"],
+    "correctIndex": 1,
+    "ncertExplanation": "Glycine (H₂N–CH₂–COOH) lacks an asymmetric α-carbon atom, so it is optically inactive.",
+    "ncertRef": "Class 12 Chemistry · Ch 10 (Proteins – Amino Acids)"
+  },
+  {
+    "id": "chem-bm-5",
+    "year": 2024,
+    "chapter": "Biomolecules",
+    "class": "12",
+    "question": "During denaturation of a protein, which level of protein structure remains intact?",
+    "options": [
+      "Primary structure",
+      "Secondary structure",
+      "Tertiary structure",
+      "Quaternary structure"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "During denaturation, secondary and tertiary structures are destroyed (globules unfold and helices uncoil), while the primary structure (covalent peptide bonds) remains intact.",
+    "ncertRef": "Class 12 Chemistry · Ch 10 (Denaturation of Proteins)"
+  },
+  {
+    "id": "chem-bm-6",
+    "year": 2019,
+    "chapter": "Biomolecules",
+    "class": "12",
+    "question": "On hydrolysis, sucrose yields an equimolar mixture of:",
+    "options": [
+      "Two molecules of D-Glucose",
+      "D-Glucose and D-Galactose",
+      "D-(+)-Glucose and D-(−)-Fructose",
+      "D-Fructose and D-Galactose"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Sucrose hydrolyses into an equimolar mixture of D-(+)-glucose and D-(−)-fructose (invert sugar).",
+    "ncertRef": "Class 12 Chemistry · Ch 10 (Disaccharides)"
+  },
+  {
+    "id": "chem-bm-7",
+    "year": 2021,
+    "chapter": "Biomolecules",
+    "class": "12",
+    "question": "In a polypeptide chain, α-amino acids are joined together by:",
+    "options": [
+      "Glycosidic linkage",
+      "Peptide linkage",
+      "Phosphodiester linkage",
+      "Ester linkage"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Peptide linkage (–CO–NH–) is an amide bond formed between the –COOH group of one amino acid and the –NH₂ group of the next.",
+    "ncertRef": "Class 12 Chemistry · Ch 10 (Structure of Proteins)"
+  },
+  {
+    "id": "chem-bm-8",
+    "year": 2023,
+    "chapter": "Biomolecules",
+    "class": "12",
+    "question": "Which of the following vitamins is fat-soluble?",
+    "options": ["Vitamin B₁", "Vitamin B₁₂", "Vitamin C", "Vitamin D"],
+    "correctIndex": 3,
+    "ncertExplanation": "Vitamins A, D, E, and K are fat-soluble, whereas B-group vitamins and Vitamin C are water-soluble.",
+    "ncertRef": "Class 12 Chemistry · Ch 10 (Classification of Vitamins)"
+  },
+  {
+    "id": "chem-bm-9",
+    "year": 2022,
+    "chapter": "Biomolecules",
+    "class": "12",
+    "question": "Cellulose is a straight-chain polysaccharide composed exclusively of:",
+    "options": [
+      "α-D-glucose units",
+      "β-D-glucose units",
+      "α-D-fructose units",
+      "β-D-galactose units"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Cellulose is a linear polymer of β-D-glucose units joined by glycosidic linkages between C1 of one glucose unit and C4 of the next.",
+    "ncertRef": "Class 12 Chemistry · Ch 10 (Polysaccharides)"
+  },
+  {
+    "id": "chem-bm-10",
+    "year": 2024,
+    "chapter": "Biomolecules",
+    "class": "12",
+    "question": "A nucleoside differs from a nucleotide in lacking:",
+    "options": [
+      "A nitrogenous base",
+      "A pentose sugar",
+      "A phosphate group",
+      "A glycosidic bond"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "A nucleoside consists of a nitrogenous base attached to a pentose sugar, whereas a nucleotide additionally has a phosphate group attached at the 5' position of the sugar.",
+    "ncertRef": "Class 12 Chemistry · Ch 10 (Nucleic Acids)"
+  }
+]

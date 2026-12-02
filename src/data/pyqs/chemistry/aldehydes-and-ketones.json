@@ -1,0 +1,142 @@
+[
+  {
+    "id": "chem-ak-1",
+    "year": 2023,
+    "chapter": "Aldehydes & Ketones",
+    "class": "12",
+    "question": "Which reagent distinguishes propanal from propanone in a single test?",
+    "options": [
+      "2,4-DNP reagent",
+      "Tollens' reagent",
+      "NaHSO₃",
+      "Grignard reagent"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Tollens' reagent (ammoniacal silver nitrate) is reduced by aldehydes like propanal to give a bright silver mirror, whereas ketones like propanone do not react.",
+    "ncertRef": "Class 12 Chemistry · Ch 8 (Aldehydes and Ketones)"
+  },
+  {
+    "id": "chem-ak-2",
+    "year": 2022,
+    "chapter": "Aldehydes & Ketones",
+    "class": "12",
+    "question": "Which of the following compounds undergoes Cannizzaro reaction (disproportionation in concentrated alkali)?",
+    "options": ["Acetaldehyde", "Acetone", "Benzaldehyde", "Propanal"],
+    "correctIndex": 2,
+    "ncertExplanation": "Aldehydes that do not have an α-hydrogen atom (such as benzaldehyde and formaldehyde) undergo self-oxidation and reduction (Cannizzaro reaction) on heating with concentrated alkali.",
+    "ncertRef": "Class 12 Chemistry · Ch 8 (Cannizzaro Reaction)"
+  },
+  {
+    "id": "chem-ak-3",
+    "year": 2021,
+    "chapter": "Aldehydes & Ketones",
+    "class": "12",
+    "question": "Hydrogenation of an acyl chloride (RCOCl) over palladium on barium sulphate (Pd-BaSO₄) to give an aldehyde is known as:",
+    "options": [
+      "Stephen reaction",
+      "Rosenmund reduction",
+      "Clemmensen reduction",
+      "Wolff-Kishner reduction"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Rosenmund reduction converts acyl chlorides to aldehydes using H₂ over Pd-BaSO₄.",
+    "ncertRef": "Class 12 Chemistry · Ch 8 (Preparation of Aldehydes)"
+  },
+  {
+    "id": "chem-ak-4",
+    "year": 2020,
+    "chapter": "Aldehydes & Ketones",
+    "class": "12",
+    "question": "Which of the following carbonyl compounds gives a positive iodoform test (yellow precipitate of CHI₃ with I₂/NaOH)?",
+    "options": ["Methanal", "Propanal", "Propanone", "Benzophenone"],
+    "correctIndex": 2,
+    "ncertExplanation": "Compounds containing a CH₃–C(=O)– group (such as propanone, CH₃COCH₃) give a positive haloform/iodoform test.",
+    "ncertRef": "Class 12 Chemistry · Ch 8 (Haloform Reaction)"
+  },
+  {
+    "id": "chem-ak-5",
+    "year": 2024,
+    "chapter": "Aldehydes & Ketones",
+    "class": "12",
+    "question": "Clemmensen reduction converts a carbonyl group (>C=O) into a methylene group (>CH₂) using:",
+    "options": [
+      "NH₂NH₂ / KOH in ethylene glycol",
+      "Zn-Hg / concentrated HCl",
+      "LiAlH₄ / ether",
+      "NaBH₄ / methanol"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Clemmensen reduction uses zinc amalgam (Zn-Hg) and concentrated HCl, whereas Wolff-Kishner uses hydrazine and KOH in ethylene glycol.",
+    "ncertRef": "Class 12 Chemistry · Ch 8 (Reduction of Aldehydes and Ketones)"
+  },
+  {
+    "id": "chem-ak-6",
+    "year": 2019,
+    "chapter": "Aldehydes & Ketones",
+    "class": "12",
+    "question": "Aldol condensation occurs in aldehydes and ketones that possess at least one:",
+    "options": [
+      "β-Hydrogen atom",
+      "α-Hydrogen atom",
+      "Aromatic ring",
+      "Ester group"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Aldehydes and ketones having at least one α-hydrogen undergo aldol reaction in the presence of dilute alkali to form β-hydroxy aldehydes (aldol) or β-hydroxy ketones (ketol).",
+    "ncertRef": "Class 12 Chemistry · Ch 8 (Aldol Condensation)"
+  },
+  {
+    "id": "chem-ak-7",
+    "year": 2021,
+    "chapter": "Aldehydes & Ketones",
+    "class": "12",
+    "question": "Which of the following carbonyl compounds is most reactive towards nucleophilic addition reactions?",
+    "options": ["HCHO", "CH₃CHO", "CH₃COCH₃", "C₆H₅COCH₃"],
+    "correctIndex": 0,
+    "ncertExplanation": "Methanal (HCHO) has no bulky alkyl groups (least steric hindrance) and no +I electron-donating groups, making its carbonyl carbon most electrophilic and most reactive.",
+    "ncertRef": "Class 12 Chemistry · Ch 8 (Nucleophilic Addition Reactions)"
+  },
+  {
+    "id": "chem-ak-8",
+    "year": 2023,
+    "chapter": "Aldehydes & Ketones",
+    "class": "12",
+    "question": "Oxidation of toluene to benzaldehyde using chromyl chloride (CrO₂Cl₂) followed by hydrolysis is called:",
+    "options": [
+      "Gatterman-Koch reaction",
+      "Etard reaction",
+      "Stephen reaction",
+      "HVZ reaction"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Chromyl chloride oxidises the methyl group of toluene to a chromium complex, which on hydrolysis gives benzaldehyde (Etard reaction).",
+    "ncertRef": "Class 12 Chemistry · Ch 8 (Preparation of Benzaldehyde)"
+  },
+  {
+    "id": "chem-ak-9",
+    "year": 2022,
+    "chapter": "Aldehydes & Ketones",
+    "class": "12",
+    "question": "Hell-Volhard-Zelinsky (HVZ) reaction converts carboxylic acids having an α-hydrogen into α-halocarboxylic acids using:",
+    "options": [
+      "SOCl₂ / pyridine",
+      "X₂ (Cl₂ or Br₂) / red phosphorus",
+      "NaOH / CaO",
+      "PCl₅ / heat"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Carboxylic acids having an α-hydrogen are halogenated at the α-position on treatment with Cl₂ or Br₂ in the presence of a small amount of red phosphorus.",
+    "ncertRef": "Class 12 Chemistry · Ch 8 (Reactions of Carboxylic Acids)"
+  },
+  {
+    "id": "chem-ak-10",
+    "year": 2024,
+    "chapter": "Aldehydes & Ketones",
+    "class": "12",
+    "question": "Which of the following carboxylic acids is the strongest acid?",
+    "options": ["CH₃COOH", "ClCH₂COOH", "Cl₂CHCOOH", "Cl₃CCOOH"],
+    "correctIndex": 3,
+    "ncertExplanation": "Trichloroacetic acid (Cl₃CCOOH) has three strongly electron-withdrawing (−I) chlorine atoms that stabilise the carboxylate conjugate base most effectively.",
+    "ncertRef": "Class 12 Chemistry · Ch 8 (Acidity of Carboxylic Acids)"
+  }
+]

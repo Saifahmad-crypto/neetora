@@ -293,8 +293,8 @@ export function AppShell({
                   type="search"
                   value={searchQuery}
                   onChange={(e) => onSearchChange?.(e.target.value)}
-                  placeholder="Search anything..."
-                  className="h-10 w-full rounded-full border border-white/90 bg-white/85 pr-12 pl-10 text-sm text-[#111111] shadow-[0_6px_20px_-10px_rgba(17,19,21,0.12)] backdrop-blur-md placeholder:text-[#6b7280] focus:border-[#111111]/25 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-100"
+                  placeholder="Search..."
+                  className="h-10 w-full rounded-full border border-white/90 bg-white/85 pr-4 pl-10 text-sm text-[#111111] shadow-[0_6px_20px_-10px_rgba(17,19,21,0.12)] backdrop-blur-md placeholder:text-[#6b7280] focus:border-[#111111]/25 focus:bg-white focus:outline-none sm:pr-12 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-100"
                 />
                 <kbd className="pointer-events-none absolute right-3 hidden rounded-md bg-black/[0.05] px-1.5 py-0.5 font-sans text-[10px] font-medium text-[#6b7280] sm:inline-block dark:bg-slate-800 dark:text-slate-400">
                   ⌘K

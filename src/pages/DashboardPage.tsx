@@ -430,7 +430,7 @@ export function DashboardPage() {
               ? `/ncert-practice?subject=${encodeURIComponent(lastChapter.subject)}&chapter=${encodeURIComponent(lastChapter.chapter)}`
               : '/ncert-practice?subject=Biology&chapter=The%20Living%20World'
           }
-          className="group flex items-center justify-between gap-3 rounded-2xl border border-white/80 bg-white/85 px-4 py-3.5 shadow-xs backdrop-blur-md transition-all hover:border-teal-500/50 dark:border-slate-800 dark:bg-[#0d152a]"
+          className="group flex items-center justify-between gap-3 rounded-2xl border border-white/80 bg-white/85 px-4 py-3.5 text-[#111111] shadow-xs backdrop-blur-md transition-all hover:border-teal-500/50 dark:border-slate-800 dark:bg-[#0d152a] dark:text-white"
         >
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400">
@@ -451,7 +451,7 @@ export function DashboardPage() {
 
         <Link
           to="/revision-centre"
-          className="group flex items-center justify-between gap-3 rounded-2xl border border-white/80 bg-white/85 px-4 py-3.5 shadow-xs backdrop-blur-md transition-all hover:border-amber-500/50 dark:border-slate-800 dark:bg-[#0d152a]"
+          className="group flex items-center justify-between gap-3 rounded-2xl border border-white/80 bg-white/85 px-4 py-3.5 text-[#111111] shadow-xs backdrop-blur-md transition-all hover:border-amber-500/50 dark:border-slate-800 dark:bg-[#0d152a] dark:text-white"
         >
           <div>
             <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">

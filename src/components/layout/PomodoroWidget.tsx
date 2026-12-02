@@ -74,7 +74,7 @@ export function PomodoroWidget() {
         const lastFired = window.localStorage.getItem(REMINDER_FIRED_KEY)
         if (hhmm === reminderTime && lastFired !== today) {
           window.localStorage.setItem(REMINDER_FIRED_KEY, today)
-          new Notification('NEETORA Daily Study Reminder 🔥', {
+          new Notification('NEETORA Daily Study Reminder', {
             body: 'Time for your 5-Min Daily PYQ Sprint! Keep your streak alive.',
           })
         }

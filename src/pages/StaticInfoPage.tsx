@@ -1,4 +1,4 @@
-import { Mail, ShieldCheck, Sparkles } from 'lucide-react'
+import { BookOpen, Mail, ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 
@@ -13,8 +13,8 @@ export function StaticInfoPage({ kind }: { kind: StaticPageKind }) {
       >
         <article className="max-w-3xl space-y-5 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800 dark:bg-[#0d152a]">
           <div className="inline-flex items-center gap-2 rounded-full bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-700 dark:text-teal-300">
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>100% Free · No Subscriptions · No Login</span>
+            <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Updated for NTA NEET 2027 · 100% Free</span>
           </div>
           <h2 className="text-xl font-bold">Why I Built NEETORA</h2>
           <p className="text-base leading-relaxed text-slate-700 dark:text-slate-200">

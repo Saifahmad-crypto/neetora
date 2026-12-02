@@ -211,7 +211,7 @@ export function NtaMockRunner({
                 if (slow.length === 0) return null
                 return (
                   <p className="mt-1 text-[11px] font-medium text-amber-700 dark:text-amber-300">
-                    ⏱ Overtime Questions (&gt;60s):{' '}
+                    Overtime Questions (&gt;60s):{' '}
                     {slow
                       .slice(0, 5)
                       .map((s) => `Q${s.idx + 1} (${s.sec}s)`)

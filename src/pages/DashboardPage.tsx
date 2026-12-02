@@ -610,7 +610,7 @@ export function DashboardPage() {
                         : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
                   }`}
                 >
-                  {day.active ? '✓' : day.frozen ? '❄' : day.label}
+                  {day.active ? '✓' : day.frozen ? 'F' : day.label}
                 </span>
               </div>
             ))}
@@ -663,9 +663,9 @@ export function DashboardPage() {
                   id="kpi-section-title"
                   className="text-xl tracking-tight"
                 >
-                  <span className="font-bold">Every</span>{' '}
+                  <span className="font-bold">Your</span>{' '}
                   <span className="font-light text-[#4b5563] dark:text-slate-300">
-                    study metric
+                    progress
                   </span>
                 </h2>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#6b7280] dark:text-slate-400">
@@ -677,17 +677,16 @@ export function DashboardPage() {
                 {kpiCards.map((card) => (
                   <article
                     key={card.id}
-                    style={{ background: card.gradient }}
-                    className="relative flex min-h-[158px] flex-col justify-between overflow-hidden rounded-[20px] p-4.5 text-[#111111] shadow-[0_12px_28px_-16px_rgba(17,19,21,0.18)]"
+                    className="relative flex min-h-[148px] flex-col justify-between rounded-[20px] border border-slate-200/80 bg-white/95 p-4.5 text-[#111111] shadow-[0_8px_24px_-16px_rgba(17,19,21,0.12)] transition-all hover:border-teal-500/40 dark:border-slate-800 dark:bg-[#0d152a] dark:text-white"
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <h3 className="text-[13px] font-medium text-[#18181b]">
+                      <h3 className="text-[13px] font-semibold text-slate-700 dark:text-slate-200">
                         {card.title}
                       </h3>
                       <Link
                         to={card.to}
                         aria-label={`Open ${card.title}`}
-                        className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/65 text-[#111111] transition-colors hover:bg-white"
+                        className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-[#111111] transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                       >
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </Link>
@@ -695,14 +694,14 @@ export function DashboardPage() {
 
                     <div className="mt-4">
                       <div className="flex items-center gap-2">
-                        <span className="font-kpi-display text-[30px] leading-none font-bold text-[#111111]">
+                        <span className="font-kpi-display text-[30px] leading-none font-bold text-[#111111] dark:text-white">
                           {card.value}
                         </span>
-                        <span className="rounded-full bg-[#16dc4e] px-2 py-0.5 text-[10px] font-bold text-[#052e16]">
+                        <span className="rounded-full bg-teal-500/15 px-2 py-0.5 text-[10px] font-bold text-teal-700 dark:text-teal-300">
                           {card.badge}
                         </span>
                       </div>
-                      <p className="mt-2 truncate text-[11px] text-[#18181b]/75">
+                      <p className="mt-2 truncate text-[11px] text-slate-600 dark:text-slate-400">
                         {card.caption}
                       </p>
                     </div>

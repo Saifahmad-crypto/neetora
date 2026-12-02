@@ -133,7 +133,7 @@ export function AiTutorPage() {
           user_id: 'guest',
           role: 'user',
           subject,
-          content: currentImage ? `📷 ${currentImage.name}\n${queryText}` : queryText,
+          content: currentImage ? `[Image: ${currentImage.name}]\n${queryText}` : queryText,
           created_at: now,
         },
         {
@@ -152,7 +152,7 @@ export function AiTutorPage() {
 
     const tempAiId = `streaming-${Date.now()}`
     const promptForHistory = currentImage
-      ? `📷 [Image: ${currentImage.name}] ${text || 'Solve this NEET question from the image.'}`
+      ? `[Image: ${currentImage.name}] ${text || 'Solve this NEET question from the image.'}`
       : text
 
     try {

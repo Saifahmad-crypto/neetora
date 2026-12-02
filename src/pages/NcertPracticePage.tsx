@@ -756,7 +756,7 @@ export function NcertPracticePage() {
             onChange={(e) => handleReset(undefined, undefined, e.target.value)}
             className="max-w-[230px] rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-200"
           >
-            <option value="All">All Chapters (Directory)</option>
+            <option value="All">All Chapters</option>
             {chapters.map((ch) => (
               <option key={ch.name} value={ch.name} disabled={!ch.hasData}>
                 {ch.hasData ? `${ch.name} (${ch.count})` : `${ch.name} (Coming soon)`}
@@ -839,7 +839,7 @@ export function NcertPracticePage() {
                     .map((q, idx) => ({ q, idx, sec: questionTimes[q.id] ?? 0 }))
                     .filter((item) => item.sec > 60)
                   if (slow.length === 0) return ''
-                  return ` · ⏱ ${slow.length} Slow (>60s): ${slow
+                  return ` · ${slow.length} Slow (>60s): ${slow
                     .slice(0, 4)
                     .map((s) => `Q${s.idx + 1}(${s.sec}s)`)
                     .join(', ')}`
@@ -957,13 +957,13 @@ export function NcertPracticePage() {
                       <div className="flex items-center gap-1.5">
                         {prog && prog.attempted >= ch.count && (chAcc ?? 0) >= 80 ? (
                           <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-[10px] font-bold text-amber-700 dark:text-amber-300">
-                            Mastered ⭐
+                            Mastered
                           </span>
                         ) : prog &&
                           Date.now() - Date.parse(prog.lastPracticedAt) >=
                             7 * 86400000 ? (
                           <span className="rounded-full bg-rose-500/15 px-2 py-0.5 text-[10px] font-bold text-rose-700 dark:text-rose-300">
-                            Revise Due ⏳
+                            Revise Due
                           </span>
                         ) : null}
                         <span

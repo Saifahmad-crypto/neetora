@@ -1,1 +1,62 @@
-[]
+[
+  {
+    "id": "bio-cc-1",
+    "year": 2023,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "During which substage of Prophase I does crossing over between non-sister chromatids of homologous chromosomes occur?",
+    "options": ["Leptotene", "Zygotene", "Pachytene", "Diplotene"],
+    "correctIndex": 2,
+    "ncertExplanation": "Crossing over is the exchange of genetic material between two homologous chromosomes mediated by the enzyme recombinase during the pachytene stage of prophase I.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Meiosis I)"
+  },
+  {
+    "id": "bio-cc-2",
+    "year": 2022,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "In which phase of the cell cycle does DNA replication take place?",
+    "options": ["G1 phase", "S phase", "G2 phase", "M phase"],
+    "correctIndex": 1,
+    "ncertExplanation": "S or synthesis phase marks the period during which DNA synthesis or replication takes place; the amount of DNA per cell doubles from 2C to 4C, while chromosome number remains unchanged.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Phases of Cell Cycle)"
+  },
+  {
+    "id": "bio-cc-3",
+    "year": 2021,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "Dissolution of the synaptonemal complex and appearance of X-shaped chiasmata are characteristic of:",
+    "options": ["Zygotene", "Pachytene", "Diplotene", "Diakinesis"],
+    "correctIndex": 2,
+    "ncertExplanation": "The beginning of diplotene is recognised by the dissolution of the synaptonemal complex and the tendency of the recombined homologous chromosomes to separate except at the sites of crossovers (chiasmata).",
+    "ncertRef": "Class 11 Biology · Ch 10 (Meiosis I)"
+  },
+  {
+    "id": "bio-cc-4",
+    "year": 2024,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "Spindle fibres attach to which structure of chromosomes during metaphase?",
+    "options": ["Telomere", "Kinetochore", "Satellite", "Chromatid arm"],
+    "correctIndex": 1,
+    "ncertExplanation": "Small disc-shaped structures at the surface of the centromeres called kinetochores serve as the sites of attachment of spindle fibres to the chromosomes.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Metaphase)"
+  },
+  {
+    "id": "bio-cc-5",
+    "year": 2020,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "Cells in the quiescent stage (G0) of the cell cycle:",
+    "options": [
+      "Are metabolically inactive and dead",
+      "Remain metabolically active but do not proliferate unless called on",
+      "Continuously divide without DNA replication",
+      "Undergo meiosis directly"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Cells that do not divide further exit G1 phase to enter an inactive stage called quiescent stage (G0); they remain metabolically active but no longer proliferate unless called on to do so.",
+    "ncertRef": "Class 11 Biology · Ch 10 (Cell Cycle)"
+  }
+]

@@ -1,1 +1,77 @@
-[]
+[
+  {
+    "id": "bio-mbi-1",
+    "year": 2024,
+    "chapter": "Molecular Basis of Inheritance",
+    "class": "12",
+    "question": "In eukaryotes, RNA Polymerase III is responsible for transcribing:",
+    "options": [
+      "rRNAs (28S, 18S, 5.8S)",
+      "hnRNA (precursor of mRNA)",
+      "tRNA, 5srRNA, and snRNAs",
+      "Mitochondrial mRNA only"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "RNA Pol I transcribes rRNAs (28S, 18S, and 5.8S), RNA Pol II transcribes hnRNA, and RNA Pol III is responsible for transcription of tRNA, 5srRNA, and snRNAs.",
+    "ncertRef": "Class 12 Biology · Ch 6 (Transcription)"
+  },
+  {
+    "id": "bio-mbi-2",
+    "year": 2023,
+    "chapter": "Molecular Basis of Inheritance",
+    "class": "12",
+    "question": "In the lac operon, which gene codes for permease that increases permeability of the cell to β-galactosides?",
+    "options": ["lac z", "lac y", "lac a", "lac i"],
+    "correctIndex": 1,
+    "ncertExplanation": "In the lac operon, the z gene codes for β-galactosidase, the y gene codes for permease, and the a gene encodes a transacetylase.",
+    "ncertRef": "Class 12 Biology · Ch 6 (The Lac Operon)"
+  },
+  {
+    "id": "bio-mbi-3",
+    "year": 2022,
+    "chapter": "Molecular Basis of Inheritance",
+    "class": "12",
+    "question": "Which experiment provided unequivocal proof that DNA is the genetic material using bacteriophage T2 and radioactive ³²P and ³⁵S?",
+    "options": [
+      "Griffith’s transformation experiment",
+      "Meselson and Stahl experiment",
+      "Hershey and Chase experiment",
+      "Taylor’s Vicia faba experiment"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Alfred Hershey and Martha Chase (1952) worked with bacteriophages labelled with ³²P (DNA) and ³⁵S (protein) and proved that DNA is the genetic material.",
+    "ncertRef": "Class 12 Biology · Ch 6 (The Search for Genetic Material)"
+  },
+  {
+    "id": "bio-mbi-4",
+    "year": 2021,
+    "chapter": "Molecular Basis of Inheritance",
+    "class": "12",
+    "question": "During capping of hnRNA in eukaryotes, which unusual nucleotide is added to the 5'-end?",
+    "options": [
+      "Adenylate residues",
+      "Methyl guanosine triphosphate",
+      "Cytidine monophosphate",
+      "Uridine triphosphate"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In capping, an unusual nucleotide (methyl guanosine triphosphate) is added to the 5'-end of hnRNA; in tailing, adenylate residues (200–300) are added at the 3'-end.",
+    "ncertRef": "Class 12 Biology · Ch 6 (Transcription)"
+  },
+  {
+    "id": "bio-mbi-5",
+    "year": 2025,
+    "chapter": "Molecular Basis of Inheritance",
+    "class": "12",
+    "question": "What is the role of the UTRs (untranslated regions) present on mRNA?",
+    "options": [
+      "They code for signal peptides",
+      "They are required for efficient translation process",
+      "They act as introns removed during splicing",
+      "They terminate DNA replication"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "An mRNA has some additional sequences that are not translated (UTRs), present at both 5'-end (before start codon) and 3'-end (after stop codon), required for efficient translation.",
+    "ncertRef": "Class 12 Biology · Ch 6 (Translation)"
+  }
+]

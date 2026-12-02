@@ -1,1 +1,67 @@
-[]
+[
+  {
+    "id": "bio-bt-1",
+    "year": 2023,
+    "chapter": "Biotechnology: Principles & Processes",
+    "class": "12",
+    "question": "In the pBR322 cloning vector, the two selectable markers confer resistance to:",
+    "options": [
+      "Kanamycin and Streptomycin",
+      "Ampicillin and Tetracycline",
+      "Chloramphenicol and Penicillin",
+      "Neomycin and Rifampicin"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "pBR322 carries two antibiotic resistance genes—ampicillin (ampᴿ) and tetracycline (tetᴿ)—which serve as selectable markers.",
+    "ncertRef": "Class 12 Biology · Ch 11 (Cloning Vectors)"
+  },
+  {
+    "id": "bio-bt-2",
+    "year": 2022,
+    "chapter": "Biotechnology: Principles & Processes",
+    "class": "12",
+    "question": "In gel electrophoresis, DNA fragments separate according to their size and are visualised after staining with ethidium bromide under:",
+    "options": ["Infrared light", "UV radiation", "X-rays", "Green visible light"],
+    "correctIndex": 1,
+    "ncertExplanation": "The separated DNA fragments can be visualised only after staining the DNA with ethidium bromide followed by exposure to UV radiation, appearing as bright orange bands.",
+    "ncertRef": "Class 12 Biology · Ch 11 (Separation and Isolation of DNA Fragments)"
+  },
+  {
+    "id": "bio-bt-3",
+    "year": 2024,
+    "chapter": "Biotechnology: Principles & Processes",
+    "class": "12",
+    "question": "Which thermostable DNA polymerase is used in PCR (Polymerase Chain Reaction)?",
+    "options": [
+      "EcoRI",
+      "Taq polymerase from Thermus aquaticus",
+      "DNA ligase from E. coli",
+      "Reverse transcriptase"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Taq polymerase is isolated from the bacterium Thermus aquaticus and remains active during the high-temperature denaturation step of PCR.",
+    "ncertRef": "Class 12 Biology · Ch 11 (Amplification of Gene of Interest using PCR)"
+  },
+  {
+    "id": "bio-bt-4",
+    "year": 2021,
+    "chapter": "Biotechnology: Principles & Processes",
+    "class": "12",
+    "question": "Which palindromic recognition sequence is cut by the restriction endonuclease EcoRI?",
+    "options": ["5'-GGATCC-3'", "5'-GAATTC-3'", "5'-AAGCTT-3'", "5'-CCCGGG-3'"],
+    "correctIndex": 1,
+    "ncertExplanation": "EcoRI recognises the palindromic sequence 5'-GAATTC-3' and cuts between G and A on both strands to produce sticky ends.",
+    "ncertRef": "Class 12 Biology · Ch 11 (Restriction Enzymes)"
+  },
+  {
+    "id": "bio-bt-5",
+    "year": 2020,
+    "chapter": "Biotechnology: Principles & Processes",
+    "class": "12",
+    "question": "During isolation of DNA from plant or bacterial cells, which reagent is added to precipitate purified DNA out of solution?",
+    "options": ["Chilled ethanol", "Warm chloroform", "Aqueous NaOH", "Phenol"],
+    "correctIndex": 0,
+    "ncertExplanation": "Purified DNA ultimately precipitates out after the addition of chilled ethanol, seen as a collection of fine threads in the suspension (spooling).",
+    "ncertRef": "Class 12 Biology · Ch 11 (Isolation of the Genetic Material)"
+  }
+]

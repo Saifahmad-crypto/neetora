@@ -1,1 +1,67 @@
-[]
+[
+  {
+    "id": "bio-hr-1",
+    "year": 2020,
+    "chapter": "Human Reproduction",
+    "class": "12",
+    "question": "The hormone that reaches peak levels in the middle of the menstrual cycle to trigger ovulation is:",
+    "options": ["Progesterone", "FSH", "LH", "Oxytocin"],
+    "correctIndex": 2,
+    "ncertExplanation": "Rapid secretion of LH leading to its maximum level during the mid-cycle (called LH surge) induces rupture of the Graafian follicle and thereby the release of ovum (ovulation).",
+    "ncertRef": "Class 12 Biology · Ch 3 (Menstrual Cycle)"
+  },
+  {
+    "id": "bio-hr-2",
+    "year": 2023,
+    "chapter": "Human Reproduction",
+    "class": "12",
+    "question": "Which cells in the human testis secrete testosterone (androgens)?",
+    "options": ["Sertoli cells", "Leydig cells", "Spermatogonia", "Primary spermatocytes"],
+    "correctIndex": 1,
+    "ncertExplanation": "The interstitial spaces outside the seminiferous tubules contain small blood vessels and interstitial cells or Leydig cells, which synthesise and secrete testicular hormones called androgens.",
+    "ncertRef": "Class 12 Biology · Ch 3 (Male Reproductive System)"
+  },
+  {
+    "id": "bio-hr-3",
+    "year": 2022,
+    "chapter": "Human Reproduction",
+    "class": "12",
+    "question": "In humans, fertilisation normally takes place in which region of the female reproductive tract?",
+    "options": [
+      "Cervical canal",
+      "Ampullary region of the fallopian tube",
+      "Uterine fundus",
+      "Infundibulum"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Fertilisation can only occur if the ovum and sperms are transported simultaneously to the ampullary region of the fallopian tube.",
+    "ncertRef": "Class 12 Biology · Ch 3 (Fertilisation and Implantation)"
+  },
+  {
+    "id": "bio-hr-4",
+    "year": 2024,
+    "chapter": "Human Reproduction",
+    "class": "12",
+    "question": "Which extra-embryonic hormone is produced ONLY during pregnancy in humans?",
+    "options": ["Progesterone", "Estrogen", "hCG (human chorionic gonadotropin)", "Prolactin"],
+    "correctIndex": 2,
+    "ncertExplanation": "Hormones such as hCG, hPL (human placental lactogen), and relaxin are produced in women only during pregnancy.",
+    "ncertRef": "Class 12 Biology · Ch 3 (Pregnancy and Embryonic Development)"
+  },
+  {
+    "id": "bio-hr-5",
+    "year": 2021,
+    "chapter": "Human Reproduction",
+    "class": "12",
+    "question": "The acrosome of a human sperm is filled with enzymes that help in:",
+    "options": [
+      "Motility of the tail",
+      "Energy production via mitochondria",
+      "Dissolving the egg membranes for fertilisation",
+      "Maintaining haploid chromosome number"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "The sperm head contains an elongated haploid nucleus, the anterior portion of which is covered by a cap-like structure, acrosome, filled with enzymes that help fertilisation of the ovum.",
+    "ncertRef": "Class 12 Biology · Ch 3 (Gametogenesis)"
+  }
+]

@@ -1,1 +1,67 @@
-[]
+[
+  {
+    "id": "bio-piv-1",
+    "year": 2023,
+    "chapter": "Principles of Inheritance & Variation",
+    "class": "12",
+    "question": "A cross between an F1 hybrid and its homozygous recessive parent is called:",
+    "options": ["Monohybrid cross", "Dihybrid cross", "Test cross", "Reciprocal cross"],
+    "correctIndex": 2,
+    "ncertExplanation": "In a test cross, an organism showing a dominant phenotype is crossed with the recessive parent instead of self-crossing to determine its genotype.",
+    "ncertRef": "Class 12 Biology · Ch 5 (Test Cross)"
+  },
+  {
+    "id": "bio-piv-2",
+    "year": 2022,
+    "chapter": "Principles of Inheritance & Variation",
+    "class": "12",
+    "question": "In snapdragon (Antirrhinum sp.), a cross between true-breeding red (RR) and white (rr) flowers produces pink (Rr) F1 plants. The F2 phenotypic ratio is:",
+    "options": ["3 : 1", "1 : 2 : 1", "9 : 3 : 3 : 1", "2 : 1"],
+    "correctIndex": 1,
+    "ncertExplanation": "Incomplete dominance in Snapdragon gives an F2 phenotypic ratio of 1 Red (RR) : 2 Pink (Rr) : 1 White (rr), matching the genotypic ratio 1:2:1.",
+    "ncertRef": "Class 12 Biology · Ch 5 (Incomplete Dominance)"
+  },
+  {
+    "id": "bio-piv-3",
+    "year": 2021,
+    "chapter": "Principles of Inheritance & Variation",
+    "class": "12",
+    "question": "Which genetic disorder is caused by the presence of an additional copy of chromosome number 21 (trisomy of 21)?",
+    "options": ["Turner’s syndrome", "Klinefelter’s syndrome", "Down’s syndrome", "Phenylketonuria"],
+    "correctIndex": 2,
+    "ncertExplanation": "The cause of Down’s syndrome is the presence of an additional copy of chromosome number 21 (trisomy of 21), first described by Langdon Down (1866).",
+    "ncertRef": "Class 12 Biology · Ch 5 (Chromosomal Disorders)"
+  },
+  {
+    "id": "bio-piv-4",
+    "year": 2024,
+    "chapter": "Principles of Inheritance & Variation",
+    "class": "12",
+    "question": "In Morgan’s dihybrid crosses on Drosophila, loosely linked genes showed:",
+    "options": [
+      "Very low recombination",
+      "Higher recombination percentage",
+      "100% parental combinations",
+      "Complete lethality"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "T.H. Morgan found that when genes were tightly linked they showed very low recombination, whereas loosely linked genes showed higher recombination.",
+    "ncertRef": "Class 12 Biology · Ch 5 (Linkage and Recombination)"
+  },
+  {
+    "id": "bio-piv-5",
+    "year": 2019,
+    "chapter": "Principles of Inheritance & Variation",
+    "class": "12",
+    "question": "In human ABO blood groups, how many genotypes and phenotypes are possible?",
+    "options": [
+      "4 genotypes, 4 phenotypes",
+      "6 genotypes, 4 phenotypes",
+      "4 genotypes, 6 phenotypes",
+      "6 genotypes, 6 phenotypes"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Because there are three alleles (IA, IB, i), there are 6 different combinations (genotypes) producing 4 different phenotypes (A, B, AB, O).",
+    "ncertRef": "Class 12 Biology · Ch 5 (Co-dominance & Multiple Alleles)"
+  }
+]

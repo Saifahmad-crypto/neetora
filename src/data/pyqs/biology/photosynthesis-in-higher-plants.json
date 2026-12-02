@@ -1,1 +1,62 @@
-[]
+[
+  {
+    "id": "bio-ph-1",
+    "year": 2021,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "In C4 plants, the primary CO2 acceptor in mesophyll cells is:",
+    "options": ["RuBP (5-carbon)", "PEP (3-carbon)", "OAA (4-carbon)", "3-PGA (3-carbon)"],
+    "correctIndex": 1,
+    "ncertExplanation": "In C4 plants, the primary CO2 acceptor is a 3-carbon molecule phosphoenol pyruvate (PEP) present in mesophyll cells, and the enzyme responsible for this fixation is PEPcase.",
+    "ncertRef": "Class 11 Biology · Ch 13 (The C4 Pathway)"
+  },
+  {
+    "id": "bio-ph-2",
+    "year": 2023,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "The reaction centre in Photosystem I (PS I) has an absorption peak at:",
+    "options": ["680 nm", "700 nm", "650 nm", "450 nm"],
+    "correctIndex": 1,
+    "ncertExplanation": "In PS I, the reaction centre chlorophyll a has an absorption peak at 700 nm, hence is called P700, while in PS II it has absorption maxima at 680 nm (P680).",
+    "ncertRef": "Class 11 Biology · Ch 13 (Light Reaction)"
+  },
+  {
+    "id": "bio-ph-3",
+    "year": 2022,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "How many ATP and NADPH molecules are required to fix one molecule of CO2 in the Calvin cycle (C3 pathway)?",
+    "options": ["2 ATP and 2 NADPH", "3 ATP and 2 NADPH", "1 ATP and 2 NADPH", "18 ATP and 12 NADPH"],
+    "correctIndex": 1,
+    "ncertExplanation": "For every CO2 molecule entering the Calvin cycle, 3 molecules of ATP and 2 of NADPH are required (so 18 ATP and 12 NADPH for one glucose).",
+    "ncertRef": "Class 11 Biology · Ch 13 (The Calvin Cycle)"
+  },
+  {
+    "id": "bio-ph-4",
+    "year": 2024,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "Which mineral ions are essential for the splitting of water (photolysis) during photosynthesis?",
+    "options": ["Mg²⁺ and Fe²⁺", "Mn²⁺ and Cl⁻", "Zn²⁺ and Cu²⁺", "K⁺ and Ca²⁺"],
+    "correctIndex": 1,
+    "ncertExplanation": "Water splitting complex is associated with PS II and requires manganese (Mn²⁺) and chloride (Cl⁻) ions to release O2, protons, and electrons.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Splitting of Water)"
+  },
+  {
+    "id": "bio-ph-5",
+    "year": 2020,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "Photorespiration is absent or negligible in C4 plants because:",
+    "options": [
+      "They lack RuBisCO completely",
+      "They have a mechanism that increases CO2 concentration at the RuBisCO site in bundle sheath cells",
+      "Their stomata remain closed during night",
+      "They do not perform the Calvin cycle"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "C4 plants have Kranz anatomy; C4 acid from mesophyll breaks down in bundle sheath cells to release CO2, increasing intracellular CO2 concentration so RuBisCO acts predominantly as a carboxylase.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Photorespiration)"
+  }
+]

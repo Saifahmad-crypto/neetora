@@ -1,0 +1,157 @@
+[
+  {
+    "id": "bio-op-1",
+    "year": 2023,
+    "chapter": "Organisms and Populations",
+    "class": "12",
+    "question": "In the Verhulst-Pearl logistic growth equation dN/dt = rN[(K − N)/K], what does 'K' represent?",
+    "options": [
+      "Intrinsic rate of natural increase",
+      "Carrying capacity",
+      "Population density at time t",
+      "Biotic potential"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In the logistic growth equation dN/dt = rN[(K − N)/K], N = population density at time t, r = intrinsic rate of natural increase, and K = carrying capacity.",
+    "ncertRef": "Class 12 Biology · Ch 11 (Population Growth)"
+  },
+  {
+    "id": "bio-op-2",
+    "year": 2022,
+    "chapter": "Organisms and Populations",
+    "class": "12",
+    "question": "Which of the following population interactions are represented by (+, −) where one species is benefited and the other is harmed?",
+    "options": [
+      "Mutualism and Commensalism",
+      "Predation and Parasitism",
+      "Competition and Amensalism",
+      "Commensalism and Amensalism"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In both predation and parasitism, only one species benefits (+), and the interaction is detrimental to the other species (−).",
+    "ncertRef": "Class 12 Biology · Ch 11 (Population Interactions)"
+  },
+  {
+    "id": "bio-op-3",
+    "year": 2021,
+    "chapter": "Organisms and Populations",
+    "class": "12",
+    "question": "Amensalism can be represented as:",
+    "options": [
+      "Species A (+); Species B (+)",
+      "Species A (−); Species B (−)",
+      "Species A (+); Species B (0)",
+      "Species A (−); Species B (0)"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "In amensalism, one species is harmed (−) whereas the other is unaffected (0).",
+    "ncertRef": "Class 12 Biology · Ch 11 (Population Interactions)"
+  },
+  {
+    "id": "bio-op-4",
+    "year": 2020,
+    "chapter": "Organisms and Populations",
+    "class": "12",
+    "question": "Which of the following is an example of mutualism?",
+    "options": [
+      "Orchid growing as an epiphyte on a mango branch",
+      "Barnacles growing on the back of a whale",
+      "Mycorrhizae (fungi and roots of higher plants) and fig tree–wasp relationship",
+      "Cuscuta growing on hedge plants"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Lichens, mycorrhizae, and the fig tree–pollinator wasp relationship are classic examples of mutualism (+, +), whereas orchid on mango and barnacles on whale are commensalism (+, 0), and Cuscuta is a parasite (+, −).",
+    "ncertRef": "Class 12 Biology · Ch 11 (Population Interactions – Mutualism)"
+  },
+  {
+    "id": "bio-op-5",
+    "year": 2024,
+    "chapter": "Organisms and Populations",
+    "class": "12",
+    "question": "Gause's 'Competitive Exclusion Principle' states that:",
+    "options": [
+      "Two closely related species competing for the same limiting resources can coexist indefinitely",
+      "Two closely related species competing for the same resources cannot co-exist indefinitely and the competitively inferior one will be eliminated eventually",
+      "Competition occurs only when resources are unlimited",
+      "Herbivores are more adversely affected by competition than carnivores"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Gause's 'Competitive Exclusion Principle' states that two closely related species competing for the same resources cannot co-exist indefinitely and the competitively inferior one will be eliminated eventually (true if resources are limiting).",
+    "ncertRef": "Class 12 Biology · Ch 11 (Population Interactions – Competition)"
+  },
+  {
+    "id": "bio-op-6",
+    "year": 2019,
+    "chapter": "Organisms and Populations",
+    "class": "12",
+    "question": "Which of the following pairs contributes to an INCREASE in population density in a given habitat?",
+    "options": [
+      "Mortality and Emigration",
+      "Natality and Immigration",
+      "Mortality and Immigration",
+      "Natality and Emigration"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Natality (births) and immigration contribute an increase in population density, while mortality (deaths) and emigration contribute to a decrease.",
+    "ncertRef": "Class 12 Biology · Ch 11 (Population Growth)"
+  },
+  {
+    "id": "bio-op-7",
+    "year": 2021,
+    "chapter": "Organisms and Populations",
+    "class": "12",
+    "question": "The Mediterranean orchid Ophrys employs which mechanism to get pollination done by a species of bee?",
+    "options": [
+      "Brood parasitism",
+      "Sexual deceit",
+      "Camouflage",
+      "Chemical mimicry only"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The Mediterranean orchid Ophrys employs 'sexual deceit' to get pollination done by a species of bee; one petal of its flower bears an uncanny resemblance to the female of the bee in size, colour and markings.",
+    "ncertRef": "Class 12 Biology · Ch 11 (Population Interactions – Mutualism)"
+  },
+  {
+    "id": "bio-op-8",
+    "year": 2023,
+    "chapter": "Organisms and Populations",
+    "class": "12",
+    "question": "If a population has an age pyramid with a broad base of pre-reproductive individuals, narrower reproductive age group, and very narrow post-reproductive group, the population is:",
+    "options": ["Declining", "Stable", "Expanding (growing)", "Extinct"],
+    "correctIndex": 2,
+    "ncertExplanation": "A triangular-shaped age pyramid with a broad base of pre-reproductive individuals reflects a growing/expanding population.",
+    "ncertRef": "Class 12 Biology · Ch 11 (Population Attributes)"
+  },
+  {
+    "id": "bio-op-9",
+    "year": 2022,
+    "chapter": "Organisms and Populations",
+    "class": "12",
+    "question": "MacArthur showed that five closely related species of warblers living on the same tree were able to avoid competition and co-exist due to:",
+    "options": [
+      "Competitive release",
+      "Resource partitioning (behavioural differences in foraging activities)",
+      "Brood parasitism",
+      "Amensalism"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "MacArthur showed that five closely related species of warblers living on the same tree were able to avoid competition and co-exist due to behavioural differences in their foraging activities (resource partitioning).",
+    "ncertRef": "Class 12 Biology · Ch 11 (Population Interactions – Competition)"
+  },
+  {
+    "id": "bio-op-10",
+    "year": 2024,
+    "chapter": "Organisms and Populations",
+    "class": "12",
+    "question": "Which interaction is exemplified by the cuckoo (koel) laying its eggs in the nest of its host (crow) and letting the host incubate them?",
+    "options": [
+      "Mutualism",
+      "Commensalism",
+      "Brood parasitism",
+      "Amensalism"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Brood parasitism in birds is a fascinating example of parasitism in which the parasitic bird (cuckoo/koel) lays its eggs in the nest of its host (crow) and lets the host incubate them.",
+    "ncertRef": "Class 12 Biology · Ch 11 (Population Interactions – Parasitism)"
+  }
+]

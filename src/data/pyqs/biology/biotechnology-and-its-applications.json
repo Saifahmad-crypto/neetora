@@ -1,0 +1,157 @@
+[
+  {
+    "id": "bio-bta-1",
+    "year": 2023,
+    "chapter": "Biotechnology and its Applications",
+    "class": "12",
+    "question": "In RNA interference (RNAi), the silencing of a specific mRNA is achieved using a complementary:",
+    "options": [
+      "ssDNA molecule",
+      "dsRNA molecule",
+      "dsDNA molecule",
+      "rRNA molecule"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "RNAi involves silencing of a specific mRNA due to a complementary dsRNA molecule that binds to and prevents translation of the mRNA (silencing).",
+    "ncertRef": "Class 12 Biology · Ch 10 (Pest Resistant Plants)"
+  },
+  {
+    "id": "bio-bta-2",
+    "year": 2022,
+    "chapter": "Biotechnology and its Applications",
+    "class": "12",
+    "question": "Which of the following Bacillus thuringiensis cry genes control cotton bollworms?",
+    "options": [
+      "cryIAc and cryIIAb",
+      "cryIAb only",
+      "cryIIAc only",
+      "cryIAa and cryIAb"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "The proteins encoded by the genes cryIAc and cryIIAb control the cotton bollworms, while that of cryIAb controls corn borer.",
+    "ncertRef": "Class 12 Biology · Ch 10 (Bt Cotton)"
+  },
+  {
+    "id": "bio-bta-3",
+    "year": 2021,
+    "chapter": "Biotechnology and its Applications",
+    "class": "12",
+    "question": "The first clinical gene therapy was given in 1990 to a 4-year-old girl with deficiency of which enzyme?",
+    "options": [
+      "Alpha-1-antitrypsin",
+      "Adenosine deaminase (ADA)",
+      "Phenylalanine hydroxylase",
+      "Glucose-6-phosphatase"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The first clinical gene therapy was given in 1990 to a 4-year-old girl with adenosine deaminase (ADA) deficiency, an enzyme crucial for the immune system to function.",
+    "ncertRef": "Class 12 Biology · Ch 10 (Gene Therapy)"
+  },
+  {
+    "id": "bio-bta-4",
+    "year": 2020,
+    "chapter": "Biotechnology and its Applications",
+    "class": "12",
+    "question": "Why does the Bt toxin protein NOT kill the bacterium Bacillus thuringiensis itself?",
+    "options": [
+      "The bacterium lacks receptors for the toxin",
+      "The Bt toxin protein exists as inactive protoxins in the bacterium and is converted into an active form only in the alkaline pH of insect gut",
+      "The toxin is immediately excreted by the bacterium",
+      "The bacterium has an acidic cytoplasm that destroys the toxin"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The Bt toxin protein exists as inactive protoxins, but once an insect ingests the inactive toxin, it is converted into an active form of toxin due to the alkaline pH of the gut which solubilises the crystals.",
+    "ncertRef": "Class 12 Biology · Ch 10 (Biotechnological Applications in Agriculture)"
+  },
+  {
+    "id": "bio-bta-5",
+    "year": 2024,
+    "chapter": "Biotechnology and its Applications",
+    "class": "12",
+    "question": "In genetically engineered human insulin produced by Eli Lilly in 1983:",
+    "options": [
+      "Chains A, B and C were produced together in one E. coli strain",
+      "Two DNA sequences corresponding to A and B chains were prepared separately in E. coli and then combined by creating disulfide bonds",
+      "Pro-insulin was directly injected into patients",
+      "Insulin was extracted from pig pancreas and modified"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In 1983, Eli Lilly prepared two DNA sequences corresponding to A and B chains of human insulin and introduced them in plasmids of E. coli to produce insulin chains, which were extracted and combined by creating disulfide bonds to form human insulin.",
+    "ncertRef": "Class 12 Biology · Ch 10 (Genetically Engineered Insulin)"
+  },
+  {
+    "id": "bio-bta-6",
+    "year": 2019,
+    "chapter": "Biotechnology and its Applications",
+    "class": "12",
+    "question": "Which nematode infects the roots of tobacco plants and causes a great reduction in yield, controlled by RNAi strategy?",
+    "options": [
+      "Ascaris lumbricoides",
+      "Meloidogyne incognita",
+      "Wuchereria bancrofti",
+      "Caenorhabditis elegans"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "A nematode Meloidogyne incognita infects the roots of tobacco plants and causes a great reduction in yield; a novel strategy based on RNA interference (RNAi) was adopted to prevent this infestation.",
+    "ncertRef": "Class 12 Biology · Ch 10 (Pest Resistant Plants)"
+  },
+  {
+    "id": "bio-bta-7",
+    "year": 2021,
+    "chapter": "Biotechnology and its Applications",
+    "class": "12",
+    "question": "Which human protein produced through transgenic technology is used to treat emphysema?",
+    "options": [
+      "Alpha-lactalbumin",
+      "Alpha-1-antitrypsin",
+      "Interferon-alpha",
+      "Tissue plasminogen activator"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Transgenic animals that produce useful biological products can be created by introducing the portion of DNA coding for a particular product, such as human protein (alpha-1-antitrypsin) used to treat emphysema.",
+    "ncertRef": "Class 12 Biology · Ch 10 (Transgenic Animals)"
+  },
+  {
+    "id": "bio-bta-8",
+    "year": 2023,
+    "chapter": "Biotechnology and its Applications",
+    "class": "12",
+    "question": "Golden Rice is a genetically modified crop enriched with:",
+    "options": [
+      "Vitamin C",
+      "Vitamin A (beta-carotene)",
+      "Iron",
+      "Lysine"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Genetic modification has enhanced nutritional value of food, e.g., Golden Rice, i.e., Vitamin 'A' enriched rice.",
+    "ncertRef": "Class 12 Biology · Ch 10 (Biotechnological Applications in Agriculture)"
+  },
+  {
+    "id": "bio-bta-9",
+    "year": 2022,
+    "chapter": "Biotechnology and its Applications",
+    "class": "12",
+    "question": "Which molecular diagnostic technique is based on the principle of antigen-antibody interaction?",
+    "options": [
+      "PCR",
+      "ELISA",
+      "Autoradiography",
+      "Southern blotting"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "ELISA (Enzyme Linked Immuno-sorbent Assay) is based on the principle of antigen-antibody interaction.",
+    "ncertRef": "Class 12 Biology · Ch 10 (Molecular Diagnosis)"
+  },
+  {
+    "id": "bio-bta-10",
+    "year": 2024,
+    "chapter": "Biotechnology and its Applications",
+    "class": "12",
+    "question": "What is the term for the use of bio-resources by multinational companies and other organisations without proper authorisation from the countries and people concerned without compensatory payment?",
+    "options": ["Bio-ethics", "Biopiracy", "Biopatent", "Bioremediation"],
+    "correctIndex": 1,
+    "ncertExplanation": "Biopiracy is the term used to refer to the use of bio-resources by multinational companies and other organisations without proper authorisation from the countries and people concerned without compensatory payment.",
+    "ncertRef": "Class 12 Biology · Ch 10 (Ethical Issues)"
+  }
+]

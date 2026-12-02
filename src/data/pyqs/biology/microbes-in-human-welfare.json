@@ -1,0 +1,157 @@
+[
+  {
+    "id": "bio-mhw-1",
+    "year": 2023,
+    "chapter": "Microbes in Human Welfare",
+    "class": "12",
+    "question": "Which of the following microbes is used for commercial production of citric acid?",
+    "options": [
+      "Acetobacter aceti",
+      "Aspergillus niger",
+      "Clostridium butylicum",
+      "Lactobacillus"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Aspergillus niger (a fungus) produces citric acid, Acetobacter aceti produces acetic acid, Clostridium butylicum produces butyric acid, and Lactobacillus produces lactic acid.",
+    "ncertRef": "Class 12 Biology · Ch 8 (Microbes in Industrial Products)"
+  },
+  {
+    "id": "bio-mhw-2",
+    "year": 2022,
+    "chapter": "Microbes in Human Welfare",
+    "class": "12",
+    "question": "Cyclosporin A, used as an immunosuppressive agent in organ-transplant patients, is produced by the fungus:",
+    "options": [
+      "Monascus purpureus",
+      "Trichoderma polysporum",
+      "Penicillium notatum",
+      "Saccharomyces cerevisiae"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Cyclosporin A, that is used as an immunosuppressive agent in organ-transplant patients, is produced by the fungus Trichoderma polysporum.",
+    "ncertRef": "Class 12 Biology · Ch 8 (Bioactive Molecules)"
+  },
+  {
+    "id": "bio-mhw-3",
+    "year": 2021,
+    "chapter": "Microbes in Human Welfare",
+    "class": "12",
+    "question": "Statins, used as blood-cholesterol lowering agents, are produced by the yeast:",
+    "options": [
+      "Saccharomyces cerevisiae",
+      "Monascus purpureus",
+      "Aspergillus niger",
+      "Propionibacterium shermanii"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Statins produced by the yeast Monascus purpureus have been commercialised as blood-cholesterol lowering agents by competitively inhibiting the enzyme responsible for synthesis of cholesterol.",
+    "ncertRef": "Class 12 Biology · Ch 8 (Bioactive Molecules)"
+  },
+  {
+    "id": "bio-mhw-4",
+    "year": 2020,
+    "chapter": "Microbes in Human Welfare",
+    "class": "12",
+    "question": "Which of the following is pumped into Anaerobic Sludge Digester for further sewage treatment?",
+    "options": [
+      "Primary sludge",
+      "Floating debris",
+      "Effluents of primary treatment",
+      "Activated sludge"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "A major part of the activated sludge is pumped into large tanks called anaerobic sludge digesters, where anaerobic bacteria digest the bacteria and fungi in the sludge.",
+    "ncertRef": "Class 12 Biology · Ch 8 (Microbes in Sewage Treatment)"
+  },
+  {
+    "id": "bio-mhw-5",
+    "year": 2024,
+    "chapter": "Microbes in Human Welfare",
+    "class": "12",
+    "question": "Streptokinase, used as a 'clot buster' for removing clots from the blood vessels of patients who have undergone myocardial infarction, is produced by:",
+    "options": [
+      "Streptococcus",
+      "Staphylococcus",
+      "Trichoderma",
+      "Bacillus"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Streptokinase produced by the bacterium Streptococcus and modified by genetic engineering is used as a 'clot buster' for removing clots from the blood vessels of patients who have undergone myocardial infarction.",
+    "ncertRef": "Class 12 Biology · Ch 8 (Bioactive Molecules)"
+  },
+  {
+    "id": "bio-mhw-6",
+    "year": 2019,
+    "chapter": "Microbes in Human Welfare",
+    "class": "12",
+    "question": "Which of the following statements about methanogens is NOT correct?",
+    "options": [
+      "They can be used to produce biogas",
+      "They are found in the rumen of cattle and their excreta",
+      "They grow aerobically and break down cellulose-rich food",
+      "They produce methane gas along with CO2 and H2"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Methanogens (like Methanobacterium) are bacteria that grow anaerobically on cellulosic material and produce large amount of methane along with CO2 and H2.",
+    "ncertRef": "Class 12 Biology · Ch 8 (Microbes in Production of Biogas)"
+  },
+  {
+    "id": "bio-mhw-7",
+    "year": 2021,
+    "chapter": "Microbes in Human Welfare",
+    "class": "12",
+    "question": "Large holes in 'Swiss cheese' are due to production of a large amount of CO2 by a bacterium named:",
+    "options": [
+      "Lactobacillus acidophilus",
+      "Propionibacterium shermanii",
+      "Acetobacter aceti",
+      "Clostridium butylicum"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The large holes in 'Swiss cheese' are due to production of a large amount of CO2 by a bacterium named Propionibacterium shermanii.",
+    "ncertRef": "Class 12 Biology · Ch 8 (Microbes in Household Products)"
+  },
+  {
+    "id": "bio-mhw-8",
+    "year": 2023,
+    "chapter": "Microbes in Human Welfare",
+    "class": "12",
+    "question": "Baculoviruses (especially genus Nucleopolyhedrovirus) are excellent candidates for species-specific, narrow spectrum insecticidal applications because:",
+    "options": [
+      "They are broad-spectrum insecticides that kill all insects",
+      "They have no negative impacts on plants, mammals, birds, fish or even non-target insects",
+      "They fix atmospheric nitrogen in root nodules",
+      "They produce antibiotics against fungal pathogens"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Baculoviruses are pathogens that attack insects and other arthropods; those in the genus Nucleopolyhedrovirus are excellent for species-specific, narrow spectrum insecticidal applications with no negative impacts on plants, mammals, birds, fish or non-target insects.",
+    "ncertRef": "Class 12 Biology · Ch 8 (Microbes as Biocontrol Agents)"
+  },
+  {
+    "id": "bio-mhw-9",
+    "year": 2022,
+    "chapter": "Microbes in Human Welfare",
+    "class": "12",
+    "question": "BOD (Biochemical Oxygen Demand) of waste water is a measure of:",
+    "options": [
+      "Total inorganic salts present in water",
+      "Amount of organic matter present in water",
+      "Dissolved nitrogen content in water",
+      "pH of the sewage effluent"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The BOD test measures the rate of uptake of oxygen by micro-organisms in a sample of water and thus, indirectly, BOD is a measure of the organic matter present in the water.",
+    "ncertRef": "Class 12 Biology · Ch 8 (Microbes in Sewage Treatment)"
+  },
+  {
+    "id": "bio-mhw-10",
+    "year": 2024,
+    "chapter": "Microbes in Human Welfare",
+    "class": "12",
+    "question": "Which free-living fungus is very common in root ecosystems and is an effective biocontrol agent of several plant pathogens?",
+    "options": ["Glomus", "Trichoderma", "Rhizobium", "Azospirillum"],
+    "correctIndex": 1,
+    "ncertExplanation": "Trichoderma species are free-living fungi that are very common in the root ecosystems and are effective biocontrol agents of several plant pathogens.",
+    "ncertRef": "Class 12 Biology · Ch 8 (Microbes as Biocontrol Agents)"
+  }
+]

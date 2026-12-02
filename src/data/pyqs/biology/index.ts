@@ -1,21 +1,26 @@
 import anatomyFloweringPlants from './anatomy-of-flowering-plants.json'
 import animalKingdom from './animal-kingdom.json'
+import biodiversity from './biodiversity-and-conservation.json'
 import biologicalClassification from './biological-classification.json'
 import biomolecules from './biomolecules.json'
+import biotechApplications from './biotechnology-and-its-applications.json'
 import biotech from './biotechnology-principles-and-processes.json'
 import bodyFluids from './body-fluids-and-circulation.json'
 import breathingGases from './breathing-and-exchange-of-gases.json'
 import cellCycle from './cell-cycle-and-cell-division.json'
 import cellUnitOfLife from './cell-the-unit-of-life.json'
 import chemicalCoordination from './chemical-coordination-and-integration.json'
+import ecosystem from './ecosystem.json'
 import evolution from './evolution.json'
 import excretoryProducts from './excretory-products-and-their-elimination.json'
 import humanHealthDisease from './human-health-and-disease.json'
 import humanRepro from './human-reproduction.json'
 import locomotionMovement from './locomotion-and-movement.json'
+import microbesWelfare from './microbes-in-human-welfare.json'
 import molecularInheritance from './molecular-basis-of-inheritance.json'
 import morphologyFloweringPlants from './morphology-of-flowering-plants.json'
 import neuralControl from './neural-control-and-coordination.json'
+import organismsPopulations from './organisms-and-populations.json'
 import photosynthesis from './photosynthesis-in-higher-plants.json'
 import plantGrowth from './plant-growth-and-development.json'
 import plantKingdom from './plant-kingdom.json'
@@ -203,9 +208,39 @@ export const BIOLOGY_CHAPTER_CATALOG: BiologyChapterEntry[] = [
     items: humanHealthDisease as BiologyPyqJson[],
   },
   {
+    slug: 'microbes-in-human-welfare',
+    chapter: 'Microbes in Human Welfare',
+    class: '12',
+    items: microbesWelfare as BiologyPyqJson[],
+  },
+  {
     slug: 'biotechnology-principles-and-processes',
     chapter: 'Biotechnology: Principles & Processes',
     class: '12',
     items: biotech as BiologyPyqJson[],
+  },
+  {
+    slug: 'biotechnology-and-its-applications',
+    chapter: 'Biotechnology and its Applications',
+    class: '12',
+    items: biotechApplications as BiologyPyqJson[],
+  },
+  {
+    slug: 'organisms-and-populations',
+    chapter: 'Organisms and Populations',
+    class: '12',
+    items: organismsPopulations as BiologyPyqJson[],
+  },
+  {
+    slug: 'ecosystem',
+    chapter: 'Ecosystem',
+    class: '12',
+    items: ecosystem as BiologyPyqJson[],
+  },
+  {
+    slug: 'biodiversity-and-conservation',
+    chapter: 'Biodiversity and Conservation',
+    class: '12',
+    items: biodiversity as BiologyPyqJson[],
   },
 ]

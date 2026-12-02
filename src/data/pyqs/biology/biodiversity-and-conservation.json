@@ -1,0 +1,147 @@
+[
+  {
+    "id": "bio-bc-1",
+    "year": 2023,
+    "chapter": "Biodiversity and Conservation",
+    "class": "12",
+    "question": "Among the 'Evil Quartet' of biodiversity losses, which one is the most important cause driving animals and plants to extinction?",
+    "options": [
+      "Over-exploitation",
+      "Habitat loss and fragmentation",
+      "Alien species invasions",
+      "Co-extinctions"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Habitat loss and fragmentation is the most important cause driving animals and plants to extinction.",
+    "ncertRef": "Class 12 Biology · Ch 13 (Causes of Biodiversity Losses)"
+  },
+  {
+    "id": "bio-bc-2",
+    "year": 2022,
+    "chapter": "Biodiversity and Conservation",
+    "class": "12",
+    "question": "Which of the following is an example of ex-situ conservation?",
+    "options": [
+      "National Parks",
+      "Biosphere Reserves",
+      "Sacred Groves",
+      "Cryopreservation and Seed Banks"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Cryopreservation of gametes of threatened species, seed banks, zoological parks, and botanical gardens are ex-situ conservation methods, whereas national parks, biosphere reserves, and sacred groves are in-situ conservation.",
+    "ncertRef": "Class 12 Biology · Ch 13 (Biodiversity Conservation)"
+  },
+  {
+    "id": "bio-bc-3",
+    "year": 2021,
+    "chapter": "Biodiversity and Conservation",
+    "class": "12",
+    "question": "In Alexander von Humboldt's Species-Area relationship (log S = log C + Z log A), for frugivorous birds and mammals in the tropical forests of different continents, the slope (Z) is found to be:",
+    "options": ["0.1 to 0.2", "0.6", "1.15", "2.5"],
+    "correctIndex": 2,
+    "ncertExplanation": "For frugivorous birds and mammals in the tropical forests of different continents, the slope (Z) is found to be 1.15 (much steeper than the 0.1–0.2 range for smaller areas).",
+    "ncertRef": "Class 12 Biology · Ch 13 (Patterns of Biodiversity)"
+  },
+  {
+    "id": "bio-bc-4",
+    "year": 2020,
+    "chapter": "Biodiversity and Conservation",
+    "class": "12",
+    "question": "According to Robert May's conservative and scientifically sound estimate, the global species diversity is about:",
+    "options": ["1.5 million", "7 million", "20 million", "50 million"],
+    "correctIndex": 1,
+    "ncertExplanation": "A more conservative and scientifically sound estimate made by Robert May places the global species diversity at about 7 million.",
+    "ncertRef": "Class 12 Biology · Ch 13 (How Many Species are There on Earth?)"
+  },
+  {
+    "id": "bio-bc-5",
+    "year": 2024,
+    "chapter": "Biodiversity and Conservation",
+    "class": "12",
+    "question": "The 'Rivet Popper Hypothesis' used to explain the importance of species richness in an ecosystem was proposed by:",
+    "options": [
+      "Edward Wilson",
+      "Paul Ehrlich",
+      "David Tilman",
+      "Alexander von Humboldt"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The 'rivet popper hypothesis' was used by Stanford ecologist Paul Ehrlich to explain how loss of key species (rivets on the wings of an airplane) can threaten ecosystem stability.",
+    "ncertRef": "Class 12 Biology · Ch 13 (Importance of Species Diversity)"
+  },
+  {
+    "id": "bio-bc-6",
+    "year": 2019,
+    "chapter": "Biodiversity and Conservation",
+    "class": "12",
+    "question": "Which of the following is NOT an invasive alien species in India?",
+    "options": [
+      "Parthenium (carrot grass)",
+      "Lantana",
+      "Eichhornia (water hyacinth)",
+      "Rauwolfia vomitoria"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Parthenium, Lantana and Eichhornia (water hyacinth) are invasive weed species in India, whereas Rauwolfia vomitoria is a medicinal plant growing in different Himalayan ranges.",
+    "ncertRef": "Class 12 Biology · Ch 13 (Causes of Biodiversity Losses)"
+  },
+  {
+    "id": "bio-bc-7",
+    "year": 2021,
+    "chapter": "Biodiversity and Conservation",
+    "class": "12",
+    "question": "Which of the following regions in India are recognised as biodiversity hotspots?",
+    "options": [
+      "Western Ghats and Sri Lanka, Indo-Burma, and Himalaya",
+      "Thar Desert and Sundarbans only",
+      "Deccan Plateau and Gangetic Plains",
+      "Eastern Ghats and Aravalli Hills"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Three biodiversity hotspots—Western Ghats and Sri Lanka, Indo-Burma and Himalaya—cover India's exceptionally high biodiversity regions.",
+    "ncertRef": "Class 12 Biology · Ch 13 (Biodiversity Conservation)"
+  },
+  {
+    "id": "bio-bc-8",
+    "year": 2023,
+    "chapter": "Biodiversity and Conservation",
+    "class": "12",
+    "question": "Which of the following is an example of co-extinction?",
+    "options": [
+      "Extinction of Steller's sea cow due to over-exploitation",
+      "Extinction of cichlid fish in Lake Victoria after Nile perch introduction",
+      "Obligatory plant–pollinator mutualism where extinction of one invariably leads to extinction of the other",
+      "Destruction of Amazonian rainforests for soya bean cultivation"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "When a species becomes extinct, the plant and animal species associated with it in an obligatory way also become extinct (e.g., coevolved plant–pollinator mutualism).",
+    "ncertRef": "Class 12 Biology · Ch 13 (Causes of Biodiversity Losses)"
+  },
+  {
+    "id": "bio-bc-9",
+    "year": 2022,
+    "chapter": "Biodiversity and Conservation",
+    "class": "12",
+    "question": "The historic Convention on Biological Diversity ('The Earth Summit') was held in 1992 in:",
+    "options": [
+      "Johannesburg, South Africa",
+      "Rio de Janeiro, Brazil",
+      "Kyoto, Japan",
+      "Montreal, Canada"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The historic Convention on Biological Diversity ('The Earth Summit') held in Rio de Janeiro in 1992 called upon all nations to take appropriate measures for conservation of biodiversity and sustainable utilisation of its benefits.",
+    "ncertRef": "Class 12 Biology · Ch 13 (Biodiversity Conservation)"
+  },
+  {
+    "id": "bio-bc-10",
+    "year": 2024,
+    "chapter": "Biodiversity and Conservation",
+    "class": "12",
+    "question": "Among all animal groups on Earth, which taxonomic group has the highest number of known species (making up more than 70% of all recorded animals)?",
+    "options": ["Molluscs", "Crustaceans", "Insects", "Fishes"],
+    "correctIndex": 2,
+    "ncertExplanation": "Among animals, insects are the most species-rich taxonomic group, making up more than 70 per cent of the total (out of every 10 animals on this planet, 7 are insects).",
+    "ncertRef": "Class 12 Biology · Ch 13 (Biodiversity on Earth)"
+  }
+]

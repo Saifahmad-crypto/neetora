@@ -80,13 +80,13 @@ export const ROUTE_SEO_LIST: RouteSeoMeta[] = [
   },
   {
     path: '/about',
-    title: 'About NEETORA | Free NEET UG Preparation Platform',
+    title: 'About Saif & NEETORA | Free NCERT-Focused NEET Practice',
     description:
-      'Learn about NEETORA—our mission to provide fast, mobile-first, 100% free NCERT-grounded NEET UG prep.',
+      "Hi, I'm Saif, an ex-NEET aspirant and engineering student from Bihar. I built NEETORA to give NEET aspirants free, NCERT-focused practice—no subscriptions, no login.",
     canonical: 'https://neetora.vercel.app/about',
     heading: 'About NEETORA',
     summary:
-      'NEETORA is a mobile-first, NCERT-grounded NEET UG preparation platform built to run fast even on low mobile data.',
+      "Hi, I'm Saif, an ex-NEET aspirant and now an engineering student from Bihar. I built NEETORA to give NEET aspirants free, NCERT-focused practice, no subscriptions, no login.",
   },
   {
     path: '/privacy',
@@ -149,7 +149,7 @@ export function PrerenderPage({ meta }: { meta: RouteSeoMeta }) {
             {meta.summary}
           </p>
 
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             <a
               href="/ncert-practice"
               className="inline-flex items-center rounded-full bg-violet-600 px-6 py-3 text-sm font-bold text-white"
@@ -162,6 +162,14 @@ export function PrerenderPage({ meta }: { meta: RouteSeoMeta }) {
             >
               Take a Mock Test
             </a>
+            {meta.path === '/about' && (
+              <a
+                href="/contact"
+                className="text-sm font-semibold text-teal-400 underline"
+              >
+                Found a mistake? Tell us
+              </a>
+            )}
           </div>
         </section>
 

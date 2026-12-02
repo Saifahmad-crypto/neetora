@@ -10,7 +10,8 @@ import {
 } from 'lucide-react'
 import { AppShell } from '../components/layout/AppShell'
 import { useAuth } from '../context/AuthContext'
-import { NCERT_QUESTION_BANK } from '../data/ncertQuestions'
+import { NCERT_QUESTION_BANK, type NcertMcq } from '../data/ncertQuestions'
+import { BIOLOGY_CHAPTER_CATALOG } from '../data/pyqs/biology'
 import {
   checkInDailyStreak,
   getBookmarkedIds,
@@ -47,34 +48,64 @@ export function NcertPracticePage() {
     return () => window.clearInterval(timer)
   }, [submitted])
 
+  const biologyQuestions = useMemo<NcertMcq[]>(
+    () =>
+      BIOLOGY_CHAPTER_CATALOG.flatMap((entry) =>
+        entry.items.map((item) => ({
+          id: item.id,
+          subject: 'Biology' as const,
+          classLevel: item.class,
+          chapter: item.chapter,
+          year: item.year,
+          ncertRef: item.ncertRef,
+          question: item.question,
+          options: item.options,
+          correctIndex: item.correctIndex,
+          explanation: item.ncertExplanation,
+        })),
+      ),
+    [],
+  )
+
   const chapters = useMemo(() => {
+    if (selectedSubject === 'Biology') {
+      return BIOLOGY_CHAPTER_CATALOG.filter(
+        (c) => selectedClass === 'All' || c.class === selectedClass,
+      ).map((c) => ({
+        name: c.chapter,
+        hasData: c.items.length > 0,
+      }))
+    }
     const list = NCERT_QUESTION_BANK.filter(
       (q) =>
         q.subject === selectedSubject &&
         (selectedClass === 'All' || q.classLevel === selectedClass),
     ).map((q) => q.chapter)
-    return ['All', ...Array.from(new Set(list))]
+    return Array.from(new Set(list)).map((name) => ({ name, hasData: true }))
   }, [selectedSubject, selectedClass])
 
-  const questions = useMemo(
-    () =>
-      NCERT_QUESTION_BANK.filter(
-        (q) =>
-          q.subject === selectedSubject &&
-          (selectedClass === 'All' || q.classLevel === selectedClass) &&
-          (selectedChapter === 'All' || q.chapter === selectedChapter) &&
-          (selectedYear === 'All' || String(q.year) === selectedYear) &&
-          (!bookmarkedOnly || bookmarks.includes(q.id)),
-      ),
-    [
-      selectedSubject,
-      selectedClass,
-      selectedChapter,
-      selectedYear,
-      bookmarkedOnly,
-      bookmarks,
-    ],
-  )
+  const questions = useMemo(() => {
+    const pool =
+      selectedSubject === 'Biology'
+        ? biologyQuestions
+        : NCERT_QUESTION_BANK.filter((q) => q.subject === selectedSubject)
+
+    return pool.filter(
+      (q) =>
+        (selectedClass === 'All' || q.classLevel === selectedClass) &&
+        (selectedChapter === 'All' || q.chapter === selectedChapter) &&
+        (selectedYear === 'All' || String(q.year) === selectedYear) &&
+        (!bookmarkedOnly || bookmarks.includes(q.id)),
+    )
+  }, [
+    biologyQuestions,
+    selectedSubject,
+    selectedClass,
+    selectedChapter,
+    selectedYear,
+    bookmarkedOnly,
+    bookmarks,
+  ])
 
   const handleToggleBookmark = (id: string) => {
     setBookmarks(toggleBookmarkId(id))
@@ -223,9 +254,10 @@ export function NcertPracticePage() {
             onChange={(e) => handleReset(undefined, undefined, e.target.value)}
             className="rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-200"
           >
+            <option value="All">All Available Chapters</option>
             {chapters.map((ch) => (
-              <option key={ch} value={ch}>
-                {ch === 'All' ? 'All Chapters' : ch}
+              <option key={ch.name} value={ch.name} disabled={!ch.hasData}>
+                {ch.hasData ? ch.name : `${ch.name} (Coming soon)`}
               </option>
             ))}
           </select>
@@ -307,10 +339,29 @@ export function NcertPracticePage() {
       )}
 
       {questions.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-10 text-center dark:border-slate-800 dark:bg-[#0d152a]">
+        <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-8 text-center dark:border-slate-800 dark:bg-[#0d152a]">
           <p className="text-sm font-semibold">
-            No PYQs match the selected filters
+            {selectedSubject === 'Biology' && biologyQuestions.length === 0
+              ? 'Biology chapter PYQs are coming soon'
+              : 'No PYQs match the selected filters'}
           </p>
+          {selectedSubject === 'Biology' && (
+            <div className="mx-auto mt-4 grid max-w-2xl grid-cols-1 gap-2 text-left sm:grid-cols-2">
+              {BIOLOGY_CHAPTER_CATALOG.map((ch) => (
+                <div
+                  key={ch.slug}
+                  className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs dark:border-slate-700 dark:bg-[#131d38]"
+                >
+                  <span className="font-medium">
+                    Class {ch.class} · {ch.chapter}
+                  </span>
+                  <span className="rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-amber-700 dark:text-amber-300">
+                    {ch.items.length > 0 ? `${ch.items.length} Qs` : 'Coming soon'}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
           <button
             type="button"
             onClick={() => {
@@ -319,7 +370,7 @@ export function NcertPracticePage() {
               setSelectedYear('All')
               setBookmarkedOnly(false)
             }}
-            className="mt-3 cursor-pointer rounded-full bg-violet-600 px-4 py-2 text-xs font-semibold text-white"
+            className="mt-4 cursor-pointer rounded-full bg-violet-600 px-4 py-2 text-xs font-semibold text-white"
           >
             Reset Filters
           </button>

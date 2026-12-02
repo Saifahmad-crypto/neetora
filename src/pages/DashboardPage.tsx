@@ -33,7 +33,8 @@ export function DashboardPage({
 }) {
   const { user, profile, signOut } = useAuth()
   const navigate = useNavigate()
-  const activeProfile = previewMode ? PREVIEW_PROFILE : profile
+  const isGuest = previewMode && !user
+  const activeProfile = isGuest ? PREVIEW_PROFILE : profile
 
   const [activeSection, setActiveSection] =
     useState<DashboardSectionId>('overview')
@@ -70,6 +71,7 @@ export function DashboardPage({
           onSelectSection={setActiveSection}
           onSignOut={handleSignOut}
           signingOut={signingOut}
+          isGuest={isGuest}
           mobileOpen={mobileMenuOpen}
           onCloseMobile={() => setMobileMenuOpen(false)}
         />
@@ -77,7 +79,8 @@ export function DashboardPage({
         <div className="flex min-w-0 flex-1 flex-col px-4 py-5 sm:px-6 lg:pr-8 lg:pl-4">
           <Topbar
             profile={activeProfile}
-            userEmail={previewMode ? 'preview@neetora.in' : user?.email}
+            userEmail={isGuest ? 'preview@neetora.in' : user?.email}
+            isGuest={isGuest}
             searchQuery={searchQuery}
             onSearchChange={setSearchQuery}
             onOpenMobileMenu={() => setMobileMenuOpen(true)}

@@ -26,6 +26,7 @@ interface SidebarProps {
   onSelectSection: (section: DashboardSectionId) => void
   onSignOut: () => void
   signingOut: boolean
+  isGuest?: boolean
   mobileOpen: boolean
   onCloseMobile: () => void
 }
@@ -48,6 +49,7 @@ export function Sidebar({
   onSelectSection,
   onSignOut,
   signingOut,
+  isGuest = false,
   mobileOpen,
   onCloseMobile,
 }: SidebarProps) {
@@ -158,17 +160,30 @@ export function Sidebar({
               <span>Settings</span>
             </Link>
           </li>
-          <li>
-            <button
-              type="button"
-              disabled={signingOut}
-              onClick={onSignOut}
-              className="flex w-full cursor-pointer items-center gap-3 rounded-full px-4 py-2 text-sm font-medium text-[#52525b] transition-colors hover:bg-black/[0.04] hover:text-[#111111] disabled:opacity-50"
-            >
-              <LogOut className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-              <span>{signingOut ? 'Logging out...' : 'Log out'}</span>
-            </button>
-          </li>
+          {isGuest ? (
+            <li>
+              <Link
+                to="/login"
+                onClick={onCloseMobile}
+                className="flex w-full items-center gap-3 rounded-full px-4 py-2 text-sm font-medium text-[#52525b] transition-colors hover:bg-black/[0.04] hover:text-[#111111]"
+              >
+                <LogOut className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                <span>Log in</span>
+              </Link>
+            </li>
+          ) : (
+            <li>
+              <button
+                type="button"
+                disabled={signingOut}
+                onClick={onSignOut}
+                className="flex w-full cursor-pointer items-center gap-3 rounded-full px-4 py-2 text-sm font-medium text-[#52525b] transition-colors hover:bg-black/[0.04] hover:text-[#111111] disabled:opacity-50"
+              >
+                <LogOut className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                <span>{signingOut ? 'Logging out...' : 'Log out'}</span>
+              </button>
+            </li>
+          )}
           <li>
             <Link
               to="/"

@@ -7,7 +7,6 @@ import {
 import { AuthProvider } from './context/AuthContext'
 import { DashboardPage } from './pages/DashboardPage'
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage'
-import { LandingPage } from './pages/LandingPage'
 import { LoginPage } from './pages/LoginPage'
 import { OnboardingPage } from './pages/OnboardingPage'
 import { ResetPasswordPage } from './pages/ResetPasswordPage'
@@ -19,7 +18,7 @@ export function App() {
       <BrowserRouter>
         <AuthProvider>
           <Routes>
-            <Route path="/" element={<LandingPage />} />
+            <Route path="/" element={<DashboardPage previewMode />} />
             <Route
               path="/login"
               element={
@@ -68,7 +67,7 @@ export function App() {
                 </ProtectedRoute>
               }
             />
-            <Route path="/preview" element={<DashboardPage previewMode />} />
+            <Route path="/preview" element={<Navigate to="/" replace />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </AuthProvider>

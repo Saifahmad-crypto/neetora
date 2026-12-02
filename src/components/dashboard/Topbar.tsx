@@ -1,9 +1,11 @@
 import { Menu, Search } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
 import type { StudentProfile } from '../../types/database'
 
 interface TopbarProps {
   profile: StudentProfile | null
   userEmail?: string
+  isGuest?: boolean
   searchQuery: string
   onSearchChange: (value: string) => void
   onOpenMobileMenu: () => void
@@ -21,10 +23,12 @@ function getInitials(name?: string, email?: string): string {
 export function Topbar({
   profile,
   userEmail,
+  isGuest = false,
   searchQuery,
   onSearchChange,
   onOpenMobileMenu,
 }: TopbarProps) {
+  const navigate = useNavigate()
   const displayName = profile?.full_name ?? 'NEET Student'
   const subtitle = profile
     ? `NEET ${profile.neet_attempt_year} · ${profile.preparation_mode}`
@@ -63,21 +67,40 @@ export function Topbar({
         </label>
       </div>
 
-      {/* Right User Identity */}
-      <div className="flex items-center gap-3">
-        <div className="hidden text-right sm:block">
-          <p className="text-[13px] font-semibold text-[#111111]">
-            {displayName}
-          </p>
-          <p className="text-[11px] capitalize text-[#6b7280]">{subtitle}</p>
+      {/* Right User Identity or Auth CTAs */}
+      {isGuest ? (
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => navigate('/login')}
+            className="cursor-pointer rounded-full bg-white/85 px-4 py-2 text-xs font-semibold text-[#111111] shadow-xs transition-colors hover:bg-white"
+          >
+            Log in
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate('/signup')}
+            className="cursor-pointer rounded-full bg-[#111111] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#27272a]"
+          >
+            Sign up
+          </button>
         </div>
-        <div
-          aria-hidden="true"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#e8908c] text-xs font-bold text-[#111111] shadow-xs"
-        >
-          {initials}
+      ) : (
+        <div className="flex items-center gap-3">
+          <div className="hidden text-right sm:block">
+            <p className="text-[13px] font-semibold text-[#111111]">
+              {displayName}
+            </p>
+            <p className="text-[11px] capitalize text-[#6b7280]">{subtitle}</p>
+          </div>
+          <div
+            aria-hidden="true"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#e8908c] text-xs font-bold text-[#111111] shadow-xs"
+          >
+            {initials}
+          </div>
         </div>
-      </div>
+      )}
     </header>
   )
 }

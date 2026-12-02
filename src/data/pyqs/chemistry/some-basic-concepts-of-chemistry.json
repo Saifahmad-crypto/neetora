@@ -1,0 +1,117 @@
+[
+  {
+    "id": "chem-bcc-1",
+    "year": 2023,
+    "chapter": "Some Basic Concepts of Chemistry",
+    "class": "11",
+    "question": "How many moles of methane (CH₄) are required to produce 22 g of CO₂ after complete combustion? (Molar mass of CO₂ = 44 g/mol)",
+    "options": ["0.25 mol", "0.5 mol", "1.0 mol", "2.0 mol"],
+    "correctIndex": 1,
+    "ncertExplanation": "CH₄ + 2O₂ → CO₂ + 2H₂O. Moles of CO₂ = 22 g / 44 g/mol = 0.5 mol. By stoichiometry, 0.5 mol of CH₄ is required.",
+    "ncertRef": "Class 11 Chemistry · Ch 1 (Stoichiometry)"
+  },
+  {
+    "id": "chem-bcc-2",
+    "year": 2022,
+    "chapter": "Some Basic Concepts of Chemistry",
+    "class": "11",
+    "question": "Which of the following samples contains the maximum number of molecules?",
+    "options": ["1 g of CO₂", "1 g of N₂", "1 g of H₂", "1 g of CH₄"],
+    "correctIndex": 2,
+    "ncertExplanation": "Number of molecules = (mass / molar mass) × N_A. Since H₂ has the smallest molar mass (2 g/mol), 1 g of H₂ corresponds to 0.5 mol, which is the maximum.",
+    "ncertRef": "Class 11 Chemistry · Ch 1 (Mole Concept)"
+  },
+  {
+    "id": "chem-bcc-3",
+    "year": 2021,
+    "chapter": "Some Basic Concepts of Chemistry",
+    "class": "11",
+    "question": "What is the molarity of an aqueous solution containing 4 g of NaOH dissolved in 500 mL of solution? (Molar mass of NaOH = 40 g/mol)",
+    "options": ["0.1 M", "0.2 M", "0.4 M", "0.5 M"],
+    "correctIndex": 1,
+    "ncertExplanation": "Moles of NaOH = 4 / 40 = 0.1 mol. Volume = 0.5 L. Molarity = 0.1 / 0.5 = 0.2 M.",
+    "ncertRef": "Class 11 Chemistry · Ch 1 (Reactions in Solutions)"
+  },
+  {
+    "id": "chem-bcc-4",
+    "year": 2020,
+    "chapter": "Some Basic Concepts of Chemistry",
+    "class": "11",
+    "question": "Which concentration term is independent of temperature?",
+    "options": ["Molarity", "Normality", "Molality", "Formality"],
+    "correctIndex": 2,
+    "ncertExplanation": "Molality is defined as moles of solute per kg of solvent (mass/mass), so it does not depend on volume and is independent of temperature.",
+    "ncertRef": "Class 11 Chemistry · Ch 1 (Reactions in Solutions)"
+  },
+  {
+    "id": "chem-bcc-5",
+    "year": 2024,
+    "chapter": "Some Basic Concepts of Chemistry",
+    "class": "11",
+    "question": "An organic compound contains 40% carbon, 6.67% hydrogen, and 53.33% oxygen by mass. Its empirical formula is:",
+    "options": ["CHO", "CH₂O", "C₂H₄O₂", "CH₃O"],
+    "correctIndex": 1,
+    "ncertExplanation": "Mole ratio C : H : O = (40/12) : (6.67/1) : (53.33/16) = 3.33 : 6.67 : 3.33 = 1 : 2 : 1, giving empirical formula CH₂O.",
+    "ncertRef": "Class 11 Chemistry · Ch 1 (Empirical Formula)"
+  },
+  {
+    "id": "chem-bcc-6",
+    "year": 2019,
+    "chapter": "Some Basic Concepts of Chemistry",
+    "class": "11",
+    "question": "In the reaction 2A + 4B → 3C + 4D, when 5 moles of A react with 6 moles of B, which is the limiting reagent and how many moles of C are formed?",
+    "options": [
+      "A is limiting; 7.5 mol C formed",
+      "B is limiting; 4.5 mol C formed",
+      "B is limiting; 6.0 mol C formed",
+      "A is limiting; 4.5 mol C formed"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "5 mol A requires 10 mol B, but only 6 mol B is available, so B is the limiting reagent. 4 mol B yields 3 mol C, so 6 mol B yields (3/4) × 6 = 4.5 mol C.",
+    "ncertRef": "Class 11 Chemistry · Ch 1 (Limiting Reagent)"
+  },
+  {
+    "id": "chem-bcc-7",
+    "year": 2021,
+    "chapter": "Some Basic Concepts of Chemistry",
+    "class": "11",
+    "question": "The volume occupied by 1 mole of an ideal gas at STP (273.15 K and 1 bar) is approximately:",
+    "options": ["11.2 L", "22.4 L", "22.7 L", "24.0 L"],
+    "correctIndex": 2,
+    "ncertExplanation": "At standard temperature and pressure (273.15 K, 1 bar), 1 mole of an ideal gas occupies 22.7 L.",
+    "ncertRef": "Class 11 Chemistry · Ch 1 (Mole Concept)"
+  },
+  {
+    "id": "chem-bcc-8",
+    "year": 2023,
+    "chapter": "Some Basic Concepts of Chemistry",
+    "class": "11",
+    "question": "What is the mass percentage of carbon in carbon dioxide (CO₂)? (Atomic masses: C = 12 u, O = 16 u)",
+    "options": ["12.0%", "27.27%", "44.0%", "72.73%"],
+    "correctIndex": 1,
+    "ncertExplanation": "Molar mass of CO₂ = 12 + 32 = 44 g/mol. Mass % of C = (12 / 44) × 100 = 27.27%.",
+    "ncertRef": "Class 11 Chemistry · Ch 1 (Percentage Composition)"
+  },
+  {
+    "id": "chem-bcc-9",
+    "year": 2022,
+    "chapter": "Some Basic Concepts of Chemistry",
+    "class": "11",
+    "question": "If 500 mL of a 5 M solution is diluted to 1500 mL, what will be the molarity of the resulting solution?",
+    "options": ["1.50 M", "1.67 M", "2.50 M", "3.00 M"],
+    "correctIndex": 1,
+    "ncertExplanation": "Using M₁V₁ = M₂V₂: 5 × 500 = M₂ × 1500 ⇒ M₂ = 5 / 3 ≈ 1.67 M.",
+    "ncertRef": "Class 11 Chemistry · Ch 1 (Molarity)"
+  },
+  {
+    "id": "chem-bcc-10",
+    "year": 2024,
+    "chapter": "Some Basic Concepts of Chemistry",
+    "class": "11",
+    "question": "The number of significant figures in 0.0500 is:",
+    "options": ["1", "2", "3", "4"],
+    "correctIndex": 2,
+    "ncertExplanation": "Leading zeros before the first non-zero digit are not significant, whereas trailing zeros after a decimal point are significant. Thus 0.0500 has 3 significant figures.",
+    "ncertRef": "Class 11 Chemistry · Ch 1 (Significant Figures)"
+  }
+]

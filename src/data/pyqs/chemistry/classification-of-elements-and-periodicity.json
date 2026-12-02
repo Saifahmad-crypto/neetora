@@ -1,0 +1,137 @@
+[
+  {
+    "id": "chem-cep-1",
+    "year": 2023,
+    "chapter": "Classification of Elements & Periodicity",
+    "class": "11",
+    "question": "Which of the following elements has the most negative electron gain enthalpy?",
+    "options": [
+      "Fluorine (F)",
+      "Chlorine (Cl)",
+      "Oxygen (O)",
+      "Sulphur (S)"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Chlorine has a more negative electron gain enthalpy (−349 kJ/mol) than fluorine (−328 kJ/mol) because adding an electron to the compact 2p subshell of F causes significant inter-electronic repulsion.",
+    "ncertRef": "Class 11 Chemistry · Ch 3 (Electron Gain Enthalpy)"
+  },
+  {
+    "id": "chem-cep-2",
+    "year": 2022,
+    "chapter": "Classification of Elements & Periodicity",
+    "class": "11",
+    "question": "Which of the following oxides is amphoteric in nature?",
+    "options": ["Na₂O", "Cl₂O₇", "Al₂O₃", "N₂O"],
+    "correctIndex": 2,
+    "ncertExplanation": "Al₂O₃ is amphoteric (reacts with both acids and bases), Na₂O is basic, Cl₂O₇ is acidic, and N₂O is neutral.",
+    "ncertRef": "Class 11 Chemistry · Ch 3 (Periodic Trends in Chemical Properties)"
+  },
+  {
+    "id": "chem-cep-3",
+    "year": 2021,
+    "chapter": "Classification of Elements & Periodicity",
+    "class": "11",
+    "question": "Which is the correct increasing order of first ionisation enthalpy (Δ_i H₁) for the second-period elements B, Be, C, N, O?",
+    "options": [
+      "B < Be < C < O < N",
+      "Be < B < C < N < O",
+      "B < C < Be < O < N",
+      "Be < B < C < O < N"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Be (2s²) has higher Δ_i H₁ than B (2s² 2p¹) due to penetrating s-electrons, and N (half-filled 2p³) has higher Δ_i H₁ than O (2p⁴), giving B < Be < C < O < N.",
+    "ncertRef": "Class 11 Chemistry · Ch 3 (Ionisation Enthalpy)"
+  },
+  {
+    "id": "chem-cep-4",
+    "year": 2020,
+    "chapter": "Classification of Elements & Periodicity",
+    "class": "11",
+    "question": "Which of the following isoelectronic ions has the smallest ionic radius?",
+    "options": ["O²⁻", "F⁻", "Na⁺", "Al³⁺"],
+    "correctIndex": 3,
+    "ncertExplanation": "Among isoelectronic species (all having 10 electrons), ionic radius decreases as nuclear charge Z increases. Al³⁺ (Z = 13) has the smallest radius.",
+    "ncertRef": "Class 11 Chemistry · Ch 3 (Ionic Radius)"
+  },
+  {
+    "id": "chem-cep-5",
+    "year": 2024,
+    "chapter": "Classification of Elements & Periodicity",
+    "class": "11",
+    "question": "On the Pauling scale, which element has the highest electronegativity?",
+    "options": ["Oxygen", "Chlorine", "Fluorine", "Nitrogen"],
+    "correctIndex": 2,
+    "ncertExplanation": "Fluorine is the most electronegative element in the periodic table with a Pauling electronegativity value of 4.0.",
+    "ncertRef": "Class 11 Chemistry · Ch 3 (Electronegativity)"
+  },
+  {
+    "id": "chem-cep-6",
+    "year": 2019,
+    "chapter": "Classification of Elements & Periodicity",
+    "class": "11",
+    "question": "Which of the following pairs of elements exhibits a diagonal relationship in the periodic table?",
+    "options": ["Li and Na", "Be and Mg", "Li and Mg", "B and C"],
+    "correctIndex": 2,
+    "ncertExplanation": "Elements of the second period show similarities with diagonally adjacent elements of the third period (e.g., Li and Mg, Be and Al) due to similar charge/radius ratios.",
+    "ncertRef": "Class 11 Chemistry · Ch 3 (Anomalous Properties of Second Period Elements)"
+  },
+  {
+    "id": "chem-cep-7",
+    "year": 2021,
+    "chapter": "Classification of Elements & Periodicity",
+    "class": "11",
+    "question": "An element with atomic number Z = 35 belongs to which period and group of the modern periodic table?",
+    "options": [
+      "Period 3, Group 17",
+      "Period 4, Group 17",
+      "Period 4, Group 16",
+      "Period 5, Group 17"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Z = 35 (Bromine) has configuration [Ar] 3d¹⁰ 4s² 4p⁵, placing it in Period 4 and Group 17 (halogens).",
+    "ncertRef": "Class 11 Chemistry · Ch 3 (Electronic Configurations and the Periodic Table)"
+  },
+  {
+    "id": "chem-cep-8",
+    "year": 2023,
+    "chapter": "Classification of Elements & Periodicity",
+    "class": "11",
+    "question": "Which of the following is a neutral oxide?",
+    "options": ["CO₂", "SO₂", "CO", "CaO"],
+    "correctIndex": 2,
+    "ncertExplanation": "CO, NO, and N₂O are neutral oxides, whereas CO₂ and SO₂ are acidic oxides and CaO is a basic oxide.",
+    "ncertRef": "Class 11 Chemistry · Ch 3 (Periodic Trends in Chemical Properties)"
+  },
+  {
+    "id": "chem-cep-9",
+    "year": 2022,
+    "chapter": "Classification of Elements & Periodicity",
+    "class": "11",
+    "question": "Moving down a group in the periodic table, atomic radius generally ________ and first ionisation enthalpy generally ________.",
+    "options": [
+      "Decreases, increases",
+      "Increases, decreases",
+      "Increases, increases",
+      "Decreases, decreases"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Down a group, addition of new principal shells increases atomic radius, while increased shielding reduces nuclear attraction on valence electrons, decreasing ionisation enthalpy.",
+    "ncertRef": "Class 11 Chemistry · Ch 3 (Trends in Physical Properties)"
+  },
+  {
+    "id": "chem-cep-10",
+    "year": 2024,
+    "chapter": "Classification of Elements & Periodicity",
+    "class": "11",
+    "question": "The general outer electronic configuration of d-block (transition) elements is:",
+    "options": [
+      "ns¹⁻²",
+      "ns² np¹⁻⁶",
+      "(n − 1)d¹⁻¹⁰ ns⁰⁻²",
+      "(n − 2)f¹⁻¹⁴ (n − 1)d⁰⁻¹ ns²"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "d-block elements are characterised by the filling of inner d-orbitals and have the general outer electronic configuration (n − 1)d¹⁻¹⁰ ns⁰⁻².",
+    "ncertRef": "Class 11 Chemistry · Ch 3 (d-Block Elements)"
+  }
+]

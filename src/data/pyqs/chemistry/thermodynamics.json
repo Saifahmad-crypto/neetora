@@ -1,0 +1,137 @@
+[
+  {
+    "id": "chem-td-1",
+    "year": 2023,
+    "chapter": "Thermodynamics",
+    "class": "11",
+    "question": "For a chemical process to be spontaneous at all temperatures, what must be the signs of ΔH and ΔS?",
+    "options": [
+      "ΔH > 0 and ΔS < 0",
+      "ΔH < 0 and ΔS > 0",
+      "ΔH < 0 and ΔS < 0",
+      "ΔH > 0 and ΔS > 0"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Since ΔG = ΔH − TΔS, when ΔH < 0 and ΔS > 0, ΔG is negative at every temperature T > 0, making the process spontaneous at all temperatures.",
+    "ncertRef": "Class 11 Chemistry · Ch 5 (Gibbs Energy Change and Spontaneity)"
+  },
+  {
+    "id": "chem-td-2",
+    "year": 2022,
+    "chapter": "Thermodynamics",
+    "class": "11",
+    "question": "For the reaction N₂(g) + 3H₂(g) ⇌ 2NH₃(g), what is the relation between ΔH and ΔU?",
+    "options": [
+      "ΔH = ΔU + 2RT",
+      "ΔH = ΔU − 2RT",
+      "ΔH = ΔU + RT",
+      "ΔH = ΔU"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Δn_g = 2 − (1 + 3) = −2. Using ΔH = ΔU + Δn_g RT gives ΔH = ΔU − 2RT.",
+    "ncertRef": "Class 11 Chemistry · Ch 5 (Enthalpy)"
+  },
+  {
+    "id": "chem-td-3",
+    "year": 2021,
+    "chapter": "Thermodynamics",
+    "class": "11",
+    "question": "Which of the following is an intensive property?",
+    "options": ["Mass", "Volume", "Enthalpy", "Temperature"],
+    "correctIndex": 3,
+    "ncertExplanation": "Temperature is independent of the quantity or size of matter present in the system, so it is an intensive property.",
+    "ncertRef": "Class 11 Chemistry · Ch 5 (Extensive and Intensive Properties)"
+  },
+  {
+    "id": "chem-td-4",
+    "year": 2020,
+    "chapter": "Thermodynamics",
+    "class": "11",
+    "question": "Standard Gibbs free energy change ΔG° is related to the equilibrium constant K as:",
+    "options": [
+      "ΔG° = RT ln K",
+      "ΔG° = −RT ln K",
+      "ΔG° = −ln K / RT",
+      "ΔG° = RT / ln K"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "At equilibrium, ΔG = 0, leading to ΔG° = −RT ln K = −2.303 RT log K.",
+    "ncertRef": "Class 11 Chemistry · Ch 5 (Gibbs Energy and Equilibrium)"
+  },
+  {
+    "id": "chem-td-5",
+    "year": 2024,
+    "chapter": "Thermodynamics",
+    "class": "11",
+    "question": "Under isothermal reversible expansion of n moles of an ideal gas from volume V₁ to V₂ at temperature T, the work done w (in IUPAC sign convention) is:",
+    "options": [
+      "w = −2.303 nRT log(V₂ / V₁)",
+      "w = +2.303 nRT log(V₂ / V₁)",
+      "w = −P_ext (V₁ − V₂)",
+      "w = 0"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "In NCERT IUPAC convention, work done by the system during reversible isothermal expansion is negative: w = −2.303 nRT log(V₂ / V₁).",
+    "ncertRef": "Class 11 Chemistry · Ch 5 (Applications – Work)"
+  },
+  {
+    "id": "chem-td-6",
+    "year": 2019,
+    "chapter": "Thermodynamics",
+    "class": "11",
+    "question": "Which law of thermodynamics states that the entropy of a pure crystalline substance at absolute zero (0 K) is zero?",
+    "options": ["Zeroth law", "First law", "Second law", "Third law"],
+    "correctIndex": 3,
+    "ncertExplanation": "The Third Law of Thermodynamics states that the entropy of any pure crystalline substance approaches zero as the temperature approaches absolute zero.",
+    "ncertRef": "Class 11 Chemistry · Ch 5 (Spontaneity – Entropy)"
+  },
+  {
+    "id": "chem-td-7",
+    "year": 2021,
+    "chapter": "Thermodynamics",
+    "class": "11",
+    "question": "Hess's law of constant heat summation is a direct consequence of:",
+    "options": [
+      "Zeroth law of thermodynamics",
+      "First law of thermodynamics",
+      "Second law of thermodynamics",
+      "Third law of thermodynamics"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Since enthalpy H is a state function, total enthalpy change is independent of the pathway (a consequence of energy conservation / First Law).",
+    "ncertRef": "Class 11 Chemistry · Ch 5 (Hess's Law)"
+  },
+  {
+    "id": "chem-td-8",
+    "year": 2023,
+    "chapter": "Thermodynamics",
+    "class": "11",
+    "question": "If 500 J of heat is absorbed by a system and 200 J of work is done by the system, the change in internal energy ΔU (using ΔU = q + w) is:",
+    "options": ["+700 J", "+300 J", "−300 J", "−700 J"],
+    "correctIndex": 1,
+    "ncertExplanation": "Heat absorbed q = +500 J; work done by the system w = −200 J. Therefore ΔU = q + w = +500 − 200 = +300 J.",
+    "ncertRef": "Class 11 Chemistry · Ch 5 (First Law of Thermodynamics)"
+  },
+  {
+    "id": "chem-td-9",
+    "year": 2022,
+    "chapter": "Thermodynamics",
+    "class": "11",
+    "question": "For the sublimation of solid camphor, camphor(s) → camphor(g), the entropy change ΔS is:",
+    "options": ["Positive", "Negative", "Zero", "Infinite"],
+    "correctIndex": 0,
+    "ncertExplanation": "Sublimation converts an ordered solid into a disordered gas, so randomness increases and ΔS > 0 (positive).",
+    "ncertRef": "Class 11 Chemistry · Ch 5 (Entropy and Spontaneity)"
+  },
+  {
+    "id": "chem-td-10",
+    "year": 2024,
+    "chapter": "Thermodynamics",
+    "class": "11",
+    "question": "At equilibrium, the value of Gibbs energy change ΔG for a process at constant temperature and pressure is:",
+    "options": ["Positive", "Negative", "Zero", "Maximum"],
+    "correctIndex": 2,
+    "ncertExplanation": "For a system in equilibrium at constant temperature and pressure, ΔG = 0.",
+    "ncertRef": "Class 11 Chemistry · Ch 5 (Gibbs Energy Change)"
+  }
+]

@@ -10,9 +10,10 @@ import {
 } from 'lucide-react'
 import { AppShell } from '../components/layout/AppShell'
 import { useAuth } from '../context/AuthContext'
-import { NCERT_QUESTION_BANK, type NcertMcq } from '../data/ncertQuestions'
+import { type NcertMcq } from '../data/ncertQuestions'
 import { NEET_SYLLABUS } from '../data/neetSyllabus'
 import { BIOLOGY_CHAPTER_CATALOG } from '../data/pyqs/biology'
+import { CHEMISTRY_CHAPTER_CATALOG } from '../data/pyqs/chemistry'
 import { PHYSICS_CHAPTER_CATALOG } from '../data/pyqs/physics'
 import {
   checkInDailyStreak,
@@ -88,13 +89,32 @@ export function NcertPracticePage() {
     [],
   )
 
+  const chemistryQuestions = useMemo<NcertMcq[]>(
+    () =>
+      CHEMISTRY_CHAPTER_CATALOG.flatMap((entry) =>
+        entry.items.map((item) => ({
+          id: item.id,
+          subject: 'Chemistry' as const,
+          classLevel: item.class,
+          chapter: item.chapter,
+          year: item.year,
+          ncertRef: item.ncertRef,
+          question: item.question,
+          options: item.options,
+          correctIndex: item.correctIndex,
+          explanation: item.ncertExplanation,
+        })),
+      ),
+    [],
+  )
+
   const chapters = useMemo(() => {
     const pool =
       selectedSubject === 'Biology'
         ? biologyQuestions
         : selectedSubject === 'Physics'
           ? physicsQuestions
-          : NCERT_QUESTION_BANK.filter((q) => q.subject === selectedSubject)
+          : chemistryQuestions
 
     const chaptersWithData = new Set(pool.map((q) => q.chapter))
 
@@ -107,7 +127,7 @@ export function NcertPracticePage() {
       classLevel: item.classLevel,
       hasData: chaptersWithData.has(item.chapter),
     }))
-  }, [biologyQuestions, physicsQuestions, selectedSubject, selectedClass])
+  }, [biologyQuestions, physicsQuestions, chemistryQuestions, selectedSubject, selectedClass])
 
   const questions = useMemo(() => {
     const pool =
@@ -115,7 +135,7 @@ export function NcertPracticePage() {
         ? biologyQuestions
         : selectedSubject === 'Physics'
           ? physicsQuestions
-          : NCERT_QUESTION_BANK.filter((q) => q.subject === selectedSubject)
+          : chemistryQuestions
 
     return pool.filter(
       (q) =>
@@ -127,6 +147,7 @@ export function NcertPracticePage() {
   }, [
     biologyQuestions,
     physicsQuestions,
+    chemistryQuestions,
     selectedSubject,
     selectedClass,
     selectedChapter,

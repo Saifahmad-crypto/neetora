@@ -1,0 +1,147 @@
+[
+  {
+    "id": "chem-as-1",
+    "year": 2023,
+    "chapter": "Atomic Structure",
+    "class": "11",
+    "question": "How many radial nodes and angular nodes are present in a 3p orbital?",
+    "options": [
+      "1 radial, 1 angular",
+      "2 radial, 1 angular",
+      "1 radial, 2 angular",
+      "0 radial, 1 angular"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "For a 3p orbital, n = 3 and l = 1. Radial nodes = n − l − 1 = 3 − 1 − 1 = 1; angular nodes = l = 1.",
+    "ncertRef": "Class 11 Chemistry · Ch 2 (Shapes of Atomic Orbitals)"
+  },
+  {
+    "id": "chem-as-2",
+    "year": 2022,
+    "chapter": "Atomic Structure",
+    "class": "11",
+    "question": "Which set of quantum numbers (n, l, m_l, m_s) is NOT permissible for an electron in an atom?",
+    "options": [
+      "n = 3, l = 2, m_l = −2, m_s = +1/2",
+      "n = 3, l = 3, m_l = 0, m_s = +1/2",
+      "n = 4, l = 0, m_l = 0, m_s = −1/2",
+      "n = 2, l = 1, m_l = +1, m_s = −1/2"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "For a given principal quantum number n, the azimuthal quantum number l can take values from 0 to (n − 1). Thus for n = 3, l = 3 is not allowed.",
+    "ncertRef": "Class 11 Chemistry · Ch 2 (Orbitals and Quantum Numbers)"
+  },
+  {
+    "id": "chem-as-3",
+    "year": 2021,
+    "chapter": "Atomic Structure",
+    "class": "11",
+    "question": "According to Heisenberg's uncertainty principle, the product of uncertainties in position (Δx) and momentum (Δp) is:",
+    "options": [
+      "≥ h / (2π)",
+      "≥ h / (4π)",
+      "≤ h / (4π)",
+      "= h / π"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Heisenberg's uncertainty principle states Δx · Δp ≥ h / (4π).",
+    "ncertRef": "Class 11 Chemistry · Ch 2 (Heisenberg's Uncertainty Principle)"
+  },
+  {
+    "id": "chem-as-4",
+    "year": 2020,
+    "chapter": "Atomic Structure",
+    "class": "11",
+    "question": "Which of the following orbitals has the highest energy in a multi-electron atom according to the (n + l) rule?",
+    "options": ["4s", "3d", "4p", "3p"],
+    "correctIndex": 2,
+    "ncertExplanation": "n + l values: 3p (4), 4s (4), 3d (5), 4p (5). Between 3d and 4p (both n + l = 5), 4p has higher n and therefore higher energy.",
+    "ncertRef": "Class 11 Chemistry · Ch 2 (Energies of Orbitals)"
+  },
+  {
+    "id": "chem-as-5",
+    "year": 2024,
+    "chapter": "Atomic Structure",
+    "class": "11",
+    "question": "What is the ground-state electronic configuration of Chromium (Z = 24)?",
+    "options": [
+      "[Ar] 3d⁴ 4s²",
+      "[Ar] 3d⁵ 4s¹",
+      "[Ar] 3d⁶ 4s⁰",
+      "[Ar] 3d³ 4s² 4p¹"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Chromium (Z = 24) has the configuration [Ar] 3d⁵ 4s¹ due to the extra stability associated with half-filled 3d orbitals.",
+    "ncertRef": "Class 11 Chemistry · Ch 2 (Electronic Configuration of Atoms)"
+  },
+  {
+    "id": "chem-as-6",
+    "year": 2019,
+    "chapter": "Atomic Structure",
+    "class": "11",
+    "question": "Which principle states that no two electrons in an atom can have the same set of all four quantum numbers?",
+    "options": [
+      "Aufbau principle",
+      "Hund's rule of maximum multiplicity",
+      "Pauli's exclusion principle",
+      "Heisenberg's uncertainty principle"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Pauli's exclusion principle states that no two electrons in an atom can have the same set of four quantum numbers (n, l, m_l, m_s).",
+    "ncertRef": "Class 11 Chemistry · Ch 2 (Pauli Exclusion Principle)"
+  },
+  {
+    "id": "chem-as-7",
+    "year": 2021,
+    "chapter": "Atomic Structure",
+    "class": "11",
+    "question": "The total number of orbitals associated with principal quantum number n = 3 is:",
+    "options": ["3", "6", "9", "18"],
+    "correctIndex": 2,
+    "ncertExplanation": "Number of orbitals in shell n is n² = 3² = 9 (one 3s, three 3p, and five 3d orbitals).",
+    "ncertRef": "Class 11 Chemistry · Ch 2 (Quantum Numbers)"
+  },
+  {
+    "id": "chem-as-8",
+    "year": 2023,
+    "chapter": "Atomic Structure",
+    "class": "11",
+    "question": "Which set of species is isoelectronic with Neon (Z = 10)?",
+    "options": [
+      "O²⁻, F⁻, Na⁺, Mg²⁺",
+      "N³⁻, Cl⁻, K⁺, Ca²⁺",
+      "S²⁻, Cl⁻, Ar, K⁺",
+      "Li⁺, Be²⁺, B³⁺, C⁴⁺"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "O²⁻, F⁻, Na⁺, and Mg²⁺ each contain 10 electrons, the same as a neutral Neon atom.",
+    "ncertRef": "Class 11 Chemistry · Ch 2 (Isoelectronic Species)"
+  },
+  {
+    "id": "chem-as-9",
+    "year": 2022,
+    "chapter": "Atomic Structure",
+    "class": "11",
+    "question": "What is the energy of an electron in the second orbit (n = 2) of a He⁺ ion (Z = 2)? (Ground state energy of H = −13.6 eV)",
+    "options": ["−3.4 eV", "−13.6 eV", "−27.2 eV", "−54.4 eV"],
+    "correctIndex": 1,
+    "ncertExplanation": "E_n = −13.6 × (Z² / n²) eV = −13.6 × (2² / 2²) = −13.6 eV.",
+    "ncertRef": "Class 11 Chemistry · Ch 2 (Bohr's Model for Hydrogen Atom)"
+  },
+  {
+    "id": "chem-as-10",
+    "year": 2024,
+    "chapter": "Atomic Structure",
+    "class": "11",
+    "question": "A 100 g ball is moving with a velocity of 10 m/s. Its de Broglie wavelength is approximately (h = 6.626 × 10⁻³⁴ J·s):",
+    "options": [
+      "6.626 × 10⁻³² m",
+      "6.626 × 10⁻³⁴ m",
+      "6.626 × 10⁻³⁵ m",
+      "6.626 × 10⁻³¹ m"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "λ = h / (mv) = (6.626 × 10⁻³⁴) / (0.1 × 10) = 6.626 × 10⁻³⁴ m.",
+    "ncertRef": "Class 11 Chemistry · Ch 2 (Dual Behaviour of Matter)"
+  }
+]

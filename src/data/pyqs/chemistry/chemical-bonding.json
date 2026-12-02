@@ -1,0 +1,142 @@
+[
+  {
+    "id": "chem-cb-1",
+    "year": 2023,
+    "chapter": "Chemical Bonding",
+    "class": "11",
+    "question": "According to VSEPR theory, which molecule has a trigonal pyramidal geometry?",
+    "options": ["BF₃", "NH₃", "CH₄", "SF₆"],
+    "correctIndex": 1,
+    "ncertExplanation": "NH₃ has 3 bond pairs and 1 lone pair on nitrogen (sp³ hybridised), resulting in a trigonal pyramidal geometry.",
+    "ncertRef": "Class 11 Chemistry · Ch 4 (VSEPR Theory)"
+  },
+  {
+    "id": "chem-cb-2",
+    "year": 2022,
+    "chapter": "Chemical Bonding",
+    "class": "11",
+    "question": "According to Molecular Orbital Theory (MOT), which of the following diatomic molecules is paramagnetic?",
+    "options": ["N₂", "C₂", "O₂", "F₂"],
+    "correctIndex": 2,
+    "ncertExplanation": "O₂ has two unpaired electrons in its degenerate π*₂px and π*₂py antibonding molecular orbitals, making it paramagnetic.",
+    "ncertRef": "Class 11 Chemistry · Ch 4 (Molecular Orbital Theory)"
+  },
+  {
+    "id": "chem-cb-3",
+    "year": 2021,
+    "chapter": "Chemical Bonding",
+    "class": "11",
+    "question": "What is the hybridisation of the central atom and geometry of SF₆?",
+    "options": [
+      "sp³d, trigonal bipyramidal",
+      "sp³d², octahedral",
+      "sp³d², square planar",
+      "dsp², square planar"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Sulphur in SF₆ forms 6 σ-bonds with no lone pairs, corresponding to sp³d² hybridisation and an octahedral geometry.",
+    "ncertRef": "Class 11 Chemistry · Ch 4 (Hybridisation)"
+  },
+  {
+    "id": "chem-cb-4",
+    "year": 2020,
+    "chapter": "Chemical Bonding",
+    "class": "11",
+    "question": "Which of the following molecules has zero net dipole moment?",
+    "options": ["NH₃", "NF₃", "BF₃", "H₂O"],
+    "correctIndex": 2,
+    "ncertExplanation": "BF₃ has a symmetrical trigonal planar geometry where the three B–F bond dipoles cancel each other out, giving a net dipole moment of zero.",
+    "ncertRef": "Class 11 Chemistry · Ch 4 (Dipole Moment)"
+  },
+  {
+    "id": "chem-cb-5",
+    "year": 2024,
+    "chapter": "Chemical Bonding",
+    "class": "11",
+    "question": "What is the bond order of O₂⁺ and N₂ respectively according to Molecular Orbital Theory?",
+    "options": [
+      "2.0 and 3.0",
+      "2.5 and 3.0",
+      "1.5 and 3.0",
+      "2.5 and 2.5"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "O₂⁺ has 15 electrons (10 bonding, 5 antibonding) ⇒ bond order = (10 − 5)/2 = 2.5. N₂ has 14 electrons (10 bonding, 4 antibonding) ⇒ bond order = (10 − 4)/2 = 3.0.",
+    "ncertRef": "Class 11 Chemistry · Ch 4 (Molecular Orbital Theory)"
+  },
+  {
+    "id": "chem-cb-6",
+    "year": 2019,
+    "chapter": "Chemical Bonding",
+    "class": "11",
+    "question": "Which type of hydrogen bonding is present in o-nitrophenol?",
+    "options": [
+      "Intermolecular hydrogen bonding",
+      "Intramolecular hydrogen bonding",
+      "No hydrogen bonding",
+      "Metallic bonding"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In o-nitrophenol, the –OH and –NO₂ groups are adjacent on the benzene ring, allowing H-bonding within the same molecule (intramolecular hydrogen bonding).",
+    "ncertRef": "Class 11 Chemistry · Ch 4 (Hydrogen Bonding)"
+  },
+  {
+    "id": "chem-cb-7",
+    "year": 2021,
+    "chapter": "Chemical Bonding",
+    "class": "11",
+    "question": "Identify the molecule in which the central atom is sp³d hybridised and the shape is T-shaped:",
+    "options": ["PCl₅", "SF₄", "ClF₃", "XeF₂"],
+    "correctIndex": 2,
+    "ncertExplanation": "ClF₃ has 3 bond pairs and 2 lone pairs on Cl (steric number 5, sp³d hybridised), which occupy equatorial positions to give a T-shaped geometry.",
+    "ncertRef": "Class 11 Chemistry · Ch 4 (VSEPR Theory)"
+  },
+  {
+    "id": "chem-cb-8",
+    "year": 2023,
+    "chapter": "Chemical Bonding",
+    "class": "11",
+    "question": "According to Fajans' rules, greater covalent character in an ionic bond is favoured by:",
+    "options": [
+      "Large cation and small anion",
+      "Small cation and large anion",
+      "Low charge on cation and anion",
+      "Both cation and anion of large size"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "A smaller cation has higher polarising power and a larger anion has higher polarisability, increasing electron cloud distortion and covalent character.",
+    "ncertRef": "Class 11 Chemistry · Ch 4 (Fajans' Rules)"
+  },
+  {
+    "id": "chem-cb-9",
+    "year": 2022,
+    "chapter": "Chemical Bonding",
+    "class": "11",
+    "question": "How many sigma (σ) and pi (π) bonds are present in a molecule of ethyne (C₂H₂)?",
+    "options": [
+      "2 σ and 2 π",
+      "3 σ and 2 π",
+      "4 σ and 1 π",
+      "3 σ and 1 π"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Ethyne (H–C≡C–H) has 3 single σ bonds (two C–H and one C–C) and 2 π bonds in the carbon–carbon triple bond.",
+    "ncertRef": "Class 11 Chemistry · Ch 4 (Valence Bond Theory)"
+  },
+  {
+    "id": "chem-cb-10",
+    "year": 2024,
+    "chapter": "Chemical Bonding",
+    "class": "11",
+    "question": "Why does H₂O have a much higher boiling point than H₂S?",
+    "options": [
+      "H₂O has higher molar mass than H₂S",
+      "Intermolecular hydrogen bonding in H₂O",
+      "Intramolecular hydrogen bonding in H₂O",
+      "Stronger van der Waals forces in H₂O"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Extensive intermolecular hydrogen bonding between H₂O molecules requires extra thermal energy to break during boiling.",
+    "ncertRef": "Class 11 Chemistry · Ch 4 (Hydrogen Bonding)"
+  }
+]

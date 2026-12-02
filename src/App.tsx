@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { MotionConfig } from 'framer-motion'
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { AdminGuard } from './components/auth/AdminGuard'
 import { AuthProvider } from './context/AuthContext'
 import { ThemeProvider } from './context/ThemeContext'
 import { DashboardPage } from './pages/DashboardPage'
@@ -129,7 +130,14 @@ export function App() {
                   <Route path="/notes-bank" element={<NotesBankPage />} />
                   <Route path="/backlog" element={<BacklogManagerPage />} />
                   <Route path="/exam/:examId" element={<ExamRunnerPage />} />
-                  <Route path="/admin" element={<AdminExamPage />} />
+                  <Route
+                    path="/admin"
+                    element={
+                      <AdminGuard>
+                        <AdminExamPage />
+                      </AdminGuard>
+                    }
+                  />
 
                   {/* Static Info Pages */}
                   <Route path="/about" element={<StaticInfoPage kind="about" />} />

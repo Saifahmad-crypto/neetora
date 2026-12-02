@@ -161,3 +161,41 @@ export interface ExamAntiCheatLog {
   details: string | null
   created_at: string
 }
+
+export interface AdminAuditLog {
+  id: string
+  actor_id: string
+  action: string
+  target_type: string
+  target_id: string
+  metadata: Record<string, unknown>
+  created_at: string
+}
+
+export interface CustomPyq {
+  id: string
+  subject: NeetSubject
+  chapter: string
+  year: number
+  question_text: string
+  options: string[]
+  correct_option: number
+  explanation: string
+  status: 'draft' | 'published' | 'archived'
+  created_by: string
+  created_at: string
+}
+
+export interface ContentReport {
+  id: string
+  user_id: string
+  category: 'question_error' | 'ai_doubt' | 'bug' | 'other'
+  subject: NeetSubject | 'General'
+  reference_id: string
+  description: string
+  status: 'open' | 'reviewing' | 'resolved' | 'dismissed'
+  admin_note: string
+  reviewed_by: string | null
+  created_at: string
+  updated_at: string
+}

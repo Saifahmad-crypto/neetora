@@ -74,7 +74,7 @@ export function AppShell({
   hideMobileBottomNav = false,
   children,
 }: AppShellProps) {
-  const { user, profile, signOut } = useAuth()
+  const { user, profile, isAdmin, signOut } = useAuth()
   const { theme, toggleTheme } = useTheme()
   const location = useLocation()
   const navigate = useNavigate()
@@ -230,23 +230,25 @@ export function AppShell({
 
       {/* Bottom Utility Group */}
       <div className="space-y-1 border-t border-black/[0.06] pt-4 dark:border-slate-800">
-        <Link
-          to="/admin"
-          onClick={() => setMobileOpen(false)}
-          className={`flex items-center justify-between rounded-full px-4 py-2 text-[13px] font-medium transition-colors ${
-            location.pathname === '/admin'
-              ? 'bg-[#111111] text-white dark:bg-teal-600'
-              : 'text-[#52525b] hover:bg-black/[0.04] hover:text-[#111111] dark:text-slate-300 dark:hover:bg-slate-800/70'
-          }`}
-        >
-          <span className="flex items-center gap-3">
-            <ShieldCheck className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-            <span>Admin Exam</span>
-          </span>
-          {location.pathname === '/admin' && (
-            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#d9f53b]" />
-          )}
-        </Link>
+        {isAdmin && (
+          <Link
+            to="/admin"
+            onClick={() => setMobileOpen(false)}
+            className={`flex items-center justify-between rounded-full px-4 py-2 text-[13px] font-medium transition-colors ${
+              location.pathname === '/admin'
+                ? 'bg-[#111111] text-white dark:bg-teal-600'
+                : 'text-[#52525b] hover:bg-black/[0.04] hover:text-[#111111] dark:text-slate-300 dark:hover:bg-slate-800/70'
+            }`}
+          >
+            <span className="flex items-center gap-3">
+              <ShieldCheck className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+              <span>Admin Portal</span>
+            </span>
+            {location.pathname === '/admin' && (
+              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#d9f53b]" />
+            )}
+          </Link>
+        )}
 
         <Link
           to="/onboarding"

@@ -1,0 +1,149 @@
+-- NEETORA Admin Portal Security Hardening, Audit Logs, PYQ CMS & Moderation
+-- Run this in Supabase SQL Editor (Dashboard -> SQL Editor -> New Query)
+
+-- 1. Prevent Mass Assignment / Role Self-Escalation on student_profiles
+create or replace function public.prevent_student_role_escalation()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  -- On INSERT, non-admins can only ever create 'student' rows
+  if tg_op = 'INSERT' then
+    if not public.is_admin() then
+      new.role := 'student';
+    end if;
+    return new;
+  end if;
+
+  -- On UPDATE, non-admins cannot change role
+  if tg_op = 'UPDATE' then
+    if new.role is distinct from old.role and not public.is_admin() then
+      raise exception 'Only verified admins can modify user roles'
+        using errcode = '42501';
+    end if;
+    return new;
+  end if;
+
+  return new;
+end;
+$$;
+
+drop trigger if exists trg_prevent_student_role_escalation on public.student_profiles;
+create trigger trg_prevent_student_role_escalation
+  before insert or update on public.student_profiles
+  for each row
+  execute function public.prevent_student_role_escalation();
+
+-- Allow admins to update student_profiles (e.g. role management)
+drop policy if exists "Admins can update all profiles" on public.student_profiles;
+create policy "Admins can update all profiles"
+  on public.student_profiles
+  for update
+  to authenticated
+  using (public.is_admin())
+  with check (public.is_admin());
+
+-- 2. Admin Audit Logs (immutable append-only for admins)
+create table if not exists public.admin_audit_logs (
+  id uuid primary key default gen_random_uuid(),
+  actor_id uuid not null references auth.users(id) on delete cascade,
+  action text not null check (char_length(trim(action)) >= 2),
+  target_type text not null,
+  target_id text not null default '',
+  metadata jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now()
+);
+
+alter table public.admin_audit_logs enable row level security;
+
+drop policy if exists "Admins read audit logs" on public.admin_audit_logs;
+create policy "Admins read audit logs"
+  on public.admin_audit_logs
+  for select
+  to authenticated
+  using (public.is_admin());
+
+drop policy if exists "Admins insert own audit logs" on public.admin_audit_logs;
+create policy "Admins insert own audit logs"
+  on public.admin_audit_logs
+  for insert
+  to authenticated
+  with check (public.is_admin() and auth.uid() = actor_id);
+
+-- 3. Custom PYQ / Question Bank CMS
+create table if not exists public.custom_pyqs (
+  id uuid primary key default gen_random_uuid(),
+  subject text not null check (subject in ('Physics', 'Chemistry', 'Biology')),
+  chapter text not null check (char_length(trim(chapter)) >= 2),
+  year integer not null default 2024 check (year >= 1990 and year <= 2035),
+  question_text text not null check (char_length(trim(question_text)) >= 5),
+  options jsonb not null,
+  correct_option integer not null check (correct_option >= 0 and correct_option <= 3),
+  explanation text not null default '',
+  status text not null default 'published' check (status in ('draft', 'published', 'archived')),
+  created_by uuid not null references auth.users(id) on delete cascade,
+  created_at timestamptz not null default now()
+);
+
+alter table public.custom_pyqs enable row level security;
+
+drop policy if exists "Authenticated read published custom_pyqs" on public.custom_pyqs;
+create policy "Authenticated read published custom_pyqs"
+  on public.custom_pyqs
+  for select
+  to authenticated
+  using (status = 'published' or public.is_admin());
+
+drop policy if exists "Admins manage custom_pyqs" on public.custom_pyqs;
+create policy "Admins manage custom_pyqs"
+  on public.custom_pyqs
+  for all
+  to authenticated
+  using (public.is_admin())
+  with check (public.is_admin());
+
+-- 4. Student Doubt / Question / Bug Reports Moderation
+create table if not exists public.content_reports (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  category text not null check (category in ('question_error', 'ai_doubt', 'bug', 'other')),
+  subject text not null default 'General' check (subject in ('Physics', 'Chemistry', 'Biology', 'General')),
+  reference_id text not null default '',
+  description text not null check (char_length(trim(description)) >= 5),
+  status text not null default 'open' check (status in ('open', 'reviewing', 'resolved', 'dismissed')),
+  admin_note text not null default '',
+  reviewed_by uuid references auth.users(id) on delete set null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+alter table public.content_reports enable row level security;
+
+drop policy if exists "Students read own reports" on public.content_reports;
+create policy "Students read own reports"
+  on public.content_reports
+  for select
+  to authenticated
+  using (auth.uid() = user_id or public.is_admin());
+
+drop policy if exists "Students create own reports" on public.content_reports;
+create policy "Students create own reports"
+  on public.content_reports
+  for insert
+  to authenticated
+  with check (auth.uid() = user_id and status = 'open');
+
+drop policy if exists "Admins update reports" on public.content_reports;
+create policy "Admins update reports"
+  on public.content_reports
+  for update
+  to authenticated
+  using (public.is_admin())
+  with check (public.is_admin());
+
+-- Helpful indexes
+create index if not exists idx_admin_audit_logs_created_at on public.admin_audit_logs (created_at desc);
+create index if not exists idx_custom_pyqs_subject_status on public.custom_pyqs (subject, status);
+create index if not exists idx_content_reports_status_created on public.content_reports (status, created_at desc);

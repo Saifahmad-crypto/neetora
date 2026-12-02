@@ -1,0 +1,152 @@
+[
+  {
+    "id": "chem-sol-1",
+    "year": 2023,
+    "chapter": "Solutions",
+    "class": "12",
+    "question": "Which type of deviation from Raoult's law is shown by a mixture of ethanol and acetone?",
+    "options": [
+      "Negative deviation",
+      "Positive deviation",
+      "Ideal behaviour",
+      "Zero vapour pressure change"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Acetone molecules get in between ethanol molecules and break some of the hydrogen bonds between them, weakening intermolecular interactions and causing positive deviation from Raoult's law.",
+    "ncertRef": "Class 12 Chemistry · Ch 1 (Raoult's Law & Non-Ideal Solutions)"
+  },
+  {
+    "id": "chem-sol-2",
+    "year": 2022,
+    "chapter": "Solutions",
+    "class": "12",
+    "question": "Which of the following 0.1 M aqueous solutions has the highest boiling point (assuming complete dissociation)?",
+    "options": [
+      "0.1 M Glucose",
+      "0.1 M NaCl",
+      "0.1 M BaCl₂",
+      "0.1 M Al₂(SO₄)₃"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Elevation in boiling point ΔT_b = i K_b m. Al₂(SO₄)₃ dissociates into 5 ions (i = 5), giving the highest effective solute particle concentration (0.5 M) and highest boiling point.",
+    "ncertRef": "Class 12 Chemistry · Ch 1 (Colligative Properties & van 't Hoff Factor)"
+  },
+  {
+    "id": "chem-sol-3",
+    "year": 2021,
+    "chapter": "Solutions",
+    "class": "12",
+    "question": "According to Henry's law, the solubility of a gas in a liquid at constant temperature is:",
+    "options": [
+      "Inversely proportional to its partial pressure",
+      "Directly proportional to its partial pressure above the liquid",
+      "Independent of its partial pressure",
+      "Proportional to the square of its partial pressure"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Henry's law states that the partial pressure of the gas in vapour phase (p) is proportional to the mole fraction (x) of the gas in the solution: p = K_H x.",
+    "ncertRef": "Class 12 Chemistry · Ch 1 (Solubility of a Gas in a Liquid)"
+  },
+  {
+    "id": "chem-sol-4",
+    "year": 2020,
+    "chapter": "Solutions",
+    "class": "12",
+    "question": "What is the van 't Hoff factor (i) for a 100% dissociated dilute aqueous solution of K₄[Fe(CN)₆]?",
+    "options": ["2", "4", "5", "6"],
+    "correctIndex": 2,
+    "ncertExplanation": "K₄[Fe(CN)₆] dissociates into 4 K⁺ ions and 1 [Fe(CN)₆]⁴⁻ ion, yielding a total of 5 ions per formula unit (i = 5).",
+    "ncertRef": "Class 12 Chemistry · Ch 1 (Abnormal Molar Masses)"
+  },
+  {
+    "id": "chem-sol-5",
+    "year": 2024,
+    "chapter": "Solutions",
+    "class": "12",
+    "question": "Which of the following pairs forms an ideal solution obeying Raoult's law over the entire range of concentration?",
+    "options": [
+      "Chloroform and Acetone",
+      "Ethanol and Water",
+      "n-Hexane and n-Heptane",
+      "Nitric acid and Water"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "n-Hexane and n-heptane have very similar molecular structures and intermolecular forces, so Δ_mix H = 0 and Δ_mix V = 0, forming an ideal solution.",
+    "ncertRef": "Class 12 Chemistry · Ch 1 (Ideal Solutions)"
+  },
+  {
+    "id": "chem-sol-6",
+    "year": 2019,
+    "chapter": "Solutions",
+    "class": "12",
+    "question": "Which colligative property is most widely used to determine the molar mass of macromolecules such as proteins and polymers?",
+    "options": [
+      "Elevation in boiling point",
+      "Depression in freezing point",
+      "Relative lowering of vapour pressure",
+      "Osmotic pressure"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Osmotic pressure measurements are preferred for biomolecules because they can be performed at room temperature and yield measurable pressure differences even for very dilute solutions.",
+    "ncertRef": "Class 12 Chemistry · Ch 1 (Osmosis and Osmotic Pressure)"
+  },
+  {
+    "id": "chem-sol-7",
+    "year": 2021,
+    "chapter": "Solutions",
+    "class": "12",
+    "question": "What happens when human red blood cells (RBCs) are placed in a hypertonic saline solution (> 0.9% mass/volume NaCl)?",
+    "options": [
+      "They swell and burst",
+      "They shrink due to water flowing out",
+      "No net movement of water occurs",
+      "They divide rapidly"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In a hypertonic solution (> 0.9% NaCl), water flows out of the RBCs by osmosis and the cells shrink.",
+    "ncertRef": "Class 12 Chemistry · Ch 1 (Osmotic Pressure)"
+  },
+  {
+    "id": "chem-sol-8",
+    "year": 2023,
+    "chapter": "Solutions",
+    "class": "12",
+    "question": "A mixture of chloroform and acetone forms a maximum boiling azeotrope because it exhibits:",
+    "options": [
+      "Positive deviation from Raoult's law",
+      "Negative deviation from Raoult's law",
+      "Ideal behaviour",
+      "Zero enthalpy of mixing"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Chloroform forms hydrogen bonds with acetone, strengthening intermolecular attractions and lowering vapour pressure (negative deviation), forming a maximum boiling azeotrope.",
+    "ncertRef": "Class 12 Chemistry · Ch 1 (Non-Ideal Solutions)"
+  },
+  {
+    "id": "chem-sol-9",
+    "year": 2022,
+    "chapter": "Solutions",
+    "class": "12",
+    "question": "What is the molality of a solution prepared by dissolving 18 g of glucose (molar mass = 180 g/mol) in 500 g of water?",
+    "options": ["0.1 m", "0.2 m", "0.4 m", "0.5 m"],
+    "correctIndex": 1,
+    "ncertExplanation": "Moles of glucose = 18 / 180 = 0.1 mol. Mass of solvent = 0.5 kg. Molality = 0.1 / 0.5 = 0.2 mol/kg (0.2 m).",
+    "ncertRef": "Class 12 Chemistry · Ch 1 (Expressing Concentration of Solutions)"
+  },
+  {
+    "id": "chem-sol-10",
+    "year": 2024,
+    "chapter": "Solutions",
+    "class": "12",
+    "question": "The SI unit of the molal elevation constant (ebullioscopic constant, K_b) is:",
+    "options": [
+      "K mol kg⁻¹",
+      "K kg mol⁻¹",
+      "kg mol⁻¹ K⁻¹",
+      "mol kg⁻¹"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "From ΔT_b = K_b m, K_b = ΔT_b / m has units K / (mol kg⁻¹) = K kg mol⁻¹.",
+    "ncertRef": "Class 12 Chemistry · Ch 1 (Elevation of Boiling Point)"
+  }
+]

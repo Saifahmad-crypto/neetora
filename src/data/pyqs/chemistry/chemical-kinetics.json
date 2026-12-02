@@ -1,0 +1,137 @@
+[
+  {
+    "id": "chem-ck-1",
+    "year": 2023,
+    "chapter": "Chemical Kinetics",
+    "class": "12",
+    "question": "What is the SI unit of the rate constant k for a first-order reaction?",
+    "options": ["mol L⁻¹ s⁻¹", "s⁻¹", "L mol⁻¹ s⁻¹", "L² mol⁻² s⁻¹"],
+    "correctIndex": 1,
+    "ncertExplanation": "For an nth-order reaction, units of k are (mol L⁻¹)^(1−n) s⁻¹. Setting n = 1 gives s⁻¹.",
+    "ncertRef": "Class 12 Chemistry · Ch 3 (Units of Rate Constant)"
+  },
+  {
+    "id": "chem-ck-2",
+    "year": 2022,
+    "chapter": "Chemical Kinetics",
+    "class": "12",
+    "question": "For a first-order reaction, the half-life t₁/₂ is:",
+    "options": [
+      "Directly proportional to [R]₀",
+      "Inversely proportional to [R]₀",
+      "Independent of [R]₀",
+      "Proportional to [R]₀²"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "For a first-order reaction, t₁/₂ = 0.693 / k, which is independent of the initial reactant concentration [R]₀.",
+    "ncertRef": "Class 12 Chemistry · Ch 3 (Half-Life of a Reaction)"
+  },
+  {
+    "id": "chem-ck-3",
+    "year": 2021,
+    "chapter": "Chemical Kinetics",
+    "class": "12",
+    "question": "A first-order reaction has a rate constant k = 6.93 × 10⁻³ s⁻¹. What is its half-life?",
+    "options": ["10 s", "50 s", "100 s", "200 s"],
+    "correctIndex": 2,
+    "ncertExplanation": "t₁/₂ = 0.693 / k = 0.693 / (6.93 × 10⁻³) = 100 s.",
+    "ncertRef": "Class 12 Chemistry · Ch 3 (First Order Reactions)"
+  },
+  {
+    "id": "chem-ck-4",
+    "year": 2020,
+    "chapter": "Chemical Kinetics",
+    "class": "12",
+    "question": "According to the Arrhenius equation k = A e^(−E_a / RT), the slope of the linear plot of ln k versus (1/T) is:",
+    "options": ["E_a / R", "−E_a / R", "−E_a / (2.303 R)", "ln A"],
+    "correctIndex": 1,
+    "ncertExplanation": "Taking natural logarithm: ln k = −(E_a / R)(1/T) + ln A. Thus the slope of ln k vs 1/T is −E_a / R.",
+    "ncertRef": "Class 12 Chemistry · Ch 3 (Temperature Dependence of Rate)"
+  },
+  {
+    "id": "chem-ck-5",
+    "year": 2024,
+    "chapter": "Chemical Kinetics",
+    "class": "12",
+    "question": "How does a catalyst increase the rate of a chemical reaction?",
+    "options": [
+      "By increasing the enthalpy change ΔH of the reaction",
+      "By providing an alternate pathway with a lower activation energy E_a",
+      "By shifting the equilibrium constant K towards products",
+      "By increasing the kinetic energy of reactants"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "A catalyst provides an alternate reaction pathway or mechanism by reducing the activation energy between reactants and products without altering ΔG or equilibrium constant.",
+    "ncertRef": "Class 12 Chemistry · Ch 3 (Effect of Catalyst)"
+  },
+  {
+    "id": "chem-ck-6",
+    "year": 2019,
+    "chapter": "Chemical Kinetics",
+    "class": "12",
+    "question": "For the reaction 2A + B → C, the experimental rate law is Rate = k [A]¹ [B]². What is the overall order of the reaction?",
+    "options": ["1", "2", "3", "4"],
+    "correctIndex": 2,
+    "ncertExplanation": "Overall order = sum of exponents in the rate law = 1 + 2 = 3.",
+    "ncertRef": "Class 12 Chemistry · Ch 3 (Order of a Reaction)"
+  },
+  {
+    "id": "chem-ck-7",
+    "year": 2021,
+    "chapter": "Chemical Kinetics",
+    "class": "12",
+    "question": "For a zero-order reaction, a plot of reactant concentration [R] versus time t is a straight line with:",
+    "options": [
+      "Slope = +k and intercept = [R]₀",
+      "Slope = −k and intercept = [R]₀",
+      "Slope = −k / 2.303 and intercept = log[R]₀",
+      "Slope = +k and intercept = 0"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Integrated rate law for zero order is [R] = −kt + [R]₀, giving a straight line with slope = −k and y-intercept = [R]₀.",
+    "ncertRef": "Class 12 Chemistry · Ch 3 (Zero Order Reactions)"
+  },
+  {
+    "id": "chem-ck-8",
+    "year": 2023,
+    "chapter": "Chemical Kinetics",
+    "class": "12",
+    "question": "Which of the following statements is TRUE about the molecularity of a reaction?",
+    "options": [
+      "Molecularity can be zero or negative",
+      "Molecularity can be fractional for complex reactions",
+      "Molecularity is defined only for elementary reactions and is always a positive integer",
+      "Molecularity and order are always identical for every reaction"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Molecularity is the number of reacting species taking part in an elementary reaction and must collide simultaneously; hence it cannot be zero or fractional.",
+    "ncertRef": "Class 12 Chemistry · Ch 3 (Molecularity of a Reaction)"
+  },
+  {
+    "id": "chem-ck-9",
+    "year": 2022,
+    "chapter": "Chemical Kinetics",
+    "class": "12",
+    "question": "Acid-catalysed hydrolysis of ethyl acetate in the presence of excess water (CH₃COOC₂H₅ + H₂O → CH₃COOH + C₂H₅OH) is an example of a:",
+    "options": [
+      "Zero-order reaction",
+      "Pseudo first-order reaction",
+      "Second-order reaction",
+      "Third-order reaction"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Since water is present in large excess, its concentration remains practically constant, making the reaction behave as first order (pseudo first-order).",
+    "ncertRef": "Class 12 Chemistry · Ch 3 (Pseudo First Order Reaction)"
+  },
+  {
+    "id": "chem-ck-10",
+    "year": 2024,
+    "chapter": "Chemical Kinetics",
+    "class": "12",
+    "question": "A first-order reaction is 75% complete in 60 minutes. How much time does it take for 50% completion?",
+    "options": ["15 minutes", "20 minutes", "30 minutes", "45 minutes"],
+    "correctIndex": 2,
+    "ncertExplanation": "For a first-order reaction, 75% completion corresponds to 2 half-lives (t₇₅% = 2 t₅₀%). Thus t₅₀% = 60 / 2 = 30 minutes.",
+    "ncertRef": "Class 12 Chemistry · Ch 3 (First Order Reactions)"
+  }
+]

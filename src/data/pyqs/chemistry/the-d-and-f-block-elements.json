@@ -1,0 +1,132 @@
+[
+  {
+    "id": "chem-df-1",
+    "year": 2023,
+    "chapter": "The d- and f-Block Elements",
+    "class": "12",
+    "question": "Which of the following 3d transition metal ions is colourless in aqueous solution?",
+    "options": ["Ti³⁺", "V³⁺", "Cu²⁺", "Sc³⁺"],
+    "correctIndex": 3,
+    "ncertExplanation": "Sc³⁺ has a 3d⁰ configuration with no unpaired d-electrons, so d–d electronic transitions cannot occur and it is colourless.",
+    "ncertRef": "Class 12 Chemistry · Ch 4 (Formation of Coloured Ions)"
+  },
+  {
+    "id": "chem-df-2",
+    "year": 2022,
+    "chapter": "The d- and f-Block Elements",
+    "class": "12",
+    "question": "What is the spin-only magnetic moment (in BM) of Fe²⁺ (Z = 26) in aqueous solution?",
+    "options": ["2.83 BM", "3.87 BM", "4.90 BM", "5.92 BM"],
+    "correctIndex": 2,
+    "ncertExplanation": "Fe²⁺ has configuration [Ar] 3d⁶ with n = 4 unpaired electrons. Spin-only magnetic moment μ = √(n(n + 2)) = √(4 × 6) = √24 ≈ 4.90 BM.",
+    "ncertRef": "Class 12 Chemistry · Ch 4 (Magnetic Properties)"
+  },
+  {
+    "id": "chem-df-3",
+    "year": 2021,
+    "chapter": "The d- and f-Block Elements",
+    "class": "12",
+    "question": "Lanthanoid contraction is caused primarily by:",
+    "options": [
+      "Strong shielding by 4f electrons",
+      "Poor shielding of nuclear charge by 4f electrons",
+      "Decrease in effective nuclear charge across the series",
+      "Presence of unpaired 5d electrons"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "As atomic number increases across the lanthanoids, 4f electrons shield the increasing nuclear charge very poorly, causing a steady decrease in atomic and ionic radii.",
+    "ncertRef": "Class 12 Chemistry · Ch 4 (The Lanthanoids)"
+  },
+  {
+    "id": "chem-df-4",
+    "year": 2020,
+    "chapter": "The d- and f-Block Elements",
+    "class": "12",
+    "question": "Which element of the 3d transition series exhibits the largest number of oxidation states (from +2 up to +7)?",
+    "options": ["Chromium", "Manganese", "Iron", "Cobalt"],
+    "correctIndex": 1,
+    "ncertExplanation": "Manganese (3d⁵ 4s²) shows the maximum number of oxidation states in the 3d series (+2, +3, +4, +5, +6, and +7).",
+    "ncertRef": "Class 12 Chemistry · Ch 4 (Oxidation States)"
+  },
+  {
+    "id": "chem-df-5",
+    "year": 2024,
+    "chapter": "The d- and f-Block Elements",
+    "class": "12",
+    "question": "Why do Zirconium (4d series) and Hafnium (5d series) have almost identical atomic radii?",
+    "options": [
+      "Due to inert pair effect",
+      "Due to lanthanoid contraction",
+      "Due to Jahn-Teller distortion",
+      "Due to identical atomic masses"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The filling of 4f orbitals before 5d orbitals causes lanthanoid contraction, making the radii of 5d elements (like Hf) nearly equal to those of 4d elements (like Zr).",
+    "ncertRef": "Class 12 Chemistry · Ch 4 (Lanthanoid Contraction)"
+  },
+  {
+    "id": "chem-df-6",
+    "year": 2019,
+    "chapter": "The d- and f-Block Elements",
+    "class": "12",
+    "question": "Which of the following ions is a strong reducing agent in aqueous solution because it readily oxidises to the stable half-filled t₂g³ configuration?",
+    "options": ["Mn³⁺", "Cr²⁺", "Fe³⁺", "Co³⁺"],
+    "correctIndex": 1,
+    "ncertExplanation": "Cr²⁺ (d⁴) is strongly reducing because it readily loses an electron to form Cr³⁺ (d³), which has a stable half-filled t₂g level in aqueous octahedral coordination.",
+    "ncertRef": "Class 12 Chemistry · Ch 4 (Trends in M³⁺/M²⁺ Standard Electrode Potentials)"
+  },
+  {
+    "id": "chem-df-7",
+    "year": 2021,
+    "chapter": "The d- and f-Block Elements",
+    "class": "12",
+    "question": "In acidic medium, potassium dichromate (K₂Cr₂O₇) oxidises Fe²⁺ to Fe³⁺ and is itself reduced to:",
+    "options": ["Cr²⁺", "Cr³⁺", "CrO₄²⁻", "CrO₂"],
+    "correctIndex": 1,
+    "ncertExplanation": "Cr₂O₇²⁻ + 14H⁺ + 6Fe²⁺ → 2Cr³⁺ + 6Fe³⁺ + 7H₂O.",
+    "ncertRef": "Class 12 Chemistry · Ch 4 (Some Important Compounds of Transition Elements)"
+  },
+  {
+    "id": "chem-df-8",
+    "year": 2023,
+    "chapter": "The d- and f-Block Elements",
+    "class": "12",
+    "question": "What is the most common and stable oxidation state exhibited by all lanthanoids?",
+    "options": ["+2", "+3", "+4", "+5"],
+    "correctIndex": 1,
+    "ncertExplanation": "In the lanthanoids, +3 is the predominant and most common oxidation state.",
+    "ncertRef": "Class 12 Chemistry · Ch 4 (The Lanthanoids)"
+  },
+  {
+    "id": "chem-df-9",
+    "year": 2022,
+    "chapter": "The d- and f-Block Elements",
+    "class": "12",
+    "question": "Transition metals and their compounds are widely used as catalysts mainly because of:",
+    "options": [
+      "Completely filled d-orbitals",
+      "Ability to adopt multiple oxidation states and form reaction intermediates",
+      "Low melting and boiling points",
+      "Diamagnetic nature of all their ions"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Catalytic activity of transition metals is ascribed to their ability to adopt multiple oxidation states and to form complexes/intermediates with reactants.",
+    "ncertRef": "Class 12 Chemistry · Ch 4 (Catalytic Properties)"
+  },
+  {
+    "id": "chem-df-10",
+    "year": 2024,
+    "chapter": "The d- and f-Block Elements",
+    "class": "12",
+    "question": "Which pair of 3d-series ions has the same spin-only magnetic moment?",
+    "options": [
+      "Ti³⁺ and V³⁺",
+      "Mn²⁺ and Fe³⁺",
+      "Cr²⁺ and Co²⁺",
+      "Ni²⁺ and Cu²⁺"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Both Mn²⁺ and Fe³⁺ are isoelectronic with 3d⁵ configuration (5 unpaired electrons each), giving the same magnetic moment of ~5.92 BM.",
+    "ncertRef": "Class 12 Chemistry · Ch 4 (Magnetic Properties)"
+  }
+]

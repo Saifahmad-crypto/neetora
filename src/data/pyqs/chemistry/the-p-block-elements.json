@@ -1,0 +1,132 @@
+[
+  {
+    "id": "chem-pb-1",
+    "year": 2023,
+    "chapter": "The p-Block Elements",
+    "class": "12",
+    "question": "Which of the following Group 15 hydrides has the strongest reducing character?",
+    "options": ["NH₃", "PH₃", "AsH₃", "BiH₃"],
+    "correctIndex": 3,
+    "ncertExplanation": "Down Group 15, the M–H bond dissociation enthalpy decreases due to increasing atomic size, so BiH₃ is the least thermally stable and the strongest reducing agent.",
+    "ncertRef": "Class 12 Chemistry · The p-Block Elements (Group 15)"
+  },
+  {
+    "id": "chem-pb-2",
+    "year": 2022,
+    "chapter": "The p-Block Elements",
+    "class": "12",
+    "question": "Why does nitrogen show anomalous behaviour compared to phosphorus and other Group 15 elements?",
+    "options": [
+      "Presence of vacant d-orbitals in its valence shell",
+      "Small atomic size, high electronegativity, and non-availability of d-orbitals",
+      "Ability to form pπ–dπ multiple bonds",
+      "Low ionisation enthalpy"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Nitrogen differs from the rest of Group 15 due to its small size, high electronegativity, high ionisation enthalpy, and absence of d-orbitals.",
+    "ncertRef": "Class 12 Chemistry · The p-Block Elements (Group 15)"
+  },
+  {
+    "id": "chem-pb-3",
+    "year": 2021,
+    "chapter": "The p-Block Elements",
+    "class": "12",
+    "question": "Which is the correct increasing order of acidic strength of Group 17 hydrogen halides in aqueous solution?",
+    "options": [
+      "HI < HBr < HCl < HF",
+      "HF < HCl < HBr < HI",
+      "HCl < HF < HBr < HI",
+      "HF < HBr < HCl < HI"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Acidic strength increases down the group (HF < HCl < HBr < HI) because the H–X bond dissociation enthalpy decreases from HF to HI.",
+    "ncertRef": "Class 12 Chemistry · The p-Block Elements (Group 17)"
+  },
+  {
+    "id": "chem-pb-4",
+    "year": 2020,
+    "chapter": "The p-Block Elements",
+    "class": "12",
+    "question": "What is the hybridisation of Xe and the molecular shape of XeF₄?",
+    "options": [
+      "sp³, tetrahedral",
+      "sp³d², octahedral",
+      "sp³d², square planar",
+      "sp³d, see-saw"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In XeF₄, Xe has 4 bond pairs and 2 lone pairs (steric number 6, sp³d² hybridised), giving a square planar shape.",
+    "ncertRef": "Class 12 Chemistry · The p-Block Elements (Group 18)"
+  },
+  {
+    "id": "chem-pb-5",
+    "year": 2024,
+    "chapter": "The p-Block Elements",
+    "class": "12",
+    "question": "Which oxoacid of phosphorus has two P–H bonds, is monobasic, and acts as a strong reducing agent?",
+    "options": ["H₃PO₄", "H₃PO₃", "H₃PO₂", "H₄P₂O₇"],
+    "correctIndex": 2,
+    "ncertExplanation": "Hypophosphorous acid (H₃PO₂) has one P–OH, one P=O, and two P–H bonds; it is monobasic and a strong reducing agent.",
+    "ncertRef": "Class 12 Chemistry · The p-Block Elements (Oxoacids of Phosphorus)"
+  },
+  {
+    "id": "chem-pb-6",
+    "year": 2019,
+    "chapter": "The p-Block Elements",
+    "class": "12",
+    "question": "Which noble gas has the lowest boiling point (4.2 K) and is used in cryogenics and meteorological balloons?",
+    "options": ["Helium", "Neon", "Argon", "Xenon"],
+    "correctIndex": 0,
+    "ncertExplanation": "Helium has the lowest boiling point (4.2 K) of any known substance and is non-inflammable and light.",
+    "ncertRef": "Class 12 Chemistry · The p-Block Elements (Group 18)"
+  },
+  {
+    "id": "chem-pb-7",
+    "year": 2021,
+    "chapter": "The p-Block Elements",
+    "class": "12",
+    "question": "Why is SF₆ exceptionally inert and resistant to hydrolysis compared to SF₄?",
+    "options": [
+      "Sulphur has zero oxidation state in SF₆",
+      "Sulphur is sterically protected by six fluorine atoms",
+      "SF₆ is an ionic solid",
+      "The S–F bond is weaker than the O–H bond"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In SF₆, the central sulphur atom is sterically shielded by six octahedrally arranged fluorine atoms, preventing nucleophilic attack by water.",
+    "ncertRef": "Class 12 Chemistry · The p-Block Elements (Group 16)"
+  },
+  {
+    "id": "chem-pb-8",
+    "year": 2023,
+    "chapter": "The p-Block Elements",
+    "class": "12",
+    "question": "Which Group 16 hydride has the highest boiling point due to intermolecular hydrogen bonding?",
+    "options": ["H₂O", "H₂S", "H₂Se", "H₂Te"],
+    "correctIndex": 0,
+    "ncertExplanation": "H₂O has an unusually high boiling point (373 K) compared to H₂S, H₂Se, and H₂Te due to strong intermolecular hydrogen bonding.",
+    "ncertRef": "Class 12 Chemistry · The p-Block Elements (Group 16)"
+  },
+  {
+    "id": "chem-pb-9",
+    "year": 2022,
+    "chapter": "The p-Block Elements",
+    "class": "12",
+    "question": "Which halogen forms only one oxoacid (HOF) due to its small size and highest electronegativity?",
+    "options": ["Fluorine", "Chlorine", "Bromine", "Iodine"],
+    "correctIndex": 0,
+    "ncertExplanation": "Due to high electronegativity and small size, fluorine forms only one oxoacid, HOF (fluoric(I) acid or hypofluorous acid).",
+    "ncertRef": "Class 12 Chemistry · The p-Block Elements (Group 17)"
+  },
+  {
+    "id": "chem-pb-10",
+    "year": 2024,
+    "chapter": "The p-Block Elements",
+    "class": "12",
+    "question": "What is the basicity of orthophosphorous acid (H₃PO₃)?",
+    "options": ["1", "2", "3", "4"],
+    "correctIndex": 1,
+    "ncertExplanation": "H₃PO₃ has two ionisable P–OH bonds and one non-ionisable P–H bond, so it is dibasic (basicity = 2).",
+    "ncertRef": "Class 12 Chemistry · The p-Block Elements (Oxoacids of Phosphorus)"
+  }
+]

@@ -1,0 +1,147 @@
+[
+  {
+    "id": "chem-ec-1",
+    "year": 2023,
+    "chapter": "Electrochemistry",
+    "class": "12",
+    "question": "According to Kohlrausch's law of independent migration of ions, the limiting molar conductivity Λ°_m of CH₃COOH can be calculated from:",
+    "options": [
+      "Λ°(CH₃COONa) + Λ°(NaCl) − Λ°(HCl)",
+      "Λ°(CH₃COONa) + Λ°(HCl) − Λ°(NaCl)",
+      "Λ°(HCl) + Λ°(NaCl) − Λ°(CH₃COONa)",
+      "Λ°(CH₃COONa) + Λ°(HCl) + Λ°(NaCl)"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Λ°(CH₃COOH) = λ°(CH₃COO⁻) + λ°(H⁺) = Λ°(CH₃COONa) + Λ°(HCl) − Λ°(NaCl).",
+    "ncertRef": "Class 12 Chemistry · Ch 2 (Kohlrausch Law)"
+  },
+  {
+    "id": "chem-ec-2",
+    "year": 2022,
+    "chapter": "Electrochemistry",
+    "class": "12",
+    "question": "How many Faradays of electricity are required to deposit 1 mole of Al from molten Al₂O₃?",
+    "options": ["1 F", "2 F", "3 F", "6 F"],
+    "correctIndex": 2,
+    "ncertExplanation": "Al³⁺ + 3e⁻ → Al(s). Reduction of 1 mole of Al³⁺ ions requires 3 moles of electrons, i.e., 3 F.",
+    "ncertRef": "Class 12 Chemistry · Ch 2 (Faraday's Laws of Electrolysis)"
+  },
+  {
+    "id": "chem-ec-3",
+    "year": 2021,
+    "chapter": "Electrochemistry",
+    "class": "12",
+    "question": "Upon dilution of an aqueous solution of a weak electrolyte (like CH₃COOH), its molar conductivity (Λ_m) ________ and its specific conductivity (κ) ________.",
+    "options": [
+      "Increases, increases",
+      "Decreases, decreases",
+      "Increases, decreases",
+      "Decreases, increases"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "On dilution, the degree of dissociation α increases steeply so Λ_m increases, while the number of ions per unit volume decreases so specific conductivity κ decreases.",
+    "ncertRef": "Class 12 Chemistry · Ch 2 (Variation of Conductivity and Molar Conductivity)"
+  },
+  {
+    "id": "chem-ec-4",
+    "year": 2020,
+    "chapter": "Electrochemistry",
+    "class": "12",
+    "question": "Given E°(Zn²⁺/Zn) = −0.76 V and E°(Cu²⁺/Cu) = +0.34 V, what is the standard EMF (E°_cell) of a Daniell cell?",
+    "options": ["0.42 V", "0.76 V", "1.10 V", "−1.10 V"],
+    "correctIndex": 2,
+    "ncertExplanation": "E°_cell = E°_cathode − E°_anode = 0.34 V − (−0.76 V) = +1.10 V.",
+    "ncertRef": "Class 12 Chemistry · Ch 2 (Galvanic Cells)"
+  },
+  {
+    "id": "chem-ec-5",
+    "year": 2024,
+    "chapter": "Electrochemistry",
+    "class": "12",
+    "question": "At 298 K, the Nernst equation for an electrode reaction Mⁿ⁺(aq) + ne⁻ → M(s) is:",
+    "options": [
+      "E = E° − (0.059 / n) log[Mⁿ⁺]",
+      "E = E° − (0.059 / n) log(1 / [Mⁿ⁺])",
+      "E = E° + (0.059 / n) log(1 / [Mⁿ⁺])",
+      "E = E° − 0.059 n log[Mⁿ⁺]"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "At 298 K, 2.303 RT / F ≈ 0.059 V, so E(Mⁿ⁺/M) = E°(Mⁿ⁺/M) − (0.059 / n) log(1 / [Mⁿ⁺]).",
+    "ncertRef": "Class 12 Chemistry · Ch 2 (Nernst Equation)"
+  },
+  {
+    "id": "chem-ec-6",
+    "year": 2019,
+    "chapter": "Electrochemistry",
+    "class": "12",
+    "question": "Which electrolyte is used in a standard lead storage battery?",
+    "options": [
+      "Aqueous NaCl solution",
+      "38% aqueous H₂SO₄ solution",
+      "Aqueous KOH solution",
+      "Molten PbCl₂"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "A lead storage battery consists of a lead anode and a grid of lead packed with PbO₂ as cathode, immersed in a 38% solution of sulphuric acid.",
+    "ncertRef": "Class 12 Chemistry · Ch 2 (Batteries)"
+  },
+  {
+    "id": "chem-ec-7",
+    "year": 2021,
+    "chapter": "Electrochemistry",
+    "class": "12",
+    "question": "In a H₂–O₂ fuel cell, the overall cell reaction produces:",
+    "options": [
+      "CO₂ and H₂O",
+      "H₂O and electrical energy",
+      "H₂O₂ only",
+      "CH₄ and H₂O"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "2H₂(g) + O₂(g) → 2H₂O(l); the fuel cell produces electricity cleanly with water as the only chemical product.",
+    "ncertRef": "Class 12 Chemistry · Ch 2 (Fuel Cells)"
+  },
+  {
+    "id": "chem-ec-8",
+    "year": 2023,
+    "chapter": "Electrochemistry",
+    "class": "12",
+    "question": "During electrolysis of dilute aqueous NaCl solution using inert platinum electrodes, the product liberated at the cathode is:",
+    "options": [
+      "Sodium metal",
+      "Chlorine gas",
+      "Hydrogen gas",
+      "Oxygen gas"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Because H⁺ / H₂O has a much higher reduction potential than Na⁺, water is reduced at the cathode to liberate H₂(g).",
+    "ncertRef": "Class 12 Chemistry · Ch 2 (Products of Electrolysis)"
+  },
+  {
+    "id": "chem-ec-9",
+    "year": 2022,
+    "chapter": "Electrochemistry",
+    "class": "12",
+    "question": "Standard Gibbs free energy change Δ_r G° is related to standard cell potential E°_cell as:",
+    "options": [
+      "Δ_r G° = n F E°_cell",
+      "Δ_r G° = −n F E°_cell",
+      "Δ_r G° = −F E°_cell / n",
+      "Δ_r G° = −n R T E°_cell"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Electrical work done in one second equals −Δ_r G° = n F E°_cell, so Δ_r G° = −n F E°_cell.",
+    "ncertRef": "Class 12 Chemistry · Ch 2 (Electrochemical Cell and Gibbs Energy)"
+  },
+  {
+    "id": "chem-ec-10",
+    "year": 2024,
+    "chapter": "Electrochemistry",
+    "class": "12",
+    "question": "Which metal is coated on iron surfaces (galvanisation) to protect them from corrosion?",
+    "options": ["Copper", "Zinc", "Silver", "Lead"],
+    "correctIndex": 1,
+    "ncertExplanation": "Zinc has a more negative standard reduction potential than iron, so it acts as a sacrificial anode and protects iron from rusting.",
+    "ncertRef": "Class 12 Chemistry · Ch 2 (Corrosion)"
+  }
+]

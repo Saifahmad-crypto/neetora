@@ -1,0 +1,142 @@
+[
+  {
+    "id": "chem-cc-1",
+    "year": 2023,
+    "chapter": "Coordination Compounds",
+    "class": "12",
+    "question": "What is the IUPAC name of [Co(NH₃)₅Cl]Cl₂?",
+    "options": [
+      "Pentaamminechloridocobalt(II) chloride",
+      "Pentaamminechloridocobalt(III) chloride",
+      "Chloridopentaamminecobalt(III) dichloride",
+      "Pentaamminecobalt(III) trichloride"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Cobalt has oxidation state +3; ligands are named alphabetically (ammine before chlorido) without specifying the number of counter-ions: Pentaamminechloridocobalt(III) chloride.",
+    "ncertRef": "Class 12 Chemistry · Ch 5 (Nomenclature of Coordination Compounds)"
+  },
+  {
+    "id": "chem-cc-2",
+    "year": 2022,
+    "chapter": "Coordination Compounds",
+    "class": "12",
+    "question": "What is the geometry and magnetic behaviour of [Ni(CN)₄]²⁻? (Z of Ni = 28)",
+    "options": [
+      "Tetrahedral and paramagnetic",
+      "Square planar and diamagnetic",
+      "Square planar and paramagnetic",
+      "Octahedral and diamagnetic"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Ni²⁺ is 3d⁸. Strong-field CN⁻ ligands cause pairing of all 3d electrons, resulting in dsp² hybridisation (square planar) with zero unpaired electrons (diamagnetic).",
+    "ncertRef": "Class 12 Chemistry · Ch 5 (Valence Bond Theory)"
+  },
+  {
+    "id": "chem-cc-3",
+    "year": 2021,
+    "chapter": "Coordination Compounds",
+    "class": "12",
+    "question": "Which of the following is a bidentate chelating ligand?",
+    "options": ["CN⁻", "NH₃", "C₂O₄²⁻ (oxalate)", "SCN⁻"],
+    "correctIndex": 2,
+    "ncertExplanation": "Oxalate ion (C₂O₄²⁻) binds to a central metal atom through two donor oxygen atoms, forming a stable 5-membered chelate ring.",
+    "ncertRef": "Class 12 Chemistry · Ch 5 (Definitions of Important Terms)"
+  },
+  {
+    "id": "chem-cc-4",
+    "year": 2020,
+    "chapter": "Coordination Compounds",
+    "class": "12",
+    "question": "According to the spectrochemical series, which of the following is the strongest field ligand?",
+    "options": ["Cl⁻", "H₂O", "NH₃", "CO"],
+    "correctIndex": 3,
+    "ncertExplanation": "In the spectrochemical series (Cl⁻ < H₂O < NH₃ < en < CN⁻ < CO), CO produces the largest crystal field splitting Δ.",
+    "ncertRef": "Class 12 Chemistry · Ch 5 (Crystal Field Theory)"
+  },
+  {
+    "id": "chem-cc-5",
+    "year": 2024,
+    "chapter": "Coordination Compounds",
+    "class": "12",
+    "question": "The type of structural isomerism shown by [Co(NH₃)₅(NO₂)]Cl₂ and [Co(NH₃)₅(ONO)]Cl₂ is:",
+    "options": [
+      "Ionisation isomerism",
+      "Linkage isomerism",
+      "Coordination isomerism",
+      "Hydrate isomerism"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Ambidentate ligand NO₂⁻ can coordinate through N (nitro) or O (nitrito), giving rise to linkage isomerism.",
+    "ncertRef": "Class 12 Chemistry · Ch 5 (Isomerism in Coordination Compounds)"
+  },
+  {
+    "id": "chem-cc-6",
+    "year": 2019,
+    "chapter": "Coordination Compounds",
+    "class": "12",
+    "question": "In [Fe(H₂O)₆]³⁺, how many unpaired electrons are present? (H₂O is a weak field ligand; Z of Fe = 26)",
+    "options": ["1", "3", "4", "5"],
+    "correctIndex": 3,
+    "ncertExplanation": "Fe³⁺ has 3d⁵ configuration. Since H₂O is a weak-field ligand (Δ₀ < P), all 5 d-electrons remain unpaired (high-spin t₂g³ e_g²).",
+    "ncertRef": "Class 12 Chemistry · Ch 5 (Crystal Field Theory)"
+  },
+  {
+    "id": "chem-cc-7",
+    "year": 2021,
+    "chapter": "Coordination Compounds",
+    "class": "12",
+    "question": "Which of the following coordination complexes exhibits optical isomerism?",
+    "options": [
+      "trans-[Co(en)₂Cl₂]⁺",
+      "cis-[Co(en)₂Cl₂]⁺",
+      "[Co(NH₃)₆]³⁺",
+      "[Pt(NH₃)₂Cl₂]"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "cis-[Co(en)₂Cl₂]⁺ lacks a plane or centre of symmetry and exists as a pair of non-superimposable mirror images (d and l enantiomers).",
+    "ncertRef": "Class 12 Chemistry · Ch 5 (Optical Isomerism)"
+  },
+  {
+    "id": "chem-cc-8",
+    "year": 2023,
+    "chapter": "Coordination Compounds",
+    "class": "12",
+    "question": "What is the coordination number of platinum in [Pt(en)₂Cl₂]²⁺?",
+    "options": ["2", "4", "6", "8"],
+    "correctIndex": 2,
+    "ncertExplanation": "Each ethylenediamine (en) ligand is bidentate (2 × 2 = 4 donor atoms) and each Cl⁻ is monodentate (2 donor atoms), giving a coordination number of 6.",
+    "ncertRef": "Class 12 Chemistry · Ch 5 (Coordination Number)"
+  },
+  {
+    "id": "chem-cc-9",
+    "year": 2022,
+    "chapter": "Coordination Compounds",
+    "class": "12",
+    "question": "What is the Crystal Field Stabilisation Energy (CFSE) for a d⁴ ion in an octahedral field when Δ₀ < P (high-spin)?",
+    "options": [
+      "−0.4 Δ₀",
+      "−0.6 Δ₀",
+      "−1.2 Δ₀",
+      "−1.6 Δ₀ + P"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "For high-spin d⁴ (t₂g³ e_g¹), CFSE = 3(−0.4 Δ₀) + 1(+0.6 Δ₀) = −0.6 Δ₀.",
+    "ncertRef": "Class 12 Chemistry · Ch 5 (Crystal Field Theory)"
+  },
+  {
+    "id": "chem-cc-10",
+    "year": 2024,
+    "chapter": "Coordination Compounds",
+    "class": "12",
+    "question": "Which complex ion is formed when AgCl precipitate dissolves in excess aqueous ammonia?",
+    "options": [
+      "[Ag(NH₃)₄]⁺",
+      "[Ag(NH₃)₂]⁺",
+      "[AgCl₂]⁻",
+      "[Ag(NH₃)₆]⁺"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "AgCl reacts with excess NH₃(aq) to form the soluble diamminesilver(I) complex ion, [Ag(NH₃)₂]⁺.",
+    "ncertRef": "Class 12 Chemistry · Ch 5 (Importance and Applications)"
+  }
+]

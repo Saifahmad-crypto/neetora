@@ -143,5 +143,630 @@
     "correctIndex": 1,
     "ncertExplanation": "If an Rh-negative mother carries an Rh-positive foetus, maternal Rh antibodies produced after first delivery can cross the placenta in subsequent pregnancies and destroy foetal RBCs, causing erythroblastosis foetalis.",
     "ncertRef": "Class 11 Biology · Ch 15 (Blood Groups – Rh Grouping)"
+  },
+  {
+    "id": "bio-bfc-11",
+    "year": 2025,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "Plasma is a straw-coloured, viscous fluid constituting nearly what percentage of human blood, and how much of plasma is water?",
+    "options": [
+      "45% of blood; 80–82% water",
+      "55% of blood; 90–92% water",
+      "65% of blood; 70–75% water",
+      "55% of blood; 60–68% water"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Plasma constitutes nearly 55 per cent of the blood. 90–92 per cent of plasma is water and proteins contribute 6–8 per cent of it.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Blood – Plasma)"
+  },
+  {
+    "id": "bio-bfc-12",
+    "year": 2024,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "Match the major plasma proteins with their primary functions:\n(a) Fibrinogen — (i) Osmotic balance\n(b) Globulins — (ii) Clotting or coagulation of blood\n(c) Albumins — (iii) Defense mechanisms of the body",
+    "options": [
+      "(a)-(ii), (b)-(iii), (c)-(i)",
+      "(a)-(iii), (b)-(ii), (c)-(i)",
+      "(a)-(ii), (b)-(i), (c)-(iii)",
+      "(a)-(i), (b)-(iii), (c)-(ii)"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Fibrinogens are needed for clotting or coagulation of blood. Globulins primarily are involved in defense mechanisms of the body and albumins help in osmotic balance.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Blood – Plasma)"
+  },
+  {
+    "id": "bio-bfc-13",
+    "year": 2023,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "What is 'serum'?",
+    "options": [
+      "Blood without formed elements and plasma proteins",
+      "Plasma without the clotting factors",
+      "Lymph without lymphocytes",
+      "Whole blood without RBCs and platelets"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Plasma without the clotting factors is called serum.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Blood – Plasma)"
+  },
+  {
+    "id": "bio-bfc-14",
+    "year": 2022,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "A healthy adult human has, on an average, how many erythrocytes (RBCs) and how much haemoglobin per 100 mL of blood?",
+    "options": [
+      "3 to 3.5 millions mm⁻³; 8–10 gms",
+      "5 to 5.5 millions mm⁻³; 12–16 gms",
+      "6 to 8 thousands mm⁻³; 12–16 gms",
+      "1.5 to 3.5 lakhs mm⁻³; 18–20 gms"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "A healthy adult man has, on an average, 5 millions to 5.5 millions of RBCs mm⁻³ of blood, and 12–16 gms of haemoglobin in every 100 mL of blood.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Formed Elements)"
+  },
+  {
+    "id": "bio-bfc-15",
+    "year": 2021,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "What is the average lifespan of human RBCs, and which organ is known as the 'graveyard of RBCs'?",
+    "options": [
+      "60 days; Liver",
+      "120 days; Red bone marrow",
+      "120 days; Spleen",
+      "90 days; Thymus"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "RBCs have an average life span of 120 days after which they are destroyed in the spleen (graveyard of RBCs).",
+    "ncertRef": "Class 11 Biology · Ch 15 (Formed Elements)"
+  },
+  {
+    "id": "bio-bfc-16",
+    "year": 2020,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "Which type of white blood cells constitute 2–3% of total WBCs, resist infections, and are also associated with allergic reactions?",
+    "options": ["Basophils", "Eosinophils", "Monocytes", "Neutrophils"],
+    "correctIndex": 1,
+    "ncertExplanation": "Eosinophils (2–3 per cent) resist infections and are also associated with allergic reactions.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Formed Elements)"
+  },
+  {
+    "id": "bio-bfc-17",
+    "year": 2019,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "Which of the following pairs represents the two types of agranulocytes found in human blood?",
+    "options": [
+      "Neutrophils and Monocytes",
+      "Eosinophils and Basophils",
+      "Lymphocytes and Monocytes",
+      "Lymphocytes and Neutrophils"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Neutrophils, eosinophils and basophils are different types of granulocytes, while lymphocytes and monocytes are the agranulocytes.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Formed Elements)"
+  },
+  {
+    "id": "bio-bfc-18",
+    "year": 2025,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "Platelets (thrombocytes) are cell fragments produced from which specialised cells in the bone marrow?",
+    "options": [
+      "Osteoclasts",
+      "Megakaryocytes",
+      "Erythroblasts",
+      "Myeloblasts"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Platelets also called thrombocytes, are cell fragments produced from megakaryocytes (special cells in the bone marrow).",
+    "ncertRef": "Class 11 Biology · Ch 15 (Formed Elements)"
+  },
+  {
+    "id": "bio-bfc-19",
+    "year": 2024,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "What is the normal platelet count in human blood, and what happens if their number drops significantly?",
+    "options": [
+      "6000–8000 mm⁻³; leads to anaemia",
+      "1,50,000–3,50,000 mm⁻³; leads to clotting disorders and excessive loss of blood",
+      "50,000–1,00,000 mm⁻³; leads to hypertension",
+      "5–5.5 millions mm⁻³; leads to allergic reactions"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Blood normally contains 1,500,00–3,500,00 platelets mm⁻³. A reduction in their number can lead to clotting disorders which will lead to excessive loss of blood from the body.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Formed Elements)"
+  },
+  {
+    "id": "bio-bfc-20",
+    "year": 2023,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "Persons with blood group 'O' are called 'universal donors' because:",
+    "options": [
+      "Their plasma lacks anti-A and anti-B antibodies",
+      "Their RBCs possess both A and B antigens",
+      "Their RBCs lack both A and B antigens on their surface",
+      "Their RBCs lack the Rh antigen"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Group 'O' blood can be donated to persons with any other blood group and hence 'O' group individuals are called 'universal donors' because their RBCs have neither A nor B antigens on the surface.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Blood Groups – ABO Grouping)"
+  },
+  {
+    "id": "bio-bfc-21",
+    "year": 2022,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "How can erythroblastosis foetalis be avoided in subsequent pregnancies of an Rh-negative mother who has delivered an Rh-positive first child?",
+    "options": [
+      "By administering anti-Rh antibodies to the mother immediately after the delivery of the first child",
+      "By giving a blood transfusion to the mother before conception",
+      "By administering Rh antigens to the second foetus",
+      "By administering heparin to the mother during the second pregnancy"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Erythroblastosis foetalis can be avoided by administering anti-Rh antibodies to the mother immediately after the delivery of the first child.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Blood Groups – Rh Grouping)"
+  },
+  {
+    "id": "bio-bfc-22",
+    "year": 2021,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "Approximately what percentage of humans possess the Rh antigen (similar to the one present in Rhesus monkeys) on the surface of their RBCs?",
+    "options": ["20%", "50%", "80%", "95%"],
+    "correctIndex": 2,
+    "ncertExplanation": "An antigen similar to one present in Rhesus monkeys (hence Rh) is observed on the surface of RBCs of majority (nearly 80 per cent) of humans. Such individuals are called Rh positive (Rh+ve).",
+    "ncertRef": "Class 11 Biology · Ch 15 (Blood Groups – Rh Grouping)"
+  },
+  {
+    "id": "bio-bfc-23",
+    "year": 2020,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "Which mineral ion and enzyme complex are essential for converting inactive prothrombin into active thrombin during blood coagulation?",
+    "options": [
+      "Na⁺ ions and Fibrinogen",
+      "Ca²⁺ ions and Thrombokinase",
+      "K⁺ ions and Plasminogen",
+      "Mg²⁺ ions and Heparin"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "An enzyme complex, thrombokinase, formed by a series of linked enzymic reactions (cascade process), converts inactive prothrombin into thrombin. Calcium ions play a very important role in clotting.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Coagulation of Blood)"
+  },
+  {
+    "id": "bio-bfc-24",
+    "year": 2019,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "Which of the following statements is INCORRECT regarding lymph (tissue fluid)?",
+    "options": [
+      "It has the same mineral distribution as that in plasma",
+      "It contains specialised lymphocytes responsible for immune responses of the body",
+      "Fats are absorbed through lymph in the lacteals present in the intestinal villi",
+      "It contains all the larger plasma proteins and RBCs present in blood"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "As blood passes through the capillaries in tissues, some water along with many small water-soluble substances move out into the spaces between the cells leaving the larger proteins and most of the formed elements in the blood vessels.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Lymph – Tissue Fluid)"
+  },
+  {
+    "id": "bio-bfc-25",
+    "year": 2025,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "An open circulatory system, in which blood pumped by the heart passes through large vessels into open spaces or body cavities called sinuses, is present in:",
+    "options": [
+      "Annelids and chordates",
+      "Arthropods and molluscs",
+      "Platyhelminthes and annelids",
+      "Fishes and amphibians"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Open circulatory system is present in arthropods and molluscs in which blood pumped by the heart passes through large vessels into open spaces or body cavities called sinuses. Annelids and chordates have a closed circulatory system.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Circulatory Pathways)"
+  },
+  {
+    "id": "bio-bfc-26",
+    "year": 2024,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "Which of the following groups of vertebrates all possess a 4-chambered heart with complete double circulation?",
+    "options": [
+      "Fishes, amphibians, and reptiles",
+      "Amphibians, crocodiles, and mammals",
+      "Crocodiles, birds, and mammals",
+      "Fishes, crocodiles, and birds"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Crocodiles, birds and mammals possess a 4-chambered heart with two atria and two ventricles, exhibiting complete double circulation. Amphibians and reptiles (except crocodiles) have a 3-chambered heart.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Circulatory Pathways)"
+  },
+  {
+    "id": "bio-bfc-27",
+    "year": 2023,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "Identify the correct statement regarding the human heart:",
+    "options": [
+      "It is ectodermally derived and located in the abdominal cavity",
+      "It is protected by a single-walled membranous bag called pericardium",
+      "It is mesodermally derived, situated in the thoracic cavity between the two lungs, slightly tilted to the left",
+      "The inter-atrial septum is a thick fibrous tissue while the atrio-ventricular septum is a thin muscular wall"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Heart, the mesodermally derived organ, is situated in the thoracic cavity, in between the two lungs, slightly tilted to the left. It is protected by a double-walled membranous bag, pericardium, enclosing the pericardial fluid.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Human Circulatory System)"
+  },
+  {
+    "id": "bio-bfc-28",
+    "year": 2022,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "The opening between the right atrium and the right ventricle is guarded by which valve?",
+    "options": [
+      "Bicuspid (mitral) valve",
+      "Tricuspid valve",
+      "Pulmonary semilunar valve",
+      "Aortic semilunar valve"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The opening between the right atrium and the right ventricle is guarded by a valve formed of three muscular flaps or cusps, the tricuspid valve, whereas a bicuspid or mitral valve guards the opening between the left atrium and the left ventricle.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Human Circulatory System)"
+  },
+  {
+    "id": "bio-bfc-29",
+    "year": 2021,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "Which of the following represents the correct sequence of conduction of action potentials in the human heart?",
+    "options": [
+      "AVN → SAN → Bundle of His → Purkinje fibres",
+      "SAN → Purkinje fibres → AVN → Bundle of His",
+      "SAN → AVN → AV bundle (Bundle of His) → Bundle branches → Purkinje fibres",
+      "Bundle of His → AVN → SAN → Purkinje fibres"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Action potentials generated by the SAN pass to the AVN, then through the atrio-ventricular bundle (AV bundle / Bundle of His), which divides into right and left bundles giving rise to minute Purkinje fibres throughout the ventricular musculature.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Human Circulatory System)"
+  },
+  {
+    "id": "bio-bfc-30",
+    "year": 2020,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "Where are the Sino-atrial node (SAN) and Atrio-ventricular node (AVN) located in the human heart?",
+    "options": [
+      "SAN in upper right corner of left atrium; AVN in lower left corner of left atrium",
+      "SAN in right upper corner of right atrium; AVN in lower left corner of right atrium close to AV septum",
+      "SAN in inter-ventricular septum; AVN in right upper corner of right atrium",
+      "SAN in lower left corner of right atrium; AVN in right upper corner of right atrium"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "A patch of nodal tissue is present in the right upper corner of the right atrium called the sino-atrial node (SAN). Another mass of this tissue is seen in the lower left corner of the right atrium close to the atrio-ventricular septum called the atrio-ventricular node (AVN).",
+    "ncertRef": "Class 11 Biology · Ch 15 (Human Circulatory System)"
+  },
+  {
+    "id": "bio-bfc-31",
+    "year": 2019,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "During the 'joint diastole' phase of the cardiac cycle, which of the following events occurs?",
+    "options": [
+      "Tricuspid and bicuspid valves are closed, and semilunar valves are open",
+      "All four chambers of the heart are in a relaxed state, AV valves are open, and semilunar valves are closed",
+      "Only ventricles are relaxed while both atria undergo contraction",
+      "Blood is pumped out of the ventricles into the pulmonary artery and aorta"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "During joint diastole, all the four chambers of heart are in a relaxed state. The tricuspid and bicuspid valves are open, so blood from pulmonary veins and vena cava flows into the left and right ventricles respectively through the atria, while the semilunar valves are closed.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Cardiac Cycle)"
+  },
+  {
+    "id": "bio-bfc-32",
+    "year": 2025,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "Atrial systole increases the flow of blood into the ventricles by approximately:",
+    "options": ["10 per cent", "30 per cent", "50 per cent", "70 per cent"],
+    "correctIndex": 1,
+    "ncertExplanation": "The SAN generates an action potential which stimulates both the atria to undergo a simultaneous contraction – the atrial systole. This increases the flow of blood into the ventricles by about 30 per cent.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Cardiac Cycle)"
+  },
+  {
+    "id": "bio-bfc-33",
+    "year": 2024,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "The second heart sound ('dub') is produced at the beginning of ventricular diastole due to:",
+    "options": [
+      "Closure of tricuspid and bicuspid valves",
+      "Opening of tricuspid and bicuspid valves",
+      "Closure of the semilunar valves",
+      "Opening of the semilunar valves"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "As the ventricles relax (ventricular diastole), the ventricular pressure falls causing the closure of semilunar valves which prevents the backflow of blood into the ventricles. This produces the second heart sound (dub).",
+    "ncertRef": "Class 11 Biology · Ch 15 (Cardiac Cycle)"
+  },
+  {
+    "id": "bio-bfc-34",
+    "year": 2023,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "If the human heart beats 72 times per minute, what is the duration of one cardiac cycle and the approximate stroke volume of each ventricle?",
+    "options": [
+      "0.5 seconds; 50 mL",
+      "0.8 seconds; 70 mL",
+      "1.2 seconds; 100 mL",
+      "0.8 seconds; 120 mL"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Our heart normally beats 72 times per minute (60/72 = 0.8 seconds per cardiac cycle). During a cardiac cycle, each ventricle pumps out approximately 70 mL of blood which is called the stroke volume.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Cardiac Cycle)"
+  },
+  {
+    "id": "bio-bfc-35",
+    "year": 2022,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "In a standard electrocardiogram (ECG), what do the P-wave and T-wave respectively represent?",
+    "options": [
+      "Repolarisation of atria; depolarisation of ventricles",
+      "Depolarisation of atria; repolarisation of ventricles",
+      "Depolarisation of ventricles; repolarisation of atria",
+      "Contraction of ventricles; relaxation of atria"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The P-wave represents the electrical excitation (or depolarisation) of the atria, which leads to contraction of both the atria. The T-wave represents the return of the ventricles from excited to normal state (repolarisation), and the end of T-wave marks the end of systole.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Electrocardiograph – ECG)"
+  },
+  {
+    "id": "bio-bfc-36",
+    "year": 2021,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "To obtain a standard ECG for clinical evaluation, a patient is connected to the machine with three electrical leads placed on:",
+    "options": [
+      "One to each ankle and one to the chest",
+      "One to each wrist and one to the left ankle",
+      "Two to the chest and one to the right ankle",
+      "One to each wrist and one to the right ankle"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "To obtain a standard ECG, a patient is connected to the machine with three electrical leads (one to each wrist and to the left ankle) that continuously monitor the heart activity.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Electrocardiograph – ECG)"
+  },
+  {
+    "id": "bio-bfc-37",
+    "year": 2020,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "By counting the number of which feature in an ECG over a given time period, one can determine the heart beat rate of an individual?",
+    "options": [
+      "P-T intervals",
+      "QRS complexes",
+      "T-waves only",
+      "S-T segments"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "By counting the number of QRS complexes that occur in a given time period, one can determine the heart beat rate of an individual.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Electrocardiograph – ECG)"
+  },
+  {
+    "id": "bio-bfc-38",
+    "year": 2019,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "Which of the following correctly traces the pathway of pulmonary circulation in humans?",
+    "options": [
+      "Left ventricle → Aorta → Tissues → Vena cava → Right atrium",
+      "Right ventricle → Pulmonary artery → Lungs → Pulmonary veins → Left atrium",
+      "Right atrium → Pulmonary vein → Lungs → Pulmonary artery → Left ventricle",
+      "Left atrium → Pulmonary artery → Lungs → Pulmonary vein → Right ventricle"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Deoxygenated blood pumped into the pulmonary artery from the right ventricle is passed on to the lungs from where the oxygenated blood is carried by the pulmonary veins into the left atrium. This pathway constitutes the pulmonary circulation.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Double Circulation)"
+  },
+  {
+    "id": "bio-bfc-39",
+    "year": 2025,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "In the histological structure of arteries and veins, which layer consists of smooth muscle and elastic fibres and is comparatively much thinner in veins?",
+    "options": [
+      "Tunica intima",
+      "Tunica media",
+      "Tunica externa",
+      "Endocardium"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Each artery and vein consists of three layers: an inner lining of squamous endothelium (tunica intima), a middle layer of smooth muscle and elastic fibres (tunica media), and an external layer of fibrous connective tissue (tunica externa). The tunica media is comparatively thin in the veins.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Double Circulation)"
+  },
+  {
+    "id": "bio-bfc-40",
+    "year": 2024,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "The hepatic portal vein carries blood from the:",
+    "options": [
+      "Liver to the intestine",
+      "Intestine to the liver before it is delivered to the systemic circulation",
+      "Kidney to the inferior vena cava",
+      "Liver directly to the left atrium"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "A unique vascular connection exists between the digestive tract and liver called hepatic portal system. The hepatic portal vein carries blood from intestine to the liver before it is delivered to the systemic circulation.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Double Circulation)"
+  },
+  {
+    "id": "bio-bfc-41",
+    "year": 2023,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "Which of the following statements is TRUE regarding neural regulation of cardiac activity?",
+    "options": [
+      "A special neural centre in the cerebellum moderates cardiac function",
+      "Sympathetic neural signals decrease the rate of heart beat and cardiac output",
+      "Parasympathetic neural signals decrease the rate of heart beat, speed of conduction of action potential, and thereby cardiac output",
+      "Adrenal medullary hormones decrease the cardiac output"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "A special neural centre in the medulla oblongata can moderate cardiac function through the autonomic nervous system (ANS). Sympathetic signals increase heart rate and ventricular contraction strength; parasympathetic signals decrease heart rate, speed of conduction of action potential, and cardiac output. Adrenal medullary hormones can also increase cardiac output.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Regulation of Cardiac Activity)"
+  },
+  {
+    "id": "bio-bfc-42",
+    "year": 2022,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "Why is the human heart called 'myogenic'?",
+    "options": [
+      "Its contraction is initiated solely by motor nerves from the spinal cord",
+      "Its normal activities are regulated intrinsically (auto-regulated) by specialised muscles (nodal tissue)",
+      "It is composed exclusively of smooth muscle fibres",
+      "It depends completely on adrenal hormones for every beat"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Normal activities of the heart are regulated intrinsically, i.e., auto-regulated by specialised muscles (nodal tissue), hence the heart is called myogenic.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Regulation of Cardiac Activity)"
+  },
+  {
+    "id": "bio-bfc-43",
+    "year": 2021,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "In clinical measurement of blood pressure, what is the normal blood pressure and what threshold on repeated checks indicates hypertension?",
+    "options": [
+      "Normal: 100/70 mm Hg; Hypertension: 120/80 mm Hg or higher",
+      "Normal: 120/80 mm Hg; Hypertension: 140/90 mm Hg or higher",
+      "Normal: 140/90 mm Hg; Hypertension: 160/100 mm Hg or higher",
+      "Normal: 120/80 mm Hg; Hypertension: 125/85 mm Hg or higher"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "120/80 mm Hg is normal blood pressure (120 mm Hg systolic/pumping pressure and 80 mm Hg diastolic/resting pressure). If repeated checks of blood pressure of an individual is 140/90 or higher, it shows hypertension.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Disorders of Circulatory System)"
+  },
+  {
+    "id": "bio-bfc-44",
+    "year": 2020,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "Coronary Artery Disease (CAD), often referred to as atherosclerosis, is caused by the deposition of which substances that make the lumen of arteries narrower?",
+    "options": [
+      "Uric acid crystals and bile pigments",
+      "Calcium, fat, cholesterol, and fibrous tissues",
+      "Fibrinogen and albumin proteins",
+      "Mucopolysaccharides and oxalate crystals"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Coronary Artery Disease (CAD), often referred to as atherosclerosis, affects the vessels that supply blood to the heart muscle. It is caused by deposits of calcium, fat, cholesterol and fibrous tissues, which makes the lumen of arteries narrower.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Disorders of Circulatory System)"
+  },
+  {
+    "id": "bio-bfc-45",
+    "year": 2019,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "A symptom of acute chest pain appearing when no enough oxygen is reaching the heart muscle is known as:",
+    "options": [
+      "Cardiac arrest",
+      "Angina (angina pectoris)",
+      "Congestive heart failure",
+      "Heart block"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Angina, also called 'angina pectoris', is a symptom of acute chest pain that appears when no enough oxygen is reaching the heart muscle. It can occur in men and women of any age but is more common among the middle-aged and elderly.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Disorders of Circulatory System)"
+  },
+  {
+    "id": "bio-bfc-46",
+    "year": 2025,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "Match the circulatory disorders with their accurate NCERT descriptions:\n(a) Heart failure — (i) Heart stops beating\n(b) Cardiac arrest — (ii) Heart muscle is suddenly damaged by an inadequate blood supply\n(c) Heart attack — (iii) State of heart when it is not pumping blood effectively enough to meet body needs",
+    "options": [
+      "(a)-(iii), (b)-(i), (c)-(ii)",
+      "(a)-(i), (b)-(iii), (c)-(ii)",
+      "(a)-(ii), (b)-(i), (c)-(iii)",
+      "(a)-(iii), (b)-(ii), (c)-(i)"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Heart failure means the state of heart when it is not pumping blood effectively enough to meet the needs of the body (sometimes called congestive heart failure due to lung congestion). Cardiac arrest is when the heart stops beating, and heart attack is when the heart muscle is suddenly damaged by an inadequate blood supply.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Disorders of Circulatory System)"
+  },
+  {
+    "id": "bio-bfc-47",
+    "year": 2024,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "Which of the following statements about human erythrocytes (RBCs) is INCORRECT?",
+    "options": [
+      "They are devoid of nucleus in most mammals and are biconcave in shape",
+      "They are formed in the red bone marrow in adults",
+      "They are the most abundant of all the cells in blood",
+      "In healthy adults, they are formed in the spleen and destroyed in the red bone marrow"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "RBCs are formed in the red bone marrow in the adults and are destroyed in the spleen (graveyard of RBCs), not the other way around.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Formed Elements)"
+  },
+  {
+    "id": "bio-bfc-48",
+    "year": 2023,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "Which special system of blood vessels is present in the human body exclusively for the circulation of blood to and from the cardiac musculature?",
+    "options": [
+      "Hepatic portal system",
+      "Pulmonary system",
+      "Coronary system",
+      "Lymphatic system"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "A special coronary system of blood vessels is present in our body exclusively for the circulation of blood to and from the cardiac musculature.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Double Circulation)"
+  },
+  {
+    "id": "bio-bfc-49",
+    "year": 2022,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "What is the normal total leucocyte (WBC) count in a healthy adult human, and which cells among them are responsible for immune responses via B and T forms?",
+    "options": [
+      "6000–8000 mm⁻³; Lymphocytes (20–25%)",
+      "1,50,000–3,50,000 mm⁻³; Monocytes (6–8%)",
+      "6000–8000 mm⁻³; Neutrophils (60–65%)",
+      "5–5.5 millions mm⁻³; Basophils (0.5–1%)"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Leucocytes (WBCs) are relatively lesser in number, averaging 6000–8000 mm⁻³ of blood. Lymphocytes (20–25 per cent) are of two major types – 'B' and 'T' forms, both responsible for immune responses of the body.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Formed Elements)"
+  },
+  {
+    "id": "bio-bfc-50",
+    "year": 2021,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "What is the cardiac output of an individual whose stroke volume is 80 mL and heart rate is 75 beats per minute?",
+    "options": [
+      "4500 mL per minute",
+      "5000 mL per minute",
+      "6000 mL per minute",
+      "7500 mL per minute"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Cardiac output = Stroke volume × Heart rate (number of beats per minute) = 80 mL × 75 min⁻¹ = 6000 mL (6 litres) per minute.",
+    "ncertRef": "Class 11 Biology · Ch 15 (Cardiac Cycle)"
   }
 ]

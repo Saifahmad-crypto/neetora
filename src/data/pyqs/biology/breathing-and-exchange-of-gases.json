@@ -128,5 +128,615 @@
     "correctIndex": 1,
     "ncertExplanation": "Emphysema is a chronic disorder in which alveolar walls are damaged due to which respiratory surface is decreased. One of the major causes of this is cigarette smoking.",
     "ncertRef": "Class 11 Biology · Ch 14 (Disorders of Respiratory System)"
+  },
+  {
+    "id": "bio-beg-11",
+    "year": 2025,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "Match the organisms with their respiratory structures: (A) Earthworm, (B) Insects, (C) Aquatic arthropods, (D) Birds and reptiles; (i) Tracheal tubes, (ii) Moist cuticle, (iii) Lungs, (iv) Gills.",
+    "options": [
+      "(A)-(ii), (B)-(i), (C)-(iv), (D)-(iii)",
+      "(A)-(i), (B)-(ii), (C)-(iv), (D)-(iii)",
+      "(A)-(ii), (B)-(iv), (C)-(i), (D)-(iii)",
+      "(A)-(iii), (B)-(i), (C)-(iv), (D)-(ii)"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Earthworms use their moist cuticle, insects have a network of tubes (tracheal tubes), aquatic arthropods and molluscs use special vascularised structures called gills, and reptiles, birds and mammals respire through lungs.",
+    "ncertRef": "Class 11 Biology · Ch 14 (Respiratory Organs)"
+  },
+  {
+    "id": "bio-beg-12",
+    "year": 2019,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "Lower invertebrates like sponges, coelenterates, and flatworms exchange O2 with CO2 by:",
+    "options": [
+      "Special vascularised structures called gills",
+      "Simple diffusion over their entire body surface",
+      "A network of tracheal tubes",
+      "Vascularised bags called lungs"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Lower invertebrates like sponges, coelenterates, flatworms, etc., exchange O2 with CO2 by simple diffusion over their entire body surface.",
+    "ncertRef": "Class 11 Biology · Ch 14 (Respiratory Organs)"
+  },
+  {
+    "id": "bio-beg-13",
+    "year": 2020,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "In humans, the trachea is a straight tube extending up to the mid-thoracic cavity, which divides into a right and left primary bronchi at the level of:",
+    "options": [
+      "3rd thoracic vertebra",
+      "5th thoracic vertebra",
+      "7th cervical vertebra",
+      "9th thoracic vertebra"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Trachea is a straight tube extending up to the mid-thoracic cavity, which divides at the level of 5th thoracic vertebra into a right and left primary bronchi.",
+    "ncertRef": "Class 11 Biology · Ch 14 (Human Respiratory System)"
+  },
+  {
+    "id": "bio-beg-14",
+    "year": 2021,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "During swallowing, food is prevented from entering the larynx through the glottis by a thin elastic cartilaginous flap called:",
+    "options": ["Uvula", "Epiglottis", "Pharynx", "Pleura"],
+    "correctIndex": 1,
+    "ncertExplanation": "During swallowing glottis can be covered by a thin elastic cartilaginous flap called epiglottis to prevent the entry of food into the larynx.",
+    "ncertRef": "Class 11 Biology · Ch 14 (Human Respiratory System)"
+  },
+  {
+    "id": "bio-beg-15",
+    "year": 2022,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "Incomplete cartilaginous rings support all of the following structures of the human respiratory tract EXCEPT:",
+    "options": [
+      "Trachea",
+      "Primary and secondary bronchi",
+      "Initial bronchioles",
+      "Alveoli"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "The tracheae, primary, secondary and tertiary bronchi, and initial bronchioles are supported by incomplete cartilaginous rings; alveoli are thin, irregular-walled and vascularised bag-like structures without cartilaginous rings.",
+    "ncertRef": "Class 11 Biology · Ch 14 (Human Respiratory System)"
+  },
+  {
+    "id": "bio-beg-16",
+    "year": 2023,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "Which of the following is NOT a function of the conducting part of the human respiratory system (external nostrils up to terminal bronchioles)?",
+    "options": [
+      "Transports atmospheric air to the alveoli",
+      "Clears the air from foreign particles and humidifies it",
+      "Brings the air to body temperature",
+      "Provides the site for actual diffusion of O2 and CO2 between blood and atmospheric air"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "The conducting part transports atmospheric air to the alveoli, clears it from foreign particles, humidifies and brings the air to body temperature. The exchange part (alveoli and their ducts) is the site of actual diffusion of O2 and CO2.",
+    "ncertRef": "Class 11 Biology · Ch 14 (Human Respiratory System)"
+  },
+  {
+    "id": "bio-beg-17",
+    "year": 2024,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "Regarding the pleural membranes enclosing the human lungs, which statement is correct?",
+    "options": [
+      "The outer pleural membrane is in close contact with the lung surface",
+      "The inner pleural membrane is in close contact with the thoracic lining",
+      "Pleural fluid between the two membranes reduces friction on the lung surface",
+      "The lungs are enclosed by a single-layered membrane without fluid"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "The lungs are covered by a double-layered pleura, with pleural fluid between them that reduces friction on the lung-surface. The outer pleural membrane is in close contact with the thoracic lining whereas the inner pleural membrane is in contact with the lung surface.",
+    "ncertRef": "Class 11 Biology · Ch 14 (Human Respiratory System)"
+  },
+  {
+    "id": "bio-beg-18",
+    "year": 2025,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "Anatomically, the human thoracic chamber is an air-tight chamber formed:",
+    "options": [
+      "Dorsally by sternum, ventrally by vertebral column, laterally by ribs",
+      "Dorsally by vertebral column, ventrally by sternum, laterally by ribs, and on the lower side by dome-shaped diaphragm",
+      "Dorsally by ribs, ventrally by diaphragm, laterally by sternum",
+      "Dorsally by vertebral column, ventrally by diaphragm, laterally by clavicle"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The thoracic chamber is formed dorsally by the vertebral column, ventrally by the sternum, laterally by the ribs and on the lower side by the dome-shaped diaphragm.",
+    "ncertRef": "Class 11 Biology · Ch 14 (Human Respiratory System)"
+  },
+  {
+    "id": "bio-beg-19",
+    "year": 2019,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "During inspiration in humans, contraction of the diaphragm and external inter-costal muscles increases the volume of the thoracic chamber respectively in:",
+    "options": [
+      "Dorso-ventral axis and antero-posterior axis",
+      "Antero-posterior axis and dorso-ventral axis",
+      "Lateral axis and antero-posterior axis",
+      "Antero-posterior axis only"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Contraction of the diaphragm increases the volume of thoracic chamber in the antero-posterior axis, while contraction of external inter-costal muscles lifts up the ribs and sternum causing an increase in the volume of the thoracic chamber in the dorso-ventral axis.",
+    "ncertRef": "Class 11 Biology · Ch 14 (Mechanism of Breathing)"
+  },
+  {
+    "id": "bio-beg-20",
+    "year": 2020,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "Inspiration in humans can occur if:",
+    "options": [
+      "Intra-pulmonary pressure is higher than atmospheric pressure",
+      "Intra-pulmonary pressure is less than atmospheric pressure (negative pressure in lungs)",
+      "Diaphragm and external inter-costal muscles relax",
+      "Thoracic volume decreases resulting in air movement into the lungs"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Inspiration can occur if the pressure within the lungs (intra-pulmonary pressure) is less than the atmospheric pressure, i.e., there is a negative pressure in the lungs with respect to atmospheric pressure.",
+    "ncertRef": "Class 11 Biology · Ch 14 (Mechanism of Breathing)"
+  },
+  {
+    "id": "bio-beg-21",
+    "year": 2021,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "During normal expiration in humans:",
+    "options": [
+      "Diaphragm contracts and moves downwards",
+      "External inter-costal muscles contract to lift the ribs and sternum",
+      "Diaphragm and inter-costal muscles relax, reducing thoracic and pulmonary volume",
+      "Intra-pulmonary pressure drops below atmospheric pressure"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Relaxation of the diaphragm and the inter-costal muscles returns the diaphragm and sternum to their normal positions and reduces the thoracic volume and thereby the pulmonary volume, increasing intra-pulmonary pressure slightly above atmospheric pressure and causing expulsion of air.",
+    "ncertRef": "Class 11 Biology · Ch 14 (Mechanism of Breathing)"
+  },
+  {
+    "id": "bio-beg-22",
+    "year": 2022,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "Humans have the ability to increase the strength of inspiration and expiration with the help of additional muscles located in the:",
+    "options": ["Neck", "Abdomen", "Back", "Pelvis"],
+    "correctIndex": 1,
+    "ncertExplanation": "We have the ability to increase the strength of inspiration and expiration with the help of additional muscles in the abdomen.",
+    "ncertRef": "Class 11 Biology · Ch 14 (Mechanism of Breathing)"
+  },
+  {
+    "id": "bio-beg-23",
+    "year": 2023,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "On an average, a healthy human breathes how many times per minute?",
+    "options": [
+      "6–8 times/minute",
+      "12–16 times/minute",
+      "24–30 times/minute",
+      "70–72 times/minute"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "On an average, a healthy human breathes 12–16 times/minute.",
+    "ncertRef": "Class 11 Biology · Ch 14 (Mechanism of Breathing)"
+  },
+  {
+    "id": "bio-beg-24",
+    "year": 2024,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "A healthy man can inspire or expire approximately how much volume of air per minute during normal breathing?",
+    "options": [
+      "500–1000 mL",
+      "2500–3000 mL",
+      "6000–8000 mL",
+      "10000–12000 mL"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Tidal volume is approx. 500 mL, i.e., a healthy man can inspire or expire approximately 6000 to 8000 mL of air per minute (500 mL x 12–16 breaths/min).",
+    "ncertRef": "Class 11 Biology · Ch 14 (Respiratory Volumes and Capacities)"
+  },
+  {
+    "id": "bio-beg-25",
+    "year": 2025,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "Which respiratory volume cannot be directly measured by a simple spirometer?",
+    "options": [
+      "Tidal Volume (TV)",
+      "Inspiratory Reserve Volume (IRV)",
+      "Expiratory Reserve Volume (ERV)",
+      "Residual Volume (RV)"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Residual Volume (RV) is the volume of air remaining in the lungs even after a forcible expiration (1100–1200 mL), and hence cannot be exhaled or directly measured by a simple spirometer.",
+    "ncertRef": "Class 11 Biology · Ch 14 (Respiratory Volumes and Capacities)"
+  },
+  {
+    "id": "bio-beg-26",
+    "year": 2019,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "The volume of air that will remain in the lungs after a normal expiration is called:",
+    "options": [
+      "Expiratory Capacity (EC)",
+      "Functional Residual Capacity (FRC)",
+      "Vital Capacity (VC)",
+      "Inspiratory Capacity (IC)"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Functional Residual Capacity (FRC) is the volume of air that will remain in the lungs after a normal expiration, which includes ERV + RV.",
+    "ncertRef": "Class 11 Biology · Ch 14 (Respiratory Volumes and Capacities)"
+  },
+  {
+    "id": "bio-beg-27",
+    "year": 2020,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "Total Lung Capacity (TLC) of a human lung can be expressed as:",
+    "options": [
+      "TV + IRV + ERV",
+      "ERV + RV",
+      "VC + RV",
+      "IC + ERV"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Total Lung Capacity (TLC) is the total volume of air accommodated in the lungs at the end of a forced inspiration, which includes RV, ERV, TV and IRV, or Vital Capacity + Residual Volume (VC + RV).",
+    "ncertRef": "Class 11 Biology · Ch 14 (Respiratory Volumes and Capacities)"
+  },
+  {
+    "id": "bio-beg-28",
+    "year": 2021,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "If a person has TV = 500 mL, IRV = 2800 mL, ERV = 1100 mL, and RV = 1200 mL, what will be his Functional Residual Capacity (FRC) and Inspiratory Capacity (IC) respectively?",
+    "options": [
+      "2300 mL and 3300 mL",
+      "1600 mL and 3900 mL",
+      "3300 mL and 2300 mL",
+      "4400 mL and 5600 mL"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "FRC = ERV + RV = 1100 + 1200 = 2300 mL, and IC = TV + IRV = 500 + 2800 = 3300 mL.",
+    "ncertRef": "Class 11 Biology · Ch 14 (Respiratory Volumes and Capacities)"
+  },
+  {
+    "id": "bio-beg-29",
+    "year": 2022,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "What is the normal range of Residual Volume (RV) in a healthy adult human?",
+    "options": [
+      "500 mL",
+      "1100 mL to 1200 mL",
+      "2500 mL to 3000 mL",
+      "4000 mL to 4600 mL"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Residual Volume (RV) averages 1100 mL to 1200 mL in a healthy adult human.",
+    "ncertRef": "Class 11 Biology · Ch 14 (Respiratory Volumes and Capacities)"
+  },
+  {
+    "id": "bio-beg-30",
+    "year": 2023,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "Which option correctly represents the partial pressures (in mm Hg) of O2 and CO2 in oxygenated blood and deoxygenated blood respectively?",
+    "options": [
+      "Oxygenated: pO2 = 95, pCO2 = 40; Deoxygenated: pO2 = 40, pCO2 = 45",
+      "Oxygenated: pO2 = 104, pCO2 = 40; Deoxygenated: pO2 = 45, pCO2 = 40",
+      "Oxygenated: pO2 = 159, pCO2 = 0.3; Deoxygenated: pO2 = 40, pCO2 = 45",
+      "Oxygenated: pO2 = 40, pCO2 = 45; Deoxygenated: pO2 = 95, pCO2 = 40"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "According to NCERT Table 14.1, in oxygenated blood pO2 is 95 mm Hg and pCO2 is 40 mm Hg, while in deoxygenated blood pO2 is 40 mm Hg and pCO2 is 45 mm Hg.",
+    "ncertRef": "Class 11 Biology · Ch 14 (Exchange of Gases)"
+  },
+  {
+    "id": "bio-beg-31",
+    "year": 2024,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "The partial pressures of O2 and CO2 (in mm Hg) in the body tissues are:",
+    "options": [
+      "pO2 = 95, pCO2 = 40",
+      "pO2 = 104, pCO2 = 40",
+      "pO2 = 40, pCO2 = 45",
+      "pO2 = 159, pCO2 = 0.3"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In tissues, pO2 is 40 mm Hg and pCO2 is 45 mm Hg.",
+    "ncertRef": "Class 11 Biology · Ch 14 (Exchange of Gases)"
+  },
+  {
+    "id": "bio-beg-32",
+    "year": 2025,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "Why is the amount of CO2 that can diffuse through the diffusion membrane per unit difference in partial pressure much higher compared to that of O2?",
+    "options": [
+      "Partial pressure gradient of CO2 is 100 times larger than that of O2",
+      "Solubility of CO2 is 20–25 times higher than that of O2",
+      "CO2 is actively transported across the alveolar epithelium using ATP",
+      "Molecular weight of CO2 is smaller than O2"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "As the solubility of CO2 is 20–25 times higher than that of O2, the amount of CO2 that can diffuse through the diffusion membrane per unit difference in partial pressure is much higher compared to that of O2.",
+    "ncertRef": "Class 11 Biology · Ch 14 (Exchange of Gases)"
+  },
+  {
+    "id": "bio-beg-33",
+    "year": 2019,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "The diffusion membrane in the human lung is made up of which three major layers?",
+    "options": [
+      "Thin squamous epithelium of alveoli, basement substance, and endothelium of alveolar capillaries",
+      "Columnar epithelium of alveoli, smooth muscle layer, and endothelium of capillaries",
+      "Cuboidal epithelium of bronchioles, pleural membrane, and basement substance",
+      "Squamous epithelium of alveoli, cartilaginous ring, and capillary endothelium"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "The diffusion membrane is made up of three major layers namely, the thin squamous epithelium of alveoli, the endothelium of alveolar capillaries, and the basement substance in between them.",
+    "ncertRef": "Class 11 Biology · Ch 14 (Exchange of Gases)"
+  },
+  {
+    "id": "bio-beg-34",
+    "year": 2020,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "What is the total thickness of the alveolar diffusion membrane?",
+    "options": [
+      "Between 2 mm and 5 mm",
+      "About 1 cm",
+      "Much less than a millimetre",
+      "Approximately 1.5 mm"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "The total thickness of the diffusion membrane is much less than a millimetre, making all factors in the body favourable for diffusion of O2 from alveoli to tissues and CO2 from tissues to alveoli.",
+    "ncertRef": "Class 11 Biology · Ch 14 (Exchange of Gases)"
+  },
+  {
+    "id": "bio-beg-35",
+    "year": 2021,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "What percentage of O2 is transported by RBCs in the blood, and how much is carried in a dissolved state through the plasma?",
+    "options": [
+      "70% by RBCs and 30% in plasma",
+      "97% by RBCs and 3% in plasma",
+      "20–25% by RBCs and 75% in plasma",
+      "90% by RBCs and 10% in plasma"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "About 97 per cent of O2 is transported by RBCs in the blood, and the remaining 3 per cent of O2 is carried in a dissolved state through the plasma.",
+    "ncertRef": "Class 11 Biology · Ch 14 (Transport of Gases)"
+  },
+  {
+    "id": "bio-beg-36",
+    "year": 2022,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "Each haemoglobin molecule can carry a maximum of how many molecules of O2?",
+    "options": ["One", "Two", "Four", "Eight"],
+    "correctIndex": 2,
+    "ncertExplanation": "Haemoglobin is a red coloured iron containing pigment present in the RBCs. O2 can bind with haemoglobin in a reversible manner to form oxyhaemoglobin; each haemoglobin molecule can carry a maximum of four molecules of O2.",
+    "ncertRef": "Class 11 Biology · Ch 14 (Transport of Oxygen)"
+  },
+  {
+    "id": "bio-beg-37",
+    "year": 2023,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "When percentage saturation of haemoglobin with O2 is plotted against pO2, the oxygen dissociation curve obtained is:",
+    "options": ["Hyperbolic", "Linear", "Sigmoid", "Bell-shaped"],
+    "correctIndex": 2,
+    "ncertExplanation": "A sigmoid curve is obtained when percentage saturation of haemoglobin with O2 is plotted against the pO2. This curve is called the Oxygen dissociation curve.",
+    "ncertRef": "Class 11 Biology · Ch 14 (Transport of Oxygen)"
+  },
+  {
+    "id": "bio-beg-38",
+    "year": 2024,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "Which set of conditions in the tissues favours the dissociation of oxygen from oxyhaemoglobin (shifting the oxygen dissociation curve to the right)?",
+    "options": [
+      "High pO2, low pCO2, high pH, low temperature",
+      "Low pO2, high pCO2, high H+ concentration, higher temperature",
+      "Low pO2, low pCO2, low H+ concentration, low temperature",
+      "High pO2, high pCO2, lesser H+ concentration, higher temperature"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In the tissues, where low pO2, high pCO2, high H+ concentration and higher temperature exist, the conditions are favourable for dissociation of oxygen from the oxyhaemoglobin.",
+    "ncertRef": "Class 11 Biology · Ch 14 (Transport of Oxygen)"
+  },
+  {
+    "id": "bio-beg-39",
+    "year": 2025,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "Approximately what percentage of CO2 is transported by RBCs as carbamino-haemoglobin, and how much is carried in a dissolved state through plasma?",
+    "options": [
+      "20–25% as carbamino-haemoglobin and about 7% in dissolved state",
+      "70% as carbamino-haemoglobin and 3% in dissolved state",
+      "7% as carbamino-haemoglobin and 20–25% in dissolved state",
+      "97% as carbamino-haemoglobin and 3% in dissolved state"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Nearly 20–25 per cent of CO2 is transported by RBCs as carbamino-haemoglobin, 70 per cent as bicarbonate, and about 7 per cent is carried in a dissolved state through plasma.",
+    "ncertRef": "Class 11 Biology · Ch 14 (Transport of Gases)"
+  },
+  {
+    "id": "bio-beg-40",
+    "year": 2019,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "In the tissues, high pCO2 and low pO2 favour:",
+    "options": [
+      "Dissociation of CO2 from carbamino-haemoglobin",
+      "More binding of CO2 with haemoglobin to form carbamino-haemoglobin",
+      "Formation of oxyhaemoglobin from deoxyhaemoglobin",
+      "Conversion of bicarbonate into carbonic acid in plasma"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "When pCO2 is high and pO2 is low as in the tissues, more binding of carbon dioxide occurs to haemoglobin forming carbamino-haemoglobin; whereas when pCO2 is low and pO2 is high as in the alveoli, dissociation of CO2 from carbamino-haemoglobin takes place.",
+    "ncertRef": "Class 11 Biology · Ch 14 (Transport of Carbon dioxide)"
+  },
+  {
+    "id": "bio-beg-41",
+    "year": 2020,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "Which enzyme is present in very high concentration in RBCs (and in minute quantities in plasma too) to catalyse the reversible reaction between CO2 + H2O and H2CO3?",
+    "options": [
+      "Carboxypeptidase",
+      "Carbonic anhydrase",
+      "Succinate dehydrogenase",
+      "Catalase"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "RBCs contain a very high concentration of the enzyme carbonic anhydrase and minute quantities of the same is present in the plasma too, facilitating the reversible reaction CO2 + H2O <-> H2CO3 <-> HCO3- + H+.",
+    "ncertRef": "Class 11 Biology · Ch 14 (Transport of Carbon dioxide)"
+  },
+  {
+    "id": "bio-beg-42",
+    "year": 2021,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "Every 100 ml of deoxygenated blood delivers approximately how much CO2 to the alveoli?",
+    "options": ["2 ml of CO2", "4 ml of CO2", "5 ml of CO2", "10 ml of CO2"],
+    "correctIndex": 1,
+    "ncertExplanation": "Every 100 ml of deoxygenated blood delivers approximately 4 ml of CO2 to the alveoli.",
+    "ncertRef": "Class 11 Biology · Ch 14 (Transport of Carbon dioxide)"
+  },
+  {
+    "id": "bio-beg-43",
+    "year": 2022,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "At the alveolar site where pCO2 is low, the reaction catalysed by carbonic anhydrase proceeds in which direction?",
+    "options": [
+      "Formation of HCO3- and H+ from CO2 and H2O",
+      "Formation of CO2 and H2O from HCO3- and H+",
+      "Binding of CO2 to haemoglobin to form carbamino-haemoglobin",
+      "Irreversible oxidation of bicarbonate ions"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "At the tissue site where partial pressure of CO2 is high, CO2 diffuses into blood and forms HCO3- and H+. At the alveolar site where pCO2 is low, the reaction proceeds in the opposite direction leading to the formation of CO2 and H2O.",
+    "ncertRef": "Class 11 Biology · Ch 14 (Transport of Carbon dioxide)"
+  },
+  {
+    "id": "bio-beg-44",
+    "year": 2023,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "Which specialised centre primarily responsible for the regulation of respiration is located in the medulla region of the brain?",
+    "options": [
+      "Pneumotaxic centre",
+      "Respiratory rhythm centre",
+      "Hypothalamic centre",
+      "Cerebellar cortex"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "A specialised centre present in the medulla region of the brain called respiratory rhythm centre is primarily responsible for the regulation of respiration.",
+    "ncertRef": "Class 11 Biology · Ch 14 (Regulation of Respiration)"
+  },
+  {
+    "id": "bio-beg-45",
+    "year": 2024,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "Neural signals from the pneumotaxic centre can alter the respiratory rate by:",
+    "options": [
+      "Increasing the duration of inspiration",
+      "Reducing the duration of inspiration",
+      "Directly contracting the diaphragm",
+      "Inhibiting chemoreceptors in the carotid artery"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Neural signal from the pneumotaxic centre (in pons) can reduce the duration of inspiration and thereby alter the respiratory rate.",
+    "ncertRef": "Class 11 Biology · Ch 14 (Regulation of Respiration)"
+  },
+  {
+    "id": "bio-beg-46",
+    "year": 2025,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "A chemosensitive area situated adjacent to the respiratory rhythm centre is highly sensitive to:",
+    "options": [
+      "O2 and nitrogen levels",
+      "CO2 and hydrogen ions (H+)",
+      "Only O2 partial pressure",
+      "Bicarbonate and chloride ions only"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "A chemosensitive area is situated adjacent to the rhythm centre which is highly sensitive to CO2 and hydrogen ions. Increase in these substances can activate this centre, which signals the rhythm centre to make necessary adjustments.",
+    "ncertRef": "Class 11 Biology · Ch 14 (Regulation of Respiration)"
+  },
+  {
+    "id": "bio-beg-47",
+    "year": 2019,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "Peripheral receptors associated with the aortic arch and carotid artery can recognise changes in:",
+    "options": [
+      "CO2 and H+ concentration and send necessary signals to the rhythm centre",
+      "O2 concentration exclusively and inhibit the pneumotaxic centre",
+      "Pleural fluid pressure only",
+      "Nitrogen concentration in arterial blood"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Receptors associated with aortic arch and carotid artery also can recognise changes in CO2 and H+ concentration and send necessary signals to the rhythm centre for remedial actions.",
+    "ncertRef": "Class 11 Biology · Ch 14 (Regulation of Respiration)"
+  },
+  {
+    "id": "bio-beg-48",
+    "year": 2020,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "With reference to the neural and chemical regulation of respiration in humans, what is the role of oxygen?",
+    "options": [
+      "It is the primary stimulus for the central chemosensitive area",
+      "The role of oxygen in the regulation of respiratory rhythm is quite insignificant",
+      "It directly stimulates the pneumotaxic centre in the pons",
+      "It inhibits the respiratory rhythm centre during exercise"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "NCERT explicitly states that the role of oxygen in the regulation of respiratory rhythm is quite insignificant.",
+    "ncertRef": "Class 11 Biology · Ch 14 (Regulation of Respiration)"
+  },
+  {
+    "id": "bio-beg-49",
+    "year": 2021,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "Difficulty in breathing causing wheezing due to inflammation of bronchi and bronchioles is a characteristic feature of:",
+    "options": ["Emphysema", "Asthma", "Silicosis", "Pneumonia"],
+    "correctIndex": 1,
+    "ncertExplanation": "Asthma is a difficulty in breathing causing wheezing due to inflammation of bronchi and bronchioles.",
+    "ncertRef": "Class 11 Biology · Ch 14 (Disorders of Respiratory System)"
+  },
+  {
+    "id": "bio-beg-50",
+    "year": 2022,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "Which of the following correctly represents the five sequential steps of respiration in humans?",
+    "options": [
+      "Pulmonary ventilation -> Diffusion across alveolar membrane -> Transport of gases by blood -> Diffusion between blood and tissues -> Utilisation of O2 by cells",
+      "Diffusion across alveolar membrane -> Pulmonary ventilation -> Transport of gases by blood -> Utilisation of O2 by cells -> Diffusion at tissues",
+      "Transport of gases by blood -> Pulmonary ventilation -> Diffusion across alveolar membrane -> Diffusion at tissues -> Cellular respiration",
+      "Pulmonary ventilation -> Transport of gases by blood -> Diffusion across alveolar membrane -> Utilisation of O2 by cells -> Diffusion at tissues"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Respiration involves: (i) breathing or pulmonary ventilation, (ii) diffusion of gases across alveolar membrane, (iii) transport of gases by the blood, (iv) diffusion of O2 and CO2 between blood and tissues, and (v) utilisation of O2 by the cells for catabolic reactions.",
+    "ncertRef": "Class 11 Biology · Ch 14 (Mechanism of Breathing)"
   }
 ]

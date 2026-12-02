@@ -123,5 +123,610 @@
     "correctIndex": 1,
     "ncertExplanation": "The living differentiated cells that by now have lost the capacity to divide can regain the capacity of division under certain conditions; this phenomenon is termed dedifferentiation.",
     "ncertRef": "Class 11 Biology · Ch 13 (Differentiation, Dedifferentiation and Redifferentiation)"
+  },
+  {
+    "id": "bio-pgd-11",
+    "year": 2025,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "Plant growth is described as an 'open form of growth' because:",
+    "options": [
+      "Cells stop dividing once the plant reaches reproductive maturity",
+      "New cells are always being added to the plant body by the activity of the meristem",
+      "Growth occurs exclusively in the girth of the stem throughout life",
+      "All differentiated cells of the plant retain the capacity to divide throughout life"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Plants retain the capacity for unlimited growth throughout their life due to the presence of meristems at certain locations. This form of growth wherein new cells are always being added to the plant body by the activity of the meristem is called the open form of growth.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Plant Growth Generally is Indeterminate)"
+  },
+  {
+    "id": "bio-pgd-12",
+    "year": 2019,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "One single maize root apical meristem can give rise to more than how many new cells per hour?",
+    "options": ["1,750", "17,500", "3,50,000", "1,75,000"],
+    "correctIndex": 1,
+    "ncertExplanation": "According to NCERT, one single maize root apical meristem can give rise to more than 17,500 new cells per hour, whereas cells in a watermelon may increase in size by up to 3,50,000 times.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Growth is Measurable)"
+  },
+  {
+    "id": "bio-pgd-13",
+    "year": 2020,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "Cells in a watermelon may increase in size by up to 3,50,000 times. Which parameter of growth is being expressed here?",
+    "options": [
+      "Increase in fresh weight",
+      "Increase in cell number",
+      "Increase in surface area",
+      "Increase in cell size"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "In maize root apical meristem, growth is expressed as increase in cell number (17,500 new cells/hr), while in watermelon it is expressed as increase in cell size (up to 3,50,000 times).",
+    "ncertRef": "Class 11 Biology · Ch 13 (Growth is Measurable)"
+  },
+  {
+    "id": "bio-pgd-14",
+    "year": 2021,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "Growth of a pollen tube and growth in a dorsiventral leaf are measured respectively in terms of:",
+    "options": [
+      "Surface area and length",
+      "Length and surface area",
+      "Dry weight and cell number",
+      "Volume and fresh weight"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Growth of a pollen tube is measured in terms of its length, whereas an increase in surface area denotes the growth in a dorsiventral leaf.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Growth is Measurable)"
+  },
+  {
+    "id": "bio-pgd-15",
+    "year": 2022,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "Which of the following is NOT a characteristic feature of cells in the meristematic phase of growth?",
+    "options": [
+      "Rich in protoplasm and possess large conspicuous nuclei",
+      "Cell walls are primary in nature, thin and cellulosic",
+      "Abundant plasmodesmatal connections",
+      "Increased vacuolation and deposition of thick lignified secondary walls"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Cells in the meristematic phase are rich in protoplasm, possess large conspicuous nuclei, and have thin, cellulosic primary cell walls with abundant plasmodesmatal connections. Increased vacuolation occurs in the elongation phase and wall thickening occurs in the maturation phase.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Phases of Growth)"
+  },
+  {
+    "id": "bio-pgd-16",
+    "year": 2023,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "Increased vacuolation, cell enlargement, and new cell wall deposition are the characteristic features of cells in which phase of growth?",
+    "options": [
+      "Meristematic phase",
+      "Elongation phase",
+      "Maturation phase",
+      "Senescence phase"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The cells proximal (just next, away from the tip) to the meristematic zone represent the phase of elongation. Increased vacuolation, cell enlargement and new cell wall deposition are the characteristics of the cells in this phase.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Phases of Growth)"
+  },
+  {
+    "id": "bio-pgd-17",
+    "year": 2024,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "In arithmetic growth, following mitotic cell division:",
+    "options": [
+      "Both progeny cells continue to divide mitotically",
+      "Only one daughter cell continues to divide while the other differentiates and matures",
+      "Both progeny cells immediately differentiate and lose the ability to divide",
+      "Growth rate increases exponentially with time producing a sigmoid curve"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In arithmetic growth, following mitotic cell division, only one daughter cell continues to divide while the other differentiates and matures (e.g., a root elongating at a constant rate).",
+    "ncertRef": "Class 11 Biology · Ch 13 (Growth Rates)"
+  },
+  {
+    "id": "bio-pgd-18",
+    "year": 2025,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "The mathematical expression for arithmetic growth, which yields a linear curve when length is plotted against time, is:",
+    "options": [
+      "W1 = W0 e^rt",
+      "Lt = L0 + rt",
+      "Lt = L0 e^rt",
+      "W1 = W0 + rt"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Arithmetic growth is mathematically expressed as Lt = L0 + rt, where Lt is length at time 't', L0 is length at time zero, and r is growth rate / elongation per unit time.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Growth Rates)"
+  },
+  {
+    "id": "bio-pgd-19",
+    "year": 2019,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "In the exponential growth equation W1 = W0 e^rt, what does 'r' represent?",
+    "options": [
+      "Absolute growth rate",
+      "Relative growth rate and measure of the ability of the plant to produce new plant material (efficiency index)",
+      "Initial size at the beginning of the lag phase",
+      "Final stationary size of the organ"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In W1 = W0 e^rt, r is the relative growth rate and is also the measure of the ability of the plant to produce new plant material, referred to as efficiency index.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Growth Rates)"
+  },
+  {
+    "id": "bio-pgd-20",
+    "year": 2020,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "A typical sigmoid (S-curve) growth pattern characteristic of a living organism growing in a natural environment shows which sequence of phases?",
+    "options": [
+      "Log phase -> Lag phase -> Stationary phase",
+      "Lag phase -> Log (exponential) phase -> Stationary phase",
+      "Stationary phase -> Lag phase -> Log phase",
+      "Lag phase -> Stationary phase -> Exponential phase"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In geometrical growth, the initial growth is slow (lag phase), and it increases rapidly thereafter at an exponential rate (log or exponential phase), followed by slowing down due to limited nutrient supply leading to a stationary phase, forming a sigmoid curve.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Growth Rates)"
+  },
+  {
+    "id": "bio-pgd-21",
+    "year": 2021,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "Two leaves A and B have initial surface areas of 5 cm^2 and 50 cm^2 respectively. Both increase their surface area by 5 cm^2 in a given time. Which statement correctly compares their absolute growth rate (AGR) and relative growth rate (RGR)?",
+    "options": [
+      "Both leaves have the same AGR, while leaf A has a higher RGR",
+      "Leaf B has a higher AGR and a higher RGR",
+      "Both leaves have the same RGR, while leaf B has a higher AGR",
+      "Leaf A has a higher AGR, while both have the same RGR"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Both leaves increased in area by 5 cm^2 in the given time, so their absolute growth rate is identical. However, relative growth rate (growth per unit initial size) is 5/5 = 100% for leaf A and 5/50 = 10% for leaf B, so leaf A has a much higher RGR.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Growth Rates)"
+  },
+  {
+    "id": "bio-pgd-22",
+    "year": 2022,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "Which of the following is a primary role of water in plant growth?",
+    "options": [
+      "Provides turgidity to cells which helps in extension growth and acts as a medium for enzymatic activities",
+      "Serves as the direct energy currency replacing ATP during mitosis",
+      "Prevents oxygen entry into meristematic cells",
+      "Inhibits cell wall loosening during elongation"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Turgidity of cells helps in extension growth, so plant growth and further development is intimately linked to the water status of the plant. Water also provides the medium for enzymatic activities needed for growth.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Conditions for Growth)"
+  },
+  {
+    "id": "bio-pgd-23",
+    "year": 2023,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "During differentiation to form a tracheary element, plant cells undergo major structural changes in which they:",
+    "options": [
+      "Gain additional nuclei and thin pectocellulosic primary walls",
+      "Lose their protoplasm and develop very strong, elastic, lignocellulosic secondary cell walls",
+      "Remain living with dense cytoplasm and abundant chloroplasts",
+      "Undergo dedifferentiation to form cork cambium"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "To form a tracheary element, the cells lose their protoplasm and develop a very strong, elastic, lignocellulosic secondary cell wall to carry water to long distances even under extreme tension.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Differentiation, Dedifferentiation and Redifferentiation)"
+  },
+  {
+    "id": "bio-pgd-24",
+    "year": 2024,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "The process by which cells derived from dedifferentiated meristems (such as cork cambium and interfascicular cambium) once again lose the capacity to divide and mature to perform specific functions is termed:",
+    "options": [
+      "Differentiation",
+      "Dedifferentiation",
+      "Redifferentiation",
+      "Plasticity"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "While undergoing dedifferentiation, meristems/tissues are able to divide and produce cells that once again lose the capacity to divide but mature to perform specific functions, i.e., get redifferentiated.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Differentiation, Dedifferentiation and Redifferentiation)"
+  },
+  {
+    "id": "bio-pgd-25",
+    "year": 2025,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "Which of the following is an example of redifferentiated tissue in woody dicot plants?",
+    "options": [
+      "Interfascicular cambium",
+      "Cork cambium (phellogen)",
+      "Secondary xylem and cork (phellem)",
+      "Shoot apical meristem"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Interfascicular cambium and cork cambium are formed by dedifferentiation of parenchyma cells, whereas their products—secondary xylem, secondary phloem, secondary cortex (phelloderm), and cork (phellem)—are examples of redifferentiated tissues.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Differentiation, Dedifferentiation and Redifferentiation)"
+  },
+  {
+    "id": "bio-pgd-26",
+    "year": 2019,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "Differentiation in plants is described as 'open' because:",
+    "options": [
+      "Differentiated cells cannot undergo any structural modification",
+      "Cells or tissues arising out of the same meristem have different structures at maturity determined by their location",
+      "Only root apical meristems show differentiation while shoot meristems do not",
+      "Differentiation occurs only when stomata remain open"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Differentiation in plants is open because cells/tissues arising out of the same meristem have different structures at maturity; the final structure at maturity of a cell/tissue is also determined by the location of the cell within.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Differentiation, Dedifferentiation and Redifferentiation)"
+  },
+  {
+    "id": "bio-pgd-27",
+    "year": 2020,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "Which of the following plants exhibits heterophylly in response to difference in environment (terrestrial versus aquatic habitats)?",
+    "options": ["Cotton", "Coriander", "Larkspur", "Buttercup"],
+    "correctIndex": 3,
+    "ncertExplanation": "Difference in shapes of leaves produced in air and those produced in water in buttercup (Ranunculus) represents heterophyllous development due to environment.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Development)"
+  },
+  {
+    "id": "bio-pgd-28",
+    "year": 2021,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "In cotton, coriander, and larkspur, the leaves of the juvenile plant are different in shape from those in mature plants. This phenomenon is an example of:",
+    "options": [
+      "Environmental heterophylly",
+      "Developmental heterophylly",
+      "Apical dominance",
+      "Bolting"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Heterophylly in cotton, coriander, and larkspur is an example of developmental plasticity (phases of life), where leaves of the juvenile plant differ in shape from those in mature plants.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Development)"
+  },
+  {
+    "id": "bio-pgd-29",
+    "year": 2022,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "Select the correct sequence of the developmental process in a plant cell:",
+    "options": [
+      "Cell division -> Differentiation -> Plasmatic growth -> Maturation -> Senescence -> Death",
+      "Cell division -> Plasmatic growth -> Differentiation -> Maturation -> Senescence -> Death",
+      "Plasmatic growth -> Cell division -> Maturation -> Differentiation -> Death -> Senescence",
+      "Cell division -> Maturation -> Differentiation -> Plasmatic growth -> Senescence -> Death"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "According to NCERT Figure 13.8, the sequence of the developmental process in a plant cell is: Cell division -> Plasmatic growth (expansion/elongation) -> Differentiation -> Maturation -> Senescence -> Death.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Development)"
+  },
+  {
+    "id": "bio-pgd-30",
+    "year": 2023,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "Which of the following correctly matches the Plant Growth Regulator (PGR) with its chemical group?",
+    "options": [
+      "Indole-3-acetic acid (IAA) – Adenine derivative",
+      "Kinetin – Terpene",
+      "Abscisic acid (ABA) – Derivative of carotenoids",
+      "Gibberellic acid (GA3) – Indole compound"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "IAA is an indole compound, kinetin (N6-furfurylamino purine) is an adenine derivative, abscisic acid (ABA) is a derivative of carotenoids, gibberellic acid (GA3) is a terpene, and ethylene is a gas.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Plant Growth Regulators)"
+  },
+  {
+    "id": "bio-pgd-31",
+    "year": 2024,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "Which of the following plant growth regulators belongs to the chemical group of terpenes?",
+    "options": [
+      "N6-furfurylamino purine (Kinetin)",
+      "Gibberellic acid (GA3)",
+      "Indole-3-acetic acid (IAA)",
+      "Abscisic acid (ABA)"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Gibberellins (represented by gibberellic acid, GA3) are chemically terpenes.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Plant Growth Regulators)"
+  },
+  {
+    "id": "bio-pgd-32",
+    "year": 2025,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "Who observed that the coleoptiles of canary grass responded to unilateral illumination by growing towards the light source (phototropism), and concluded that the tip of the coleoptile was the site of a transmittable influence?",
+    "options": [
+      "F.W. Went",
+      "Charles Darwin and Francis Darwin",
+      "E. Kurosawa",
+      "F. Skoog and Miller"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Charles Darwin and his son Francis Darwin observed phototropism in canary grass coleoptiles and concluded that the tip of the coleoptile was the site of transmittable influence that caused the bending of the entire coleoptile.",
+    "ncertRef": "Class 11 Biology · Ch 13 (The Discovery of Plant Growth Regulators)"
+  },
+  {
+    "id": "bio-pgd-33",
+    "year": 2019,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "Auxin was isolated by F.W. Went from the tips of coleoptiles of:",
+    "options": [
+      "Canary grass",
+      "Oat seedlings",
+      "Rice seedlings",
+      "Tobacco stems"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Auxin was isolated by F.W. Went from tips of coleoptiles of oat seedlings.",
+    "ncertRef": "Class 11 Biology · Ch 13 (The Discovery of Plant Growth Regulators)"
+  },
+  {
+    "id": "bio-pgd-34",
+    "year": 2020,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "The 'bakanae' (foolish seedling) disease of rice seedlings was caused by a fungal pathogen Gibberella fujikuroi. Who reported the appearance of symptoms of the disease in rice seedlings when they were treated with sterile filtrates of the fungus?",
+    "options": [
+      "F.W. Went",
+      "E. Kurosawa",
+      "H.H. Cousins",
+      "Skoog and Miller"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "E. Kurosawa (1926) reported the appearance of symptoms of the 'bakanae' disease in rice seedlings when they were treated with sterile filtrates of the fungus Gibberella fujikuroi; the active substances were later identified as gibberellic acid.",
+    "ncertRef": "Class 11 Biology · Ch 13 (The Discovery of Plant Growth Regulators)"
+  },
+  {
+    "id": "bio-pgd-35",
+    "year": 2021,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "Miller et al. (1955) identified and crystallised the cytokinesis-promoting active substance from tobacco callus experiments and termed it:",
+    "options": ["Zeatin", "Kinetin", "Auxin", "Dormin"],
+    "correctIndex": 1,
+    "ncertExplanation": "F. Skoog and co-workers observed callus proliferation from tobacco internodal segments with auxin plus yeast extract, coconut milk, or DNA; Miller et al. (1955) later identified and crystallised the cytokinesis-promoting active substance that they termed kinetin.",
+    "ncertRef": "Class 11 Biology · Ch 13 (The Discovery of Plant Growth Regulators)"
+  },
+  {
+    "id": "bio-pgd-36",
+    "year": 2022,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "Who confirmed the release of a volatile substance from ripened oranges that hastened the ripening of stored unripened bananas?",
+    "options": [
+      "E. Kurosawa",
+      "F.W. Went",
+      "H.H. Cousins",
+      "Charles Darwin"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "H.H. Cousins (1910) confirmed the release of a volatile substance from ripened oranges that hastened the ripening of stored unripened bananas; later this volatile substance was identified as ethylene.",
+    "ncertRef": "Class 11 Biology · Ch 13 (The Discovery of Plant Growth Regulators)"
+  },
+  {
+    "id": "bio-pgd-37",
+    "year": 2023,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "During the mid-1960s, three independent researches reported the purification and chemical characterisation of three different kinds of inhibitors: inhibitor-B, abscission II, and dormin. Later all three were proved to be chemically identical and named:",
+    "options": [
+      "Ethylene",
+      "Gibberellic acid",
+      "Abscisic acid (ABA)",
+      "Kinetin"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Inhibitor-B, abscission II, and dormin were proved to be chemically identical and were named abscisic acid (ABA).",
+    "ncertRef": "Class 11 Biology · Ch 13 (The Discovery of Plant Growth Regulators)"
+  },
+  {
+    "id": "bio-pgd-38",
+    "year": 2024,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "Auxin was first isolated from:",
+    "options": [
+      "Coconut milk",
+      "Human urine",
+      "Ripened oranges",
+      "Corn kernels"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Auxins (from Greek 'auxein' : to grow) were first isolated from human urine.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Auxins)"
+  },
+  {
+    "id": "bio-pgd-39",
+    "year": 2025,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "Which of the following pairs consists exclusively of synthetic auxins?",
+    "options": [
+      "IAA and IBA",
+      "NAA and 2,4-D",
+      "IAA and NAA",
+      "IBA and 2,4-D"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "IAA (indole-3-acetic acid) and IBA (indole butyric acid) have been isolated from plants (natural auxins), whereas NAA (naphthalene acetic acid) and 2,4-D (2,4-dichlorophenoxyacetic acid) are synthetic auxins.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Auxins)"
+  },
+  {
+    "id": "bio-pgd-40",
+    "year": 2019,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "Gardeners use 2,4-D to prepare weed-free lawns because 2,4-D:",
+    "options": [
+      "Kills monocotyledonous weeds without affecting dicots",
+      "Widely kills dicotyledonous weeds and does not affect mature monocotyledonous plants",
+      "Prevents germination of grass seeds",
+      "Promotes rapid internode elongation in lawn grasses"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "2,4-D is widely used to kill dicotyledonous weeds and does not affect mature monocotyledonous plants; hence it is used to prepare weed-free lawns by gardeners.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Auxins)"
+  },
+  {
+    "id": "bio-pgd-41",
+    "year": 2020,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "Which of the following physiological effects is NOT mediated by auxins?",
+    "options": [
+      "Initiation of rooting in stem cuttings",
+      "Induction of parthenocarpy in tomatoes",
+      "Control of xylem differentiation and cell division",
+      "Speeding up the malting process in brewing industry"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Speeding up the malting process in the brewing industry is a function of gibberellic acid (GA3), whereas rooting in stem cuttings, parthenocarpy in tomatoes, and xylem differentiation are functions of auxins.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Auxins & Gibberellins)"
+  },
+  {
+    "id": "bio-pgd-42",
+    "year": 2021,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "With respect to leaf and fruit abscission, auxins:",
+    "options": [
+      "Help to prevent fruit and leaf drop at early stages but promote the abscission of older mature leaves and fruits",
+      "Promote abscission of young buds and prevent abscission of mature fruits",
+      "Have no role in abscission at any stage of development",
+      "Are used solely for thinning of cotton, cherry, and walnut"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Auxins help to prevent fruit and leaf drop at early stages but promote the abscission of older mature leaves and fruits.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Auxins)"
+  },
+  {
+    "id": "bio-pgd-43",
+    "year": 2022,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "Spraying juvenile conifers with which plant growth regulator hastens the maturity period, leading to early seed production?",
+    "options": ["Auxin", "Gibberellin", "Cytokinin", "Abscisic acid"],
+    "correctIndex": 1,
+    "ncertExplanation": "Spraying juvenile conifers with gibberellins (GAs) hastens the maturity period, thus leading to early seed production.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Gibberellins)"
+  },
+  {
+    "id": "bio-pgd-44",
+    "year": 2023,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "In fruit cultivation, gibberellins are used to:",
+    "options": [
+      "Cause fruits like apple to elongate and improve their shape, and delay senescence",
+      "Hasten fruit ripening in tomatoes and apples",
+      "Accelerate abscission for thinning in cherry and walnut",
+      "Inhibit seed germination during prolonged storage"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Gibberellins cause fruits like apple to elongate and improve its shape. They also delay senescence so fruits can be left on the tree longer to extend the market period.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Gibberellins)"
+  },
+  {
+    "id": "bio-pgd-45",
+    "year": 2024,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "Which naturally occurring cytokinin was isolated from corn-kernels and coconut milk?",
+    "options": ["Kinetin", "Zeatin", "IAA", "Ethephon"],
+    "correctIndex": 1,
+    "ncertExplanation": "Kinetin does not occur naturally in plants. Search for natural substances with cytokinin-like activities led to the isolation of zeatin from corn-kernels and coconut milk.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Cytokinins)"
+  },
+  {
+    "id": "bio-pgd-46",
+    "year": 2025,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "Which set of physiological effects is characteristic of cytokinins?",
+    "options": [
+      "Production of new leaves, chloroplasts in leaves, lateral shoot growth and adventitious shoot formation",
+      "Horizontal growth of seedlings, swelling of axis and apical hook formation",
+      "Closure of stomata and induction of seed dormancy",
+      "Bolting in rosette plants and elongation of grape stalks"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Natural cytokinins are synthesised in regions where rapid cell division occurs and help to produce new leaves, chloroplasts in leaves, lateral shoot growth and adventitious shoot formation.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Cytokinins)"
+  },
+  {
+    "id": "bio-pgd-47",
+    "year": 2019,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "Horizontal growth of seedlings, swelling of the axis, and apical hook formation in dicot seedlings are induced by:",
+    "options": ["Auxin", "Gibberellin", "Ethylene", "Cytokinin"],
+    "correctIndex": 2,
+    "ncertExplanation": "Influences of ethylene on plants include horizontal growth of seedlings, swelling of the axis and apical hook formation in dicot seedlings.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Ethylene)"
+  },
+  {
+    "id": "bio-pgd-48",
+    "year": 2020,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "In deep water rice plants, rapid internode/petiole elongation that helps leaves and upper parts of the shoot remain above water is promoted by:",
+    "options": ["Abscisic acid", "Ethylene", "Cytokinin", "Auxin"],
+    "correctIndex": 1,
+    "ncertExplanation": "Ethylene promotes rapid internode/petiole elongation in deep water rice plants, helping leaves/upper parts of the shoot to remain above water.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Ethylene)"
+  },
+  {
+    "id": "bio-pgd-49",
+    "year": 2021,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "Ethephon, the most widely used source of ethylene in agriculture, is used for all of the following EXCEPT:",
+    "options": [
+      "Hastening fruit ripening in tomatoes and apples",
+      "Accelerating abscission in flowers and fruits (thinning of cotton, cherry, walnut)",
+      "Promoting root growth and root hair formation",
+      "Inducing stomatal closure during water stress"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Ethephon hastens fruit ripening in tomatoes and apples, accelerates abscission in flowers and fruits (thinning of cotton, cherry, walnut), and ethylene promotes root growth and root hair formation. Stomatal closure during stress is induced by ABA.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Ethylene)"
+  },
+  {
+    "id": "bio-pgd-50",
+    "year": 2022,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "In most physiological situations (such as seed dormancy and germination), Abscisic acid (ABA) acts as an antagonist to:",
+    "options": [
+      "Ethylene",
+      "Gibberellic acids (GAs)",
+      "Auxins",
+      "Cytokinins"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "ABA plays an important role in seed development, maturation and dormancy, helping seeds withstand desiccation. In most situations, ABA acts as an antagonist to GAs (gibberellic acids).",
+    "ncertRef": "Class 11 Biology · Ch 13 (Abscisic Acid)"
   }
 ]

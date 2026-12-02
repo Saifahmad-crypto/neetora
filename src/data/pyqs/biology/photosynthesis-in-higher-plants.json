@@ -58,5 +58,725 @@
     "correctIndex": 1,
     "ncertExplanation": "C4 plants have Kranz anatomy; C4 acid from mesophyll breaks down in bundle sheath cells to release CO2, increasing intracellular CO2 concentration so RuBisCO acts predominantly as a carboxylase.",
     "ncertRef": "Class 11 Biology · Ch 13 (Photorespiration)"
+  },
+  {
+    "id": "bio-ph-6",
+    "year": 2019,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "In the half-leaf experiment demonstrating that CO2 is essential for photosynthesis, the part of the leaf enclosed inside a test tube containing KOH-soaked cotton tests negative for starch because:",
+    "options": [
+      "KOH prevents sunlight from reaching the leaf",
+      "KOH absorbs CO2 present inside the test tube",
+      "KOH destroys chlorophyll in the enclosed leaf portion",
+      "KOH absorbs water vapour from the leaf surface"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In the half-leaf experiment, a part of a leaf is enclosed in a test tube containing KOH-soaked cotton (which absorbs CO2), while the other half is exposed to air. When tested for starch later, the exposed part tests positive while the enclosed part tests negative, showing CO2 is required for photosynthesis.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Early Experiments)"
+  },
+  {
+    "id": "bio-ph-7",
+    "year": 2020,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "Who performed a series of experiments in 1770 using a bell jar, a burning candle, a mouse, and a mint plant to reveal the essential role of air in the growth of green plants?",
+    "options": [
+      "Jan Ingenhousz",
+      "Joseph Priestley",
+      "Julius von Sachs",
+      "T.W. Engelmann"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Joseph Priestley (1733–1804) in 1770 performed bell jar experiments and hypothesised that plants restore to the air whatever breathing animals and burning candles remove.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Early Experiments)"
+  },
+  {
+    "id": "bio-ph-8",
+    "year": 2021,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "Jan Ingenhousz showed in an experiment with an aquatic plant that in bright sunlight small bubbles were formed around the green parts, whereas in the dark they did not. He later identified these bubbles to be of:",
+    "options": [
+      "Carbon dioxide",
+      "Hydrogen",
+      "Oxygen",
+      "Nitrogen"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Jan Ingenhousz showed that sunlight is essential for the plant process that purifies air fouled by burning candles or breathing animals, and identified the bubbles formed around green parts of aquatic plants in bright sunlight as oxygen.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Early Experiments)"
+  },
+  {
+    "id": "bio-ph-9",
+    "year": 2022,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "Which scientist provided evidence in 1854 that glucose is produced when plants grow, is usually stored as starch, and is made in special bodies (chloroplasts) containing chlorophyll?",
+    "options": [
+      "Cornelius van Niel",
+      "Julius von Sachs",
+      "Melvin Calvin",
+      "F.F. Blackman"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In 1854, Julius von Sachs provided evidence for the production of glucose when plants grow (usually stored as starch) and showed that the green substance (chlorophyll) is located in special bodies (chloroplasts) within plant cells.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Early Experiments)"
+  },
+  {
+    "id": "bio-ph-10",
+    "year": 2023,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "In T.W. Engelmann's classic experiment describing the first action spectrum of photosynthesis, aerobic bacteria accumulated mainly in which regions of the split spectrum illuminating Cladophora?",
+    "options": [
+      "Green and yellow light",
+      "Blue and red light",
+      "Ultraviolet and infrared light",
+      "Orange and green light"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Using a prism to split light onto a suspension of Cladophora and aerobic bacteria, T.W. Engelmann observed that the bacteria accumulated mainly in the region of blue and red light, corresponding to the sites of maximum O2 evolution.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Early Experiments)"
+  },
+  {
+    "id": "bio-ph-11",
+    "year": 2024,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "Based on his studies of purple and green bacteria, who inferred that O2 evolved by green plants comes from H2O and not from carbon dioxide?",
+    "options": [
+      "Cornelius van Niel",
+      "Joseph Priestley",
+      "Jan Ingenhousz",
+      "T.W. Engelmann"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Cornelius van Niel (1897–1985) demonstrated in purple and green bacteria that H2S serves as the hydrogen donor and is oxidised to sulphur without O2 evolution, inferring that O2 evolved by green plants comes from H2O, not CO2 (later proved using radioisotopic techniques).",
+    "ncertRef": "Class 11 Biology · Ch 13 (Early Experiments)"
+  },
+  {
+    "id": "bio-ph-12",
+    "year": 2025,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "Within a chloroplast, which region is directly responsible for trapping light energy and synthesising ATP and NADPH?",
+    "options": [
+      "Stroma",
+      "Outer envelope membrane",
+      "Membrane system consisting of grana and stroma lamellae",
+      "Intermembrane space of the chloroplast envelope"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In the chloroplast, the membrane system (grana and stroma lamellae) is responsible for trapping light energy and synthesising ATP and NADPH (light reactions), whereas enzymatic reactions synthesising sugar occur in the stroma.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Where does Photosynthesis Take Place?)"
+  },
+  {
+    "id": "bio-ph-13",
+    "year": 2019,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "How do chloroplasts align themselves along the walls of mesophyll cells in order to receive the optimum quantity of incident light?",
+    "options": [
+      "Always perpendicular to the cell walls regardless of light intensity",
+      "With their flat surfaces parallel to the walls under low light, and perpendicular to incident light under high light",
+      "Clustered strictly around the nucleus at all light intensities",
+      "Randomly suspended in the central vacuole"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Usually chloroplasts align themselves along the walls of mesophyll cells such that they get the optimum quantity of incident light—flat surfaces parallel to the walls in low light, and perpendicular to incident light in high light intensity.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Where does Photosynthesis Take Place?)"
+  },
+  {
+    "id": "bio-ph-14",
+    "year": 2021,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "Chromatographic separation of leaf pigments shows that the colour of Chlorophyll a and Chlorophyll b in the chromatogram appears respectively as:",
+    "options": [
+      "Yellow-green and bright/blue-green",
+      "Bright/blue-green and yellow-green",
+      "Yellow and yellow-orange",
+      "Yellow-orange and bright green"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Paper chromatography separates four leaf pigments: Chlorophyll a (bright or blue green), Chlorophyll b (yellow green), Xanthophylls (yellow), and Carotenoids (yellow to yellow-orange).",
+    "ncertRef": "Class 11 Biology · Ch 13 (How Many Types of Pigments are Involved in Photosynthesis?)"
+  },
+  {
+    "id": "bio-ph-15",
+    "year": 2022,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "Which of the following is NOT a function of accessory pigments (chlorophyll b, xanthophylls, and carotenoids) in higher plants?",
+    "options": [
+      "Absorbing light at different wavelengths and transferring energy to chlorophyll a",
+      "Enabling a wider range of wavelength of incoming light to be utilised for photosynthesis",
+      "Protecting chlorophyll a from photo-oxidation",
+      "Serving as the primary reaction centre in PS I and PS II"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Only a single chlorophyll a molecule forms the reaction centre in PS I and PS II. Accessory pigments absorb light at other wavelengths, transfer the energy to chlorophyll a, and protect chlorophyll a from photo-oxidation.",
+    "ncertRef": "Class 11 Biology · Ch 13 (How Many Types of Pigments are Involved in Photosynthesis?)"
+  },
+  {
+    "id": "bio-ph-16",
+    "year": 2023,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "Which pigment's absorption spectrum shows a close one-to-one overlap with the action spectrum of photosynthesis, confirming it as the chief pigment associated with photosynthesis?",
+    "options": [
+      "Chlorophyll b",
+      "Carotenoids",
+      "Chlorophyll a",
+      "Xanthophylls"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Comparing the absorption spectrum of chlorophyll a with the action spectrum of photosynthesis shows that most photosynthesis takes place in the blue and red regions, establishing chlorophyll a as the chief pigment associated with photosynthesis.",
+    "ncertRef": "Class 11 Biology · Ch 13 (How Many Types of Pigments are Involved in Photosynthesis?)"
+  },
+  {
+    "id": "bio-ph-17",
+    "year": 2024,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "In the Light Harvesting Complexes (LHC) of PS I and PS II, the antenna molecules consist of:",
+    "options": [
+      "Only chlorophyll a molecules without any proteins",
+      "Hundreds of pigment molecules bound to proteins, excluding the single reaction centre chlorophyll a",
+      "Only carotenoids and xanthophylls embedded in the stroma",
+      "Cytochromes and plastocyanin molecules"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Each LHC is made up of hundreds of pigment molecules bound to proteins. Each photosystem has all the pigments (except one molecule of chlorophyll a) forming a light harvesting system also called antennae.",
+    "ncertRef": "Class 11 Biology · Ch 13 (What is Light Reaction?)"
+  },
+  {
+    "id": "bio-ph-18",
+    "year": 2020,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "Photosystem I (PS I) and Photosystem II (PS II) are named:",
+    "options": [
+      "In the sequence in which they function during the light reaction",
+      "In the sequence of their discovery",
+      "According to the number of chlorophyll a molecules in their reaction centres",
+      "According to their location in stroma versus grana"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "PS I and PS II are named in the sequence of their discovery, and not in the sequence in which they function during the light reaction (PS II functions first in non-cyclic electron transport).",
+    "ncertRef": "Class 11 Biology · Ch 13 (What is Light Reaction?)"
+  },
+  {
+    "id": "bio-ph-19",
+    "year": 2025,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "During the Z-scheme of electron transport in the light reaction, electrons excited from PS II are picked up by an electron acceptor and passed downhill in terms of redox potential scale to PS I via an electron transport system consisting of:",
+    "options": [
+      "RuBisCO and PEPcase",
+      "Cytochromes",
+      "ATP synthase subunits",
+      "Ferredoxin-NADP reductase only"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In non-cyclic electron transport (Z-scheme), electrons from PS II pass to an electron acceptor and then move downhill along an electron transport system consisting of cytochromes to reach PS I.",
+    "ncertRef": "Class 11 Biology · Ch 13 (The Electron Transport)"
+  },
+  {
+    "id": "bio-ph-20",
+    "year": 2019,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "Where is the water splitting complex physically located in the chloroplast?",
+    "options": [
+      "On the outer surface of the outer chloroplast membrane",
+      "Freely suspended in the stroma",
+      "Associated with PS II on the inner side of the thylakoid membrane",
+      "On the stroma lamellae facing the cytoplasm"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "The water splitting complex is associated with PS II, which itself is physically located on the inner side of the membrane of the thylakoid, releasing protons into the thylakoid lumen.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Splitting of Water)"
+  },
+  {
+    "id": "bio-ph-21",
+    "year": 2022,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "In the photolysis of two molecules of water (2H2O) during the light reaction, the products formed are:",
+    "options": [
+      "2H⁺ + O2 + 2e⁻",
+      "4H⁺ + O2 + 4e⁻",
+      "4H⁺ + 2O2 + 4e⁻",
+      "2H⁺ + 2OH⁻ + 2e⁻"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "According to NCERT, splitting of water follows the equation: 2H2O -> 4H⁺ + O2 + 4e⁻. The electrons continuously replace those removed from PS II.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Splitting of Water)"
+  },
+  {
+    "id": "bio-ph-22",
+    "year": 2021,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "When the two photosystems work in a series (first PS II and then PS I) in non-cyclic photo-phosphorylation, the net products formed are:",
+    "options": [
+      "Only ATP",
+      "Only NADPH + H⁺",
+      "Both ATP and NADPH + H⁺ (along with O2)",
+      "Only glucose and O2"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In non-cyclic photo-phosphorylation, PS II and PS I are connected through an electron transport chain, resulting in the synthesis of both ATP and NADPH + H⁺ (and O2 from water splitting).",
+    "ncertRef": "Class 11 Biology · Ch 13 (Cyclic and Non-cyclic Photo-phosphorylation)"
+  },
+  {
+    "id": "bio-ph-23",
+    "year": 2023,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "Why does cyclic photo-phosphorylation occur in the stroma lamellae membranes of chloroplasts?",
+    "options": [
+      "Stroma lamellae possess both PS I and PS II in excess",
+      "Stroma lamellae lack PS II as well as the NADP reductase enzyme",
+      "Stroma lamellae lack chlorophyll a completely",
+      "Stroma lamellae contain RuBisCO embedded in the lipid bilayer"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "While the membrane or lamellae of the grana have both PS I and PS II, the stroma lamellae membranes lack PS II as well as the NADP reductase enzyme; hence only PS I is functional there, leading to cyclic photo-phosphorylation.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Cyclic and Non-cyclic Photo-phosphorylation)"
+  },
+  {
+    "id": "bio-ph-24",
+    "year": 2024,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "Cyclic photo-phosphorylation is excited when only light of wavelengths beyond ______ is available, and it results in the synthesis of ______.",
+    "options": [
+      "700 nm; both ATP and NADPH",
+      "680 nm; only ATP",
+      "450 nm; only NADPH",
+      "680 nm; both ATP and O2"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Cyclic photo-phosphorylation occurs when only light of wavelengths beyond 680 nm is available for excitation (activating PS I alone). The excited electron cycles back to PS I through the ETS, synthesising only ATP and no NADPH + H⁺.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Cyclic and Non-cyclic Photo-phosphorylation)"
+  },
+  {
+    "id": "bio-ph-25",
+    "year": 2020,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "According to the chemiosmotic hypothesis for ATP synthesis in chloroplasts, protons accumulate in which compartment to create a proton gradient?",
+    "options": [
+      "Stroma of the chloroplast",
+      "Intermembrane space of the chloroplast envelope",
+      "Inside the membrane, i.e., in the lumen of the thylakoids",
+      "Cytosol surrounding the chloroplast"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In chloroplasts, unlike mitochondria where protons accumulate in the intermembrane space, proton accumulation occurs towards the inside of the thylakoid membrane, i.e., in the thylakoid lumen.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Chemiosmotic Hypothesis)"
+  },
+  {
+    "id": "bio-ph-26",
+    "year": 2025,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "Which of the following processes does NOT contribute to the development of a proton gradient across the thylakoid membrane?",
+    "options": [
+      "Splitting of water molecules on the inner side of the thylakoid membrane",
+      "Transfer of H⁺ across the membrane to the lumen by the hydrogen carrier as electrons move through photosystems",
+      "Removal of protons from the stroma during reduction of NADP⁺ to NADPH + H⁺ by NADP reductase",
+      "Passive diffusion of protons from the lumen to the stroma through CF0"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Water splitting in the lumen, H⁺ pumping by the hydrogen carrier (plastoquinone) into the lumen, and consumption of stromal protons by NADP reductase all build the proton gradient. Facilitated diffusion of protons from lumen to stroma through CF0 breaks down the gradient to drive ATP synthesis.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Chemiosmotic Hypothesis)"
+  },
+  {
+    "id": "bio-ph-27",
+    "year": 2022,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "Where is the NADP reductase enzyme located in the chloroplast, and what effect does its activity have on stromal pH?",
+    "options": [
+      "Inner side of thylakoid membrane; decreases stromal pH",
+      "Stroma side of thylakoid membrane; decreases proton concentration in stroma (increases stromal pH)",
+      "Outer chloroplast membrane; increases proton concentration in stroma",
+      "Thylakoid lumen; decreases lumen pH"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The NADP reductase enzyme is located on the stroma side of the thylakoid membrane. Along with electrons from PS I, protons from the stroma are used to reduce NADP⁺ to NADPH + H⁺, decreasing proton concentration in the stroma.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Chemiosmotic Hypothesis)"
+  },
+  {
+    "id": "bio-ph-28",
+    "year": 2021,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "In the chloroplast ATP synthase enzyme complex, which statement accurately describes the CF0 and CF1 components?",
+    "options": [
+      "CF0 protrudes on the stroma surface and catalyses ATP synthesis; CF1 is embedded in the thylakoid membrane",
+      "CF0 is embedded in the thylakoid membrane forming a transmembrane channel for facilitated proton diffusion; CF1 protrudes on the outer (stroma) surface",
+      "Both CF0 and CF1 are freely soluble in the thylakoid lumen",
+      "CF1 pumps protons from the stroma into the lumen using ATP"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "ATP synthase consists of two parts: CF0, embedded in the thylakoid membrane, forms a transmembrane channel carrying out facilitated diffusion of protons across the membrane; CF1 protrudes on the outer surface of the thylakoid membrane facing the stroma and synthesises ATP upon conformational change.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Chemiosmotic Hypothesis)"
+  },
+  {
+    "id": "bio-ph-29",
+    "year": 2019,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "Melvin Calvin used radioactive ______ in algal photosynthesis studies to discover that the first CO2 fixation product in the C3 pathway is ______.",
+    "options": [
+      "¹⁸O; Oxaloacetic acid",
+      "¹⁴C; 3-phosphoglyceric acid (PGA)",
+      "³²P; Ribulose-1,5-bisphosphate",
+      "¹⁵N; Glyceraldehyde-3-phosphate"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Using radioactive ¹⁴C in algal photosynthesis studies right after World War II, Melvin Calvin and colleagues discovered that the first CO2 fixation product was a 3-carbon organic acid, 3-phosphoglyceric acid (PGA).",
+    "ncertRef": "Class 11 Biology · Ch 13 (Where are the ATP and NADPH Used?)"
+  },
+  {
+    "id": "bio-ph-30",
+    "year": 2023,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "In the Calvin cycle, the primary acceptor molecule of CO2 is:",
+    "options": [
+      "A 3-carbon aldo sugar (3-PGA)",
+      "A 5-carbon ketose sugar (Ribulose-1,5-bisphosphate, RuBP)",
+      "A 4-carbon organic acid (OAA)",
+      "A 3-carbon keto acid (PEP)"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Scientists discovered that the primary CO2 acceptor in the Calvin cycle is a 5-carbon ketose sugar, ribulose bisphosphate (RuBP), rather than a 2-carbon compound.",
+    "ncertRef": "Class 11 Biology · Ch 13 (The Primary Acceptor of CO2)"
+  },
+  {
+    "id": "bio-ph-31",
+    "year": 2024,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "In the carboxylation step of the Calvin cycle, fixation of one molecule of CO2 by RuBisCO onto RuBP directly produces:",
+    "options": [
+      "One molecule of 3-PGA",
+      "Two molecules of 3-PGA",
+      "One molecule of glucose",
+      "One molecule of 3-PGA and one molecule of phosphoglycolate"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Carboxylation is the most crucial step of the Calvin cycle where CO2 is utilised for the carboxylation of RuBP (5C), catalysed by RuBP carboxylase (RuBisCO), resulting in the formation of two molecules of 3-PGA (3C each).",
+    "ncertRef": "Class 11 Biology · Ch 13 (The Calvin Cycle)"
+  },
+  {
+    "id": "bio-ph-32",
+    "year": 2020,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "During the reduction stage of the Calvin cycle, how many ATP and NADPH molecules are utilised per molecule of CO2 fixed?",
+    "options": [
+      "1 ATP and 1 NADPH",
+      "2 ATP and 2 NADPH",
+      "3 ATP and 2 NADPH",
+      "1 ATP and 2 NADPH"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The reduction stage of the Calvin cycle involves a series of reactions that lead to the formation of glucose, and these steps involve utilisation of 2 molecules of ATP for phosphorylation and 2 of NADPH for reduction per CO2 molecule fixed.",
+    "ncertRef": "Class 11 Biology · Ch 13 (The Calvin Cycle)"
+  },
+  {
+    "id": "bio-ph-33",
+    "year": 2021,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "In the regeneration step of the Calvin cycle, how many ATP molecules are required for phosphorylation to regenerate RuBP per CO2 molecule fixed?",
+    "options": [
+      "Zero ATP",
+      "One ATP",
+      "Two ATP",
+      "Three ATP"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Regeneration of the CO2 acceptor molecule RuBP is crucial if the cycle is to continue uninterrupted, and the regeneration steps require 1 ATP for phosphorylation to form RuBP per CO2 molecule fixed.",
+    "ncertRef": "Class 11 Biology · Ch 13 (The Calvin Cycle)"
+  },
+  {
+    "id": "bio-ph-34",
+    "year": 2025,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "How many turns of the Calvin cycle are required to make one molecule of glucose, and what is the total input of ATP and NADPH for those turns?",
+    "options": [
+      "3 turns; 9 ATP and 6 NADPH",
+      "6 turns; 18 ATP and 12 NADPH",
+      "6 turns; 12 ATP and 18 NADPH",
+      "12 turns; 36 ATP and 24 NADPH"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Fixation of six molecules of CO2 and 6 turns of the Calvin cycle are required for the formation of one molecule of glucose from the pathway, consuming 18 ATP and 12 NADPH in total.",
+    "ncertRef": "Class 11 Biology · Ch 13 (The Calvin Cycle)"
+  },
+  {
+    "id": "bio-ph-35",
+    "year": 2019,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "Which of the following is NOT a characteristic feature of the bundle sheath cells in C4 plants showing Kranz anatomy?",
+    "options": [
+      "Presence of a large number of chloroplasts",
+      "Thick walls impervious to gaseous exchange",
+      "Abundant intercellular spaces for rapid CO2 diffusion from atmosphere",
+      "Arrangement in several layers around the vascular bundles"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In C4 plants with Kranz anatomy, the particularly large bundle sheath cells form several layers around the vascular bundles and are characterised by having a large number of chloroplasts, thick walls impervious to gaseous exchange, and NO intercellular spaces.",
+    "ncertRef": "Class 11 Biology · Ch 13 (The C4 Pathway)"
+  },
+  {
+    "id": "bio-ph-36",
+    "year": 2022,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "Which pair of plants correctly represents C4 plants adapted to dry tropical regions?",
+    "options": [
+      "Wheat and rice",
+      "Maize and sorghum",
+      "Tomato and bell pepper",
+      "Pea and potato"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Plants adapted to dry tropical regions such as maize and sorghum use the C4 pathway (Hatch and Slack pathway) and possess Kranz anatomy.",
+    "ncertRef": "Class 11 Biology · Ch 13 (The C4 Pathway)"
+  },
+  {
+    "id": "bio-ph-37",
+    "year": 2023,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "What is the first stable product of CO2 fixation in the Hatch and Slack (C4) pathway?",
+    "options": [
+      "3-Phosphoglyceric acid (3-PGA)",
+      "Oxaloacetic acid (OAA)",
+      "Phosphoenol pyruvate (PEP)",
+      "Ribulose-1,5-bisphosphate (RuBP)"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In C4 plants, carboxylation of PEP by PEPcase in mesophyll cells forms the 4-carbon acid oxaloacetic acid (OAA) as the first stable CO2 fixation product.",
+    "ncertRef": "Class 11 Biology · Ch 13 (The C4 Pathway)"
+  },
+  {
+    "id": "bio-ph-38",
+    "year": 2024,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "In the C4 pathway, OAA formed in mesophyll cells is converted into other 4-carbon compounds like ______ which are transported to bundle sheath cells and broken down to release CO2 and a 3-carbon molecule.",
+    "options": [
+      "Pyruvic acid or lactic acid",
+      "Malic acid or aspartic acid",
+      "Citric acid or succinic acid",
+      "Phosphoglycolate or glycine"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "OAA in mesophyll cells forms other 4-carbon compounds like malic acid or aspartic acid, which are transported to the bundle sheath cells where they are broken down to release CO2 and a 3-carbon molecule (pyruvic acid).",
+    "ncertRef": "Class 11 Biology · Ch 13 (The C4 Pathway)"
+  },
+  {
+    "id": "bio-ph-39",
+    "year": 2020,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "After decarboxylation of the C4 acid in bundle sheath cells, the 3-carbon molecule (pyruvate) is transported back to the mesophyll cells where it is converted to PEP again. This step requires:",
+    "options": [
+      "NADPH",
+      "ATP",
+      "O2",
+      "FADH2"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The 3-carbon molecule (pyruvate) is transported back to the mesophyll where it is converted to PEP again (requiring ATP), thus completing the C4 cycle.",
+    "ncertRef": "Class 11 Biology · Ch 13 (The C4 Pathway)"
+  },
+  {
+    "id": "bio-ph-40",
+    "year": 2021,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "Which statement correctly describes the distribution of carboxylating enzymes in C4 plants?",
+    "options": [
+      "Both mesophyll and bundle sheath cells contain RuBisCO and PEPcase",
+      "Mesophyll cells have PEPcase and lack RuBisCO, whereas bundle sheath cells are rich in RuBisCO and lack PEPcase",
+      "Mesophyll cells have RuBisCO and lack PEPcase, whereas bundle sheath cells have PEPcase",
+      "Bundle sheath cells lack both RuBisCO and PEPcase"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In C4 plants, mesophyll cells contain PEPcase enzyme and lack RuBisCO, whereas bundle sheath cells are rich in RuBisCO but lack PEPcase.",
+    "ncertRef": "Class 11 Biology · Ch 13 (The C4 Pathway)"
+  },
+  {
+    "id": "bio-ph-41",
+    "year": 2025,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "To synthesise one molecule of glucose, how many ATP and NADPH molecules are required in a C4 plant compared to a C3 plant?",
+    "options": [
+      "C4 plants require 18 ATP and 12 NADPH, same as C3 plants",
+      "C4 plants require 30 ATP and 12 NADPH, whereas C3 plants require 18 ATP and 12 NADPH",
+      "C4 plants require 12 ATP and 18 NADPH, whereas C3 plants require 18 ATP and 12 NADPH",
+      "C4 plants require 24 ATP and 18 NADPH, whereas C3 plants require 18 ATP and 12 NADPH"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In addition to the Calvin cycle (3 ATP and 2 NADPH per CO2), C4 plants spend 2 extra ATP per CO2 fixed to regenerate PEP from pyruvate in mesophyll cells. Thus, for 1 glucose (6 CO2), C4 plants require 30 ATP and 12 NADPH.",
+    "ncertRef": "Class 11 Biology · Ch 13 (The C4 Pathway)"
+  },
+  {
+    "id": "bio-ph-42",
+    "year": 2022,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "Which statement is TRUE regarding the enzyme RuBisCO?",
+    "options": [
+      "It is found only in C3 plants and absent in C4 plants",
+      "It is the most abundant enzyme in the world, and its active site can bind to both CO2 and O2",
+      "It has a much greater affinity for O2 than for CO2 when the CO2:O2 ratio is nearly equal",
+      "It catalyses the carboxylation of PEP in mesophyll cells"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "RuBisCO is the most abundant enzyme in the world. Its active site can bind to both CO2 and O2 (hence RuBP carboxylase-oxygenase), though it has a much greater affinity for CO2 when the CO2:O2 is nearly equal.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Photorespiration)"
+  },
+  {
+    "id": "bio-ph-43",
+    "year": 2023,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "In C3 plants, when O2 binds to RuBisCO (oxygenation), RuBP does not convert to two molecules of PGA; instead it forms:",
+    "options": [
+      "Two molecules of phosphoglycolate (2C)",
+      "One molecule of phosphoglycerate (3C) and one molecule of phosphoglycolate (2C)",
+      "One molecule of oxaloacetate (4C) and one molecule of CO2",
+      "Two molecules of triose phosphate (3C)"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "During photorespiration in C3 plants, some O2 binds to RuBisCO, and RuBP (5C) instead of being converted to 2 molecules of PGA binds with O2 to form one molecule of phosphoglycerate (3C) and phosphoglycolate (2C).",
+    "ncertRef": "Class 11 Biology · Ch 13 (Photorespiration)"
+  },
+  {
+    "id": "bio-ph-44",
+    "year": 2024,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "Which of the following correctly describes the energetic outcome of the photorespiratory pathway in C3 plants?",
+    "options": [
+      "It synthesises both ATP and NADPH while fixing CO2",
+      "It synthesises sugars and ATP without releasing CO2",
+      "Neither synthesis of sugars nor of ATP or NADPH occurs; rather it results in the release of CO2 with the utilisation of ATP",
+      "It produces 2 ATP per RuBP oxygenated"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In the photorespiratory pathway, there is neither synthesis of sugars, nor of ATP or NADPH. Rather, it results in the release of CO2 with the utilisation of ATP, making it a wasteful process.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Photorespiration)"
+  },
+  {
+    "id": "bio-ph-45",
+    "year": 2019,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "According to Blackman's Law of Limiting Factors (1905), if a chemical process is affected by more than one factor, its rate will be determined by the factor which:",
+    "options": [
+      "Is present in the maximum concentration",
+      "Is nearest to its minimal value",
+      "Has the highest temperature optimum",
+      "Controls the light reaction directly"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Blackman's (1905) Law of Limiting Factors states: 'If a chemical process is affected by more than one factor, then its rate will be determined by the factor which is nearest to its minimal value: it is the factor which directly affects the process if its quantity is changed.'",
+    "ncertRef": "Class 11 Biology · Ch 13 (Factors Affecting Photosynthesis)"
+  },
+  {
+    "id": "bio-ph-46",
+    "year": 2021,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "With respect to light as a factor affecting photosynthesis, light saturation for most plants occurs at approximately:",
+    "options": [
+      "10% of the full sunlight",
+      "50% of the full sunlight",
+      "75% of the full sunlight",
+      "100% of the full sunlight"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "There is a linear relationship between incident light and CO2 fixation rates at low light intensities. At higher light intensities, the rate does not show further increase as other factors become limiting; light saturation occurs at 10% of the full sunlight.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Factors Affecting Photosynthesis - Light)"
+  },
+  {
+    "id": "bio-ph-47",
+    "year": 2022,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "Which of the following statements about CO2 concentration as a limiting factor in photosynthesis is INCORRECT?",
+    "options": [
+      "CO2 is the major limiting factor for photosynthesis under natural conditions",
+      "The concentration of CO2 in the atmosphere is very low (between 0.03 and 0.04 per cent)",
+      "Increase in concentration up to 0.05 per cent can cause an increase in CO2 fixation rates",
+      "C4 plants require higher CO2 concentration (>450 µlL⁻¹) for saturation than C3 plants (360 µlL⁻¹)"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "C4 plants show saturation at about 360 µlL⁻¹, while C3 plants respond to increased CO2 concentration and saturation is seen only beyond 450 µlL⁻¹. Thus, current availability of CO2 levels is limiting to C3 plants, not C4 plants.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Factors Affecting Photosynthesis - CO2 Concentration)"
+  },
+  {
+    "id": "bio-ph-48",
+    "year": 2023,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "Greenhouse crops such as tomatoes and bell pepper are grown in carbon dioxide enriched atmospheres because:",
+    "options": [
+      "They are C4 plants that saturate only at 360 µlL⁻¹",
+      "They are C3 plants that respond to higher CO2 concentration by showing increased rates of photosynthesis leading to higher productivity",
+      "High CO2 prevents stomatal closure during drought",
+      "High CO2 increases photorespiration to produce more amino acids"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The fact that C3 plants respond to higher CO2 concentration by showing increased rates of photosynthesis leading to higher productivity has been used for some greenhouse crops such as tomatoes and bell pepper.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Factors Affecting Photosynthesis - CO2 Concentration)"
+  },
+  {
+    "id": "bio-ph-49",
+    "year": 2024,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "Why are the dark reactions of photosynthesis much more sensitive to temperature than the light reactions?",
+    "options": [
+      "Light reactions do not involve any proteins",
+      "Dark reactions are enzymatic and hence temperature controlled",
+      "C3 plants have higher temperature optimum than C4 plants",
+      "Chlorophyll molecules denature at 25°C"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The dark reactions being enzymatic are temperature controlled. Though the light reactions are also temperature sensitive, they are affected to a much lesser extent. C4 plants respond to higher temperatures and show higher rate of photosynthesis while C3 plants have a much lower temperature optimum.",
+    "ncertRef": "Class 11 Biology · Ch 13 (Factors Affecting Photosynthesis - Temperature)"
+  },
+  {
+    "id": "bio-ph-50",
+    "year": 2025,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "How does water stress affect the rate of photosynthesis in higher plants?",
+    "options": [
+      "Only by stopping photolysis due to complete absence of water as a reactant",
+      "By causing stomata to close (reducing CO2 availability) and making leaves wilt (reducing surface area and metabolic activity)",
+      "By directly inhibiting PEPcase activity in C4 mesophyll cells",
+      "By converting chlorophyll a into xanthophylls"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Even though water is one of the reactants in the light reaction, the effect of water as a factor is more through its effect on the plant, rather than directly on photosynthesis. Water stress causes stomata to close (reducing CO2 availability) and makes leaves wilt (reducing surface area and metabolic activity).",
+    "ncertRef": "Class 11 Biology · Ch 13 (Factors Affecting Photosynthesis - Water)"
   }
 ]

@@ -133,5 +133,630 @@
     "correctIndex": 1,
     "ncertExplanation": "Glucose and fructose are phosphorylated to give rise to glucose-6-phosphate by the activity of the enzyme hexokinase.",
     "ncertRef": "Class 11 Biology · Ch 12 (Glycolysis)"
+  },
+  {
+    "id": "bio-rp-11",
+    "year": 2019,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "Plants can get along without specialised respiratory organs because:",
+    "options": [
+      "Plants perform photosynthesis continuously and do not respire",
+      "Each plant part takes care of its own gas-exchange needs and roots, stems, and leaves respire at rates far lower than animals",
+      "Xylem transports gaseous oxygen rapidly from leaves to roots",
+      "Plant cells obtain ATP directly from sunlight without cellular respiration"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Plants have no specialised organs for gaseous exchange (they have stomata and lenticels) because each plant part takes care of its own gas-exchange needs, there is very little transport of gases between parts, and plants respire at rates far lower than animals.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Do Plants Breathe?)"
+  },
+  {
+    "id": "bio-rp-12",
+    "year": 2020,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "Which of the following statements about respiratory substrates in plants is INCORRECT?",
+    "options": [
+      "Carbohydrates are usually oxidised first to release energy",
+      "Proteins, fats, and even organic acids can be used as respiratory substrates under certain conditions",
+      "Energy contained in respiratory substrates is released in a single step directly as ATP",
+      "Breaking of C–C bonds of complex compounds through oxidation within cells leads to release of considerable energy"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Energy contained in respiratory substrates is NOT released free into the cell in a single step; it is released in a series of slow step-wise reactions controlled by enzymes and trapped as chemical energy in the form of ATP.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Introduction)"
+  },
+  {
+    "id": "bio-rp-13",
+    "year": 2021,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "In cellular respiration, ATP acts as the energy currency of the cell because:",
+    "options": [
+      "It can be transported from one organism to another",
+      "Energy released during oxidation is trapped in ATP and broken down whenever and wherever energy needs to be utilised",
+      "It is stored permanently in the vacuole as starch",
+      "It directly donates carbon skeletons for glucose synthesis without enzymes"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "During oxidation within a cell, energy is trapped as chemical energy in the form of ATP. Hence, ATP acts as the energy currency of the cell and is broken down whenever and wherever energy needs to be utilised.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Introduction)"
+  },
+  {
+    "id": "bio-rp-14",
+    "year": 2022,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "Which statement is TRUE regarding the EMP pathway (glycolysis)?",
+    "options": [
+      "It occurs only in aerobic organisms inside the mitochondrial matrix",
+      "It occurs in the cytoplasm of the cell and is present in all living organisms",
+      "It requires molecular oxygen for the oxidation of glucose to pyruvate",
+      "It produces CO2 as a mandatory by-product in every cell"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The scheme of glycolysis (given by Gustav Embden, Otto Meyerhof, and J. Parnas—EMP pathway) occurs in the cytoplasm of the cell and is present in all living organisms. In anaerobic organisms, it is the only process in respiration.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Glycolysis)"
+  },
+  {
+    "id": "bio-rp-15",
+    "year": 2023,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "In plants, glucose derived from sucrose (the end product of photosynthesis) enters glycolysis after sucrose is converted into glucose and fructose by the enzyme:",
+    "options": [
+      "Hexokinase",
+      "Invertase",
+      "Zymase",
+      "Pyruvate kinase"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In plants, glucose is derived from sucrose (end product of photosynthesis) or storage carbohydrates. Sucrose is converted into glucose and fructose by the enzyme invertase, and these two monosaccharides readily enter the glycolytic pathway.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Glycolysis)"
+  },
+  {
+    "id": "bio-rp-16",
+    "year": 2024,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "At which two steps of glycolysis is ATP directly utilised?",
+    "options": [
+      "Conversion of BPGA to 3-PGA, and PEP to pyruvic acid",
+      "Conversion of glucose into glucose-6-phosphate, and fructose-6-phosphate to fructose-1,6-bisphosphate",
+      "Conversion of PGAL to BPGA, and 2-phosphoglycerate to PEP",
+      "Conversion of glucose-6-phosphate to fructose-6-phosphate, and fructose-1,6-bisphosphate to PGAL"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In glycolysis, ATP is utilised at two steps: first in the conversion of glucose into glucose-6-phosphate, and second in the conversion of fructose-6-phosphate to fructose-1,6-bisphosphate.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Glycolysis)"
+  },
+  {
+    "id": "bio-rp-17",
+    "year": 2025,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "During glycolysis, the 6-carbon compound fructose-1,6-bisphosphate splits into:",
+    "options": [
+      "Two molecules of pyruvic acid",
+      "One molecule of 3-phosphoglyceraldehyde (PGAL) and one molecule of dihydroxyacetone phosphate (DHAP)",
+      "Two molecules of 1,3-bisphosphoglycerate",
+      "One molecule of acetyl CoA and one molecule of oxaloacetic acid"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Fructose-1,6-bisphosphate is split into two interconvertible 3-carbon triose phosphate molecules: dihydroxyacetone phosphate (DHAP) and 3-phosphoglyceraldehyde (PGAL).",
+    "ncertRef": "Class 11 Biology · Ch 12 (Glycolysis)"
+  },
+  {
+    "id": "bio-rp-18",
+    "year": 2019,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "During the conversion of 3-phosphoglyceraldehyde (PGAL) to 1,3-bisphosphoglycerate (BPGA) in glycolysis:",
+    "options": [
+      "One molecule of ATP is consumed to donate a phosphate group",
+      "Two redox-equivalents (as two H-atoms) are removed from PGAL and transferred to NAD⁺ to form NADH + H⁺",
+      "One molecule of CO2 is released",
+      "FAD⁺ is reduced to FADH2"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "When PGAL is converted to 1,3-bisphosphoglycerate (BPGA), two redox-equivalents are removed in the form of two hydrogen atoms from PGAL and transferred to a molecule of NAD⁺, forming NADH + H⁺ (while inorganic phosphate is added without using ATP).",
+    "ncertRef": "Class 11 Biology · Ch 12 (Glycolysis)"
+  },
+  {
+    "id": "bio-rp-19",
+    "year": 2020,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "Which two steps of glycolysis represent ATP-synthesising (substrate-level phosphorylation) reactions?",
+    "options": [
+      "Glucose to glucose-6-phosphate, and fructose-6-phosphate to fructose-1,6-bisphosphate",
+      "1,3-bisphosphoglycerate (BPGA) to 3-phosphoglyceric acid (PGA), and phosphoenolpyruvate (PEP) to pyruvic acid",
+      "PGAL to BPGA, and 3-PGA to 2-phosphoglycerate",
+      "2-phosphoglycerate to PEP, and pyruvic acid to acetyl CoA"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "ATP is directly synthesised in glycolysis during the conversion of BPGA to 3-phosphoglyceric acid (PGA) and during the conversion of phosphoenolpyruvate (PEP) to pyruvic acid.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Glycolysis)"
+  },
+  {
+    "id": "bio-rp-20",
+    "year": 2021,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "At which step in glycolysis is a molecule of water (H2O) released?",
+    "options": [
+      "Conversion of 3-phosphoglycerate to 2-phosphoglycerate",
+      "Conversion of 2-phosphoglycerate to phosphoenolpyruvate (PEP)",
+      "Conversion of PGAL to 1,3-bisphosphoglycerate",
+      "Conversion of glucose-6-phosphate to fructose-6-phosphate"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In the glycolytic pathway, a molecule of water is removed during the conversion of 2-phosphoglycerate into phosphoenolpyruvate (PEP), catalysed by enolase.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Glycolysis)"
+  },
+  {
+    "id": "bio-rp-21",
+    "year": 2022,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "How many molecules of NADH + H⁺ are produced per molecule of glucose during glycolysis?",
+    "options": ["One", "Two", "Four", "Six"],
+    "correctIndex": 1,
+    "ncertExplanation": "Since one glucose (6C) forms two molecules of PGAL (3C each), two oxidation steps occur, yielding 2 molecules of NADH + H⁺ per glucose molecule.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Glycolysis)"
+  },
+  {
+    "id": "bio-rp-22",
+    "year": 2023,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "What are the three major ways in which different cells handle pyruvic acid produced by glycolysis?",
+    "options": [
+      "Calvin cycle, Krebs' cycle, and photorespiration",
+      "Lactic acid fermentation, alcoholic fermentation, and aerobic respiration",
+      "Glycogenolysis, gluconeogenesis, and β-oxidation",
+      "Photophosphorylation, fermentation, and glyoxylate cycle"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Depending on the cellular need and availability of oxygen, the three major ways in which different cells handle pyruvic acid produced by glycolysis are lactic acid fermentation, alcoholic fermentation, and aerobic respiration.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Glycolysis)"
+  },
+  {
+    "id": "bio-rp-23",
+    "year": 2024,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "During vigorous exercise in animal muscle cells when oxygen is inadequate for cellular respiration, pyruvic acid is reduced to lactic acid by ______ using ______ as the reducing agent.",
+    "options": [
+      "Pyruvate dehydrogenase; FADH2",
+      "Lactate dehydrogenase; NADH + H⁺",
+      "Alcohol dehydrogenase; NADH + H⁺",
+      "Succinate dehydrogenase; ATP"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In some bacteria and in animal muscle cells during exercise (when oxygen is inadequate), pyruvic acid is reduced to lactic acid by lactate dehydrogenase, with NADH + H⁺ being reoxidised to NAD⁺ and without release of CO2.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Fermentation)"
+  },
+  {
+    "id": "bio-rp-24",
+    "year": 2025,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "Which two enzymes sequentially catalyse the conversion of pyruvic acid to CO2 and ethanol in yeast fermentation?",
+    "options": [
+      "Hexokinase and lactate dehydrogenase",
+      "Pyruvic acid decarboxylase and alcohol dehydrogenase",
+      "Pyruvate dehydrogenase and citrate synthase",
+      "Enolase and alcohol dehydrogenase"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In alcoholic fermentation (e.g., in yeast), pyruvic acid is converted to CO2 and ethanol through reactions catalysed by the enzymes pyruvic acid decarboxylase and alcohol dehydrogenase.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Fermentation)"
+  },
+  {
+    "id": "bio-rp-25",
+    "year": 2019,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "Approximately how much of the total energy present in glucose is released during lactic acid or alcoholic fermentation?",
+    "options": [
+      "About 50%",
+      "About 38%",
+      "Less than 7%",
+      "More than 75%"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In both lactic acid and alcoholic fermentation, not much energy is released; less than seven per cent of the energy in glucose is released and not all of it is trapped as high energy bonds of ATP.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Fermentation)"
+  },
+  {
+    "id": "bio-rp-26",
+    "year": 2021,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "Yeasts poison themselves to death when the concentration of alcohol in the fermentation medium reaches about:",
+    "options": ["3%", "7%", "13%", "25%"],
+    "correctIndex": 2,
+    "ncertExplanation": "Alcoholic fermentation is hazardous because both acid and alcohol are toxic; yeasts poison themselves to death when the concentration of alcohol reaches about 13 per cent.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Fermentation)"
+  },
+  {
+    "id": "bio-rp-27",
+    "year": 2022,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "Which statement correctly compares the net ATP yield and NADH re-oxidation rate between fermentation and aerobic respiration?",
+    "options": [
+      "Fermentation yields 4 ATP net and re-oxidises NADH vigorously",
+      "Fermentation yields 2 ATP net and re-oxidises NADH + H⁺ slowly to NAD⁺, whereas aerobic respiration is vigorous",
+      "Fermentation yields 38 ATP net without using NAD⁺",
+      "Aerobic respiration re-oxidises NADH more slowly than fermentation"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In fermentation, there is a net gain of only 2 molecules of ATP for each molecule of glucose degraded to pyruvic acid, and NADH is oxidised to NAD⁺ rather slowly compared to the vigorous oxidation in aerobic respiration.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Fermentation)"
+  },
+  {
+    "id": "bio-rp-28",
+    "year": 2023,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "In eukaryotes, where do the two crucial events of aerobic respiration—(i) complete oxidation of pyruvate and (ii) passing on of electrons to molecular O2 with ATP synthesis—take place respectively?",
+    "options": [
+      "(i) Cytosol and (ii) outer mitochondrial membrane",
+      "(i) Mitochondrial matrix and (ii) inner membrane of the mitochondria",
+      "(i) Inner mitochondrial membrane and (ii) mitochondrial matrix",
+      "(i) Intermembrane space and (ii) cytosol"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The complete oxidation of pyruvate by the stepwise removal of all hydrogen atoms (leaving 3 molecules of CO2) takes place in the mitochondrial matrix, while the passing on of electrons to molecular O2 with simultaneous ATP synthesis is located on the inner membrane of the mitochondria.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Aerobic Respiration)"
+  },
+  {
+    "id": "bio-rp-29",
+    "year": 2024,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "Which metal ion is required as a cofactor for the pyruvate dehydrogenase reaction that converts pyruvic acid into acetyl CoA, and how many NADH + H⁺ molecules are formed in this link reaction per molecule of glucose?",
+    "options": [
+      "Fe²⁺; 1 NADH + H⁺",
+      "Mg²⁺; 2 NADH + H⁺",
+      "Mn²⁺; 4 NADH + H⁺",
+      "Cu²⁺; 6 NADH + H⁺"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "During oxidative decarboxylation of pyruvic acid by pyruvate dehydrogenase, Mg²⁺ ions and several coenzymes (including NAD⁺ and Coenzyme A) are required. Since two pyruvates are formed from one glucose, 2 molecules of NADH + H⁺ (and 2 CO2) are produced.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Aerobic Respiration)"
+  },
+  {
+    "id": "bio-rp-30",
+    "year": 2020,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "The tricarboxylic acid (TCA) cycle is more commonly called the Krebs' cycle after which scientist who first elucidated it?",
+    "options": [
+      "Otto Meyerhof",
+      "Hans Krebs",
+      "Peter Mitchell",
+      "Melvin Calvin"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The tricarboxylic acid cycle (TCA cycle) is more commonly known as the Krebs' cycle after the scientist Hans Krebs who first elucidated it.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Tricarboxylic Acid Cycle)"
+  },
+  {
+    "id": "bio-rp-31",
+    "year": 2025,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "The TCA cycle starts with the condensation of an acetyl group (from acetyl CoA) with ______ and water to yield ______, catalysed by the enzyme citrate synthase.",
+    "options": [
+      "Pyruvic acid; malic acid",
+      "Oxaloacetic acid (OAA); citric acid",
+      "α-ketoglutaric acid; succinic acid",
+      "Fumaric acid; isocitric acid"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The TCA cycle begins with the condensation of acetyl group (2C) with oxaloacetic acid (OAA, 4C) and water to yield citric acid (6C), a reaction catalysed by citrate synthase, releasing a molecule of CoA.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Tricarboxylic Acid Cycle)"
+  },
+  {
+    "id": "bio-rp-32",
+    "year": 2019,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "In one turn of the Krebs' cycle, two successive steps of decarboxylation lead to the formation of:",
+    "options": [
+      "Citric acid and then isocitric acid",
+      "α-ketoglutaric acid and then succinyl-CoA",
+      "Succinic acid and then fumaric acid",
+      "Malic acid and then oxaloacetic acid"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Citrate is isomerised to isocitrate, followed by two successive steps of decarboxylation: first forming α-ketoglutaric acid (5C) and then succinyl-CoA (4C).",
+    "ncertRef": "Class 11 Biology · Ch 12 (Tricarboxylic Acid Cycle)"
+  },
+  {
+    "id": "bio-rp-33",
+    "year": 2021,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "Which 5-carbon dicarboxylic acid is formed as an intermediate during the Krebs' cycle?",
+    "options": [
+      "Citric acid",
+      "α-ketoglutaric acid",
+      "Succinic acid",
+      "Oxaloacetic acid"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In the TCA cycle, α-ketoglutaric acid is the only 5-carbon intermediate, formed after the first decarboxylation of 6-carbon isocitric acid.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Tricarboxylic Acid Cycle)"
+  },
+  {
+    "id": "bio-rp-34",
+    "year": 2022,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "During one turn of the TCA cycle, reduction of NAD⁺ to NADH + H⁺ occurs at which three steps?",
+    "options": [
+      "Citrate → Isocitrate; Succinyl-CoA → Succinate; Succinate → Fumarate",
+      "Isocitrate → α-ketoglutarate; α-ketoglutarate → Succinyl-CoA; Malic acid → Oxaloacetic acid",
+      "Acetyl CoA → Citrate; Succinate → Malate; Malate → Oxaloacetic acid",
+      "Isocitrate → α-ketoglutarate; Succinyl-CoA → Succinate; Malic acid → Oxaloacetic acid"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In the TCA cycle, there are three points where NAD⁺ is reduced to NADH + H⁺: (1) conversion of isocitrate to α-ketoglutarate, (2) conversion of α-ketoglutarate to succinyl-CoA, and (3) conversion of malic acid to oxaloacetic acid.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Tricarboxylic Acid Cycle)"
+  },
+  {
+    "id": "bio-rp-35",
+    "year": 2023,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "At which step of the Krebs' cycle is FAD⁺ reduced to FADH2?",
+    "options": [
+      "Conversion of isocitric acid to α-ketoglutaric acid",
+      "Conversion of succinyl-CoA to succinic acid",
+      "Oxidation of succinic acid (to fumaric acid / malic acid)",
+      "Conversion of malic acid to oxaloacetic acid"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "There is one point in the TCA cycle where FAD⁺ is reduced to FADH2, which occurs during the oxidation of succinic acid catalysed by succinate dehydrogenase.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Tricarboxylic Acid Cycle)"
+  },
+  {
+    "id": "bio-rp-36",
+    "year": 2024,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "Which enzyme of the TCA cycle is NOT freely soluble in the mitochondrial matrix, instead forming Complex II of the inner mitochondrial membrane?",
+    "options": [
+      "Citrate synthase",
+      "Isocitrate dehydrogenase",
+      "Succinate dehydrogenase",
+      "Malate dehydrogenase"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Succinate dehydrogenase is located on the inner mitochondrial membrane and functions as Complex II of the electron transport system, receiving reducing equivalents via FADH2 generated during oxidation of succinate.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Electron Transport System)"
+  },
+  {
+    "id": "bio-rp-37",
+    "year": 2025,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "Starting with one molecule of pyruvic acid in the mitochondrial matrix (link reaction + one turn of TCA cycle), the complete summary equation produces:",
+    "options": [
+      "3 CO2 + 3 NADH + 3 H⁺ + FADH2 + ATP",
+      "3 CO2 + 4 NADH + 4 H⁺ + FADH2 + ATP",
+      "6 CO2 + 8 NADH + 8 H⁺ + 2 FADH2 + 2 ATP",
+      "2 CO2 + 4 NADH + 4 H⁺ + 2 FADH2 + 2 ATP"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "NCERT gives the summary equation for one pyruvic acid entering the matrix: Pyruvic acid + 4NAD⁺ + FAD⁺ + 2H2O + ADP + Pi -> 3CO2 + 4NADH + 4H⁺ + FADH2 + ATP.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Tricarboxylic Acid Cycle)"
+  },
+  {
+    "id": "bio-rp-38",
+    "year": 2019,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "In the mitochondrial electron transport system (ETS), electrons from NADH produced in the mitochondrial matrix during the citric acid cycle are oxidised by:",
+    "options": [
+      "Complex II (Succinate dehydrogenase)",
+      "Complex I (NADH dehydrogenase)",
+      "Complex III (Cytochrome bc1 complex)",
+      "Complex IV (Cytochrome c oxidase)"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Electrons from NADH produced in the mitochondrial matrix during the citric acid cycle are oxidised by an NADH dehydrogenase (Complex I), and electrons are then transferred to ubiquinone located within the inner membrane.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Electron Transport System)"
+  },
+  {
+    "id": "bio-rp-39",
+    "year": 2020,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "In the mitochondrial ETS, which mobile electron carrier located within the inner mitochondrial membrane receives reducing equivalents from both Complex I and Complex II?",
+    "options": [
+      "Cytochrome c",
+      "Ubiquinone (UQ)",
+      "Plastoquinone",
+      "Ferredoxin"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Ubiquinone located within the inner mitochondrial membrane receives reducing equivalents from Complex I (via NADH) and also via FADH2 (Complex II, succinate dehydrogenase) that is generated during oxidation of succinate.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Electron Transport System)"
+  },
+  {
+    "id": "bio-rp-40",
+    "year": 2021,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "Reduced ubiquinone (ubiquinol) is oxidised with the transfer of electrons to cytochrome c via which complex of the ETS?",
+    "options": [
+      "Complex I (NADH dehydrogenase)",
+      "Complex II (Succinate dehydrogenase)",
+      "Complex III (Cytochrome bc1 complex)",
+      "Complex V (ATP synthase)"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Reduced ubiquinone (ubiquinol) is oxidised with the transfer of electrons to cytochrome c via cytochrome bc1 complex (Complex III).",
+    "ncertRef": "Class 11 Biology · Ch 12 (Electron Transport System)"
+  },
+  {
+    "id": "bio-rp-41",
+    "year": 2022,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "Which statement correctly describes Cytochrome c in the mitochondrial electron transport chain?",
+    "options": [
+      "It is an integral protein embedded in the outer mitochondrial membrane",
+      "It is a small protein attached to the outer surface of the inner membrane, acting as a mobile carrier between Complex III and Complex IV",
+      "It transfers electrons directly from NADH to oxygen",
+      "It forms the proton channel through which H⁺ moves into the matrix"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Cytochrome c is a small protein attached to the outer surface of the inner membrane and acts as a mobile carrier for transfer of electrons between Complex III and Complex IV.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Electron Transport System)"
+  },
+  {
+    "id": "bio-rp-42",
+    "year": 2023,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "In ATP synthase (Complex V) of mitochondria, what are the respective roles of the F0 and F1 components?",
+    "options": [
+      "F0 contains the catalytic site for ATP synthesis; F1 forms the transmembrane proton channel",
+      "F0 is an integral membrane protein complex forming the proton channel; F1 is a peripheral membrane protein complex containing the catalytic site for ATP synthesis from ADP and Pi",
+      "Both F0 and F1 pump protons from the matrix into the intermembrane space",
+      "F1 is embedded in the outer mitochondrial membrane while F0 is in the matrix"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "ATP synthase (Complex V) consists of two major components: F1 (a peripheral membrane protein complex forming the headpiece containing the site for ATP synthesis from ADP and Pi) and F0 (an integral membrane protein complex forming the channel through which protons cross the inner membrane).",
+    "ncertRef": "Class 11 Biology · Ch 12 (Electron Transport System)"
+  },
+  {
+    "id": "bio-rp-43",
+    "year": 2024,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "According to NCERT, during mitochondrial electron transport and oxidative phosphorylation, oxidation of one molecule of NADH gives rise to ______ molecules of ATP, while oxidation of one molecule of FADH2 produces ______ molecules of ATP.",
+    "options": [
+      "2; 3",
+      "3; 2",
+      "3; 1",
+      "4; 2"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "According to NCERT, the number of ATP molecules synthesised depends on the nature of the electron donor: oxidation of one molecule of NADH gives rise to 3 molecules of ATP, while that of one molecule of FADH2 produces 2 molecules of ATP.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Electron Transport System)"
+  },
+  {
+    "id": "bio-rp-44",
+    "year": 2025,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "Why is ATP synthesis in mitochondria termed 'oxidative phosphorylation' whereas in chloroplasts it is termed 'photophosphorylation'?",
+    "options": [
+      "Mitochondria synthesise ATP without a proton gradient",
+      "In respiration, the energy of oxidation-reduction is utilised for creating the proton gradient required for phosphorylation, unlike light energy in chloroplasts",
+      "Chloroplasts do not use ATP synthase",
+      "Oxidative phosphorylation occurs in the cytosol whereas photophosphorylation occurs in the matrix"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In respiration, it is the energy of oxidation-reduction that is utilised for the production of the proton gradient required for phosphorylation, and for this reason the process is called oxidative phosphorylation (whereas in photophosphorylation, light energy is used).",
+    "ncertRef": "Class 11 Biology · Ch 12 (Electron Transport System)"
+  },
+  {
+    "id": "bio-rp-45",
+    "year": 2020,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "According to the NCERT respiratory balance sheet, what is the theoretical net gain of ATP molecules for each molecule of glucose completely oxidised in aerobic respiration?",
+    "options": ["2 ATP", "24 ATP", "32 ATP", "38 ATP"],
+    "correctIndex": 3,
+    "ncertExplanation": "Under the assumptions of the NCERT respiratory balance sheet (including 2 ATP net from glycolysis, 2 GTP/ATP from TCA, and 34 ATP from 10 NADH + 2 FADH2 via ETS), there can be a net gain of 38 ATP molecules during aerobic respiration of one molecule of glucose.",
+    "ncertRef": "Class 11 Biology · Ch 12 (The Respiratory Balance Sheet)"
+  },
+  {
+    "id": "bio-rp-46",
+    "year": 2021,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "Which of the following is NOT one of the assumptions made while calculating the theoretical net gain of 38 ATP per glucose in the respiratory balance sheet?",
+    "options": [
+      "There is a sequential, orderly pathway functioning with one substrate forming the next",
+      "The NADH synthesised in glycolysis is transferred into the mitochondria and undergoes oxidative phosphorylation",
+      "Intermediates in the pathway are actively withdrawn to synthesise fats, proteins, and chlorophyll simultaneously",
+      "Only glucose is being respired and no other alternative substrates are entering the pathway"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "The balance sheet assumes that NONE of the intermediates in the pathway are utilised to synthesise any other compound, only glucose is respired, the pathway is sequential/orderly, and glycolytic NADH enters mitochondria for oxidative phosphorylation.",
+    "ncertRef": "Class 11 Biology · Ch 12 (The Respiratory Balance Sheet)"
+  },
+  {
+    "id": "bio-rp-47",
+    "year": 2022,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "When fats are used as respiratory substrates, they are first broken down into glycerol and fatty acids. At which points do fatty acids and glycerol enter the respiratory pathway respectively?",
+    "options": [
+      "Fatty acids enter as glucose-6-phosphate; glycerol enters as acetyl CoA",
+      "Fatty acids are degraded to acetyl CoA to enter the pathway; glycerol enters after being converted to PGAL",
+      "Both fatty acids and glycerol enter directly as pyruvic acid",
+      "Fatty acids enter as oxaloacetic acid; glycerol enters as citric acid"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "If fatty acids were to be respired, they would first be degraded to acetyl CoA and enter the pathway. Glycerol would enter the pathway after being converted to PGAL (3-phosphoglyceraldehyde).",
+    "ncertRef": "Class 11 Biology · Ch 12 (Amphibolic Pathway)"
+  },
+  {
+    "id": "bio-rp-48",
+    "year": 2023,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "When proteins are used as respiratory substrates, they are degraded by proteases into individual amino acids, which after ______ enter the respiratory pathway at some stage within the Krebs' cycle or even as pyruvate or acetyl CoA.",
+    "options": [
+      "Carboxylation",
+      "Deamination",
+      "Phosphorylation",
+      "Esterification"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Proteins are degraded by proteases into individual amino acids, which after deamination (depending on their structure) enter the respiratory pathway at some stage within the Krebs' cycle or even as pyruvate or acetyl CoA.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Amphibolic Pathway)"
+  },
+  {
+    "id": "bio-rp-49",
+    "year": 2024,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "Respiratory Quotient (RQ) is defined as the ratio of:",
+    "options": [
+      "Volume of O2 consumed to the volume of CO2 evolved",
+      "Volume of CO2 evolved to the volume of O2 consumed",
+      "Moles of ATP produced to the moles of O2 consumed",
+      "Mass of glucose oxidised to the mass of water formed"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The ratio of the volume of CO2 evolved to the volume of O2 consumed in respiration is called the respiratory quotient (RQ) or respiratory ratio: RQ = Volume of CO2 evolved / Volume of O2 consumed.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Respiratory Quotient)"
+  },
+  {
+    "id": "bio-rp-50",
+    "year": 2025,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "What are the Respiratory Quotient (RQ) values when carbohydrates and proteins are used as respiratory substrates respectively?",
+    "options": [
+      "0.7 and 1.0",
+      "1.0 and about 0.9",
+      "0.9 and 0.7",
+      "Greater than 1 and 0.7"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "When carbohydrates are used as substrate and are completely oxidised, the RQ is 1.0 (equal amounts of CO2 and O2 are evolved and consumed). When proteins are respiratory substrates, the RQ is about 0.9.",
+    "ncertRef": "Class 11 Biology · Ch 12 (Respiratory Quotient)"
   }
 ]

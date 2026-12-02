@@ -143,5 +143,645 @@
     "correctIndex": 1,
     "ncertExplanation": "Underproduction of hormones by the adrenal cortex alters carbohydrate metabolism causing acute weakness and fatigue leading to a disease called Addison's disease.",
     "ncertRef": "Class 11 Biology · Ch 19 (Adrenal Gland)"
+  },
+  {
+    "id": "bio-cci-11",
+    "year": 2025,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "According to the current scientific definition, hormones are best described as:",
+    "options": [
+      "Nutrient chemicals produced in large quantities by exocrine glands",
+      "Non-nutrient chemicals which act as intercellular messengers and are produced in trace amounts",
+      "Enzymes secreted directly into ducts to catalyse metabolic reactions",
+      "Structural proteins transported exclusively through lymph vessels"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Hormones are non-nutrient chemicals which act as intercellular messengers and are produced in trace amounts. This definition covers hormones from organised endocrine glands as well as diffuse tissues.",
+    "ncertRef": "Class 11 Biology · Ch 19 (Endocrine Glands and Hormones)"
+  },
+  {
+    "id": "bio-cci-12",
+    "year": 2020,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "Hypothalamic hormones reach the anterior pituitary through which circulatory pathway?",
+    "options": [
+      "Hepatic portal system",
+      "Renal portal system",
+      "Hypophyseal portal system",
+      "Pulmonary circulation"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Hypothalamic hormones originating in the hypothalamic neurons pass through axons, are released from nerve endings, and reach the pituitary gland through a portal circulatory system (hypophyseal portal system) to regulate the anterior pituitary.",
+    "ncertRef": "Class 11 Biology · Ch 19 (Hypothalamus)"
+  },
+  {
+    "id": "bio-cci-13",
+    "year": 2022,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "Which hypothalamic hormone inhibits the release of growth hormone from the anterior pituitary?",
+    "options": [
+      "Gonadotrophin releasing hormone (GnRH)",
+      "Somatostatin",
+      "Thyrotrophin releasing hormone",
+      "Melanocyte stimulating hormone (MSH)"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Somatostatin from the hypothalamus inhibits the release of growth hormone from the pituitary, whereas GnRH stimulates the pituitary synthesis and release of gonadotrophins.",
+    "ncertRef": "Class 11 Biology · Ch 19 (Hypothalamus)"
+  },
+  {
+    "id": "bio-cci-14",
+    "year": 2021,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "The pituitary gland is located in a bony cavity called:",
+    "options": [
+      "Foramen magnum",
+      "Sella tursica",
+      "Acetabulum",
+      "Glenoid cavity"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The pituitary gland is located in a bony cavity called sella tursica and is attached to the hypothalamus by a stalk.",
+    "ncertRef": "Class 11 Biology · Ch 19 (The Pituitary Gland)"
+  },
+  {
+    "id": "bio-cci-15",
+    "year": 2023,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "Pars intermedia of the adenohypophysis secretes only one hormone called:",
+    "options": [
+      "Prolactin (PRL)",
+      "Melanocyte stimulating hormone (MSH)",
+      "Luteinising hormone (LH)",
+      "Vasopressin (ADH)"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Pars intermedia secretes only one hormone called melanocyte stimulating hormone (MSH), which acts on the melanocytes (melanin containing cells) and regulates pigmentation of the skin. In humans, pars intermedia is almost merged with pars distalis.",
+    "ncertRef": "Class 11 Biology · Ch 19 (The Pituitary Gland)"
+  },
+  {
+    "id": "bio-cci-16",
+    "year": 2024,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "Excess secretion of growth hormone in adults, especially in middle age, leads to severe disfigurement (especially of the face) and serious complications known as:",
+    "options": [
+      "Gigantism",
+      "Pituitary dwarfism",
+      "Acromegaly",
+      "Cretinism"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Excess secretion of growth hormone in adults especially in middle age can result in severe disfigurement (especially of the face) called Acromegaly, which may lead to serious complications and premature death if unchecked.",
+    "ncertRef": "Class 11 Biology · Ch 19 (The Pituitary Gland)"
+  },
+  {
+    "id": "bio-cci-17",
+    "year": 2019,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "In males, which pituitary hormone stimulates the synthesis and secretion of androgens from the testis?",
+    "options": [
+      "Follicle stimulating hormone (FSH)",
+      "Luteinising hormone (LH)",
+      "Prolactin (PRL)",
+      "Adrenocorticotrophic hormone (ACTH)"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In males, LH stimulates the synthesis and secretion of hormones called androgens from testis, whereas FSH and androgens regulate spermatogenesis.",
+    "ncertRef": "Class 11 Biology · Ch 19 (The Pituitary Gland)"
+  },
+  {
+    "id": "bio-cci-18",
+    "year": 2025,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "Which hormone acts on the smooth muscles of our body, stimulates vigorous contraction of the uterus at the time of child birth, and induces milk ejection from the mammary gland?",
+    "options": [
+      "Prolactin",
+      "Oxytocin",
+      "Progesterone",
+      "Vasopressin"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Oxytocin acts on the smooth muscles of our body and stimulates their contraction. In females, it stimulates a vigorous contraction of uterus at the time of child birth, and milk ejection from the mammary gland.",
+    "ncertRef": "Class 11 Biology · Ch 19 (The Pituitary Gland)"
+  },
+  {
+    "id": "bio-cci-19",
+    "year": 2022,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "An impairment affecting synthesis or release of Antidiuretic Hormone (ADH) results in a diminished ability of the kidney to conserve water, leading to water loss and dehydration. This condition is known as:",
+    "options": [
+      "Diabetes mellitus",
+      "Diabetes insipidus",
+      "Addison's disease",
+      "Exophthalmic goitre"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "An impairment affecting synthesis or release of ADH (vasopressin) results in a diminished ability of the kidney to conserve water leading to water loss and dehydration. This condition is known as Diabetes Insipidus.",
+    "ncertRef": "Class 11 Biology · Ch 19 (The Pituitary Gland)"
+  },
+  {
+    "id": "bio-cci-20",
+    "year": 2021,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "In females, which hormone induces ovulation of fully mature follicles (Graafian follicles) and maintains the corpus luteum formed from the remnants of the Graafian follicles?",
+    "options": [
+      "FSH",
+      "LH",
+      "Prolactin",
+      "ACTH"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In females, LH induces ovulation of fully mature follicles (graafian follicles) and maintains the corpus luteum, formed from the remnants of the graafian follicles after ovulation. FSH stimulates growth and development of the ovarian follicles.",
+    "ncertRef": "Class 11 Biology · Ch 19 (The Pituitary Gland)"
+  },
+  {
+    "id": "bio-cci-21",
+    "year": 2020,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "Where is the pineal gland located, and which of the following functions is influenced by its hormone melatonin besides diurnal rhythm?",
+    "options": [
+      "Ventral side of hindbrain; calcium homeostasis",
+      "Dorsal side of forebrain; metabolism, pigmentation, menstrual cycle and defense capability",
+      "Between the lungs behind sternum; T-lymphocyte differentiation",
+      "Sella tursica; milk production"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The pineal gland is located on the dorsal side of forebrain. Melatonin influences metabolism, pigmentation, the menstrual cycle as well as our defense capability in addition to regulating the 24-hour diurnal rhythm.",
+    "ncertRef": "Class 11 Biology · Ch 19 (Pineal Gland)"
+  },
+  {
+    "id": "bio-cci-22",
+    "year": 2023,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "The two lobes of the thyroid gland located on either side of the trachea are interconnected by a thin flap of connective tissue called:",
+    "options": [
+      "Infundibulum",
+      "Isthmus",
+      "Corpus callosum",
+      "Hilus"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The thyroid gland is composed of two lobes which are located on either side of the trachea. Both the lobes are interconnected with a thin flap of connective tissue called isthmus.",
+    "ncertRef": "Class 11 Biology · Ch 19 (Thyroid Gland)"
+  },
+  {
+    "id": "bio-cci-23",
+    "year": 2019,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "Which protein hormone secreted by the thyroid gland lowers blood calcium levels?",
+    "options": [
+      "Parathyroid hormone (PTH)",
+      "Thyrocalcitonin (TCT)",
+      "Triiodothyronine (T3)",
+      "Tetraiodothyronine (T4)"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The thyroid gland also secretes a protein hormone called thyrocalcitonin (TCT) which regulates the blood calcium levels (hypocalcemic hormone, acting antagonistically to PTH).",
+    "ncertRef": "Class 11 Biology · Ch 19 (Thyroid Gland)"
+  },
+  {
+    "id": "bio-cci-24",
+    "year": 2024,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "Hypothyroidism during pregnancy causes defective development and maturation of the growing baby leading to:",
+    "options": [
+      "Acromegaly and protruding eyeballs",
+      "Cretinism, mental retardation, low intelligence quotient, abnormal skin and deaf-mutism",
+      "Gigantism and high basal metabolic rate",
+      "Addison's disease and hyperglycemia"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Hypothyroidism during pregnancy causes defective development and maturation of the growing baby leading to stunted growth (cretinism), mental retardation, low intelligence quotient, abnormal skin, deaf-mutism, etc.",
+    "ncertRef": "Class 11 Biology · Ch 19 (Thyroid Gland)"
+  },
+  {
+    "id": "bio-cci-25",
+    "year": 2025,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "Which of the following statements about thyroid hormones (T3 and T4) is INCORRECT?",
+    "options": [
+      "They play an important role in the regulation of the basal metabolic rate",
+      "They support the process of red blood cell formation",
+      "They are synthesised by stromal cells without the requirement of iodine",
+      "They influence maintenance of water and electrolyte balance"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Thyroid hormones (T4 and T3) are synthesised by follicular cells (not stromal cells), and iodine is essential for the normal rate of hormone synthesis in the thyroid.",
+    "ncertRef": "Class 11 Biology · Ch 19 (Thyroid Gland)"
+  },
+  {
+    "id": "bio-cci-26",
+    "year": 2021,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "In humans, how many parathyroid glands are present and where are they located?",
+    "options": [
+      "Two glands on the anterior surface of the thyroid gland",
+      "Four glands on the back side of the thyroid gland, one pair each in the two lobes",
+      "One pair located at the anterior part of each kidney",
+      "Two glands located on the dorsal side of forebrain"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In humans, four parathyroid glands are present on the back side of the thyroid gland, one pair each in the two lobes of the thyroid gland.",
+    "ncertRef": "Class 11 Biology · Ch 19 (Parathyroid Gland)"
+  },
+  {
+    "id": "bio-cci-27",
+    "year": 2023,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "Which pair of hormones exerts antagonistic (opposite) effects on blood calcium levels?",
+    "options": [
+      "Insulin and Glucagon",
+      "Parathyroid hormone (PTH) and Thyrocalcitonin (TCT)",
+      "Adrenaline and Noradrenaline",
+      "Aldosterone and Cortisol"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Parathyroid hormone (PTH) is a hypercalcemic hormone (increases blood Ca2+ levels), whereas thyrocalcitonin (TCT) lowers blood calcium levels. Along with TCT, PTH plays a significant role in calcium balance in the body.",
+    "ncertRef": "Class 11 Biology · Ch 19 (Parathyroid Gland)"
+  },
+  {
+    "id": "bio-cci-28",
+    "year": 2020,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "Why do immune responses of old persons become weak?",
+    "options": [
+      "Pineal gland enlarges and over-secretes melatonin",
+      "Thymus gland is degenerated in old individuals resulting in decreased production of thymosins",
+      "Adrenal medulla stops secreting catecholamines",
+      "Thyroid gland secretes excess thyrocalcitonin"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Thymus is degenerated in old individuals resulting in a decreased production of thymosins. As a result, the immune responses of old persons become weak.",
+    "ncertRef": "Class 11 Biology · Ch 19 (Thymus)"
+  },
+  {
+    "id": "bio-cci-29",
+    "year": 2022,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "Besides T-lymphocyte differentiation for cell-mediated immunity, thymosins also promote:",
+    "options": [
+      "Glycogenolysis in hepatocytes",
+      "Production of antibodies to provide humoral immunity",
+      "Reabsorption of Na+ and water in renal tubules",
+      "Bone resorption by osteoclasts"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Thymosins play a major role in the differentiation of T-lymphocytes (cell-mediated immunity) and also promote production of antibodies to provide humoral immunity.",
+    "ncertRef": "Class 11 Biology · Ch 19 (Thymus)"
+  },
+  {
+    "id": "bio-cci-30",
+    "year": 2019,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "Which of the following physiological responses is NOT mediated by catecholamines (adrenaline and noradrenaline)?",
+    "options": [
+      "Increased alertness, pupillary dilation and piloerection",
+      "Increased heart beat, strength of heart contraction and rate of respiration",
+      "Stimulation of breakdown of glycogen resulting in increased blood glucose concentration",
+      "Decrease in blood pressure by dilation of blood vessels"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Catecholamines (emergency hormones or hormones of Fight or Flight) increase alertness, pupillary dilation, piloerection, sweating, heart beat, strength of heart contraction, respiratory rate, and breakdown of glycogen, lipids and proteins. Decreasing blood pressure via vasodilation is the action of ANF.",
+    "ncertRef": "Class 11 Biology · Ch 19 (Adrenal Gland)"
+  },
+  {
+    "id": "bio-cci-31",
+    "year": 2024,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "What is the correct sequence of the three layers of the adrenal cortex from the outer layer to the inner layer?",
+    "options": [
+      "Zona reticularis, zona fasciculata, zona glomerulosa",
+      "Zona glomerulosa, zona fasciculata, zona reticularis",
+      "Zona fasciculata, zona glomerulosa, zona reticularis",
+      "Zona glomerulosa, zona reticularis, zona fasciculata"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The adrenal cortex can be divided into three layers: zona reticularis (inner layer), zona fasciculata (middle layer) and zona glomerulosa (outer layer). From outer to inner, the order is zona glomerulosa, zona fasciculata, zona reticularis.",
+    "ncertRef": "Class 11 Biology · Ch 19 (Adrenal Gland)"
+  },
+  {
+    "id": "bio-cci-32",
+    "year": 2025,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "Which statement correctly describes the metabolic and physiological roles of cortisol (the main glucocorticoid)?",
+    "options": [
+      "It stimulates glycogenesis and increases cellular uptake of amino acids",
+      "It stimulates gluconeogenesis, lipolysis and proteolysis, inhibits cellular uptake of amino acids, and suppresses immune response",
+      "It decreases RBC production and promotes inflammatory reactions",
+      "It stimulates excretion of Na+ and reabsorption of K+ by renal tubules"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Glucocorticoids (cortisol) stimulate gluconeogenesis, lipolysis and proteolysis; inhibit cellular uptake and utilisation of amino acids; maintain the cardiovascular system and kidney functions; produce anti-inflammatory reactions; suppress the immune response; and stimulate RBC production.",
+    "ncertRef": "Class 11 Biology · Ch 19 (Adrenal Gland)"
+  },
+  {
+    "id": "bio-cci-33",
+    "year": 2021,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "Aldosterone acts mainly at the renal tubules and stimulates:",
+    "options": [
+      "Excretion of Na+ and water, and reabsorption of K+ and phosphate ions",
+      "Reabsorption of Na+ and water, and excretion of K+ and phosphate ions",
+      "Reabsorption of Ca2+ and excretion of glucose",
+      "Secretion of erythropoietin"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Aldosterone (the main mineralocorticoid) acts mainly at the renal tubules and stimulates the reabsorption of Na+ and water and excretion of K+ and phosphate ions, helping maintain electrolytes, body fluid volume, osmotic pressure and blood pressure.",
+    "ncertRef": "Class 11 Biology · Ch 19 (Adrenal Gland)"
+  },
+  {
+    "id": "bio-cci-34",
+    "year": 2023,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "Small amounts of androgenic steroids are secreted by the adrenal cortex. They play a role in:",
+    "options": [
+      "Regulation of blood calcium levels",
+      "Growth of axial hair, pubic hair and facial hair during puberty",
+      "Milk ejection from mammary glands",
+      "Maintenance of corpus luteum"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Small amounts of androgenic steroids are also secreted by the adrenal cortex which play a role in the growth of axial hair, pubic hair and facial hair during puberty.",
+    "ncertRef": "Class 11 Biology · Ch 19 (Adrenal Gland)"
+  },
+  {
+    "id": "bio-cci-35",
+    "year": 2020,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "In the human pancreas, the endocrine Islets of Langerhans constitute approximately what percentage of the pancreatic tissue?",
+    "options": [
+      "1 to 2 per cent",
+      "10 to 15 per cent",
+      "25 to 30 per cent",
+      "50 per cent"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "The endocrine pancreas consists of 'Islets of Langerhans'. There are about 1 to 2 million Islets of Langerhans in a normal human pancreas representing only 1 to 2 per cent of the pancreatic tissue.",
+    "ncertRef": "Class 11 Biology · Ch 19 (Pancreas)"
+  },
+  {
+    "id": "bio-cci-36",
+    "year": 2022,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "Insulin acts mainly on which target cells to enhance cellular glucose uptake and utilisation?",
+    "options": [
+      "Hepatocytes and adipocytes",
+      "Erythrocytes and neurons only",
+      "Renal tubular cells and osteocytes",
+      "Gastric parietal cells and chief cells"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Insulin is a peptide hormone secreted by beta-cells of Islets of Langerhans. It acts mainly on hepatocytes and adipocytes (cells of adipose tissue) and enhances cellular glucose uptake and utilisation, stimulating glycogenesis.",
+    "ncertRef": "Class 11 Biology · Ch 19 (Pancreas)"
+  },
+  {
+    "id": "bio-cci-37",
+    "year": 2024,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "Prolonged hyperglycemia leads to a complex disorder called diabetes mellitus, which is associated with:",
+    "options": [
+      "Loss of glucose through urine and formation of harmful compounds known as ketone bodies",
+      "Excessive water reabsorption and low blood glucose",
+      "Decreased erythropoiesis and bone resorption",
+      "Enlargement of thyroid gland and protrusion of eyeballs"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Prolonged hyperglycemia leads to a complex disorder called diabetes mellitus which is associated with loss of glucose through urine and formation of harmful compounds known as ketone bodies. Diabetic patients are successfully treated with insulin therapy.",
+    "ncertRef": "Class 11 Biology · Ch 19 (Pancreas)"
+  },
+  {
+    "id": "bio-cci-38",
+    "year": 2019,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "Which cells located in the intertubular spaces of the testis produce a group of hormones called androgens, mainly testosterone?",
+    "options": [
+      "Sertoli cells",
+      "Leydig cells (interstitial cells)",
+      "Spermatogonia",
+      "Granulosa cells"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The testis is composed of seminiferous tubules and stromal or interstitial tissue. The Leydig cells or interstitial cells, which are present in the intertubular spaces, produce a group of hormones called androgens mainly testosterone.",
+    "ncertRef": "Class 11 Biology · Ch 19 (Testis)"
+  },
+  {
+    "id": "bio-cci-39",
+    "year": 2025,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "Which of the following is NOT an effect of androgens (testosterone)?",
+    "options": [
+      "Development, maturation and functions of male accessory sex organs",
+      "Anabolic (synthetic) effects on protein and carbohydrate metabolism",
+      "Stimulation of muscular growth, facial and axillary hair, aggressiveness and low pitch of voice",
+      "Conversion of ruptured Graafian follicle into corpus luteum"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Androgens regulate male accessory sex organs, stimulate muscular growth, facial and axillary hair, aggressiveness, low pitch of voice, spermatogenesis, male sexual behaviour (libido), and produce anabolic effects on protein and carbohydrate metabolism. Conversion of ruptured follicle to corpus luteum is mediated by LH in females.",
+    "ncertRef": "Class 11 Biology · Ch 19 (Testis)"
+  },
+  {
+    "id": "bio-cci-40",
+    "year": 2021,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "After ovulation, the ruptured ovarian follicle is converted to a structure called corpus luteum, which secretes mainly:",
+    "options": [
+      "Estrogen",
+      "Progesterone",
+      "Oxytocin",
+      "Prolactin"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Estrogen is synthesised and secreted mainly by the growing ovarian follicles. After ovulation, the ruptured follicle is converted to a structure called corpus luteum, which secretes mainly progesterone.",
+    "ncertRef": "Class 11 Biology · Ch 19 (Ovary)"
+  },
+  {
+    "id": "bio-cci-41",
+    "year": 2023,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "Which hormone supports pregnancy and acts on the mammary glands to stimulate the formation of alveoli (sac-like structures which store milk) and milk secretion?",
+    "options": [
+      "Estrogen",
+      "Progesterone",
+      "Melatonin",
+      "Relaxin"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Progesterone supports pregnancy. Progesterone also acts on the mammary glands and stimulates the formation of alveoli (sac-like structures which store milk) and milk secretion.",
+    "ncertRef": "Class 11 Biology · Ch 19 (Ovary)"
+  },
+  {
+    "id": "bio-cci-42",
+    "year": 2022,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "When blood pressure increases, the atrial wall of our heart secretes a peptide hormone called Atrial Natriuretic Factor (ANF), which:",
+    "options": [
+      "Causes vasoconstriction and increases blood pressure further",
+      "Causes dilation of the blood vessels and thereby reduces the blood pressure",
+      "Stimulates aldosterone secretion from adrenal cortex",
+      "Stimulates erythropoiesis in bone marrow"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The atrial wall of our heart secretes a very important peptide hormone called atrial natriuretic factor (ANF), which decreases blood pressure. When blood pressure is increased, ANF is secreted which causes dilation of the blood vessels, reducing the blood pressure.",
+    "ncertRef": "Class 11 Biology · Ch 19 (Hormones of Heart, Kidney and GI Tract)"
+  },
+  {
+    "id": "bio-cci-43",
+    "year": 2024,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "Match the gastrointestinal hormones with their correct target/action:\n(a) Gastrin - (i) Inhibits gastric secretion and motility\n(b) Secretin - (ii) Acts on gastric glands to stimulate HCl and pepsinogen secretion\n(c) GIP - (iii) Acts on exocrine pancreas to stimulate water and bicarbonate secretion",
+    "options": [
+      "(a)-(ii), (b)-(iii), (c)-(i)",
+      "(a)-(iii), (b)-(ii), (c)-(i)",
+      "(a)-(ii), (b)-(i), (c)-(iii)",
+      "(a)-(i), (b)-(iii), (c)-(ii)"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Gastrin acts on the gastric glands and stimulates the secretion of HCl and pepsinogen. Secretin acts on the exocrine pancreas and stimulates secretion of water and bicarbonate ions. Gastric inhibitory peptide (GIP) inhibits gastric secretion and motility.",
+    "ncertRef": "Class 11 Biology · Ch 19 (Hormones of Heart, Kidney and GI Tract)"
+  },
+  {
+    "id": "bio-cci-44",
+    "year": 2020,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "Which gastrointestinal peptide hormone inhibits gastric secretion and motility?",
+    "options": [
+      "Gastrin",
+      "Secretin",
+      "Cholecystokinin (CCK)",
+      "Gastric inhibitory peptide (GIP)"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Gastric inhibitory peptide (GIP) is secreted by endocrine cells of the gastrointestinal tract and inhibits gastric secretion and motility.",
+    "ncertRef": "Class 11 Biology · Ch 19 (Hormones of Heart, Kidney and GI Tract)"
+  },
+  {
+    "id": "bio-cci-45",
+    "year": 2025,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "Which of the following belongs to the amino-acid derivative class of hormones?",
+    "options": [
+      "Insulin",
+      "Cortisol",
+      "Epinephrine",
+      "Progesterone"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "On the basis of chemical nature, epinephrine is an amino-acid derivative hormone. Insulin is a peptide/protein hormone, while cortisol and progesterone are steroid hormones.",
+    "ncertRef": "Class 11 Biology · Ch 19 (Mechanism of Hormone Action)"
+  },
+  {
+    "id": "bio-cci-46",
+    "year": 2019,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "Which of the following hormones are iodothyronines that interact with intracellular receptors (mostly nuclear receptors)?",
+    "options": [
+      "Thyroid hormones",
+      "Pancreatic hormones",
+      "Pituitary hormones",
+      "Hypothalamic hormones"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Thyroid hormones are iodothyronines. Like steroid hormones, iodothyronines enter target cells and interact with intracellular receptors (mostly nuclear receptors) to regulate gene expression.",
+    "ncertRef": "Class 11 Biology · Ch 19 (Mechanism of Hormone Action)"
+  },
+  {
+    "id": "bio-cci-47",
+    "year": 2022,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "Hormones that bind to membrane-bound receptors normally do not enter the target cell, but instead generate second messengers. Which of the following act as second messengers?",
+    "options": [
+      "Cyclic AMP, IP3 and Ca2+",
+      "mRNA and tRNA",
+      "Estrogen and testosterone",
+      "ATP synthase and DNA polymerase"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Hormones which interact with membrane-bound receptors normally do not enter the target cell, but generate second messengers (e.g., cyclic AMP, IP3, Ca2+ etc.) which in turn regulate cellular metabolism.",
+    "ncertRef": "Class 11 Biology · Ch 19 (Mechanism of Hormone Action)"
+  },
+  {
+    "id": "bio-cci-48",
+    "year": 2023,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "Which of the following hormones acts via membrane-bound receptors and generation of second messengers (such as cyclic AMP or Ca2+) in ovarian target cells?",
+    "options": [
+      "Estradiol",
+      "Follicle stimulating hormone (FSH)",
+      "Progesterone",
+      "Thyroxine"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Protein/peptide hormones like FSH bind to membrane-bound receptors on ovarian cell membranes, leading to generation of second messengers (cAMP, Ca2+) that elicit biochemical and physiological responses (ovarian growth).",
+    "ncertRef": "Class 11 Biology · Ch 19 (Mechanism of Hormone Action)"
+  },
+  {
+    "id": "bio-cci-49",
+    "year": 2021,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "Which of the following statements about hormone receptors is CORRECT?",
+    "options": [
+      "Each receptor is non-specific and can bind to any hormone in circulation",
+      "Each receptor is specific to one hormone only, and receptors are located in target tissues only",
+      "All peptide hormones bind exclusively to nuclear receptors",
+      "Steroid hormones bind to membrane-bound receptors and never cross the plasma membrane"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Hormones produce their effects on target tissues by binding to specific proteins called hormone receptors located in the target tissues only. Each receptor is specific to one hormone only, hence receptors are specific.",
+    "ncertRef": "Class 11 Biology · Ch 19 (Mechanism of Hormone Action)"
+  },
+  {
+    "id": "bio-cci-50",
+    "year": 2024,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "Several non-endocrine tissues secrete hormones essential for the normal growth of tissues and their repairing/regeneration. These are called:",
+    "options": [
+      "Growth factors",
+      "Catecholamines",
+      "Iodothyronines",
+      "Corticoids"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Several other non-endocrine tissues secrete hormones called growth factors. These factors are essential for the normal growth of tissues and their repairing/regeneration.",
+    "ncertRef": "Class 11 Biology · Ch 19 (Hormones of Heart, Kidney and GI Tract)"
   }
 ]

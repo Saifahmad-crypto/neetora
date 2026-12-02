@@ -143,5 +143,645 @@
     "correctIndex": 1,
     "ncertExplanation": "An adult human excretes, on an average, 1 to 1.5 litres of urine per day, and on an average, 25–30 gm of urea is excreted out per day.",
     "ncertRef": "Class 11 Biology · Ch 16 (Micturition)"
+  },
+  {
+    "id": "bio-epe-11",
+    "year": 2025,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "Which of the following groups of animals are ammonotelic, excreting ammonia by diffusion across body surfaces or through gill surfaces as ammonium ions?",
+    "options": [
+      "Mammals, terrestrial amphibians, and marine fishes",
+      "Many bony fishes, aquatic amphibians, and aquatic insects",
+      "Reptiles, birds, and land snails",
+      "Marine fishes, reptiles, and insects"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Many bony fishes, aquatic amphibians and aquatic insects are ammonotelic in nature. Ammonia, as it is readily soluble, is generally excreted by diffusion across body surfaces or through gill surfaces (in fish) as ammonium ions. Kidneys do not play any significant role in its removal.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Excretory Products)"
+  },
+  {
+    "id": "bio-epe-12",
+    "year": 2024,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "In ureotelic animals such as mammals, many terrestrial amphibians, and marine fishes, ammonia produced by metabolism is converted into urea in which organ?",
+    "options": [
+      "Kidneys",
+      "Spleen",
+      "Liver",
+      "Urinary bladder"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In ureotelic animals, ammonia produced by metabolism is converted into urea in the liver of these animals and released into the blood which is filtered and excreted out by the kidneys. Some amount of urea may be retained in the kidney matrix of some of these animals to maintain a desired osmolarity.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Excretory Products)"
+  },
+  {
+    "id": "bio-epe-13",
+    "year": 2023,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "Match the excretory structures with the respective animals:\n(a) Nephridia — (i) Cockroach\n(b) Malpighian tubules — (ii) Prawn\n(c) Antennal glands (green glands) — (iii) Earthworm\n(d) Protonephridia — (iv) Amphioxus",
+    "options": [
+      "(a)-(iii), (b)-(i), (c)-(ii), (d)-(iv)",
+      "(a)-(i), (b)-(iii), (c)-(ii), (d)-(iv)",
+      "(a)-(iii), (b)-(ii), (c)-(i), (d)-(iv)",
+      "(a)-(iv), (b)-(i), (c)-(ii), (d)-(iii)"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Nephridia are the tubular excretory structures of earthworms and other annelids. Malpighian tubules are excretory structures of most insects including cockroaches. Antennal glands or green glands perform excretory function in crustaceans like prawns, and protonephridia (flame cells) occur in Platyhelminthes, rotifers, some annelids and Amphioxus.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Excretory Structures in Animals)"
+  },
+  {
+    "id": "bio-epe-14",
+    "year": 2022,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "Protonephridia in Platyhelminthes, rotifers, some annelids, and Amphioxus are primarily concerned with:",
+    "options": [
+      "Removal of uric acid crystals",
+      "Ionic and fluid volume regulation (osmoregulation)",
+      "Conversion of ammonia to urea",
+      "Selective secretion of creatinine"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Protonephridia are primarily concerned with ionic and fluid volume regulation, i.e., osmoregulation.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Excretory Structures in Animals)"
+  },
+  {
+    "id": "bio-epe-15",
+    "year": 2021,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "In humans, the kidneys are situated between the levels of which vertebrae, close to the dorsal inner wall of the abdominal cavity?",
+    "options": [
+      "First thoracic and second lumbar vertebra",
+      "Last thoracic and third lumbar vertebra",
+      "Third lumbar and fifth sacral vertebra",
+      "Seventh cervical and second thoracic vertebra"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Human kidneys are reddish brown, bean shaped structures situated between the levels of last thoracic and third lumbar vertebra close to the dorsal inner wall of the abdominal cavity. Each kidney of an adult human measures 10–12 cm in length, 5–7 cm in width, 2–3 cm in thickness with an average weight of 120–170 g.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Human Excretory System)"
+  },
+  {
+    "id": "bio-epe-16",
+    "year": 2020,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "Towards the centre of the inner concave surface of the human kidney is a notch through which ureter, blood vessels, and nerves enter. This notch is called:",
+    "options": [
+      "Renal calyx",
+      "Hilum",
+      "Renal column",
+      "Medullary pyramid"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Towards the centre of the inner concave surface of the kidney is a notch called hilum through which ureter, blood vessels and nerves enter. Inner to the hilum is a broad funnel shaped space called the renal pelvis with projections called calyces.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Human Excretory System)"
+  },
+  {
+    "id": "bio-epe-17",
+    "year": 2019,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "The extensions of the renal cortex in between the medullary pyramids as renal columns are known as:",
+    "options": [
+      "Columns of Bertini",
+      "Ducts of Bellini",
+      "Malpighian corpuscles",
+      "Calyces"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Inside the kidney there are two zones, an outer cortex and an inner medulla. The medulla is divided into a few conical masses (medullary pyramids) projecting into the calyces. The cortex extends in between the medullary pyramids as renal columns called Columns of Bertini.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Human Excretory System)"
+  },
+  {
+    "id": "bio-epe-18",
+    "year": 2025,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "Each human kidney has nearly one million complex tubular structures called nephrons. The glomerulus along with Bowman's capsule is called:",
+    "options": [
+      "Vasa recta",
+      "Malpighian body or renal corpuscle",
+      "Juxtaglomerular apparatus",
+      "Henle's loop"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Each nephron has two parts – the glomerulus and the renal tubule. The renal tubule begins with a double walled cup-like structure called Bowman's capsule, which encloses the glomerulus. Glomerulus along with Bowman's capsule, is called the malpighian body or renal corpuscle.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Human Excretory System)"
+  },
+  {
+    "id": "bio-epe-19",
+    "year": 2024,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "In a nephron, the glomerulus is a tuft of capillaries formed by the _______ and blood from the glomerulus is carried away by an _______.",
+    "options": [
+      "efferent arteriole; afferent arteriole",
+      "afferent arteriole; efferent arteriole",
+      "renal vein; renal artery",
+      "vasa recta; peritubular capillary"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Glomerulus is a tuft of capillaries formed by the afferent arteriole – a fine branch of renal artery. Blood from the glomerulus is carried away by an efferent arteriole.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Human Excretory System)"
+  },
+  {
+    "id": "bio-epe-20",
+    "year": 2023,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "Which of the following correctly distinguishes cortical nephrons from juxtamedullary nephrons?",
+    "options": [
+      "In cortical nephrons, the loop of Henle is very long and vasa recta is well developed",
+      "In cortical nephrons, the loop of Henle is too short and extends only very little into the medulla, and vasa recta is absent or highly reduced",
+      "In juxtamedullary nephrons, the loop of Henle does not enter the medulla at all",
+      "Cortical nephrons are fewer in number than juxtamedullary nephrons"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In majority of nephrons (cortical nephrons), the loop of Henle is too short and extends only very little into the medulla, and vasa recta is absent or highly reduced. In some nephrons (juxtamedullary nephrons), the loop of Henle is very long and runs deep into the medulla.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Human Excretory System)"
+  },
+  {
+    "id": "bio-epe-21",
+    "year": 2022,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "On an average, how much blood is filtered by the human kidneys per minute?",
+    "options": [
+      "125 mL per minute",
+      "500–600 mL per minute",
+      "1100–1200 mL per minute",
+      "2500–3000 mL per minute"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "On an average, 1100–1200 mL of blood is filtered by the kidneys per minute, which constitutes roughly 1/5th of the blood pumped out by each ventricle of the heart in a minute.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Urine Formation)"
+  },
+  {
+    "id": "bio-epe-22",
+    "year": 2021,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "Glomerular capillary blood pressure causes filtration of blood through three layers. Which of the following correctly lists these three layers?",
+    "options": [
+      "Endothelium of glomerular blood vessels, epithelium of Bowman's capsule, and a basement membrane between these two layers",
+      "Endothelium of efferent arteriole, PCT brush border, and renal capsule",
+      "Epithelium of Bowman's capsule, smooth muscle of afferent arteriole, and basement membrane",
+      "Squamous epithelium of vasa recta, podocytes, and transitional epithelium"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Blood is filtered through 3 layers, i.e., the endothelium of glomerular blood vessels, the epithelium of Bowman's capsule and a basement membrane between these two layers.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Urine Formation)"
+  },
+  {
+    "id": "bio-epe-23",
+    "year": 2020,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "The epithelial cells of Bowman's capsule that are arranged in an intricate manner to leave minute spaces called filtration slits (slit pores) are known as:",
+    "options": [
+      "JG cells",
+      "Podocytes",
+      "Chief cells",
+      "Brush border cells"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The epithelial cells of Bowman's capsule called podocytes are arranged in an intricate manner so as to leave some minute spaces called filtration slits or slit pores. Blood is filtered so finely through these membranes (ultrafiltration) that almost all constituents of plasma except the proteins pass onto the lumen of Bowman's capsule.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Urine Formation)"
+  },
+  {
+    "id": "bio-epe-24",
+    "year": 2019,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "What is the normal Glomerular Filtration Rate (GFR) in a healthy adult human?",
+    "options": [
+      "50 mL/minute (72 litres per day)",
+      "125 mL/minute (180 litres per day)",
+      "250 mL/minute (360 litres per day)",
+      "1100 mL/minute (1500 litres per day)"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The amount of the filtrate formed by the kidneys per minute is called glomerular filtration rate (GFR). GFR in a healthy individual is approximately 125 mL/minute, i.e., 180 litres per day.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Urine Formation)"
+  },
+  {
+    "id": "bio-epe-25",
+    "year": 2025,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "Comparing the volume of glomerular filtrate formed per day (180 L) with that of urine released (1.5 L), approximately what percentage of the filtrate is reabsorbed by the renal tubules?",
+    "options": [
+      "70 per cent",
+      "85 per cent",
+      "92 per cent",
+      "99 per cent"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "A comparison of the volume of the filtrate formed per day (180 litres per day) with that of the urine released (1.5 litres), suggests that nearly 99 per cent of the filtrate has to be reabsorbed by the renal tubules. This process is called reabsorption.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Urine Formation)"
+  },
+  {
+    "id": "bio-epe-26",
+    "year": 2024,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "During tubular reabsorption in the nephron, which of the following substances are reabsorbed actively vs passively?",
+    "options": [
+      "Nitrogenous wastes are reabsorbed actively; glucose and amino acids passively",
+      "Glucose, amino acids, and Na⁺ are reabsorbed actively; nitrogenous wastes are absorbed by passive transport",
+      "Water is reabsorbed actively throughout the nephron; Na⁺ is always passive",
+      "All electrolytes and nitrogenous wastes are reabsorbed exclusively by active transport"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Substances like glucose, amino acids, Na⁺, etc., in the filtrate are reabsorbed actively whereas the nitrogenous wastes are absorbed by passive transport. Reabsorption of water also occurs passively in the initial segments of the nephron.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Urine Formation)"
+  },
+  {
+    "id": "bio-epe-27",
+    "year": 2023,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "The Juxtaglomerular Apparatus (JGA), a special sensitive region that regulates GFR, is formed by cellular modifications in which two structures at the location of their contact?",
+    "options": [
+      "Proximal convoluted tubule and efferent arteriole",
+      "Distal convoluted tubule and afferent arteriole",
+      "Bowman's capsule and collecting duct",
+      "Descending limb of Henle's loop and vasa recta"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "JGA is a special sensitive region formed by cellular modifications in the distal convoluted tubule and the afferent arteriole at the location of their contact.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Urine Formation)"
+  },
+  {
+    "id": "bio-epe-28",
+    "year": 2022,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "How does the Proximal Convoluted Tubule (PCT) help to maintain the pH and ionic balance of the body fluids?",
+    "options": [
+      "By selective secretion of Na⁺ and reabsorption of H⁺",
+      "By selective secretion of H⁺ and ammonia into the filtrate and absorption of HCO₃⁻ from it",
+      "By secreting urea into the medullary interstitium",
+      "By preventing reabsorption of bicarbonate ions"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "PCT also helps to maintain the pH and ionic balance of the body fluids by selective secretion of hydrogen ions and ammonia into the filtrate and by absorption of HCO₃⁻ from it.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Function of the Tubules)"
+  },
+  {
+    "id": "bio-epe-29",
+    "year": 2021,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "In which segment of the renal tubule is reabsorption minimum, yet it plays a significant role in the maintenance of high osmolarity of medullary interstitial fluid?",
+    "options": [
+      "Proximal convoluted tubule (PCT)",
+      "Distal convoluted tubule (DCT)",
+      "Ascending limb of Henle's loop",
+      "Collecting duct"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Reabsorption is minimum in the ascending limb of Henle's loop. However, this region plays a significant role in the maintenance of high osmolarity of medullary interstitial fluid.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Function of the Tubules)"
+  },
+  {
+    "id": "bio-epe-30",
+    "year": 2020,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "Conditional reabsorption of Na⁺ and water, along with reabsorption of HCO₃⁻ and selective secretion of H⁺, K⁺, and NH₃, takes place in the:",
+    "options": [
+      "Bowman's capsule",
+      "Descending limb of Henle's loop",
+      "Distal convoluted tubule (DCT)",
+      "Ascending limb of Henle's loop"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Conditional reabsorption of Na⁺ and water takes place in DCT. DCT is also capable of reabsorption of HCO₃⁻ and selective secretion of hydrogen and potassium ions and NH₃ to maintain the pH and sodium-potassium balance in blood.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Function of the Tubules)"
+  },
+  {
+    "id": "bio-epe-31",
+    "year": 2019,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "Which of the following statements is TRUE about the Collecting Duct?",
+    "options": [
+      "It is strictly confined to the renal cortex",
+      "Large amounts of water can be reabsorbed from it to produce concentrated urine, and it selectively secretes H⁺ and K⁺ ions",
+      "It is completely impermeable to water and urea",
+      "It carries out active reabsorption of 70–80% of glucose and amino acids"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The collecting duct extends from the cortex of the kidney to the inner parts of the medulla. Large amounts of water could be reabsorbed from this region to produce a concentrated urine, and it plays a role in maintenance of pH and ionic balance of blood by the selective secretion of H⁺ and K⁺ ions.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Function of the Tubules)"
+  },
+  {
+    "id": "bio-epe-32",
+    "year": 2025,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "In the counter current mechanism of human kidneys, the osmolarity gradient increases from _______ in the cortex to about _______ in the inner medulla, and this gradient is mainly caused by _______.",
+    "options": [
+      "1200 mOsmolL⁻¹; 300 mOsmolL⁻¹; glucose and K⁺",
+      "300 mOsmolL⁻¹; 1200 mOsmolL⁻¹; NaCl and urea",
+      "300 mOsmolL⁻¹; 600 mOsmolL⁻¹; HCO₃⁻ and NH₃",
+      "150 mOsmolL⁻¹; 900 mOsmolL⁻¹; creatinine and uric acid"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The proximity between the Henle's loop and vasa recta, as well as the counter current in them, help in maintaining an increasing osmolarity towards the inner medullary interstitium, i.e., from 300 mOsmolL⁻¹ in the cortex to about 1200 mOsmolL⁻¹ in the inner medulla. This gradient is mainly caused by NaCl and urea.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Mechanism of Concentration of the Filtrate)"
+  },
+  {
+    "id": "bio-epe-33",
+    "year": 2024,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "In the counter current mechanism, NaCl transported by the ascending limb of Henle's loop is exchanged with which limb of the vasa recta, and then returned to the interstitium by which portion?",
+    "options": [
+      "Exchanged with ascending limb of vasa recta; returned by descending portion of vasa recta",
+      "Exchanged with descending limb of vasa recta; returned by ascending portion of vasa recta",
+      "Exchanged with PCT; returned by collecting duct",
+      "Exchanged with descending limb of Henle's loop; returned by DCT"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "NaCl is transported by the ascending limb of Henle's loop which is exchanged with the descending limb of vasa recta. NaCl is returned to the interstitium by the ascending portion of vasa recta.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Mechanism of Concentration of the Filtrate)"
+  },
+  {
+    "id": "bio-epe-34",
+    "year": 2023,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "Overall, human kidneys can produce urine that is nearly how many times concentrated compared to the initial filtrate formed?",
+    "options": [
+      "Two times concentrated",
+      "Four times concentrated",
+      "Ten times concentrated",
+      "Isotonic to the initial filtrate"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The counter current mechanism helps to maintain a concentration gradient in the medullary interstitium, enabling easy passage of water from the collecting tubule and thereby concentrating the filtrate (urine). Human kidneys can produce urine nearly four times concentrated than the initial filtrate formed.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Mechanism of Concentration of the Filtrate)"
+  },
+  {
+    "id": "bio-epe-35",
+    "year": 2022,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "An excessive loss of fluid from the body activates osmoreceptors which stimulate the hypothalamus to release ADH (vasopressin) from the neurohypophysis. Which of the following is NOT an effect of ADH?",
+    "options": [
+      "Facilitates water reabsorption from the latter parts of the renal tubule",
+      "Prevents diuresis",
+      "Causes vasodilation of blood vessels, thereby decreasing GFR",
+      "Causes constrictory effects on blood vessels, increasing blood pressure and GFR"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "ADH facilitates water reabsorption from latter parts of the tubule, thereby preventing diuresis. ADH can also affect the kidney function by its constrictory effects on blood vessels, causing an increase in blood pressure, which increases glomerular blood flow and thereby the GFR.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Regulation of Kidney Function)"
+  },
+  {
+    "id": "bio-epe-36",
+    "year": 2021,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "What happens to the osmoreceptors and ADH release when there is an increase in body fluid volume?",
+    "options": [
+      "Osmoreceptors are further activated and ADH release increases",
+      "Osmoreceptors are switched off and ADH release is suppressed",
+      "Renin secretion is triggered from JG cells",
+      "Aldosterone secretion is increased from the adrenal cortex"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "An increase in body fluid volume can switch off the osmoreceptors and suppress the ADH release to complete the feedback.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Regulation of Kidney Function)"
+  },
+  {
+    "id": "bio-epe-37",
+    "year": 2020,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "In the Renin-Angiotensin mechanism, Angiotensin II increases glomerular blood pressure and GFR by acting as a powerful vasoconstrictor and also stimulates the adrenal cortex to release:",
+    "options": [
+      "Vasopressin",
+      "Aldosterone",
+      "Atrial Natriuretic Factor",
+      "Adrenaline"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Angiotensin II, being a powerful vasoconstrictor, increases the glomerular blood pressure and thereby GFR. Angiotensin II also activates the adrenal cortex to release Aldosterone, which causes reabsorption of Na⁺ and water from the distal parts of the tubule, leading to an increase in blood pressure and GFR.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Regulation of Kidney Function)"
+  },
+  {
+    "id": "bio-epe-38",
+    "year": 2019,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "Which factor acts as a check on the renin-angiotensin mechanism by causing vasodilation and decreasing blood pressure?",
+    "options": [
+      "Aldosterone",
+      "Vasopressin (ADH)",
+      "Atrial Natriuretic Factor (ANF)",
+      "Erythropoietin"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "ANF mechanism causes vasodilation and thereby decreases the blood pressure. Therefore, ANF acts as a check on the renin-angiotensin mechanism.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Regulation of Kidney Function)"
+  },
+  {
+    "id": "bio-epe-39",
+    "year": 2025,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "During the micturition reflex, what motor response is initiated by the Central Nervous System (CNS) when stretch receptors on the walls of the urinary bladder send signals?",
+    "options": [
+      "Relaxation of bladder smooth muscles and contraction of urethral sphincter",
+      "Contraction of smooth muscles of the bladder and simultaneous relaxation of the urethral sphincter",
+      "Contraction of both bladder smooth muscles and urethral sphincter",
+      "Relaxation of both bladder smooth muscles and urethral sphincter"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "As urine accumulates in the urinary bladder, stretch receptors on its walls send signals to the CNS. The CNS passes on motor messages to initiate the contraction of smooth muscles of the bladder and simultaneous relaxation of the urethral sphincter causing the release of urine (micturition reflex).",
+    "ncertRef": "Class 11 Biology · Ch 16 (Micturition)"
+  },
+  {
+    "id": "bio-epe-40",
+    "year": 2024,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "Which of the following correctly describes normal human urine?",
+    "options": [
+      "Dark brown fluid, strongly alkaline (pH 8.5)",
+      "Light yellow coloured watery fluid, slightly acidic (pH 6.0) with a characteristic odour",
+      "Colourless fluid, strictly neutral (pH 7.0) and odourless",
+      "Light yellow fluid, strongly acidic (pH 2.0)"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The urine formed is a light yellow coloured watery fluid which is slightly acidic (pH-6.0) and has a characteristic odour.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Micturition)"
+  },
+  {
+    "id": "bio-epe-41",
+    "year": 2023,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "Apart from the kidneys, human lungs also help in elimination of excretory wastes by removing large amounts of CO₂ every day at an approximate rate of:",
+    "options": [
+      "20 mL/minute",
+      "200 mL/minute",
+      "1200 mL/minute",
+      "5000 mL/minute"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Our lungs remove large amounts of CO₂ (approximately 200 mL/minute) and also significant quantities of water every day.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Role of Other Organs in Excretion)"
+  },
+  {
+    "id": "bio-epe-42",
+    "year": 2022,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "Which organ secretes bile-containing substances like bilirubin, biliverdin, cholesterol, degraded steroid hormones, vitamins, and drugs that ultimately pass out along with digestive wastes?",
+    "options": [
+      "Pancreas",
+      "Liver",
+      "Spleen",
+      "Gall bladder (synthesises them)"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Liver, the largest gland in our body, secretes bile-containing substances like bilirubin, biliverdin, cholesterol, degraded steroid hormones, vitamins and drugs. Most of these substances ultimately pass out along with digestive wastes.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Role of Other Organs in Excretion)"
+  },
+  {
+    "id": "bio-epe-43",
+    "year": 2021,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "Which of the following correctly pairs the skin glands with the substances they eliminate?",
+    "options": [
+      "Sweat glands eliminate sterols, hydrocarbons, and waxes; Sebaceous glands eliminate NaCl, urea, and lactic acid",
+      "Sweat glands eliminate NaCl, small amounts of urea, and lactic acid; Sebaceous glands eliminate sterols, hydrocarbons, and waxes through sebum",
+      "Both sweat and sebaceous glands eliminate only water and bile pigments",
+      "Sweat glands secrete sebum primarily for a cooling effect"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Sweat produced by the sweat glands is a watery fluid containing NaCl, small amounts of urea, lactic acid, etc. Though the primary function of sweat is to facilitate a cooling effect on the body surface, it also helps in removal of some wastes. Sebaceous glands eliminate certain substances like sterols, hydrocarbons and waxes through sebum, providing a protective oily covering for the skin.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Role of Other Organs in Excretion)"
+  },
+  {
+    "id": "bio-epe-44",
+    "year": 2020,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "During hemodialysis in patients suffering from uremia, blood is drained from a convenient artery and pumped into a dialysing unit after adding an anticoagulant. Which anticoagulant is added before dialysis, and what is added before returning cleared blood through a vein?",
+    "options": [
+      "Thrombin before dialysis; heparin before returning",
+      "Heparin before dialysis; anti-heparin before returning",
+      "Fibrinogen before dialysis; Ca²⁺ ions before returning",
+      "Anti-heparin before dialysis; heparin before returning"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Blood drained from a convenient artery is pumped into a dialysing unit after adding an anticoagulant like heparin. The cleared blood is pumped back to the body through a vein after adding anti-heparin to it.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Disorders of the Excretory System)"
+  },
+  {
+    "id": "bio-epe-45",
+    "year": 2019,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "In a dialysing unit (artificial kidney), the porous cellophane tube is surrounded by a dialysing fluid having the same composition as that of plasma EXCEPT:",
+    "options": [
+      "Glucose and amino acids",
+      "Electrolytes like Na⁺ and Cl⁻",
+      "Nitrogenous wastes",
+      "Water"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "The dialysing unit contains a coiled cellophane tube surrounded by a fluid (dialysing fluid) having the same composition as that of plasma except the nitrogenous wastes. As nitrogenous wastes are absent in the dialysing fluid, these substances freely move out, thereby clearing the blood.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Disorders of the Excretory System)"
+  },
+  {
+    "id": "bio-epe-46",
+    "year": 2025,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "Match the excretory disorders with their correct descriptions:\n(a) Uremia — (i) Inflammation of glomeruli of kidney\n(b) Renal calculi — (ii) Accumulation of urea in blood due to malfunctioning of kidneys\n(c) Glomerulonephritis — (iii) Stone or insoluble mass of crystallised salts (oxalates, etc.) formed within the kidney",
+    "options": [
+      "(a)-(ii), (b)-(iii), (c)-(i)",
+      "(a)-(iii), (b)-(ii), (c)-(i)",
+      "(a)-(ii), (b)-(i), (c)-(iii)",
+      "(a)-(i), (b)-(iii), (c)-(ii)"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Malfunctioning of kidneys can lead to accumulation of urea in blood, a condition called uremia. Renal calculi are stones or insoluble masses of crystallised salts (oxalates, etc.) formed within the kidney. Glomerulonephritis is the inflammation of glomeruli of kidney.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Disorders of the Excretory System)"
+  },
+  {
+    "id": "bio-epe-47",
+    "year": 2024,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "What is the ultimate method in the correction of acute renal failures (kidney failure), and why is a close relative preferred as a donor?",
+    "options": [
+      "Hemodialysis; to prevent blood clotting",
+      "Kidney transplantation; to minimise chances of rejection by the immune system of the host",
+      "Lithotripsy; to dissolve oxalate calculi",
+      "Administration of ANF; to boost glomerular filtration"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Kidney transplantation is the ultimate method in the correction of acute renal failures (kidney failure). A functioning kidney is used in transplantation from a donor, preferably a close relative, to minimise its chances of rejection by the immune system of the host.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Disorders of the Excretory System)"
+  },
+  {
+    "id": "bio-epe-48",
+    "year": 2023,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "Which of the following statements is INCORRECT regarding nitrogenous wastes and their excretion?",
+    "options": [
+      "Ammonia is the most toxic form and requires large amount of water for its elimination",
+      "Uric acid, being the least toxic, can be removed with a minimum loss of water",
+      "Terrestrial adaptation necessitated the production of lesser toxic nitrogenous wastes like urea and uric acid for conservation of water",
+      "In ureotelic animals, the kidneys directly convert ammonia into urea before filtering it"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "In ureotelic animals, ammonia produced by metabolism is converted into urea in the liver (not the kidneys) and released into the blood, which is filtered and excreted out by the kidneys.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Excretory Products)"
+  },
+  {
+    "id": "bio-epe-49",
+    "year": 2022,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "The efferent arteriole emerging from the glomerulus forms a fine capillary network around the renal tubule called the _______, and a minute vessel of this network runs parallel to the Henle's loop forming a 'U' shaped _______.",
+    "options": [
+      "vasa recta; peritubular capillaries",
+      "peritubular capillaries; vasa recta",
+      "afferent arteriole; renal pelvis",
+      "renal columns; duct of Bellini"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The efferent arteriole emerging from the glomerulus forms a fine capillary network around the renal tubule called the peritubular capillaries. A minute vessel of this network runs parallel to the Henle's loop forming a 'U' shaped vasa recta.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Human Excretory System)"
+  },
+  {
+    "id": "bio-epe-50",
+    "year": 2021,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "Why is the Proximal Convoluted Tubule (PCT) lined by simple cuboidal brush border epithelium?",
+    "options": [
+      "To prevent water reabsorption into the peritubular capillaries",
+      "To increase the surface area for reabsorption of essential nutrients, electrolytes, and water",
+      "To facilitate ultrafiltration of blood plasma proteins",
+      "To propel urine toward the urinary bladder by ciliary beating"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "PCT is lined by simple cuboidal brush border epithelium which increases the surface area for reabsorption. Nearly all of the essential nutrients, and 70–80 per cent of electrolytes and water are reabsorbed by this segment.",
+    "ncertRef": "Class 11 Biology · Ch 16 (Function of the Tubules)"
   }
 ]

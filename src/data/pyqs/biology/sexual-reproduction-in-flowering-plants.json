@@ -138,5 +138,645 @@
     "correctIndex": 1,
     "ncertExplanation": "Some flowering plants such as some species of Asteraceae and grasses have evolved a special mechanism to produce seeds without fertilisation, called apomixis.",
     "ncertRef": "Class 12 Biology · Ch 1 (Apomixis and Polyembryony)"
+  },
+  {
+    "id": "bio-srfp-11",
+    "year": 2025,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "In a typical angiosperm anther, how many microsporangia are present in total, and what is the structure of each anther lobe?",
+    "options": [
+      "Two microsporangia; each lobe is monothecous",
+      "Four microsporangia; each lobe is dithecous",
+      "Four microsporangia; each lobe is monothecous",
+      "Eight microsporangia; each lobe is dithecous"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "A typical angiosperm anther is bilobed with each lobe having two theca, i.e., they are dithecous. The anther is a four-sided (tetragonal) structure consisting of four microsporangia located at the corners, two in each lobe.",
+    "ncertRef": "Class 12 Biology · Ch 1 (Stamen, Microsporangium and Pollen Grain)"
+  },
+  {
+    "id": "bio-srfp-12",
+    "year": 2020,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "Which innermost wall layer of the microsporangium nourishes the developing pollen grains and possesses dense cytoplasm with generally more than one nucleus?",
+    "options": [
+      "Epidermis",
+      "Endothecium",
+      "Middle layers",
+      "Tapetum"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "A typical microsporangium is surrounded by four wall layers: epidermis, endothecium, middle layers and tapetum. The outer three perform protection and help in dehiscence, while the innermost wall layer is the tapetum, which nourishes developing pollen grains and has dense cytoplasm and generally more than one nucleus.",
+    "ncertRef": "Class 12 Biology · Ch 1 (Stamen, Microsporangium and Pollen Grain)"
+  },
+  {
+    "id": "bio-srfp-13",
+    "year": 2021,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "What is the ploidy of the cells of the sporogenous tissue and the cells of a microspore tetrad respectively?",
+    "options": [
+      "Haploid and diploid",
+      "Diploid and haploid",
+      "Diploid and diploid",
+      "Triploid and haploid"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Cells of the sporogenous tissue are diploid (2n) and undergo meiotic divisions to form microspore tetrads. Since they are formed by meiosis, the cells of the microspore tetrad are haploid (n).",
+    "ncertRef": "Class 12 Biology · Ch 1 (Microsporogenesis)"
+  },
+  {
+    "id": "bio-srfp-14",
+    "year": 2022,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "The prominent apertures on the pollen grain exine where sporopollenin is absent are called:",
+    "options": [
+      "Micropyle",
+      "Germ pores",
+      "Hilum",
+      "Filiform apparatus"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The hard outer layer called the exine is made up of sporopollenin. Pollen grain exine has prominent apertures called germ pores where sporopollenin is absent.",
+    "ncertRef": "Class 12 Biology · Ch 1 (Pollen Grain)"
+  },
+  {
+    "id": "bio-srfp-15",
+    "year": 2019,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "Which of the following correctly compares the vegetative cell and generative cell of a mature 2-celled pollen grain?",
+    "options": [
+      "The vegetative cell is small and spindle-shaped; the generative cell is large with abundant food reserve",
+      "The vegetative cell is bigger with abundant food reserve and a large irregularly shaped nucleus; the generative cell is small and floats in the cytoplasm of the vegetative cell",
+      "Both cells have identical size and spindle-shaped nuclei",
+      "The generative cell is triploid while the vegetative cell is haploid"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The vegetative cell is bigger, has abundant food reserve and a large irregularly shaped nucleus. The generative cell is small and floats in the cytoplasm of the vegetative cell; it is spindle shaped with dense cytoplasm and a nucleus.",
+    "ncertRef": "Class 12 Biology · Ch 1 (Pollen Grain)"
+  },
+  {
+    "id": "bio-srfp-16",
+    "year": 2023,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "Parthenium (carrot grass), which causes pollen allergy in India, entered the country as a contaminant with:",
+    "options": [
+      "Imported rice",
+      "Imported wheat",
+      "Imported maize",
+      "Imported cotton"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Parthenium or carrot grass that came into India as a contaminant with imported wheat has become ubiquitous in occurrence and causes pollen allergy.",
+    "ncertRef": "Class 12 Biology · Ch 1 (Pollen Grain)"
+  },
+  {
+    "id": "bio-srfp-17",
+    "year": 2024,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "In which of the following plants do pollen grains lose viability within 30 minutes of their release?",
+    "options": [
+      "Rosaceae and Leguminosae",
+      "Rice and wheat",
+      "Solanaceae and Fabaceae",
+      "Black pepper and beet"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In some cereals such as rice and wheat, pollen grains lose viability within 30 minutes of their release, whereas in some members of Rosaceae, Leguminosae and Solanaceae, they maintain viability for months.",
+    "ncertRef": "Class 12 Biology · Ch 1 (Pollen Grain)"
+  },
+  {
+    "id": "bio-srfp-18",
+    "year": 2025,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "Pollen grains of a large number of species can be stored for years in pollen banks for crop breeding programmes in:",
+    "options": [
+      "Liquid nitrogen at -196°C",
+      "Concentrated sucrose solution at 4°C",
+      "Formalin at 25°C",
+      "Dry ice at -20°C"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "It is possible to store pollen grains of a large number of species for years in liquid nitrogen (-196°C). Such stored pollen can be used as pollen banks, similar to seed banks, in crop breeding programmes.",
+    "ncertRef": "Class 12 Biology · Ch 1 (Pollen Grain)"
+  },
+  {
+    "id": "bio-srfp-19",
+    "year": 2020,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "A multicarpellary, apocarpous gynoecium and a multicarpellary, syncarpous gynoecium are respectively seen in:",
+    "options": [
+      "Papaver and Michelia",
+      "Michelia and Papaver",
+      "Hibiscus and Rose",
+      "Lotus and Papaya"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "When there are more than one pistil, they may be fused together (syncarpous, e.g., Papaver) or may be free (apocarpous, e.g., Michelia).",
+    "ncertRef": "Class 12 Biology · Ch 1 (The Pistil, Megasporangium and Embryo Sac)"
+  },
+  {
+    "id": "bio-srfp-20",
+    "year": 2021,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "Which of the following groups of plants have only ONE ovule in each ovary?",
+    "options": [
+      "Papaya, water melon, orchids",
+      "Wheat, paddy, mango",
+      "Pea, groundnut, beans",
+      "Citrus, mango, papaya"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The number of ovules in an ovary may be one (wheat, paddy, mango) to many (papaya, water melon, orchids).",
+    "ncertRef": "Class 12 Biology · Ch 1 (The Pistil, Megasporangium and Embryo Sac)"
+  },
+  {
+    "id": "bio-srfp-21",
+    "year": 2022,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "In an anatropous ovule, what represents the junction between the ovule and the funicle?",
+    "options": [
+      "Chalaza",
+      "Micropyle",
+      "Hilum",
+      "Nucellus"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "The ovule is attached to the placenta by means of a stalk called funicle. The body of the ovule fuses with funicle in the region called hilum. Thus, hilum represents the junction between ovule and funicle.",
+    "ncertRef": "Class 12 Biology · Ch 1 (The Megasporangium / Ovule)"
+  },
+  {
+    "id": "bio-srfp-22",
+    "year": 2019,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "In a typical ovule, the basal part opposite to the micropylar end is called:",
+    "options": [
+      "Funicle",
+      "Chalaza",
+      "Integument",
+      "Placenta"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Each ovule has one or two protective envelopes called integuments that encircle the nucellus except at the tip where a small opening called the micropyle is organised. Opposite the micropylar end is the chalaza, representing the basal part of the ovule.",
+    "ncertRef": "Class 12 Biology · Ch 1 (The Megasporangium / Ovule)"
+  },
+  {
+    "id": "bio-srfp-23",
+    "year": 2023,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "What is meant by 'monosporic development' of the female gametophyte (embryo sac)?",
+    "options": [
+      "Formation of embryo sac from a single diploid nucellar cell without meiosis",
+      "Formation of embryo sac from a single functional megaspore while the other three degenerate",
+      "Formation of embryo sac by fusion of all four megaspores",
+      "Development of a single microspore inside each microsporangium"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In a majority of flowering plants, one of the megaspores is functional while the other three degenerate. Only the functional megaspore develops into the female gametophyte (embryo sac). This method of embryo sac formation from a single megaspore is termed monosporic development.",
+    "ncertRef": "Class 12 Biology · Ch 1 (Female Gametophyte)"
+  },
+  {
+    "id": "bio-srfp-24",
+    "year": 2024,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "How many sequential mitotic divisions does the nucleus of the functional megaspore undergo to form the 8-nucleate embryo sac, and what is the nature of these divisions?",
+    "options": [
+      "Two mitotic divisions, strictly accompanied by immediate cell wall formation",
+      "Three sequential mitotic divisions, strictly free nuclear until the 8-nucleate stage",
+      "Four mitotic divisions, all strictly cellular",
+      "One meiotic and two mitotic divisions"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The nucleus of the functional megaspore divides mitotically to form 2 nuclei, then 4 nuclei, and then 8 nuclei (3 sequential mitotic divisions). These mitotic divisions are strictly free nuclear (not followed immediately by cell wall formation); cell walls are laid down after the 8-nucleate stage.",
+    "ncertRef": "Class 12 Biology · Ch 1 (Female Gametophyte)"
+  },
+  {
+    "id": "bio-srfp-25",
+    "year": 2025,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "Which of the following plants produce both chasmogamous flowers and cleistogamous flowers?",
+    "options": [
+      "Vallisneria, Hydrilla and Zostera",
+      "Viola (common pansy), Oxalis and Commelina",
+      "Castor, maize and papaya",
+      "Wheat, paddy and mango"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Some plants such as Viola (common pansy), Oxalis, and Commelina produce two types of flowers — chasmogamous flowers (with exposed anthers and stigma) and cleistogamous flowers (which do not open at all and are invariably autogamous).",
+    "ncertRef": "Class 12 Biology · Ch 1 (Kinds of Pollination)"
+  },
+  {
+    "id": "bio-srfp-26",
+    "year": 2020,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "Which statement is TRUE regarding cleistogamous flowers?",
+    "options": [
+      "They require insect pollinators for assured seed-set",
+      "They are invariably autogamous and produce assured seed-set even in the absence of pollinators",
+      "They always bring genetically different pollen to the stigma",
+      "They are found exclusively in dioecious plants"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Cleistogamous flowers do not open at all. In such flowers, the anthers and stigma lie close to each other, so they are invariably autogamous and produce assured seed-set even in the absence of pollinators.",
+    "ncertRef": "Class 12 Biology · Ch 1 (Kinds of Pollination)"
+  },
+  {
+    "id": "bio-srfp-27",
+    "year": 2021,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "Which type of pollination is the ONLY type that brings genetically different types of pollen grains to the stigma during pollination?",
+    "options": [
+      "Autogamy",
+      "Geitonogamy",
+      "Xenogamy",
+      "Cleistogamy"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Xenogamy is transfer of pollen grains from anther to the stigma of a different plant. This is the only type of pollination which during pollination brings genetically different types of pollen grains to the stigma.",
+    "ncertRef": "Class 12 Biology · Ch 1 (Kinds of Pollination)"
+  },
+  {
+    "id": "bio-srfp-28",
+    "year": 2022,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "Which of the following is NOT a characteristic feature of wind-pollinated (anemophilous) flowers?",
+    "options": [
+      "Pollen grains are light and non-sticky",
+      "Possess well-exposed stamens and large, often-feathery stigma",
+      "Often have a single ovule in each ovary and numerous flowers packed into an inflorescence",
+      "Large, colourful, fragrant flowers rich in nectar"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Wind-pollinated flowers have light and non-sticky pollen grains, well-exposed stamens, large often-feathery stigma, single ovule in each ovary and numerous flowers packed into an inflorescence (common in grasses). Large, colourful, fragrant, nectar-rich flowers are features of insect-pollinated flowers.",
+    "ncertRef": "Class 12 Biology · Ch 1 (Agents of Pollination)"
+  },
+  {
+    "id": "bio-srfp-29",
+    "year": 2019,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "In marine seagrasses like Zostera, how does pollination occur?",
+    "options": [
+      "Female flowers reach the surface of water by a long stalk",
+      "Female flowers remain submerged in water and long, ribbon-like pollen grains are carried passively inside the water",
+      "Flowers emerge above water and are pollinated by bees",
+      "Pollen grains are spherical, heavy, and dispersed by wind"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In seagrasses like Zostera, female flowers remain submerged in water and the pollen grains are released inside the water. Pollen grains in many such species are long, ribbon-like and they are carried passively inside the water; some of them reach the stigma and achieve pollination.",
+    "ncertRef": "Class 12 Biology · Ch 1 (Agents of Pollination)"
+  },
+  {
+    "id": "bio-srfp-30",
+    "year": 2023,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "In most water-pollinated species, pollen grains are protected from wetting by:",
+    "options": [
+      "A thick layer of suberin",
+      "A mucilaginous covering",
+      "Lignified secondary walls",
+      "Waxy nectar droplets"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In most of the water-pollinated species, pollen grains are protected from wetting by a mucilaginous covering.",
+    "ncertRef": "Class 12 Biology · Ch 1 (Agents of Pollination)"
+  },
+  {
+    "id": "bio-srfp-31",
+    "year": 2024,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "Which of the following is an example of a mutualistic relationship where the flower provides a safe place to lay eggs as a floral reward, and neither the insect nor the plant can complete its life cycle without the other?",
+    "options": [
+      "Vallisneria and honeybee",
+      "Yucca and a species of moth",
+      "Corn cob and beetle",
+      "Parthenium and butterfly"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In some species, floral rewards are in providing safe places to lay eggs (e.g., Amorphophallus). A similar relationship exists between a species of moth and the plant Yucca where both species — moth and the plant — cannot complete their life cycles without each other.",
+    "ncertRef": "Class 12 Biology · Ch 1 (Agents of Pollination)"
+  },
+  {
+    "id": "bio-srfp-32",
+    "year": 2025,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "Flowers pollinated by flies and beetles typically:",
+    "options": [
+      "Secrete foul odours to attract these animals",
+      "Have long, ribbon-like pollen grains without exine",
+      "Are always cleistogamous and lack nectar",
+      "Release pollen only on the surface of water"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "The flowers pollinated by flies and beetles secrete foul odours to attract these animals.",
+    "ncertRef": "Class 12 Biology · Ch 1 (Agents of Pollination)"
+  },
+  {
+    "id": "bio-srfp-33",
+    "year": 2020,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "In monoecious plants such as castor and maize (where both male and female flowers are present on the same plant):",
+    "options": [
+      "Both autogamy and geitonogamy are prevented",
+      "Autogamy is prevented, but not geitonogamy",
+      "Geitonogamy is prevented, but not autogamy",
+      "Self-incompatibility is the only outbreeding device"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "If both male and female flowers are present on the same plant such as castor and maize (monoecious), it prevents autogamy but not geitonogamy. In dioecious plants like papaya, male and female flowers are on different plants, preventing both autogamy and geitonogamy.",
+    "ncertRef": "Class 12 Biology · Ch 1 (Outbreeding Devices)"
+  },
+  {
+    "id": "bio-srfp-34",
+    "year": 2021,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "Which outbreeding device prevents both autogamy and geitonogamy?",
+    "options": [
+      "Monoecy (e.g., castor and maize)",
+      "Cleistogamy (e.g., Commelina)",
+      "Dioecy (e.g., papaya)",
+      "Geitonogamy (e.g., Oxalis)"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In several species such as papaya, male and female flowers are present on different plants, that is each plant is either male or female (dioecy). This condition prevents both autogamy and geitonogamy.",
+    "ncertRef": "Class 12 Biology · Ch 1 (Outbreeding Devices)"
+  },
+  {
+    "id": "bio-srfp-35",
+    "year": 2022,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "What is 'self-incompatibility' as an outbreeding device in flowering plants?",
+    "options": [
+      "Non-synchronisation of pollen release and stigma receptivity",
+      "Placement of anther and stigma at different positions in the flower",
+      "A genetic mechanism that prevents self-pollen from fertilising the ovules by inhibiting pollen germination or pollen tube growth in the pistil",
+      "Removal of anthers from a flower bud before dehiscence using forceps"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Self-incompatibility is a genetic mechanism that prevents self-pollen (from the same flower or other flowers of the same plant) from fertilising the ovules by inhibiting pollen germination or pollen tube growth in the pistil.",
+    "ncertRef": "Class 12 Biology · Ch 1 (Outbreeding Devices)"
+  },
+  {
+    "id": "bio-srfp-36",
+    "year": 2019,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "In artificial hybridisation programmes, when is the step of 'emasculation' NOT necessary?",
+    "options": [
+      "When the female parent bears bisexual flowers",
+      "When the female parent produces unisexual flowers",
+      "When the male parent bears bisexual flowers",
+      "When pollination is carried out using butter paper bags"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "If the female parent bears bisexual flowers, removal of anthers (emasculation) from the flower bud before the anther dehisces is necessary. If the female parent produces unisexual flowers, there is no need for emasculation; the female flower buds are bagged before the flowers open.",
+    "ncertRef": "Class 12 Biology · Ch 1 (Artificial Hybridisation)"
+  },
+  {
+    "id": "bio-srfp-37",
+    "year": 2023,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "During pollen-pistil interaction, how does the pistil recognise compatible pollen versus incompatible pollen?",
+    "options": [
+      "Only by the colour and size of the pollen grain",
+      "Through a continuous dialogue mediated by chemical components of the pollen interacting with those of the pistil",
+      "By the presence of tapetum on the pollen surface",
+      "Through the action of pericarp enzymes"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Pollen-pistil interaction is a dynamic process involving pollen recognition followed by promotion or inhibition of the pollen. The ability of the pistil to recognise the pollen is the result of a continuous dialogue between pollen grain and the pistil, mediated by chemical components of the pollen interacting with those of the pistil.",
+    "ncertRef": "Class 12 Biology · Ch 1 (Pollen-Pistil Interaction)"
+  },
+  {
+    "id": "bio-srfp-38",
+    "year": 2024,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "Why does endosperm development precede embryo development in flowering plants?",
+    "options": [
+      "Because PEN is diploid and divides faster than the triploid zygote",
+      "As an adaptation to provide assured nutrition to the developing embryo",
+      "Because the zygote cannot divide until the seed coat hardens",
+      "To induce parthenocarpy before syngamy"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Endosperm development precedes embryo development because the cells of this tissue are filled with reserve food materials and are used for the nutrition of the developing embryo. Thus, it is an adaptation to provide assured nutrition to the developing embryo.",
+    "ncertRef": "Class 12 Biology · Ch 1 (Post-fertilisation: Endosperm)"
+  },
+  {
+    "id": "bio-srfp-39",
+    "year": 2025,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "In a tender coconut, what do the 'coconut water' and the surrounding 'white kernel' respectively represent?",
+    "options": [
+      "Cellular endosperm and perisperm",
+      "Free-nuclear endosperm and cellular endosperm",
+      "Perisperm and scutellum",
+      "Zygotic embryo and pericarp"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The coconut water from tender coconut is nothing but free-nuclear endosperm (made up of thousands of nuclei) and the surrounding white kernel is the cellular endosperm.",
+    "ncertRef": "Class 12 Biology · Ch 1 (Post-fertilisation: Endosperm)"
+  },
+  {
+    "id": "bio-srfp-40",
+    "year": 2020,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "Non-albuminous (ex-albuminous) seeds, in which the endosperm is completely consumed by the developing embryo before seed maturation, are found in:",
+    "options": [
+      "Wheat, maize and barley",
+      "Castor and coconut",
+      "Pea, groundnut and beans",
+      "Rice and castor"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Endosperm may either be completely consumed by the developing embryo (e.g., pea, groundnut, beans) before seed maturation (non-albuminous seeds), or it may persist in the mature seed (e.g., castor and coconut, as well as wheat, maize, barley) and be used up during seed germination (albuminous seeds).",
+    "ncertRef": "Class 12 Biology · Ch 1 (Post-fertilisation: Seed)"
+  },
+  {
+    "id": "bio-srfp-41",
+    "year": 2021,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "What is the correct sequence of developmental stages of a typical dicot embryo (embryogeny) from the zygote?",
+    "options": [
+      "Globular embryo -> Proembryo -> Heart-shaped embryo -> Mature embryo",
+      "Proembryo -> Globular embryo -> Heart-shaped embryo -> Mature embryo",
+      "Heart-shaped embryo -> Proembryo -> Globular embryo -> Mature embryo",
+      "Proembryo -> Heart-shaped embryo -> Globular embryo -> Mature embryo"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Though the seeds differ greatly, the early stages of embryo development (embryogeny) are similar in both monocotyledons and dicotyledons. The zygote gives rise to the proembryo and subsequently to the globular, heart-shaped and mature embryo.",
+    "ncertRef": "Class 12 Biology · Ch 1 (Post-fertilisation: Embryo)"
+  },
+  {
+    "id": "bio-srfp-42",
+    "year": 2022,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "In a monocot (grass) embryo, the single cotyledon is called the scutellum, and the hollow foliar structure enclosing the shoot apex and a few leaf primordia is called:",
+    "options": [
+      "Coleorrhiza",
+      "Coleoptile",
+      "Epiblast",
+      "Perisperm"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In the grass family, the single cotyledon is called scutellum situated towards one side (lateral) of the embryonal axis. At its lower end, the radicle and root cap are enclosed in an undifferentiated sheath called coleorrhiza. The portion of embryonal axis above the level of attachment of scutellum is the epicotyl, which has a shoot apex and a few leaf primordia enclosed in a hollow foliar structure, the coleoptile.",
+    "ncertRef": "Class 12 Biology · Ch 1 (Post-fertilisation: Embryo)"
+  },
+  {
+    "id": "bio-srfp-43",
+    "year": 2019,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "In a typical dicotyledonous embryo, the cylindrical portion below the level of cotyledons that terminates at its lower end in the radicle (root tip) is called:",
+    "options": [
+      "Epicotyl",
+      "Hypocotyl",
+      "Plumule",
+      "Scutellum"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The portion of embryonal axis above the level of cotyledons is the epicotyl, which terminates with the plumule or stem tip. The cylindrical portion below the level of cotyledons is hypocotyl that terminates at its lower end in the radicle or root tip (covered with a root cap).",
+    "ncertRef": "Class 12 Biology · Ch 1 (Post-fertilisation: Embryo)"
+  },
+  {
+    "id": "bio-srfp-44",
+    "year": 2023,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "The micropyle remains as a small pore in the seed coat. What is its primary function during seed germination?",
+    "options": [
+      "To store reserve food for the plumule",
+      "To facilitate entry of oxygen and water into the seed",
+      "To prevent entry of fungal spores",
+      "To secrete gibberellins for dormancy"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The micropyle remains as a small pore in the seed coat. This facilitates entry of oxygen and water into the seed during germination.",
+    "ncertRef": "Class 12 Biology · Ch 1 (Post-fertilisation: Seed)"
+  },
+  {
+    "id": "bio-srfp-45",
+    "year": 2024,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "Which of the following are examples of 'false fruits', where the thalamus also contributes to fruit formation?",
+    "options": [
+      "Mango, pea and guava",
+      "Apple, strawberry and cashew",
+      "Banana, orange and lemon",
+      "Wheat, paddy and maize"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In most plants, by the time the fruit develops from the ovary, other floral parts degenerate and fall off. However, in a few species such as apple, strawberry, cashew, etc., the thalamus also contributes to fruit formation. Such fruits are called false fruits.",
+    "ncertRef": "Class 12 Biology · Ch 1 (Post-fertilisation: Fruit)"
+  },
+  {
+    "id": "bio-srfp-46",
+    "year": 2025,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "Which of the following is an example of a natural parthenocarpic fruit (developing without fertilisation), and how can parthenocarpy be induced artificially?",
+    "options": [
+      "Mango; induced by liquid nitrogen",
+      "Banana; induced through the application of growth hormones",
+      "Apple; induced by emasculation",
+      "Citrus; induced by triple fusion"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In a few species, fruits develop without fertilisation. Such fruits are called parthenocarpic fruits. Banana is one such example. Parthenocarpy can be induced through the application of growth hormones and such fruits are seedless.",
+    "ncertRef": "Class 12 Biology · Ch 1 (Post-fertilisation: Fruit)"
+  },
+  {
+    "id": "bio-srfp-47",
+    "year": 2020,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "Seeds of which plant excavated from the Arctic Tundra germinated and flowered after an estimated record of 10,000 years of dormancy?",
+    "options": [
+      "Phoenix dactylifera",
+      "Lupinus arcticus",
+      "Orobanche",
+      "Striga"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The oldest viable seed record is that of a lupine, Lupinus arcticus excavated from Arctic Tundra. The seed germinated and flowered after an estimated record of 10,000 years of dormancy. A recent record of 2000 years old viable seed is of the date palm, Phoenix dactylifera discovered during the archeological excavation at King Herod's palace near the Dead Sea.",
+    "ncertRef": "Class 12 Biology · Ch 1 (Post-fertilisation: Seed)"
+  },
+  {
+    "id": "bio-srfp-48",
+    "year": 2021,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "Occurrence of more than one embryo in a seed (polyembryony), seen in many Citrus and Mango varieties, occurs when:",
+    "options": [
+      "More than one pollen tube enters the chalaza",
+      "Some of the nucellar cells surrounding the embryo sac start dividing, protrude into the embryo sac and develop into embryos",
+      "Two synergids fuse with two antipodals",
+      "The pericarp divides mitotically into multiple seeds"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In many Citrus and Mango varieties some of the nucellar cells surrounding the embryo sac start dividing, protrude into the embryo sac and develop into the embryos. In such species each ovule contains many embryos. Occurrence of more than one embryo in a seed is referred to as polyembryony.",
+    "ncertRef": "Class 12 Biology · Ch 1 (Apomixis and Polyembryony)"
+  },
+  {
+    "id": "bio-srfp-49",
+    "year": 2022,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "Why is converting hybrid crop varieties into apomicts considered highly beneficial for farmers in the hybrid seed industry?",
+    "options": [
+      "Apomictic hybrids require pollination by bees every season",
+      "There is no segregation of characters in the hybrid progeny, so farmers can keep using the hybrid seeds to raise new crops year after year",
+      "Apomictic seeds are always non-viable and seedless",
+      "Apomixis doubles the chromosome number in every generation"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "If hybrids are made into apomicts, there is no segregation of characters in the hybrid progeny. Then the farmers can keep on using the hybrid seeds to raise new crop year after year and they do not have to buy hybrid seeds every year.",
+    "ncertRef": "Class 12 Biology · Ch 1 (Apomixis and Polyembryony)"
+  },
+  {
+    "id": "bio-srfp-50",
+    "year": 2023,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "As a seed matures, its water content is reduced until the seed becomes relatively dry (about 10-15 per cent moisture by mass), and the general metabolic activity of the embryo slows down. This state of inactivity entered by the embryo is called:",
+    "options": [
+      "Apomixis",
+      "Dormancy",
+      "Parthenocarpy",
+      "Emasculation"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "As the seed matures, its water content is reduced and seeds become relatively dry (10-15 per cent moisture by mass). The general metabolic activity of the embryo slows down. The embryo may enter a state of inactivity called dormancy, or if favourable conditions are available (adequate moisture, oxygen and suitable temperature), they germinate.",
+    "ncertRef": "Class 12 Biology · Ch 1 (Post-fertilisation: Seed)"
   }
 ]

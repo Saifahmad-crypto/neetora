@@ -153,5 +153,645 @@
     "correctIndex": 1,
     "ncertExplanation": "A deep cleft divides the cerebrum longitudinally into two halves (left and right cerebral hemispheres), which are connected by a tract of nerve fibres called corpus callosum.",
     "ncertRef": "Class 11 Biology · Ch 18 (Forebrain)"
+  },
+  {
+    "id": "bio-ncc-11",
+    "year": 2025,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "In our body, the neural system and the endocrine system jointly coordinate and integrate all activities of organs. How do their modes of coordination differ?",
+    "options": [
+      "The neural system provides chemical integration via hormones, while the endocrine system provides point-to-point connections",
+      "The neural system provides an organised network of point-to-point connections for a quick coordination, while the endocrine system provides chemical integration through hormones",
+      "Both systems rely solely on electrical impulses for rapid coordination",
+      "The neural system operates only during physical exercise, whereas the endocrine system operates only at rest"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The neural system provides an organised network of point-to-point connections for a quick coordination, while the endocrine system provides chemical integration through hormones.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Introduction)"
+  },
+  {
+    "id": "bio-ncc-12",
+    "year": 2019,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "Which statement correctly reflects the neural organisation across different animal groups?",
+    "options": [
+      "In Hydra, a well-developed brain with paired ganglia is present",
+      "In insects, the neural organisation is composed of a network of neurons without any brain or ganglia",
+      "In Hydra, the neural organisation is composed of a network of neurons, whereas insects have a brain along with a number of ganglia and neural tissues",
+      "Vertebrates possess a simpler neural system than invertebrates"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "The neural organisation is very simple in lower invertebrates. For example, in Hydra it is composed of a network of neurons. The neural system is better organised in insects, where a brain is present along with a number of ganglia and neural tissues. Vertebrates have a more developed neural system.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Neural System)"
+  },
+  {
+    "id": "bio-ncc-13",
+    "year": 2020,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "Which division of the human neural system includes the brain and the spinal cord and serves as the site of information processing and control?",
+    "options": [
+      "Peripheral neural system (PNS)",
+      "Central neural system (CNS)",
+      "Autonomic neural system (ANS)",
+      "Somatic neural system"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The human neural system is divided into two parts: (i) the central neural system (CNS) and (ii) the peripheral neural system (PNS). The CNS includes the brain and the spinal cord and is the site of information processing and control.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Human Neural System)"
+  },
+  {
+    "id": "bio-ncc-14",
+    "year": 2023,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "In the peripheral neural system (PNS), the nerve fibres that transmit impulses from tissues/organs to the CNS are called ______, whereas those transmitting regulatory impulses from the CNS to the concerned peripheral tissues/organs are called ______.",
+    "options": [
+      "Efferent fibres; afferent fibres",
+      "Afferent fibres; efferent fibres",
+      "Sympathetic fibres; parasympathetic fibres",
+      "Myelinated fibres; unmyelinated fibres"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The nerve fibres of the PNS are of two types: (a) afferent fibres, which transmit impulses from tissues/organs to the CNS, and (b) efferent fibres, which transmit regulatory impulses from the CNS to the concerned peripheral tissues/organs.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Human Neural System)"
+  },
+  {
+    "id": "bio-ncc-15",
+    "year": 2021,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "The somatic neural system relays impulses from the CNS to ______, while the autonomic neural system transmits impulses from the CNS to ______.",
+    "options": [
+      "Smooth muscles; skeletal muscles",
+      "Involuntary organs; cardiac muscles only",
+      "Skeletal muscles; involuntary organs and smooth muscles",
+      "Sensory receptors; skeletal muscles"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "The somatic neural system relays impulses from the CNS to skeletal muscles while the autonomic neural system transmits impulses from the CNS to the involuntary organs and smooth muscles of the body.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Human Neural System)"
+  },
+  {
+    "id": "bio-ncc-16",
+    "year": 2022,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "Which part of the peripheral neural system comprises the whole complex of nerves, fibres, ganglia, and plexuses by which impulses travel from the CNS to the viscera and from the viscera to the CNS?",
+    "options": [
+      "Somatic neural system",
+      "Visceral nervous system",
+      "Limbic system",
+      "Brain stem"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Visceral nervous system is the part of the peripheral nervous system that comprises the whole complex of nerves, fibres, ganglia, and plexuses by which impulses travel from the central nervous system to the viscera and from the viscera to the central nervous system.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Human Neural System)"
+  },
+  {
+    "id": "bio-ncc-17",
+    "year": 2024,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "Which statement is CORRECT regarding dendrites of a typical neuron?",
+    "options": [
+      "They are long unbranched fibres devoid of Nissl's granules",
+      "They are short fibres that branch repeatedly, contain Nissl's granules, and transmit impulses towards the cell body",
+      "They terminate in bulb-like synaptic knobs containing synaptic vesicles",
+      "They transmit impulses away from the cell body to a neuromuscular junction"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Short fibres which branch repeatedly and project out of the cell body also contain Nissl's granules and are called dendrites. These fibres transmit impulses towards the cell body.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Neuron)"
+  },
+  {
+    "id": "bio-ncc-18",
+    "year": 2025,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "Each branch of the distal end of an axon terminates as a bulb-like structure called the:",
+    "options": [
+      "Node of Ranvier",
+      "Nissl's granule",
+      "Synaptic knob",
+      "Dendritic spine"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "The axon is a long fibre, the distal end of which is branched. Each branch terminates as a bulb-like structure called synaptic knob which possess synaptic vesicles containing chemicals called neurotransmitters.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Neuron)"
+  },
+  {
+    "id": "bio-ncc-19",
+    "year": 2019,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "Multipolar neurons, characterised by having one axon and two or more dendrites, are predominantly found in the:",
+    "options": [
+      "Retina of eye",
+      "Embryonic stage",
+      "Cerebral cortex",
+      "Olfactory epithelium only"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Based on the number of axon and dendrites, neurons are divided into three types: multipolar (with one axon and two or more dendrites; found in the cerebral cortex), bipolar, and unipolar.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Neuron)"
+  },
+  {
+    "id": "bio-ncc-20",
+    "year": 2020,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "Bipolar neurons (with one axon and one dendrite) are typically found in the:",
+    "options": [
+      "Cerebral cortex",
+      "Retina of eye",
+      "Embryonic stage",
+      "Medulla oblongata"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Bipolar neurons have one axon and one dendrite and are found in the retina of eye.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Neuron)"
+  },
+  {
+    "id": "bio-ncc-21",
+    "year": 2023,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "Unipolar neurons, having a cell body with one axon only, are found usually in the:",
+    "options": [
+      "Cerebral cortex",
+      "Retina of eye",
+      "Embryonic stage",
+      "Cerebellum"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Unipolar neurons consist of a cell body with one axon only and are found usually in the embryonic stage.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Neuron)"
+  },
+  {
+    "id": "bio-ncc-22",
+    "year": 2021,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "Myelinated nerve fibres, where Schwann cells form a myelin sheath around the axon, are found in:",
+    "options": [
+      "Spinal and cranial nerves",
+      "Autonomous neural system only",
+      "Somatic neural system exclusively as unmyelinated fibres",
+      "Only in embryonic unipolar neurons"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Myelinated nerve fibres are enveloped with Schwann cells, which form a myelin sheath around the axon. Myelinated nerve fibres are found in spinal and cranial nerves.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Neuron)"
+  },
+  {
+    "id": "bio-ncc-23",
+    "year": 2022,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "In a resting neuron, the axoplasm inside the axon contains:",
+    "options": [
+      "High concentration of Na+ and low concentration of K+ and negatively charged proteins",
+      "High concentration of K+ and negatively charged proteins and low concentration of Na+",
+      "Equal concentrations of Na+ and K+ with positively charged proteins",
+      "High concentration of Ca2+ and low concentration of K+"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In the resting state, the axoplasm inside the axon contains high concentration of K+ and negatively charged proteins and low concentration of Na+. In contrast, the fluid outside the axon contains a low concentration of K+ and a high concentration of Na+.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Generation and Conduction of Nerve Impulse)"
+  },
+  {
+    "id": "bio-ncc-24",
+    "year": 2024,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "In a polarised (resting) axonal membrane, the charge distribution across the membrane is:",
+    "options": [
+      "Outer surface negatively charged and inner surface positively charged",
+      "Outer surface positively charged and inner surface negatively charged",
+      "Both outer and inner surfaces positively charged",
+      "Electrically neutral on both surfaces"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Due to differential permeability and the Na+-K+ pump in the resting state, the outer surface of the axonal membrane possesses a positive charge while its inner surface becomes negatively charged and therefore is polarised.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Generation and Conduction of Nerve Impulse)"
+  },
+  {
+    "id": "bio-ncc-25",
+    "year": 2025,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "When a stimulus is applied at a site on a polarised axonal membrane, what immediate change initiates depolarisation?",
+    "options": [
+      "The membrane becomes freely permeable to K+, causing rapid efflux of K+",
+      "The membrane becomes freely permeable to Na+, leading to a rapid influx of Na+",
+      "The Na+-K+ pump accelerates to pump 3 Na+ out of the axon",
+      "Negatively charged proteins diffuse rapidly out of the axoplasm"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "When a stimulus is applied at a site on the polarised membrane, the membrane at that site becomes freely permeable to Na+, leading to a rapid influx of Na+ followed by the reversal of polarity (outer negative, inner positive).",
+    "ncertRef": "Class 11 Biology · Ch 18 (Generation and Conduction of Nerve Impulse)"
+  },
+  {
+    "id": "bio-ncc-26",
+    "year": 2019,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "The electrical potential difference across the plasma membrane at the depolarised site of an axon is known as:",
+    "options": [
+      "Resting potential",
+      "Synaptic potential",
+      "Action potential (nerve impulse)",
+      "Threshold potential"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "The polarity of the membrane at the stimulated site is reversed (inner side becomes positively charged and outer side negatively charged) and hence depolarised. The electrical potential difference across the plasma membrane at this site is called the action potential, which is in fact termed as a nerve impulse.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Generation and Conduction of Nerve Impulse)"
+  },
+  {
+    "id": "bio-ncc-27",
+    "year": 2020,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "During the conduction of a nerve impulse from depolarised site A to the adjacent polarised site B on an axon, how does the local electric current flow to complete the circuit?",
+    "options": [
+      "From site A to site B on the inner surface, and from site B to site A on the outer surface",
+      "From site B to site A on the inner surface, and from site A to site B on the outer surface",
+      "From site A to site B on both inner and outer surfaces",
+      "From site B to site A on both inner and outer surfaces"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "At sites immediately ahead (e.g., site B), the axon membrane has a positive charge on the outer surface and negative charge on its inner surface. As a result, a current flows on the inner surface from site A to site B, and on the outer surface from site B to site A to complete the circuit of current flow.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Generation and Conduction of Nerve Impulse)"
+  },
+  {
+    "id": "bio-ncc-28",
+    "year": 2023,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "How is the resting potential of the axonal membrane restored at the site of excitation after an action potential?",
+    "options": [
+      "Rapid influx of K+ ions into the axoplasm",
+      "Short-lived Na+ permeability is quickly followed by a rise in permeability to K+, which diffuses outside the membrane",
+      "Continuous influx of Na+ ions through voltage-gated channels",
+      "Efflux of negatively charged proteins from the axoplasm"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The rise in the stimulus-induced permeability to Na+ is extremely short-lived. It is quickly followed by a rise in permeability to K+. Within a fraction of a second, K+ diffuses outside the membrane and restores the resting potential of the membrane at the site of excitation.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Generation and Conduction of Nerve Impulse)"
+  },
+  {
+    "id": "bio-ncc-29",
+    "year": 2021,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "Why are neurons called excitable cells?",
+    "options": [
+      "Because they can divide rapidly by mitosis throughout adult life",
+      "Because their membranes are in a polarised state with selective ion permeability",
+      "Because they lack a resting membrane potential",
+      "Because they contain contractile proteins like actin and myosin"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Neurons are excitable cells because their membranes are in a polarised state due to different types of ion channels present on the neural membrane that are selectively permeable to different ions.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Generation and Conduction of Nerve Impulse)"
+  },
+  {
+    "id": "bio-ncc-30",
+    "year": 2022,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "A synapse is formed by the membranes of:",
+    "options": [
+      "A pre-synaptic neuron and a post-synaptic neuron, which may or may not be separated by a synaptic cleft",
+      "Two adjacent Schwann cells along a myelinated axon",
+      "The cell body and the nucleus of the same neuron",
+      "Two successive nodes of Ranvier"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "A synapse is formed by the membranes of a pre-synaptic neuron and a post-synaptic neuron, which may or may not be separated by a gap called synaptic cleft.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Transmission of Impulses)"
+  },
+  {
+    "id": "bio-ncc-31",
+    "year": 2024,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "At a chemical synapse, when an impulse (action potential) arrives at the axon terminal, it directly stimulates:",
+    "options": [
+      "Movement of synaptic vesicles towards the membrane where they fuse with the plasma membrane and release neurotransmitters",
+      "Direct flow of electrical current into the post-synaptic dendrite through gap junctions",
+      "Immediate synthesis of Nissl's granules inside the synaptic cleft",
+      "Closure of all ion channels on the post-synaptic membrane"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "When an impulse (action potential) arrives at the axon terminal, it stimulates the movement of the synaptic vesicles towards the membrane where they fuse with the plasma membrane and release their neurotransmitters in the synaptic cleft.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Transmission of Impulses)"
+  },
+  {
+    "id": "bio-ncc-32",
+    "year": 2025,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "Following the release of neurotransmitters into the synaptic cleft at a chemical synapse, what happens on the post-synaptic membrane?",
+    "options": [
+      "Neurotransmitters enter the post-synaptic nucleus directly",
+      "Neurotransmitters bind to their specific receptors on the post-synaptic membrane, opening ion channels and allowing entry of ions to generate a new potential",
+      "Neurotransmitters are immediately pumped back without binding any receptor",
+      "The post-synaptic membrane loses all permeability to ions"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The released neurotransmitters bind to their specific receptors, present on the post-synaptic membrane. This binding opens ion channels allowing the entry of ions which can generate a new potential in the post-synaptic neuron.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Transmission of Impulses)"
+  },
+  {
+    "id": "bio-ncc-33",
+    "year": 2019,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "The new potential developed in the post-synaptic neuron after neurotransmitter binding at a chemical synapse may be:",
+    "options": [
+      "Always excitatory only",
+      "Always inhibitory only",
+      "Either excitatory or inhibitory",
+      "Neither excitatory nor inhibitory"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "The new potential developed in the post-synaptic neuron after ion channel opening may be either excitatory or inhibitory.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Transmission of Impulses)"
+  },
+  {
+    "id": "bio-ncc-34",
+    "year": 2020,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "Which statement is TRUE about electrical synapses?",
+    "options": [
+      "Impulse transmission across an electrical synapse is slower than across a chemical synapse",
+      "Impulse transmission across an electrical synapse is very similar to impulse conduction along a single axon",
+      "They depend on fusion of synaptic vesicles with the pre-synaptic membrane",
+      "They possess a wide fluid-filled synaptic cleft"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "At electrical synapses, the membranes of pre- and post-synaptic neurons are in very close proximity, so electrical current can flow directly from one neuron into the other. Transmission of an impulse across electrical synapses is very similar to impulse conduction along a single axon and is always faster than across a chemical synapse.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Transmission of Impulses)"
+  },
+  {
+    "id": "bio-ncc-35",
+    "year": 2023,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "Inside the skull, the human brain is covered by three cranial meninges. Identify the correct sequence from outermost to innermost layer:",
+    "options": [
+      "Pia mater -> Arachnoid -> Dura mater",
+      "Dura mater -> Arachnoid -> Pia mater",
+      "Arachnoid -> Dura mater -> Pia mater",
+      "Dura mater -> Pia mater -> Arachnoid"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Inside the skull, the brain is covered by cranial meninges consisting of an outer layer called dura mater, a very thin middle layer called arachnoid and an inner layer (which is in contact with the brain tissue) called pia mater.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Central Neural System)"
+  },
+  {
+    "id": "bio-ncc-36",
+    "year": 2021,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "Which cranial meninx is a very thin middle layer lying between the outer dura mater and the inner pia mater?",
+    "options": [
+      "Pia mater",
+      "Arachnoid",
+      "Corpus callosum",
+      "Neurilemma"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The cranial meninges consist of an outer layer called dura mater, a very thin middle layer called arachnoid, and an inner layer called pia mater which is in contact with the brain tissue.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Central Neural System)"
+  },
+  {
+    "id": "bio-ncc-37",
+    "year": 2022,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "Which three structures together constitute the forebrain of the human brain?",
+    "options": [
+      "Cerebrum, cerebellum, and pons",
+      "Cerebrum, thalamus, and hypothalamus",
+      "Thalamus, midbrain, and medulla",
+      "Pons, cerebellum, and medulla"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The forebrain consists of cerebrum, thalamus and hypothalamus.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Forebrain)"
+  },
+  {
+    "id": "bio-ncc-38",
+    "year": 2024,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "The cerebral cortex is referred to as the grey matter because:",
+    "options": [
+      "It consists mainly of myelinated nerve tracts",
+      "Neuron cell bodies are concentrated in this layer, giving it a greyish appearance",
+      "It is covered directly by the dura mater",
+      "It lacks neurons and consists only of neuroglial cells"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The layer of cells which covers the cerebral hemisphere is called cerebral cortex and is thrown into prominent folds. The cerebral cortex is referred to as the grey matter due to its greyish appearance, as the neuron cell bodies are concentrated here giving the colour.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Forebrain)"
+  },
+  {
+    "id": "bio-ncc-39",
+    "year": 2025,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "The inner part of the cerebral hemisphere constitutes the white matter because:",
+    "options": [
+      "It contains high concentrations of unmyelinated neuron cell bodies",
+      "Fibres of the tracts are covered with the myelin sheath, giving an opaque white appearance to the layer",
+      "It is filled with cerebrospinal fluid",
+      "It consists exclusively of Nissl's granules"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Fibres of the tracts are covered with the myelin sheath, which constitute the inner part of cerebral hemisphere. They give an opaque white appearance to the layer and, hence, it is called the white matter.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Forebrain)"
+  },
+  {
+    "id": "bio-ncc-40",
+    "year": 2019,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "Which regions of the cerebral cortex are neither clearly sensory nor motor in function, yet play a major role in complex functions like intersensory associations, memory, and communication?",
+    "options": [
+      "Primary motor areas",
+      "Association areas",
+      "Corpora quadrigemina",
+      "Pons varolii"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The cerebral cortex contains motor areas, sensory areas and large regions that are neither clearly sensory nor motor in function. These regions called as the association areas are responsible for complex functions like intersensory associations, memory and communication.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Forebrain)"
+  },
+  {
+    "id": "bio-ncc-41",
+    "year": 2020,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "Which of the following functions is NOT primarily associated with the association areas of the cerebral cortex?",
+    "options": [
+      "Intersensory associations",
+      "Memory",
+      "Communication",
+      "Control of cardiovascular reflexes"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Association areas of the cerebral cortex are responsible for intersensory associations, memory and communication, whereas centres controlling cardiovascular reflexes are located in the medulla oblongata.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Forebrain & Hindbrain)"
+  },
+  {
+    "id": "bio-ncc-42",
+    "year": 2023,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "Which structure wrapped around by the cerebrum acts as a major coordinating centre for sensory and motor signaling?",
+    "options": [
+      "Thalamus",
+      "Cerebellum",
+      "Medulla",
+      "Pons"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "The cerebrum wraps around a structure called thalamus, which is a major coordinating centre for sensory and motor signaling.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Forebrain)"
+  },
+  {
+    "id": "bio-ncc-43",
+    "year": 2021,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "The midbrain is located between:",
+    "options": [
+      "Cerebrum and thalamus of the forebrain",
+      "Thalamus/hypothalamus of the forebrain and pons of the hindbrain",
+      "Pons and medulla of the hindbrain",
+      "Medulla oblongata and the spinal cord"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The midbrain is located between the thalamus/hypothalamus of the forebrain and pons of the hindbrain.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Midbrain)"
+  },
+  {
+    "id": "bio-ncc-44",
+    "year": 2022,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "A canal called the cerebral aqueduct passes through which region of the human brain?",
+    "options": [
+      "Forebrain",
+      "Midbrain",
+      "Cerebellum",
+      "Medulla oblongata"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "A canal called the cerebral aqueduct passes through the midbrain.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Midbrain)"
+  },
+  {
+    "id": "bio-ncc-45",
+    "year": 2024,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "The dorsal portion of the midbrain consists mainly of four round swellings (lobes) called:",
+    "options": [
+      "Corpus callosum",
+      "Corpora quadrigemina",
+      "Amygdala",
+      "Hippocampus"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The dorsal portion of the midbrain consists mainly of four round swellings (lobes) called corpora quadrigemina.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Midbrain)"
+  },
+  {
+    "id": "bio-ncc-46",
+    "year": 2025,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "Which part of the hindbrain consists of fibre tracts that interconnect different regions of the brain?",
+    "options": [
+      "Pons",
+      "Medulla oblongata",
+      "Thalamus",
+      "Corpora quadrigemina"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "The hindbrain comprises pons, cerebellum and medulla. Pons consists of fibre tracts that interconnect different regions of the brain.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Hindbrain)"
+  },
+  {
+    "id": "bio-ncc-47",
+    "year": 2019,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "Which part of the hindbrain has a very convoluted surface in order to provide additional space for many more neurons?",
+    "options": [
+      "Pons",
+      "Medulla oblongata",
+      "Cerebellum",
+      "Hypothalamus"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Cerebellum has very convoluted surface in order to provide the additional space for many more neurons.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Hindbrain)"
+  },
+  {
+    "id": "bio-ncc-48",
+    "year": 2020,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "Which three major regions together make up the brain stem that forms the connections between the brain and spinal cord?",
+    "options": [
+      "Thalamus, hypothalamus, and midbrain",
+      "Midbrain, pons, and medulla oblongata",
+      "Pons, cerebellum, and medulla oblongata",
+      "Cerebrum, midbrain, and cerebellum"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Three major regions make up the brain stem: mid brain, pons and medulla oblongata. Brain stem forms the connections between the brain and spinal cord.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Hindbrain)"
+  },
+  {
+    "id": "bio-ncc-49",
+    "year": 2023,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "Which of the following is NOT a part of the brain stem?",
+    "options": [
+      "Midbrain",
+      "Pons",
+      "Medulla oblongata",
+      "Cerebellum"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "The brain stem is made up of midbrain, pons, and medulla oblongata. Cerebellum is part of the hindbrain, not the brain stem.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Hindbrain)"
+  },
+  {
+    "id": "bio-ncc-50",
+    "year": 2024,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "Match the brain structures with their characteristic features or functions:\n(A) Thalamus — (i) Four round swellings on dorsal midbrain\n(B) Cerebellum — (ii) Major coordinating centre for sensory and motor signaling\n(C) Corpora quadrigemina — (iii) Convoluted surface providing extra space for neurons\n(D) Limbic system — (iv) Along with hypothalamus, regulates sexual behaviour and emotional reactions",
+    "options": [
+      "A-(ii), B-(iii), C-(i), D-(iv)",
+      "A-(i), B-(iii), C-(ii), D-(iv)",
+      "A-(ii), B-(iv), C-(i), D-(iii)",
+      "A-(iii), B-(ii), C-(i), D-(iv)"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Thalamus is the major coordinating centre for sensory and motor signaling; cerebellum has a very convoluted surface for additional neurons; corpora quadrigemina are four round lobes on dorsal midbrain; limbic system with hypothalamus regulates sexual behaviour and emotional reactions.",
+    "ncertRef": "Class 11 Biology · Ch 18 (Human Brain)"
   }
 ]

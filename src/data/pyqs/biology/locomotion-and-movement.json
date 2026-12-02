@@ -148,5 +148,645 @@
     "correctIndex": 1,
     "ncertExplanation": "Below the acromion of the scapula is a depression called the glenoid cavity which articulates with the head of the humerus to form the shoulder joint.",
     "ncertRef": "Class 11 Biology · Ch 17 (Skeletal System)"
+  },
+  {
+    "id": "bio-lm-11",
+    "year": 2025,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "Which cells in human blood exhibit amoeboid movement effected by pseudopodia formed by the streaming of protoplasm?",
+    "options": [
+      "Erythrocytes and thrombocytes",
+      "Macrophages and leucocytes",
+      "Epithelial cells of trachea",
+      "Spermatozoa and osteocytes"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Some specialised cells in our body like macrophages and leucocytes in blood exhibit amoeboid movement, effected by pseudopodia formed by the streaming of protoplasm.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Types of Movement)"
+  },
+  {
+    "id": "bio-lm-12",
+    "year": 2020,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "Ciliary movement in humans occurs in most of our internal tubular organs lined by ciliated epithelium, such as:",
+    "options": [
+      "Trachea and female reproductive tract",
+      "Oesophagus and stomach",
+      "Urinary bladder and ureter",
+      "Blood vessels and lymphatics"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Coordinated movements of cilia in the trachea help remove dust particles and foreign substances inhaled along with atmospheric air, and passage of ova through the female reproductive tract is also facilitated by ciliary movement.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Types of Movement)"
+  },
+  {
+    "id": "bio-lm-13",
+    "year": 2019,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "Cytoskeletal elements like microfilaments are directly involved in which type of cellular movement?",
+    "options": [
+      "Ciliary movement",
+      "Flagellar movement",
+      "Amoeboid movement",
+      "Peristaltic movement"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Amoeboid movement is effected by pseudopodia formed by the streaming of protoplasm (as in Amoeba), and cytoskeletal elements like microfilaments are also involved in amoeboid movement.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Types of Movement)"
+  },
+  {
+    "id": "bio-lm-14",
+    "year": 2023,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "Flagellar movement helps in all of the following EXCEPT:",
+    "options": [
+      "Swimming of spermatozoa",
+      "Maintenance of water current in the canal system of sponges",
+      "Locomotion of protozoans like Euglena",
+      "Passage of ova through the fallopian tube"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Flagellar movement helps in the swimming of spermatozoa, maintenance of water current in the canal system of sponges, and locomotion of protozoans like Euglena, whereas passage of ova through the female reproductive tract is aided by ciliary movement.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Types of Movement)"
+  },
+  {
+    "id": "bio-lm-15",
+    "year": 2022,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "About what percentage of the body weight of a human adult is contributed by muscles?",
+    "options": [
+      "10-20 per cent",
+      "25-30 per cent",
+      "40-50 per cent",
+      "65-75 per cent"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Muscle is a specialised tissue of mesodermal origin, and about 40-50 per cent of the body weight of a human adult is contributed by muscles.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Muscle)"
+  },
+  {
+    "id": "bio-lm-16",
+    "year": 2021,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "Which set of four special properties is characteristic of muscle tissue?",
+    "options": [
+      "Excitability, contractility, extensibility, and elasticity",
+      "Conductivity, rigidity, excitability, and plasticity",
+      "Excitability, secretion, contractility, and rigidity",
+      "Elasticity, permeability, conductivity, and fragility"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Muscles have special properties like excitability, contractility, extensibility and elasticity.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Muscle)"
+  },
+  {
+    "id": "bio-lm-17",
+    "year": 2024,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "Visceral muscles are also called smooth muscles because they:",
+    "options": [
+      "Are under the voluntary control of the nervous system",
+      "Do not exhibit any striation and are smooth in appearance",
+      "Possess intercalated discs at regular intervals",
+      "Are attached exclusively to the axial skeleton"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Visceral muscles are located in the inner walls of hollow visceral organs; they do not exhibit any striation and are smooth in appearance, hence called smooth muscles (non-striated, involuntary).",
+    "ncertRef": "Class 11 Biology · Ch 17 (Muscle)"
+  },
+  {
+    "id": "bio-lm-18",
+    "year": 2025,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "Which of the following statements accurately describes cardiac muscles?",
+    "options": [
+      "Non-striated, involuntary, and unbranched",
+      "Striated, voluntary, and multinucleated",
+      "Striated, involuntary, and assembled in a branching pattern",
+      "Non-striated, voluntary, and spindle-shaped"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Many cardiac muscle cells assemble in a branching pattern to form a cardiac muscle; based on appearance, cardiac muscles are striated and they are involuntary in nature.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Muscle)"
+  },
+  {
+    "id": "bio-lm-19",
+    "year": 2019,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "Each organised skeletal muscle in our body is made of a number of muscle bundles (fascicles) held together by a common collagenous connective tissue layer called:",
+    "options": [
+      "Sarcolemma",
+      "Fascia",
+      "Tendon",
+      "Periosteum"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Each organised skeletal muscle is made of a number of muscle bundles or fascicles held together by a common collagenous connective tissue layer called fascia.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Skeletal Muscle)"
+  },
+  {
+    "id": "bio-lm-20",
+    "year": 2020,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "In a skeletal muscle fibre, which organelle acts as the storehouse of calcium ions?",
+    "options": [
+      "Golgi apparatus",
+      "Sarcoplasmic reticulum",
+      "Sarcosome",
+      "Sarcolemma"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The endoplasmic reticulum, i.e., sarcoplasmic reticulum of the muscle fibres is the storehouse of calcium ions.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Skeletal Muscle)"
+  },
+  {
+    "id": "bio-lm-21",
+    "year": 2023,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "The functional unit of contraction in a skeletal muscle myofibril is the portion located between:",
+    "options": [
+      "Two successive 'M' lines",
+      "Two successive 'Z' lines",
+      "An 'A' band and an 'I' band",
+      "Two ends of the 'H' zone"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The portion of the myofibril between two successive 'Z' lines is considered as the functional unit of contraction and is called a sarcomere.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Skeletal Muscle)"
+  },
+  {
+    "id": "bio-lm-22",
+    "year": 2022,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "In a resting myofibril, the thick filaments in the 'A' band are held together in the middle by a thin fibrous membrane called:",
+    "options": [
+      "'Z' line",
+      "'M' line",
+      "'H' zone",
+      "Tropomyosin"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Thick filaments in the 'A' band are held together in the middle of this band by a thin fibrous membrane called 'M' line.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Skeletal Muscle)"
+  },
+  {
+    "id": "bio-lm-23",
+    "year": 2021,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "In a relaxed muscle fibre, the central part of the thick filament that is NOT overlapped by thin filaments is called the:",
+    "options": [
+      "'I' band",
+      "'Z' line",
+      "'H' zone",
+      "Sarcomere"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In a resting state, the edges of thin filaments on either side of the thick filaments partially overlap the free ends of the thick filaments leaving the central part of the thick filaments; this central part, not overlapped by thin filaments, is called the 'H' zone.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Skeletal Muscle)"
+  },
+  {
+    "id": "bio-lm-24",
+    "year": 2024,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "Each filamentous ('F') actin in a thin filament is a polymer of monomeric:",
+    "options": [
+      "Meromyosins",
+      "Globular ('G') actins",
+      "Troponin subunits",
+      "Tropomyosin chains"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Each 'F' (filamentous) actin is a polymer of monomeric 'G' (Globular) actins.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Structure of Contractile Proteins)"
+  },
+  {
+    "id": "bio-lm-25",
+    "year": 2025,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "In the structure of a meromyosin (monomeric protein of thick filament), Heavy Meromyosin (HMM) comprises:",
+    "options": [
+      "Only the tail portion",
+      "A globular head with a short arm",
+      "Two helically wound 'F' actin chains",
+      "Troponin and tropomyosin"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Each meromyosin has two important parts: a globular head with a short arm (Heavy Meromyosin or HMM) and a tail (Light Meromyosin or LMM).",
+    "ncertRef": "Class 11 Biology · Ch 17 (Structure of Contractile Proteins)"
+  },
+  {
+    "id": "bio-lm-26",
+    "year": 2019,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "Which statement is CORRECT regarding the globular head of meromyosin?",
+    "options": [
+      "It is an inactive structural protein without enzymatic activity",
+      "It is an active ATPase enzyme with binding sites for ATP and active sites for actin",
+      "It forms the Light Meromyosin (LMM) component of thin filaments",
+      "It binds Ca2+ ions directly to mask actin sites"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The globular head of meromyosin is an active ATPase enzyme and has binding sites for ATP and active sites for actin.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Structure of Contractile Proteins)"
+  },
+  {
+    "id": "bio-lm-27",
+    "year": 2020,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "A motor unit is constituted by:",
+    "options": [
+      "All muscle fibres within a single sarcomere",
+      "A motor neuron along with the muscle fibres connected to it",
+      "A sensory neuron and a central interneuron",
+      "Two adjacent myofibrils connected by fascia"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "A motor neuron along with the muscle fibres connected to it constitute a motor unit.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Mechanism of Muscle Contraction)"
+  },
+  {
+    "id": "bio-lm-28",
+    "year": 2022,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "At the neuromuscular junction (motor-end plate), a neural signal reaching the junction releases which neurotransmitter to generate an action potential in the sarcolemma?",
+    "options": [
+      "Adrenaline",
+      "Dopamine",
+      "Acetylcholine",
+      "GABA"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "A neural signal reaching the neuromuscular junction releases a neurotransmitter (Acetylcholine) which generates an action potential in the sarcolemma.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Mechanism of Muscle Contraction)"
+  },
+  {
+    "id": "bio-lm-29",
+    "year": 2021,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "According to the sliding filament theory, during muscle contraction:",
+    "options": [
+      "Thick filaments slide over thin filaments towards the Z lines",
+      "Thin filaments slide over thick filaments towards the centre of the A band",
+      "Z lines move away from each other causing sarcomere elongation",
+      "Cross-bridges pull myosin heads towards the I band"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Utilising energy from ATP hydrolysis, the myosin head binds to exposed active sites on actin to form a cross-bridge, pulling the attached actin filaments towards the centre of the 'A' band. The 'Z' lines attached to these actins are also pulled inwards causing shortening of the sarcomere.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Mechanism of Muscle Contraction)"
+  },
+  {
+    "id": "bio-lm-30",
+    "year": 2024,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "In the cross-bridge cycle of skeletal muscle contraction, what immediately causes the myosin head to detach from actin?",
+    "options": [
+      "Release of Ca2+ from sarcoplasmic reticulum",
+      "Binding of a new ATP molecule to the myosin head",
+      "Hydrolysis of ATP into ADP and Pi on troponin",
+      "Release of acetylcholine into the synaptic cleft"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "After the power stroke (release of ADP and Pi), the myosin head goes back to its relaxed state when a new ATP binds and the cross-bridge is broken.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Mechanism of Muscle Contraction)"
+  },
+  {
+    "id": "bio-lm-31",
+    "year": 2023,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "Which sequence of events occurs during relaxation of a skeletal muscle fibre?",
+    "options": [
+      "Ca2+ pumped back to sarcoplasmic cisternae -> masking of actin sites -> return of 'Z' lines to original position",
+      "Ca2+ released into sarcoplasm -> unmasking of actin sites -> shortening of 'I' band",
+      "Hydrolysis of ATP -> cross-bridge formation -> disappearance of 'H' zone",
+      "Accumulation of lactic acid -> permanent cross-bridge locking -> lengthening of 'A' band"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Muscle relaxation occurs when Ca2+ ions are pumped back to the sarcoplasmic cisternae, resulting in the masking of actin filaments, causing the return of 'Z' lines back to their original position.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Mechanism of Muscle Contraction)"
+  },
+  {
+    "id": "bio-lm-32",
+    "year": 2019,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "Repeated activation of skeletal muscles can lead to muscle fatigue due to:",
+    "options": [
+      "Excessive aerobic breakdown of proteins and urea accumulation",
+      "Anaerobic breakdown of glycogen and accumulation of lactic acid",
+      "Depletion of acetylcholine in the sarcoplasmic reticulum",
+      "Excessive deposition of calcium phosphate in myofibrils"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Repeated activation of the muscles can lead to the anaerobic breakdown of glycogen in them, causing accumulation of lactic acid and resulting in muscle fatigue.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Mechanism of Muscle Contraction)"
+  },
+  {
+    "id": "bio-lm-33",
+    "year": 2025,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "White muscle fibres differ from red muscle fibres in having:",
+    "options": [
+      "High myoglobin content and abundant mitochondria",
+      "Low myoglobin content, fewer mitochondria, and high amount of sarcoplasmic reticulum",
+      "High myoglobin content and high amount of sarcoplasmic reticulum",
+      "Low myoglobin content and total absence of sarcoplasmic reticulum"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "White muscle fibres possess very less quantity of myoglobin (hence appear pale/whitish), fewer mitochondria, but high amount of sarcoplasmic reticulum, and depend on anaerobic process for energy.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Mechanism of Muscle Contraction)"
+  },
+  {
+    "id": "bio-lm-34",
+    "year": 2020,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "In an adult human, the 206 bones of the skeletal system are distributed between the axial and appendicular skeletons respectively as:",
+    "options": [
+      "80 and 126",
+      "126 and 80",
+      "106 and 100",
+      "90 and 116"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "In human beings, the skeletal system is made up of 206 bones grouped into two principal divisions: the axial skeleton (80 bones) and the appendicular skeleton (126 bones).",
+    "ncertRef": "Class 11 Biology · Ch 17 (Skeletal System)"
+  },
+  {
+    "id": "bio-lm-35",
+    "year": 2022,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "The human skull is composed of cranial and facial bones totalling 22 bones. How many cranial and facial bones are present respectively?",
+    "options": [
+      "14 cranial and 8 facial",
+      "8 cranial and 14 facial",
+      "10 cranial and 12 facial",
+      "6 cranial and 16 facial"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The skull is composed of two sets of bones — cranial (8 in number, forming the hard protective outer covering, cranium, for the brain) and facial (14 skeletal elements forming the front part of the skull), totalling 22 bones.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Skeletal System)"
+  },
+  {
+    "id": "bio-lm-36",
+    "year": 2024,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "Which of the following correctly describes the hyoid bone and ear ossicles in the human skull region?",
+    "options": [
+      "A single U-shaped hyoid bone at the base of the buccal cavity, and three ear ossicles (malleus, incus, stapes) in each middle ear",
+      "Two paired hyoid bones in the neck, and two ear ossicles in each middle ear",
+      "A single U-shaped hyoid bone in the cranium, and four ear ossicles in each inner ear",
+      "Hyoid bone is part of the pectoral girdle, and ear ossicles are cartilaginous"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "A single U-shaped bone called hyoid is present at the base of the buccal cavity and is also included in the skull. Each middle ear contains three tiny bones — Malleus, Incus and Stapes — collectively called Ear Ossicles.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Skeletal System)"
+  },
+  {
+    "id": "bio-lm-37",
+    "year": 2021,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "The human vertebral column is formed by 26 serially arranged units. Which of the following shows the correct regional count from neck to tail?",
+    "options": [
+      "Cervical-7, Thoracic-12, Lumbar-5, Sacral-1 (fused), Coccygeal-1 (fused)",
+      "Cervical-8, Thoracic-12, Lumbar-4, Sacral-1 (fused), Coccygeal-1 (fused)",
+      "Cervical-7, Thoracic-10, Lumbar-7, Sacral-1 (fused), Coccygeal-1 (fused)",
+      "Cervical-7, Thoracic-12, Lumbar-4, Sacral-2, Coccygeal-1"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "The vertebral column is differentiated into cervical (7), thoracic (12), lumbar (5), sacral (1-fused) and coccygeal (1-fused) regions starting from the skull.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Skeletal System)"
+  },
+  {
+    "id": "bio-lm-38",
+    "year": 2023,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "Select the INCORRECT statement regarding the human vertebral column and skull:",
+    "options": [
+      "The skull region articulates with the superior region of the vertebral column with the help of two occipital condyles (dicondylic skull)",
+      "Each vertebra has a central hollow portion (neural canal) through which the spinal cord passes",
+      "First vertebra is the atlas and it articulates with the occipital condyles",
+      "The number of cervical vertebrae is 7 in humans, whereas it is 12 in most other mammals"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "The number of cervical vertebrae is seven in almost all mammals including human beings.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Skeletal System)"
+  },
+  {
+    "id": "bio-lm-39",
+    "year": 2019,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "Which pairs of ribs are called floating ribs because they are not connected ventrally to the sternum or to another rib?",
+    "options": [
+      "1st to 7th pairs",
+      "8th, 9th, and 10th pairs",
+      "11th and 12th pairs",
+      "9th and 10th pairs"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Last 2 pairs (11th and 12th) of ribs are not connected ventrally and are therefore called floating ribs.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Skeletal System)"
+  },
+  {
+    "id": "bio-lm-40",
+    "year": 2025,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "Human ribs are described as 'bicephalic' because each rib has:",
+    "options": [
+      "Two hyaline cartilages at its ventral end",
+      "Two articulation surfaces on its dorsal end",
+      "Connections to both sternum and clavicle",
+      "Two grooves for intercostal muscles"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Each rib is a thin flat bone connected dorsally to the vertebral column and ventrally to the sternum. It has two articulation surfaces on its dorsal end and is hence called bicephalic.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Skeletal System)"
+  },
+  {
+    "id": "bio-lm-41",
+    "year": 2022,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "How many bones are present in a single human forelimb, and how many of these are carpals and phalanges respectively?",
+    "options": [
+      "30 bones; 8 carpals and 14 phalanges",
+      "30 bones; 7 carpals and 14 phalanges",
+      "28 bones; 8 carpals and 12 phalanges",
+      "32 bones; 8 carpals and 15 phalanges"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Each limb is made of 30 bones. The bones of the hand (forelimb) are humerus (1), radius (1), ulna (1), carpals (wrist bones – 8 in number), metacarpals (palm bones – 5 in number) and phalanges (digits – 14 in number).",
+    "ncertRef": "Class 11 Biology · Ch 17 (Skeletal System)"
+  },
+  {
+    "id": "bio-lm-42",
+    "year": 2020,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "Which bone is a cup-shaped bone covering the knee ventrally in the human hindlimb?",
+    "options": [
+      "Tarsal",
+      "Patella",
+      "Fibula",
+      "Calcaneus"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "A cup-shaped bone called patella covers the knee ventrally (knee cap). The hindlimb has femur (1), tibia (1), fibula (1), tarsals (7), metatarsals (5), phalanges (14), and patella (1).",
+    "ncertRef": "Class 11 Biology · Ch 17 (Skeletal System)"
+  },
+  {
+    "id": "bio-lm-43",
+    "year": 2021,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "The scapula is a large triangular flat bone situated in the dorsal part of the thorax between:",
+    "options": [
+      "1st and 5th ribs",
+      "2nd and 7th ribs",
+      "4th and 9th ribs",
+      "7th and 12th ribs"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Scapula is a large triangular flat bone situated in the dorsal part of the thorax between the second and the seventh ribs.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Skeletal System)"
+  },
+  {
+    "id": "bio-lm-44",
+    "year": 2024,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "In the pectoral girdle, the dorsal, flat, triangular body of the scapula has a slightly elevated ridge called the spine which projects as a flat, expanded process called the ______, with which the ______ articulates.",
+    "options": [
+      "Acromion; clavicle",
+      "Glenoid cavity; clavicle",
+      "Acromion; sternum",
+      "Coracoid; humerus"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "The spine of the scapula projects as a flat, expanded process called the acromion. The clavicle (collar bone) articulates with this acromion.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Skeletal System)"
+  },
+  {
+    "id": "bio-lm-45",
+    "year": 2023,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "Each coxal bone of the pelvic girdle is formed by the fusion of which three bones, meeting at a cavity called the acetabulum?",
+    "options": [
+      "Ilium, ischium, and pubis",
+      "Ilium, sacrum, and coccyx",
+      "Ischium, femur, and clavicle",
+      "Pubis, sacrum, and patella"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Pelvic girdle consists of two coxal bones. Each coxal bone is formed by the fusion of three bones — ilium, ischium and pubis. At the point of fusion of these bones is a cavity called acetabulum to which the thigh bone articulates.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Skeletal System)"
+  },
+  {
+    "id": "bio-lm-46",
+    "year": 2019,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "Which type of joint is formed by flat skull bones fused end-to-end with the help of dense fibrous connective tissues in the form of sutures?",
+    "options": [
+      "Cartilaginous joint allowing limited movement",
+      "Fibrous joint allowing no movement",
+      "Synovial joint allowing gliding movement",
+      "Saddle joint allowing rotational movement"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Fibrous joints do not allow any movement. This type of joint is shown by the flat skull bones which fuse end-to-end with the help of dense fibrous connective tissues in the form of sutures, to form the cranium.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Joints)"
+  },
+  {
+    "id": "bio-lm-47",
+    "year": 2025,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "The joint between the adjacent vertebrae in the vertebral column is an example of:",
+    "options": [
+      "Fibrous joint",
+      "Cartilaginous joint",
+      "Pivot synovial joint",
+      "Gliding synovial joint"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In cartilaginous joints, the bones involved are joined together with the help of cartilages. The joint between the adjacent vertebrae in the vertebral column is of this pattern and it permits limited movements.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Joints)"
+  },
+  {
+    "id": "bio-lm-48",
+    "year": 2022,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "Match the synovial joints with their correct anatomical examples:\n(A) Ball and socket joint — (i) Between carpals\n(B) Hinge joint — (ii) Between carpal and metacarpal of thumb\n(C) Gliding joint — (iii) Knee joint\n(D) Saddle joint — (iv) Between humerus and pectoral girdle",
+    "options": [
+      "A-(iv), B-(iii), C-(i), D-(ii)",
+      "A-(iii), B-(iv), C-(i), D-(ii)",
+      "A-(iv), B-(i), C-(iii), D-(ii)",
+      "A-(ii), B-(iii), C-(i), D-(iv)"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Ball and socket joint: between humerus and pectoral girdle; Hinge joint: knee joint; Gliding joint: between the carpals; Saddle joint: between carpal and metacarpal of thumb.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Joints)"
+  },
+  {
+    "id": "bio-lm-49",
+    "year": 2020,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "Rapid spasms (wild contractions) in muscle due to low Ca2+ concentration in body fluid is known as:",
+    "options": [
+      "Myasthenia gravis",
+      "Muscular dystrophy",
+      "Tetany",
+      "Osteoporosis"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Tetany refers to rapid spasms (wild contractions) in muscle due to low Ca2+ in body fluid.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Disorders of Muscular and Skeletal System)"
+  },
+  {
+    "id": "bio-lm-50",
+    "year": 2024,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "An age-related skeletal disorder characterised by decreased bone mass and increased chances of fractures, commonly caused by decreased levels of estrogen, is:",
+    "options": [
+      "Arthritis",
+      "Gout",
+      "Osteoporosis",
+      "Tetany"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Osteoporosis is an age-related disorder characterised by decreased bone mass and increased chances of fractures. Decreased levels of estrogen is a common cause.",
+    "ncertRef": "Class 11 Biology · Ch 17 (Disorders of Muscular and Skeletal System)"
   }
 ]

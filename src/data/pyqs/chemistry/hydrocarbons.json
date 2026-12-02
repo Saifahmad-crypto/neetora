@@ -1,0 +1,127 @@
+[
+  {
+    "id": "chem-hc-1",
+    "year": 2023,
+    "chapter": "Hydrocarbons",
+    "class": "11",
+    "question": "Addition of HBr to propene in the presence of benzoyl peroxide yields:",
+    "options": [
+      "2-Bromopropane",
+      "1-Bromopropane",
+      "1,2-Dibromopropane",
+      "Propyne"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In the presence of peroxide, HBr adds to unsymmetrical alkenes via a free-radical mechanism giving the anti-Markovnikov product (1-bromopropane).",
+    "ncertRef": "Class 11 Chemistry · Ch 9 (Alkenes – Peroxide Effect)"
+  },
+  {
+    "id": "chem-hc-2",
+    "year": 2022,
+    "chapter": "Hydrocarbons",
+    "class": "11",
+    "question": "Reductive ozonolysis (O₃ followed by Zn/H₂O) of which alkene gives ONLY ethanal (CH₃CHO)?",
+    "options": ["Ethene", "Propene", "But-1-ene", "But-2-ene"],
+    "correctIndex": 3,
+    "ncertExplanation": "Cleavage of the double bond in symmetrical but-2-ene (CH₃–CH=CH–CH₃) yields two molecules of ethanal (CH₃CHO).",
+    "ncertRef": "Class 11 Chemistry · Ch 9 (Alkenes – Ozonolysis)"
+  },
+  {
+    "id": "chem-hc-3",
+    "year": 2021,
+    "chapter": "Hydrocarbons",
+    "class": "11",
+    "question": "Which reagent selectively reduces an internal alkyne (R–C≡C–R') to a cis-alkene?",
+    "options": [
+      "Na / liquid NH₃",
+      "H₂ / Pd-BaSO₄ (Lindlar's catalyst)",
+      "Zn / HCl",
+      "KMnO₄ / H⁺"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Partially deactivated palladised charcoal (Lindlar's catalyst) gives syn-addition of H₂ to produce a cis-alkene, whereas Na/liquid NH₃ gives a trans-alkene.",
+    "ncertRef": "Class 11 Chemistry · Ch 9 (Preparation of Alkenes)"
+  },
+  {
+    "id": "chem-hc-4",
+    "year": 2020,
+    "chapter": "Hydrocarbons",
+    "class": "11",
+    "question": "Wurtz reaction of bromoethane (CH₃CH₂Br) with sodium metal in dry ether gives predominantly:",
+    "options": ["Ethane", "Propane", "n-Butane", "Ethene"],
+    "correctIndex": 2,
+    "ncertExplanation": "2 CH₃CH₂Br + 2Na → CH₃CH₂CH₂CH₃ (n-butane) + 2NaBr in dry ether.",
+    "ncertRef": "Class 11 Chemistry · Ch 9 (Alkanes – Wurtz Reaction)"
+  },
+  {
+    "id": "chem-hc-5",
+    "year": 2024,
+    "chapter": "Hydrocarbons",
+    "class": "11",
+    "question": "Which of the following substituents is an ortho/para-directing and ring-activating group in electrophilic aromatic substitution?",
+    "options": ["–NO₂", "–CHO", "–NH₂", "–COOH"],
+    "correctIndex": 2,
+    "ncertExplanation": "The –NH₂ group donates electron density into the benzene ring via +R resonance, activating the ring and directing incoming electrophiles to ortho and para positions.",
+    "ncertRef": "Class 11 Chemistry · Ch 9 (Aromatic Hydrocarbons)"
+  },
+  {
+    "id": "chem-hc-6",
+    "year": 2019,
+    "chapter": "Hydrocarbons",
+    "class": "11",
+    "question": "Heating sodium ethanoate (CH₃COONa) with soda-lime (NaOH + CaO) produces:",
+    "options": ["Ethene", "Ethane", "Methane", "Methanol"],
+    "correctIndex": 2,
+    "ncertExplanation": "Soda-lime decarboxylation removes –COONa as Na₂CO₃, giving an alkane with one fewer carbon atom: CH₃COONa + NaOH → CH₄ + Na₂CO₃.",
+    "ncertRef": "Class 11 Chemistry · Ch 9 (Preparation of Alkanes)"
+  },
+  {
+    "id": "chem-hc-7",
+    "year": 2021,
+    "chapter": "Hydrocarbons",
+    "class": "11",
+    "question": "Which conformation of ethane has the lowest potential energy (maximum stability)?",
+    "options": [
+      "Eclipsed conformation",
+      "Staggered conformation",
+      "Skew conformation",
+      "Planar conformation"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In the staggered conformation, C–H bond electron clouds are as far apart as possible, minimising torsional strain.",
+    "ncertRef": "Class 11 Chemistry · Ch 9 (Conformations of Ethane)"
+  },
+  {
+    "id": "chem-hc-8",
+    "year": 2023,
+    "chapter": "Hydrocarbons",
+    "class": "11",
+    "question": "Hydration of propyne (CH₃–C≡CH) in the presence of Hg²⁺ and dilute H₂SO₄ at 333 K gives:",
+    "options": ["Propanal", "Propanone", "Propan-1-ol", "Propanoic acid"],
+    "correctIndex": 1,
+    "ncertExplanation": "Water adds across the triple bond according to Markovnikov's rule to form prop-1-en-2-ol, which tautomerises to propanone (acetone).",
+    "ncertRef": "Class 11 Chemistry · Ch 9 (Chemical Properties of Alkynes)"
+  },
+  {
+    "id": "chem-hc-9",
+    "year": 2022,
+    "chapter": "Hydrocarbons",
+    "class": "11",
+    "question": "Which hydrocarbon reacts with ammoniacal silver nitrate (Tollens' reagent) to form a white precipitate, indicating an acidic terminal alkyne hydrogen?",
+    "options": ["But-2-yne", "But-1-yne", "But-2-ene", "Butane"],
+    "correctIndex": 1,
+    "ncertExplanation": "Only terminal alkynes (like but-1-yne, CH₃CH₂C≡CH) possess an acidic sp-CH hydrogen that reacts with ammoniacal AgNO₃ to give a white silver acetylide precipitate.",
+    "ncertRef": "Class 11 Chemistry · Ch 9 (Acidic Character of Alkyne)"
+  },
+  {
+    "id": "chem-hc-10",
+    "year": 2024,
+    "chapter": "Hydrocarbons",
+    "class": "11",
+    "question": "In the nitration of benzene using concentrated HNO₃ and concentrated H₂SO₄, the active attacking electrophile is:",
+    "options": ["NO₂⁻", "NO⁺", "NO₂⁺", "HNO₃"],
+    "correctIndex": 2,
+    "ncertExplanation": "Concentrated H₂SO₄ protonates HNO₃ to generate the nitronium ion (NO₂⁺), which acts as the electrophile.",
+    "ncertRef": "Class 11 Chemistry · Ch 9 (Mechanism of Electrophilic Substitution)"
+  }
+]

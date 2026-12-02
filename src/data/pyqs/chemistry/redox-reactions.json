@@ -1,0 +1,122 @@
+[
+  {
+    "id": "chem-rr-1",
+    "year": 2023,
+    "chapter": "Redox Reactions",
+    "class": "11",
+    "question": "What is the oxidation number of manganese (Mn) in KMnO₄?",
+    "options": ["+4", "+5", "+6", "+7"],
+    "correctIndex": 3,
+    "ncertExplanation": "In KMnO₄: (+1) + x + 4(−2) = 0 ⇒ x = +7.",
+    "ncertRef": "Class 11 Chemistry · Ch 7 (Oxidation Number)"
+  },
+  {
+    "id": "chem-rr-2",
+    "year": 2022,
+    "chapter": "Redox Reactions",
+    "class": "11",
+    "question": "What is the oxidation state of chromium (Cr) in CrO₅ (chromium pentoxide)?",
+    "options": ["+4", "+6", "+8", "+10"],
+    "correctIndex": 1,
+    "ncertExplanation": "CrO₅ has a butterfly structure with two peroxo (–O–O–) linkages (four O atoms at −1 each) and one oxo atom (−2). Thus x + 4(−1) + (−2) = 0 ⇒ x = +6.",
+    "ncertRef": "Class 11 Chemistry · Ch 7 (Oxidation Number)"
+  },
+  {
+    "id": "chem-rr-3",
+    "year": 2021,
+    "chapter": "Redox Reactions",
+    "class": "11",
+    "question": "Which of the following is a disproportionation reaction?",
+    "options": [
+      "CaCO₃ → CaO + CO₂",
+      "Cl₂ + 2OH⁻ → Cl⁻ + ClO⁻ + H₂O",
+      "2H₂ + O₂ → 2H₂O",
+      "Zn + CuSO₄ → ZnSO₄ + Cu"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In Cl₂ + 2OH⁻ → Cl⁻ + ClO⁻ + H₂O, chlorine (0) is simultaneously reduced to Cl⁻ (−1) and oxidised to ClO⁻ (+1).",
+    "ncertRef": "Class 11 Chemistry · Ch 7 (Types of Redox Reactions)"
+  },
+  {
+    "id": "chem-rr-4",
+    "year": 2020,
+    "chapter": "Redox Reactions",
+    "class": "11",
+    "question": "Which element exhibits only a −1 oxidation state in all of its compounds?",
+    "options": ["Chlorine", "Oxygen", "Fluorine", "Nitrogen"],
+    "correctIndex": 2,
+    "ncertExplanation": "Fluorine is the most electronegative element and has no d-orbitals, so it always exhibits an oxidation state of −1 in its compounds.",
+    "ncertRef": "Class 11 Chemistry · Ch 7 (Oxidation Number Rules)"
+  },
+  {
+    "id": "chem-rr-5",
+    "year": 2024,
+    "chapter": "Redox Reactions",
+    "class": "11",
+    "question": "In the redox reaction 2Fe³⁺ + Sn²⁺ → 2Fe²⁺ + Sn⁴⁺, which species acts as the reducing agent?",
+    "options": ["Fe³⁺", "Sn²⁺", "Fe²⁺", "Sn⁴⁺"],
+    "correctIndex": 1,
+    "ncertExplanation": "Sn²⁺ is oxidised to Sn⁴⁺ (loses electrons) and reduces Fe³⁺ to Fe²⁺, so Sn²⁺ is the reducing agent.",
+    "ncertRef": "Class 11 Chemistry · Ch 7 (Redox Reactions)"
+  },
+  {
+    "id": "chem-rr-6",
+    "year": 2019,
+    "chapter": "Redox Reactions",
+    "class": "11",
+    "question": "What is the oxidation number of sulphur (S) in peroxodisulphuric acid (H₂S₂O₈)?",
+    "options": ["+4", "+5", "+6", "+7"],
+    "correctIndex": 2,
+    "ncertExplanation": "H₂S₂O₈ contains one peroxo (–O–O–) linkage (two O atoms at −1) and six normal O atoms (−2). Thus 2(+1) + 2x + 2(−1) + 6(−2) = 0 ⇒ 2x = 12 ⇒ x = +6.",
+    "ncertRef": "Class 11 Chemistry · Ch 7 (Oxidation Number)"
+  },
+  {
+    "id": "chem-rr-7",
+    "year": 2021,
+    "chapter": "Redox Reactions",
+    "class": "11",
+    "question": "In acidic medium, how many moles of electrons are gained by 1 mole of MnO₄⁻ when it is reduced to Mn²⁺?",
+    "options": ["2", "3", "5", "7"],
+    "correctIndex": 2,
+    "ncertExplanation": "MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O; manganese changes from +7 to +2, gaining 5 electrons.",
+    "ncertRef": "Class 11 Chemistry · Ch 7 (Balancing of Redox Reactions)"
+  },
+  {
+    "id": "chem-rr-8",
+    "year": 2023,
+    "chapter": "Redox Reactions",
+    "class": "11",
+    "question": "Which of the following compounds CANNOT act as a reducing agent?",
+    "options": ["SO₂", "H₂S", "HNO₃", "FeSO₄"],
+    "correctIndex": 2,
+    "ncertExplanation": "In HNO₃, nitrogen is in its highest possible oxidation state (+5) and cannot be oxidised further, so HNO₃ acts only as an oxidising agent.",
+    "ncertRef": "Class 11 Chemistry · Ch 7 (Oxidising and Reducing Agents)"
+  },
+  {
+    "id": "chem-rr-9",
+    "year": 2022,
+    "chapter": "Redox Reactions",
+    "class": "11",
+    "question": "What is the oxidation number of carbon in dichloromethane (CH₂Cl₂)?",
+    "options": ["−2", "0", "+2", "+4"],
+    "correctIndex": 1,
+    "ncertExplanation": "In CH₂Cl₂: x + 2(+1) + 2(−1) = 0 ⇒ x = 0.",
+    "ncertRef": "Class 11 Chemistry · Ch 7 (Oxidation Number)"
+  },
+  {
+    "id": "chem-rr-10",
+    "year": 2024,
+    "chapter": "Redox Reactions",
+    "class": "11",
+    "question": "In a Galvanic (electrochemical) cell, oxidation always occurs at the ________ and reduction at the ________.",
+    "options": [
+      "Cathode, anode",
+      "Anode, cathode",
+      "Salt bridge, anode",
+      "Cathode, salt bridge"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "By convention, in an electrochemical cell, oxidation takes place at the anode and reduction takes place at the cathode.",
+    "ncertRef": "Class 11 Chemistry · Ch 7 (Redox Reactions and Electrode Processes)"
+  }
+]

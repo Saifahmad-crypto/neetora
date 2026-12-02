@@ -1,0 +1,147 @@
+[
+  {
+    "id": "chem-goc-1",
+    "year": 2023,
+    "chapter": "Organic Chemistry: Basic Principles & Techniques",
+    "class": "11",
+    "question": "Which of the following carbocations is the most stable?",
+    "options": ["CH₃⁺", "CH₃CH₂⁺", "(CH₃)₂CH⁺", "(CH₃)₃C⁺"],
+    "correctIndex": 3,
+    "ncertExplanation": "Tertiary carbocation (CH₃)₃C⁺ is stabilised by 9 hyperconjugable α-hydrogens and three +I methyl groups, making it the most stable.",
+    "ncertRef": "Class 11 Chemistry · Ch 8 (Fundamental Concepts in Organic Reaction Mechanism)"
+  },
+  {
+    "id": "chem-goc-2",
+    "year": 2022,
+    "chapter": "Organic Chemistry: Basic Principles & Techniques",
+    "class": "11",
+    "question": "What is the IUPAC name of CH₃–CH(OH)–CH₂–COOH?",
+    "options": [
+      "2-Hydroxybutanoic acid",
+      "3-Hydroxybutanoic acid",
+      "3-Carboxybutan-2-ol",
+      "1-Carboxypropan-2-ol"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The principal functional group is –COOH (C-1), placing the –OH substituent at C-3. Thus the name is 3-Hydroxybutanoic acid.",
+    "ncertRef": "Class 11 Chemistry · Ch 8 (Nomenclature of Organic Compounds)"
+  },
+  {
+    "id": "chem-goc-3",
+    "year": 2021,
+    "chapter": "Organic Chemistry: Basic Principles & Techniques",
+    "class": "11",
+    "question": "Which of the following species is an electrophile?",
+    "options": ["NH₃", "CN⁻", "BF₃", "H₂O"],
+    "correctIndex": 2,
+    "ncertExplanation": "BF₃ is electron-deficient (6 electrons around boron) and seeks an electron pair, so it acts as an electrophile, whereas NH₃, CN⁻, and H₂O are nucleophiles.",
+    "ncertRef": "Class 11 Chemistry · Ch 8 (Electrophiles and Nucleophiles)"
+  },
+  {
+    "id": "chem-goc-4",
+    "year": 2020,
+    "chapter": "Organic Chemistry: Basic Principles & Techniques",
+    "class": "11",
+    "question": "In Lassaigne's test for nitrogen, the Prussian blue colour is due to the formation of:",
+    "options": [
+      "Na₄[Fe(CN)₆]",
+      "Fe₄[Fe(CN)₆]₃",
+      "Fe(SCN)₃",
+      "Na₂[Fe(CN)₅NO]"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Sodium fusion extract reacts with FeSO₄ and then Fe³⁺ to form ferric ferrocyanide, Fe₄[Fe(CN)₆]₃, which gives the characteristic Prussian blue colour.",
+    "ncertRef": "Class 11 Chemistry · Ch 8 (Qualitative Analysis of Organic Compounds)"
+  },
+  {
+    "id": "chem-goc-5",
+    "year": 2024,
+    "chapter": "Organic Chemistry: Basic Principles & Techniques",
+    "class": "11",
+    "question": "Which separation technique is best suited to separate a mixture of o-nitrophenol and p-nitrophenol?",
+    "options": [
+      "Fractional crystallisation",
+      "Sublimation",
+      "Steam distillation",
+      "Paper chromatography only"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "o-Nitrophenol is steam volatile due to intramolecular hydrogen bonding, whereas p-nitrophenol is less volatile due to intermolecular H-bonding, so they are separated by steam distillation.",
+    "ncertRef": "Class 11 Chemistry · Ch 8 (Methods of Purification of Organic Compounds)"
+  },
+  {
+    "id": "chem-goc-6",
+    "year": 2019,
+    "chapter": "Organic Chemistry: Basic Principles & Techniques",
+    "class": "11",
+    "question": "Which of the following cyclic species is aromatic according to Hückel's (4n + 2) π-electron rule?",
+    "options": [
+      "Cyclobutadiene (4 π electrons)",
+      "Cyclopentadienyl anion (6 π electrons)",
+      "Cyclooctatetraene (8 π electrons)",
+      "Cyclopropenyl anion (4 π electrons)"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Cyclopentadienyl anion is planar, completely conjugated, and has 6 π electrons (4n + 2 with n = 1), satisfying Hückel's rule for aromaticity.",
+    "ncertRef": "Class 11 Chemistry · Ch 8 (Resonance and Aromaticity)"
+  },
+  {
+    "id": "chem-goc-7",
+    "year": 2021,
+    "chapter": "Organic Chemistry: Basic Principles & Techniques",
+    "class": "11",
+    "question": "In Kjeldahl's method for quantitative estimation of nitrogen, nitrogen present in the organic compound is first converted into:",
+    "options": ["NH₃ gas directly", "(NH₄)₂SO₄", "N₂ gas", "HNO₃"],
+    "correctIndex": 1,
+    "ncertExplanation": "Heating the organic compound with concentrated H₂SO₄ converts nitrogen quantitatively into ammonium sulphate, (NH₄)₂SO₄.",
+    "ncertRef": "Class 11 Chemistry · Ch 8 (Quantitative Analysis)"
+  },
+  {
+    "id": "chem-goc-8",
+    "year": 2023,
+    "chapter": "Organic Chemistry: Basic Principles & Techniques",
+    "class": "11",
+    "question": "Which of the following pairs represents functional group isomerism?",
+    "options": [
+      "Butane and Isobutane",
+      "Propan-1-ol and Propan-2-ol",
+      "Propanal and Propanone",
+      "cis-But-2-ene and trans-But-2-ene"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Propanal (aldehyde, –CHO) and Propanone (ketone, >C=O) share the molecular formula C₃H₆O but have different functional groups.",
+    "ncertRef": "Class 11 Chemistry · Ch 8 (Isomerism)"
+  },
+  {
+    "id": "chem-goc-9",
+    "year": 2022,
+    "chapter": "Organic Chemistry: Basic Principles & Techniques",
+    "class": "11",
+    "question": "The hybridisation states of the three carbon atoms in allene (CH₂=C=CH₂) from left to right are:",
+    "options": [
+      "sp², sp², sp²",
+      "sp², sp, sp²",
+      "sp³, sp, sp³",
+      "sp, sp², sp"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The two terminal carbons each have 3 σ bonds (sp²), while the central carbon has 2 σ bonds and 2 π bonds (sp).",
+    "ncertRef": "Class 11 Chemistry · Ch 8 (Shapes of Carbon Compounds)"
+  },
+  {
+    "id": "chem-goc-10",
+    "year": 2024,
+    "chapter": "Organic Chemistry: Basic Principles & Techniques",
+    "class": "11",
+    "question": "Which electronic effect involves the permanent polarisation of a σ-bond caused by the polarisation of an adjacent σ-bond due to an electronegative substituent?",
+    "options": [
+      "Resonance effect",
+      "Hyperconjugation",
+      "Inductive effect",
+      "Electromeric effect"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "The inductive effect is a permanent effect involving displacement of σ-electrons along a saturated carbon chain.",
+    "ncertRef": "Class 11 Chemistry · Ch 8 (Inductive Effect)"
+  }
+]

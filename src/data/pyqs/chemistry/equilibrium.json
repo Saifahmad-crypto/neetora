@@ -1,0 +1,132 @@
+[
+  {
+    "id": "chem-eq-1",
+    "year": 2023,
+    "chapter": "Equilibrium",
+    "class": "11",
+    "question": "Which of the following species acts as a Lewis acid?",
+    "options": ["NH₃", "H₂O", "BF₃", "OH⁻"],
+    "correctIndex": 2,
+    "ncertExplanation": "BF₃ has an incomplete octet around boron (6 valence electrons) and can accept an electron pair, making it a Lewis acid.",
+    "ncertRef": "Class 11 Chemistry · Ch 6 (Lewis Acids and Bases)"
+  },
+  {
+    "id": "chem-eq-2",
+    "year": 2022,
+    "chapter": "Equilibrium",
+    "class": "11",
+    "question": "What is the conjugate base of H₂PO₄⁻?",
+    "options": ["H₃PO₄", "HPO₄²⁻", "PO₄³⁻", "H₂PO₃⁻"],
+    "correctIndex": 1,
+    "ncertExplanation": "Removing one proton (H⁺) from H₂PO₄⁻ yields its conjugate base HPO₄²⁻.",
+    "ncertRef": "Class 11 Chemistry · Ch 6 (Bronsted-Lowry Acids and Bases)"
+  },
+  {
+    "id": "chem-eq-3",
+    "year": 2021,
+    "chapter": "Equilibrium",
+    "class": "11",
+    "question": "What is the pH of a 0.001 M aqueous HCl solution at 298 K?",
+    "options": ["1", "2", "3", "4"],
+    "correctIndex": 2,
+    "ncertExplanation": "HCl is a strong monoprotic acid: [H⁺] = 0.001 M = 10⁻³ M, so pH = −log(10⁻³) = 3.",
+    "ncertRef": "Class 11 Chemistry · Ch 6 (The pH Scale)"
+  },
+  {
+    "id": "chem-eq-4",
+    "year": 2020,
+    "chapter": "Equilibrium",
+    "class": "11",
+    "question": "According to Le Chatelier's principle, for the exothermic reaction N₂(g) + 3H₂(g) ⇌ 2NH₃(g) (ΔH < 0), the equilibrium yield of NH₃ is favoured by:",
+    "options": [
+      "High temperature and low pressure",
+      "Low temperature and high pressure",
+      "High temperature and high pressure",
+      "Low temperature and low pressure"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Since the forward reaction is exothermic (ΔH < 0) and reduces the number of gaseous moles (4 → 2), low temperature and high pressure shift equilibrium towards NH₃.",
+    "ncertRef": "Class 11 Chemistry · Ch 6 (Le Chatelier's Principle)"
+  },
+  {
+    "id": "chem-eq-5",
+    "year": 2024,
+    "chapter": "Equilibrium",
+    "class": "11",
+    "question": "The relation between K_p and K_c for the equilibrium PCl₅(g) ⇌ PCl₃(g) + Cl₂(g) is:",
+    "options": [
+      "K_p = K_c",
+      "K_p = K_c (RT)",
+      "K_p = K_c (RT)⁻¹",
+      "K_p = K_c (RT)²"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Here Δn_g = (1 + 1) − 1 = +1. Since K_p = K_c (RT)^Δn_g, we get K_p = K_c (RT).",
+    "ncertRef": "Class 11 Chemistry · Ch 6 (Equilibrium in Homogeneous Systems)"
+  },
+  {
+    "id": "chem-eq-6",
+    "year": 2019,
+    "chapter": "Equilibrium",
+    "class": "11",
+    "question": "If the molar solubility of Ag₂CrO₄ in water is s mol/L, its solubility product K_sp is:",
+    "options": ["s²", "4s³", "2s³", "27s⁴"],
+    "correctIndex": 1,
+    "ncertExplanation": "Ag₂CrO₄(s) ⇌ 2Ag⁺(aq) + CrO₄²⁻(aq). Thus K_sp = [Ag⁺]²[CrO₄²⁻] = (2s)²(s) = 4s³.",
+    "ncertRef": "Class 11 Chemistry · Ch 6 (Solubility Equilibria)"
+  },
+  {
+    "id": "chem-eq-7",
+    "year": 2021,
+    "chapter": "Equilibrium",
+    "class": "11",
+    "question": "Which of the following aqueous mixtures acts as an acidic buffer solution?",
+    "options": [
+      "HCl + NaCl",
+      "CH₃COOH + CH₃COONa",
+      "NH₄OH + NaOH",
+      "NaOH + NaCl"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "An acidic buffer is prepared by mixing a weak acid (CH₃COOH) with its salt of a strong base (CH₃COONa).",
+    "ncertRef": "Class 11 Chemistry · Ch 6 (Buffer Solutions)"
+  },
+  {
+    "id": "chem-eq-8",
+    "year": 2023,
+    "chapter": "Equilibrium",
+    "class": "11",
+    "question": "If the reaction quotient Q_c is greater than the equilibrium constant K_c (Q_c > K_c), the reaction will proceed:",
+    "options": [
+      "In the forward direction",
+      "In the reverse direction",
+      "Remain at equilibrium",
+      "Stop completely"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "When Q_c > K_c, the concentration of products exceeds the equilibrium ratio, so the reaction proceeds in the reverse (reactants) direction.",
+    "ncertRef": "Class 11 Chemistry · Ch 6 (Predicting the Direction of Reaction)"
+  },
+  {
+    "id": "chem-eq-9",
+    "year": 2022,
+    "chapter": "Equilibrium",
+    "class": "11",
+    "question": "At 298 K (where K_w = 1.0 × 10⁻¹⁴), if an aqueous solution has pH = 9, what is its pOH?",
+    "options": ["5", "7", "9", "14"],
+    "correctIndex": 0,
+    "ncertExplanation": "At 298 K, pH + pOH = 14, so pOH = 14 − 9 = 5.",
+    "ncertRef": "Class 11 Chemistry · Ch 6 (Ionisation of Water)"
+  },
+  {
+    "id": "chem-eq-10",
+    "year": 2024,
+    "chapter": "Equilibrium",
+    "class": "11",
+    "question": "For a weak monoprotic acid of concentration C and dissociation constant K_a (when degree of ionisation α << 1), α is given by:",
+    "options": ["√(K_a · C)", "√(K_a / C)", "K_a / C", "√(C / K_a)"],
+    "correctIndex": 1,
+    "ncertExplanation": "From Ostwald's dilution law, K_a = Cα² / (1 − α) ≈ Cα² ⇒ α = √(K_a / C).",
+    "ncertRef": "Class 11 Chemistry · Ch 6 (Ionisation of Weak Acids)"
+  }
+]

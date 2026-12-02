@@ -7,10 +7,13 @@ import {
   Bot,
   CalendarDays,
   Home,
+  LogIn,
   LogOut,
   Menu,
   Moon,
   RotateCcw,
+  Search,
+  Settings,
   ShieldCheck,
   Sun,
   X,
@@ -20,14 +23,17 @@ import { useAuth } from '../../context/AuthContext'
 import { useTheme } from '../../context/ThemeContext'
 
 interface AppShellProps {
-  title: string
+  title?: string
   subtitle?: string
   actions?: ReactNode
+  searchQuery?: string
+  onSearchChange?: (val: string) => void
+  hideDefaultHeader?: boolean
   children: ReactNode
 }
 
 const STUDENT_NAV = [
-  { label: 'Dashboard', to: '/dashboard', icon: Home },
+  { label: 'Overview', to: '/dashboard', icon: Home },
   { label: 'AI NEET Tutor', to: '/ai-tutor', icon: Bot },
   { label: 'Study Planner', to: '/study-planner', icon: CalendarDays },
   { label: 'NCERT Practice', to: '/ncert-practice', icon: BookOpen },
@@ -41,6 +47,9 @@ export function AppShell({
   title,
   subtitle,
   actions,
+  searchQuery = '',
+  onSearchChange,
+  hideDefaultHeader = false,
   children,
 }: AppShellProps) {
   const { user, profile, signOut } = useAuth()
@@ -57,7 +66,7 @@ export function AppShell({
     navigate('/', { replace: true })
   }
 
-  const initials = (profile?.full_name || user?.email || 'ST')
+  const initials = (profile?.full_name || user?.email || 'NT')
     .trim()
     .split(/\s+/)
     .map((p) => p[0])
@@ -66,85 +75,125 @@ export function AppShell({
     .toUpperCase()
 
   const sidebarBody = (
-    <div className="flex h-full flex-col justify-between p-4">
+    <div className="flex h-full flex-col justify-between py-6 pr-4 pl-5">
       <div>
-        <div className="flex items-center justify-between px-2 py-1">
+        {/* Busylamp Brand Lockup */}
+        <div className="flex items-center justify-between">
           <Link
-            to="/dashboard"
-            className="inline-flex items-center gap-2.5 font-['Plus_Jakarta_Sans',sans-serif] text-lg font-bold tracking-tight text-slate-900 dark:text-slate-50"
+            to="/"
+            className="inline-flex items-center gap-2.5 rounded-xl py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111111]"
+            aria-label="NEETORA Home"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-teal-500 text-sm font-extrabold text-white shadow-sm">
-              N
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#111111] shadow-xs">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                className="h-4.5 w-4.5 text-[#d9f53b]"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+              >
+                <path d="M12 3v18M3 12h18M5.64 5.64l12.72 12.72M18.36 5.64L5.64 18.36" />
+              </svg>
             </span>
-            <span>
-              NEET<span className="text-teal-600 dark:text-teal-400">ORA</span>
+            <span className="font-['Plus_Jakarta_Sans',sans-serif] text-lg font-bold tracking-tight text-[#111111] dark:text-slate-50">
+              neetora
             </span>
           </Link>
+
           <button
             type="button"
             onClick={() => setMobileOpen(false)}
             aria-label="Close menu"
-            className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 lg:hidden dark:text-slate-400 dark:hover:bg-slate-800"
+            className="rounded-full p-1.5 text-[#52525b] hover:bg-black/5 lg:hidden dark:text-slate-400"
           >
-            <X className="h-5 w-5" aria-hidden="true" />
+            <X className="h-4.5 w-4.5" aria-hidden="true" />
           </button>
         </div>
 
-        <nav aria-label="Primary" className="mt-6 space-y-1">
-          {STUDENT_NAV.map((item) => {
-            const Icon = item.icon
-            const active = location.pathname === item.to
-            return (
-              <Link
-                key={item.to}
-                to={item.to}
-                onClick={() => setMobileOpen(false)}
-                className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
-                  active
-                    ? 'bg-violet-600 text-white shadow-sm dark:bg-violet-600'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white'
-                }`}
-              >
-                <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>{item.label}</span>
-              </Link>
-            )
-          })}
+        {/* Primary Navigation */}
+        <nav aria-label="Primary" className="mt-7">
+          <ul className="space-y-1">
+            {STUDENT_NAV.map((item) => {
+              const Icon = item.icon
+              const isRootOverview =
+                location.pathname === '/' && item.to === '/dashboard'
+              const active = isRootOverview || location.pathname === item.to
 
-          <div className="pt-3">
-            <p className="px-3.5 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-teal-600 dark:text-teal-400">
-              Admin
-            </p>
-            <Link
-              to="/admin"
-              onClick={() => setMobileOpen(false)}
-              className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
-                location.pathname === '/admin'
-                  ? 'bg-teal-600 text-white shadow-sm'
-                  : 'text-teal-700 hover:bg-teal-50 dark:text-teal-300 dark:hover:bg-teal-950/50'
-              }`}
-            >
-              <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>Admin Exam Panel</span>
-            </Link>
-          </div>
+              return (
+                <li key={item.to}>
+                  <Link
+                    to={item.to}
+                    onClick={() => setMobileOpen(false)}
+                    className={`flex w-full items-center justify-between rounded-full px-4 py-2.5 text-[13px] font-medium transition-colors ${
+                      active
+                        ? 'bg-[#111111] text-white shadow-xs dark:bg-violet-600'
+                        : 'text-[#52525b] hover:bg-black/[0.04] hover:text-[#111111] dark:text-slate-300 dark:hover:bg-slate-800/70'
+                    }`}
+                  >
+                    <span className="flex items-center gap-3">
+                      <Icon
+                        className="h-4 w-4 shrink-0"
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                      />
+                      <span>{item.label}</span>
+                    </span>
+                    {active && (
+                      <span
+                        aria-hidden="true"
+                        className="h-2 w-2 rounded-full bg-[#d9f53b]"
+                      />
+                    )}
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
         </nav>
       </div>
 
-      <div className="space-y-2 border-t border-slate-200 pt-4 dark:border-slate-800">
+      {/* Bottom Utility Group */}
+      <div className="space-y-1 border-t border-black/[0.06] pt-4 dark:border-slate-800">
+        <Link
+          to="/admin"
+          onClick={() => setMobileOpen(false)}
+          className={`flex items-center justify-between rounded-full px-4 py-2 text-[13px] font-medium transition-colors ${
+            location.pathname === '/admin'
+              ? 'bg-[#111111] text-white dark:bg-teal-600'
+              : 'text-[#52525b] hover:bg-black/[0.04] hover:text-[#111111] dark:text-slate-300 dark:hover:bg-slate-800/70'
+          }`}
+        >
+          <span className="flex items-center gap-3">
+            <ShieldCheck className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+            <span>Admin Exam</span>
+          </span>
+          {location.pathname === '/admin' && (
+            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#d9f53b]" />
+          )}
+        </Link>
+
+        <Link
+          to="/onboarding"
+          onClick={() => setMobileOpen(false)}
+          className="flex items-center gap-3 rounded-full px-4 py-2 text-[13px] font-medium text-[#52525b] transition-colors hover:bg-black/[0.04] hover:text-[#111111] dark:text-slate-300 dark:hover:bg-slate-800/70"
+        >
+          <Settings className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+          <span>Profile</span>
+        </Link>
+
         <button
           type="button"
           onClick={toggleTheme}
-          className="flex w-full cursor-pointer items-center justify-between rounded-xl px-3.5 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800/70"
+          className="flex w-full cursor-pointer items-center gap-3 rounded-full px-4 py-2 text-[13px] font-medium text-[#52525b] transition-colors hover:bg-black/[0.04] hover:text-[#111111] dark:text-slate-300 dark:hover:bg-slate-800/70"
         >
-          <span className="flex items-center gap-3">
-            {theme === 'dark' ? (
-              <Sun className="h-4 w-4 text-amber-400" aria-hidden="true" />
-            ) : (
-              <Moon className="h-4 w-4 text-violet-600" aria-hidden="true" />
-            )}
-            <span>{theme === 'dark' ? 'Light mode' : 'Dark navy'}</span>
-          </span>
+          {theme === 'dark' ? (
+            <Sun className="h-4 w-4 text-amber-400" aria-hidden="true" />
+          ) : (
+            <Moon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+          )}
+          <span>{theme === 'dark' ? 'Busylamp Light' : 'Dark Navy'}</span>
         </button>
 
         {user ? (
@@ -152,19 +201,19 @@ export function AppShell({
             type="button"
             disabled={signingOut}
             onClick={handleSignOut}
-            className="flex w-full cursor-pointer items-center gap-3 rounded-xl px-3.5 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-red-50 hover:text-red-700 disabled:opacity-50 dark:text-slate-300 dark:hover:bg-red-950/40 dark:hover:text-red-300"
+            className="flex w-full cursor-pointer items-center gap-3 rounded-full px-4 py-2 text-[13px] font-medium text-[#52525b] transition-colors hover:bg-red-50 hover:text-red-700 disabled:opacity-50 dark:text-slate-300 dark:hover:bg-red-950/40"
           >
-            <LogOut className="h-4 w-4" aria-hidden="true" />
+            <LogOut className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
             <span>{signingOut ? 'Logging out...' : 'Log out'}</span>
           </button>
         ) : (
           <Link
             to="/login"
             onClick={() => setMobileOpen(false)}
-            className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800/70"
+            className="flex items-center gap-3 rounded-full px-4 py-2 text-[13px] font-medium text-[#52525b] transition-colors hover:bg-black/[0.04] hover:text-[#111111] dark:text-slate-300 dark:hover:bg-slate-800/70"
           >
-            <LogOut className="h-4 w-4" aria-hidden="true" />
-            <span>Log in (Optional)</span>
+            <LogIn className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+            <span>Log in</span>
           </Link>
         )}
       </div>
@@ -172,74 +221,100 @@ export function AppShell({
   )
 
   return (
-    <div className="flex min-h-svh bg-slate-50 text-slate-900 dark:bg-[#080e1f] dark:text-slate-100">
-      {/* Desktop Sidebar */}
-      <aside className="hidden w-64 shrink-0 border-r border-slate-200 bg-white lg:block dark:border-slate-800/80 dark:bg-[#0d152a]">
-        {sidebarBody}
-      </aside>
+    <div className="relative min-h-svh overflow-x-hidden bg-[#eceeef] text-[#111111] dark:bg-[#080e1f] dark:text-slate-100">
+      {/* Busylamp Warm Champagne / Peach-Gold Top-Right Radial Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-28 right-[-8%] h-[420px] w-[740px] rounded-full bg-[radial-gradient(circle,#fff6e8_0%,#f2d8b8_45%,transparent_72%)] opacity-90 blur-3xl dark:opacity-15"
+      />
 
-      {/* Mobile Drawer */}
-      {mobileOpen && (
-        <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div
-            className="fixed inset-0 bg-black/50 backdrop-blur-xs"
-            onClick={() => setMobileOpen(false)}
-            aria-hidden="true"
-          />
-          <aside className="relative z-10 h-full w-68 border-r border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-[#0d152a]">
-            {sidebarBody}
-          </aside>
-        </div>
-      )}
+      <div className="relative mx-auto flex min-h-svh max-w-[1440px]">
+        {/* Desktop Fixed Rail */}
+        <aside className="hidden w-[220px] shrink-0 lg:block">
+          {sidebarBody}
+        </aside>
 
-      {/* Main Content Area */}
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 px-4 py-3.5 backdrop-blur-md sm:px-6 lg:px-8 dark:border-slate-800/80 dark:bg-[#080e1f]/90">
-          <div className="flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
+        {/* Mobile Slide-Over Drawer */}
+        {mobileOpen && (
+          <div className="fixed inset-0 z-50 flex lg:hidden">
+            <div
+              className="fixed inset-0 bg-black/35 backdrop-blur-xs"
+              onClick={() => setMobileOpen(false)}
+              aria-hidden="true"
+            />
+            <aside className="relative z-10 h-full w-64 bg-[#f4f5f6] shadow-2xl dark:bg-[#0d152a]">
+              {sidebarBody}
+            </aside>
+          </div>
+        )}
+
+        {/* Main Workspace */}
+        <div className="flex min-w-0 flex-1 flex-col px-4 py-5 sm:px-6 lg:pr-8 lg:pl-4">
+          {/* Busylamp Topbar */}
+          <header className="flex items-center justify-between gap-4">
+            <div className="flex flex-1 items-center gap-3">
               <button
                 type="button"
                 onClick={() => setMobileOpen(true)}
                 aria-label="Open navigation menu"
-                className="rounded-lg border border-slate-200 p-2 text-slate-700 hover:bg-slate-100 lg:hidden dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/85 text-[#111111] shadow-xs backdrop-blur-md hover:bg-white lg:hidden dark:bg-[#0d152a] dark:text-slate-100"
               >
-                <Menu className="h-5 w-5" aria-hidden="true" />
+                <Menu className="h-4.5 w-4.5" aria-hidden="true" />
               </button>
-              <div>
-                <h1 className="font-['Plus_Jakarta_Sans',sans-serif] text-lg font-bold tracking-tight sm:text-xl">
-                  {title}
-                </h1>
-                {subtitle && (
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
-                    {subtitle}
-                  </p>
-                )}
-              </div>
+
+              <label className="relative flex w-full max-w-sm items-center">
+                <span className="sr-only">Search anything</span>
+                <Search
+                  className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#6b7280]"
+                  aria-hidden="true"
+                />
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => onSearchChange?.(e.target.value)}
+                  placeholder="Search anything..."
+                  className="h-10 w-full rounded-full border border-white/90 bg-white/85 pr-12 pl-10 text-sm text-[#111111] shadow-[0_6px_20px_-10px_rgba(17,19,21,0.12)] backdrop-blur-md placeholder:text-[#6b7280] focus:border-[#111111]/25 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-100"
+                />
+                <kbd className="pointer-events-none absolute right-3 hidden rounded-md bg-black/[0.05] px-1.5 py-0.5 font-sans text-[10px] font-medium text-[#6b7280] sm:inline-block dark:bg-slate-800 dark:text-slate-400">
+                  ⌘K
+                </kbd>
+              </label>
             </div>
 
             <div className="flex items-center gap-3">
               {actions}
               <div className="hidden text-right sm:block">
-                <p className="text-xs font-semibold">
-                  {profile?.full_name ?? 'Student'}
+                <p className="text-[13px] font-semibold">
+                  {profile?.full_name ?? 'NEET Aspirant'}
                 </p>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                  NEET {profile?.neet_attempt_year ?? 2027}
+                <p className="text-[11px] text-[#6b7280] dark:text-slate-400">
+                  NEET {profile?.neet_attempt_year ?? 2027} · NEETORA
                 </p>
               </div>
               <div
                 aria-hidden="true"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-violet-600 to-teal-500 text-xs font-bold text-white"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#e8908c] text-xs font-bold text-[#111111] shadow-xs"
               >
                 {initials}
               </div>
             </div>
-          </div>
-        </header>
+          </header>
 
-        <main className="mx-auto w-full max-w-6xl flex-1 p-4 sm:p-6 lg:p-8">
-          {children}
-        </main>
+          {!hideDefaultHeader && title && (
+            <div className="mt-6">
+              <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+                {title}
+              </h1>
+              {subtitle && (
+                <p className="mt-1 text-xs text-[#6b7280] dark:text-slate-400">
+                  {subtitle}
+                </p>
+              )}
+            </div>
+          )}
+
+          <main className="mt-6 flex-1">{children}</main>
+        </div>
       </div>
     </div>
   )

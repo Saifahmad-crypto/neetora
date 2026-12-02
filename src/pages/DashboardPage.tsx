@@ -1,21 +1,16 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
-  Archive,
+  AlertTriangle,
   ArrowUpRight,
-  BarChart3,
-  BookMarked,
-  BookOpen,
-  Bot,
-  CalendarDays,
-  CheckCircle2,
-  Clock,
+  Info,
   Loader2,
-  RotateCcw,
-  Sparkles,
+  Plus,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { StatusStrip } from '../components/dashboard/StatusStrip'
 import { AppShell } from '../components/layout/AppShell'
 import { useAuth } from '../context/AuthContext'
+import { TIME_RANGES, type TimeRangeKey } from '../data/dashboardContent'
 import { fetchPublishedExams } from '../services/examService'
 import {
   fetchBacklogItems,
@@ -36,61 +31,13 @@ import type {
 
 const SUBJECTS: NeetSubject[] = ['Physics', 'Chemistry', 'Biology']
 
-const QUICK_MODULES = [
-  {
-    title: 'Study Planner',
-    desc: 'Daily tasks & study blocks',
-    to: '/study-planner',
-    icon: CalendarDays,
-    accent: 'from-violet-600/20 to-violet-500/5 border-violet-500/25',
-  },
-  {
-    title: 'Test & Analytics',
-    desc: 'Proctored exams & accuracy',
-    to: '/test-analytics',
-    icon: BarChart3,
-    accent: 'from-teal-500/20 to-teal-500/5 border-teal-500/25',
-  },
-  {
-    title: 'Revision Centre',
-    desc: 'Spaced-repetition recall',
-    to: '/revision-centre',
-    icon: RotateCcw,
-    accent: 'from-violet-600/20 to-teal-500/5 border-violet-500/25',
-  },
-  {
-    title: 'NCERT Practice',
-    desc: 'Chapter MCQs (+4 / -1)',
-    to: '/ncert-practice',
-    icon: BookOpen,
-    accent: 'from-teal-500/20 to-violet-500/5 border-teal-500/25',
-  },
-  {
-    title: 'AI NEET Tutor',
-    desc: 'Gemini NCERT doubt solver',
-    to: '/ai-tutor',
-    icon: Bot,
-    accent: 'from-violet-600/25 to-teal-500/15 border-violet-500/30',
-  },
-  {
-    title: 'Notes & Formulas',
-    desc: 'Personal formula bank',
-    to: '/notes-bank',
-    icon: BookMarked,
-    accent: 'from-slate-500/15 to-slate-500/5 border-slate-500/25',
-  },
-  {
-    title: 'Backlog Manager',
-    desc: 'Clear pending chapters',
-    to: '/backlog',
-    icon: Archive,
-    accent: 'from-amber-500/15 to-amber-500/5 border-amber-500/25',
-  },
-] as const
-
 export function DashboardPage() {
   const { user, profile } = useAuth()
   const [loading, setLoading] = useState(true)
+  const [timeRange, setTimeRange] = useState<TimeRangeKey>('7d')
+  const [subjectFilter, setSubjectFilter] = useState<'All' | NeetSubject>('All')
+  const [searchQuery, setSearchQuery] = useState('')
+
   const [tasks, setTasks] = useState<StudyTask[]>([])
   const [sessions, setSessions] = useState<StudySession[]>([])
   const [practices, setPractices] = useState<PracticeAttempt[]>([])
@@ -130,6 +77,8 @@ export function DashboardPage() {
   }, [user])
 
   const todayStr = new Date().toISOString().slice(0, 10)
+  const dailyGoalHours = profile?.daily_study_hours ?? 6
+
   const todayMinutes = useMemo(
     () =>
       sessions
@@ -137,26 +86,33 @@ export function DashboardPage() {
         .reduce((sum, s) => sum + s.duration_minutes, 0),
     [sessions, todayStr],
   )
-  const dailyGoalHours = profile?.daily_study_hours ?? 6
-  const todayHours = todayMinutes / 60
-  const goalPct = Math.min(100, Math.round((todayHours / dailyGoalHours) * 100))
+  const totalQuestionsSolved = useMemo(
+    () => practices.reduce((sum, p) => sum + p.correct_count + p.wrong_count, 0),
+    [practices],
+  )
+  const totalCorrect = useMemo(
+    () => practices.reduce((sum, p) => sum + p.correct_count, 0),
+    [practices],
+  )
+  const overallAccuracy =
+    totalQuestionsSolved > 0
+      ? `${Math.round((totalCorrect / totalQuestionsSolved) * 100)}%`
+      : '0%'
 
   const pendingTasks = useMemo(
     () => tasks.filter((t) => t.status !== 'completed'),
     [tasks],
   )
-
   const dueRevisions = useMemo(
     () => revisions.filter((r) => r.next_review_date <= todayStr),
     [revisions, todayStr],
   )
-
   const openBacklog = useMemo(
     () => backlog.filter((b) => b.status === 'open'),
     [backlog],
   )
 
-  const subjectStats = useMemo(() => {
+  const subjectRows = useMemo(() => {
     return SUBJECTS.map((subject) => {
       const subPractices = practices.filter((p) => p.subject === subject)
       const attempted = subPractices.reduce(
@@ -169,314 +125,445 @@ export function DashboardPage() {
       const minutes = sessions
         .filter((s) => s.subject === subject)
         .reduce((sum, s) => sum + s.duration_minutes, 0)
-      return { subject, attempts: subPractices.length, accuracy, minutes }
+      const pendingCount = pendingTasks.filter(
+        (t) => t.subject === subject,
+      ).length
+      return {
+        subject,
+        attempts: subPractices.length,
+        attempted,
+        accuracy,
+        hours: Math.round((minutes / 60) * 10) / 10,
+        pendingCount,
+      }
+    }).filter((row) => {
+      const matchTab = subjectFilter === 'All' || row.subject === subjectFilter
+      const matchSearch =
+        !searchQuery.trim() ||
+        row.subject.toLowerCase().includes(searchQuery.trim().toLowerCase())
+      return matchTab && matchSearch
     })
-  }, [practices, sessions])
+  }, [practices, sessions, pendingTasks, subjectFilter, searchQuery])
 
-  // Smart Recommendations derived from real data
-  const recommendations = useMemo(() => {
-    const recs: { title: string; detail: string; to: string; cta: string }[] = []
+  const kpiCards = [
+    {
+      id: 'daily-goal',
+      title: 'Today study goal',
+      value: `${(todayMinutes / 60).toFixed(1)}h`,
+      badge: `/${dailyGoalHours}h`,
+      caption: 'Logged in Study Planner',
+      to: '/study-planner',
+      gradient: 'linear-gradient(135deg, #c2b842 0%, #e5d278 100%)',
+    },
+    {
+      id: 'accuracy',
+      title: 'Overall accuracy',
+      value: overallAccuracy,
+      badge: `${practices.length} sets`,
+      caption: 'From NCERT Practice Arena',
+      to: '/test-analytics',
+      gradient: 'linear-gradient(135deg, #9aaae0 0%, #d8a2cc 100%)',
+    },
+    {
+      id: 'questions',
+      title: 'Questions solved',
+      value: String(totalQuestionsSolved),
+      badge: 'NCERT',
+      caption: 'Physics, Chemistry & Biology',
+      to: '/ncert-practice',
+      gradient: 'linear-gradient(135deg, #e48068 0%, #c89aa6 100%)',
+    },
+    {
+      id: 'revisions',
+      title: 'Revisions due',
+      value: String(dueRevisions.length),
+      badge: `${revisions.length} total`,
+      caption: 'Spaced-repetition queue',
+      to: '/revision-centre',
+      gradient: 'linear-gradient(135deg, #ebb37a 0%, #f5dab5 100%)',
+    },
+    {
+      id: 'backlog',
+      title: 'Open backlog',
+      value: String(openBacklog.length),
+      badge: openBacklog.length === 0 ? 'Clear' : 'Pending',
+      caption: 'Chapters queued to clear',
+      to: '/backlog',
+      gradient: 'linear-gradient(135deg, #f291b6 0%, #f9cddf 100%)',
+    },
+    {
+      id: 'ai-tutor',
+      title: 'AI NEET Tutor',
+      value: '24/7',
+      badge: 'Gemini',
+      caption: 'Instant NCERT doubt clarity',
+      to: '/ai-tutor',
+      gradient: 'linear-gradient(135deg, #83cbbd 0%, #c8ebe1 100%)',
+    },
+  ]
+
+  const attentionFeed = useMemo(() => {
+    const items: Array<{
+      id: string
+      priority: 'high' | 'info'
+      title: string
+      description: string
+      cta: string
+      to: string
+    }> = []
+
     if (dueRevisions.length > 0) {
-      recs.push({
-        title: `${dueRevisions.length} revision topic${dueRevisions.length > 1 ? 's' : ''} due today`,
-        detail: `Start with ${dueRevisions[0].topic} (${dueRevisions[0].subject}) to keep recall fresh.`,
+      items.push({
+        id: 'rev-due',
+        priority: 'high',
+        title: `${dueRevisions.length} revision topic due`,
+        description: `Review "${dueRevisions[0].topic}" (${dueRevisions[0].subject}) today to keep recall strong.`,
+        cta: 'Open Revision',
         to: '/revision-centre',
-        cta: 'Open Revision Centre',
       })
     }
     if (openBacklog.length > 0) {
-      recs.push({
-        title: `${openBacklog.length} open backlog chapter${openBacklog.length > 1 ? 's' : ''}`,
-        detail: `Schedule "${openBacklog[0].chapter}" into your Study Planner.`,
+      items.push({
+        id: 'backlog-open',
+        priority: 'high',
+        title: `${openBacklog.length} backlog chapter pending`,
+        description: `Schedule "${openBacklog[0].chapter}" into your daily planner.`,
+        cta: 'Clear Backlog',
         to: '/backlog',
-        cta: 'Manage Backlog',
       })
     }
-    const weakest = subjectStats
-      .filter((s) => s.accuracy !== null)
-      .sort((a, b) => (a.accuracy ?? 100) - (b.accuracy ?? 100))[0]
-    if (weakest && (weakest.accuracy ?? 100) < 75) {
-      recs.push({
-        title: `Boost ${weakest.subject} accuracy (${weakest.accuracy}%)`,
-        detail: `Practice NCERT Core MCQs or ask AI Tutor for step-by-step clarity.`,
-        to: '/ncert-practice',
-        cta: 'Practice Now',
+    if (pendingTasks.length > 0) {
+      items.push({
+        id: 'task-pending',
+        priority: 'info',
+        title: `${pendingTasks.length} study task pending`,
+        description: `Next up: "${pendingTasks[0].title}" (${pendingTasks[0].subject}).`,
+        cta: 'View Planner',
+        to: '/study-planner',
       })
     }
-    if (recs.length === 0) {
-      recs.push({
-        title: 'Start your daily NEET routine',
-        detail:
-          'Log a study session in Study Planner or solve an NCERT Practice set to unlock tailored recommendations.',
-        to: '/ncert-practice',
-        cta: 'Start NCERT Practice',
+    if (exams.length > 0) {
+      items.push({
+        id: 'exam-live',
+        priority: 'info',
+        title: `Custom Exam: ${exams[0].title}`,
+        description: `${exams[0].duration_minutes} min proctored test (${exams[0].total_marks} marks) is ready.`,
+        cta: 'Start Exam',
+        to: `/exam/${exams[0].id}`,
       })
     }
-    return recs
-  }, [dueRevisions, openBacklog, subjectStats])
+    if (items.length === 0) {
+      items.push(
+        {
+          id: 'start-ncert',
+          priority: 'high',
+          title: 'Start NCERT Practice',
+          description:
+            'Solve a quick Physics, Chemistry, or Biology MCQ set to populate your accuracy analytics.',
+          cta: 'Start Practice',
+          to: '/ncert-practice',
+        },
+        {
+          id: 'ask-ai',
+          priority: 'info',
+          title: 'Try AI NEET Tutor',
+          description:
+            'Ask any NCERT concept doubt and get step-by-step explanations powered by Gemini.',
+          cta: 'Open AI Tutor',
+          to: '/ai-tutor',
+        },
+      )
+    }
+    return items
+  }, [dueRevisions, openBacklog, pendingTasks, exams])
 
   const firstName = profile?.full_name?.trim().split(/\s+/)[0] || 'Student'
+  const activeRangeLabel =
+    TIME_RANGES.find((r) => r.key === timeRange)?.label.toUpperCase() ??
+    'LAST 7 DAYS'
 
   return (
     <AppShell
-      title={`Welcome, ${firstName}`}
-      subtitle={`Target NEET ${profile?.neet_attempt_year ?? 2027} · ${profile?.preferred_language ?? 'English'} · ${profile?.preparation_mode ?? 'self-study'}`}
+      hideDefaultHeader
+      searchQuery={searchQuery}
+      onSearchChange={setSearchQuery}
     >
+      {/* Busylamp Hero Header Row */}
+      <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6b7280] dark:text-slate-400">
+            NEETORA · TARGET NEET {profile?.neet_attempt_year ?? 2027} ·{' '}
+            {profile?.preferred_language ?? 'English'}
+          </p>
+          <h1 className="mt-1 text-3xl tracking-tight sm:text-[34px]">
+            <span className="font-bold">Welcome,</span>{' '}
+            <span className="font-light text-[#4b5563] dark:text-slate-300">
+              {firstName}
+            </span>
+          </h1>
+          <p className="mt-1 text-xs text-[#6b7280] dark:text-slate-400">
+            {dailyGoalHours}h daily goal ·{' '}
+            <span className="capitalize">
+              {profile?.preparation_mode ?? 'self-study'}
+            </span>{' '}
+            mode
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div
+            role="group"
+            aria-label="Select time range"
+            className="inline-flex flex-wrap rounded-full border border-white/90 bg-white/80 p-1 shadow-xs backdrop-blur-md dark:border-slate-700 dark:bg-[#0d152a]"
+          >
+            {TIME_RANGES.map((range) => {
+              const isActive = timeRange === range.key
+              return (
+                <button
+                  key={range.key}
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => setTimeRange(range.key)}
+                  className={`cursor-pointer rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
+                    isActive
+                      ? 'bg-[#111111] text-white dark:bg-violet-600'
+                      : 'text-[#52525b] hover:text-[#111111] dark:text-slate-300'
+                  }`}
+                >
+                  {range.label}
+                </button>
+              )
+            })}
+          </div>
+
+          <Link
+            to="/ncert-practice"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#27272a] dark:bg-teal-600 dark:hover:bg-teal-500"
+          >
+            <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Start practice</span>
+          </Link>
+        </div>
+      </div>
+
+      {/* Frosted Horizontal Status Strip */}
+      <div className="mt-5">
+        <StatusStrip profile={profile} />
+      </div>
+
       {loading ? (
-        <div className="flex items-center justify-center py-20 text-sm text-slate-500">
-          <Loader2 className="mr-2 h-5 w-5 animate-spin text-teal-500" aria-hidden="true" />
-          Loading your NEETORA workspace...
+        <div className="flex items-center justify-center py-20 text-sm text-[#6b7280]">
+          <Loader2 className="mr-2 h-5 w-5 animate-spin" aria-hidden="true" />
+          Loading workspace...
         </div>
       ) : (
-        <div className="space-y-6">
-          {/* Today's Study Progress & Daily Goal Tracker */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-[#0d152a]">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h2 className="text-base font-semibold">
-                  Today&apos;s Study Progress &amp; Daily Goal
+        <div className="mt-6 grid grid-cols-1 gap-5 xl:grid-cols-12">
+          {/* Center 8 Columns */}
+          <div className="space-y-6 xl:col-span-8">
+            {/* 3x2 Matte Pastel-Gradient KPI Grid */}
+            <section aria-labelledby="kpi-section-title">
+              <div className="mb-3.5 flex flex-wrap items-baseline justify-between gap-2">
+                <h2
+                  id="kpi-section-title"
+                  className="text-xl tracking-tight"
+                >
+                  <span className="font-bold">Every</span>{' '}
+                  <span className="font-light text-[#4b5563] dark:text-slate-300">
+                    study metric
+                  </span>
                 </h2>
-                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                  Target: {dailyGoalHours} hrs / day
+                <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#6b7280] dark:text-slate-400">
+                  PHYSICS, CHEMISTRY &amp; BIOLOGY · {activeRangeLabel}
                 </p>
               </div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-700 dark:text-teal-300">
-                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>
-                  {todayHours.toFixed(1)} / {dailyGoalHours} hrs ({goalPct}%)
+
+              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-3">
+                {kpiCards.map((card) => (
+                  <article
+                    key={card.id}
+                    style={{ background: card.gradient }}
+                    className="relative flex min-h-[158px] flex-col justify-between overflow-hidden rounded-[20px] p-4.5 text-[#111111] shadow-[0_12px_28px_-16px_rgba(17,19,21,0.18)]"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <h3 className="text-[13px] font-medium text-[#18181b]">
+                        {card.title}
+                      </h3>
+                      <Link
+                        to={card.to}
+                        aria-label={`Open ${card.title}`}
+                        className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/65 text-[#111111] transition-colors hover:bg-white"
+                      >
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </Link>
+                    </div>
+
+                    <div className="mt-4">
+                      <div className="flex items-center gap-2">
+                        <span className="font-kpi-display text-[30px] leading-none font-bold text-[#111111]">
+                          {card.value}
+                        </span>
+                        <span className="rounded-full bg-[#16dc4e] px-2 py-0.5 text-[10px] font-bold text-[#052e16]">
+                          {card.badge}
+                        </span>
+                      </div>
+                      <p className="mt-2 truncate text-[11px] text-[#18181b]/75">
+                        {card.caption}
+                      </p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            {/* Wide White Subject Modules Table */}
+            <section className="rounded-[20px] bg-white p-5 shadow-[0_14px_34px_-18px_rgba(17,19,21,0.12)] sm:p-6 dark:bg-[#0d152a]">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h2 className="text-xl tracking-tight">
+                    <span className="font-bold">Subject</span>{' '}
+                    <span className="font-light text-[#4b5563] dark:text-slate-300">
+                      modules now
+                    </span>
+                  </h2>
+                  <p className="mt-0.5 text-xs text-[#6b7280] dark:text-slate-400">
+                    Live progress from your practice sets &amp; study sessions
+                  </p>
+                </div>
+
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#d9f53b] px-3 py-1 text-xs font-semibold text-[#111111]">
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 rounded-full bg-[#111111]"
+                  />
+                  <span>Active</span>
                 </span>
+              </div>
+
+              <div className="mt-4 flex flex-wrap gap-2">
+                {(['All', ...SUBJECTS] as const).map((tab) => (
+                  <button
+                    key={tab}
+                    type="button"
+                    onClick={() => setSubjectFilter(tab)}
+                    className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                      subjectFilter === tab
+                        ? 'bg-[#111111] text-white dark:bg-violet-600'
+                        : 'bg-[#f4f5f6] text-[#52525b] hover:bg-[#e5e7eb] dark:bg-slate-800 dark:text-slate-300'
+                    }`}
+                  >
+                    {tab === 'All' ? 'All subjects' : tab}
+                  </button>
+                ))}
+              </div>
+
+              <div className="mt-5 overflow-x-auto">
+                <table className="w-full min-w-[500px] border-collapse text-left">
+                  <thead>
+                    <tr className="border-b border-[#f1f5f9] text-[10px] font-semibold uppercase tracking-[0.08em] text-[#6b7280] dark:border-slate-800">
+                      <th className="pb-2.5 pr-4">Subject</th>
+                      <th className="pb-2.5 pr-4">Accuracy</th>
+                      <th className="pb-2.5 pr-4">Hours Logged</th>
+                      <th className="pb-2.5 pr-4">Pending Tasks</th>
+                      <th className="pb-2.5 text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#f1f5f9] text-sm dark:divide-slate-800">
+                    {subjectRows.map((row) => (
+                      <tr key={row.subject}>
+                        <td className="py-3.5 pr-4 font-semibold">
+                          {row.subject}
+                        </td>
+                        <td className="py-3.5 pr-4">
+                          <span className="rounded-full bg-[#f4f5f6] px-2.5 py-0.5 text-xs font-semibold dark:bg-slate-800">
+                            {row.accuracy !== null ? `${row.accuracy}%` : '—'}
+                          </span>
+                        </td>
+                        <td className="py-3.5 pr-4 text-xs text-[#52525b] dark:text-slate-400">
+                          {row.hours} hrs
+                        </td>
+                        <td className="py-3.5 pr-4 text-xs text-[#52525b] dark:text-slate-400">
+                          {row.pendingCount}
+                        </td>
+                        <td className="py-3.5 text-right">
+                          <Link
+                            to="/ncert-practice"
+                            className="inline-flex items-center gap-1 rounded-full bg-[#111111] px-3 py-1 text-xs font-medium text-white hover:bg-[#27272a] dark:bg-violet-600"
+                          >
+                            <span>Practice</span>
+                            <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                          </Link>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+
+          {/* Right 4-Column Rail: Needs Attention */}
+          <aside className="flex h-full flex-col rounded-[20px] bg-white p-5 shadow-[0_14px_34px_-18px_rgba(17,19,21,0.12)] sm:p-6 xl:col-span-4 dark:bg-[#0d152a]">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h2 className="text-xl tracking-tight">
+                  <span className="font-bold">Needs</span>{' '}
+                  <span className="font-light text-[#4b5563] dark:text-slate-300">
+                    attention
+                  </span>
+                </h2>
+                <p className="mt-0.5 text-xs text-[#6b7280] dark:text-slate-400">
+                  Smart recommendations &amp; upcoming actions
+                </p>
+              </div>
+              <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-[#111111] px-1.5 text-xs font-semibold text-white dark:bg-violet-600">
+                {attentionFeed.length}
               </span>
             </div>
 
-            <div
-              role="progressbar"
-              aria-valuenow={goalPct}
-              aria-valuemin={0}
-              aria-valuemax={100}
-              className="mt-4 h-2.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"
-            >
-              <div
-                style={{ width: `${goalPct}%` }}
-                className="h-full rounded-full bg-gradient-to-r from-violet-600 to-teal-400 transition-all duration-300"
-              />
-            </div>
-
-            {todayMinutes === 0 && (
-              <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
-                No study sessions logged yet today. Use{' '}
-                <Link
-                  to="/study-planner"
-                  className="font-medium text-teal-600 hover:underline dark:text-teal-400"
-                >
-                  Study Planner
-                </Link>{' '}
-                or{' '}
-                <Link
-                  to="/ncert-practice"
-                  className="font-medium text-violet-600 hover:underline dark:text-violet-400"
-                >
-                  NCERT Practice
-                </Link>{' '}
-                to log your first block.
-              </p>
-            )}
-          </section>
-
-          {/* Subject-Wise Progress Cards */}
-          <section>
-            <h2 className="mb-3 text-base font-semibold">
-              Subject-wise Progress
-            </h2>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              {subjectStats.map((stat) => (
-                <article
-                  key={stat.subject}
-                  className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]"
-                >
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-sm font-semibold">{stat.subject}</h3>
-                    <span className="text-xs text-slate-500 dark:text-slate-400">
-                      {Math.round((stat.minutes / 60) * 10) / 10}h logged
-                    </span>
-                  </div>
-                  <p className="mt-3 text-2xl font-bold text-teal-600 dark:text-teal-400">
-                    {stat.accuracy !== null ? `${stat.accuracy}%` : '—'}
-                  </p>
-                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                    {stat.attempts > 0
-                      ? `${stat.attempts} practice set${stat.attempts > 1 ? 's' : ''} completed`
-                      : 'No practice sets completed yet'}
-                  </p>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          {/* Quick Access Modules */}
-          <section>
-            <h2 className="mb-3 text-base font-semibold">Quick Access</h2>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {QUICK_MODULES.map((mod) => {
-                const Icon = mod.icon
+            <ul className="mt-5 divide-y divide-[#f1f5f9] dark:divide-slate-800">
+              {attentionFeed.map((item) => {
+                const isHigh = item.priority === 'high'
                 return (
-                  <Link
-                    key={mod.to}
-                    to={mod.to}
-                    className={`group flex items-center justify-between rounded-2xl border bg-gradient-to-br p-4 transition-transform hover:-translate-y-0.5 ${mod.accent}`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/80 text-slate-900 dark:bg-[#0d152a] dark:text-slate-100">
-                        <Icon className="h-4 w-4" aria-hidden="true" />
+                  <li key={item.id} className="py-4 first:pt-1 last:pb-1">
+                    <div className="flex items-start gap-3">
+                      <span
+                        aria-hidden="true"
+                        className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
+                          isHigh
+                            ? 'bg-[#fde2e1] text-[#dc2626]'
+                            : 'bg-[#f3f4f6] text-[#4b5563] dark:bg-slate-800 dark:text-slate-300'
+                        }`}
+                      >
+                        {isHigh ? (
+                          <AlertTriangle className="h-4 w-4" />
+                        ) : (
+                          <Info className="h-4 w-4" />
+                        )}
                       </span>
-                      <div>
-                        <p className="text-sm font-semibold">{mod.title}</p>
-                        <p className="text-xs text-slate-500 dark:text-slate-400">
-                          {mod.desc}
+                      <div className="min-w-0 flex-1">
+                        <h3 className="text-[13px] font-semibold">
+                          {item.title}
+                        </h3>
+                        <p className="mt-1 text-[11px] leading-relaxed text-[#6b7280] dark:text-slate-400">
+                          {item.description}
                         </p>
+                        <Link
+                          to={item.to}
+                          className={`mt-3 inline-flex rounded-full px-3.5 py-1.5 text-[11px] font-semibold transition-colors ${
+                            isHigh
+                              ? 'bg-[#111111] text-white hover:bg-[#27272a] dark:bg-violet-600'
+                              : 'border border-[#e5e7eb] bg-white text-[#111111] hover:bg-[#f9fafb] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100'
+                          }`}
+                        >
+                          {item.cta}
+                        </Link>
                       </div>
                     </div>
-                    <ArrowUpRight
-                      className="h-4 w-4 text-slate-400 group-hover:text-teal-500"
-                      aria-hidden="true"
-                    />
-                  </Link>
+                  </li>
                 )
               })}
-            </div>
-          </section>
-
-          {/* Bottom 2-Column: Smart Recommendations + Upcoming Exams / Tasks */}
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            {/* Smart Recommendations & Upcoming Exams */}
-            <div className="space-y-6 lg:col-span-7">
-              <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
-                <h2 className="flex items-center gap-2 text-base font-semibold">
-                  <Sparkles className="h-4 w-4 text-violet-500" aria-hidden="true" />
-                  <span>Smart Recommendations</span>
-                </h2>
-                <div className="mt-4 space-y-3">
-                  {recommendations.map((rec) => (
-                    <div
-                      key={rec.title}
-                      className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50 p-4 dark:border-slate-800 dark:bg-[#131d38]"
-                    >
-                      <div>
-                        <p className="text-sm font-semibold">{rec.title}</p>
-                        <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                          {rec.detail}
-                        </p>
-                      </div>
-                      <Link
-                        to={rec.to}
-                        className="rounded-lg bg-violet-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-violet-500"
-                      >
-                        {rec.cta}
-                      </Link>
-                    </div>
-                  ))}
-                </div>
-              </section>
-
-              <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
-                <h2 className="text-base font-semibold">
-                  Upcoming Custom Exams
-                </h2>
-                {exams.length === 0 ? (
-                  <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
-                    No exams published by the Admin yet. Practice with NCERT
-                    Practice in the meantime.
-                  </p>
-                ) : (
-                  <ul className="mt-3 divide-y divide-slate-100 dark:divide-slate-800">
-                    {exams.slice(0, 3).map((exam) => (
-                      <li
-                        key={exam.id}
-                        className="flex items-center justify-between gap-3 py-3"
-                      >
-                        <div>
-                          <p className="text-sm font-medium">{exam.title}</p>
-                          <p className="text-xs text-slate-500 dark:text-slate-400">
-                            {exam.duration_minutes} mins · {exam.total_marks}{' '}
-                            marks
-                          </p>
-                        </div>
-                        <Link
-                          to={`/exam/${exam.id}`}
-                          className="rounded-lg bg-teal-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-teal-500"
-                        >
-                          Start
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </section>
-            </div>
-
-            {/* Pending Tasks & Recent Activity */}
-            <div className="space-y-6 lg:col-span-5">
-              <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
-                <div className="flex items-center justify-between">
-                  <h2 className="text-base font-semibold">Pending Tasks</h2>
-                  <Link
-                    to="/study-planner"
-                    className="text-xs font-medium text-teal-600 hover:underline dark:text-teal-400"
-                  >
-                    View all
-                  </Link>
-                </div>
-
-                {pendingTasks.length === 0 ? (
-                  <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
-                    No pending tasks. Add study blocks in Study Planner.
-                  </p>
-                ) : (
-                  <ul className="mt-3 space-y-2.5">
-                    {pendingTasks.slice(0, 4).map((t) => (
-                      <li
-                        key={t.id}
-                        className="flex items-start gap-2.5 rounded-xl bg-slate-50 p-3 dark:bg-[#131d38]"
-                      >
-                        <CheckCircle2
-                          className="mt-0.5 h-4 w-4 shrink-0 text-slate-400"
-                          aria-hidden="true"
-                        />
-                        <div>
-                          <p className="text-xs font-semibold">{t.title}</p>
-                          <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                            {t.subject} · {t.scheduled_date}
-                          </p>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </section>
-
-              <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
-                <h2 className="text-base font-semibold">Recent Activity</h2>
-                {sessions.length === 0 ? (
-                  <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
-                    Your recent study sessions and practice sets will appear
-                    here.
-                  </p>
-                ) : (
-                  <ul className="mt-3 divide-y divide-slate-100 dark:divide-slate-800">
-                    {sessions.slice(0, 4).map((s) => (
-                      <li key={s.id} className="py-2.5 text-xs">
-                        <p className="font-medium">
-                          {s.subject}: {s.topic}
-                        </p>
-                        <p className="text-slate-500 dark:text-slate-400">
-                          {s.duration_minutes} mins · {s.session_date}
-                        </p>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </section>
-            </div>
-          </div>
+            </ul>
+          </aside>
         </div>
       )}
     </AppShell>

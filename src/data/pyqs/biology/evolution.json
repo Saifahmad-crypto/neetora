@@ -1,0 +1,157 @@
+[
+  {
+    "id": "bio-evo-1",
+    "year": 2023,
+    "chapter": "Evolution",
+    "class": "12",
+    "question": "Flippers of Penguins and Dolphins are an example of:",
+    "options": [
+      "Homologous structures and divergent evolution",
+      "Analogous structures and convergent evolution",
+      "Vestigial organs",
+      "Adaptive radiation"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Flippers of Penguins and Dolphins are anatomically different structures evolving for the same function (swimming), hence they are analogous structures resulting from convergent evolution.",
+    "ncertRef": "Class 12 Biology · Ch 6 (Evidences for Evolution)"
+  },
+  {
+    "id": "bio-evo-2",
+    "year": 2022,
+    "chapter": "Evolution",
+    "class": "12",
+    "question": "According to Hardy-Weinberg principle, if the frequency of a dominant allele (p) is 0.6 and recessive allele (q) is 0.4, what is the frequency of heterozygous individuals (Aa) in the population?",
+    "options": ["0.16", "0.36", "0.48", "0.24"],
+    "correctIndex": 2,
+    "ncertExplanation": "According to p^2 + 2pq + q^2 = 1, the frequency of heterozygous individuals (Aa) is 2pq = 2 × 0.6 × 0.4 = 0.48.",
+    "ncertRef": "Class 12 Biology · Ch 6 (Hardy-Weinberg Principle)"
+  },
+  {
+    "id": "bio-evo-3",
+    "year": 2021,
+    "chapter": "Evolution",
+    "class": "12",
+    "question": "The process of evolution of different species in a given geographical area starting from a point and literally radiating to other areas of geography (e.g., Darwin's finches and Australian marsupials) is called:",
+    "options": [
+      "Convergent evolution",
+      "Adaptive radiation",
+      "Saltation",
+      "Genetic drift"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "This process of evolution of different species in a given geographical area starting from a point and literally radiating to other areas of geography (habitats) is called adaptive radiation.",
+    "ncertRef": "Class 12 Biology · Ch 6 (What is Adaptive Radiation?)"
+  },
+  {
+    "id": "bio-evo-4",
+    "year": 2020,
+    "chapter": "Evolution",
+    "class": "12",
+    "question": "Thorn of Bougainvillea and tendril of Cucurbita represent:",
+    "options": [
+      "Analogous organs showing convergent evolution",
+      "Homologous organs showing divergent evolution",
+      "Vestigial organs",
+      "Connecting links"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The thorn of Bougainvillea and tendrils of Cucurbita both arise from axillary buds (same origin/anatomy) but perform different functions, representing homology (divergent evolution).",
+    "ncertRef": "Class 12 Biology · Ch 6 (Evidences for Evolution)"
+  },
+  {
+    "id": "bio-evo-5",
+    "year": 2024,
+    "chapter": "Evolution",
+    "class": "12",
+    "question": "Who demonstrated by careful experimentation using pre-sterilised swan-necked flasks that life comes only from pre-existing life, disproving spontaneous generation?",
+    "options": [
+      "Oparin and Haldane",
+      "Louis Pasteur",
+      "S.L. Miller",
+      "Hugo de Vries"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Louis Pasteur by careful experimentation demonstrated that life comes only from pre-existing life, dismissing spontaneous generation theory once and for all.",
+    "ncertRef": "Class 12 Biology · Ch 6 (Origin of Life)"
+  },
+  {
+    "id": "bio-evo-6",
+    "year": 2019,
+    "chapter": "Evolution",
+    "class": "12",
+    "question": "In S.L. Miller's electric discharge experiment (1953), which gases were used in a closed flask at 800°C to observe formation of amino acids?",
+    "options": [
+      "CH4, H2, NH3 and water vapour",
+      "CH4, O2, N2 and water vapour",
+      "CO2, H2, N2 and NH3",
+      "CH4, CO2, O2 and H2"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "S.L. Miller created electric discharge in a closed flask containing CH4, H2, NH3 and water vapour at 800°C and observed formation of amino acids.",
+    "ncertRef": "Class 12 Biology · Ch 6 (Origin of Life)"
+  },
+  {
+    "id": "bio-evo-7",
+    "year": 2021,
+    "chapter": "Evolution",
+    "class": "12",
+    "question": "Which of the following factors does NOT disturb Hardy-Weinberg equilibrium?",
+    "options": [
+      "Gene migration / gene flow",
+      "Genetic drift",
+      "Random mating in a large population",
+      "Natural selection"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Five factors are known to affect Hardy-Weinberg equilibrium: gene migration or gene flow, genetic drift, mutation, genetic recombination and natural selection. Random mating in a large population maintains equilibrium.",
+    "ncertRef": "Class 12 Biology · Ch 6 (Hardy-Weinberg Principle)"
+  },
+  {
+    "id": "bio-evo-8",
+    "year": 2023,
+    "chapter": "Evolution",
+    "class": "12",
+    "question": "Hugo de Vries proposed the idea of 'saltation', which means:",
+    "options": [
+      "Small directional variations",
+      "Single step large mutation causing speciation",
+      "Gradual accumulation of adaptive traits",
+      "Inheritance of acquired characters"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Hugo de Vries believed it is mutation which causes evolution and not the minor variations (heritable) that Darwin talked about; he called single step large mutation causing speciation as saltation.",
+    "ncertRef": "Class 12 Biology · Ch 6 (Mechanism of Evolution)"
+  },
+  {
+    "id": "bio-evo-9",
+    "year": 2022,
+    "chapter": "Evolution",
+    "class": "12",
+    "question": "Which hominid ancestor had a brain capacity between 650–800 cc and probably did not eat meat?",
+    "options": [
+      "Homo erectus",
+      "Homo habilis",
+      "Neanderthal man",
+      "Dryopithecus"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Homo habilis was the first human-like being (hominid); its brain capacities were between 650–800 cc and it probably did not eat meat.",
+    "ncertRef": "Class 12 Biology · Ch 6 (Origin and Evolution of Man)"
+  },
+  {
+    "id": "bio-evo-10",
+    "year": 2024,
+    "chapter": "Evolution",
+    "class": "12",
+    "question": "Natural selection in which more individuals acquire value other than the mean character value (peak shifts in one direction) is called:",
+    "options": [
+      "Stabilising selection",
+      "Directional selection",
+      "Disruptive selection",
+      "Balancing selection"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Natural selection can lead to stabilisation (more individuals acquire mean character value), directional change (more individuals acquire value other than the mean character value), or disruption.",
+    "ncertRef": "Class 12 Biology · Ch 6 (A Brief Account of Evolution)"
+  }
+]

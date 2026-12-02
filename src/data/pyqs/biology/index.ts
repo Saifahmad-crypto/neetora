@@ -8,7 +8,9 @@ import breathingGases from './breathing-and-exchange-of-gases.json'
 import cellCycle from './cell-cycle-and-cell-division.json'
 import cellUnitOfLife from './cell-the-unit-of-life.json'
 import chemicalCoordination from './chemical-coordination-and-integration.json'
+import evolution from './evolution.json'
 import excretoryProducts from './excretory-products-and-their-elimination.json'
+import humanHealthDisease from './human-health-and-disease.json'
 import humanRepro from './human-reproduction.json'
 import locomotionMovement from './locomotion-and-movement.json'
 import molecularInheritance from './molecular-basis-of-inheritance.json'
@@ -18,7 +20,9 @@ import photosynthesis from './photosynthesis-in-higher-plants.json'
 import plantGrowth from './plant-growth-and-development.json'
 import plantKingdom from './plant-kingdom.json'
 import principlesInheritance from './principles-of-inheritance-and-variation.json'
+import reproductiveHealth from './reproductive-health.json'
 import respirationPlants from './respiration-in-plants.json'
+import sexualReproPlants from './sexual-reproduction-in-flowering-plants.json'
 import structuralOrganisation from './structural-organisation-in-animals.json'
 import theLivingWorld from './the-living-world.json'
 
@@ -157,10 +161,22 @@ export const BIOLOGY_CHAPTER_CATALOG: BiologyChapterEntry[] = [
     items: chemicalCoordination as BiologyPyqJson[],
   },
   {
+    slug: 'sexual-reproduction-in-flowering-plants',
+    chapter: 'Sexual Reproduction in Flowering Plants',
+    class: '12',
+    items: sexualReproPlants as BiologyPyqJson[],
+  },
+  {
     slug: 'human-reproduction',
     chapter: 'Human Reproduction',
     class: '12',
     items: humanRepro as BiologyPyqJson[],
+  },
+  {
+    slug: 'reproductive-health',
+    chapter: 'Reproductive Health',
+    class: '12',
+    items: reproductiveHealth as BiologyPyqJson[],
   },
   {
     slug: 'principles-of-inheritance-and-variation',
@@ -173,6 +189,18 @@ export const BIOLOGY_CHAPTER_CATALOG: BiologyChapterEntry[] = [
     chapter: 'Molecular Basis of Inheritance',
     class: '12',
     items: molecularInheritance as BiologyPyqJson[],
+  },
+  {
+    slug: 'evolution',
+    chapter: 'Evolution',
+    class: '12',
+    items: evolution as BiologyPyqJson[],
+  },
+  {
+    slug: 'human-health-and-disease',
+    chapter: 'Human Health and Disease',
+    class: '12',
+    items: humanHealthDisease as BiologyPyqJson[],
   },
   {
     slug: 'biotechnology-principles-and-processes',

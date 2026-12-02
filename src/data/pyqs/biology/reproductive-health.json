@@ -1,0 +1,137 @@
+[
+  {
+    "id": "bio-rh-1",
+    "year": 2023,
+    "chapter": "Reproductive Health",
+    "class": "12",
+    "question": "Which of the following is a hormone-releasing Intra Uterine Device (IUD)?",
+    "options": ["Lippes loop", "CuT", "Multiload 375", "LNG-20"],
+    "correctIndex": 3,
+    "ncertExplanation": "Progestasert and LNG-20 are hormone-releasing IUDs (in addition to making the uterus unsuitable for implantation, they make the cervix hostile to sperms), whereas Lippes loop is non-medicated and CuT/Multiload 375 are copper-releasing IUDs.",
+    "ncertRef": "Class 12 Biology · Ch 3 (Population Stabilisation and Birth Control)"
+  },
+  {
+    "id": "bio-rh-2",
+    "year": 2022,
+    "chapter": "Reproductive Health",
+    "class": "12",
+    "question": "Which of the following sexually transmitted infections (STIs) is NOT completely curable even if detected early?",
+    "options": ["Gonorrhoea", "Syphilis", "Genital herpes", "Chlamydiasis"],
+    "correctIndex": 2,
+    "ncertExplanation": "Except for hepatitis-B, genital herpes and HIV infections, other STIs are completely curable if detected early and treated properly.",
+    "ncertRef": "Class 12 Biology · Ch 3 (Sexually Transmitted Infections)"
+  },
+  {
+    "id": "bio-rh-3",
+    "year": 2021,
+    "chapter": "Reproductive Health",
+    "class": "12",
+    "question": "Which Assisted Reproductive Technology (ART) involves transferring an embryo with more than 8 blastomeres into the uterus?",
+    "options": ["ZIFT", "GIFT", "IUT", "ICSI"],
+    "correctIndex": 2,
+    "ncertExplanation": "Embryos with more than 8 blastomeres are transferred into the uterus (IUT – Intra Uterine Transfer) to complete their further development, whereas up to 8 blastomeres are transferred into the fallopian tube (ZIFT).",
+    "ncertRef": "Class 12 Biology · Ch 3 (Infertility – ART)"
+  },
+  {
+    "id": "bio-rh-4",
+    "year": 2020,
+    "chapter": "Reproductive Health",
+    "class": "12",
+    "question": "In which of the following techniques is the ovum collected from a donor and transferred into the fallopian tube of another female who cannot produce one, but can provide suitable environment for fertilisation?",
+    "options": ["ZIFT", "GIFT", "ICSI", "AI"],
+    "correctIndex": 1,
+    "ncertExplanation": "Transfer of an ovum collected from a donor into the fallopian tube (GIFT – Gamete Intra Fallopian Transfer) of another female who cannot produce one, but can provide suitable environment for fertilisation and further development.",
+    "ncertRef": "Class 12 Biology · Ch 3 (Infertility – ART)"
+  },
+  {
+    "id": "bio-rh-5",
+    "year": 2024,
+    "chapter": "Reproductive Health",
+    "class": "12",
+    "question": "'Saheli', the oral contraceptive for females developed by scientists at CDRI (Lucknow), is a:",
+    "options": [
+      "Daily steroidal pill",
+      "Non-steroidal 'once a week' pill",
+      "Copper-releasing IUD",
+      "Hormonal injectable"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Saheli, the new oral contraceptive for the females, contains a non-steroidal preparation and is a 'once a week' pill with very few side effects and high contraceptive value.",
+    "ncertRef": "Class 12 Biology · Ch 3 (Contraceptive Methods)"
+  },
+  {
+    "id": "bio-rh-6",
+    "year": 2019,
+    "chapter": "Reproductive Health",
+    "class": "12",
+    "question": "Which of the following contraceptive methods works by increasing phagocytosis of sperms within the uterus and suppressing sperm motility and fertilising capacity?",
+    "options": [
+      "Oral contraceptive pills",
+      "Copper-releasing IUDs (CuT, Cu7, Multiload 375)",
+      "Cervical caps",
+      "Tubectomy"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "IUDs increase phagocytosis of sperms within the uterus and the Cu ions released suppress sperm motility and the fertilising capacity of sperms.",
+    "ncertRef": "Class 12 Biology · Ch 3 (Contraceptive Methods)"
+  },
+  {
+    "id": "bio-rh-7",
+    "year": 2021,
+    "chapter": "Reproductive Health",
+    "class": "12",
+    "question": "Medical Termination of Pregnancy (MTP) is considered relatively safe during:",
+    "options": [
+      "First trimester (up to 12 weeks of pregnancy)",
+      "Second trimester (12–24 weeks)",
+      "Third trimester",
+      "Any time during pregnancy"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "MTPs are considered relatively safe during the first trimester, i.e., up to 12 weeks of pregnancy. Second trimester abortions are much more riskier.",
+    "ncertRef": "Class 12 Biology · Ch 3 (Medical Termination of Pregnancy)"
+  },
+  {
+    "id": "bio-rh-8",
+    "year": 2023,
+    "chapter": "Reproductive Health",
+    "class": "12",
+    "question": "Which natural method of contraception involves couples avoiding coitus from day 10 to 17 of the menstrual cycle when ovulation could be expected?",
+    "options": [
+      "Lactational amenorrhea",
+      "Periodic abstinence",
+      "Coitus interruptus",
+      "Vaults"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Periodic abstinence is a natural method in which couples avoid or abstain from coitus from day 10 to 17 of the menstrual cycle (fertile period) when ovulation could be expected.",
+    "ncertRef": "Class 12 Biology · Ch 3 (Contraceptive Methods)"
+  },
+  {
+    "id": "bio-rh-9",
+    "year": 2022,
+    "chapter": "Reproductive Health",
+    "class": "12",
+    "question": "Amniocentesis is a foetal sex determination test based on the study of:",
+    "options": [
+      "Maternal blood cells",
+      "Chromosomal pattern in the amniotic fluid surrounding the developing embryo",
+      "Placental villi only",
+      "Foetal heartbeat"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In amniocentesis, some of the amniotic fluid of the developing foetus is taken to analyse the fetal cells and dissolved substances, especially the chromosomal pattern, to detect genetic disorders (misused for sex determination).",
+    "ncertRef": "Class 12 Biology · Ch 3 (Reproductive Health – Problems and Strategies)"
+  },
+  {
+    "id": "bio-rh-10",
+    "year": 2024,
+    "chapter": "Reproductive Health",
+    "class": "12",
+    "question": "A specialised procedure to form an embryo in the laboratory in which a sperm is directly injected into the ovum is:",
+    "options": ["GIFT", "ICSI", "AI", "IUI"],
+    "correctIndex": 1,
+    "ncertExplanation": "Intra Cytoplasmic Sperm Injection (ICSI) is a specialised procedure to form an embryo in the laboratory in which a sperm is directly injected into the ovum.",
+    "ncertRef": "Class 12 Biology · Ch 3 (Infertility – ART)"
+  }
+]

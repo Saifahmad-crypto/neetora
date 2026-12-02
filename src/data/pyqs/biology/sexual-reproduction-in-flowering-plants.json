@@ -1,0 +1,142 @@
+[
+  {
+    "id": "bio-srfp-1",
+    "year": 2023,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "Which of the following statements is INCORRECT about pollen grains?",
+    "options": [
+      "Exine is made up of sporopollenin, one of the most resistant organic materials known",
+      "Intine is a thin and continuous layer made up of cellulose and pectin",
+      "Pollen grains of many species cause severe allergies and bronchial afflictions",
+      "In over 60% of angiosperms, pollen grains are shed at the 3-celled stage"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "In over 60 per cent of angiosperms, pollen grains are shed at the 2-celled stage (one vegetative cell and one generative cell); in the remaining species, the generative cell divides mitotically to give rise to two male gametes before pollen grains are shed (3-celled stage).",
+    "ncertRef": "Class 12 Biology · Ch 1 (Pre-fertilisation: Structures and Events)"
+  },
+  {
+    "id": "bio-srfp-2",
+    "year": 2022,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "What is the function of tassels in the corn cob?",
+    "options": [
+      "To attract insects for pollination",
+      "To trap pollen grains carried by wind",
+      "To disperse seeds",
+      "To protect seeds from birds"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In wind-pollinated plants like corn cob, the tassels are the stigma and style which wave in the wind to trap pollen grains.",
+    "ncertRef": "Class 12 Biology · Ch 1 (Pollination)"
+  },
+  {
+    "id": "bio-srfp-3",
+    "year": 2021,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "A typical angiosperm embryo sac at maturity is:",
+    "options": [
+      "7-nucleate and 8-celled",
+      "8-nucleate and 7-celled",
+      "8-nucleate and 8-celled",
+      "7-nucleate and 7-celled"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "A typical angiosperm embryo sac, at maturity, though 8-nucleate is 7-celled (3 antipodals, 1 egg cell + 2 synergids at micropylar end, and 1 large central cell with 2 polar nuclei).",
+    "ncertRef": "Class 12 Biology · Ch 1 (Female Gametophyte)"
+  },
+  {
+    "id": "bio-srfp-4",
+    "year": 2020,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "Which of the following aquatic plants are NOT pollinated by water (hydrophily), instead pollinated by insects or wind?",
+    "options": [
+      "Vallisneria",
+      "Hydrilla",
+      "Water hyacinth and water lily",
+      "Zostera"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In a majority of aquatic plants such as water hyacinth and water lily, the flowers emerge above the level of water and are pollinated by insects or wind as in most of the land plants.",
+    "ncertRef": "Class 12 Biology · Ch 1 (Agents of Pollination)"
+  },
+  {
+    "id": "bio-srfp-5",
+    "year": 2024,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "Persistent nucellus in the seed (seen in black pepper and beet) is known as:",
+    "options": ["Pericarp", "Perisperm", "Scutellum", "Coleorhiza"],
+    "correctIndex": 1,
+    "ncertExplanation": "Occasionally, in some seeds such as black pepper and beet, remnants of nucellus are also persistent. This residual, persistent nucellus is the perisperm.",
+    "ncertRef": "Class 12 Biology · Ch 1 (Post-fertilisation: Seed)"
+  },
+  {
+    "id": "bio-srfp-6",
+    "year": 2019,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "Which one of the following statements regarding post-fertilisation development in flowering plants is INCORRECT?",
+    "options": [
+      "Ovary develops into fruit",
+      "Zygote develops into embryo",
+      "Central cell develops into endosperm",
+      "Ovules develop into embryo sac"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "Following double fertilisation, the ovules mature into seeds and the ovary develops into a fruit.",
+    "ncertRef": "Class 12 Biology · Ch 1 (Post-fertilisation)"
+  },
+  {
+    "id": "bio-srfp-7",
+    "year": 2021,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "Which structure at the micropylar tip of the synergids guides the entry of the pollen tube into the embryo sac?",
+    "options": [
+      "Antipodals",
+      "Egg cell",
+      "Filiform apparatus",
+      "Polar nuclei"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "The synergids have special cellular thickenings at the micropylar tip called filiform apparatus, which play an important role in guiding the pollen tubes into the synergid.",
+    "ncertRef": "Class 12 Biology · Ch 1 (Female Gametophyte)"
+  },
+  {
+    "id": "bio-srfp-8",
+    "year": 2023,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "In double fertilisation, the Primary Endosperm Nucleus (PEN) formed by triple fusion is:",
+    "options": ["Haploid", "Diploid", "Triploid", "Tetraploid"],
+    "correctIndex": 2,
+    "ncertExplanation": "Triple fusion involves the fusion of one haploid male gamete with two haploid polar nuclei located in the central cell to produce a triploid primary endosperm nucleus (PEN).",
+    "ncertRef": "Class 12 Biology · Ch 1 (Double Fertilisation)"
+  },
+  {
+    "id": "bio-srfp-9",
+    "year": 2022,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "Transfer of pollen grains from the anther to the stigma of another flower of the same plant is called:",
+    "options": ["Autogamy", "Geitonogamy", "Xenogamy", "Cleistogamy"],
+    "correctIndex": 1,
+    "ncertExplanation": "Geitonogamy is the transfer of pollen grains from the anther to the stigma of another flower of the same plant; functionally it is cross-pollination involving a pollinating agent, but genetically it is similar to autogamy.",
+    "ncertRef": "Class 12 Biology · Ch 1 (Kinds of Pollination)"
+  },
+  {
+    "id": "bio-srfp-10",
+    "year": 2024,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "Production of seeds without fertilisation (as seen in some species of Asteraceae and grasses) is called:",
+    "options": ["Parthenocarpy", "Apomixis", "Polyembryony", "Syngamy"],
+    "correctIndex": 1,
+    "ncertExplanation": "Some flowering plants such as some species of Asteraceae and grasses have evolved a special mechanism to produce seeds without fertilisation, called apomixis.",
+    "ncertRef": "Class 12 Biology · Ch 1 (Apomixis and Polyembryony)"
+  }
+]

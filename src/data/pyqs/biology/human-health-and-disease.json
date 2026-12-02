@@ -1,0 +1,137 @@
+[
+  {
+    "id": "bio-hhd-1",
+    "year": 2023,
+    "chapter": "Human Health and Disease",
+    "class": "12",
+    "question": "Which of the following is NOT a lymphoid organ?",
+    "options": ["Spleen", "Thymus", "Pancreas", "Peyer's patches"],
+    "correctIndex": 2,
+    "ncertExplanation": "Bone marrow and thymus are primary lymphoid organs, while spleen, lymph nodes, tonsils, Peyer's patches of small intestine and appendix are secondary lymphoid organs. Pancreas is not a lymphoid organ.",
+    "ncertRef": "Class 12 Biology · Ch 7 (Lymphoid Organs)"
+  },
+  {
+    "id": "bio-hhd-2",
+    "year": 2022,
+    "chapter": "Human Health and Disease",
+    "class": "12",
+    "question": "Typhoid fever in humans is caused by Salmonella typhi and can be confirmed by which diagnostic test?",
+    "options": ["ELISA test", "Widal test", "Mantoux test", "Biopsy"],
+    "correctIndex": 1,
+    "ncertExplanation": "Salmonella typhi is a pathogenic bacterium which causes typhoid fever in human beings; typhoid fever could be confirmed by Widal test.",
+    "ncertRef": "Class 12 Biology · Ch 7 (Common Diseases in Humans)"
+  },
+  {
+    "id": "bio-hhd-3",
+    "year": 2021,
+    "chapter": "Human Health and Disease",
+    "class": "12",
+    "question": "The yellowish fluid colostrum secreted by mother during the initial days of lactation has abundant antibodies of which class to protect the infant?",
+    "options": ["IgG", "IgM", "IgA", "IgE"],
+    "correctIndex": 2,
+    "ncertExplanation": "The yellowish fluid colostrum secreted by mother during the initial days of lactation has abundant antibodies (IgA) to protect the infant (passive immunity).",
+    "ncertRef": "Class 12 Biology · Ch 7 (Active and Passive Immunity)"
+  },
+  {
+    "id": "bio-hhd-4",
+    "year": 2020,
+    "chapter": "Human Health and Disease",
+    "class": "12",
+    "question": "Identify the infectious form of Plasmodium that enters the human body through the bite of an infected female Anopheles mosquito:",
+    "options": [
+      "Gametocytes",
+      "Sporozoites",
+      "Merozoites",
+      "Trophozoites"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Plasmodium enters the human body as sporozoites (infectious form) through the bite of infected female Anopheles mosquito.",
+    "ncertRef": "Class 12 Biology · Ch 7 (Common Diseases in Humans – Malaria)"
+  },
+  {
+    "id": "bio-hhd-5",
+    "year": 2024,
+    "chapter": "Human Health and Disease",
+    "class": "12",
+    "question": "Which property is lost in cancer cells compared to normal cells, leading to uncontrolled growth and formation of masses of cells called tumours?",
+    "options": [
+      "Metastasis",
+      "Contact inhibition",
+      "Angiogenesis",
+      "Apoptosis only"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Normal cells show a property called contact inhibition by virtue of which contact with other cells inhibits their uncontrolled growth. Cancer cells appear to have lost this property.",
+    "ncertRef": "Class 12 Biology · Ch 7 (Cancer)"
+  },
+  {
+    "id": "bio-hhd-6",
+    "year": 2019,
+    "chapter": "Human Health and Disease",
+    "class": "12",
+    "question": "Heroin (commonly called 'smack') is chemically diacetylmorphine and is obtained by acetylation of morphine, which is extracted from the latex of:",
+    "options": [
+      "Cannabis sativa",
+      "Papaver somniferum",
+      "Erythroxylum coca",
+      "Atropa belladonna"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Heroin, commonly called smack, is chemically diacetylmorphine obtained by acetylation of morphine, which is extracted from the latex of poppy plant Papaver somniferum.",
+    "ncertRef": "Class 12 Biology · Ch 7 (Drugs and Alcohol Abuse)"
+  },
+  {
+    "id": "bio-hhd-7",
+    "year": 2021,
+    "chapter": "Human Health and Disease",
+    "class": "12",
+    "question": "Which type of antibody is mainly produced in response to allergens (allergic reactions)?",
+    "options": ["IgA", "IgG", "IgE", "IgD"],
+    "correctIndex": 2,
+    "ncertExplanation": "The exaggerated response of the immune system to certain antigens present in the environment is called allergy; the antibodies produced to these are of IgE type.",
+    "ncertRef": "Class 12 Biology · Ch 7 (Allergies)"
+  },
+  {
+    "id": "bio-hhd-8",
+    "year": 2023,
+    "chapter": "Human Health and Disease",
+    "class": "12",
+    "question": "Virus-infected cells secrete proteins called ________ which protect non-infected cells from further viral infection.",
+    "options": [
+      "Histamines",
+      "Interferons",
+      "Perforins",
+      "Immunoglobulins"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Cytokine barriers of innate immunity include virus-infected cells secreting proteins called interferons which protect non-infected cells from further viral infection.",
+    "ncertRef": "Class 12 Biology · Ch 7 (Innate Immunity)"
+  },
+  {
+    "id": "bio-hhd-9",
+    "year": 2022,
+    "chapter": "Human Health and Disease",
+    "class": "12",
+    "question": "Which of the following is an auto-immune disease?",
+    "options": ["Typhoid", "Rheumatoid arthritis", "Filariasis", "Ascariasis"],
+    "correctIndex": 1,
+    "ncertExplanation": "Rheumatoid arthritis which affects many people in our society is an auto-immune disease where the body attacks self-cells.",
+    "ncertRef": "Class 12 Biology · Ch 7 (Auto Immunity)"
+  },
+  {
+    "id": "bio-hhd-10",
+    "year": 2024,
+    "chapter": "Human Health and Disease",
+    "class": "12",
+    "question": "In HIV/AIDS, which enzyme is used by the retrovirus to produce viral DNA from its RNA genome inside the host macrophage?",
+    "options": [
+      "DNA-dependent RNA polymerase",
+      "Reverse transcriptase",
+      "Restriction endonuclease",
+      "DNA ligase"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "After getting into the body of the person, the virus enters into macrophages where RNA genome of the virus replicates to form viral DNA with the help of the enzyme reverse transcriptase.",
+    "ncertRef": "Class 12 Biology · Ch 7 (AIDS)"
+  }
+]

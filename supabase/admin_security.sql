@@ -9,6 +9,11 @@ security definer
 set search_path = public
 as $$
 begin
+  -- Allow direct postgres / service_role / Supabase SQL Editor operations
+  if auth.uid() is null and current_user in ('postgres', 'supabase_admin', 'service_role') then
+    return new;
+  end if;
+
   -- On INSERT, non-admins can only ever create 'student' rows
   if tg_op = 'INSERT' then
     if not public.is_admin() then

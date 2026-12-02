@@ -45,7 +45,10 @@ export function StudyPlannerPage() {
   const [sessionSuccess, setSessionSuccess] = useState(false)
 
   useEffect(() => {
-    if (!user) return
+    if (!user) {
+      setLoading(false)
+      return
+    }
     let active = true
     fetchStudyTasks(user.id)
       .then((data) => {

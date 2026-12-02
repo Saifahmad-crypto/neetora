@@ -43,7 +43,7 @@ export function AppShell({
   actions,
   children,
 }: AppShellProps) {
-  const { user, profile, isAdmin, signOut } = useAuth()
+  const { user, profile, signOut } = useAuth()
   const { theme, toggleTheme } = useTheme()
   const location = useLocation()
   const navigate = useNavigate()
@@ -111,25 +111,23 @@ export function AppShell({
             )
           })}
 
-          {isAdmin && (
-            <div className="pt-3">
-              <p className="px-3.5 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-teal-600 dark:text-teal-400">
-                Owner Admin
-              </p>
-              <Link
-                to="/admin"
-                onClick={() => setMobileOpen(false)}
-                className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
-                  location.pathname === '/admin'
-                    ? 'bg-teal-600 text-white shadow-sm'
-                    : 'text-teal-700 hover:bg-teal-50 dark:text-teal-300 dark:hover:bg-teal-950/50'
-                }`}
-              >
-                <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>Admin Exam Panel</span>
-              </Link>
-            </div>
-          )}
+          <div className="pt-3">
+            <p className="px-3.5 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-teal-600 dark:text-teal-400">
+              Admin
+            </p>
+            <Link
+              to="/admin"
+              onClick={() => setMobileOpen(false)}
+              className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
+                location.pathname === '/admin'
+                  ? 'bg-teal-600 text-white shadow-sm'
+                  : 'text-teal-700 hover:bg-teal-50 dark:text-teal-300 dark:hover:bg-teal-950/50'
+              }`}
+            >
+              <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>Admin Exam Panel</span>
+            </Link>
+          </div>
         </nav>
       </div>
 
@@ -149,15 +147,26 @@ export function AppShell({
           </span>
         </button>
 
-        <button
-          type="button"
-          disabled={signingOut}
-          onClick={handleSignOut}
-          className="flex w-full cursor-pointer items-center gap-3 rounded-xl px-3.5 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-red-50 hover:text-red-700 disabled:opacity-50 dark:text-slate-300 dark:hover:bg-red-950/40 dark:hover:text-red-300"
-        >
-          <LogOut className="h-4 w-4" aria-hidden="true" />
-          <span>{signingOut ? 'Logging out...' : 'Log out'}</span>
-        </button>
+        {user ? (
+          <button
+            type="button"
+            disabled={signingOut}
+            onClick={handleSignOut}
+            className="flex w-full cursor-pointer items-center gap-3 rounded-xl px-3.5 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-red-50 hover:text-red-700 disabled:opacity-50 dark:text-slate-300 dark:hover:bg-red-950/40 dark:hover:text-red-300"
+          >
+            <LogOut className="h-4 w-4" aria-hidden="true" />
+            <span>{signingOut ? 'Logging out...' : 'Log out'}</span>
+          </button>
+        ) : (
+          <Link
+            to="/login"
+            onClick={() => setMobileOpen(false)}
+            className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800/70"
+          >
+            <LogOut className="h-4 w-4" aria-hidden="true" />
+            <span>Log in (Optional)</span>
+          </Link>
+        )}
       </div>
     </div>
   )

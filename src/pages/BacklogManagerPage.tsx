@@ -35,7 +35,10 @@ export function BacklogManagerPage() {
   const [priority, setPriority] = useState<'high' | 'medium' | 'low'>('high')
 
   useEffect(() => {
-    if (!user) return
+    if (!user) {
+      setLoading(false)
+      return
+    }
     let active = true
     fetchBacklogItems(user.id)
       .then((rows) => {

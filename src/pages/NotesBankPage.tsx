@@ -37,7 +37,10 @@ export function NotesBankPage() {
   const [search, setSearch] = useState('')
 
   useEffect(() => {
-    if (!user) return
+    if (!user) {
+      setLoading(false)
+      return
+    }
     let active = true
     fetchNotes(user.id)
       .then((rows) => {

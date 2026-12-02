@@ -27,9 +27,8 @@ export function NcertPracticePage() {
   }
 
   const handleSubmit = async () => {
-    if (!user || questions.length === 0) return
+    if (questions.length === 0) return
     setError(null)
-    setSaving(true)
 
     let correct = 0
     let wrong = 0
@@ -41,6 +40,12 @@ export function NcertPracticePage() {
     }
     const score = correct * 4 - wrong
 
+    if (!user) {
+      setSubmitted(true)
+      return
+    }
+
+    setSaving(true)
     try {
       await Promise.all([
         savePracticeAttempt(user.id, {

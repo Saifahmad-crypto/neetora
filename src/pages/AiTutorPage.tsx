@@ -28,7 +28,10 @@ export function AiTutorPage() {
   const bottomRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
-    if (!user) return
+    if (!user) {
+      setLoadingHistory(false)
+      return
+    }
     let active = true
     setLoadingHistory(true)
     fetchAiMessages(user.id)

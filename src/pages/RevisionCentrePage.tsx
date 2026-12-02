@@ -22,7 +22,10 @@ export function RevisionCentrePage() {
   const [saving, setSaving] = useState(false)
 
   useEffect(() => {
-    if (!user) return
+    if (!user) {
+      setLoading(false)
+      return
+    }
     let active = true
     fetchRevisionItems(user.id)
       .then((rows) => {

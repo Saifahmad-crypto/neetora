@@ -99,7 +99,10 @@ export function DashboardPage() {
   const [exams, setExams] = useState<Exam[]>([])
 
   useEffect(() => {
-    if (!user) return
+    if (!user) {
+      setLoading(false)
+      return
+    }
     let active = true
     Promise.all([
       fetchStudyTasks(user.id).catch(() => []),

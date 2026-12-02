@@ -1,9 +1,12 @@
+import biologicalClassification from './biological-classification.json'
 import biotech from './biotechnology-principles-and-processes.json'
 import cellCycle from './cell-cycle-and-cell-division.json'
 import humanRepro from './human-reproduction.json'
 import molecularInheritance from './molecular-basis-of-inheritance.json'
 import photosynthesis from './photosynthesis-in-higher-plants.json'
+import plantKingdom from './plant-kingdom.json'
 import principlesInheritance from './principles-of-inheritance-and-variation.json'
+import theLivingWorld from './the-living-world.json'
 
 export interface BiologyPyqJson {
   id: string
@@ -25,6 +28,24 @@ export interface BiologyChapterEntry {
 }
 
 export const BIOLOGY_CHAPTER_CATALOG: BiologyChapterEntry[] = [
+  {
+    slug: 'the-living-world',
+    chapter: 'The Living World',
+    class: '11',
+    items: theLivingWorld as BiologyPyqJson[],
+  },
+  {
+    slug: 'biological-classification',
+    chapter: 'Biological Classification',
+    class: '11',
+    items: biologicalClassification as BiologyPyqJson[],
+  },
+  {
+    slug: 'plant-kingdom',
+    chapter: 'Plant Kingdom',
+    class: '11',
+    items: plantKingdom as BiologyPyqJson[],
+  },
   {
     slug: 'cell-cycle-and-cell-division',
     chapter: 'Cell Cycle & Cell Division',

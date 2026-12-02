@@ -1,0 +1,142 @@
+[
+  {
+    "id": "bio-bc-1",
+    "year": 2020,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "Which of the following statements is correct about viroids?",
+    "options": [
+      "They have free RNA without protein coat",
+      "They have DNA with protein coat",
+      "They have free DNA without protein coat",
+      "They have RNA with protein coat"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "T.O. Diener (1971) discovered viroids as infectious agents smaller than viruses causing potato spindle tuber disease; they are free RNA of low molecular weight lacking a protein coat.",
+    "ncertRef": "Class 11 Biology · Ch 2 (Viroids)"
+  },
+  {
+    "id": "bio-bc-2",
+    "year": 2022,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "Which of the following is a correct statement about Mycoplasma?",
+    "options": [
+      "They have a rigid peptidoglycan cell wall",
+      "They completely lack a cell wall and can survive without oxygen",
+      "They are larger than typical bacteria",
+      "They are strictly photosynthetic autotrophs"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Mycoplasmas are organisms that completely lack a cell wall, are the smallest living cells known, and can survive without oxygen.",
+    "ncertRef": "Class 11 Biology · Ch 2 (Kingdom Monera)"
+  },
+  {
+    "id": "bio-bc-3",
+    "year": 2021,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "Diatoms are the chief 'producers' in the oceans. Their cell walls are indestructible because they are embedded with:",
+    "options": ["Calcium carbonate", "Silica", "Chitin", "Cellulose"],
+    "correctIndex": 1,
+    "ncertExplanation": "In diatoms, the cell walls form two thin overlapping shells (like a soap box) embedded with silica, making them indestructible and forming diatomaceous earth.",
+    "ncertRef": "Class 11 Biology · Ch 2 (Chrysophytes)"
+  },
+  {
+    "id": "bio-bc-4",
+    "year": 2023,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "Match the fungal classes: Which class is commonly known as 'imperfect fungi' because only asexual or vegetative phases are known?",
+    "options": ["Phycomycetes", "Ascomycetes", "Basidiomycetes", "Deuteromycetes"],
+    "correctIndex": 3,
+    "ncertExplanation": "Deuteromycetes are commonly known as imperfect fungi because only the asexual or vegetative phases of these fungi are known (e.g., Alternaria, Colletotrichum, Trichoderma).",
+    "ncertRef": "Class 11 Biology · Ch 2 (Deuteromycetes)"
+  },
+  {
+    "id": "bio-bc-5",
+    "year": 2024,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "Methanogens belong to which group and are responsible for methane production in the gut of ruminant animals?",
+    "options": [
+      "Eubacteria",
+      "Archaebacteria",
+      "Cyanobacteria",
+      "Dinoflagellates"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Methanogens are archaebacteria present in the gut of several ruminant animals such as cows and buffaloes and are responsible for the production of methane (biogas) from their dung.",
+    "ncertRef": "Class 11 Biology · Ch 2 (Archaebacteria)"
+  },
+  {
+    "id": "bio-bc-6",
+    "year": 2019,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "Which organism causes 'red tides' in the sea by undergoing rapid multiplication?",
+    "options": ["Euglena", "Gonyaulax", "Paramecium", "Trypanosoma"],
+    "correctIndex": 1,
+    "ncertExplanation": "Red dinoflagellates (Example: Gonyaulax) undergo such rapid multiplication that they make the sea appear red (red tides) and release toxins that may kill marine animals.",
+    "ncertRef": "Class 11 Biology · Ch 2 (Dinoflagellates)"
+  },
+  {
+    "id": "bio-bc-7",
+    "year": 2020,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "In R.H. Whittaker's Five Kingdom Classification, which criteria were used?",
+    "options": [
+      "Cell structure, body organisation, mode of nutrition, reproduction and phylogenetic relationships",
+      "Only habitat and morphology",
+      "Presence or absence of chlorophyll only",
+      "Only reproductive anatomy"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "Whittaker (1969) proposed Five Kingdom Classification using cell structure, body organisation, mode of nutrition, reproduction and phylogenetic relationships.",
+    "ncertRef": "Class 11 Biology · Ch 2 (Five Kingdom Classification)"
+  },
+  {
+    "id": "bio-bc-8",
+    "year": 2023,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "In Ascomycetes and Basidiomycetes, an intervening dikaryotic stage (n + n) occurs between:",
+    "options": [
+      "Karyogamy and meiosis",
+      "Plasmogamy and karyogamy",
+      "Meiosis and spore germination",
+      "Budding and fragmentation"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In ascomycetes and basidiomycetes, an intervening dikaryotic stage (n + n, two nuclei per cell) occurs after plasmogamy before karyogamy (fusion of nuclei).",
+    "ncertRef": "Class 11 Biology · Ch 2 (Kingdom Fungi)"
+  },
+  {
+    "id": "bio-bc-9",
+    "year": 2024,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "Prions are infectious agents consisting of:",
+    "options": [
+      "Single-stranded RNA only",
+      "Double-stranded DNA only",
+      "Abnormally folded protein",
+      "Lipopolysaccharide capsule"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Prions are abnormally folded proteins of size similar to viruses that cause neurological diseases such as BSE (mad cow disease) and Cr–Jacob disease (CJD) in humans.",
+    "ncertRef": "Class 11 Biology · Ch 2 (Prions)"
+  },
+  {
+    "id": "bio-bc-10",
+    "year": 2022,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "In Nostoc and Anabaena, atmospheric nitrogen fixation takes place in specialised cells called:",
+    "options": ["Akinetes", "Heterocysts", "Hormogonia", "Conidia"],
+    "correctIndex": 1,
+    "ncertExplanation": "Some cyanobacteria like Nostoc and Anabaena can fix atmospheric nitrogen in specialised cells called heterocysts.",
+    "ncertRef": "Class 11 Biology · Ch 2 (Eubacteria)"
+  }
+]

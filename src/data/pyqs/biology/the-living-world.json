@@ -1,0 +1,152 @@
+[
+  {
+    "id": "bio-lw-1",
+    "year": 2019,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "Select the correctly written scientific name of Mango which was first described by Carolus Linnaeus:",
+    "options": [
+      "Mangifera indica Car. Linn.",
+      "Mangifera indica Linn.",
+      "Mangifera indica",
+      "Mangifera Indica"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "According to binomial nomenclature rules in NCERT, the specific epithet starts with a small letter and the author's name appears in abbreviated form after it: Mangifera indica Linn.",
+    "ncertRef": "Class 11 Biology · Ch 1 (Binomial Nomenclature)"
+  },
+  {
+    "id": "bio-lw-2",
+    "year": 2021,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "Which one of the following belongs to the family Muscidae?",
+    "options": ["Fire fly", "Grasshopper", "Cockroach", "House fly"],
+    "correctIndex": 3,
+    "ncertExplanation": "As per NCERT Table 1.1 (Organisms with their Taxonomic Categories), Housefly (Musca domestica) belongs to family Muscidae, order Diptera, class Insecta.",
+    "ncertRef": "Class 11 Biology · Ch 1 (Table 1.1 Taxonomic Categories)"
+  },
+  {
+    "id": "bio-lw-3",
+    "year": 2022,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "Which of the following is the correct ascending order of taxonomic categories?",
+    "options": [
+      "Species → Genus → Order → Family → Class → Phylum → Kingdom",
+      "Species → Genus → Family → Order → Class → Phylum → Kingdom",
+      "Genus → Species → Family → Order → Class → Phylum → Kingdom",
+      "Species → Family → Genus → Order → Class → Phylum → Kingdom"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "The ascending taxonomic hierarchy in NCERT is: Species → Genus → Family → Order → Class → Phylum (or Division for plants) → Kingdom.",
+    "ncertRef": "Class 11 Biology · Ch 1 (Taxonomic Categories)"
+  },
+  {
+    "id": "bio-lw-4",
+    "year": 2020,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "In the taxonomic hierarchy, as we go higher from species to kingdom, the number of common characteristics:",
+    "options": [
+      "Increases",
+      "Decreases",
+      "Remains constant",
+      "First increases then decreases"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "As we go higher from species to kingdom, the number of common characteristics goes on decreasing; lower the taxa, more are the characteristics shared by members.",
+    "ncertRef": "Class 11 Biology · Ch 1 (Taxonomic Categories)"
+  },
+  {
+    "id": "bio-lw-5",
+    "year": 2023,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "Wheat (Triticum aestivum) belongs to which order and family respectively?",
+    "options": [
+      "Sapindales and Anacardiaceae",
+      "Poales and Poaceae",
+      "Polymoniales and Solanaceae",
+      "Diptera and Muscidae"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "NCERT Table 1.1: Triticum aestivum (Wheat) belongs to Family Poaceae and Order Poales under Class Monocotyledonae.",
+    "ncertRef": "Class 11 Biology · Ch 1 (Table 1.1)"
+  },
+  {
+    "id": "bio-lw-6",
+    "year": 2024,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "Who gave the binomial nomenclature system for naming living organisms?",
+    "options": [
+      "Ernst Mayr",
+      "Carolus Linnaeus",
+      "R.H. Whittaker",
+      "Aristotle"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Binomial nomenclature (two-component naming: Generic name + specific epithet) was given by Carolus Linnaeus and is practised by biologists all over the world.",
+    "ncertRef": "Class 11 Biology · Ch 1 (Diversity in the Living World)"
+  },
+  {
+    "id": "bio-lw-7",
+    "year": 2019,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "ICBN stands for:",
+    "options": [
+      "International Code of Biological Nomenclature",
+      "International Code for Botanical Nomenclature",
+      "Indian Code of Botanical Nomenclature",
+      "International Congress of Biological Names"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "For plants, scientific names are based on agreed principles and criteria provided in International Code for Botanical Nomenclature (ICBN).",
+    "ncertRef": "Class 11 Biology · Ch 1 (Nomenclature)"
+  },
+  {
+    "id": "bio-lw-8",
+    "year": 2021,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "Which taxonomic category includes related orders?",
+    "options": ["Family", "Genus", "Class", "Division"],
+    "correctIndex": 2,
+    "ncertExplanation": "Class includes related orders. For example, order Primata and order Carnivora are placed in class Mammalia.",
+    "ncertRef": "Class 11 Biology · Ch 1 (Class)"
+  },
+  {
+    "id": "bio-lw-9",
+    "year": 2022,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "Families Convolvulaceae and Solanaceae are included in the order Polymoniales mainly based on:",
+    "options": [
+      "Vegetative characters",
+      "Floral characters",
+      "Root morphology",
+      "Seed coat anatomy"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Plant families like Convolvulaceae and Solanaceae are included in the order Polymoniales mainly based on the floral characters.",
+    "ncertRef": "Class 11 Biology · Ch 1 (Order)"
+  },
+  {
+    "id": "bio-lw-10",
+    "year": 2023,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "Which of the following is NOT a rule of binomial nomenclature?",
+    "options": [
+      "Biological names are generally in Latin and written in italics",
+      "The first word represents genus and the second denotes specific epithet",
+      "Both words are underlined together when handwritten",
+      "The genus starts with a capital letter and specific epithet with a small letter"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Both words in a biological name, when handwritten, are SEPARATELY underlined, or printed in italics to indicate their Latin origin.",
+    "ncertRef": "Class 11 Biology · Ch 1 (Universal Rules of Nomenclature)"
+  }
+]

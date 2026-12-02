@@ -1,0 +1,142 @@
+[
+  {
+    "id": "bio-pk-1",
+    "year": 2019,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "Which group of plants is known as the 'amphibians of the plant kingdom'?",
+    "options": ["Algae", "Bryophytes", "Pteridophytes", "Gymnosperms"],
+    "correctIndex": 1,
+    "ncertExplanation": "Bryophytes are called amphibians of the plant kingdom because these plants can live in soil but are dependent on water for sexual reproduction.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Bryophytes)"
+  },
+  {
+    "id": "bio-pk-2",
+    "year": 2022,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "Hydrocolloid carrageen is obtained from:",
+    "options": [
+      "Chlorophyceae only",
+      "Phaeophyceae only",
+      "Rhodophyceae (red algae)",
+      "Bryophytes"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Certain marine brown and red algae produce large amounts of hydrocolloids—algin from brown algae and carrageen from red algae (Rhodophyceae).",
+    "ncertRef": "Class 11 Biology · Ch 3 (Algae)"
+  },
+  {
+    "id": "bio-pk-3",
+    "year": 2021,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "Gemmae are green, multicellular, asexual buds produced in small receptacles called gemma cups in:",
+    "options": ["Funaria", "Marchantia", "Selaginella", "Spirogyra"],
+    "correctIndex": 1,
+    "ncertExplanation": "In liverworts like Marchantia, asexual reproduction takes place by fragmentation of thalli, or by the formation of specialised structures called gemmae in gemma cups.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Liverworts)"
+  },
+  {
+    "id": "bio-pk-4",
+    "year": 2023,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "Which pair of pteridophytes is heterosporous (produces both microspores and macrospores)?",
+    "options": [
+      "Dryopteris and Pteris",
+      "Selaginella and Salvinia",
+      "Equisetum and Lycopodium",
+      "Psilotum and Adiantum"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Genera like Selaginella and Salvinia produce two kinds of spores—macro (large) and micro (small) spores—and are known as heterosporous, a precursor to the seed habit.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Pteridophytes)"
+  },
+  {
+    "id": "bio-pk-5",
+    "year": 2024,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "In Phaeophyceae (brown algae), food is stored as complex carbohydrates in the form of:",
+    "options": [
+      "Floridean starch",
+      "Laminarin or mannitol",
+      "Glycogen",
+      "Amylose"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In brown algae (Phaeophyceae), food is stored as complex carbohydrates, which may be in the form of laminarin or mannitol. Floridean starch is in Rhodophyceae.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Phaeophyceae)"
+  },
+  {
+    "id": "bio-pk-6",
+    "year": 2020,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "Which moss is used as packing material for trans-shipment of living material because of its capacity to hold water?",
+    "options": ["Funaria", "Polytrichum", "Sphagnum", "Marchantia"],
+    "correctIndex": 2,
+    "ncertExplanation": "Species of Sphagnum, a moss, provide peat used as fuel and as packing material for trans-shipment of living material because of their capacity to hold water.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Mosses)"
+  },
+  {
+    "id": "bio-pk-7",
+    "year": 2022,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "Coralloid roots associated with N2-fixing cyanobacteria are found in:",
+    "options": ["Pinus", "Cycas", "Cedrus", "Ginkgo"],
+    "correctIndex": 1,
+    "ncertExplanation": "In Cycas, small specialised roots called coralloid roots are associated with N2-fixing cyanobacteria, whereas Pinus has fungal association in the form of mycorrhiza.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Gymnosperms)"
+  },
+  {
+    "id": "bio-pk-8",
+    "year": 2023,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "In gymnosperms, the endosperm is:",
+    "options": [
+      "Triploid (3n) formed after double fertilisation",
+      "Haploid (n) formed before fertilisation",
+      "Diploid (2n)",
+      "Absent"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In gymnosperms, the female gametophyte (which acts as endosperm) is haploid (n) and is formed before fertilisation; double fertilisation is unique to angiosperms.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Gymnosperms)"
+  },
+  {
+    "id": "bio-pk-9",
+    "year": 2021,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "Agar, used to grow microbes and in preparations of ice-creams and jellies, is obtained from:",
+    "options": [
+      "Chlorella and Spirulina",
+      "Gelidium and Gracilaria",
+      "Sargassum and Laminaria",
+      "Ulothrix and Spirogyra"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Agar, one of the commercial products obtained from Gelidium and Gracilaria (red algae), is used to grow microbes and in preparations of ice-creams and jellies.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Algae)"
+  },
+  {
+    "id": "bio-pk-10",
+    "year": 2025,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "The predominant stage of the life cycle of a moss is the gametophyte, which consists of two stages:",
+    "options": [
+      "Prothallus and sporophyll",
+      "Protonema stage and leafy stage",
+      "Rhizoid and strobilus",
+      "Archegoniophore and antheridiophore"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In mosses, the first stage is the protonema stage (creeping, green, branched, frequently filamentous) which develops directly from a spore, followed by the leafy stage.",
+    "ncertRef": "Class 11 Biology · Ch 3 (Mosses)"
+  }
+]

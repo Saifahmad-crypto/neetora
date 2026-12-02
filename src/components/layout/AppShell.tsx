@@ -95,12 +95,22 @@ export function AppShell({
         setSearchOpen(true)
       } else if (e.key === 'Escape') {
         setSearchOpen(false)
+        setMobileOpen(false)
         searchInputRef.current?.blur()
       }
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [])
+
+  useEffect(() => {
+    if (!mobileOpen) return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prevOverflow
+    }
+  }, [mobileOpen])
 
   const quickResults = useMemo(() => {
     const q = activeQuery.trim().toLowerCase()
@@ -137,7 +147,7 @@ export function AppShell({
     .toUpperCase()
 
   const sidebarBody = (
-    <div className="flex min-h-full flex-col justify-between overflow-y-auto overscroll-contain py-6 pr-4 pl-5">
+    <div className="flex min-h-full flex-col justify-between py-6 pr-4 pl-5">
       <div>
         {/* Busylamp Brand Lockup */}
         <div className="flex items-center justify-between">
@@ -285,7 +295,7 @@ export function AppShell({
   )
 
   return (
-    <div className="relative min-h-svh overflow-x-hidden bg-[#eceeef] text-[#111111] dark:bg-[#080e1f] dark:text-slate-100">
+    <div className="relative min-h-svh overflow-x-clip bg-[#eceeef] text-[#111111] dark:bg-[#080e1f] dark:text-slate-100">
       {/* Busylamp Warm Champagne / Peach-Gold Top-Right Radial Glow */}
       <div
         aria-hidden="true"
@@ -294,7 +304,10 @@ export function AppShell({
 
       <div className="relative mx-auto flex min-h-svh max-w-[1440px]">
         {/* Desktop Fixed Rail */}
-        <aside className="hidden w-[220px] shrink-0 lg:sticky lg:top-0 lg:block lg:h-svh lg:overflow-y-auto">
+        <aside
+          className="hidden w-[220px] shrink-0 lg:sticky lg:top-0 lg:block lg:h-dvh lg:overflow-y-auto lg:overscroll-contain"
+          style={{ WebkitOverflowScrolling: 'touch' }}
+        >
           {sidebarBody}
         </aside>
 
@@ -306,7 +319,10 @@ export function AppShell({
               onClick={() => setMobileOpen(false)}
               aria-hidden="true"
             />
-            <aside className="relative z-10 h-full w-64 overflow-y-auto overscroll-contain bg-[#f4f5f6] shadow-2xl dark:bg-[#0d152a]">
+            <aside
+              className="relative z-10 h-dvh max-h-dvh w-64 touch-pan-y overflow-y-auto overscroll-contain bg-[#f4f5f6] shadow-2xl dark:bg-[#0d152a]"
+              style={{ WebkitOverflowScrolling: 'touch' }}
+            >
               {sidebarBody}
             </aside>
           </div>

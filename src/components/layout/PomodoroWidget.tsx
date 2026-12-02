@@ -92,7 +92,7 @@ export function PomodoroWidget() {
       </button>
 
       {expanded && (
-        <div className="absolute top-10 right-0 z-40 w-64 rounded-2xl border border-slate-200 bg-white p-4 shadow-xl dark:border-slate-700 dark:bg-[#0d152a]">
+        <div className="absolute top-10 right-0 z-40 w-64 max-w-[calc(100vw-2rem)] rounded-2xl border border-slate-200 bg-white p-4 shadow-xl dark:border-slate-700 dark:bg-[#0d152a]">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-900 dark:text-white">
               Focus Timer

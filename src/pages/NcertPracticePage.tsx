@@ -964,7 +964,7 @@ export function NcertPracticePage() {
                           className={`text-[11px] font-semibold ${
                             ch.hasData
                               ? 'text-teal-600 dark:text-teal-400'
-                              : 'text-slate-400'
+                              : 'text-slate-500 dark:text-slate-400'
                           }`}
                         >
                           {ch.hasData ? `${ch.count} PYQs` : 'Coming soon'}
@@ -1029,7 +1029,7 @@ export function NcertPracticePage() {
           </button>
         </div>
       ) : (
-        <div className="space-y-4 pb-20 sm:pb-6">
+        <div className="space-y-4 pb-24 sm:pb-6">
           {/* Chapter Top Practice Bar */}
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-[#0d152a]">
             <div className="flex flex-wrap items-center gap-3">

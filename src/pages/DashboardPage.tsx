@@ -498,7 +498,7 @@ export function DashboardPage() {
                       ? 'bg-amber-500 text-white shadow-2xs'
                       : day.frozen
                         ? 'bg-sky-500/20 text-sky-600 dark:text-sky-300'
-                        : 'bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-500'
+                        : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
                   }`}
                 >
                   {day.active ? '✓' : day.frozen ? '❄' : day.label}
@@ -646,7 +646,7 @@ export function DashboardPage() {
               <div className="mt-5 overflow-x-auto">
                 <table className="w-full min-w-[500px] border-collapse text-left">
                   <thead>
-                    <tr className="border-b border-[#f1f5f9] text-[10px] font-semibold uppercase tracking-[0.08em] text-[#6b7280] dark:border-slate-800">
+                    <tr className="border-b border-[#f1f5f9] text-[10px] font-semibold uppercase tracking-[0.08em] text-[#6b7280] dark:border-slate-800 dark:text-slate-300">
                       <th className="pb-2.5 pr-4">Subject</th>
                       <th className="pb-2.5 pr-4">Accuracy</th>
                       <th className="pb-2.5 pr-4">Hours Logged</th>

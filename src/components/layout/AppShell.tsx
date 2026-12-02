@@ -32,6 +32,23 @@ interface AppShellProps {
   children: ReactNode
 }
 
+const prefetchedRoutes = new Set<string>()
+function prefetchRoute(to: string) {
+  if (prefetchedRoutes.has(to)) return
+  prefetchedRoutes.add(to)
+  const map: Record<string, () => Promise<unknown>> = {
+    '/ai-tutor': () => import('../../pages/AiTutorPage'),
+    '/study-planner': () => import('../../pages/StudyPlannerPage'),
+    '/ncert-practice': () => import('../../pages/NcertPracticePage'),
+    '/mock-tests': () => import('../../pages/MockTestsPage'),
+    '/analytics': () => import('../../pages/TestAnalyticsPage'),
+    '/revision-centre': () => import('../../pages/RevisionCentrePage'),
+    '/notes-bank': () => import('../../pages/NotesBankPage'),
+    '/backlog': () => import('../../pages/BacklogManagerPage'),
+  }
+  map[to]?.().catch(() => {})
+}
+
 const STUDENT_NAV = [
   { label: 'Overview', to: '/dashboard', icon: Home },
   { label: 'AI NEET Tutor', to: '/ai-tutor', icon: Bot },
@@ -126,6 +143,8 @@ export function AppShell({
                 <li key={item.to}>
                   <Link
                     to={item.to}
+                    onMouseEnter={() => prefetchRoute(item.to)}
+                    onFocus={() => prefetchRoute(item.to)}
                     onClick={() => setMobileOpen(false)}
                     className={`flex w-full items-center justify-between rounded-full px-4 py-2.5 text-[13px] font-medium transition-colors ${
                       active

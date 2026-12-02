@@ -3,8 +3,9 @@ import { useMemo, useState } from 'react'
 import {
   AlertTriangle,
   ArrowUpRight,
+  BookOpen,
+  Flame,
   Info,
-  Loader2,
   Plus,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
@@ -13,6 +14,11 @@ import { AppShell } from '../components/layout/AppShell'
 import { useAuth } from '../context/AuthContext'
 import { TIME_RANGES, type TimeRangeKey } from '../data/dashboardContent'
 import { fetchPublishedExams } from '../services/examService'
+import {
+  getLastPracticedChapter,
+  getMistakeBank,
+  getTodayQuestionsCount,
+} from '../services/localStore'
 import {
   fetchBacklogItems,
   fetchPracticeAttempts,
@@ -278,6 +284,15 @@ export function DashboardPage() {
     TIME_RANGES.find((r) => r.key === timeRange)?.label.toUpperCase() ??
     'LAST 7 DAYS'
 
+  const lastChapter = useMemo(() => getLastPracticedChapter(), [])
+  const todayPyqCount = useMemo(() => getTodayQuestionsCount(), [])
+  const mistakeCount = useMemo(() => getMistakeBank().length, [])
+  const dailyPyqTarget = 50
+  const dailyPyqPct = Math.min(
+    100,
+    Math.round((todayPyqCount / dailyPyqTarget) * 100),
+  )
+
   return (
     <AppShell
       hideDefaultHeader
@@ -352,10 +367,84 @@ export function DashboardPage() {
         <StatusStrip profile={profile} />
       </div>
 
+      {/* Quick Resume & Daily PYQ Target */}
+      <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
+        <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/80 bg-white/85 px-4 py-3.5 shadow-xs backdrop-blur-md dark:border-slate-800 dark:bg-[#0d152a]">
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-teal-600 dark:text-teal-400">
+              <Flame className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Daily PYQ Target</span>
+            </div>
+            <p className="mt-1 text-sm font-bold tabular-nums text-slate-900 dark:text-white">
+              {todayPyqCount} / {dailyPyqTarget} PYQs today
+            </p>
+            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+              <div
+                className="h-full rounded-full bg-teal-500 transition-all"
+                style={{ width: `${dailyPyqPct}%` }}
+              />
+            </div>
+          </div>
+          <span className="rounded-full bg-teal-500/15 px-2.5 py-1 text-xs font-bold tabular-nums text-teal-700 dark:text-teal-300">
+            {dailyPyqPct}%
+          </span>
+        </div>
+
+        <Link
+          to={
+            lastChapter
+              ? `/ncert-practice?subject=${encodeURIComponent(lastChapter.subject)}&chapter=${encodeURIComponent(lastChapter.chapter)}`
+              : '/ncert-practice?subject=Biology&chapter=The%20Living%20World'
+          }
+          className="group flex items-center justify-between gap-3 rounded-2xl border border-white/80 bg-white/85 px-4 py-3.5 shadow-xs backdrop-blur-md transition-all hover:border-teal-500/50 dark:border-slate-800 dark:bg-[#0d152a]"
+        >
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400">
+              <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{lastChapter ? 'Continue Practicing' : 'Quick Start'}</span>
+            </div>
+            <p className="mt-1 truncate text-sm font-bold text-slate-900 group-hover:text-teal-700 dark:text-white dark:group-hover:text-teal-300">
+              {lastChapter ? lastChapter.chapter : 'The Living World (50 PYQs)'}
+            </p>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              {lastChapter
+                ? `${lastChapter.subject} · ${lastChapter.attempted}/${lastChapter.totalQuestions} solved`
+                : 'Biology Class 11 · Instant NCERT Check'}
+            </p>
+          </div>
+          <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-teal-600" aria-hidden="true" />
+        </Link>
+
+        <Link
+          to="/revision-centre"
+          className="group flex items-center justify-between gap-3 rounded-2xl border border-white/80 bg-white/85 px-4 py-3.5 shadow-xs backdrop-blur-md transition-all hover:border-amber-500/50 dark:border-slate-800 dark:bg-[#0d152a]"
+        >
+          <div>
+            <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+              <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Mistake Bank</span>
+            </div>
+            <p className="mt-1 text-sm font-bold tabular-nums text-slate-900 dark:text-white">
+              {mistakeCount > 0 ? `${mistakeCount} Mistakes to Revise` : 'All Clear'}
+            </p>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              {mistakeCount > 0
+                ? 'Review wrong PYQs with NCERT notes'
+                : 'Wrong PYQs auto-save here'}
+            </p>
+          </div>
+          <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-amber-600" aria-hidden="true" />
+        </Link>
+      </div>
+
       {loading ? (
-        <div className="flex items-center justify-center py-20 text-sm text-[#6b7280]">
-          <Loader2 className="mr-2 h-5 w-5 animate-spin" aria-hidden="true" />
-          Loading workspace...
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {[1, 2, 3, 4, 5, 6].map((n) => (
+            <div
+              key={n}
+              className="h-40 animate-pulse rounded-[20px] bg-white/70 dark:bg-[#0d152a]"
+            />
+          ))}
         </div>
       ) : (
         <div className="mt-6 grid grid-cols-1 gap-5 xl:grid-cols-12">

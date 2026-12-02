@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import {
   AlertCircle,
+  AlertTriangle,
   Bookmark,
   Check,
   Layers,
@@ -10,6 +11,7 @@ import {
   Sparkles,
   Trash2,
 } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { useAuth } from '../context/AuthContext'
 import { NCERT_QUESTION_BANK } from '../data/ncertQuestions'
@@ -18,7 +20,12 @@ import {
   FLASHCARDS_DATA,
   FORMULA_MNEMONICS,
 } from '../data/revisionMockData'
-import { getBookmarkedIds } from '../services/localStore'
+import {
+  getBookmarkedIds,
+  getMistakeBank,
+  removeMistake,
+  type MistakeItem,
+} from '../services/localStore'
 import {
   createRevisionItem,
   deleteRevisionItem,
@@ -31,9 +38,9 @@ const SUBJECTS: NeetSubject[] = ['Physics', 'Chemistry', 'Biology']
 
 export function RevisionCentrePage() {
   const { user } = useAuth()
-  const [tab, setTab] = useState<'flashcards' | 'sheets' | 'bookmarks' | 'queue'>(
-    'flashcards',
-  )
+  const [tab, setTab] = useState<
+    'flashcards' | 'sheets' | 'mistakes' | 'bookmarks' | 'queue'
+  >('flashcards')
   const [cardSubject, setCardSubject] = useState<'All' | NeetSubject>('All')
   const [cardClass, setCardClass] = useState<'All' | '11' | '12'>('All')
   const [cardChapter, setCardChapter] = useState<string>('All')
@@ -41,6 +48,7 @@ export function RevisionCentrePage() {
   const [flipped, setFlipped] = useState(false)
   const [sheetFilter, setSheetFilter] = useState<'All' | NeetSubject>('All')
   const [bookmarkIds] = useState<string[]>(() => getBookmarkedIds())
+  const [mistakes, setMistakes] = useState<MistakeItem[]>(() => getMistakeBank())
 
   const [items, setItems] = useState<RevisionItem[]>([])
   const [loading, setLoading] = useState(true)
@@ -146,6 +154,11 @@ export function RevisionCentrePage() {
           [
             { key: 'flashcards', label: 'Flashcards', icon: Layers },
             { key: 'sheets', label: 'Formulas & Mnemonics', icon: Sparkles },
+            {
+              key: 'mistakes',
+              label: `Mistake Bank (${mistakes.length})`,
+              icon: AlertTriangle,
+            },
             {
               key: 'bookmarks',
               label: `Bookmarks (${bookmarkedQuestions.length})`,
@@ -384,6 +397,77 @@ export function RevisionCentrePage() {
                 </p>
               </article>
             ))
+          )}
+        </div>
+      )}
+
+      {tab === 'mistakes' && (
+        <div className="space-y-4">
+          {mistakes.length === 0 ? (
+            <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-10 text-center dark:border-slate-800 dark:bg-[#0d152a]">
+              <p className="text-sm font-semibold text-slate-900 dark:text-white">
+                No mistakes saved yet
+              </p>
+              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                Any wrong PYQs from NCERT Practice are automatically added here for quick revision.
+              </p>
+              <Link
+                to="/ncert-practice"
+                className="mt-4 inline-flex rounded-full bg-teal-600 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-500"
+              >
+                Practice PYQs →
+              </Link>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+              {mistakes.map((m) => (
+                <article
+                  key={m.id}
+                  className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]"
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <span className="rounded-full bg-red-500/15 px-2.5 py-0.5 font-semibold text-red-700 dark:text-red-300">
+                        {m.subject} · {m.chapter} · NEET {m.year}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setMistakes(removeMistake(m.id))}
+                        className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-teal-600/10 px-2.5 py-1 font-semibold text-teal-700 hover:bg-teal-600/20 dark:text-teal-300"
+                      >
+                        <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Mark Revised</span>
+                      </button>
+                    </div>
+                    <h3 className="mt-3 text-sm font-semibold leading-relaxed text-slate-900 dark:text-slate-100">
+                      {m.question}
+                    </h3>
+                    <div className="mt-3 space-y-1.5 text-xs">
+                      <p className="rounded-lg bg-red-500/10 px-3 py-2 text-red-800 dark:text-red-200">
+                        <strong>Your pick:</strong> {m.options[m.selectedIndex] ?? '—'}
+                      </p>
+                      <p className="rounded-lg bg-teal-500/10 px-3 py-2 text-teal-800 dark:text-teal-200">
+                        <strong>Correct:</strong> {m.options[m.correctIndex]}
+                      </p>
+                    </div>
+                    <p className="mt-3 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                      <strong className="text-teal-600 dark:text-teal-400">
+                        {m.ncertRef}:
+                      </strong>{' '}
+                      {m.explanation}
+                    </p>
+                  </div>
+                  <div className="mt-4 flex justify-end">
+                    <Link
+                      to={`/ncert-practice?subject=${encodeURIComponent(m.subject)}&chapter=${encodeURIComponent(m.chapter)}`}
+                      className="text-xs font-semibold text-teal-600 hover:underline dark:text-teal-400"
+                    >
+                      Re-practice Chapter →
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
           )}
         </div>
       )}

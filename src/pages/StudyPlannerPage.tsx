@@ -12,7 +12,7 @@ import { AppShell } from '../components/layout/AppShell'
 import { useAuth } from '../context/AuthContext'
 import { NCERT_QUESTION_BANK } from '../data/ncertQuestions'
 import { NEET_SYLLABUS } from '../data/neetSyllabus'
-import { BIOLOGY_CHAPTER_CATALOG } from '../data/pyqs/biology'
+import { hasChapterPyqs } from '../data/pyqs/lazyCatalog'
 import {
   checkInDailyStreak,
   getStreakState,
@@ -271,17 +271,12 @@ export function StudyPlannerPage() {
                   {NEET_SYLLABUS.filter((item) => item.subject === subject).map(
                     (item) => {
                       const hasPyq =
-                        item.subject === 'Biology'
-                          ? BIOLOGY_CHAPTER_CATALOG.some(
-                              (b) =>
-                                b.chapter === item.chapter &&
-                                b.items.length > 0,
-                            )
-                          : NCERT_QUESTION_BANK.some(
-                              (q) =>
-                                q.subject === item.subject &&
-                                q.chapter === item.chapter,
-                            )
+                        hasChapterPyqs(item.subject, item.chapter) ||
+                        NCERT_QUESTION_BANK.some(
+                          (q) =>
+                            q.subject === item.subject &&
+                            q.chapter === item.chapter,
+                        )
                       return (
                         <option key={item.chapter} value={item.chapter}>
                           Class {item.classLevel} · {item.chapter}

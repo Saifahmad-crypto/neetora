@@ -5,22 +5,37 @@ import {
   Bookmark,
   BookOpen,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Clock,
+  Layers,
+  LayoutList,
   RotateCcw,
+  Search,
+  Sparkles,
   XCircle,
+  Zap,
 } from 'lucide-react'
+import { useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { useAuth } from '../context/AuthContext'
 import { type NcertMcq } from '../data/ncertQuestions'
 import { NEET_SYLLABUS } from '../data/neetSyllabus'
-import { BIOLOGY_CHAPTER_CATALOG } from '../data/pyqs/biology'
-import { CHEMISTRY_CHAPTER_CATALOG } from '../data/pyqs/chemistry'
-import { PHYSICS_CHAPTER_CATALOG } from '../data/pyqs/physics'
 import {
+  CHAPTER_META_INDEX,
+  loadChapterQuestions,
+  loadSubjectQuestions,
+} from '../data/pyqs/lazyCatalog'
+import {
+  addMistakes,
   checkInDailyStreak,
   getBookmarkedIds,
+  getChapterProgressMap,
   saveLocalAttempt,
   toggleBookmarkId,
+  updateChapterProgress,
+  type ChapterProgress,
+  type MistakeItem,
 } from '../services/localStore'
 import { logStudySession, savePracticeAttempt } from '../services/studyService'
 import type { NeetSubject } from '../types/database'
@@ -28,14 +43,60 @@ import type { NeetSubject } from '../types/database'
 const SUBJECTS: NeetSubject[] = ['Biology', 'Physics', 'Chemistry']
 const YEARS = ['All', '2025', '2024', '2023', '2022', '2021', '2020', '2019'] as const
 
+type PracticeMode = 'focus' | 'list'
+type QuestionFilter = 'all' | 'unattempted' | 'wrong' | 'bookmarked'
+
+function QuestionSkeleton() {
+  return (
+    <div className="space-y-4">
+      <div className="h-14 animate-pulse rounded-2xl bg-slate-200/70 dark:bg-slate-800/60" />
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#0d152a]">
+        <div className="h-4 w-48 animate-pulse rounded bg-slate-200 dark:bg-slate-800" />
+        <div className="mt-4 h-6 w-full animate-pulse rounded bg-slate-200 dark:bg-slate-800" />
+        <div className="mt-2 h-6 w-3/4 animate-pulse rounded bg-slate-200 dark:bg-slate-800" />
+        <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {[1, 2, 3, 4].map((n) => (
+            <div
+              key={n}
+              className="h-12 animate-pulse rounded-xl bg-slate-100 dark:bg-slate-800/80"
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export function NcertPracticePage() {
   const { user } = useAuth()
-  const [selectedSubject, setSelectedSubject] = useState<NeetSubject>('Biology')
+  const [searchParams, setSearchParams] = useSearchParams()
+
+  const initialSubject = ((): NeetSubject => {
+    const s = searchParams.get('subject')
+    return s === 'Biology' || s === 'Physics' || s === 'Chemistry' ? s : 'Biology'
+  })()
+  const initialChapter = searchParams.get('chapter') || 'All'
+
+  const [selectedSubject, setSelectedSubject] = useState<NeetSubject>(initialSubject)
   const [selectedClass, setSelectedClass] = useState<'All' | '11' | '12'>('All')
-  const [selectedChapter, setSelectedChapter] = useState<string>('All')
+  const [selectedChapter, setSelectedChapter] = useState<string>(initialChapter)
   const [selectedYear, setSelectedYear] = useState<string>('All')
   const [bookmarkedOnly, setBookmarkedOnly] = useState(false)
+  const [chapterSearch, setChapterSearch] = useState('')
+
   const [bookmarks, setBookmarks] = useState<string[]>(() => getBookmarkedIds())
+  const [progressMap, setProgressMap] = useState<Record<string, ChapterProgress>>(() =>
+    getChapterProgressMap(),
+  )
+
+  const [loadedPool, setLoadedPool] = useState<NcertMcq[]>([])
+  const [loadingQuestions, setLoadingQuestions] = useState(false)
+
+  const [practiceMode, setPracticeMode] = useState<PracticeMode>('focus')
+  const [instantCheck, setInstantCheck] = useState(true)
+  const [questionFilter, setQuestionFilter] = useState<QuestionFilter>('all')
+  const [activeIndex, setActiveIndex] = useState(0)
+  const [showPalette, setShowPalette] = useState(false)
 
   const [answers, setAnswers] = useState<Record<string, number>>({})
   const [submitted, setSubmitted] = useState(false)
@@ -43,112 +104,92 @@ export function NcertPracticePage() {
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [savedBanner, setSavedBanner] = useState(false)
+  const [mistakesSavedCount, setMistakesSavedCount] = useState(0)
 
   const showChapterDirectory =
     selectedChapter === 'All' && selectedYear === 'All' && !bookmarkedOnly
 
+  // Lazy-load only the selected chapter (or subject if filtering across chapters)
   useEffect(() => {
-    if (submitted || showChapterDirectory) return
+    if (showChapterDirectory) {
+      setLoadedPool([])
+      setLoadingQuestions(false)
+      return
+    }
+    let active = true
+    setLoadingQuestions(true)
+    const loader =
+      selectedChapter !== 'All'
+        ? loadChapterQuestions(selectedSubject, selectedChapter)
+        : loadSubjectQuestions(selectedSubject)
+
+    loader
+      .then((items) => {
+        if (active) {
+          setLoadedPool(items)
+          setActiveIndex(0)
+        }
+      })
+      .catch(() => {
+        if (active) setError('Failed to load chapter PYQs. Please retry.')
+      })
+      .finally(() => {
+        if (active) setLoadingQuestions(false)
+      })
+
+    return () => {
+      active = false
+    }
+  }, [selectedSubject, selectedChapter, showChapterDirectory])
+
+  // Practice timer runs only inside active chapter/question practice
+  useEffect(() => {
+    if (submitted || showChapterDirectory || loadingQuestions) return
     const timer = window.setInterval(() => {
       setSecondsSpent((s) => s + 1)
     }, 1000)
     return () => window.clearInterval(timer)
-  }, [submitted, showChapterDirectory])
-
-  const biologyQuestions = useMemo<NcertMcq[]>(
-    () =>
-      BIOLOGY_CHAPTER_CATALOG.flatMap((entry) =>
-        entry.items.map((item) => ({
-          id: item.id,
-          subject: 'Biology' as const,
-          classLevel: item.class,
-          chapter: item.chapter,
-          year: item.year,
-          ncertRef: item.ncertRef,
-          question: item.question,
-          options: item.options,
-          correctIndex: item.correctIndex,
-          explanation: item.ncertExplanation,
-        })),
-      ),
-    [],
-  )
-
-  const physicsQuestions = useMemo<NcertMcq[]>(
-    () =>
-      PHYSICS_CHAPTER_CATALOG.flatMap((entry) =>
-        entry.items.map((item) => ({
-          id: item.id,
-          subject: 'Physics' as const,
-          classLevel: item.class,
-          chapter: item.chapter,
-          year: item.year,
-          ncertRef: item.ncertRef,
-          question: item.question,
-          options: item.options,
-          correctIndex: item.correctIndex,
-          explanation: item.ncertExplanation,
-        })),
-      ),
-    [],
-  )
-
-  const chemistryQuestions = useMemo<NcertMcq[]>(
-    () =>
-      CHEMISTRY_CHAPTER_CATALOG.flatMap((entry) =>
-        entry.items.map((item) => ({
-          id: item.id,
-          subject: 'Chemistry' as const,
-          classLevel: item.class,
-          chapter: item.chapter,
-          year: item.year,
-          ncertRef: item.ncertRef,
-          question: item.question,
-          options: item.options,
-          correctIndex: item.correctIndex,
-          explanation: item.ncertExplanation,
-        })),
-      ),
-    [],
-  )
+  }, [submitted, showChapterDirectory, loadingQuestions])
 
   const chapters = useMemo(() => {
-    const pool =
-      selectedSubject === 'Biology'
-        ? biologyQuestions
-        : selectedSubject === 'Physics'
-          ? physicsQuestions
-          : chemistryQuestions
-
-    const countByChapter = new Map<string, number>()
-    for (const q of pool) {
-      countByChapter.set(q.chapter, (countByChapter.get(q.chapter) ?? 0) + 1)
+    const metaMap = new Map<string, number>()
+    for (const m of CHAPTER_META_INDEX) {
+      if (m.subject === selectedSubject) {
+        metaMap.set(m.chapter, m.count)
+      }
     }
+    const q = chapterSearch.trim().toLowerCase()
 
     return NEET_SYLLABUS.filter(
       (item) =>
         item.subject === selectedSubject &&
-        (selectedClass === 'All' || item.classLevel === selectedClass),
+        (selectedClass === 'All' || item.classLevel === selectedClass) &&
+        (!q || item.chapter.toLowerCase().includes(q)),
     ).map((item) => {
-      const count = countByChapter.get(item.chapter) ?? 0
+      const count = metaMap.get(item.chapter) ?? 0
+      const progress = progressMap[`${selectedSubject}:${item.chapter}`]
       return {
         name: item.chapter,
         classLevel: item.classLevel,
         hasData: count > 0,
         count,
+        progress,
       }
     })
-  }, [biologyQuestions, physicsQuestions, chemistryQuestions, selectedSubject, selectedClass])
+  }, [selectedSubject, selectedClass, chapterSearch, progressMap])
 
-  const questions = useMemo(() => {
-    const pool =
-      selectedSubject === 'Biology'
-        ? biologyQuestions
-        : selectedSubject === 'Physics'
-          ? physicsQuestions
-          : chemistryQuestions
+  const totalSubjectPyqs = useMemo(
+    () =>
+      CHAPTER_META_INDEX.filter(
+        (m) =>
+          m.subject === selectedSubject &&
+          (selectedClass === 'All' || m.classLevel === selectedClass),
+      ).reduce((sum, m) => sum + m.count, 0),
+    [selectedSubject, selectedClass],
+  )
 
-    return pool.filter(
+  const baseQuestions = useMemo(() => {
+    return loadedPool.filter(
       (q) =>
         (selectedClass === 'All' || q.classLevel === selectedClass) &&
         (selectedChapter === 'All' || q.chapter === selectedChapter) &&
@@ -156,10 +197,7 @@ export function NcertPracticePage() {
         (!bookmarkedOnly || bookmarks.includes(q.id)),
     )
   }, [
-    biologyQuestions,
-    physicsQuestions,
-    chemistryQuestions,
-    selectedSubject,
+    loadedPool,
     selectedClass,
     selectedChapter,
     selectedYear,
@@ -167,42 +205,154 @@ export function NcertPracticePage() {
     bookmarks,
   ])
 
+  const questions = useMemo(() => {
+    if (questionFilter === 'all') return baseQuestions
+    if (questionFilter === 'unattempted') {
+      return baseQuestions.filter((q) => answers[q.id] === undefined)
+    }
+    if (questionFilter === 'wrong') {
+      return baseQuestions.filter(
+        (q) => answers[q.id] !== undefined && answers[q.id] !== q.correctIndex,
+      )
+    }
+    return baseQuestions.filter((q) => bookmarks.includes(q.id))
+  }, [baseQuestions, questionFilter, answers, bookmarks])
+
+  useEffect(() => {
+    if (activeIndex >= questions.length && questions.length > 0) {
+      setActiveIndex(0)
+    }
+  }, [questions.length, activeIndex])
+
   const handleToggleBookmark = (id: string) => {
     setBookmarks(toggleBookmarkId(id))
   }
 
   const handleSelectOption = (questionId: string, optionIndex: number) => {
     if (submitted) return
+    if (instantCheck && answers[questionId] !== undefined) return
     setAnswers((prev) => ({ ...prev, [questionId]: optionIndex }))
   }
 
+  // Keyboard shortcuts in Focus Mode (1-4 / A-D, ArrowLeft, ArrowRight, B)
+  useEffect(() => {
+    if (
+      showChapterDirectory ||
+      loadingQuestions ||
+      practiceMode !== 'focus' ||
+      questions.length === 0
+    ) {
+      return
+    }
+    const currentQ = questions[activeIndex]
+    if (!currentQ) return
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT')
+      ) {
+        return
+      }
+      if (e.key === 'ArrowRight') {
+        e.preventDefault()
+        setActiveIndex((i) => Math.min(questions.length - 1, i + 1))
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault()
+        setActiveIndex((i) => Math.max(0, i - 1))
+      } else if (e.key.toLowerCase() === 'b') {
+        e.preventDefault()
+        handleToggleBookmark(currentQ.id)
+      } else if (!submitted) {
+        const keyMap: Record<string, number> = {
+          '1': 0,
+          '2': 1,
+          '3': 2,
+          '4': 3,
+          a: 0,
+          b: 1,
+          c: 2,
+          d: 3,
+        }
+        const idx = keyMap[e.key.toLowerCase()]
+        if (idx !== undefined && currentQ.options[idx] !== undefined) {
+          e.preventDefault()
+          handleSelectOption(currentQ.id, idx)
+        }
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  })
+
   const handleSubmit = async () => {
-    if (questions.length === 0) return
+    if (baseQuestions.length === 0) return
     setError(null)
 
     let correct = 0
     let wrong = 0
-    for (const q of questions) {
+    const mistakes: MistakeItem[] = []
+    const nowIso = new Date().toISOString()
+
+    for (const q of baseQuestions) {
       const pick = answers[q.id]
       if (pick === undefined) continue
-      if (pick === q.correctIndex) correct += 1
-      else wrong += 1
+      if (pick === q.correctIndex) {
+        correct += 1
+      } else {
+        wrong += 1
+        mistakes.push({
+          id: q.id,
+          subject: q.subject,
+          chapter: q.chapter,
+          year: q.year,
+          ncertRef: q.ncertRef,
+          question: q.question,
+          options: q.options,
+          correctIndex: q.correctIndex,
+          selectedIndex: pick,
+          explanation: q.explanation,
+          addedAt: nowIso,
+        })
+      }
     }
+
     const score = correct * 4 - wrong
     const chapterLabel =
       selectedChapter === 'All' ? `${selectedSubject} PYQs` : selectedChapter
 
-    // Always persist locally for offline analytics & daily streak
+    if (mistakes.length > 0) {
+      addMistakes(mistakes)
+    }
+    setMistakesSavedCount(mistakes.length)
+
+    if (selectedChapter !== 'All') {
+      const nextMap = updateChapterProgress({
+        subject: selectedSubject,
+        chapter: selectedChapter,
+        attempted: correct + wrong,
+        correct,
+        wrong,
+        totalQuestions: baseQuestions.length,
+        bestScore: score,
+        lastPracticedAt: nowIso,
+      })
+      setProgressMap(nextMap)
+    }
+
     saveLocalAttempt({
       id: `loc-${Date.now()}`,
       subject: selectedSubject,
       chapter: chapterLabel,
-      totalQuestions: questions.length,
+      totalQuestions: baseQuestions.length,
       correct,
       wrong,
       score,
       secondsSpent: Math.max(1, secondsSpent),
-      createdAt: new Date().toISOString(),
+      createdAt: nowIso,
     })
     checkInDailyStreak()
 
@@ -217,7 +367,7 @@ export function NcertPracticePage() {
         savePracticeAttempt(user.id, {
           subject: selectedSubject,
           chapter: chapterLabel,
-          total_questions: questions.length,
+          total_questions: baseQuestions.length,
           correct_count: correct,
           wrong_count: wrong,
           score,
@@ -227,7 +377,7 @@ export function NcertPracticePage() {
           topic: chapterLabel,
           duration_minutes: Math.max(1, Math.round(secondsSpent / 60)),
           questions_solved: correct + wrong,
-          session_date: new Date().toISOString().slice(0, 10),
+          session_date: nowIso.slice(0, 10),
         }),
       ])
       setSubmitted(true)
@@ -248,9 +398,14 @@ export function NcertPracticePage() {
     nextChapter?: string,
     nextYear?: string,
   ) => {
+    const resolvedSubject = nextSubject ?? selectedSubject
+    const resolvedChapter =
+      nextChapter ?? (nextSubject || nextClass ? 'All' : selectedChapter)
+
     if (nextSubject) {
       setSelectedSubject(nextSubject)
       setSelectedChapter('All')
+      setChapterSearch('')
     }
     if (nextClass) {
       setSelectedClass(nextClass)
@@ -258,27 +413,162 @@ export function NcertPracticePage() {
     }
     if (nextChapter) setSelectedChapter(nextChapter)
     if (nextYear) setSelectedYear(nextYear)
+
+    if (resolvedChapter !== 'All') {
+      setSearchParams({ subject: resolvedSubject, chapter: resolvedChapter }, { replace: true })
+    } else {
+      setSearchParams({}, { replace: true })
+    }
+
     setAnswers({})
     setSubmitted(false)
     setSecondsSpent(0)
     setSavedBanner(false)
+    setMistakesSavedCount(0)
+    setQuestionFilter('all')
+    setActiveIndex(0)
     setError(null)
   }
 
-  const correctCount = questions.filter(
+  const handleRetryWrongOnly = () => {
+    const wrongIds = new Set(
+      baseQuestions
+        .filter((q) => answers[q.id] !== undefined && answers[q.id] !== q.correctIndex)
+        .map((q) => q.id),
+    )
+    if (wrongIds.size === 0) return
+    const nextAnswers = { ...answers }
+    for (const id of wrongIds) {
+      delete nextAnswers[id]
+    }
+    setAnswers(nextAnswers)
+    setSubmitted(false)
+    setQuestionFilter('unattempted')
+    setActiveIndex(0)
+  }
+
+  const correctCount = baseQuestions.filter(
     (q) => answers[q.id] === q.correctIndex,
   ).length
-  const wrongCount = questions.filter(
+  const wrongCount = baseQuestions.filter(
     (q) => answers[q.id] !== undefined && answers[q.id] !== q.correctIndex,
   ).length
+  const attemptedCount = correctCount + wrongCount
   const score = correctCount * 4 - wrongCount
+  const accuracyPct =
+    attemptedCount > 0 ? Math.round((correctCount / attemptedCount) * 100) : 0
+
+  const renderQuestionCard = (q: NcertMcq, index: number) => {
+    const picked = answers[q.id]
+    const isBookmarked = bookmarks.includes(q.id)
+    const revealAnswer = submitted || (instantCheck && picked !== undefined)
+
+    return (
+      <article
+        key={q.id}
+        className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-[#0d152a]"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+          <span className="font-medium">
+            Q{index + 1} · NEET {q.year} · Class {q.classLevel} · {q.chapter}
+          </span>
+          <div className="flex items-center gap-2">
+            <span className="rounded-full bg-slate-100 px-2 py-0.5 font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+              +4 / -1
+            </span>
+            <button
+              type="button"
+              onClick={() => handleToggleBookmark(q.id)}
+              aria-label={isBookmarked ? 'Remove bookmark' : 'Bookmark PYQ'}
+              className={`cursor-pointer rounded-lg p-1.5 transition-colors ${
+                isBookmarked
+                  ? 'bg-amber-500/15 text-amber-500'
+                  : 'text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800'
+              }`}
+            >
+              <Bookmark
+                className={`h-4 w-4 ${isBookmarked ? 'fill-amber-500' : ''}`}
+                aria-hidden="true"
+              />
+            </button>
+          </div>
+        </div>
+
+        <h2 className="mt-3 text-base font-medium leading-relaxed text-slate-900 dark:text-slate-100">
+          {q.question}
+        </h2>
+
+        <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          {q.options.map((opt, idx) => {
+            const isSelected = picked === idx
+            const isCorrect = q.correctIndex === idx
+
+            let style =
+              'border-slate-200 bg-slate-50 hover:border-teal-500/60 hover:bg-teal-50/40 dark:border-slate-700 dark:bg-[#131d38] dark:hover:border-teal-500/50'
+            if (revealAnswer) {
+              if (isCorrect) {
+                style =
+                  'border-teal-500 bg-teal-500/15 text-teal-900 dark:text-teal-200'
+              } else if (isSelected && !isCorrect) {
+                style =
+                  'border-red-500 bg-red-500/15 text-red-900 dark:text-red-200'
+              }
+            } else if (isSelected) {
+              style =
+                'border-violet-600 bg-violet-600/15 text-violet-900 dark:text-violet-200'
+            }
+
+            return (
+              <button
+                key={`${q.id}-${idx}`}
+                type="button"
+                disabled={submitted || (instantCheck && picked !== undefined)}
+                onClick={() => handleSelectOption(q.id, idx)}
+                className={`flex cursor-pointer items-center justify-between gap-2 rounded-xl border px-4 py-3 text-left text-sm transition-all disabled:cursor-default ${style}`}
+              >
+                <span className="flex items-start gap-2.5">
+                  <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-white/80 text-[11px] font-bold text-slate-600 shadow-2xs dark:bg-slate-900/60 dark:text-slate-300">
+                    {String.fromCharCode(65 + idx)}
+                  </span>
+                  <span>{opt}</span>
+                </span>
+                {revealAnswer && isCorrect && (
+                  <CheckCircle2
+                    className="h-4 w-4 shrink-0 text-teal-500"
+                    aria-hidden="true"
+                  />
+                )}
+                {revealAnswer && isSelected && !isCorrect && (
+                  <XCircle
+                    className="h-4 w-4 shrink-0 text-red-500"
+                    aria-hidden="true"
+                  />
+                )}
+              </button>
+            )
+          })}
+        </div>
+
+        {revealAnswer && (
+          <div className="mt-4 space-y-1.5 rounded-xl border border-slate-200/70 bg-slate-50 p-3.5 text-xs leading-relaxed text-slate-700 dark:border-slate-700/60 dark:bg-[#131d38] dark:text-slate-300">
+            <p className="font-semibold text-teal-600 dark:text-teal-400">
+              {q.ncertRef}
+            </p>
+            <p>
+              <strong>Explanation:</strong> {q.explanation}
+            </p>
+          </div>
+        )}
+      </article>
+    )
+  }
 
   return (
     <AppShell
       title="Chapter-wise PYQs & NCERT Practice"
       subtitle="Filter by subject, class, chapter & NEET year · +4 / -1 marking"
     >
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           {SUBJECTS.map((subj) => (
             <button
@@ -312,9 +602,9 @@ export function NcertPracticePage() {
             aria-label="Filter by chapter"
             value={selectedChapter}
             onChange={(e) => handleReset(undefined, undefined, e.target.value)}
-            className="rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-200"
+            className="max-w-[230px] rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-200"
           >
-            <option value="All">All Chapters (Select to Practice)</option>
+            <option value="All">All Chapters (Directory)</option>
             {chapters.map((ch) => (
               <option key={ch.name} value={ch.name} disabled={!ch.hasData}>
                 {ch.hasData ? `${ch.name} (${ch.count})` : `${ch.name} (Coming soon)`}
@@ -340,7 +630,7 @@ export function NcertPracticePage() {
           <button
             type="button"
             onClick={() => setBookmarkedOnly((b) => !b)}
-            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium ${
+            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium transition-colors ${
               bookmarkedOnly
                 ? 'bg-amber-500 text-slate-950'
                 : 'border border-slate-200 bg-white text-slate-600 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-300'
@@ -364,99 +654,162 @@ export function NcertPracticePage() {
 
       {submitted && (
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-teal-500/30 bg-teal-500/10 p-4 text-sm">
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-3">
             <BookOpen className="h-5 w-5 text-teal-600 dark:text-teal-400" aria-hidden="true" />
-            <span>
-              Score: <strong>{score}</strong> / {questions.length * 4} (
-              {correctCount} correct, {wrongCount} wrong ·{' '}
-              {questions.length > 0
-                ? `${Math.round(secondsSpent / Math.max(1, correctCount + wrongCount))}s/Q`
-                : '0s'}
-              ){savedBanner ? ' · Synced to cloud' : ' · Saved offline'}
-            </span>
+            <div>
+              <p className="font-semibold text-slate-900 dark:text-white">
+                Score: <span className="tabular-nums">{score}</span> /{' '}
+                {baseQuestions.length * 4} · {accuracyPct}% Accuracy
+              </p>
+              <p className="text-xs text-slate-600 dark:text-slate-300">
+                {correctCount} correct, {wrongCount} wrong ·{' '}
+                {attemptedCount > 0
+                  ? `${Math.round(secondsSpent / attemptedCount)}s/Q`
+                  : '0s'}
+                {mistakesSavedCount > 0
+                  ? ` · ${mistakesSavedCount} added to Mistake Bank`
+                  : ''}
+                {savedBanner ? ' · Synced to cloud' : ' · Saved locally'}
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            {wrongCount > 0 && (
+              <button
+                type="button"
+                onClick={handleRetryWrongOnly}
+                className="cursor-pointer rounded-full bg-amber-500 px-3.5 py-1.5 text-xs font-semibold text-slate-950 hover:bg-amber-400"
+              >
+                Retry {wrongCount} Wrong Only
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => handleReset()}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-teal-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-teal-500"
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Full Retry</span>
+            </button>
           </div>
         </div>
       )}
 
       {showChapterDirectory ? (
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-base font-semibold text-slate-900 dark:text-white">
                 {selectedSubject} · Chapter-wise PYQs
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Select any chapter below to practice its NEET PYQs one chapter at a time.
+                Select any chapter to practice with Focus Mode, instant NCERT explanations & +4/-1 timer.
               </p>
             </div>
-            <span className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-300">
-              {chapters.length} Chapters · {questions.length} PYQs
-            </span>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="relative">
+                <Search
+                  className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-slate-400"
+                  aria-hidden="true"
+                />
+                <input
+                  type="search"
+                  value={chapterSearch}
+                  onChange={(e) => setChapterSearch(e.target.value)}
+                  placeholder="Search chapter..."
+                  aria-label="Search chapters"
+                  className="w-48 rounded-full border border-slate-200 bg-white py-1.5 pr-3 pl-8 text-xs text-slate-800 placeholder:text-slate-400 focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-100"
+                />
+              </div>
+              <span className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-300">
+                {chapters.length} Chapters · {totalSubjectPyqs} PYQs
+              </span>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {chapters.map((ch, idx) => (
-              <button
-                key={ch.name}
-                type="button"
-                disabled={!ch.hasData}
-                onClick={() => handleReset(undefined, undefined, ch.name)}
-                className={`group flex flex-col justify-between rounded-2xl border p-4 text-left transition-all ${
-                  ch.hasData
-                    ? 'cursor-pointer border-slate-200 bg-white hover:border-teal-500/60 hover:shadow-sm dark:border-slate-800 dark:bg-[#0d152a] dark:hover:border-teal-500/50'
-                    : 'cursor-not-allowed border-dashed border-slate-200 bg-slate-50/70 opacity-60 dark:border-slate-800 dark:bg-[#0d152a]/50'
-                }`}
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <span className="inline-flex rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-                    Class {ch.classLevel} · Ch {idx + 1}
-                  </span>
-                  <span
-                    className={`text-[11px] font-semibold ${
-                      ch.hasData
-                        ? 'text-teal-600 dark:text-teal-400'
-                        : 'text-slate-400'
-                    }`}
-                  >
-                    {ch.hasData ? `${ch.count} PYQs` : 'Coming soon'}
-                  </span>
-                </div>
-                <p className="mt-2.5 text-sm font-semibold text-slate-900 group-hover:text-teal-700 dark:text-white dark:group-hover:text-teal-300">
-                  {ch.name}
-                </p>
-                {ch.hasData && (
-                  <span className="mt-3 text-xs font-medium text-slate-500 group-hover:text-teal-600 dark:text-slate-400 dark:group-hover:text-teal-400">
-                    Practice Chapter →
-                  </span>
-                )}
-              </button>
-            ))}
+            {chapters.map((ch, idx) => {
+              const prog = ch.progress
+              const pct =
+                prog && ch.count > 0
+                  ? Math.min(100, Math.round((prog.attempted / ch.count) * 100))
+                  : 0
+              const chAcc =
+                prog && prog.attempted > 0
+                  ? Math.round((prog.correct / prog.attempted) * 100)
+                  : null
+
+              return (
+                <button
+                  key={ch.name}
+                  type="button"
+                  disabled={!ch.hasData}
+                  onClick={() => handleReset(undefined, undefined, ch.name)}
+                  className={`group flex flex-col justify-between rounded-2xl border p-4 text-left transition-all ${
+                    ch.hasData
+                      ? 'cursor-pointer border-slate-200 bg-white hover:border-teal-500/60 hover:shadow-sm dark:border-slate-800 dark:bg-[#0d152a] dark:hover:border-teal-500/50'
+                      : 'cursor-not-allowed border-dashed border-slate-200 bg-slate-50/70 opacity-60 dark:border-slate-800 dark:bg-[#0d152a]/50'
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-2">
+                      <span className="inline-flex rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                        Class {ch.classLevel} · Ch {idx + 1}
+                      </span>
+                      <span
+                        className={`text-[11px] font-semibold ${
+                          ch.hasData
+                            ? 'text-teal-600 dark:text-teal-400'
+                            : 'text-slate-400'
+                        }`}
+                      >
+                        {ch.hasData ? `${ch.count} PYQs` : 'Coming soon'}
+                      </span>
+                    </div>
+                    <p className="mt-2.5 text-sm font-semibold text-slate-900 group-hover:text-teal-700 dark:text-white dark:group-hover:text-teal-300">
+                      {ch.name}
+                    </p>
+                  </div>
+
+                  {ch.hasData && (
+                    <div className="mt-3 space-y-1.5">
+                      {prog ? (
+                        <>
+                          <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                            <span>
+                              {prog.attempted}/{ch.count} solved
+                            </span>
+                            {chAcc !== null && (
+                              <span className="font-semibold text-teal-600 dark:text-teal-400">
+                                {chAcc}% acc
+                              </span>
+                            )}
+                          </div>
+                          <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                            <div
+                              className="h-full rounded-full bg-teal-500 transition-all"
+                              style={{ width: `${pct}%` }}
+                            />
+                          </div>
+                        </>
+                      ) : (
+                        <span className="inline-block text-xs font-medium text-slate-500 group-hover:text-teal-600 dark:text-slate-400 dark:group-hover:text-teal-400">
+                          Practice Chapter →
+                        </span>
+                      )}
+                    </div>
+                  )}
+                </button>
+              )
+            })}
           </div>
         </div>
-      ) : questions.length === 0 ? (
+      ) : loadingQuestions ? (
+        <QuestionSkeleton />
+      ) : baseQuestions.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-8 text-center dark:border-slate-800 dark:bg-[#0d152a]">
-          <p className="text-sm font-semibold">
-            {selectedSubject === 'Biology' && biologyQuestions.length === 0
-              ? 'Biology chapter PYQs are coming soon'
-              : 'No PYQs match the selected filters'}
-          </p>
-          {selectedSubject === 'Biology' && (
-            <div className="mx-auto mt-4 grid max-w-2xl grid-cols-1 gap-2 text-left sm:grid-cols-2">
-              {BIOLOGY_CHAPTER_CATALOG.map((ch) => (
-                <div
-                  key={ch.slug}
-                  className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs dark:border-slate-700 dark:bg-[#131d38]"
-                >
-                  <span className="font-medium">
-                    Class {ch.class} · {ch.chapter}
-                  </span>
-                  <span className="rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-amber-700 dark:text-amber-300">
-                    {ch.items.length > 0 ? `${ch.items.length} Qs` : 'Coming soon'}
-                  </span>
-                </div>
-              ))}
-            </div>
-          )}
+          <p className="text-sm font-semibold">No PYQs match the selected filters</p>
           <button
             type="button"
             onClick={() => {
@@ -464,160 +817,276 @@ export function NcertPracticePage() {
               setSelectedChapter('All')
               setSelectedYear('All')
               setBookmarkedOnly(false)
+              setSearchParams({}, { replace: true })
             }}
             className="mt-4 cursor-pointer rounded-full bg-violet-600 px-4 py-2 text-xs font-semibold text-white"
           >
-            Reset Filters
+            Back to Chapter Directory
           </button>
         </div>
       ) : (
-        <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-[#0d152a]">
-            <button
-              type="button"
-              onClick={() => {
-                setBookmarkedOnly(false)
-                handleReset(undefined, undefined, 'All', 'All')
-              }}
-              className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-teal-700 hover:underline dark:text-teal-400"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>All {selectedSubject} Chapters</span>
-            </button>
-            <div className="flex items-center gap-3">
-              <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
-                {selectedChapter !== 'All' ? selectedChapter : 'Filtered PYQs'} ·{' '}
-                <strong>{questions.length}</strong> Qs
+        <div className="space-y-4 pb-20 sm:pb-6">
+          {/* Chapter Top Practice Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-[#0d152a]">
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  setBookmarkedOnly(false)
+                  handleReset(undefined, undefined, 'All', 'All')
+                }}
+                className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-teal-700 hover:underline dark:text-teal-400"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>All {selectedSubject} Chapters</span>
+              </button>
+              <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">
+                {selectedChapter !== 'All' ? selectedChapter : 'Filtered PYQs'}
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setInstantCheck((v) => !v)}
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+                  instantCheck
+                    ? 'bg-teal-500/15 text-teal-700 dark:text-teal-300'
+                    : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+                }`}
+                title="Reveal NCERT explanation immediately after picking an option"
+              >
+                <Zap className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{instantCheck ? 'Instant Check: ON' : 'Test Mode'}</span>
+              </button>
+
+              <div className="inline-flex rounded-full border border-slate-200 bg-slate-50 p-0.5 dark:border-slate-700 dark:bg-[#131d38]">
+                <button
+                  type="button"
+                  onClick={() => setPracticeMode('focus')}
+                  className={`inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium ${
+                    practiceMode === 'focus'
+                      ? 'bg-[#111111] text-white dark:bg-violet-600'
+                      : 'text-slate-600 dark:text-slate-300'
+                  }`}
+                >
+                  <Sparkles className="h-3 w-3" aria-hidden="true" />
+                  <span>Focus</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPracticeMode('list')}
+                  className={`inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium ${
+                    practiceMode === 'list'
+                      ? 'bg-[#111111] text-white dark:bg-violet-600'
+                      : 'text-slate-600 dark:text-slate-300'
+                  }`}
+                >
+                  <LayoutList className="h-3 w-3" aria-hidden="true" />
+                  <span>List</span>
+                </button>
+              </div>
+
+              <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium tabular-nums text-slate-700 dark:bg-slate-800 dark:text-slate-200">
                 <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>
                   {Math.floor(secondsSpent / 60)}:
                   {String(secondsSpent % 60).padStart(2, '0')}
                 </span>
               </span>
-              {submitted && (
-                <button
-                  type="button"
-                  onClick={() => handleReset()}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-teal-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-teal-500"
-                >
-                  <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Retry</span>
-                </button>
-              )}
             </div>
           </div>
-          {questions.map((q, index) => {
-            const picked = answers[q.id]
-            const isBookmarked = bookmarks.includes(q.id)
-            return (
-              <article
-                key={q.id}
-                className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-[#0d152a]"
+
+          {/* Sub-filters & Progress bar */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
+              {(
+                [
+                  ['all', `All (${baseQuestions.length})`],
+                  [
+                    'unattempted',
+                    `Unattempted (${baseQuestions.length - attemptedCount})`,
+                  ],
+                  ['wrong', `Wrong (${wrongCount})`],
+                  [
+                    'bookmarked',
+                    `Bookmarked (${baseQuestions.filter((q) => bookmarks.includes(q.id)).length})`,
+                  ],
+                ] as const
+              ).map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => {
+                    setQuestionFilter(key)
+                    setActiveIndex(0)
+                  }}
+                  className={`cursor-pointer rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+                    questionFilter === key
+                      ? 'bg-teal-600 text-white'
+                      : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-300'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            {practiceMode === 'focus' && questions.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setShowPalette((p) => !p)}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-200"
               >
-                <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-                  <span>
-                    Q{index + 1} · NEET {q.year} · Class {q.classLevel} ·{' '}
-                    {q.chapter}
-                  </span>
-                  <div className="flex items-center gap-2">
-                    <span>+4 / -1</span>
+                <Layers className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{showPalette ? 'Hide Palette' : `Palette (${activeIndex + 1}/${questions.length})`}</span>
+              </button>
+            )}
+          </div>
+
+          {/* Question Progress Bar */}
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+            <div
+              className="h-full rounded-full bg-teal-500 transition-all"
+              style={{
+                width: `${
+                  baseQuestions.length > 0
+                    ? Math.round((attemptedCount / baseQuestions.length) * 100)
+                    : 0
+                }%`,
+              }}
+            />
+          </div>
+
+          {questions.length === 0 ? (
+            <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-8 text-center dark:border-slate-800 dark:bg-[#0d152a]">
+              <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
+                No questions in this filter.
+              </p>
+              <button
+                type="button"
+                onClick={() => setQuestionFilter('all')}
+                className="mt-3 cursor-pointer rounded-full bg-teal-600 px-4 py-1.5 text-xs font-semibold text-white"
+              >
+                Show All Questions
+              </button>
+            </div>
+          ) : practiceMode === 'focus' ? (
+            <div className="space-y-4">
+              {showPalette && (
+                <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#0d152a]">
+                  <div className="mb-2 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                    <span>Jump to Question (Keys: 1-4 / A-D, ← →, B)</span>
+                    <span>
+                      {attemptedCount}/{baseQuestions.length} answered
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {questions.map((item, idx) => {
+                      const ans = answers[item.id]
+                      const isCurrent = idx === activeIndex
+                      const revealed =
+                        submitted || (instantCheck && ans !== undefined)
+                      let pillClass =
+                        'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-[#131d38] dark:text-slate-300'
+                      if (revealed && ans !== undefined) {
+                        pillClass =
+                          ans === item.correctIndex
+                            ? 'border-teal-500 bg-teal-500/20 text-teal-700 dark:text-teal-300'
+                            : 'border-red-500 bg-red-500/20 text-red-700 dark:text-red-300'
+                      } else if (ans !== undefined) {
+                        pillClass =
+                          'border-violet-500 bg-violet-500/20 text-violet-700 dark:text-violet-300'
+                      }
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => setActiveIndex(idx)}
+                          className={`relative h-8 w-8 cursor-pointer rounded-lg border text-xs font-semibold tabular-nums transition-all ${pillClass} ${
+                            isCurrent ? 'ring-2 ring-teal-500 ring-offset-1' : ''
+                          }`}
+                        >
+                          {idx + 1}
+                          {bookmarks.includes(item.id) && (
+                            <span className="absolute -top-1 -right-1 h-2 w-2 rounded-full bg-amber-500" />
+                          )}
+                        </button>
+                      )
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {renderQuestionCard(questions[activeIndex], activeIndex)}
+
+              {/* Desktop & Mobile Sticky Navigation */}
+              <div className="fixed right-0 bottom-0 left-0 z-20 flex items-center justify-between gap-2 border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur-md sm:static sm:rounded-2xl sm:border sm:bg-white sm:px-4 dark:border-slate-800 dark:bg-[#0d152a]/95">
+                <button
+                  type="button"
+                  disabled={activeIndex === 0}
+                  onClick={() => setActiveIndex((i) => Math.max(0, i - 1))}
+                  className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 dark:border-slate-700 dark:text-slate-200"
+                >
+                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                  <span>Prev</span>
+                </button>
+
+                <span className="text-xs font-semibold tabular-nums text-slate-600 dark:text-slate-300">
+                  {activeIndex + 1} / {questions.length}
+                </span>
+
+                <div className="flex items-center gap-2">
+                  {activeIndex < questions.length - 1 ? (
                     <button
                       type="button"
-                      onClick={() => handleToggleBookmark(q.id)}
-                      aria-label={isBookmarked ? 'Remove bookmark' : 'Bookmark PYQ'}
-                      className={`cursor-pointer rounded-lg p-1 ${
-                        isBookmarked
-                          ? 'text-amber-500'
-                          : 'text-slate-400 hover:text-slate-600'
-                      }`}
-                    >
-                      <Bookmark
-                        className={`h-4 w-4 ${isBookmarked ? 'fill-amber-500' : ''}`}
-                        aria-hidden="true"
-                      />
-                    </button>
-                  </div>
-                </div>
-                <h2 className="mt-2 text-base font-medium leading-relaxed">
-                  {q.question}
-                </h2>
-
-                <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                  {q.options.map((opt, idx) => {
-                    const isSelected = picked === idx
-                    const isCorrect = q.correctIndex === idx
-
-                    let style =
-                      'border-slate-200 bg-slate-50 hover:border-violet-400 dark:border-slate-700 dark:bg-[#131d38]'
-                    if (submitted) {
-                      if (isCorrect) {
-                        style =
-                          'border-teal-500 bg-teal-500/15 text-teal-800 dark:text-teal-200'
-                      } else if (isSelected && !isCorrect) {
-                        style =
-                          'border-red-500 bg-red-500/15 text-red-800 dark:text-red-200'
+                      onClick={() =>
+                        setActiveIndex((i) =>
+                          Math.min(questions.length - 1, i + 1),
+                        )
                       }
-                    } else if (isSelected) {
-                      style =
-                        'border-violet-600 bg-violet-600/15 text-violet-900 dark:text-violet-200'
-                    }
-
-                    return (
-                      <button
-                        key={opt}
-                        type="button"
-                        disabled={submitted}
-                        onClick={() => handleSelectOption(q.id, idx)}
-                        className={`flex cursor-pointer items-center justify-between rounded-xl border px-4 py-3 text-left text-sm transition-colors ${style}`}
-                      >
-                        <span>{opt}</span>
-                        {submitted && isCorrect && (
-                          <CheckCircle2
-                            className="h-4 w-4 shrink-0 text-teal-500"
-                            aria-hidden="true"
-                          />
-                        )}
-                        {submitted && isSelected && !isCorrect && (
-                          <XCircle
-                            className="h-4 w-4 shrink-0 text-red-500"
-                            aria-hidden="true"
-                          />
-                        )}
-                      </button>
-                    )
-                  })}
+                      className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-[#111111] px-4 py-2 text-xs font-semibold text-white hover:bg-[#27272a] dark:bg-violet-600"
+                    >
+                      <span>Next</span>
+                      <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  ) : !submitted ? (
+                    <button
+                      type="button"
+                      disabled={saving || attemptedCount === 0}
+                      onClick={handleSubmit}
+                      className="cursor-pointer rounded-full bg-teal-600 px-5 py-2 text-xs font-semibold text-white hover:bg-teal-500 disabled:opacity-50"
+                    >
+                      {saving ? 'Saving...' : 'Submit Set'}
+                    </button>
+                  ) : null}
                 </div>
-
-                {submitted && (
-                  <div className="mt-4 space-y-1 rounded-xl bg-slate-100 p-3.5 text-xs leading-relaxed text-slate-700 dark:bg-[#131d38] dark:text-slate-300">
-                    <p className="font-semibold text-teal-600 dark:text-teal-400">
-                      {q.ncertRef}
-                    </p>
-                    <p>
-                      <strong>Explanation:</strong> {q.explanation}
-                    </p>
-                  </div>
-                )}
-              </article>
-            )
-          })}
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {questions.map((q, index) => renderQuestionCard(q, index))}
+            </div>
+          )}
         </div>
       )}
 
-      {!submitted && questions.length > 0 && (
-        <div className="mt-6 flex justify-end">
-          <button
-            type="button"
-            disabled={saving || Object.keys(answers).length === 0}
-            onClick={handleSubmit}
-            className="cursor-pointer rounded-full bg-[#111111] px-6 py-3 text-sm font-semibold text-white hover:bg-[#27272a] disabled:opacity-50 dark:bg-violet-600 dark:hover:bg-violet-500"
-          >
-            {saving ? 'Saving...' : 'Submit Practice Set'}
-          </button>
-        </div>
-      )}
+      {!submitted &&
+        !showChapterDirectory &&
+        !loadingQuestions &&
+        practiceMode === 'list' &&
+        questions.length > 0 && (
+          <div className="mt-6 flex justify-end">
+            <button
+              type="button"
+              disabled={saving || attemptedCount === 0}
+              onClick={handleSubmit}
+              className="cursor-pointer rounded-full bg-[#111111] px-6 py-3 text-sm font-semibold text-white hover:bg-[#27272a] disabled:opacity-50 dark:bg-violet-600 dark:hover:bg-violet-500"
+            >
+              {saving ? 'Saving...' : 'Submit Practice Set'}
+            </button>
+          </div>
+        )}
     </AppShell>
   )
 }

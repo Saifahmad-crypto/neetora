@@ -1,6 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { MotionConfig } from 'framer-motion'
-import { Loader2 } from 'lucide-react'
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
@@ -87,10 +86,21 @@ function RouteFallback() {
     <div
       role="status"
       aria-live="polite"
-      className="flex min-h-svh items-center justify-center bg-[#eceeef] text-[#111111] dark:bg-[#080e1f] dark:text-slate-100"
+      aria-label="Loading page"
+      className="min-h-svh bg-[#eceeef] p-6 text-[#111111] dark:bg-[#080e1f] dark:text-slate-100"
     >
-      <Loader2 className="mr-2 h-5 w-5 animate-spin text-teal-600" aria-hidden="true" />
-      <span className="text-sm font-medium">Loading...</span>
+      <div className="mx-auto max-w-6xl space-y-5">
+        <div className="h-9 w-56 animate-pulse rounded-xl bg-white/80 dark:bg-slate-800/70" />
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {[1, 2, 3].map((n) => (
+            <div
+              key={n}
+              className="h-36 animate-pulse rounded-2xl bg-white/80 dark:bg-slate-800/70"
+            />
+          ))}
+        </div>
+        <div className="h-64 animate-pulse rounded-2xl bg-white/80 dark:bg-slate-800/70" />
+      </div>
     </div>
   )
 }

@@ -16,6 +16,7 @@ import {
 } from '../../services/localStore'
 import { estimateNeetRank } from '../../services/neetRank'
 import { downloadOrShareScoreCard } from '../../services/shareCard'
+import { launchConfettiBurst } from '../../services/confetti'
 import { FormulaDrawer } from '../practice/FormulaDrawer'
 import { RoughPadDrawer } from '../practice/RoughPadDrawer'
 
@@ -75,6 +76,7 @@ export function NtaMockRunner({
       createdAt: new Date().toISOString(),
     })
     checkInDailyStreak()
+    launchConfettiBurst()
     setSubmitted(true)
     onComplete()
   }, [answers, onComplete, questions, submitted, timeLeft, totalSeconds])

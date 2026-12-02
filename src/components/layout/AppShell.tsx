@@ -31,6 +31,7 @@ interface AppShellProps {
   searchQuery?: string
   onSearchChange?: (val: string) => void
   hideDefaultHeader?: boolean
+  hideMobileBottomNav?: boolean
   children: ReactNode
 }
 
@@ -70,6 +71,7 @@ export function AppShell({
   searchQuery = '',
   onSearchChange,
   hideDefaultHeader = false,
+  hideMobileBottomNav = false,
   children,
 }: AppShellProps) {
   const { user, profile, signOut } = useAuth()
@@ -311,7 +313,11 @@ export function AppShell({
         )}
 
         {/* Main Workspace */}
-        <div className="flex min-w-0 flex-1 flex-col px-4 py-5 sm:px-6 lg:pr-8 lg:pl-4">
+        <div
+          className={`flex min-w-0 flex-1 flex-col px-4 py-5 sm:px-6 lg:pr-8 lg:pl-4 ${
+            hideMobileBottomNav ? '' : 'pb-20 lg:pb-5'
+          }`}
+        >
           {/* Busylamp Topbar */}
           <header className="flex items-center justify-between gap-4">
             <div className="flex flex-1 items-center gap-3">
@@ -464,6 +470,43 @@ export function AppShell({
           </footer>
         </div>
       </div>
+
+      {!hideMobileBottomNav && (
+        <nav
+          aria-label="Mobile quick navigation"
+          className="fixed right-0 bottom-0 left-0 z-30 flex items-center justify-around border-t border-slate-200 bg-white/95 px-2 py-2 backdrop-blur-md lg:hidden dark:border-slate-800 dark:bg-[#0d152a]/95"
+        >
+          {(
+            [
+              { label: 'Home', to: '/dashboard', icon: Home },
+              { label: 'Practice', to: '/ncert-practice', icon: BookOpen },
+              { label: 'Mocks', to: '/mock-tests', icon: BarChart3 },
+              { label: 'AI Tutor', to: '/ai-tutor', icon: Bot },
+            ] as const
+          ).map((item) => {
+            const Icon = item.icon
+            const active =
+              location.pathname === item.to ||
+              (item.to === '/dashboard' && location.pathname === '/')
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                onMouseEnter={() => prefetchRoute(item.to)}
+                onFocus={() => prefetchRoute(item.to)}
+                className={`flex flex-col items-center gap-0.5 rounded-xl px-3 py-1 text-[11px] font-semibold transition-colors ${
+                  active
+                    ? 'text-teal-700 dark:text-teal-400'
+                    : 'text-slate-600 dark:text-slate-400'
+                }`}
+              >
+                <Icon className="h-4.5 w-4.5" aria-hidden="true" />
+                <span>{item.label}</span>
+              </Link>
+            )
+          })}
+        </nav>
+      )}
     </div>
   )
 }

@@ -57,6 +57,7 @@ import {
   setSoundEnabled,
 } from '../services/soundFx'
 import { downloadOrShareScoreCard } from '../services/shareCard'
+import { launchConfettiBurst } from '../services/confetti'
 import { logStudySession, savePracticeAttempt } from '../services/studyService'
 import type { NeetSubject } from '../types/database'
 
@@ -326,6 +327,9 @@ export function NcertPracticePage() {
           setComboCount(nextCombo)
           setSessionXp((x) => x + gained)
           awardXp(gained)
+          if (nextCombo === 5 || nextCombo === 10) {
+            launchConfettiBurst()
+          }
           if (nextCombo >= 3) playComboSound()
           else playCorrectSound()
         } else {
@@ -433,6 +437,7 @@ export function NcertPracticePage() {
     setSessionXp((x) => x + completionBonus)
     awardXp(completionBonus)
     playCompleteSound()
+    launchConfettiBurst()
 
     if (mistakes.length > 0) {
       addMistakes(mistakes)
@@ -713,6 +718,7 @@ export function NcertPracticePage() {
     <AppShell
       title="Chapter-wise PYQs & NCERT Practice"
       subtitle="Filter by subject, class, chapter & NEET year · +4 / -1 marking"
+      hideMobileBottomNav={!showChapterDirectory}
     >
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">

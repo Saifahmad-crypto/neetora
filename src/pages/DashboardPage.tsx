@@ -4,10 +4,12 @@ import {
   AlertTriangle,
   ArrowUpRight,
   BookOpen,
+  CalendarClock,
   Flame,
   Info,
   Plus,
   Shield,
+  Target,
   Trophy,
   Zap,
 } from 'lucide-react'
@@ -320,6 +322,32 @@ export function DashboardPage() {
     Math.round((todayPyqCount / dailyPyqTarget) * 100),
   )
 
+  const targetYear = profile?.neet_attempt_year ?? 2027
+  const daysToNeet = useMemo(() => {
+    const mayFirst = new Date(targetYear, 4, 1)
+    const offset = (7 - mayFirst.getDay()) % 7
+    const examDate = new Date(targetYear, 4, 1 + offset)
+    const diff = Math.ceil(
+      (examDate.getTime() - Date.now()) / (1000 * 60 * 60 * 24),
+    )
+    return Math.max(0, diff)
+  }, [targetYear])
+
+  const [targetScore, setTargetScore] = useState<number>(() => {
+    if (typeof window === 'undefined') return 650
+    const saved = Number(window.localStorage.getItem('neetora-target-score'))
+    return saved >= 500 && saved <= 720 ? saved : 650
+  })
+
+  const handleTargetScoreChange = (score: number) => {
+    setTargetScore(score)
+    try {
+      window.localStorage.setItem('neetora-target-score', String(score))
+    } catch {
+      // ignore
+    }
+  }
+
   return (
     <AppShell
       hideDefaultHeader
@@ -393,6 +421,87 @@ export function DashboardPage() {
               )
             })}
           </div>
+        </div>
+      </div>
+
+      {/* NEET Countdown + 5-Second Start Here Strip */}
+      <div className="mt-5 grid grid-cols-1 gap-3 lg:grid-cols-12">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-teal-500/30 bg-teal-500/10 px-4 py-3.5 lg:col-span-5">
+          <div className="flex items-center gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-600 text-white">
+              <CalendarClock className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-300">
+                NEET {targetYear} Countdown
+              </p>
+              <p className="text-lg font-bold tabular-nums text-[#111111] dark:text-white">
+                {daysToNeet} Days Left
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-1.5">
+            <Target className="h-3.5 w-3.5 text-teal-700 dark:text-teal-300" aria-hidden="true" />
+            <span className="text-[11px] font-semibold text-slate-700 dark:text-slate-200">
+              Goal:
+            </span>
+            {([600, 650, 680, 700] as const).map((sc) => (
+              <button
+                key={sc}
+                type="button"
+                onClick={() => handleTargetScoreChange(sc)}
+                className={`cursor-pointer rounded-full px-2 py-0.5 text-[11px] font-bold tabular-nums transition-colors ${
+                  targetScore === sc
+                    ? 'bg-teal-600 text-white'
+                    : 'bg-white/80 text-slate-700 hover:bg-white dark:bg-slate-800 dark:text-slate-300'
+                }`}
+              >
+                {sc}+
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 lg:col-span-7">
+          <Link
+            to="/ncert-practice"
+            className="group flex items-center justify-between rounded-2xl border border-white/80 bg-white/85 px-4 py-3 text-[#111111] shadow-xs transition-all hover:border-teal-500/60 dark:border-slate-800 dark:bg-[#0d152a] dark:text-white"
+          >
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">
+                1 · Chapter PYQs
+              </span>
+              <p className="mt-0.5 text-xs font-bold">80 NCERT Chapters</p>
+            </div>
+            <ArrowUpRight className="h-4 w-4 text-slate-400 group-hover:text-teal-600" aria-hidden="true" />
+          </Link>
+
+          <Link
+            to="/ncert-practice?mode=sprint"
+            className="group flex items-center justify-between rounded-2xl border border-white/80 bg-white/85 px-4 py-3 text-[#111111] shadow-xs transition-all hover:border-amber-500/60 dark:border-slate-800 dark:bg-[#0d152a] dark:text-white"
+          >
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+                2 · Quick Habit
+              </span>
+              <p className="mt-0.5 text-xs font-bold">5-Min Daily Sprint</p>
+            </div>
+            <ArrowUpRight className="h-4 w-4 text-slate-400 group-hover:text-amber-600" aria-hidden="true" />
+          </Link>
+
+          <Link
+            to="/mock-tests"
+            className="group flex items-center justify-between rounded-2xl border border-white/80 bg-white/85 px-4 py-3 text-[#111111] shadow-xs transition-all hover:border-violet-500/60 dark:border-slate-800 dark:bg-[#0d152a] dark:text-white"
+          >
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400">
+                3 · Full Exam
+              </span>
+              <p className="mt-0.5 text-xs font-bold">720-Mark NTA Mock</p>
+            </div>
+            <ArrowUpRight className="h-4 w-4 text-slate-400 group-hover:text-violet-600" aria-hidden="true" />
+          </Link>
         </div>
       </div>
 

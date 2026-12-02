@@ -1,0 +1,132 @@
+[
+  {
+    "id": "phy-ro-1",
+    "year": 2023,
+    "chapter": "Ray Optics",
+    "class": "12",
+    "question": "The focal length of an equiconvex lens of refractive index 1.5 and radius of curvature R for both surfaces is:",
+    "options": ["R / 2", "R", "1.5 R", "2R"],
+    "correctIndex": 1,
+    "ncertExplanation": "Using the lens maker's formula: 1/f = (μ − 1)(1/R − (−1/R)) = (1.5 − 1)(2/R) = 1/R ⇒ f = R.",
+    "ncertRef": "Class 12 Physics · Ch 9 (Refraction by Spherical Lenses)"
+  },
+  {
+    "id": "phy-ro-2",
+    "year": 2022,
+    "chapter": "Ray Optics",
+    "class": "12",
+    "question": "Total internal reflection (TIR) occurs when light travels from:",
+    "options": [
+      "Rarer to denser medium at any angle",
+      "Denser to rarer medium with angle of incidence less than critical angle",
+      "Denser to rarer medium with angle of incidence greater than critical angle",
+      "Rarer to denser medium with angle of incidence greater than critical angle"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Total internal reflection requires light to travel from an optically denser medium to a rarer medium at an angle of incidence greater than the critical angle.",
+    "ncertRef": "Class 12 Physics · Ch 9 (Total Internal Reflection)"
+  },
+  {
+    "id": "phy-ro-3",
+    "year": 2021,
+    "chapter": "Ray Optics",
+    "class": "12",
+    "question": "Two thin lenses of powers +4 D and −2 D are placed in contact. The focal length of the combination is:",
+    "options": ["+25 cm", "+50 cm", "−50 cm", "+100 cm"],
+    "correctIndex": 1,
+    "ncertExplanation": "Net power P = P₁ + P₂ = +4 − 2 = +2 D. Focal length f = 1 / P = 1 / 2 m = +0.5 m = +50 cm.",
+    "ncertRef": "Class 12 Physics · Ch 9 (Combination of Thin Lenses in Contact)"
+  },
+  {
+    "id": "phy-ro-4",
+    "year": 2020,
+    "chapter": "Ray Optics",
+    "class": "12",
+    "question": "A ray of light passes through an equilateral glass prism (A = 60°) such that the angle of incidence equals the angle of emergence, and each equals 3/4 of the prism angle. The angle of deviation is:",
+    "options": ["15°", "30°", "45°", "60°"],
+    "correctIndex": 1,
+    "ncertExplanation": "i = e = (3/4) × 60° = 45°. Angle of deviation δ = i + e − A = 45° + 45° − 60° = 30°.",
+    "ncertRef": "Class 12 Physics · Ch 9 (Refraction through a Prism)"
+  },
+  {
+    "id": "phy-ro-5",
+    "year": 2024,
+    "chapter": "Ray Optics",
+    "class": "12",
+    "question": "For a concave mirror of focal length 15 cm, an object is placed at 30 cm in front of it. The image is formed at:",
+    "options": [
+      "15 cm in front of the mirror",
+      "30 cm in front of the mirror",
+      "30 cm behind the mirror",
+      "10 cm behind the mirror"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Here u = −30 cm = −2f (at the centre of curvature C). Using 1/v + 1/u = 1/f gives v = −30 cm, i.e., 30 cm in front of the mirror.",
+    "ncertRef": "Class 12 Physics · Ch 9 (Mirror Equation)"
+  },
+  {
+    "id": "phy-ro-6",
+    "year": 2019,
+    "chapter": "Ray Optics",
+    "class": "12",
+    "question": "An astronomical telescope in normal adjustment has an objective of focal length 100 cm and an eyepiece of focal length 5 cm. Its magnifying power is:",
+    "options": ["5", "20", "25", "105"],
+    "correctIndex": 1,
+    "ncertExplanation": "In normal adjustment, magnifying power m = f_o / f_e = 100 / 5 = 20.",
+    "ncertRef": "Class 12 Physics · Ch 9 (Optical Instruments – Telescope)"
+  },
+  {
+    "id": "phy-ro-7",
+    "year": 2021,
+    "chapter": "Ray Optics",
+    "class": "12",
+    "question": "The critical angle for a medium-air interface is 30°. What is the refractive index of the medium?",
+    "options": ["1.5", "2.0", "1.33", "√2"],
+    "correctIndex": 1,
+    "ncertExplanation": "sin i_c = 1 / μ ⇒ μ = 1 / sin 30° = 1 / 0.5 = 2.0.",
+    "ncertRef": "Class 12 Physics · Ch 9 (Total Internal Reflection)"
+  },
+  {
+    "id": "phy-ro-8",
+    "year": 2023,
+    "chapter": "Ray Optics",
+    "class": "12",
+    "question": "Which optical phenomenon is responsible for advanced sunrise and delayed sunset?",
+    "options": [
+      "Total internal reflection",
+      "Dispersion",
+      "Atmospheric refraction",
+      "Scattering of light"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Refraction of sunlight through Earth's atmosphere bends rays towards the normal, making the Sun appear slightly above the horizon before actual sunrise and after sunset.",
+    "ncertRef": "Class 12 Physics · Ch 9 (Refraction)"
+  },
+  {
+    "id": "phy-ro-9",
+    "year": 2022,
+    "chapter": "Ray Optics",
+    "class": "12",
+    "question": "A convex lens of focal length 20 cm in air is immersed in a liquid whose refractive index is equal to that of the lens material. The focal length of the lens in the liquid becomes:",
+    "options": ["10 cm", "20 cm", "Zero", "Infinity"],
+    "correctIndex": 3,
+    "ncertExplanation": "When μ_lens = μ_liquid, (μ_lens / μ_liquid − 1) = 0, so 1/f = 0 and focal length becomes infinity (behaves like a plane glass plate).",
+    "ncertRef": "Class 12 Physics · Ch 9 (Lens Maker's Formula)"
+  },
+  {
+    "id": "phy-ro-10",
+    "year": 2024,
+    "chapter": "Ray Optics",
+    "class": "12",
+    "question": "The blue colour of the clear sky is primarily due to:",
+    "options": [
+      "Total internal reflection",
+      "Interference",
+      "Rayleigh scattering of shorter wavelengths",
+      "Dispersion only"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "According to Rayleigh's scattering law, scattering intensity is proportional to 1/λ⁴, so shorter blue wavelengths are scattered much more strongly than red.",
+    "ncertRef": "Class 12 Physics · Ch 9 (Natural Phenomena due to Sunlight)"
+  }
+]

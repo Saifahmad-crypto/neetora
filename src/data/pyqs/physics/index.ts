@@ -1,4 +1,7 @@
+import alternatingCurrent from './alternating-current.json'
 import currentElectricity from './current-electricity.json'
+import electromagneticInduction from './electromagnetic-induction.json'
+import electromagneticWaves from './electromagnetic-waves.json'
 import electrostaticPotential from './electrostatic-potential-and-capacitance.json'
 import electrostatics from './electrostatics.json'
 import gravitation from './gravitation.json'
@@ -11,10 +14,12 @@ import motionInAPlane from './motion-in-a-plane.json'
 import motionInAStraightLine from './motion-in-a-straight-line.json'
 import movingCharges from './moving-charges-and-magnetism.json'
 import oscillations from './oscillations.json'
+import rayOptics from './ray-optics.json'
 import systemRotational from './system-of-particles-and-rotational-motion.json'
 import thermalProperties from './thermal-properties-of-matter.json'
 import thermodynamics from './thermodynamics.json'
 import unitsAndMeasurements from './units-and-measurements.json'
+import waveOptics from './wave-optics.json'
 import waves from './waves.json'
 import workEnergyPower from './work-energy-and-power.json'
 
@@ -151,5 +156,35 @@ export const PHYSICS_CHAPTER_CATALOG: PhysicsChapterEntry[] = [
     chapter: 'Magnetism & Matter',
     class: '12',
     items: magnetismMatter as PhysicsPyqJson[],
+  },
+  {
+    slug: 'electromagnetic-induction',
+    chapter: 'Electromagnetic Induction',
+    class: '12',
+    items: electromagneticInduction as PhysicsPyqJson[],
+  },
+  {
+    slug: 'alternating-current',
+    chapter: 'Alternating Current',
+    class: '12',
+    items: alternatingCurrent as PhysicsPyqJson[],
+  },
+  {
+    slug: 'electromagnetic-waves',
+    chapter: 'Electromagnetic Waves',
+    class: '12',
+    items: electromagneticWaves as PhysicsPyqJson[],
+  },
+  {
+    slug: 'ray-optics',
+    chapter: 'Ray Optics',
+    class: '12',
+    items: rayOptics as PhysicsPyqJson[],
+  },
+  {
+    slug: 'wave-optics',
+    chapter: 'Wave Optics',
+    class: '12',
+    items: waveOptics as PhysicsPyqJson[],
   },
 ]

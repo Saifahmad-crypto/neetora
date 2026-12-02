@@ -1,0 +1,122 @@
+[
+  {
+    "id": "phy-wo-1",
+    "year": 2023,
+    "chapter": "Wave Optics",
+    "class": "12",
+    "question": "In Young's double slit experiment (YDSE), if the separation between the two slits is halved and the distance between the slits and screen is doubled, the fringe width becomes:",
+    "options": ["Half", "Double", "4 times", "One-fourth"],
+    "correctIndex": 2,
+    "ncertExplanation": "Fringe width β = λD / d. Doubling D and halving d gives β' = λ(2D) / (d/2) = 4 (λD / d) = 4β.",
+    "ncertRef": "Class 12 Physics · Ch 10 (Interference of Light Waves)"
+  },
+  {
+    "id": "phy-wo-2",
+    "year": 2022,
+    "chapter": "Wave Optics",
+    "class": "12",
+    "question": "For constructive interference between two coherent light waves of wavelength λ, the path difference Δx must be (for integer n = 0, 1, 2, ...):",
+    "options": ["(2n + 1) λ / 2", "n λ", "(n + 1/4) λ", "λ / 4"],
+    "correctIndex": 1,
+    "ncertExplanation": "Constructive interference (bright fringes) occurs when path difference Δx = nλ.",
+    "ncertRef": "Class 12 Physics · Ch 10 (Interference of Light Waves)"
+  },
+  {
+    "id": "phy-wo-3",
+    "year": 2021,
+    "chapter": "Wave Optics",
+    "class": "12",
+    "question": "Two coherent sources of intensity ratio 9 : 1 interfere. The ratio of maximum to minimum intensity (I_max : I_min) in the interference pattern is:",
+    "options": ["9 : 1", "4 : 1", "16 : 1", "2 : 1"],
+    "correctIndex": 1,
+    "ncertExplanation": "Amplitude ratio a₁ / a₂ = √(9/1) = 3 / 1. I_max / I_min = (a₁ + a₂)² / (a₁ − a₂)² = (3 + 1)² / (3 − 1)² = 16 / 4 = 4 : 1.",
+    "ncertRef": "Class 12 Physics · Ch 10 (Coherent Sources)"
+  },
+  {
+    "id": "phy-wo-4",
+    "year": 2020,
+    "chapter": "Wave Optics",
+    "class": "12",
+    "question": "When unpolarised light is incident on a transparent medium of refractive index μ = √3 at Brewster's angle (polarising angle), the polarising angle i_B is:",
+    "options": ["30°", "45°", "60°", "90°"],
+    "correctIndex": 2,
+    "ncertExplanation": "By Brewster's law, tan i_B = μ = √3 ⇒ i_B = 60°.",
+    "ncertRef": "Class 12 Physics · Ch 10 (Polarisation)"
+  },
+  {
+    "id": "phy-wo-5",
+    "year": 2024,
+    "chapter": "Wave Optics",
+    "class": "12",
+    "question": "In a single slit diffraction experiment, the angular width of the central maximum for wavelength λ and slit width a is:",
+    "options": ["λ / a", "2λ / a", "λ / (2a)", "a / λ"],
+    "correctIndex": 1,
+    "ncertExplanation": "The first minima on either side of the central maximum occur at θ = ±λ/a, so the total angular width of the central maximum is 2λ / a.",
+    "ncertRef": "Class 12 Physics · Ch 10 (Diffraction)"
+  },
+  {
+    "id": "phy-wo-6",
+    "year": 2019,
+    "chapter": "Wave Optics",
+    "class": "12",
+    "question": "If Young's double slit experiment is performed completely immersed in water (refractive index μ = 4/3) instead of air, the fringe width:",
+    "options": [
+      "Increases to 4/3 times",
+      "Decreases to 3/4 times",
+      "Remains unchanged",
+      "Becomes zero"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "In water, wavelength decreases to λ' = λ / μ = (3/4)λ, so fringe width β' = λ'D/d = (3/4)β.",
+    "ncertRef": "Class 12 Physics · Ch 10 (Young's Experiment)"
+  },
+  {
+    "id": "phy-wo-7",
+    "year": 2021,
+    "chapter": "Wave Optics",
+    "class": "12",
+    "question": "According to Malus's law, when plane-polarised light of intensity I₀ passes through an analyser whose pass-axis makes an angle 60° with the polariser, the transmitted intensity is:",
+    "options": ["I₀ / 2", "I₀ / 4", "3I₀ / 4", "I₀"],
+    "correctIndex": 1,
+    "ncertExplanation": "By Malus's law, I = I₀ cos²θ = I₀ cos²(60°) = I₀ × (1/2)² = I₀ / 4.",
+    "ncertRef": "Class 12 Physics · Ch 10 (Polarisation)"
+  },
+  {
+    "id": "phy-wo-8",
+    "year": 2023,
+    "chapter": "Wave Optics",
+    "class": "12",
+    "question": "Which optical phenomenon proves that light waves are transverse in nature?",
+    "options": [
+      "Interference",
+      "Diffraction",
+      "Polarisation",
+      "Refraction"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Only transverse waves can be polarised; longitudinal waves cannot be polarised.",
+    "ncertRef": "Class 12 Physics · Ch 10 (Polarisation)"
+  },
+  {
+    "id": "phy-wo-9",
+    "year": 2022,
+    "chapter": "Wave Optics",
+    "class": "12",
+    "question": "What is the shape of the wavefront originating from a point source of light in an isotropic medium?",
+    "options": ["Planar", "Cylindrical", "Spherical", "Elliptical"],
+    "correctIndex": 2,
+    "ncertExplanation": "Light waves from a point source spread out equally in all directions, forming spherical wavefronts.",
+    "ncertRef": "Class 12 Physics · Ch 10 (Huygens Principle)"
+  },
+  {
+    "id": "phy-wo-10",
+    "year": 2024,
+    "chapter": "Wave Optics",
+    "class": "12",
+    "question": "In Young's double slit experiment, two slits are separated by 1 mm and the screen is placed 1 m away. If monochromatic light of wavelength 500 nm is used, the fringe width is:",
+    "options": ["0.25 mm", "0.5 mm", "1.0 mm", "2.0 mm"],
+    "correctIndex": 1,
+    "ncertExplanation": "β = λD / d = (500 × 10⁻⁹ × 1) / (1 × 10⁻³) = 5 × 10⁻⁴ m = 0.5 mm.",
+    "ncertRef": "Class 12 Physics · Ch 10 (Interference of Light Waves)"
+  }
+]

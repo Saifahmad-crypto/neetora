@@ -1,0 +1,152 @@
+[
+  {
+    "id": "phy-emw-1",
+    "year": 2023,
+    "chapter": "Electromagnetic Waves",
+    "class": "12",
+    "question": "In a plane electromagnetic wave in vacuum, the electric field E, magnetic field B, and direction of wave propagation are:",
+    "options": [
+      "All parallel to each other",
+      "E and B are parallel, both perpendicular to propagation",
+      "Mutually perpendicular to each other",
+      "E is along propagation and B is perpendicular"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Electromagnetic waves are transverse: E and B are perpendicular to each other and to the direction of propagation (given by E × B).",
+    "ncertRef": "Class 12 Physics · Ch 8 (Nature of Electromagnetic Waves)"
+  },
+  {
+    "id": "phy-emw-2",
+    "year": 2022,
+    "chapter": "Electromagnetic Waves",
+    "class": "12",
+    "question": "The speed of electromagnetic waves in vacuum (c) is related to permittivity ε₀ and permeability μ₀ as:",
+    "options": [
+      "√(μ₀ ε₀)",
+      "1 / √(μ₀ ε₀)",
+      "μ₀ / ε₀",
+      "1 / (μ₀ ε₀)"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "From Maxwell's equations, the speed of electromagnetic waves in free space is c = 1 / √(μ₀ ε₀).",
+    "ncertRef": "Class 12 Physics · Ch 8 (Electromagnetic Waves)"
+  },
+  {
+    "id": "phy-emw-3",
+    "year": 2021,
+    "chapter": "Electromagnetic Waves",
+    "class": "12",
+    "question": "If the amplitude of the electric field in a plane electromagnetic wave in vacuum is E₀ = 60 V/m, the amplitude of the magnetic field B₀ is (c = 3 × 10⁸ m/s):",
+    "options": [
+      "2 × 10⁻⁷ T",
+      "3 × 10⁻⁷ T",
+      "1.8 × 10¹⁰ T",
+      "2 × 10⁻⁸ T"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "In vacuum, E₀ / B₀ = c ⇒ B₀ = 60 / (3 × 10⁸) = 2 × 10⁻⁷ T.",
+    "ncertRef": "Class 12 Physics · Ch 8 (Nature of Electromagnetic Waves)"
+  },
+  {
+    "id": "phy-emw-4",
+    "year": 2020,
+    "chapter": "Electromagnetic Waves",
+    "class": "12",
+    "question": "Which of the following electromagnetic waves has the shortest wavelength?",
+    "options": [
+      "Microwaves",
+      "Ultraviolet rays",
+      "X-rays",
+      "Gamma rays"
+    ],
+    "correctIndex": 3,
+    "ncertExplanation": "In the electromagnetic spectrum, gamma rays have the highest frequency and hence the shortest wavelength (< 10⁻³ nm).",
+    "ncertRef": "Class 12 Physics · Ch 8 (Electromagnetic Spectrum)"
+  },
+  {
+    "id": "phy-emw-5",
+    "year": 2024,
+    "chapter": "Electromagnetic Waves",
+    "class": "12",
+    "question": "Which electromagnetic waves are used in LASIK eye surgery and water purifiers to kill germs?",
+    "options": [
+      "Infrared rays",
+      "Ultraviolet rays",
+      "Microwaves",
+      "Radio waves"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Ultraviolet (UV) radiation can be focused into very narrow beams for high-precision applications like LASIK eye surgery and is used in UV lamps to kill germs in water purifiers.",
+    "ncertRef": "Class 12 Physics · Ch 8 (Electromagnetic Spectrum)"
+  },
+  {
+    "id": "phy-emw-6",
+    "year": 2019,
+    "chapter": "Electromagnetic Waves",
+    "class": "12",
+    "question": "Maxwell's displacement current arises due to:",
+    "options": [
+      "Steady flow of free electrons",
+      "Time-varying electric flux",
+      "Steady magnetic field",
+      "Static electric charge"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Displacement current I_d = ε₀ (dΦ_E / dt) is produced by a changing electric flux.",
+    "ncertRef": "Class 12 Physics · Ch 8 (Displacement Current)"
+  },
+  {
+    "id": "phy-emw-7",
+    "year": 2021,
+    "chapter": "Electromagnetic Waves",
+    "class": "12",
+    "question": "Which electromagnetic waves are often called 'heat waves' because water molecules in most materials readily absorb them and increase thermal motion?",
+    "options": ["X-rays", "Gamma rays", "Infrared waves", "Radio waves"],
+    "correctIndex": 2,
+    "ncertExplanation": "Infrared waves are sometimes referred to as heat waves because water molecules and CO₂ readily absorb them, increasing thermal agitation.",
+    "ncertRef": "Class 12 Physics · Ch 8 (Electromagnetic Spectrum)"
+  },
+  {
+    "id": "phy-emw-8",
+    "year": 2023,
+    "chapter": "Electromagnetic Waves",
+    "class": "12",
+    "question": "The average energy density of the electric field in a plane electromagnetic wave is:",
+    "options": [
+      "Twice the magnetic energy density",
+      "Half the magnetic energy density",
+      "Equal to the magnetic energy density",
+      "Zero"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "In an electromagnetic wave, energy is equally shared between the electric and magnetic fields: u_E = u_B.",
+    "ncertRef": "Class 12 Physics · Ch 8 (Nature of Electromagnetic Waves)"
+  },
+  {
+    "id": "phy-emw-9",
+    "year": 2022,
+    "chapter": "Electromagnetic Waves",
+    "class": "12",
+    "question": "Which radiation is used in radar systems for aircraft navigation and in microwave ovens?",
+    "options": [
+      "Infrared waves",
+      "Microwaves",
+      "Ultraviolet waves",
+      "X-rays"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Short-wavelength microwaves are suitable for radar systems used in aircraft navigation, and microwave ovens match the resonant frequency of water molecules.",
+    "ncertRef": "Class 12 Physics · Ch 8 (Electromagnetic Spectrum)"
+  },
+  {
+    "id": "phy-emw-10",
+    "year": 2024,
+    "chapter": "Electromagnetic Waves",
+    "class": "12",
+    "question": "If a plane electromagnetic wave of energy U is completely absorbed by a non-reflecting surface, the momentum p transferred to the surface is:",
+    "options": ["U c", "U / c", "2U / c", "Zero"],
+    "correctIndex": 1,
+    "ncertExplanation": "When electromagnetic energy U is completely absorbed by a surface, the total momentum delivered is p = U / c.",
+    "ncertRef": "Class 12 Physics · Ch 8 (Nature of Electromagnetic Waves)"
+  }
+]

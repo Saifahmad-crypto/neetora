@@ -1,0 +1,137 @@
+[
+  {
+    "id": "phy-ac-1",
+    "year": 2023,
+    "chapter": "Alternating Current",
+    "class": "12",
+    "question": "If an AC voltage is given by V = 220√2 sin(100πt) volts, its RMS value and frequency are respectively:",
+    "options": [
+      "220 V, 50 Hz",
+      "220√2 V, 50 Hz",
+      "220 V, 100 Hz",
+      "110 V, 50 Hz"
+    ],
+    "correctIndex": 0,
+    "ncertExplanation": "V_rms = V₀ / √2 = (220√2) / √2 = 220 V. Angular frequency ω = 2πf = 100π ⇒ f = 50 Hz.",
+    "ncertRef": "Class 12 Physics · Ch 7 (AC Voltage Applied to a Resistor)"
+  },
+  {
+    "id": "phy-ac-2",
+    "year": 2022,
+    "chapter": "Alternating Current",
+    "class": "12",
+    "question": "In a series LCR circuit at resonance, the phase difference between the applied AC voltage and the current is:",
+    "options": ["0°", "45°", "90°", "180°"],
+    "correctIndex": 0,
+    "ncertExplanation": "At resonance, X_L = X_C, so the circuit behaves as purely resistive and the phase difference between voltage and current is 0°.",
+    "ncertRef": "Class 12 Physics · Ch 7 (Resonance)"
+  },
+  {
+    "id": "phy-ac-3",
+    "year": 2021,
+    "chapter": "Alternating Current",
+    "class": "12",
+    "question": "The resonant angular frequency ω₀ of a series LCR circuit with inductance L and capacitance C is:",
+    "options": ["√(LC)", "1 / √(LC)", "L / C", "1 / (LC)"],
+    "correctIndex": 1,
+    "ncertExplanation": "At resonance, ω₀ L = 1 / (ω₀ C) ⇒ ω₀ = 1 / √(LC).",
+    "ncertRef": "Class 12 Physics · Ch 7 (Resonance)"
+  },
+  {
+    "id": "phy-ac-4",
+    "year": 2020,
+    "chapter": "Alternating Current",
+    "class": "12",
+    "question": "In a purely inductive AC circuit, the current:",
+    "options": [
+      "Leads the voltage by π/2",
+      "Lags behind the voltage by π/2",
+      "Is in phase with the voltage",
+      "Lags behind the voltage by π"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "When an AC voltage is applied to a pure inductor, the current lags behind the voltage by π/2 (90°).",
+    "ncertRef": "Class 12 Physics · Ch 7 (AC Voltage Applied to an Inductor)"
+  },
+  {
+    "id": "phy-ac-5",
+    "year": 2024,
+    "chapter": "Alternating Current",
+    "class": "12",
+    "question": "A series LCR circuit has R = 30 Ω, X_L = 80 Ω, and X_C = 40 Ω. Its impedance Z is:",
+    "options": ["30 Ω", "40 Ω", "50 Ω", "70 Ω"],
+    "correctIndex": 2,
+    "ncertExplanation": "Impedance Z = √[R² + (X_L − X_C)²] = √[30² + (80 − 40)²] = √(900 + 1600) = 50 Ω.",
+    "ncertRef": "Class 12 Physics · Ch 7 (AC Voltage Applied to a Series LCR Circuit)"
+  },
+  {
+    "id": "phy-ac-6",
+    "year": 2019,
+    "chapter": "Alternating Current",
+    "class": "12",
+    "question": "The average power consumed over one complete cycle in a purely capacitive AC circuit is:",
+    "options": [
+      "V_rms I_rms",
+      "(1/2) V_rms I_rms",
+      "Zero",
+      "V₀ I₀"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Average power P = V_rms I_rms cos φ. For a pure capacitor, φ = 90°, so cos 90° = 0 and P = 0 (wattless current).",
+    "ncertRef": "Class 12 Physics · Ch 7 (Power in AC Circuit)"
+  },
+  {
+    "id": "phy-ac-7",
+    "year": 2021,
+    "chapter": "Alternating Current",
+    "class": "12",
+    "question": "An ideal step-up transformer has 200 turns in the primary coil and 1000 turns in the secondary coil. If the primary is connected to a 220 V AC supply, the output voltage across the secondary is:",
+    "options": ["44 V", "220 V", "1100 V", "2200 V"],
+    "correctIndex": 2,
+    "ncertExplanation": "For an ideal transformer, V_s / V_p = N_s / N_p ⇒ V_s = 220 × (1000 / 200) = 1100 V.",
+    "ncertRef": "Class 12 Physics · Ch 7 (Transformers)"
+  },
+  {
+    "id": "phy-ac-8",
+    "year": 2023,
+    "chapter": "Alternating Current",
+    "class": "12",
+    "question": "Quality factor (Q-factor) of a series LCR resonant circuit is given by:",
+    "options": [
+      "R √(L / C)",
+      "(1 / R) √(L / C)",
+      "(1 / R) √(C / L)",
+      "R √(C / L)"
+    ],
+    "correctIndex": 1,
+    "ncertExplanation": "Quality factor Q = (ω₀ L) / R = (1 / R) √(L / C).",
+    "ncertRef": "Class 12 Physics · Ch 7 (Sharpness of Resonance)"
+  },
+  {
+    "id": "phy-ac-9",
+    "year": 2022,
+    "chapter": "Alternating Current",
+    "class": "12",
+    "question": "Laminated soft iron cores are used in transformers mainly to reduce energy loss due to:",
+    "options": [
+      "Copper heating",
+      "Hysteresis",
+      "Eddy currents",
+      "Flux leakage"
+    ],
+    "correctIndex": 2,
+    "ncertExplanation": "Laminating the core increases electrical resistance across layers, thereby minimising circulating eddy currents and associated I²R losses.",
+    "ncertRef": "Class 12 Physics · Ch 7 (Transformers)"
+  },
+  {
+    "id": "phy-ac-10",
+    "year": 2024,
+    "chapter": "Alternating Current",
+    "class": "12",
+    "question": "A 100 Ω resistor is connected to a 220 V, 50 Hz AC supply. The RMS value of current in the circuit is:",
+    "options": ["1.1 A", "2.2 A", "3.1 A", "4.4 A"],
+    "correctIndex": 1,
+    "ncertExplanation": "I_rms = V_rms / R = 220 / 100 = 2.2 A.",
+    "ncertRef": "Class 12 Physics · Ch 7 (NCERT Example 7.1)"
+  }
+]

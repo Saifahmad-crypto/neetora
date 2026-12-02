@@ -137,7 +137,7 @@ export function AppShell({
     .toUpperCase()
 
   const sidebarBody = (
-    <div className="flex h-full flex-col justify-between py-6 pr-4 pl-5">
+    <div className="flex min-h-full flex-col justify-between overflow-y-auto overscroll-contain py-6 pr-4 pl-5">
       <div>
         {/* Busylamp Brand Lockup */}
         <div className="flex items-center justify-between">
@@ -294,7 +294,7 @@ export function AppShell({
 
       <div className="relative mx-auto flex min-h-svh max-w-[1440px]">
         {/* Desktop Fixed Rail */}
-        <aside className="hidden w-[220px] shrink-0 lg:block">
+        <aside className="hidden w-[220px] shrink-0 lg:sticky lg:top-0 lg:block lg:h-svh lg:overflow-y-auto">
           {sidebarBody}
         </aside>
 
@@ -306,7 +306,7 @@ export function AppShell({
               onClick={() => setMobileOpen(false)}
               aria-hidden="true"
             />
-            <aside className="relative z-10 h-full w-64 bg-[#f4f5f6] shadow-2xl dark:bg-[#0d152a]">
+            <aside className="relative z-10 h-full w-64 overflow-y-auto overscroll-contain bg-[#f4f5f6] shadow-2xl dark:bg-[#0d152a]">
               {sidebarBody}
             </aside>
           </div>

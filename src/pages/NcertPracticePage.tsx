@@ -1,5 +1,11 @@
-import { useState } from 'react'
-import { AlertCircle, BookOpen, CheckCircle2, RotateCcw, XCircle } from 'lucide-react'
+import { useMemo, useState } from 'react'
+import {
+  AlertCircle,
+  BookOpen,
+  CheckCircle2,
+  RotateCcw,
+  XCircle,
+} from 'lucide-react'
 import { AppShell } from '../components/layout/AppShell'
 import { useAuth } from '../context/AuthContext'
 import { NCERT_QUESTION_BANK } from '../data/ncertQuestions'
@@ -11,14 +17,32 @@ const SUBJECTS: NeetSubject[] = ['Biology', 'Physics', 'Chemistry']
 export function NcertPracticePage() {
   const { user } = useAuth()
   const [selectedSubject, setSelectedSubject] = useState<NeetSubject>('Biology')
+  const [selectedClass, setSelectedClass] = useState<'All' | '11' | '12'>('All')
+  const [selectedChapter, setSelectedChapter] = useState<string>('All')
   const [answers, setAnswers] = useState<Record<string, number>>({})
   const [submitted, setSubmitted] = useState(false)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [savedBanner, setSavedBanner] = useState(false)
 
-  const questions = NCERT_QUESTION_BANK.filter(
-    (q) => q.subject === selectedSubject,
+  const chapters = useMemo(() => {
+    const list = NCERT_QUESTION_BANK.filter(
+      (q) =>
+        q.subject === selectedSubject &&
+        (selectedClass === 'All' || q.classLevel === selectedClass),
+    ).map((q) => q.chapter)
+    return ['All', ...Array.from(new Set(list))]
+  }, [selectedSubject, selectedClass])
+
+  const questions = useMemo(
+    () =>
+      NCERT_QUESTION_BANK.filter(
+        (q) =>
+          q.subject === selectedSubject &&
+          (selectedClass === 'All' || q.classLevel === selectedClass) &&
+          (selectedChapter === 'All' || q.chapter === selectedChapter),
+      ),
+    [selectedSubject, selectedClass, selectedChapter],
   )
 
   const handleSelectOption = (questionId: string, optionIndex: number) => {
@@ -50,7 +74,10 @@ export function NcertPracticePage() {
       await Promise.all([
         savePracticeAttempt(user.id, {
           subject: selectedSubject,
-          chapter: `${selectedSubject} NCERT Core Set`,
+          chapter:
+            selectedChapter === 'All'
+              ? `${selectedSubject} NCERT Set`
+              : selectedChapter,
           total_questions: questions.length,
           correct_count: correct,
           wrong_count: wrong,
@@ -75,8 +102,22 @@ export function NcertPracticePage() {
     }
   }
 
-  const handleReset = (nextSubject?: NeetSubject) => {
-    if (nextSubject) setSelectedSubject(nextSubject)
+  const handleReset = (
+    nextSubject?: NeetSubject,
+    nextClass?: 'All' | '11' | '12',
+    nextChapter?: string,
+  ) => {
+    if (nextSubject) {
+      setSelectedSubject(nextSubject)
+      setSelectedChapter('All')
+    }
+    if (nextClass) {
+      setSelectedClass(nextClass)
+      setSelectedChapter('All')
+    }
+    if (nextChapter) {
+      setSelectedChapter(nextChapter)
+    }
     setAnswers({})
     setSubmitted(false)
     setSavedBanner(false)
@@ -94,10 +135,10 @@ export function NcertPracticePage() {
   return (
     <AppShell
       title="NCERT Practice Arena"
-      subtitle="Line-by-line NCERT MCQs (+4 / -1 NEET marking) saved to your analytics"
+      subtitle="Class 11 & 12 NCERT MCQs (+4 / -1 NEET marking)"
     >
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {SUBJECTS.map((subj) => (
             <button
               key={subj}
@@ -105,25 +146,60 @@ export function NcertPracticePage() {
               onClick={() => handleReset(subj)}
               className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
                 selectedSubject === subj
-                  ? 'bg-violet-600 text-white'
+                  ? 'bg-[#111111] text-white dark:bg-violet-600'
                   : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-300'
               }`}
             >
               {subj}
             </button>
           ))}
+
+          <div className="inline-flex rounded-full border border-slate-200 bg-white p-0.5 dark:border-slate-700 dark:bg-[#0d152a]">
+            {(['All', '11', '12'] as const).map((cls) => (
+              <button
+                key={cls}
+                type="button"
+                onClick={() => handleReset(undefined, cls)}
+                className={`cursor-pointer rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
+                  selectedClass === cls
+                    ? 'bg-[#111111] text-white dark:bg-teal-600'
+                    : 'text-slate-600 dark:text-slate-300'
+                }`}
+              >
+                {cls === 'All' ? 'All Classes' : `Class ${cls}`}
+              </button>
+            ))}
+          </div>
+
+          <select
+            aria-label="Filter by chapter"
+            value={selectedChapter}
+            onChange={(e) => handleReset(undefined, undefined, e.target.value)}
+            className="rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 focus:outline-none dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-200"
+          >
+            {chapters.map((ch) => (
+              <option key={ch} value={ch}>
+                {ch === 'All' ? 'All Chapters' : ch}
+              </option>
+            ))}
+          </select>
         </div>
 
-        {submitted && (
-          <button
-            type="button"
-            onClick={() => handleReset()}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-teal-600 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-500"
-          >
-            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Retry Set</span>
-          </button>
-        )}
+        <div className="flex items-center gap-2">
+          <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+            {questions.length} MCQs
+          </span>
+          {submitted && (
+            <button
+              type="button"
+              onClick={() => handleReset()}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-teal-600 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-500"
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Retry Set</span>
+            </button>
+          )}
+        </div>
       </div>
 
       {error && (
@@ -136,14 +212,16 @@ export function NcertPracticePage() {
         </div>
       )}
 
-      {savedBanner && (
+      {(submitted || savedBanner) && (
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-teal-500/30 bg-teal-500/10 p-4 text-sm">
           <div className="flex items-center gap-2.5">
-            <BookOpen className="h-5 w-5 text-teal-500" aria-hidden="true" />
+            <BookOpen className="h-5 w-5 text-teal-600 dark:text-teal-400" aria-hidden="true" />
             <span>
               Score: <strong>{score}</strong> / {questions.length * 4} (
-              {correctCount} correct, {wrongCount} wrong) — saved to your
-              dashboard &amp; analytics.
+              {correctCount} correct, {wrongCount} wrong)
+              {savedBanner
+                ? ' — saved to your dashboard & analytics.'
+                : ' — log in anytime to save progress to your account.'}
             </span>
           </div>
         </div>
@@ -159,7 +237,7 @@ export function NcertPracticePage() {
             >
               <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                 <span>
-                  Q{index + 1} · {q.chapter}
+                  Q{index + 1} · Class {q.classLevel} · {q.chapter}
                 </span>
                 <span>+4 / -1</span>
               </div>
@@ -223,13 +301,13 @@ export function NcertPracticePage() {
         })}
       </div>
 
-      {!submitted && (
+      {!submitted && questions.length > 0 && (
         <div className="mt-6 flex justify-end">
           <button
             type="button"
             disabled={saving || Object.keys(answers).length === 0}
             onClick={handleSubmit}
-            className="cursor-pointer rounded-xl bg-violet-600 px-6 py-3 text-sm font-semibold text-white hover:bg-violet-500 disabled:opacity-50"
+            className="cursor-pointer rounded-full bg-[#111111] px-6 py-3 text-sm font-semibold text-white hover:bg-[#27272a] disabled:opacity-50 dark:bg-violet-600 dark:hover:bg-violet-500"
           >
             {saving ? 'Saving results...' : 'Submit Practice Set'}
           </button>

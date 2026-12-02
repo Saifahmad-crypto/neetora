@@ -1,0 +1,18 @@
+{
+  "name": "NEETORA — Prepare Smarter. Perform Better.",
+  "short_name": "NEETORA",
+  "description": "AI-powered NEET UG preparation platform for Physics, Chemistry, and Biology.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#eceeef",
+  "theme_color": "#080e1f",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

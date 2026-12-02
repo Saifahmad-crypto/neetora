@@ -54,6 +54,9 @@ const RevisionCentrePage = lazy(() =>
     default: m.RevisionCentrePage,
   })),
 )
+const StaticInfoPage = lazy(() =>
+  import('./pages/StaticInfoPage').then((m) => ({ default: m.StaticInfoPage })),
+)
 const SignUpPage = lazy(() =>
   import('./pages/SignUpPage').then((m) => ({ default: m.SignUpPage })),
 )
@@ -117,6 +120,11 @@ export function App() {
                   <Route path="/backlog" element={<BacklogManagerPage />} />
                   <Route path="/exam/:examId" element={<ExamRunnerPage />} />
                   <Route path="/admin" element={<AdminExamPage />} />
+
+                  {/* Static Info Pages */}
+                  <Route path="/about" element={<StaticInfoPage kind="about" />} />
+                  <Route path="/privacy" element={<StaticInfoPage kind="privacy" />} />
+                  <Route path="/contact" element={<StaticInfoPage kind="contact" />} />
 
                   {/* Optional Auth Routes */}
                   <Route path="/login" element={<LoginPage />} />

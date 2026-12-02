@@ -243,6 +243,11 @@ export function AiTutorPage() {
                     }`}
                   >
                     {msg.content}
+                    {!isUser && msg.content && (
+                      <p className="mt-2 border-t border-slate-200/70 pt-1.5 text-[11px] text-slate-500 dark:border-slate-700/70 dark:text-slate-400">
+                        AI can make mistakes. Verify with NCERT.
+                      </p>
+                    )}
                   </div>
                   {isUser && (
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-violet-500/15 text-violet-600 dark:text-violet-300">

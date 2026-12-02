@@ -315,6 +315,21 @@ export function AppShell({
           )}
 
           <main className="mt-6 flex-1">{children}</main>
+
+          <footer className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-black/[0.06] py-5 text-xs text-[#6b7280] dark:border-slate-800 dark:text-slate-400">
+            <span>&copy; {new Date().getFullYear()} NEETORA</span>
+            <nav aria-label="Footer" className="flex flex-wrap gap-5">
+              <Link to="/about" className="hover:text-[#111111] dark:hover:text-white">
+                About
+              </Link>
+              <Link to="/privacy" className="hover:text-[#111111] dark:hover:text-white">
+                Privacy Policy
+              </Link>
+              <Link to="/contact" className="hover:text-[#111111] dark:hover:text-white">
+                Contact
+              </Link>
+            </nav>
+          </footer>
         </div>
       </div>
     </div>

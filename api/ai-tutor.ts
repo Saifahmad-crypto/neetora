@@ -17,9 +17,44 @@ interface Res {
   json: (body: unknown) => void
 }
 
+// Basic sliding-window rate limiter (15 requests / 60s per IP)
+const RATE_LIMIT_WINDOW_MS = 60_000
+const RATE_LIMIT_MAX = 15
+const rateBuckets = new Map<string, { count: number; resetAt: number }>()
+
+function checkRateLimit(key: string): { allowed: boolean; retryAfterSec: number } {
+  const now = Date.now()
+  const existing = rateBuckets.get(key)
+  if (!existing || now > existing.resetAt) {
+    rateBuckets.set(key, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS })
+    return { allowed: true, retryAfterSec: 0 }
+  }
+  if (existing.count >= RATE_LIMIT_MAX) {
+    return {
+      allowed: false,
+      retryAfterSec: Math.max(1, Math.ceil((existing.resetAt - now) / 1000)),
+    }
+  }
+  existing.count += 1
+  return { allowed: true, retryAfterSec: 0 }
+}
+
 export default async function handler(req: Req, res: Res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' })
+  }
+
+  const forwarded = req.headers['x-forwarded-for']
+  const clientIp =
+    typeof forwarded === 'string'
+      ? forwarded.split(',')[0].trim()
+      : 'unknown'
+  const limit = checkRateLimit(clientIp)
+  if (!limit.allowed) {
+    res.setHeader('Retry-After', String(limit.retryAfterSec))
+    return res.status(429).json({
+      error: `Too many requests. Please wait ${limit.retryAfterSec}s before asking again.`,
+    })
   }
 
   const geminiApiKey = process.env.GEMINI_API_KEY

@@ -1,6 +1,12 @@
 import { renderToString } from 'react-dom/server'
-import { PrerenderLanding } from './components/seo/PrerenderLanding'
+import {
+  PrerenderPage,
+  ROUTE_SEO_LIST,
+  type RouteSeoMeta,
+} from './components/seo/PrerenderLanding'
 
-export function render(): string {
-  return renderToString(<PrerenderLanding />)
+export { ROUTE_SEO_LIST }
+
+export function renderRoute(meta: RouteSeoMeta): string {
+  return renderToString(<PrerenderPage meta={meta} />)
 }

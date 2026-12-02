@@ -210,3 +210,16 @@ export async function generatePyqMockSet(
   const pool = await loadSubjectQuestions(mode)
   return shuffleSlice(pool, 45)
 }
+
+export async function generateDailySprintSet(): Promise<NcertMcq[]> {
+  const [bio, chem, phy] = await Promise.all([
+    loadSubjectQuestions('Biology'),
+    loadSubjectQuestions('Chemistry'),
+    loadSubjectQuestions('Physics'),
+  ])
+  return [
+    ...shuffleSlice(bio, 4),
+    ...shuffleSlice(chem, 3),
+    ...shuffleSlice(phy, 3),
+  ]
+}

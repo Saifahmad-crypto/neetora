@@ -9,11 +9,14 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
+  Flame,
   Layers,
   LayoutList,
   RotateCcw,
   Search,
   Sparkles,
+  Volume2,
+  VolumeX,
   XCircle,
   Zap,
 } from 'lucide-react'
@@ -24,11 +27,13 @@ import { type NcertMcq } from '../data/ncertQuestions'
 import { NEET_SYLLABUS } from '../data/neetSyllabus'
 import {
   CHAPTER_META_INDEX,
+  generateDailySprintSet,
   loadChapterQuestions,
   loadSubjectQuestions,
 } from '../data/pyqs/lazyCatalog'
 import {
   addMistakes,
+  awardXp,
   checkInDailyStreak,
   getBookmarkedIds,
   getChapterProgressMap,
@@ -38,6 +43,14 @@ import {
   type ChapterProgress,
   type MistakeItem,
 } from '../services/localStore'
+import {
+  isSoundEnabled,
+  playComboSound,
+  playCompleteSound,
+  playCorrectSound,
+  playWrongSound,
+  setSoundEnabled,
+} from '../services/soundFx'
 import { logStudySession, savePracticeAttempt } from '../services/studyService'
 import type { NeetSubject } from '../types/database'
 
@@ -83,12 +96,18 @@ export function NcertPracticePage() {
   const [selectedChapter, setSelectedChapter] = useState<string>(initialChapter)
   const [selectedYear, setSelectedYear] = useState<string>('All')
   const [bookmarkedOnly, setBookmarkedOnly] = useState(false)
+  const [sprintMode, setSprintMode] = useState(
+    () => searchParams.get('mode') === 'sprint',
+  )
   const [chapterSearch, setChapterSearch] = useState('')
 
   const [bookmarks, setBookmarks] = useState<string[]>(() => getBookmarkedIds())
   const [progressMap, setProgressMap] = useState<Record<string, ChapterProgress>>(() =>
     getChapterProgressMap(),
   )
+  const [comboCount, setComboCount] = useState(0)
+  const [sessionXp, setSessionXp] = useState(0)
+  const [soundOn, setSoundOn] = useState(() => isSoundEnabled())
 
   const [loadedPool, setLoadedPool] = useState<NcertMcq[]>([])
   const [loadingQuestions, setLoadingQuestions] = useState(false)
@@ -108,9 +127,12 @@ export function NcertPracticePage() {
   const [mistakesSavedCount, setMistakesSavedCount] = useState(0)
 
   const showChapterDirectory =
-    selectedChapter === 'All' && selectedYear === 'All' && !bookmarkedOnly
+    !sprintMode &&
+    selectedChapter === 'All' &&
+    selectedYear === 'All' &&
+    !bookmarkedOnly
 
-  // Lazy-load only the selected chapter (or subject if filtering across chapters)
+  // Lazy-load only the selected chapter (or subject / daily sprint)
   useEffect(() => {
     if (showChapterDirectory) {
       setLoadedPool([])
@@ -119,8 +141,9 @@ export function NcertPracticePage() {
     }
     let active = true
     setLoadingQuestions(true)
-    const loader =
-      selectedChapter !== 'All'
+    const loader = sprintMode
+      ? generateDailySprintSet()
+      : selectedChapter !== 'All'
         ? loadChapterQuestions(selectedSubject, selectedChapter)
         : loadSubjectQuestions(selectedSubject)
 
@@ -141,7 +164,7 @@ export function NcertPracticePage() {
     return () => {
       active = false
     }
-  }, [selectedSubject, selectedChapter, showChapterDirectory])
+  }, [selectedSubject, selectedChapter, showChapterDirectory, sprintMode])
 
   // Practice timer runs only inside active chapter/question practice
   useEffect(() => {
@@ -233,6 +256,24 @@ export function NcertPracticePage() {
     if (submitted) return
     if (instantCheck && answers[questionId] !== undefined) return
     setAnswers((prev) => ({ ...prev, [questionId]: optionIndex }))
+
+    if (instantCheck) {
+      const targetQ = baseQuestions.find((q) => q.id === questionId)
+      if (targetQ) {
+        if (optionIndex === targetQ.correctIndex) {
+          const nextCombo = comboCount + 1
+          const gained = nextCombo >= 3 ? 15 : 10
+          setComboCount(nextCombo)
+          setSessionXp((x) => x + gained)
+          awardXp(gained)
+          if (nextCombo >= 3) playComboSound()
+          else playCorrectSound()
+        } else {
+          setComboCount(0)
+          playWrongSound()
+        }
+      }
+    }
   }
 
   // Keyboard shortcuts in Focus Mode (1-4 / A-D, ArrowLeft, ArrowRight, B)
@@ -322,8 +363,16 @@ export function NcertPracticePage() {
     }
 
     const score = correct * 4 - wrong
-    const chapterLabel =
-      selectedChapter === 'All' ? `${selectedSubject} PYQs` : selectedChapter
+    const chapterLabel = sprintMode
+      ? '5-Min Daily Sprint (10 PYQs)'
+      : selectedChapter === 'All'
+        ? `${selectedSubject} PYQs`
+        : selectedChapter
+
+    const completionBonus = 25 + (instantCheck ? 0 : correct * 10)
+    setSessionXp((x) => x + completionBonus)
+    awardXp(completionBonus)
+    playCompleteSound()
 
     if (mistakes.length > 0) {
       addMistakes(mistakes)
@@ -414,6 +463,7 @@ export function NcertPracticePage() {
     }
     if (nextChapter) setSelectedChapter(nextChapter)
     if (nextYear) setSelectedYear(nextYear)
+    setSprintMode(false)
 
     if (resolvedChapter !== 'All') {
       setSearchParams({ subject: resolvedSubject, chapter: resolvedChapter }, { replace: true })
@@ -426,9 +476,29 @@ export function NcertPracticePage() {
     setSecondsSpent(0)
     setSavedBanner(false)
     setMistakesSavedCount(0)
+    setComboCount(0)
+    setSessionXp(0)
     setQuestionFilter('all')
     setActiveIndex(0)
     setError(null)
+  }
+
+  const startDailySprint = () => {
+    setSprintMode(true)
+    setBookmarkedOnly(false)
+    setSelectedChapter('All')
+    setSelectedYear('All')
+    setAnswers({})
+    setSubmitted(false)
+    setSecondsSpent(0)
+    setSavedBanner(false)
+    setMistakesSavedCount(0)
+    setComboCount(0)
+    setSessionXp(0)
+    setQuestionFilter('all')
+    setActiveIndex(0)
+    setError(null)
+    setSearchParams({ mode: 'sprint' }, { replace: true })
   }
 
   const handleRetryWrongOnly = () => {
@@ -651,6 +721,19 @@ export function NcertPracticePage() {
             <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Saved ({bookmarks.length})</span>
           </button>
+
+          <button
+            type="button"
+            onClick={startDailySprint}
+            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-colors ${
+              sprintMode
+                ? 'bg-teal-600 text-white'
+                : 'border border-teal-500/40 bg-teal-500/10 text-teal-700 hover:bg-teal-500/20 dark:text-teal-300'
+            }`}
+          >
+            <Zap className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>5-Min Sprint (10 PYQs)</span>
+          </button>
         </div>
       </div>
 
@@ -769,15 +852,28 @@ export function NcertPracticePage() {
                       <span className="inline-flex rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
                         Class {ch.classLevel} · Ch {idx + 1}
                       </span>
-                      <span
-                        className={`text-[11px] font-semibold ${
-                          ch.hasData
-                            ? 'text-teal-600 dark:text-teal-400'
-                            : 'text-slate-400'
-                        }`}
-                      >
-                        {ch.hasData ? `${ch.count} PYQs` : 'Coming soon'}
-                      </span>
+                      <div className="flex items-center gap-1.5">
+                        {prog && prog.attempted >= ch.count && (chAcc ?? 0) >= 80 ? (
+                          <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-[10px] font-bold text-amber-700 dark:text-amber-300">
+                            Mastered ⭐
+                          </span>
+                        ) : prog &&
+                          Date.now() - Date.parse(prog.lastPracticedAt) >=
+                            7 * 86400000 ? (
+                          <span className="rounded-full bg-rose-500/15 px-2 py-0.5 text-[10px] font-bold text-rose-700 dark:text-rose-300">
+                            Revise Due ⏳
+                          </span>
+                        ) : null}
+                        <span
+                          className={`text-[11px] font-semibold ${
+                            ch.hasData
+                              ? 'text-teal-600 dark:text-teal-400'
+                              : 'text-slate-400'
+                          }`}
+                        >
+                          {ch.hasData ? `${ch.count} PYQs` : 'Coming soon'}
+                        </span>
+                      </div>
                     </div>
                     <p className="mt-2.5 text-sm font-semibold text-slate-900 group-hover:text-teal-700 dark:text-white dark:group-hover:text-teal-300">
                       {ch.name}
@@ -853,11 +949,43 @@ export function NcertPracticePage() {
                 <span>All {selectedSubject} Chapters</span>
               </button>
               <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">
-                {selectedChapter !== 'All' ? selectedChapter : 'Filtered PYQs'}
+                {sprintMode
+                  ? '5-Min Daily Sprint (10 Mixed PYQs)'
+                  : selectedChapter !== 'All'
+                    ? selectedChapter
+                    : 'Filtered PYQs'}
               </span>
+              {comboCount >= 2 && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/20 px-2.5 py-0.5 text-[11px] font-bold text-amber-700 dark:text-amber-300">
+                  <Flame className="h-3 w-3 fill-amber-500 text-amber-500" aria-hidden="true" />
+                  <span>{comboCount}x Combo!</span>
+                </span>
+              )}
+              {sessionXp > 0 && (
+                <span className="rounded-full bg-violet-500/15 px-2.5 py-0.5 text-[11px] font-bold tabular-nums text-violet-700 dark:text-violet-300">
+                  +{sessionXp} XP
+                </span>
+              )}
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  const next = !soundOn
+                  setSoundOn(next)
+                  setSoundEnabled(next)
+                }}
+                aria-label={soundOn ? 'Mute sound effects' : 'Enable sound effects'}
+                title={soundOn ? 'Sound ON' : 'Sound OFF'}
+                className="cursor-pointer rounded-full border border-slate-200 bg-slate-50 p-1.5 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-[#131d38] dark:text-slate-300"
+              >
+                {soundOn ? (
+                  <Volume2 className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" aria-hidden="true" />
+                ) : (
+                  <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+              </button>
               <button
                 type="button"
                 onClick={() => setInstantCheck((v) => !v)}

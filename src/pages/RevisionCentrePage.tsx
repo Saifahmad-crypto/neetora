@@ -22,12 +22,14 @@ import {
   FORMULA_MNEMONICS,
 } from '../data/revisionMockData'
 import {
+  awardXp,
   getBookmarkedIds,
   getMistakeBank,
   removeMistake,
   toggleBookmarkId,
   type MistakeItem,
 } from '../services/localStore'
+import { playCorrectSound, playWrongSound } from '../services/soundFx'
 import {
   createRevisionItem,
   deleteRevisionItem,
@@ -53,6 +55,8 @@ export function RevisionCentrePage() {
   const [lazyBookmarkedQuestions, setLazyBookmarkedQuestions] = useState<NcertMcq[]>([])
   const [loadingBookmarks, setLoadingBookmarks] = useState(false)
   const [mistakes, setMistakes] = useState<MistakeItem[]>(() => getMistakeBank())
+  const [mistakeQuizMode, setMistakeQuizMode] = useState(false)
+  const [mistakeQuizPick, setMistakeQuizPick] = useState<number | null>(null)
 
   const [items, setItems] = useState<RevisionItem[]>([])
   const [loading, setLoading] = useState(true)
@@ -460,7 +464,114 @@ export function RevisionCentrePage() {
               </Link>
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <>
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-[#0d152a]">
+                <p className="text-xs text-slate-600 dark:text-slate-300">
+                  <strong>{mistakes.length}</strong> saved mistake{mistakes.length === 1 ? '' : 's'} — answer correctly in Quiz Mode to clear &amp; earn +10 XP!
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMistakeQuizMode((v) => !v)
+                    setMistakeQuizPick(null)
+                  }}
+                  className={`cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
+                    mistakeQuizMode
+                      ? 'bg-[#111111] text-white dark:bg-violet-600'
+                      : 'bg-teal-600 text-white hover:bg-teal-500'
+                  }`}
+                >
+                  {mistakeQuizMode ? 'Show All Cards' : 'Quiz My Mistakes'}
+                </button>
+              </div>
+
+              {mistakeQuizMode && mistakes[0] ? (
+                <article className="mx-auto max-w-2xl rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#0d152a]">
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="rounded-full bg-amber-500/15 px-2.5 py-0.5 font-semibold text-amber-700 dark:text-amber-300">
+                      {mistakes[0].subject} · {mistakes[0].chapter} · NEET {mistakes[0].year}
+                    </span>
+                    <span className="text-slate-500 dark:text-slate-400">
+                      {mistakes.length} remaining
+                    </span>
+                  </div>
+                  <h3 className="mt-3 text-base font-semibold leading-relaxed text-slate-900 dark:text-white">
+                    {mistakes[0].question}
+                  </h3>
+                  <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                    {mistakes[0].options.map((opt, idx) => {
+                      const picked = mistakeQuizPick === idx
+                      const isCorrect = mistakes[0].correctIndex === idx
+                      const revealed = mistakeQuizPick !== null
+                      let style =
+                        'border-slate-200 bg-slate-50 hover:border-teal-500 dark:border-slate-700 dark:bg-[#131d38]'
+                      if (revealed) {
+                        if (isCorrect) {
+                          style =
+                            'border-teal-500 bg-teal-500/15 text-teal-900 dark:text-teal-200'
+                        } else if (picked && !isCorrect) {
+                          style =
+                            'border-red-500 bg-red-500/15 text-red-900 dark:text-red-200'
+                        }
+                      }
+                      return (
+                        <button
+                          key={`${mistakes[0].id}-${idx}`}
+                          type="button"
+                          disabled={revealed}
+                          onClick={() => {
+                            setMistakeQuizPick(idx)
+                            if (idx === mistakes[0].correctIndex) {
+                              playCorrectSound()
+                              awardXp(10)
+                            } else {
+                              playWrongSound()
+                            }
+                          }}
+                          className={`cursor-pointer rounded-xl border px-4 py-3 text-left text-sm transition-colors disabled:cursor-default ${style}`}
+                        >
+                          {opt}
+                        </button>
+                      )
+                    })}
+                  </div>
+                  {mistakeQuizPick !== null && (
+                    <div className="mt-4 space-y-3 rounded-xl bg-slate-50 p-4 text-xs dark:bg-[#131d38]">
+                      <p className="font-semibold text-teal-600 dark:text-teal-400">
+                        {mistakeQuizPick === mistakes[0].correctIndex
+                          ? 'Correct! +10 XP earned · Ready to clear this mistake.'
+                          : `Review NCERT (${mistakes[0].ncertRef}):`}
+                      </p>
+                      <p className="text-slate-700 dark:text-slate-300">
+                        {mistakes[0].explanation}
+                      </p>
+                      <div className="flex justify-end gap-2">
+                        {mistakeQuizPick === mistakes[0].correctIndex ? (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setMistakes(removeMistake(mistakes[0].id))
+                              setMistakeQuizPick(null)
+                            }}
+                            className="cursor-pointer rounded-full bg-teal-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-teal-500"
+                          >
+                            Clear &amp; Next →
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => setMistakeQuizPick(null)}
+                            className="cursor-pointer rounded-full bg-amber-500 px-4 py-1.5 text-xs font-semibold text-slate-950"
+                          >
+                            Try Again
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </article>
+              ) : (
+                <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               {mistakes.map((m) => (
                 <article
                   key={m.id}
@@ -508,7 +619,9 @@ export function RevisionCentrePage() {
                   </div>
                 </article>
               ))}
-            </div>
+                </div>
+              )}
+            </>
           )}
         </div>
       )}

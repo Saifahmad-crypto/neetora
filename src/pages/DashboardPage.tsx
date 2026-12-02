@@ -7,6 +7,9 @@ import {
   Flame,
   Info,
   Plus,
+  Shield,
+  Trophy,
+  Zap,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { StatusStrip } from '../components/dashboard/StatusStrip'
@@ -16,8 +19,11 @@ import { TIME_RANGES, type TimeRangeKey } from '../data/dashboardContent'
 import { fetchPublishedExams } from '../services/examService'
 import {
   getLastPracticedChapter,
+  getLeagueInfo,
   getMistakeBank,
+  getStreakState,
   getTodayQuestionsCount,
+  getXpState,
 } from '../services/localStore'
 import {
   fetchBacklogItems,
@@ -287,6 +293,27 @@ export function DashboardPage() {
   const lastChapter = useMemo(() => getLastPracticedChapter(), [])
   const todayPyqCount = useMemo(() => getTodayQuestionsCount(), [])
   const mistakeCount = useMemo(() => getMistakeBank().length, [])
+  const streakState = useMemo(() => getStreakState(), [])
+  const xpState = useMemo(() => getXpState(), [])
+  const league = useMemo(
+    () => getLeagueInfo(xpState.weeklyXp, xpState.totalXp),
+    [xpState.weeklyXp, xpState.totalXp],
+  )
+  const last7Days = useMemo(() => {
+    const labels = ['S', 'M', 'T', 'W', 'T', 'F', 'S']
+    const activeSet = new Set(streakState.historyDates ?? [])
+    return Array.from({ length: 7 }, (_, i) => {
+      const d = new Date()
+      d.setDate(d.getDate() - (6 - i))
+      const iso = d.toISOString().slice(0, 10)
+      return {
+        iso,
+        label: labels[d.getDay()],
+        active: activeSet.has(iso),
+        frozen: streakState.freezeUsedDate === iso,
+      }
+    })
+  }, [streakState.historyDates, streakState.freezeUsedDate])
   const dailyPyqTarget = 50
   const dailyPyqPct = Math.min(
     100,
@@ -322,6 +349,13 @@ export function DashboardPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
+          <Link
+            to="/ncert-practice?mode=sprint"
+            className="inline-flex items-center gap-1.5 rounded-full bg-teal-600 px-4 py-2.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-teal-500"
+          >
+            <Zap className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>5-Min Daily Sprint</span>
+          </Link>
           <Link
             to="/ncert-practice"
             className="inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-5 py-2.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#27272a] dark:bg-violet-600 dark:hover:bg-violet-500"
@@ -435,6 +469,69 @@ export function DashboardPage() {
           </div>
           <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-amber-600" aria-hidden="true" />
         </Link>
+      </div>
+
+      {/* Duolingo-style 7-Day Streak + XP Weekly League */}
+      <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/80 bg-white/85 px-4 py-3.5 shadow-xs backdrop-blur-md dark:border-slate-800 dark:bg-[#0d152a]">
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="inline-flex items-center gap-1 text-xs font-bold text-amber-600 dark:text-amber-400">
+                <Flame className="h-4 w-4 fill-amber-500 text-amber-500" aria-hidden="true" />
+                <span className="tabular-nums">{streakState.streakDays}-Day Streak</span>
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-sky-500/15 px-2 py-0.5 text-[11px] font-semibold text-sky-700 dark:text-sky-300">
+                <Shield className="h-3 w-3" aria-hidden="true" />
+                <span>{streakState.freezes ?? 1} Freeze</span>
+              </span>
+            </div>
+            <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+              Hit 50 PYQs/day to earn an extra Streak Freeze
+            </p>
+          </div>
+          <div className="flex items-center gap-1.5" aria-label="7-day streak calendar">
+            {last7Days.map((day) => (
+              <div key={day.iso} className="flex flex-col items-center gap-1">
+                <span
+                  className={`flex h-7 w-7 items-center justify-center rounded-full text-[11px] font-bold ${
+                    day.active
+                      ? 'bg-amber-500 text-white shadow-2xs'
+                      : day.frozen
+                        ? 'bg-sky-500/20 text-sky-600 dark:text-sky-300'
+                        : 'bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-500'
+                  }`}
+                >
+                  {day.active ? '✓' : day.frozen ? '❄' : day.label}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between gap-4 rounded-2xl border border-white/80 bg-white/85 px-4 py-3.5 shadow-xs backdrop-blur-md dark:border-slate-800 dark:bg-[#0d152a]">
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-violet-700 dark:text-violet-300">
+                <Trophy className="h-4 w-4 text-amber-500" aria-hidden="true" />
+                <span>{league.tier} League · {league.rankTitle}</span>
+              </span>
+              <span className="text-xs font-bold tabular-nums text-slate-800 dark:text-slate-100">
+                {xpState.weeklyXp} / {league.nextTierXp} XP
+              </span>
+            </div>
+            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+              <div
+                className="h-full rounded-full bg-violet-600 transition-all"
+                style={{
+                  width: `${Math.min(100, Math.round((xpState.weeklyXp / league.nextTierXp) * 100))}%`,
+                }}
+              />
+            </div>
+            <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+              Total Earned: <strong className="tabular-nums">{xpState.totalXp} XP</strong> · +10 XP per correct PYQ
+            </p>
+          </div>
+        </div>
       </div>
 
       {loading ? (

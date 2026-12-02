@@ -14,7 +14,8 @@ import {
 import { Link } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { useAuth } from '../context/AuthContext'
-import { NCERT_QUESTION_BANK } from '../data/ncertQuestions'
+import { NCERT_QUESTION_BANK, type NcertMcq } from '../data/ncertQuestions'
+import { loadQuestionsByIds } from '../data/pyqs/lazyCatalog'
 import { NEET_SYLLABUS } from '../data/neetSyllabus'
 import {
   FLASHCARDS_DATA,
@@ -24,6 +25,7 @@ import {
   getBookmarkedIds,
   getMistakeBank,
   removeMistake,
+  toggleBookmarkId,
   type MistakeItem,
 } from '../services/localStore'
 import {
@@ -47,7 +49,9 @@ export function RevisionCentrePage() {
   const [cardIndex, setCardIndex] = useState(0)
   const [flipped, setFlipped] = useState(false)
   const [sheetFilter, setSheetFilter] = useState<'All' | NeetSubject>('All')
-  const [bookmarkIds] = useState<string[]>(() => getBookmarkedIds())
+  const [bookmarkIds, setBookmarkIds] = useState<string[]>(() => getBookmarkedIds())
+  const [lazyBookmarkedQuestions, setLazyBookmarkedQuestions] = useState<NcertMcq[]>([])
+  const [loadingBookmarks, setLoadingBookmarks] = useState(false)
   const [mistakes, setMistakes] = useState<MistakeItem[]>(() => getMistakeBank())
 
   const [items, setItems] = useState<RevisionItem[]>([])
@@ -133,12 +137,35 @@ export function RevisionCentrePage() {
       (cardChapter === 'All' || fc.chapter === cardChapter),
   )
 
+  useEffect(() => {
+    if (tab !== 'bookmarks' || bookmarkIds.length === 0) return
+    let active = true
+    setLoadingBookmarks(true)
+    loadQuestionsByIds(bookmarkIds)
+      .then((rows) => {
+        if (active) setLazyBookmarkedQuestions(rows)
+      })
+      .finally(() => {
+        if (active) setLoadingBookmarks(false)
+      })
+    return () => {
+      active = false
+    }
+  }, [tab, bookmarkIds])
+
   const safeCardIndex =
     filteredCards.length > 0 ? cardIndex % filteredCards.length : 0
   const activeCard = filteredCards[safeCardIndex]
-  const bookmarkedQuestions = NCERT_QUESTION_BANK.filter((q) =>
-    bookmarkIds.includes(q.id),
-  )
+  const bookmarkedQuestions = (() => {
+    const base = NCERT_QUESTION_BANK.filter((q) => bookmarkIds.includes(q.id))
+    const seen = new Set(base.map((q) => q.id))
+    return [
+      ...base,
+      ...lazyBookmarkedQuestions.filter(
+        (q) => bookmarkIds.includes(q.id) && !seen.has(q.id),
+      ),
+    ]
+  })()
   const filteredSheets = FORMULA_MNEMONICS.filter(
     (s) => sheetFilter === 'All' || s.subject === sheetFilter,
   )
@@ -161,7 +188,7 @@ export function RevisionCentrePage() {
             },
             {
               key: 'bookmarks',
-              label: `Bookmarks (${bookmarkedQuestions.length})`,
+              label: `Bookmarks (${bookmarkIds.length})`,
               icon: Bookmark,
             },
             { key: 'queue', label: 'Spaced Queue', icon: RotateCcw },
@@ -367,7 +394,12 @@ export function RevisionCentrePage() {
 
       {tab === 'bookmarks' && (
         <div className="space-y-3">
-          {bookmarkedQuestions.length === 0 ? (
+          {loadingBookmarks ? (
+            <div className="flex items-center justify-center py-10 text-sm text-slate-500">
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
+              Loading bookmarked PYQs...
+            </div>
+          ) : bookmarkedQuestions.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-10 text-center dark:border-slate-800 dark:bg-[#0d152a]">
               <Bookmark
                 className="mx-auto h-7 w-7 text-amber-500"
@@ -387,9 +419,18 @@ export function RevisionCentrePage() {
                 key={q.id}
                 className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]"
               >
-                <p className="text-xs font-semibold text-teal-600 dark:text-teal-400">
-                  {q.subject} · NEET {q.year} · {q.chapter}
-                </p>
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs font-semibold text-teal-600 dark:text-teal-400">
+                    {q.subject} · NEET {q.year} · {q.chapter}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setBookmarkIds(toggleBookmarkId(q.id))}
+                    className="cursor-pointer rounded-full bg-amber-500/15 px-2.5 py-1 text-[11px] font-semibold text-amber-700 hover:bg-amber-500/25 dark:text-amber-300"
+                  >
+                    Remove Bookmark
+                  </button>
+                </div>
                 <p className="mt-2 text-sm font-medium">{q.question}</p>
                 <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
                   Answer: <strong>{q.options[q.correctIndex]}</strong> —{' '}

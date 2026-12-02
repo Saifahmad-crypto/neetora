@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   Bookmark,
   BookOpen,
+  Bot,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
@@ -16,7 +17,7 @@ import {
   XCircle,
   Zap,
 } from 'lucide-react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { useAuth } from '../context/AuthContext'
 import { type NcertMcq } from '../data/ncertQuestions'
@@ -491,6 +492,17 @@ export function NcertPracticePage() {
                 aria-hidden="true"
               />
             </button>
+            <Link
+              to={`/ai-tutor?subject=${encodeURIComponent(q.subject)}&q=${encodeURIComponent(
+                `Explain this NEET ${q.year} (${q.chapter}) question step-by-step:\n${q.question}\nOptions: ${q.options
+                  .map((o, idx) => `${String.fromCharCode(65 + idx)}) ${o}`)
+                  .join(' | ')}`,
+              )}`}
+              className="inline-flex items-center gap-1 rounded-full bg-violet-500/10 px-2.5 py-1 text-[11px] font-semibold text-violet-700 hover:bg-violet-500/20 dark:text-violet-300"
+            >
+              <Bot className="h-3 w-3" aria-hidden="true" />
+              <span>Ask AI</span>
+            </Link>
           </div>
         </div>
 

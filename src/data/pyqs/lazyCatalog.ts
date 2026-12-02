@@ -174,3 +174,39 @@ export async function loadSubjectQuestions(
   )
   return lists.flat()
 }
+
+export async function loadQuestionsByIds(ids: string[]): Promise<NcertMcq[]> {
+  if (ids.length === 0) return []
+  const idSet = new Set(ids)
+  const subjects: NeetSubject[] = ['Biology', 'Physics', 'Chemistry']
+  const all = await Promise.all(subjects.map((s) => loadSubjectQuestions(s)))
+  return all.flat().filter((q) => idSet.has(q.id))
+}
+
+function shuffleSlice<T>(items: T[], count: number): T[] {
+  const copy = [...items]
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[copy[i], copy[j]] = [copy[j], copy[i]]
+  }
+  return copy.slice(0, count)
+}
+
+export async function generatePyqMockSet(
+  mode: 'full' | NeetSubject,
+): Promise<NcertMcq[]> {
+  if (mode === 'full') {
+    const [phy, chem, bio] = await Promise.all([
+      loadSubjectQuestions('Physics'),
+      loadSubjectQuestions('Chemistry'),
+      loadSubjectQuestions('Biology'),
+    ])
+    return [
+      ...shuffleSlice(phy, 45),
+      ...shuffleSlice(chem, 45),
+      ...shuffleSlice(bio, 90),
+    ]
+  }
+  const pool = await loadSubjectQuestions(mode)
+  return shuffleSlice(pool, 45)
+}

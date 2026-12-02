@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { AlertCircle, Bot, Loader2, Send, Trash2, User } from 'lucide-react'
+import { useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { useAuth } from '../context/AuthContext'
 import { resolveOfflineNcertDoubt } from '../data/revisionMockData'
@@ -20,9 +21,14 @@ const SUBJECTS: Array<NeetSubject | 'General'> = [
 
 export function AiTutorPage() {
   const { user, session } = useAuth()
-  const [subject, setSubject] = useState<NeetSubject | 'General'>('General')
+  const [searchParams] = useSearchParams()
+  const initialSubject = ((): NeetSubject | 'General' => {
+    const s = searchParams.get('subject')
+    return s === 'Physics' || s === 'Chemistry' || s === 'Biology' ? s : 'General'
+  })()
+  const [subject, setSubject] = useState<NeetSubject | 'General'>(initialSubject)
   const [messages, setMessages] = useState<AiChatMessage[]>([])
-  const [input, setInput] = useState('')
+  const [input, setInput] = useState(() => searchParams.get('q') ?? '')
   const [loadingHistory, setLoadingHistory] = useState(true)
   const [sending, setSending] = useState(false)
   const [error, setError] = useState<string | null>(null)

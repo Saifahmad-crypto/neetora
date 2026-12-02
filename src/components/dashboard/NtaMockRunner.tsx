@@ -1,15 +1,26 @@
 import { useCallback, useEffect, useState } from 'react'
 import { CheckCircle2, Clock, Flag, RotateCcw } from 'lucide-react'
-import { NCERT_QUESTION_BANK } from '../../data/ncertQuestions'
+import { NCERT_QUESTION_BANK, type NcertMcq } from '../../data/ncertQuestions'
 import { checkInDailyStreak, saveLocalAttempt } from '../../services/localStore'
 
 interface NtaMockRunnerProps {
   onComplete: () => void
+  customQuestions?: NcertMcq[]
+  durationMinutes?: number
+  mockTitle?: string
 }
 
-export function NtaMockRunner({ onComplete }: NtaMockRunnerProps) {
-  const questions = NCERT_QUESTION_BANK
-  const totalSeconds = 20 * 60
+export function NtaMockRunner({
+  onComplete,
+  customQuestions,
+  durationMinutes = 20,
+  mockTitle = 'NTA Full Mock (24 Qs)',
+}: NtaMockRunnerProps) {
+  const questions =
+    customQuestions && customQuestions.length > 0
+      ? customQuestions
+      : NCERT_QUESTION_BANK
+  const totalSeconds = durationMinutes * 60
 
   const [currentIndex, setCurrentIndex] = useState(0)
   const [answers, setAnswers] = useState<Record<string, number>>({})
@@ -36,7 +47,7 @@ export function NtaMockRunner({ onComplete }: NtaMockRunnerProps) {
     saveLocalAttempt({
       id: `nta-${Date.now()}`,
       subject: 'Biology',
-      chapter: 'NTA Full Mock (24 Qs)',
+      chapter: mockTitle,
       totalQuestions: questions.length,
       correct,
       wrong,

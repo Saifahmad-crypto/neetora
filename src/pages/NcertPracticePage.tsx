@@ -65,6 +65,22 @@ const YEARS = ['All', '2025', '2024', '2023', '2022', '2021', '2020', '2019'] as
 
 type PracticeMode = 'focus' | 'list'
 type QuestionFilter = 'all' | 'unattempted' | 'wrong' | 'bookmarked'
+type QuestionTypeFilter = 'all' | 'statement' | 'ar' | 'numerical'
+
+function classifyQuestionType(q: NcertMcq): 'statement' | 'ar' | 'numerical' | 'standard' {
+  if (/assertion/i.test(q.question) && /reason/i.test(q.question)) return 'ar'
+  if (/statement/i.test(q.question)) return 'statement'
+  if (
+    (q.subject === 'Physics' || q.subject === 'Chemistry') &&
+    /\d/.test(q.question) &&
+    /(calculate|find|value|ratio|m\/s|mol|kg|cm|mm|nm|ev|joule|volt|ampere|ohm|atm|kelvin|hz|%)/i.test(
+      q.question,
+    )
+  ) {
+    return 'numerical'
+  }
+  return 'standard'
+}
 
 function QuestionSkeleton() {
   return (
@@ -123,10 +139,13 @@ export function NcertPracticePage() {
   const [practiceMode, setPracticeMode] = useState<PracticeMode>('focus')
   const [instantCheck, setInstantCheck] = useState(true)
   const [questionFilter, setQuestionFilter] = useState<QuestionFilter>('all')
+  const [questionTypeFilter, setQuestionTypeFilter] =
+    useState<QuestionTypeFilter>('all')
   const [activeIndex, setActiveIndex] = useState(0)
   const [showPalette, setShowPalette] = useState(false)
 
   const [answers, setAnswers] = useState<Record<string, number>>({})
+  const [questionTimes, setQuestionTimes] = useState<Record<string, number>>({})
   const [submitted, setSubmitted] = useState(false)
   const [secondsSpent, setSecondsSpent] = useState(0)
   const [saving, setSaving] = useState(false)
@@ -238,17 +257,50 @@ export function NcertPracticePage() {
   ])
 
   const questions = useMemo(() => {
-    if (questionFilter === 'all') return baseQuestions
+    let list = baseQuestions
+    if (questionTypeFilter !== 'all') {
+      list = list.filter((q) => classifyQuestionType(q) === questionTypeFilter)
+    }
+    if (questionFilter === 'all') return list
     if (questionFilter === 'unattempted') {
-      return baseQuestions.filter((q) => answers[q.id] === undefined)
+      return list.filter((q) => answers[q.id] === undefined)
     }
     if (questionFilter === 'wrong') {
-      return baseQuestions.filter(
+      return list.filter(
         (q) => answers[q.id] !== undefined && answers[q.id] !== q.correctIndex,
       )
     }
-    return baseQuestions.filter((q) => bookmarks.includes(q.id))
-  }, [baseQuestions, questionFilter, answers, bookmarks])
+    return list.filter((q) => bookmarks.includes(q.id))
+  }, [baseQuestions, questionFilter, questionTypeFilter, answers, bookmarks])
+
+  // Track per-question time in Focus Mode for Overtime (>60s) Alert
+  useEffect(() => {
+    if (
+      submitted ||
+      showChapterDirectory ||
+      loadingQuestions ||
+      practiceMode !== 'focus'
+    ) {
+      return
+    }
+    const activeQ = questions[activeIndex]
+    if (!activeQ || answers[activeQ.id] !== undefined) return
+    const id = window.setInterval(() => {
+      setQuestionTimes((prev) => ({
+        ...prev,
+        [activeQ.id]: (prev[activeQ.id] ?? 0) + 1,
+      }))
+    }, 1000)
+    return () => window.clearInterval(id)
+  }, [
+    submitted,
+    showChapterDirectory,
+    loadingQuestions,
+    practiceMode,
+    activeIndex,
+    answers,
+    questions,
+  ])
 
   useEffect(() => {
     if (activeIndex >= questions.length && questions.length > 0) {
@@ -480,6 +532,7 @@ export function NcertPracticePage() {
     }
 
     setAnswers({})
+    setQuestionTimes({})
     setSubmitted(false)
     setSecondsSpent(0)
     setSavedBanner(false)
@@ -487,6 +540,7 @@ export function NcertPracticePage() {
     setComboCount(0)
     setSessionXp(0)
     setQuestionFilter('all')
+    setQuestionTypeFilter('all')
     setActiveIndex(0)
     setError(null)
   }
@@ -497,6 +551,7 @@ export function NcertPracticePage() {
     setSelectedChapter('All')
     setSelectedYear('All')
     setAnswers({})
+    setQuestionTimes({})
     setSubmitted(false)
     setSecondsSpent(0)
     setSavedBanner(false)
@@ -504,6 +559,7 @@ export function NcertPracticePage() {
     setComboCount(0)
     setSessionXp(0)
     setQuestionFilter('all')
+    setQuestionTypeFilter('all')
     setActiveIndex(0)
     setError(null)
     setSearchParams({ mode: 'sprint' }, { replace: true })
@@ -772,6 +828,16 @@ export function NcertPracticePage() {
                 {mistakesSavedCount > 0
                   ? ` · ${mistakesSavedCount} added to Mistake Bank`
                   : ''}
+                {(() => {
+                  const slow = baseQuestions
+                    .map((q, idx) => ({ q, idx, sec: questionTimes[q.id] ?? 0 }))
+                    .filter((item) => item.sec > 60)
+                  if (slow.length === 0) return ''
+                  return ` · ⏱ ${slow.length} Slow (>60s): ${slow
+                    .slice(0, 4)
+                    .map((s) => `Q${s.idx + 1}(${s.sec}s)`)
+                    .join(', ')}`
+                })()}
                 {savedBanner ? ' · Synced to cloud' : ' · Saved locally'}
               </p>
             </div>
@@ -1116,6 +1182,20 @@ export function NcertPracticePage() {
                   {label}
                 </button>
               ))}
+              <select
+                aria-label="Filter by question pattern"
+                value={questionTypeFilter}
+                onChange={(e) => {
+                  setQuestionTypeFilter(e.target.value as QuestionTypeFilter)
+                  setActiveIndex(0)
+                }}
+                className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-200"
+              >
+                <option value="all">Pattern: All</option>
+                <option value="statement">Statement I/II</option>
+                <option value="ar">Assertion-Reason</option>
+                <option value="numerical">Numericals</option>
+              </select>
             </div>
 
             {practiceMode === 'focus' && questions.length > 0 && (

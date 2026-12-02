@@ -45,6 +45,7 @@ export function NtaMockRunner({
     [questions[0].id]: true,
   })
   const [timeLeft, setTimeLeft] = useState(totalSeconds)
+  const [questionTimes, setQuestionTimes] = useState<Record<string, number>>({})
   const [submitted, setSubmitted] = useState(false)
   const [roughOpen, setRoughOpen] = useState(false)
   const [formulaOpen, setFormulaOpen] = useState(false)
@@ -81,6 +82,13 @@ export function NtaMockRunner({
   useEffect(() => {
     if (submitted) return
     const timer = window.setInterval(() => {
+      const activeQ = questions[currentIndex]
+      if (activeQ) {
+        setQuestionTimes((prev) => ({
+          ...prev,
+          [activeQ.id]: (prev[activeQ.id] ?? 0) + 1,
+        }))
+      }
       setTimeLeft((prev) => {
         if (prev <= 1) {
           window.clearInterval(timer)
@@ -91,7 +99,7 @@ export function NtaMockRunner({
       })
     }, 1000)
     return () => window.clearInterval(timer)
-  }, [submitMock, submitted])
+  }, [submitMock, submitted, questions, currentIndex])
 
   const currentQ = questions[currentIndex]
 
@@ -118,6 +126,7 @@ export function NtaMockRunner({
     setMarked({})
     setVisited({ [questions[0].id]: true })
     setTimeLeft(totalSeconds)
+    setQuestionTimes({})
     setSubmitted(false)
   }
 
@@ -193,6 +202,21 @@ export function NtaMockRunner({
               <p className="text-xs text-slate-600 dark:text-slate-300">
                 {rankEst.seatOutlook}
               </p>
+              {(() => {
+                const slow = questions
+                  .map((q, idx) => ({ idx, sec: questionTimes[q.id] ?? 0 }))
+                  .filter((item) => item.sec > 60)
+                if (slow.length === 0) return null
+                return (
+                  <p className="mt-1 text-[11px] font-medium text-amber-700 dark:text-amber-300">
+                    ⏱ Overtime Questions (&gt;60s):{' '}
+                    {slow
+                      .slice(0, 5)
+                      .map((s) => `Q${s.idx + 1} (${s.sec}s)`)
+                      .join(', ')}
+                  </p>
+                )
+              })()}
             </div>
           </div>
         </div>

@@ -21,6 +21,7 @@ import {
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { useTheme } from '../../context/ThemeContext'
+import { PomodoroWidget } from './PomodoroWidget'
 
 interface AppShellProps {
   title?: string
@@ -302,6 +303,7 @@ export function AppShell({
             </div>
 
             <div className="flex items-center gap-3">
+              <PomodoroWidget />
               {actions}
               <div className="hidden text-right sm:block">
                 <p className="text-[13px] font-semibold">

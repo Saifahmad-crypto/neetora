@@ -202,6 +202,7 @@ export function NcertPracticePage() {
             question: c.question_text,
             options: c.options as [string, string, string, string],
             correctIndex: c.correct_option,
+            explanation: c.explanation || 'Added by NEETORA Academic Admin.',
             ncertExplanation:
               c.explanation || 'Added by NEETORA Academic Admin.',
             ncertRef: `${c.subject} · ${c.chapter} (CMS)`,

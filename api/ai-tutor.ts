@@ -1,3 +1,5 @@
+import { enforceAiQuota } from './_rateLimit.js'
+
 interface Req {
   method?: string
   headers: Record<string, string | string[] | undefined>
@@ -14,54 +16,15 @@ interface Req {
 
 interface Res {
   status: (code: number) => Res
-  setHeader: (name: string, value: string) => void
+  setHeader: (name: string, value: string | string[]) => void
   write: (chunk: string) => void
   end: () => void
   json: (body: unknown) => void
 }
 
-// Basic sliding-window rate limiter (15 requests / 60s per IP)
-const RATE_LIMIT_WINDOW_MS = 60_000
-const RATE_LIMIT_MAX = 15
-const rateBuckets = new Map<string, { count: number; resetAt: number }>()
-
-function checkRateLimit(
-  key: string,
-  maxRequests = RATE_LIMIT_MAX,
-  windowMs = RATE_LIMIT_WINDOW_MS,
-): { allowed: boolean; retryAfterSec: number } {
-  const now = Date.now()
-  const existing = rateBuckets.get(key)
-  if (!existing || now > existing.resetAt) {
-    rateBuckets.set(key, { count: 1, resetAt: now + windowMs })
-    return { allowed: true, retryAfterSec: 0 }
-  }
-  if (existing.count >= maxRequests) {
-    return {
-      allowed: false,
-      retryAfterSec: Math.max(1, Math.ceil((existing.resetAt - now) / 1000)),
-    }
-  }
-  existing.count += 1
-  return { allowed: true, retryAfterSec: 0 }
-}
-
 export default async function handler(req: Req, res: Res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' })
-  }
-
-  const forwarded = req.headers['x-forwarded-for']
-  const clientIp =
-    typeof forwarded === 'string'
-      ? forwarded.split(',')[0].trim()
-      : 'unknown'
-  const limit = checkRateLimit(clientIp)
-  if (!limit.allowed) {
-    res.setHeader('Retry-After', String(limit.retryAfterSec))
-    return res.status(429).json({
-      error: `Too many requests. Please wait ${limit.retryAfterSec}s before asking again.`,
-    })
   }
 
   const geminiApiKey = process.env.GEMINI_API_KEY
@@ -79,20 +42,11 @@ export default async function handler(req: Req, res: Res) {
       : ''
 
   const isGuest = !token
-  if (isGuest) {
-    const guestLimit = checkRateLimit(`guest:${clientIp}`, 5, 60_000)
-    if (!guestLimit.allowed) {
-      res.setHeader('Retry-After', String(guestLimit.retryAfterSec))
-      return res.status(429).json({
-        error: `Guest trial limit reached. Please sign in (100% free) for unlimited AI doubts, or wait ${guestLimit.retryAfterSec}s.`,
-      })
-    }
-  }
-
   const supabaseUrl = process.env.VITE_SUPABASE_URL
   const supabaseAnonKey = process.env.VITE_SUPABASE_ANON_KEY
 
   try {
+    let userId: string | undefined
     if (!isGuest) {
       if (!supabaseUrl || !supabaseAnonKey) {
         return res.status(500).json({ error: 'Supabase server configuration missing.' })
@@ -107,10 +61,24 @@ export default async function handler(req: Req, res: Res) {
       if (!userCheck.ok) {
         return res.status(401).json({ error: 'Invalid or expired session.' })
       }
+      const userData = (await userCheck.json().catch(() => ({}))) as { id?: string }
+      userId = userData.id
     }
 
-    const message = req.body?.message?.trim() || ''
-    const subject = req.body?.subject?.trim() || 'General'
+    const quota = enforceAiQuota({
+      req,
+      res,
+      endpoint: 'tutor',
+      isGuest,
+      userId,
+      secret: geminiApiKey,
+    })
+    if (!quota.allowed) {
+      return res.status(quota.status ?? 429).json({ error: quota.error })
+    }
+
+    const message = (req.body?.message?.trim() || '').slice(0, 1200)
+    const subject = (req.body?.subject?.trim() || 'General').slice(0, 40)
     const languageMode =
       req.body?.languageMode === 'Hinglish' ? 'Hinglish' : 'English'
     const imageBase64 = req.body?.imageBase64?.trim()
@@ -121,6 +89,12 @@ export default async function handler(req: Req, res: Res) {
     if (isGuest && imageBase64) {
       return res.status(401).json({
         error: 'Please sign in (100% free) to use Snap & Solve photo doubts.',
+      })
+    }
+
+    if (imageBase64 && imageBase64.length > 2_800_000) {
+      return res.status(413).json({
+        error: 'Image is too large. Please upload an image under 2 MB.',
       })
     }
 
@@ -155,9 +129,9 @@ export default async function handler(req: Req, res: Res) {
     })
 
     const contents = [
-      ...history.slice(-8).map((item) => ({
+      ...history.slice(-6).map((item) => ({
         role: item.role === 'assistant' ? 'model' : 'user',
-        parts: [{ text: item.content }],
+        parts: [{ text: String(item.content ?? '').slice(0, 600) }],
       })),
       { role: 'user', parts: userParts },
     ]

@@ -1,3 +1,5 @@
+import { enforceAiQuota } from './_rateLimit.js'
+
 interface Req {
   method?: string
   headers: Record<string, string | string[] | undefined>
@@ -11,28 +13,8 @@ interface Req {
 
 interface Res {
   status: (code: number) => Res
-  setHeader: (name: string, value: string) => void
+  setHeader: (name: string, value: string | string[]) => void
   json: (body: unknown) => void
-}
-
-const RATE_LIMIT_WINDOW_MS = 60_000
-const rateBuckets = new Map<string, { count: number; resetAt: number }>()
-
-function checkRateLimit(key: string, maxRequests: number): { allowed: boolean; retryAfterSec: number } {
-  const now = Date.now()
-  const existing = rateBuckets.get(key)
-  if (!existing || now > existing.resetAt) {
-    rateBuckets.set(key, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS })
-    return { allowed: true, retryAfterSec: 0 }
-  }
-  if (existing.count >= maxRequests) {
-    return {
-      allowed: false,
-      retryAfterSec: Math.max(1, Math.ceil((existing.resetAt - now) / 1000)),
-    }
-  }
-  existing.count += 1
-  return { allowed: true, retryAfterSec: 0 }
 }
 
 const GEMINI_MODELS = [
@@ -47,9 +29,12 @@ export default async function handler(req: Req, res: Res) {
     return res.status(405).json({ error: 'Method not allowed' })
   }
 
-  const forwarded = req.headers['x-forwarded-for']
-  const clientIp =
-    typeof forwarded === 'string' ? forwarded.split(',')[0].trim() : 'unknown'
+  const geminiApiKey = process.env.GEMINI_API_KEY
+  if (!geminiApiKey) {
+    return res.status(503).json({
+      error: 'GEMINI_API_KEY is not configured on the server.',
+    })
+  }
 
   const authHeader = req.headers.authorization
   const token =
@@ -58,24 +43,7 @@ export default async function handler(req: Req, res: Res) {
       : ''
   const isGuest = !token
 
-  const limit = checkRateLimit(
-    isGuest ? `quiz-guest:${clientIp}` : `quiz:${clientIp}`,
-    isGuest ? 3 : 10,
-  )
-  if (!limit.allowed) {
-    res.setHeader('Retry-After', String(limit.retryAfterSec))
-    return res.status(429).json({
-      error: `Too many requests. Wait ${limit.retryAfterSec}s before generating again.`,
-    })
-  }
-
-  const geminiApiKey = process.env.GEMINI_API_KEY
-  if (!geminiApiKey) {
-    return res.status(503).json({
-      error: 'GEMINI_API_KEY is not configured on the server.',
-    })
-  }
-
+  let userId: string | undefined
   if (!isGuest) {
     const supabaseUrl = process.env.VITE_SUPABASE_URL
     const supabaseAnonKey = process.env.VITE_SUPABASE_ANON_KEY
@@ -91,11 +59,25 @@ export default async function handler(req: Req, res: Res) {
     if (!userCheck.ok) {
       return res.status(401).json({ error: 'Invalid or expired session.' })
     }
+    const userData = (await userCheck.json().catch(() => ({}))) as { id?: string }
+    userId = userData.id
+  }
+
+  const quota = enforceAiQuota({
+    req,
+    res,
+    endpoint: 'quiz',
+    isGuest,
+    userId,
+    secret: geminiApiKey,
+  })
+  if (!quota.allowed) {
+    return res.status(quota.status ?? 429).json({ error: quota.error })
   }
 
   const mode = req.body?.mode === 'flashcards' ? 'flashcards' : 'quiz'
-  const subject = req.body?.subject?.trim() || 'Biology'
-  const topic = req.body?.topic?.trim() || 'High-yield NCERT concepts'
+  const subject = (req.body?.subject?.trim() || 'Biology').slice(0, 40)
+  const topic = (req.body?.topic?.trim() || 'High-yield NCERT concepts').slice(0, 120)
   const languageMode =
     req.body?.languageMode === 'Hinglish' ? 'Hinglish' : 'English'
 

@@ -185,46 +185,74 @@ export function AppShell({
         </div>
 
         {/* Primary Navigation */}
-        <nav aria-label="Primary" className="mt-7">
-          <ul className="space-y-1">
-            {STUDENT_NAV.map((item) => {
-              const Icon = item.icon
-              const isRootOverview =
-                location.pathname === '/' && item.to === '/dashboard'
-              const active = isRootOverview || location.pathname === item.to
+        <nav aria-label="Primary" className="mt-6 space-y-5">
+          {[
+            {
+              heading: 'Study',
+              items: STUDENT_NAV.filter((i) =>
+                ['/dashboard', '/ncert-practice', '/mock-tests', '/ai-tutor'].includes(
+                  i.to,
+                ),
+              ),
+            },
+            {
+              heading: 'Track & Revise',
+              items: STUDENT_NAV.filter((i) =>
+                [
+                  '/study-planner',
+                  '/revision-centre',
+                  '/notes-bank',
+                  '/backlog',
+                  '/analytics',
+                ].includes(i.to),
+              ),
+            },
+          ].map((group) => (
+            <div key={group.heading}>
+              <p className="mb-1.5 px-4 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#9ca3af] dark:text-slate-500">
+                {group.heading}
+              </p>
+              <ul className="space-y-1">
+                {group.items.map((item) => {
+                  const Icon = item.icon
+                  const isRootOverview =
+                    location.pathname === '/' && item.to === '/dashboard'
+                  const active = isRootOverview || location.pathname === item.to
 
-              return (
-                <li key={item.to}>
-                  <Link
-                    to={item.to}
-                    onMouseEnter={() => prefetchRoute(item.to)}
-                    onFocus={() => prefetchRoute(item.to)}
-                    onClick={() => setMobileOpen(false)}
-                    className={`flex w-full items-center justify-between rounded-full px-4 py-2.5 text-[13px] font-medium transition-colors ${
-                      active
-                        ? 'bg-[#111111] text-white shadow-xs dark:bg-violet-600'
-                        : 'text-[#52525b] hover:bg-black/[0.04] hover:text-[#111111] dark:text-slate-300 dark:hover:bg-slate-800/70'
-                    }`}
-                  >
-                    <span className="flex items-center gap-3">
-                      <Icon
-                        className="h-4 w-4 shrink-0"
-                        strokeWidth={1.75}
-                        aria-hidden="true"
-                      />
-                      <span>{item.label}</span>
-                    </span>
-                    {active && (
-                      <span
-                        aria-hidden="true"
-                        className="h-2 w-2 rounded-full bg-[#d9f53b]"
-                      />
-                    )}
-                  </Link>
-                </li>
-              )
-            })}
-          </ul>
+                  return (
+                    <li key={item.to}>
+                      <Link
+                        to={item.to}
+                        onMouseEnter={() => prefetchRoute(item.to)}
+                        onFocus={() => prefetchRoute(item.to)}
+                        onClick={() => setMobileOpen(false)}
+                        className={`flex w-full items-center justify-between rounded-full px-4 py-2 text-[13px] font-medium transition-colors ${
+                          active
+                            ? 'bg-[#111111] text-white shadow-xs dark:bg-violet-600'
+                            : 'text-[#52525b] hover:bg-black/[0.04] hover:text-[#111111] dark:text-slate-300 dark:hover:bg-slate-800/70'
+                        }`}
+                      >
+                        <span className="flex items-center gap-3">
+                          <Icon
+                            className="h-4 w-4 shrink-0"
+                            strokeWidth={1.75}
+                            aria-hidden="true"
+                          />
+                          <span>{item.label}</span>
+                        </span>
+                        {active && (
+                          <span
+                            aria-hidden="true"
+                            className="h-2 w-2 rounded-full bg-[#d9f53b]"
+                          />
+                        )}
+                      </Link>
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
+          ))}
         </nav>
       </div>
 

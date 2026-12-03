@@ -151,9 +151,62 @@ export default async function handler(req: Req, res: Res) {
       },
     }
 
+    const GEMINI_MODELS = [
+      'gemini-3.5-flash',
+      'gemini-3.5-flash-lite',
+      'gemini-flash-latest',
+    ]
+
     if (!shouldStream) {
-      const geminiRes = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiApiKey)}`,
+      let lastErr = 'Gemini API request failed.'
+      for (const model of GEMINI_MODELS) {
+        const geminiRes = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(geminiApiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          },
+        )
+
+        if (!geminiRes.ok) {
+          const errBody = await geminiRes.text()
+          lastErr = `Gemini API error (${geminiRes.status}): ${errBody.slice(0, 200)}`
+          if (
+            geminiRes.status === 404 ||
+            geminiRes.status === 429 ||
+            geminiRes.status === 503
+          ) {
+            continue
+          }
+          return res.status(502).json({ error: lastErr })
+        }
+
+        const data = (await geminiRes.json()) as {
+          candidates?: Array<{
+            content?: { parts?: Array<{ text?: string }> }
+          }>
+        }
+        const reply =
+          data.candidates?.[0]?.content?.parts
+            ?.map((p) => p.text ?? '')
+            .join('')
+            .trim() || ''
+
+        if (reply) {
+          return res.status(200).json({ reply })
+        }
+        lastErr = 'Empty response from Gemini.'
+      }
+      return res.status(502).json({ error: lastErr })
+    }
+
+    // Real-time SSE streaming with automatic model fallback
+    let geminiStream: Response | null = null
+    let streamErr = 'Gemini stream failed.'
+    for (const model of GEMINI_MODELS) {
+      const attempt = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse&key=${encodeURIComponent(geminiApiKey)}`,
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -161,45 +214,25 @@ export default async function handler(req: Req, res: Res) {
         },
       )
 
-      if (!geminiRes.ok) {
-        const errBody = await geminiRes.text()
-        return res.status(502).json({
-          error: `Gemini API error (${geminiRes.status}): ${errBody.slice(0, 200)}`,
-        })
+      if (attempt.ok && attempt.body) {
+        geminiStream = attempt
+        break
       }
 
-      const data = (await geminiRes.json()) as {
-        candidates?: Array<{
-          content?: { parts?: Array<{ text?: string }> }
-        }>
+      const errBody = await attempt.text()
+      streamErr = `Gemini stream error (${attempt.status}): ${errBody.slice(0, 200)}`
+      if (
+        attempt.status === 404 ||
+        attempt.status === 429 ||
+        attempt.status === 503
+      ) {
+        continue
       }
-      const reply =
-        data.candidates?.[0]?.content?.parts
-          ?.map((p) => p.text ?? '')
-          .join('')
-          .trim() || ''
-
-      if (!reply) {
-        return res.status(502).json({ error: 'Empty response from Gemini.' })
-      }
-      return res.status(200).json({ reply })
+      return res.status(502).json({ error: streamErr })
     }
 
-    // Real-time SSE streaming
-    const geminiStream = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent?alt=sse&key=${encodeURIComponent(geminiApiKey)}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      },
-    )
-
-    if (!geminiStream.ok || !geminiStream.body) {
-      const errBody = await geminiStream.text()
-      return res.status(502).json({
-        error: `Gemini stream error (${geminiStream.status}): ${errBody.slice(0, 200)}`,
-      })
+    if (!geminiStream || !geminiStream.body) {
+      return res.status(502).json({ error: streamErr })
     }
 
     res.setHeader('Content-Type', 'text/event-stream; charset=utf-8')

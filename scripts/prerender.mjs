@@ -72,6 +72,22 @@ const HOME_JSON_LD = [
           text: 'Mock tests and PYQ sets award +4 marks for every correct answer, deduct -1 mark for incorrect answers, and 0 marks for unattempted questions.',
         },
       },
+      {
+        '@type': 'Question',
+        name: 'Can AI answers be wrong?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes, AI can make mistakes. Always verify with NCERT; every answer shows its chapter reference.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Who built NEETORA?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'An ex-NEET aspirant and engineering student from Bihar. Read more on the About page.',
+        },
+      },
     ],
   },
 ]

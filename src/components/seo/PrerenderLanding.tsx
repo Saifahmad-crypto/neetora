@@ -272,6 +272,20 @@ export function PrerenderPage({ meta }: { meta: RouteSeoMeta }) {
                       for unattempted questions.
                     </dd>
                   </div>
+                  <div>
+                    <dt>Can AI answers be wrong?</dt>
+                    <dd>
+                      Yes, AI can make mistakes. Always verify with NCERT; every
+                      answer shows its chapter reference.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Who built NEETORA?</dt>
+                    <dd>
+                      An ex-NEET aspirant and engineering student from Bihar.
+                      Read more on the <a href="/about">About page</a>.
+                    </dd>
+                  </div>
                 </dl>
               </section>
             </>

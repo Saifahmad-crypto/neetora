@@ -326,10 +326,10 @@ export function AppShell({
 
   return (
     <div className="relative min-h-svh overflow-x-clip bg-[#eceeef] text-[#111111] dark:bg-[#080e1f] dark:text-slate-100">
-      {/* Busylamp Warm Champagne / Peach-Gold Top-Right Radial Glow */}
+      {/* Subtle Warm Top-Right Radial Accent */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-28 right-[-8%] h-[420px] w-[740px] rounded-full bg-[radial-gradient(circle,#fff6e8_0%,#f2d8b8_45%,transparent_72%)] opacity-90 blur-3xl dark:opacity-15"
+        className="pointer-events-none absolute -top-28 right-[-8%] h-[420px] w-[740px] rounded-full bg-[radial-gradient(circle,#fff6e8_0%,#f2d8b8_45%,transparent_72%)] opacity-45 blur-3xl dark:opacity-10"
       />
 
       <div className="relative mx-auto flex min-h-svh max-w-[1440px]">
@@ -521,7 +521,15 @@ export function AppShell({
           <main className="mt-6 flex-1">{children}</main>
 
           <footer className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-black/[0.06] py-5 text-xs text-[#6b7280] dark:border-slate-800 dark:text-slate-400">
-            <span>&copy; {new Date().getFullYear()} NEETORA</span>
+            <span>
+              &copy; {new Date().getFullYear()} NEETORA · Built by{' '}
+              <Link
+                to="/about"
+                className="font-semibold text-[#111111] hover:underline dark:text-slate-200"
+              >
+                Saif Ahmad
+              </Link>
+            </span>
             <nav aria-label="Footer" className="flex flex-wrap gap-5">
               <Link to="/about" className="hover:text-[#111111] dark:hover:text-white">
                 About
@@ -532,6 +540,14 @@ export function AppShell({
               <Link to="/contact" className="hover:text-[#111111] dark:hover:text-white">
                 Contact
               </Link>
+              <a
+                href="https://github.com/Saifahmad-crypto"
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-[#111111] dark:hover:text-white"
+              >
+                GitHub
+              </a>
             </nav>
           </footer>
         </div>

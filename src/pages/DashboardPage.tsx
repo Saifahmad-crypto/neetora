@@ -14,6 +14,7 @@ import {
   Zap,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { QuickPyqPreview } from '../components/dashboard/QuickPyqPreview'
 import { StatusStrip } from '../components/dashboard/StatusStrip'
 import { AppShell } from '../components/layout/AppShell'
 import { useAuth } from '../context/AuthContext'
@@ -527,7 +528,7 @@ export function DashboardPage() {
 
           {/* First-time User Welcome Guide OR Active Status Strip */}
           {isFirstTimeUser ? (
-            <section className="rounded-[24px] border border-white/90 bg-white/95 p-6 shadow-xs dark:border-slate-800 dark:bg-[#0d152a]">
+            <section className="rounded-[22px] border border-black/[0.08] bg-white p-6 dark:border-slate-800 dark:bg-[#0d152a]">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h2 className="text-lg font-bold text-[#111111] dark:text-white">
@@ -593,6 +594,9 @@ export function DashboardPage() {
           ) : (
             <StatusStrip profile={profile} />
           )}
+
+          {/* Interactive Real NEET PYQ Sample */}
+          <QuickPyqPreview />
 
           {/* Compact Needs Attention */}
           <section className="rounded-[22px] bg-white/95 p-6 shadow-xs dark:bg-[#0d152a]">

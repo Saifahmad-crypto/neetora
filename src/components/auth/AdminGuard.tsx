@@ -10,8 +10,10 @@ interface AdminGuardProps {
 }
 
 export function AdminGuard({ children }: AdminGuardProps) {
-  const { user, profile, isAdmin, loading, profileLoading } = useAuth()
+  const { user, profile, isAdmin, loading, profileLoading, refreshProfile } =
+    useAuth()
   const location = useLocation()
+  const [retryingRole, setRetryingRole] = useState(false)
 
   const [mfaChecking, setMfaChecking] = useState(true)
   const [needsMfa, setNeedsMfa] = useState(false)
@@ -117,7 +119,26 @@ export function AdminGuard({ children }: AdminGuardProps) {
             </code>
             ). Client-side flags or direct URL navigation cannot bypass this check.
           </p>
-          <div className="mt-6 flex justify-center gap-3">
+          <p className="mt-3 rounded-xl bg-black/[0.04] px-3 py-2 text-xs text-[#3f3f46] dark:bg-slate-800/70 dark:text-slate-300">
+            Signed in as <strong>{user.email}</strong> · Role:{' '}
+            <code>{profile?.role ?? 'no profile row'}</code>
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <button
+              type="button"
+              disabled={retryingRole}
+              onClick={async () => {
+                setRetryingRole(true)
+                try {
+                  await refreshProfile()
+                } finally {
+                  setRetryingRole(false)
+                }
+              }}
+              className="cursor-pointer rounded-full border border-black/15 px-5 py-2.5 text-xs font-semibold text-[#111111] hover:bg-black/5 disabled:opacity-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+            >
+              {retryingRole ? 'Checking...' : 'Refresh Permissions'}
+            </button>
             <Link
               to="/dashboard"
               className="rounded-full bg-[#111111] px-5 py-2.5 text-xs font-semibold text-white hover:bg-black/85 dark:bg-teal-600"

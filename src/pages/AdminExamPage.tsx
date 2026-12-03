@@ -14,6 +14,7 @@ import {
   Trash2,
   Users,
 } from 'lucide-react'
+import { AdminActivityPanel } from '../components/admin/AdminActivityPanel'
 import { AdminModerationPanel } from '../components/admin/AdminModerationPanel'
 import { AdminPyqCmsPanel } from '../components/admin/AdminPyqCmsPanel'
 import { AdminSecurityPanel } from '../components/admin/AdminSecurityPanel'
@@ -55,6 +56,7 @@ const SUBJECTS: NeetSubject[] = ['Physics', 'Chemistry', 'Biology']
 
 type AdminTab =
   | 'overview'
+  | 'activity'
   | 'users'
   | 'exams'
   | 'results'
@@ -324,6 +326,7 @@ export function AdminExamPage() {
 
   const tabs: Array<{ id: AdminTab; label: string; badge?: number }> = [
     { id: 'overview', label: 'Overview' },
+    { id: 'activity', label: 'Activity & Feedback' },
     { id: 'users', label: 'Users & Roles', badge: users.length },
     { id: 'exams', label: 'Exams & Questions', badge: exams.length },
     { id: 'results', label: 'Result Verification', badge: attempts.length },
@@ -506,6 +509,8 @@ export function AdminExamPage() {
             </div>
           </div>
         </div>
+      ) : tab === 'activity' ? (
+        <AdminActivityPanel />
       ) : tab === 'users' && user ? (
         <AdminUsersPanel
           currentUserId={user.id}

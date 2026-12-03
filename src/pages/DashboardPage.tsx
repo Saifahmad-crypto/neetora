@@ -9,7 +9,6 @@ import {
   Info,
   Plus,
   Shield,
-  Target,
   Trophy,
   Zap,
 } from 'lucide-react'
@@ -335,21 +334,6 @@ export function DashboardPage() {
     return Math.max(0, diff)
   }, [targetYear])
 
-  const [targetScore, setTargetScore] = useState<number>(() => {
-    if (typeof window === 'undefined') return 650
-    const saved = Number(window.localStorage.getItem('neetora-target-score'))
-    return saved >= 500 && saved <= 720 ? saved : 650
-  })
-
-  const handleTargetScoreChange = (score: number) => {
-    setTargetScore(score)
-    try {
-      window.localStorage.setItem('neetora-target-score', String(score))
-    } catch {
-      // ignore
-    }
-  }
-
   const isFirstTimeUser = totalQuestionsSolved === 0 && todayPyqCount === 0
 
   return (
@@ -424,25 +408,6 @@ export function DashboardPage() {
               }`}
             >
               {t.label}
-            </button>
-          ))}
-        </div>
-
-        <div className="flex items-center gap-1.5 text-xs text-[#52525b] dark:text-slate-300">
-          <Target className="h-3.5 w-3.5 text-teal-600" aria-hidden="true" />
-          <span className="font-medium">Goal:</span>
-          {([600, 650, 680, 700] as const).map((sc) => (
-            <button
-              key={sc}
-              type="button"
-              onClick={() => handleTargetScoreChange(sc)}
-              className={`cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-bold tabular-nums transition-colors ${
-                targetScore === sc
-                  ? 'bg-teal-600 text-white'
-                  : 'bg-white/80 text-slate-700 hover:bg-white dark:bg-slate-800 dark:text-slate-300'
-              }`}
-            >
-              {sc}+
             </button>
           ))}
         </div>

@@ -1,8 +1,8 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { Analytics } from '@vercel/analytics/react'
 import { MotionConfig } from 'framer-motion'
-import { lazy, Suspense } from 'react'
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { lazy, Suspense, useEffect, useRef } from 'react'
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { AdminGuard } from './components/auth/AdminGuard'
 import { AuthProvider } from './context/AuthContext'
 import { ThemeProvider } from './context/ThemeContext'
@@ -107,12 +107,33 @@ function RouteFallback() {
   )
 }
 
+function GoatCounterTracker() {
+  const location = useLocation()
+  const isFirst = useRef(true)
+
+  useEffect(() => {
+    if (isFirst.current) {
+      isFirst.current = false
+      return
+    }
+    const gc = (
+      window as unknown as {
+        goatcounter?: { count?: (opts: { path: string }) => void }
+      }
+    ).goatcounter
+    gc?.count?.({ path: location.pathname + location.search })
+  }, [location.pathname, location.search])
+
+  return null
+}
+
 export function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <MotionConfig reducedMotion="user">
         <ThemeProvider>
           <BrowserRouter>
+            <GoatCounterTracker />
             <AuthProvider>
               <Suspense fallback={<RouteFallback />}>
                 <Routes>

@@ -248,3 +248,168 @@ export async function submitContentReport(input: {
   })
   if (error) throw new Error(error.message)
 }
+
+export interface SiteFeedbackItem {
+  id: string
+  user_id: string | null
+  name: string
+  email: string
+  category: 'bug' | 'feature' | 'content' | 'general'
+  rating: number
+  message: string
+  page_path: string
+  status: 'new' | 'reviewed' | 'resolved'
+  created_at: string
+}
+
+export interface AdminActivityEvent {
+  id: string
+  type: 'signup' | 'practice' | 'ai_doubt' | 'exam_attempt'
+  actorId: string
+  title: string
+  detail: string
+  timestamp: string
+}
+
+export interface AdminActivityFeed {
+  events: AdminActivityEvent[]
+  feedback: SiteFeedbackItem[]
+  counts: {
+    practice: number
+    aiDoubts: number
+    exams: number
+    feedbackNew: number
+  }
+}
+
+export async function fetchAdminActivityFeed(): Promise<AdminActivityFeed> {
+  const supabase = getSupabaseClient()
+  const [profilesRes, practiceRes, aiRes, examsRes, feedbackRes] = await Promise.all([
+    supabase
+      .from('student_profiles')
+      .select('id, full_name, role, created_at')
+      .order('created_at', { ascending: false })
+      .limit(20),
+    supabase
+      .from('practice_attempts')
+      .select('id, user_id, subject, chapter, is_correct, created_at')
+      .order('created_at', { ascending: false })
+      .limit(25),
+    supabase
+      .from('ai_chat_messages')
+      .select('id, user_id, subject, content, created_at')
+      .eq('role', 'user')
+      .order('created_at', { ascending: false })
+      .limit(20),
+    supabase
+      .from('exam_attempts')
+      .select('id, user_id, status, raw_score, tab_switches, fullscreen_exits, started_at')
+      .order('started_at', { ascending: false })
+      .limit(20),
+    supabase
+      .from('site_feedback')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .limit(30),
+  ])
+
+  const events: AdminActivityEvent[] = []
+
+  for (const p of (profilesRes.data ?? []) as Array<{
+    id: string
+    full_name: string | null
+    role: string
+    created_at: string
+  }>) {
+    events.push({
+      id: `signup-${p.id}`,
+      type: 'signup',
+      actorId: p.id,
+      title: `${p.full_name || 'Student'} joined (${p.role})`,
+      detail: `User ${p.id.slice(0, 8)}`,
+      timestamp: p.created_at,
+    })
+  }
+
+  for (const pa of (practiceRes.data ?? []) as Array<{
+    id: string
+    user_id: string
+    subject: string
+    chapter: string
+    is_correct: boolean
+    created_at: string
+  }>) {
+    events.push({
+      id: `practice-${pa.id}`,
+      type: 'practice',
+      actorId: pa.user_id,
+      title: `Solved ${pa.subject} PYQ (${pa.is_correct ? 'Correct' : 'Wrong'})`,
+      detail: `${pa.chapter} · User ${pa.user_id.slice(0, 8)}`,
+      timestamp: pa.created_at,
+    })
+  }
+
+  for (const ai of (aiRes.data ?? []) as Array<{
+    id: string
+    user_id: string
+    subject: string
+    content: string
+    created_at: string
+  }>) {
+    events.push({
+      id: `ai-${ai.id}`,
+      type: 'ai_doubt',
+      actorId: ai.user_id,
+      title: `Asked AI Tutor (${ai.subject})`,
+      detail: `${ai.content.slice(0, 90)}${ai.content.length > 90 ? '...' : ''}`,
+      timestamp: ai.created_at,
+    })
+  }
+
+  for (const ex of (examsRes.data ?? []) as Array<{
+    id: string
+    user_id: string
+    status: string
+    raw_score: number | null
+    tab_switches: number
+    fullscreen_exits: number
+    started_at: string
+  }>) {
+    events.push({
+      id: `exam-${ex.id}`,
+      type: 'exam_attempt',
+      actorId: ex.user_id,
+      title: `Mock Exam (${ex.status}) · Score ${ex.raw_score ?? 0}`,
+      detail: `Tab switches: ${ex.tab_switches}, FS exits: ${ex.fullscreen_exits} · User ${ex.user_id.slice(0, 8)}`,
+      timestamp: ex.started_at,
+    })
+  }
+
+  events.sort(
+    (a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime(),
+  )
+
+  const feedback = (feedbackRes.data ?? []) as SiteFeedbackItem[]
+  return {
+    events: events.slice(0, 50),
+    feedback,
+    counts: {
+      practice: practiceRes.data?.length ?? 0,
+      aiDoubts: aiRes.data?.length ?? 0,
+      exams: examsRes.data?.length ?? 0,
+      feedbackNew: feedback.filter((f) => f.status === 'new').length,
+    },
+  }
+}
+
+export async function updateFeedbackStatus(
+  id: string,
+  status: SiteFeedbackItem['status'],
+): Promise<void> {
+  const supabase = getSupabaseClient()
+  const { error } = await supabase
+    .from('site_feedback')
+    .update({ status })
+    .eq('id', id)
+  if (error) throw new Error(error.message)
+}

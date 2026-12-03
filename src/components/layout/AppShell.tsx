@@ -23,6 +23,7 @@ import { useAuth } from '../../context/AuthContext'
 import { useTheme } from '../../context/ThemeContext'
 import { CHAPTER_META_INDEX } from '../../data/pyqs/lazyCatalog'
 import { PomodoroWidget } from './PomodoroWidget'
+import { FeedbackModal } from '../feedback/FeedbackModal'
 
 interface AppShellProps {
   title?: string
@@ -83,6 +84,7 @@ export function AppShell({
   const [signingOut, setSigningOut] = useState(false)
   const [localQuery, setLocalQuery] = useState(searchQuery)
   const [searchOpen, setSearchOpen] = useState(false)
+  const [feedbackOpen, setFeedbackOpen] = useState(false)
   const searchInputRef = useRef<HTMLInputElement | null>(null)
 
   const activeQuery = onSearchChange ? searchQuery : localQuery
@@ -540,6 +542,13 @@ export function AppShell({
               <Link to="/contact" className="hover:text-[#111111] dark:hover:text-white">
                 Contact
               </Link>
+              <button
+                type="button"
+                onClick={() => setFeedbackOpen(true)}
+                className="cursor-pointer font-medium text-teal-700 hover:underline dark:text-teal-400"
+              >
+                Send Feedback
+              </button>
               <a
                 href="https://github.com/Saifahmad-crypto"
                 target="_blank"
@@ -552,6 +561,8 @@ export function AppShell({
           </footer>
         </div>
       </div>
+
+      {feedbackOpen && <FeedbackModal onClose={() => setFeedbackOpen(false)} />}
 
       {!hideMobileBottomNav && (
         <nav

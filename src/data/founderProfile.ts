@@ -4,8 +4,7 @@ export const FOUNDER_PROFILE = {
   photoUrl: '/founder.jpg',
   email: 'saif4ahmad30@gmail.com',
   github: 'https://github.com/Saifahmad-crypto',
-  // Add your exact profile URLs below when ready:
-  instagram: '',
-  linkedin: '',
-  twitter: '',
+  instagram: 'https://www.instagram.com/saif_4hmad',
+  linkedin: 'https://www.linkedin.com/in/saif-ahmad-tech',
+  twitter: 'https://x.com/Saif4hmad',
 } as const

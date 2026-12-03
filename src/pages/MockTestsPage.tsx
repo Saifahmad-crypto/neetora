@@ -274,7 +274,7 @@ export function MockTestsPage() {
                 ))}
               </div>
               <div className="flex items-center gap-2 text-xs">
-                <span className="text-slate-500">Questions:</span>
+                <span className="text-slate-500 dark:text-slate-400">Questions:</span>
                 {([20, 45, 90] as const).map((cnt) => (
                   <button
                     key={cnt}

@@ -95,20 +95,20 @@ export function AdminActivityPanel() {
       {feed && (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#0d152a]">
-            <p className="text-[11px] font-medium text-slate-500">Recent PYQ Solves</p>
+            <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Recent PYQ Solves</p>
             <p className="mt-1 text-xl font-bold tabular-nums">{feed.counts.practice}</p>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#0d152a]">
-            <p className="text-[11px] font-medium text-slate-500">AI Doubts Asked</p>
+            <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">AI Doubts Asked</p>
             <p className="mt-1 text-xl font-bold tabular-nums">{feed.counts.aiDoubts}</p>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#0d152a]">
-            <p className="text-[11px] font-medium text-slate-500">Mock Exam Attempts</p>
+            <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Mock Exam Attempts</p>
             <p className="mt-1 text-xl font-bold tabular-nums">{feed.counts.exams}</p>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#0d152a]">
-            <p className="text-[11px] font-medium text-slate-500">New Feedback</p>
-            <p className="mt-1 text-xl font-bold tabular-nums text-teal-600">
+            <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">New Feedback</p>
+            <p className="mt-1 text-xl font-bold tabular-nums text-teal-600 dark:text-teal-400">
               {feed.counts.feedbackNew}
             </p>
           </div>

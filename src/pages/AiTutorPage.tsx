@@ -437,7 +437,7 @@ export function AiTutorPage() {
         ) : undefined
       }
     >
-      <div className="flex h-[calc(100svh-11rem)] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-[#0d152a]">
+      <div className="flex h-[calc(100svh-14.5rem)] min-h-[420px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white sm:h-[calc(100svh-12.5rem)] lg:h-[calc(100svh-11rem)] dark:border-slate-800 dark:bg-[#0d152a]">
         {/* Subject Selector & AI Study Tools */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-4 py-3 dark:border-slate-800">
           <div className="flex flex-wrap items-center gap-2">
@@ -689,7 +689,7 @@ export function AiTutorPage() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder={`Ask a ${subject} doubt (${languageMode})...`}
-            className="min-w-[160px] flex-1 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#131d38] dark:text-slate-100"
+            className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-500 focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#131d38] dark:text-slate-100 dark:placeholder:text-slate-400"
           />
           <button
             type="submit"

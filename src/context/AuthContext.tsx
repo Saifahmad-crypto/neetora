@@ -25,6 +25,7 @@ interface AuthContextValue {
   isAdmin: boolean
   loading: boolean
   profileLoading: boolean
+  profileError: string | null
   isConfigured: boolean
   signIn: (email: string, password: string) => Promise<{ error: AuthError | null }>
   signUp: (
@@ -57,14 +58,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [profile, setProfile] = useState<StudentProfile | null>(null)
   const [loading, setLoading] = useState<boolean>(isSupabaseConfigured)
   const [profileLoading, setProfileLoading] = useState<boolean>(false)
+  const [profileError, setProfileError] = useState<string | null>(null)
 
   const loadProfile = useCallback(async (userId: string) => {
     setProfileLoading(true)
+    setProfileError(null)
     try {
       const data = await fetchStudentProfile(userId)
       setProfile(data)
-    } catch {
+    } catch (err) {
       setProfile(null)
+      setProfileError(err instanceof Error ? err.message : 'Profile fetch failed')
     } finally {
       setProfileLoading(false)
     }
@@ -209,6 +213,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isAdmin: profile?.role === 'admin',
       loading,
       profileLoading,
+      profileError,
       isConfigured: isSupabaseConfigured,
       signIn,
       signUp,
@@ -226,6 +231,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       profile,
       loading,
       profileLoading,
+      profileError,
       signIn,
       signUp,
       verifySignUpOtp,

@@ -10,8 +10,15 @@ interface AdminGuardProps {
 }
 
 export function AdminGuard({ children }: AdminGuardProps) {
-  const { user, profile, isAdmin, loading, profileLoading, refreshProfile } =
-    useAuth()
+  const {
+    user,
+    profile,
+    isAdmin,
+    loading,
+    profileLoading,
+    profileError,
+    refreshProfile,
+  } = useAuth()
   const location = useLocation()
   const [retryingRole, setRetryingRole] = useState(false)
 
@@ -120,9 +127,14 @@ export function AdminGuard({ children }: AdminGuardProps) {
             ). Client-side flags or direct URL navigation cannot bypass this check.
           </p>
           <p className="mt-3 rounded-xl bg-black/[0.04] px-3 py-2 text-xs text-[#3f3f46] dark:bg-slate-800/70 dark:text-slate-300">
-            Signed in as <strong>{user.email}</strong> · Role:{' '}
+            Signed in as <strong>{user.email}</strong> ({user.id.slice(0, 8)}...) · Role:{' '}
             <code>{profile?.role ?? 'no profile row'}</code>
           </p>
+          {profileError && (
+            <p className="mt-2 rounded-xl bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700 dark:bg-rose-950/50 dark:text-rose-300">
+              Profile error: {profileError}
+            </p>
+          )}
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <button
               type="button"

@@ -25,14 +25,18 @@ const RATE_LIMIT_WINDOW_MS = 60_000
 const RATE_LIMIT_MAX = 15
 const rateBuckets = new Map<string, { count: number; resetAt: number }>()
 
-function checkRateLimit(key: string): { allowed: boolean; retryAfterSec: number } {
+function checkRateLimit(
+  key: string,
+  maxRequests = RATE_LIMIT_MAX,
+  windowMs = RATE_LIMIT_WINDOW_MS,
+): { allowed: boolean; retryAfterSec: number } {
   const now = Date.now()
   const existing = rateBuckets.get(key)
   if (!existing || now > existing.resetAt) {
-    rateBuckets.set(key, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS })
+    rateBuckets.set(key, { count: 1, resetAt: now + windowMs })
     return { allowed: true, retryAfterSec: 0 }
   }
-  if (existing.count >= RATE_LIMIT_MAX) {
+  if (existing.count >= maxRequests) {
     return {
       allowed: false,
       retryAfterSec: Math.max(1, Math.ceil((existing.resetAt - now) / 1000)),
@@ -74,26 +78,35 @@ export default async function handler(req: Req, res: Res) {
       ? authHeader.slice(7).trim()
       : ''
 
-  if (!token) {
-    return res.status(401).json({ error: 'Please log in to use AI Tutor.' })
+  const isGuest = !token
+  if (isGuest) {
+    const guestLimit = checkRateLimit(`guest:${clientIp}`, 5, 60_000)
+    if (!guestLimit.allowed) {
+      res.setHeader('Retry-After', String(guestLimit.retryAfterSec))
+      return res.status(429).json({
+        error: `Guest trial limit reached. Please sign in (100% free) for unlimited AI doubts, or wait ${guestLimit.retryAfterSec}s.`,
+      })
+    }
   }
 
   const supabaseUrl = process.env.VITE_SUPABASE_URL
   const supabaseAnonKey = process.env.VITE_SUPABASE_ANON_KEY
-  if (!supabaseUrl || !supabaseAnonKey) {
-    return res.status(500).json({ error: 'Supabase server configuration missing.' })
-  }
 
   try {
-    const userCheck = await fetch(`${supabaseUrl}/auth/v1/user`, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-        apikey: supabaseAnonKey,
-      },
-    })
+    if (!isGuest) {
+      if (!supabaseUrl || !supabaseAnonKey) {
+        return res.status(500).json({ error: 'Supabase server configuration missing.' })
+      }
+      const userCheck = await fetch(`${supabaseUrl}/auth/v1/user`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          apikey: supabaseAnonKey,
+        },
+      })
 
-    if (!userCheck.ok) {
-      return res.status(401).json({ error: 'Invalid or expired session.' })
+      if (!userCheck.ok) {
+        return res.status(401).json({ error: 'Invalid or expired session.' })
+      }
     }
 
     const message = req.body?.message?.trim() || ''
@@ -105,6 +118,12 @@ export default async function handler(req: Req, res: Res) {
     const shouldStream = req.body?.stream !== false
     const history = Array.isArray(req.body?.history) ? req.body.history : []
 
+    if (isGuest && imageBase64) {
+      return res.status(401).json({
+        error: 'Please sign in (100% free) to use Snap & Solve photo doubts.',
+      })
+    }
+
     if (!message && !imageBase64) {
       return res.status(400).json({ error: 'Message or question image is required.' })
     }
@@ -115,6 +134,7 @@ export default async function handler(req: Req, res: Res) {
       languageMode === 'Hinglish'
         ? 'Reply in simple, natural Hinglish (Hindi written in Roman script mixed with standard NCERT English terms) so Indian NEET aspirants understand easily.'
         : 'Explain concepts clearly step-by-step using NCERT Class 11 & 12 terminology.',
+      'Format mathematical formulas and chemical equations cleanly using LaTeX ($...$ for inline and $$...$$ for display).',
       'Highlight common NEET traps, formulas, and exam-relevant takeaways concisely.',
       'Never fabricate references or citations.',
     ].join(' ')

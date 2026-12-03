@@ -4,13 +4,21 @@ import {
   Bot,
   ImagePlus,
   Languages,
+  Layers,
+  ListChecks,
   Loader2,
+  Mic,
+  MicOff,
   Send,
   Trash2,
   User,
+  Volume2,
+  VolumeX,
   X,
 } from 'lucide-react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
+import { AiQuickPackModal } from '../components/ai/AiQuickPackModal'
+import { MathMessage } from '../components/ai/MathMessage'
 import { AppShell } from '../components/layout/AppShell'
 import { useAuth } from '../context/AuthContext'
 import { resolveOfflineNcertDoubt } from '../data/revisionMockData'
@@ -18,9 +26,33 @@ import {
   askAiTutorStream,
   clearAiMessages,
   fetchAiMessages,
+  generateAiStudyPack,
   saveAiMessage,
+  type AiGeneratedFlashcard,
+  type AiGeneratedMcq,
 } from '../services/studyService'
 import type { AiChatMessage, NeetSubject } from '../types/database'
+
+const GUEST_TRIAL_LIMIT = 3
+const GUEST_TRIAL_STORAGE_KEY = 'neetora_guest_ai_count'
+
+function getGuestTrialCount(): number {
+  try {
+    return Number(localStorage.getItem(GUEST_TRIAL_STORAGE_KEY) || '0') || 0
+  } catch {
+    return 0
+  }
+}
+
+function incrementGuestTrialCount(): number {
+  const next = getGuestTrialCount() + 1
+  try {
+    localStorage.setItem(GUEST_TRIAL_STORAGE_KEY, String(next))
+  } catch {
+    // Ignore storage errors
+  }
+  return next
+}
 
 const SUBJECTS: Array<NeetSubject | 'General'> = [
   'General',
@@ -49,8 +81,19 @@ export function AiTutorPage() {
   const [loadingHistory, setLoadingHistory] = useState(true)
   const [sending, setSending] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [listening, setListening] = useState(false)
+  const [speakingId, setSpeakingId] = useState<string | null>(null)
+  const [guestUsed, setGuestUsed] = useState(() => getGuestTrialCount())
+  const [generatingPack, setGeneratingPack] = useState<'quiz' | 'flashcards' | null>(null)
+  const [quickPack, setQuickPack] = useState<{
+    mode: 'quiz' | 'flashcards'
+    subject: string
+    topic: string
+    items: AiGeneratedMcq[] | AiGeneratedFlashcard[]
+  } | null>(null)
   const bottomRef = useRef<HTMLDivElement | null>(null)
   const fileInputRef = useRef<HTMLInputElement | null>(null)
+  const recognitionRef = useRef<{ stop: () => void } | null>(null)
 
   useEffect(() => {
     if (!user) {
@@ -112,16 +155,20 @@ export function AiTutorPage() {
     setInput('')
     setAttachedImage(null)
 
-    // Offline / Unauthenticated NCERT-grounded mode
-    if (!user || !session?.access_token) {
+    const isAuthenticated = Boolean(user && session?.access_token)
+
+    // Guest users get 3 free live Gemini text doubts; photo doubts or post-trial fall back cleanly
+    if (!isAuthenticated && (currentImage || guestUsed >= GUEST_TRIAL_LIMIT)) {
       const queryText = text || 'Uploaded question photo'
       const match = resolveOfflineNcertDoubt(queryText, subject)
       const now = new Date().toISOString()
       const offlineAnswer = currentImage
-        ? 'Photo doubt analysis uses Gemini Vision — please sign in (100% free) to solve uploaded question images, or type the question text here for instant offline NCERT help!'
-        : languageMode === 'Hinglish'
-          ? `[${match.ncertRef} · Hinglish Mode]\n\n${match.answer}\n\n(Tip: Sign in karke full Gemini Hinglish step-by-step explanation unlock karein!)`
-          : `[${match.ncertRef}]\n\n${match.answer}`
+        ? 'Snap & Solve photo analysis uses Gemini Vision — please sign in (100% free) to solve uploaded question images!'
+        : `${
+            languageMode === 'Hinglish'
+              ? `[${match.ncertRef} · Offline NCERT Mode]\n\n${match.answer}`
+              : `[${match.ncertRef} · Offline NCERT Mode]\n\n${match.answer}`
+          }\n\nYou have used all ${GUEST_TRIAL_LIMIT} free live AI guest doubts. Sign in (100% free) for unlimited Gemini doubts & chat history!`
       setMessages((prev) => [
         ...prev,
         {
@@ -150,20 +197,23 @@ export function AiTutorPage() {
     const promptForHistory = currentImage
       ? `[Image: ${currentImage.name}] ${text || 'Solve this NEET question from the image.'}`
       : text
+    const activeUserId = user?.id ?? 'guest'
 
     try {
       let userMsg: AiChatMessage = {
         id: `u-${Date.now()}`,
-        user_id: user.id,
+        user_id: activeUserId,
         role: 'user',
         subject,
         content: promptForHistory,
         created_at: new Date().toISOString(),
       }
-      try {
-        userMsg = await saveAiMessage(user.id, 'user', subject, promptForHistory)
-      } catch {
-        // Allow live Gemini chat even if history persistence fails
+      if (isAuthenticated && user) {
+        try {
+          userMsg = await saveAiMessage(user.id, 'user', subject, promptForHistory)
+        } catch {
+          // Allow live Gemini chat even if history persistence fails
+        }
       }
 
       setMessages((prev) => [
@@ -171,7 +221,7 @@ export function AiTutorPage() {
         userMsg,
         {
           id: tempAiId,
-          user_id: user.id,
+          user_id: activeUserId,
           role: 'assistant',
           subject,
           content: '',
@@ -185,7 +235,7 @@ export function AiTutorPage() {
       }))
 
       const fullReply = await askAiTutorStream(
-        session.access_token,
+        session?.access_token ?? null,
         text,
         subject,
         historyPayload,
@@ -203,18 +253,22 @@ export function AiTutorPage() {
         },
       )
 
-      try {
-        const savedAi = await saveAiMessage(
-          user.id,
-          'assistant',
-          subject,
-          fullReply,
-        )
-        setMessages((prev) =>
-          prev.map((m) => (m.id === tempAiId ? savedAi : m)),
-        )
-      } catch {
-        // Keep streamed reply in state if history persistence fails
+      if (!isAuthenticated) {
+        setGuestUsed(incrementGuestTrialCount())
+      } else if (user) {
+        try {
+          const savedAi = await saveAiMessage(
+            user.id,
+            'assistant',
+            subject,
+            fullReply,
+          )
+          setMessages((prev) =>
+            prev.map((m) => (m.id === tempAiId ? savedAi : m)),
+          )
+        } catch {
+          // Keep streamed reply in state if history persistence fails
+        }
       }
     } catch (err) {
       setMessages((prev) => prev.filter((m) => m.id !== tempAiId))
@@ -226,16 +280,127 @@ export function AiTutorPage() {
     }
   }
 
-  const handleClear = async () => {
-    if (!user) return
+  const handleVoiceToggle = () => {
+    if (listening) {
+      recognitionRef.current?.stop()
+      setListening(false)
+      return
+    }
+    const SpeechRec =
+      (window as unknown as {
+        SpeechRecognition?: new () => {
+          lang: string
+          interimResults: boolean
+          onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null
+          onerror: (() => void) | null
+          onend: (() => void) | null
+          start: () => void
+          stop: () => void
+        }
+        webkitSpeechRecognition?: new () => {
+          lang: string
+          interimResults: boolean
+          onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null
+          onerror: (() => void) | null
+          onend: (() => void) | null
+          start: () => void
+          stop: () => void
+        }
+      }).SpeechRecognition ||
+      (window as unknown as { webkitSpeechRecognition?: new () => never }).webkitSpeechRecognition
+
+    if (!SpeechRec) {
+      setError('Voice input is supported in Chrome, Edge, and Android browsers.')
+      return
+    }
+
     setError(null)
+    const recognition = new SpeechRec()
+    recognition.lang = languageMode === 'Hinglish' ? 'hi-IN' : 'en-IN'
+    recognition.interimResults = false
+    recognition.onresult = (event) => {
+      const transcript = event.results?.[0]?.[0]?.transcript ?? ''
+      if (transcript) {
+        setInput((prev) => (prev ? `${prev} ${transcript}` : transcript))
+      }
+    }
+    recognition.onerror = () => {
+      setListening(false)
+    }
+    recognition.onend = () => {
+      setListening(false)
+    }
+    recognitionRef.current = recognition
+    setListening(true)
+    recognition.start()
+  }
+
+  const handleSpeak = (id: string, content: string) => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+      setError('Read-aloud is not supported in this browser.')
+      return
+    }
+    if (speakingId === id) {
+      window.speechSynthesis.cancel()
+      setSpeakingId(null)
+      return
+    }
+    window.speechSynthesis.cancel()
+    const plain = content
+      .replace(/\$\$[\s\S]+?\$\$/g, ' formula ')
+      .replace(/\$[^$\n]+?\$/g, ' ')
+      .replace(/[*_`#]/g, '')
+    const utterance = new SpeechSynthesisUtterance(plain)
+    utterance.lang = languageMode === 'Hinglish' ? 'hi-IN' : 'en-IN'
+    utterance.rate = 1
+    utterance.onend = () => setSpeakingId(null)
+    utterance.onerror = () => setSpeakingId(null)
+    setSpeakingId(id)
+    window.speechSynthesis.speak(utterance)
+  }
+
+  const handleGeneratePack = async (mode: 'quiz' | 'flashcards') => {
+    if (generatingPack) return
+    setError(null)
+    setGeneratingPack(mode)
+    const topic =
+      input.trim() ||
+      (messages.length > 0
+        ? messages[messages.length - 1].content.slice(0, 80)
+        : `High-yield ${subject === 'General' ? 'NEET Biology' : subject} NCERT concepts`)
+    try {
+      const pack = await generateAiStudyPack(session?.access_token ?? null, {
+        mode,
+        subject,
+        topic,
+        languageMode,
+      })
+      setQuickPack({
+        mode: pack.mode,
+        subject,
+        topic,
+        items: pack.items,
+      })
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : 'Could not generate AI study pack.',
+      )
+    } finally {
+      setGeneratingPack(null)
+    }
+  }
+
+  const handleClear = async () => {
+    setError(null)
+    if (!user) {
+      setMessages([])
+      return
+    }
     try {
       await clearAiMessages(user.id)
       setMessages([])
-    } catch (err) {
-      setError(
-        err instanceof Error ? err.message : 'Could not clear chat history.',
-      )
+    } catch {
+      setMessages([])
     }
   }
 
@@ -257,25 +422,63 @@ export function AiTutorPage() {
       }
     >
       <div className="flex h-[calc(100svh-11rem)] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-[#0d152a]">
-        {/* Subject Selector */}
-        <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 px-4 py-3 dark:border-slate-800">
-          <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-            Focus:
-          </span>
-          {SUBJECTS.map((subj) => (
+        {/* Subject Selector & AI Study Tools */}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-4 py-3 dark:border-slate-800">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+              Focus:
+            </span>
+            {SUBJECTS.map((subj) => (
+              <button
+                key={subj}
+                type="button"
+                onClick={() => setSubject(subj)}
+                className={`cursor-pointer rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+                  subject === subj
+                    ? 'bg-violet-600 text-white'
+                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
+                }`}
+              >
+                {subj}
+              </button>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            {!user && (
+              <Link
+                to="/login"
+                className="rounded-full border border-teal-500/30 bg-teal-500/10 px-2.5 py-1 text-[11px] font-medium text-teal-700 hover:bg-teal-500/20 dark:text-teal-300"
+              >
+                Guest Trial: {Math.max(0, GUEST_TRIAL_LIMIT - guestUsed)}/{GUEST_TRIAL_LIMIT} left · Sign in free
+              </Link>
+            )}
             <button
-              key={subj}
               type="button"
-              onClick={() => setSubject(subj)}
-              className={`cursor-pointer rounded-full px-3 py-1 text-xs font-medium transition-colors ${
-                subject === subj
-                  ? 'bg-violet-600 text-white'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
-              }`}
+              disabled={generatingPack !== null}
+              onClick={() => handleGeneratePack('quiz')}
+              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1 text-xs font-medium text-violet-700 hover:bg-violet-500/20 disabled:opacity-50 dark:text-violet-300"
             >
-              {subj}
+              {generatingPack === 'quiz' ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+              ) : (
+                <ListChecks className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+              <span>5 Quick MCQs</span>
             </button>
-          ))}
+            <button
+              type="button"
+              disabled={generatingPack !== null}
+              onClick={() => handleGeneratePack('flashcards')}
+              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-teal-500/30 bg-teal-500/10 px-3 py-1 text-xs font-medium text-teal-700 hover:bg-teal-500/20 disabled:opacity-50 dark:text-teal-300"
+            >
+              {generatingPack === 'flashcards' ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+              ) : (
+                <Layers className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+              <span>Flashcards</span>
+            </button>
+          </div>
         </div>
 
         {/* Messages */}
@@ -313,17 +516,34 @@ export function AiTutorPage() {
                     </span>
                   )}
                   <div
-                    className={`max-w-[82%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap ${
+                    className={`max-w-[82%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                       isUser
-                        ? 'bg-violet-600 text-white'
+                        ? 'whitespace-pre-wrap bg-violet-600 text-white'
                         : 'border border-slate-200 bg-slate-50 text-slate-800 dark:border-slate-800 dark:bg-[#131d38] dark:text-slate-100'
                     }`}
                   >
-                    {msg.content}
+                    {isUser ? msg.content : <MathMessage content={msg.content} />}
                     {!isUser && msg.content && (
-                      <p className="mt-2 border-t border-slate-200/70 pt-1.5 text-[11px] text-slate-500 dark:border-slate-700/70 dark:text-slate-400">
-                        AI can make mistakes. Verify with NCERT.
-                      </p>
+                      <div className="mt-2 flex items-center justify-between gap-3 border-t border-slate-200/70 pt-1.5 text-[11px] text-slate-500 dark:border-slate-700/70 dark:text-slate-400">
+                        <span>AI can make mistakes. Verify with NCERT.</span>
+                        <button
+                          type="button"
+                          onClick={() => handleSpeak(msg.id, msg.content)}
+                          className="inline-flex cursor-pointer items-center gap-1 font-medium text-teal-600 hover:text-teal-500 dark:text-teal-400"
+                        >
+                          {speakingId === msg.id ? (
+                            <>
+                              <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
+                              <span>Stop</span>
+                            </>
+                          ) : (
+                            <>
+                              <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+                              <span>Listen</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
                     )}
                   </div>
                   {isUser && (
@@ -413,6 +633,24 @@ export function AiTutorPage() {
             <Languages className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{languageMode}</span>
           </button>
+          <button
+            type="button"
+            onClick={handleVoiceToggle}
+            title={listening ? 'Stop voice input' : 'Speak your doubt'}
+            aria-label={listening ? 'Stop voice input' : 'Speak your doubt'}
+            className={`inline-flex cursor-pointer items-center gap-1 rounded-xl border px-3 py-2.5 text-xs font-semibold transition-colors ${
+              listening
+                ? 'border-red-500 bg-red-500/15 text-red-700 dark:text-red-300'
+                : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-[#131d38] dark:text-slate-200'
+            }`}
+          >
+            {listening ? (
+              <MicOff className="h-4 w-4 animate-pulse" aria-hidden="true" />
+            ) : (
+              <Mic className="h-4 w-4 text-violet-600 dark:text-violet-400" aria-hidden="true" />
+            )}
+            <span className="hidden sm:inline">{listening ? 'Listening' : 'Voice'}</span>
+          </button>
           <input
             type="text"
             value={input}
@@ -430,6 +668,15 @@ export function AiTutorPage() {
           </button>
         </form>
       </div>
+      {quickPack && (
+        <AiQuickPackModal
+          mode={quickPack.mode}
+          subject={quickPack.subject}
+          topic={quickPack.topic}
+          items={quickPack.items}
+          onClose={() => setQuickPack(null)}
+        />
+      )}
     </AppShell>
   )
 }

@@ -327,8 +327,63 @@ export async function clearAiMessages(userId: string): Promise<void> {
   if (error) throw new Error(error.message)
 }
 
+export interface AiGeneratedMcq {
+  question: string
+  options: string[]
+  correctIndex: number
+  explanation: string
+  ncertRef: string
+}
+
+export interface AiGeneratedFlashcard {
+  front: string
+  back: string
+  ncertRef: string
+}
+
+export async function generateAiStudyPack(
+  accessToken: string | null,
+  params: {
+    mode: 'quiz' | 'flashcards'
+    subject: NeetSubject | 'General'
+    topic: string
+    languageMode?: 'English' | 'Hinglish'
+  },
+): Promise<{
+  mode: 'quiz' | 'flashcards'
+  items: AiGeneratedMcq[] | AiGeneratedFlashcard[]
+}> {
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+  }
+  if (accessToken) {
+    headers.Authorization = `Bearer ${accessToken}`
+  }
+
+  const res = await fetch('/api/ai-quiz', {
+    method: 'POST',
+    headers,
+    body: JSON.stringify(params),
+  })
+
+  const data = (await res.json().catch(() => ({}))) as {
+    error?: string
+    mode?: 'quiz' | 'flashcards'
+    items?: AiGeneratedMcq[] | AiGeneratedFlashcard[]
+  }
+
+  if (!res.ok || !Array.isArray(data.items)) {
+    throw new Error(data.error || 'Could not generate AI study pack.')
+  }
+
+  return {
+    mode: data.mode ?? params.mode,
+    items: data.items,
+  }
+}
+
 export async function askAiTutorStream(
-  accessToken: string,
+  accessToken: string | null,
   message: string,
   subject: NeetSubject | 'General',
   history: Array<{ role: 'user' | 'assistant'; content: string }>,
@@ -339,12 +394,16 @@ export async function askAiTutorStream(
     imageMimeType?: string
   },
 ): Promise<string> {
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+  }
+  if (accessToken) {
+    headers.Authorization = `Bearer ${accessToken}`
+  }
+
   const res = await fetch('/api/ai-tutor', {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${accessToken}`,
-    },
+    headers,
     body: JSON.stringify({
       message,
       subject,

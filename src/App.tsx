@@ -1,4 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { Analytics } from '@vercel/analytics/react'
 import { MotionConfig } from 'framer-motion'
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
@@ -158,6 +159,7 @@ export function App() {
           </BrowserRouter>
         </ThemeProvider>
       </MotionConfig>
+      <Analytics />
     </QueryClientProvider>
   )
 }

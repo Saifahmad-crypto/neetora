@@ -94,6 +94,10 @@ export function AiTutorPage() {
   const bottomRef = useRef<HTMLDivElement | null>(null)
   const fileInputRef = useRef<HTMLInputElement | null>(null)
   const recognitionRef = useRef<{ stop: () => void } | null>(null)
+  const lastFailedRef = useRef<{
+    text: string
+    image: typeof attachedImage
+  } | null>(null)
 
   useEffect(() => {
     if (!user) {
@@ -152,6 +156,12 @@ export function AiTutorPage() {
 
     const currentImage = attachedImage
     setError(null)
+    if (typeof navigator !== 'undefined' && !navigator.onLine) {
+      lastFailedRef.current = { text, image: currentImage }
+      setError('You appear to be offline. Check your internet connection and tap Try again.')
+      return
+    }
+    lastFailedRef.current = { text, image: currentImage }
     setInput('')
     setAttachedImage(null)
 
@@ -272,9 +282,15 @@ export function AiTutorPage() {
       }
     } catch (err) {
       setMessages((prev) => prev.filter((m) => m.id !== tempAiId))
-      setError(
-        err instanceof Error ? err.message : 'Failed to reach AI Tutor.',
-      )
+      const rawMsg =
+        err instanceof Error ? err.message : 'Failed to reach AI Tutor.'
+      const friendlyMsg =
+        typeof navigator !== 'undefined' && !navigator.onLine
+          ? 'No internet connection. Check your network and tap Try again.'
+          : rawMsg.toLowerCase().includes('fetch') || rawMsg.toLowerCase().includes('network')
+            ? 'Could not connect to AI Tutor right now. Please tap Try again.'
+            : rawMsg
+      setError(friendlyMsg)
     } finally {
       setSending(false)
     }
@@ -567,10 +583,27 @@ export function AiTutorPage() {
         {error && (
           <div
             role="alert"
-            className="mx-4 mb-2 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-800 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-200"
+            className="mx-4 mb-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-800 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-200"
           >
-            <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>{error}</span>
+            <div className="flex items-center gap-2">
+              <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{error}</span>
+            </div>
+            {lastFailedRef.current && !sending && (
+              <button
+                type="button"
+                onClick={() => {
+                  const last = lastFailedRef.current
+                  if (!last) return
+                  setInput(last.text)
+                  if (last.image) setAttachedImage(last.image)
+                  setError(null)
+                }}
+                className="cursor-pointer rounded-lg bg-red-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-red-500"
+              >
+                Try again
+              </button>
+            )}
           </div>
         )}
 

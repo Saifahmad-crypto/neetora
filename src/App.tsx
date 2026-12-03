@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { Analytics } from '@vercel/analytics/react'
 import { MotionConfig } from 'framer-motion'
-import { lazy, Suspense, useEffect, useRef } from 'react'
+import { Component, lazy, Suspense, useEffect, useRef, type ReactNode } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { AdminGuard } from './components/auth/AdminGuard'
 import { AuthProvider } from './context/AuthContext'
@@ -107,6 +107,38 @@ function RouteFallback() {
   )
 }
 
+class AppErrorBoundary extends Component<
+  { children: ReactNode },
+  { hasError: boolean }
+> {
+  state = { hasError: false }
+
+  static getDerivedStateFromError() {
+    return { hasError: true }
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="flex min-h-svh flex-col items-center justify-center bg-[#eceeef] p-6 text-center text-[#111111] dark:bg-[#080e1f] dark:text-slate-100">
+          <h1 className="text-xl font-bold">Something went wrong</h1>
+          <p className="mt-2 max-w-md text-sm text-slate-600 dark:text-slate-400">
+            Please check your internet connection or try reloading the page.
+          </p>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="mt-4 cursor-pointer rounded-full bg-teal-600 px-5 py-2 text-xs font-semibold text-white hover:bg-teal-500"
+          >
+            Try again
+          </button>
+        </div>
+      )
+    }
+    return this.props.children
+  }
+}
+
 function GoatCounterTracker() {
   const location = useLocation()
   const isFirst = useRef(true)
@@ -135,7 +167,8 @@ export function App() {
           <BrowserRouter>
             <GoatCounterTracker />
             <AuthProvider>
-              <Suspense fallback={<RouteFallback />}>
+              <AppErrorBoundary>
+                <Suspense fallback={<RouteFallback />}>
                 <Routes>
                   <Route path="/" element={<DashboardPage />} />
                   <Route path="/dashboard" element={<DashboardPage />} />
@@ -176,6 +209,7 @@ export function App() {
                   <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>
               </Suspense>
+              </AppErrorBoundary>
             </AuthProvider>
           </BrowserRouter>
         </ThemeProvider>

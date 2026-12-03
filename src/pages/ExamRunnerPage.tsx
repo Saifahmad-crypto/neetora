@@ -281,9 +281,17 @@ export function ExamRunnerPage() {
             key={q.id}
             className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-[#0d152a]"
           >
-            <p className="text-xs font-semibold text-teal-600 dark:text-teal-400">
-              Q{idx + 1} · {q.subject} (+{q.marks} / -{q.negative_marks})
-            </p>
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-semibold text-teal-600 dark:text-teal-400">
+                Q{idx + 1} · {q.subject} (+{q.marks} / -{q.negative_marks})
+              </p>
+              <Link
+                to={`/contact?report=${encodeURIComponent(q.id)}`}
+                className="text-[11px] font-medium text-slate-500 hover:text-amber-600 hover:underline dark:text-slate-400"
+              >
+                Report error
+              </Link>
+            </div>
             <p className="mt-2 text-base font-medium leading-relaxed">
               {q.question_text}
             </p>
@@ -292,6 +300,8 @@ export function ExamRunnerPage() {
               <img
                 src={q.image_url}
                 alt={`Diagram for question ${idx + 1}`}
+                loading="lazy"
+                decoding="async"
                 className="mt-3 max-h-64 rounded-xl border border-slate-200 object-contain dark:border-slate-700"
               />
             )}

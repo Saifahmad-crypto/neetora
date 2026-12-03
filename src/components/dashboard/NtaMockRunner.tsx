@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import {
+  AlertTriangle,
   CheckCircle2,
   Clock,
   Flag,
@@ -8,6 +9,7 @@ import {
   Share2,
   Sparkles,
 } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { NCERT_QUESTION_BANK, type NcertMcq } from '../../data/ncertQuestions'
 import {
   checkInDailyStreak,
@@ -27,6 +29,29 @@ interface NtaMockRunnerProps {
   mockTitle?: string
 }
 
+const MOCK_RESUME_KEY = 'neetora_mock_resume_v1'
+
+interface SavedMockProgress {
+  signature: string
+  currentIndex: number
+  answers: Record<string, number>
+  marked: Record<string, boolean>
+  visited: Record<string, boolean>
+  timeLeft: number
+}
+
+function loadSavedMockProgress(signature: string): SavedMockProgress | null {
+  try {
+    const raw = window.localStorage.getItem(MOCK_RESUME_KEY)
+    if (!raw) return null
+    const parsed = JSON.parse(raw) as SavedMockProgress
+    if (parsed.signature !== signature || parsed.timeLeft <= 0) return null
+    return parsed
+  } catch {
+    return null
+  }
+}
+
 export function NtaMockRunner({
   onComplete,
   customQuestions,
@@ -38,18 +63,48 @@ export function NtaMockRunner({
       ? customQuestions
       : NCERT_QUESTION_BANK
   const totalSeconds = durationMinutes * 60
+  const signature = `${mockTitle}:${questions.length}:${questions[0]?.id ?? ''}`
+  const initialSaved =
+    typeof window !== 'undefined' ? loadSavedMockProgress(signature) : null
 
-  const [currentIndex, setCurrentIndex] = useState(0)
-  const [answers, setAnswers] = useState<Record<string, number>>({})
-  const [marked, setMarked] = useState<Record<string, boolean>>({})
-  const [visited, setVisited] = useState<Record<string, boolean>>({
-    [questions[0].id]: true,
-  })
-  const [timeLeft, setTimeLeft] = useState(totalSeconds)
+  const [currentIndex, setCurrentIndex] = useState(
+    initialSaved?.currentIndex ?? 0,
+  )
+  const [answers, setAnswers] = useState<Record<string, number>>(
+    initialSaved?.answers ?? {},
+  )
+  const [marked, setMarked] = useState<Record<string, boolean>>(
+    initialSaved?.marked ?? {},
+  )
+  const [visited, setVisited] = useState<Record<string, boolean>>(
+    initialSaved?.visited ?? {
+      [questions[0].id]: true,
+    },
+  )
+  const [timeLeft, setTimeLeft] = useState(
+    initialSaved?.timeLeft ?? totalSeconds,
+  )
   const [questionTimes, setQuestionTimes] = useState<Record<string, number>>({})
   const [submitted, setSubmitted] = useState(false)
   const [roughOpen, setRoughOpen] = useState(false)
   const [formulaOpen, setFormulaOpen] = useState(false)
+
+  useEffect(() => {
+    if (submitted) return
+    try {
+      const payload: SavedMockProgress = {
+        signature,
+        currentIndex,
+        answers,
+        marked,
+        visited,
+        timeLeft,
+      }
+      window.localStorage.setItem(MOCK_RESUME_KEY, JSON.stringify(payload))
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [answers, currentIndex, marked, signature, submitted, timeLeft, visited])
 
   const submitMock = useCallback(() => {
     if (submitted) return
@@ -77,6 +132,11 @@ export function NtaMockRunner({
     })
     checkInDailyStreak()
     launchConfettiBurst()
+    try {
+      window.localStorage.removeItem(MOCK_RESUME_KEY)
+    } catch {
+      // ignore
+    }
     setSubmitted(true)
     onComplete()
   }, [answers, onComplete, questions, submitted, timeLeft, totalSeconds])
@@ -123,6 +183,11 @@ export function NtaMockRunner({
   }
 
   const resetMock = () => {
+    try {
+      window.localStorage.removeItem(MOCK_RESUME_KEY)
+    } catch {
+      // ignore
+    }
     setCurrentIndex(0)
     setAnswers({})
     setMarked({})
@@ -313,6 +378,13 @@ export function NtaMockRunner({
             >
               Clear
             </button>
+            <Link
+              to={`/contact?report=${encodeURIComponent(currentQ.id)}`}
+              className="inline-flex items-center gap-1 rounded-full border border-slate-200 px-3 py-2 text-xs font-medium text-slate-600 hover:border-amber-400 hover:text-amber-700 dark:border-slate-700 dark:text-slate-300"
+            >
+              <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Report error</span>
+            </Link>
           </div>
 
           <div className="flex gap-2">

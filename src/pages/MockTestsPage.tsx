@@ -36,7 +36,34 @@ export function MockTestsPage() {
     durationMinutes: number
     questions: NcertMcq[]
     key: number
-  } | null>(null)
+  } | null>(() => {
+    try {
+      const raw = window.localStorage.getItem('neetora_mock_generated_v1')
+      return raw ? (JSON.parse(raw) as {
+        title: string
+        durationMinutes: number
+        questions: NcertMcq[]
+        key: number
+      }) : null
+    } catch {
+      return null
+    }
+  })
+
+  useEffect(() => {
+    try {
+      if (generatedSet) {
+        window.localStorage.setItem(
+          'neetora_mock_generated_v1',
+          JSON.stringify(generatedSet),
+        )
+      } else {
+        window.localStorage.removeItem('neetora_mock_generated_v1')
+      }
+    } catch {
+      // ignore
+    }
+  }, [generatedSet])
   const [builderOpen, setBuilderOpen] = useState(false)
   const [builderSubject, setBuilderSubject] = useState<NeetSubject>('Biology')
   const [selectedChapters, setSelectedChapters] = useState<

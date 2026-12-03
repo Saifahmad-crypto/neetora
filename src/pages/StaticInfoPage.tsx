@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { BookOpen, Code2, Globe, Mail, ShieldCheck } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { FOUNDER_PROFILE } from '../data/founderProfile'
 
@@ -21,6 +21,10 @@ function FounderAvatar() {
     <img
       src={FOUNDER_PROFILE.photoUrl}
       alt={FOUNDER_PROFILE.name}
+      width={64}
+      height={64}
+      loading="lazy"
+      decoding="async"
       onError={() => setImgFailed(true)}
       className="h-16 w-16 shrink-0 rounded-2xl border border-slate-200 object-cover dark:border-slate-700"
     />
@@ -72,6 +76,9 @@ function FounderSocialLinks() {
 }
 
 export function StaticInfoPage({ kind }: { kind: StaticPageKind }) {
+  const [searchParams] = useSearchParams()
+  const reportedQuestionId = searchParams.get('report')
+
   if (kind === 'about') {
     return (
       <AppShell
@@ -227,6 +234,12 @@ export function StaticInfoPage({ kind }: { kind: StaticPageKind }) {
           Spotted a typo in a PYQ, want to request a specific NCERT chapter, or
           need help with an exam? Message directly:
         </p>
+        {reportedQuestionId && (
+          <div className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
+            Reporting an error for Question ID:{' '}
+            <strong className="font-mono">{reportedQuestionId}</strong>. Mention this ID in your email or use the Send Feedback button in the footer.
+          </div>
+        )}
         <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm dark:border-slate-700 dark:bg-[#131d38]">
           <p className="font-semibold">Direct Email</p>
           <a

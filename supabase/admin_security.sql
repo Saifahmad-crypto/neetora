@@ -11,6 +11,13 @@ grant select, insert, update, delete on public.exams to authenticated;
 grant select, insert, update, delete on public.exam_questions to authenticated;
 grant select, insert, update on public.exam_attempts to authenticated;
 grant select, insert on public.exam_anti_cheat_logs to authenticated;
+grant select, insert, update, delete on public.study_tasks to authenticated;
+grant select, insert, update, delete on public.study_sessions to authenticated;
+grant select, insert, update, delete on public.practice_attempts to authenticated;
+grant select, insert, update, delete on public.revision_items to authenticated;
+grant select, insert, update, delete on public.notes_formulas to authenticated;
+grant select, insert, update, delete on public.backlog_items to authenticated;
+grant select, insert, update, delete on public.ai_chat_messages to authenticated;
 
 -- Ensure students can read/insert/update their own profile (trigger below blocks role escalation)
 drop policy if exists "Students can view own profile" on public.student_profiles;

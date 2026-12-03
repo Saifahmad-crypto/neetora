@@ -63,12 +63,8 @@ export function AiTutorPage() {
       .then((rows) => {
         if (active) setMessages(rows)
       })
-      .catch((err) => {
-        if (active) {
-          setError(
-            err instanceof Error ? err.message : 'Failed to load chat history.',
-          )
-        }
+      .catch(() => {
+        // Continue with an empty in-memory session if history table is unavailable
       })
       .finally(() => {
         if (active) setLoadingHistory(false)
@@ -156,7 +152,20 @@ export function AiTutorPage() {
       : text
 
     try {
-      const userMsg = await saveAiMessage(user.id, 'user', subject, promptForHistory)
+      let userMsg: AiChatMessage = {
+        id: `u-${Date.now()}`,
+        user_id: user.id,
+        role: 'user',
+        subject,
+        content: promptForHistory,
+        created_at: new Date().toISOString(),
+      }
+      try {
+        userMsg = await saveAiMessage(user.id, 'user', subject, promptForHistory)
+      } catch {
+        // Allow live Gemini chat even if history persistence fails
+      }
+
       setMessages((prev) => [
         ...prev,
         userMsg,
@@ -194,15 +203,19 @@ export function AiTutorPage() {
         },
       )
 
-      const savedAi = await saveAiMessage(
-        user.id,
-        'assistant',
-        subject,
-        fullReply,
-      )
-      setMessages((prev) =>
-        prev.map((m) => (m.id === tempAiId ? savedAi : m)),
-      )
+      try {
+        const savedAi = await saveAiMessage(
+          user.id,
+          'assistant',
+          subject,
+          fullReply,
+        )
+        setMessages((prev) =>
+          prev.map((m) => (m.id === tempAiId ? savedAi : m)),
+        )
+      } catch {
+        // Keep streamed reply in state if history persistence fails
+      }
     } catch (err) {
       setMessages((prev) => prev.filter((m) => m.id !== tempAiId))
       setError(

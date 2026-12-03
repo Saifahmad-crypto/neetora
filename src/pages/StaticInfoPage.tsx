@@ -111,8 +111,9 @@ export function StaticInfoPage({ kind }: { kind: StaticPageKind }) {
               expensive subscriptions or buried under distracting ads. Now as an
               engineering student from Bihar, I built NEETORA so any aspirant can
               open a chapter, solve real NTA-pattern questions, review mistakes,
-              and track daily study hours — completely free and without forced
-              login walls.
+              and track daily study hours — completely free, with instant guest
+              mode to try right away and free sign-in to sync your progress
+              across devices.
             </p>
           </div>
 

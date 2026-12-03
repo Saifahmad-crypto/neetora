@@ -210,3 +210,41 @@ export async function resolveContentReportAdmin(
     status,
   })
 }
+
+export async function fetchPublishedCustomPyqs(
+  subject: NeetSubject,
+  chapter?: string,
+): Promise<CustomPyq[]> {
+  const supabase = getSupabaseClient()
+  let query = supabase
+    .from('custom_pyqs')
+    .select('*')
+    .eq('status', 'published')
+    .eq('subject', subject)
+  if (chapter && chapter !== 'All') {
+    query = query.eq('chapter', chapter)
+  }
+  const { data, error } = await query.order('created_at', { ascending: false })
+  if (error) return []
+  return (data ?? []) as CustomPyq[]
+}
+
+export async function submitContentReport(input: {
+  userId: string
+  category: ContentReport['category']
+  subject: NeetSubject | 'General'
+  referenceId: string
+  description: string
+}): Promise<void> {
+  const supabase = getSupabaseClient()
+  // Strict allow-list payload; status forced to 'open'
+  const { error } = await supabase.from('content_reports').insert({
+    user_id: input.userId,
+    category: input.category,
+    subject: input.subject,
+    reference_id: input.referenceId.trim().slice(0, 120),
+    description: input.description.trim().slice(0, 1000),
+    status: 'open',
+  })
+  if (error) throw new Error(error.message)
+}

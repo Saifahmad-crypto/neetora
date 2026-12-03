@@ -9,6 +9,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
+  Flag,
   Flame,
   Layers,
   LayoutList,
@@ -27,8 +28,13 @@ import { AppShell } from '../components/layout/AppShell'
 import { FormulaDrawer } from '../components/practice/FormulaDrawer'
 import { RoughPadDrawer } from '../components/practice/RoughPadDrawer'
 import { useAuth } from '../context/AuthContext'
+import { isSupabaseConfigured } from '../lib/supabase'
 import { type NcertMcq } from '../data/ncertQuestions'
 import { NEET_SYLLABUS } from '../data/neetSyllabus'
+import {
+  fetchPublishedCustomPyqs,
+  submitContentReport,
+} from '../services/adminService'
 import {
   CHAPTER_META_INDEX,
   generateDailySprintSet,
@@ -133,6 +139,10 @@ export function NcertPracticePage() {
   const [soundOn, setSoundOn] = useState(() => isSoundEnabled())
   const [roughOpen, setRoughOpen] = useState(false)
   const [formulaOpen, setFormulaOpen] = useState(false)
+  const [reportingQId, setReportingQId] = useState<string | null>(null)
+  const [reportText, setReportText] = useState('')
+  const [reportSending, setReportSending] = useState(false)
+  const [reportedIds, setReportedIds] = useState<Record<string, boolean>>({})
 
   const [loadedPool, setLoadedPool] = useState<NcertMcq[]>([])
   const [loadingQuestions, setLoadingQuestions] = useState(false)
@@ -175,10 +185,28 @@ export function NcertPracticePage() {
         ? loadChapterQuestions(selectedSubject, selectedChapter)
         : loadSubjectQuestions(selectedSubject)
 
-    loader
-      .then((items) => {
+    Promise.all([
+      loader,
+      !sprintMode && isSupabaseConfigured && user
+        ? fetchPublishedCustomPyqs(selectedSubject, selectedChapter).catch(() => [])
+        : Promise.resolve([]),
+    ])
+      .then(([items, customItems]) => {
         if (active) {
-          setLoadedPool(items)
+          const mappedCustom: NcertMcq[] = customItems.map((c) => ({
+            id: `cms-${c.id}`,
+            subject: c.subject,
+            chapter: c.chapter,
+            year: c.year,
+            classLevel: '11',
+            question: c.question_text,
+            options: c.options as [string, string, string, string],
+            correctIndex: c.correct_option,
+            ncertExplanation:
+              c.explanation || 'Added by NEETORA Academic Admin.',
+            ncertRef: `${c.subject} · ${c.chapter} (CMS)`,
+          }))
+          setLoadedPool([...mappedCustom, ...items])
           setActiveIndex(0)
         }
       })
@@ -642,8 +670,91 @@ export function NcertPracticePage() {
               <Bot className="h-3 w-3" aria-hidden="true" />
               <span>Ask AI</span>
             </Link>
+            <button
+              type="button"
+              onClick={() => {
+                setReportingQId((cur) => (cur === q.id ? null : q.id))
+                setReportText('')
+              }}
+              aria-label="Report question error"
+              className={`inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                reportedIds[q.id]
+                  ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                  : 'bg-slate-100 text-slate-600 hover:bg-rose-50 hover:text-rose-600 dark:bg-slate-800 dark:text-slate-300'
+              }`}
+            >
+              <Flag className="h-3 w-3" aria-hidden="true" />
+              <span>{reportedIds[q.id] ? 'Reported' : 'Report'}</span>
+            </button>
           </div>
         </div>
+
+        {reportingQId === q.id && (
+          <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs dark:border-slate-700 dark:bg-[#131d38]">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-semibold text-slate-700 dark:text-slate-200">
+                Report an issue with this question
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {['Wrong Answer Key', 'Typo / Formatting', 'Out of NCERT'].map(
+                  (preset) => (
+                    <button
+                      key={preset}
+                      type="button"
+                      onClick={() => setReportText(preset)}
+                      className="cursor-pointer rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-[10px] font-semibold text-slate-600 hover:border-teal-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+                    >
+                      {preset}
+                    </button>
+                  ),
+                )}
+              </div>
+            </div>
+            <div className="mt-2 flex flex-wrap gap-2">
+              <input
+                type="text"
+                value={reportText}
+                onChange={(e) => setReportText(e.target.value)}
+                placeholder="Describe the error (min 5 chars)..."
+                className="flex-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs outline-none focus:border-teal-500 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+              />
+              <button
+                type="button"
+                disabled={reportSending || reportText.trim().length < 5}
+                onClick={async () => {
+                  if (!user) {
+                    setError('Please log in to submit a question report.')
+                    return
+                  }
+                  setReportSending(true)
+                  try {
+                    await submitContentReport({
+                      userId: user.id,
+                      category: 'question_error',
+                      subject: q.subject,
+                      referenceId: `${q.id} (${q.chapter})`,
+                      description: reportText.trim(),
+                    })
+                    setReportedIds((prev) => ({ ...prev, [q.id]: true }))
+                    setReportingQId(null)
+                    setReportText('')
+                  } catch (err) {
+                    setError(
+                      err instanceof Error
+                        ? err.message
+                        : 'Could not submit report.',
+                    )
+                  } finally {
+                    setReportSending(false)
+                  }
+                }}
+                className="cursor-pointer rounded-full bg-[#111111] px-3.5 py-1.5 text-[11px] font-semibold text-white disabled:opacity-50 dark:bg-teal-600"
+              >
+                {reportSending ? 'Sending...' : 'Submit Report'}
+              </button>
+            </div>
+          </div>
+        )}
 
         <h2 className="mt-3 text-base font-medium leading-relaxed text-slate-900 dark:text-slate-100">
           {q.question}

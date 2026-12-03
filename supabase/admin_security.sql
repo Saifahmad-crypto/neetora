@@ -1,6 +1,40 @@
 -- NEETORA Admin Portal Security Hardening, Audit Logs, PYQ CMS & Moderation
 -- Run this in Supabase SQL Editor (Dashboard -> SQL Editor -> New Query)
 
+-- 0. Ensure schema & table privileges exist for authenticated users (RLS still enforces row security)
+grant usage on schema public to anon, authenticated;
+grant select, insert, update on public.student_profiles to authenticated;
+grant select, insert on public.admin_audit_logs to authenticated;
+grant select, insert, update, delete on public.custom_pyqs to authenticated;
+grant select, insert, update on public.content_reports to authenticated;
+grant select, insert, update, delete on public.exams to authenticated;
+grant select, insert, update, delete on public.exam_questions to authenticated;
+grant select, insert, update on public.exam_attempts to authenticated;
+grant select, insert on public.exam_anti_cheat_logs to authenticated;
+
+-- Ensure students can read/insert/update their own profile (trigger below blocks role escalation)
+drop policy if exists "Students can view own profile" on public.student_profiles;
+create policy "Students can view own profile"
+  on public.student_profiles
+  for select
+  to authenticated
+  using (auth.uid() = id);
+
+drop policy if exists "Students can insert own profile" on public.student_profiles;
+create policy "Students can insert own profile"
+  on public.student_profiles
+  for insert
+  to authenticated
+  with check (auth.uid() = id);
+
+drop policy if exists "Students can update own profile" on public.student_profiles;
+create policy "Students can update own profile"
+  on public.student_profiles
+  for update
+  to authenticated
+  using (auth.uid() = id)
+  with check (auth.uid() = id);
+
 -- 1. Prevent Mass Assignment / Role Self-Escalation on student_profiles
 create or replace function public.prevent_student_role_escalation()
 returns trigger

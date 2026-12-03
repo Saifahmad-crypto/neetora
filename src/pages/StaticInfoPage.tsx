@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BookOpen, Github, Globe, Mail, ShieldCheck } from 'lucide-react'
+import { BookOpen, Code2, Globe, Mail, ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { FOUNDER_PROFILE } from '../data/founderProfile'
@@ -37,7 +37,7 @@ function FounderSocialLinks() {
     {
       label: 'GitHub',
       href: FOUNDER_PROFILE.github,
-      icon: Github,
+      icon: Code2,
     },
     ...(FOUNDER_PROFILE.linkedin
       ? [{ label: 'LinkedIn', href: FOUNDER_PROFILE.linkedin, icon: Globe }]

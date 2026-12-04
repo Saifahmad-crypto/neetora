@@ -112,6 +112,7 @@ export const ROUTE_SEO_LIST: RouteSeoMeta[] = [
 
 export function PrerenderPage({ meta }: { meta: RouteSeoMeta }) {
   const isHome = meta.path === '/'
+  const isStudyPlanner = meta.path === '/study-planner'
 
   return (
     <div className="min-h-svh bg-[#eceeef] text-[#111111]">
@@ -178,9 +179,42 @@ export function PrerenderPage({ meta }: { meta: RouteSeoMeta }) {
           <section aria-labelledby="hero-heading">
             <h1 id="hero-heading">{meta.heading}</h1>
             <p>{meta.summary}</p>
-            <a href="/ncert-practice">Start Practicing Free</a>
-            <a href="/mock-tests">Take a Mock Test</a>
+            {isStudyPlanner ? (
+              <a href="/ncert-practice">Start today&apos;s goal</a>
+            ) : (
+              <>
+                <a href="/ncert-practice">Start Practicing Free</a>
+                <a href="/mock-tests">Take a Mock Test</a>
+              </>
+            )}
           </section>
+
+          {isStudyPlanner && (
+            <section aria-labelledby="study-planner-guide">
+              <h2 id="study-planner-guide">How Study Forest Works</h2>
+              <div>
+                <h3>How the daily goal works</h3>
+                <p>
+                  20 attempted questions grows your plant one stage from seed to
+                  sprout, plant, and tree.
+                </p>
+              </div>
+              <div>
+                <h3>Build your forest</h3>
+                <p>
+                  Grow NCERT plants: banyan, peepal, neem, tulsi, pea, mustard,
+                  hibiscus, bryophyllum, mimosa, and wheat.
+                </p>
+              </div>
+              <div>
+                <h3>Optional login</h3>
+                <p>
+                  Sync progress across devices with an optional account—no login
+                  needed to start.
+                </p>
+              </div>
+            </section>
+          )}
 
           {isHome && (
             <>

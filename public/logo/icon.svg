@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="NEETORA Logo">
+  <rect width="512" height="512" rx="112" fill="#0b1220" />
+  <path d="M180 150c68 18 128 74 152 142l-4 48c-68-22-128-78-152-144z" fill="#0cb87d" />
+  <path d="M184 190l140 138" stroke="#067a52" stroke-width="10" stroke-linecap="round" />
+  <path d="M228 232l44-4m-44 4l4 44M276 280l44-4m-44 4l4 44" stroke="#067a52" stroke-width="8" stroke-linecap="round" />
+  <rect x="122" y="122" width="62" height="268" rx="31" fill="#ffffff" />
+  <rect x="328" y="122" width="62" height="268" rx="31" fill="#ffffff" />
+</svg>

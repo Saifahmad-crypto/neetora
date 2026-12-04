@@ -155,25 +155,17 @@ export function AppShell({
         <div className="flex items-center justify-between">
           <Link
             to="/"
-            className="inline-flex items-center gap-2.5 rounded-xl py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111111]"
+            className="inline-flex items-center rounded-xl py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111111]"
             aria-label="NEETORA Home"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#111111] shadow-xs">
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                className="h-4.5 w-4.5 text-[#d9f53b]"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-              >
-                <path d="M12 3v18M3 12h18M5.64 5.64l12.72 12.72M18.36 5.64L5.64 18.36" />
-              </svg>
-            </span>
-            <span className="font-['Plus_Jakarta_Sans',sans-serif] text-lg font-bold tracking-tight text-[#111111] dark:text-slate-50">
-              neetora
-            </span>
+            <img
+              src="/logo/logo-horizontal.png"
+              alt="NEETORA"
+              width={140}
+              height={46}
+              decoding="async"
+              className="h-9 w-auto object-contain dark:rounded-xl dark:bg-white/95 dark:px-2.5 dark:py-1"
+            />
           </Link>
 
           <button
@@ -523,15 +515,28 @@ export function AppShell({
           <main className="mt-6 flex-1">{children}</main>
 
           <footer className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-black/[0.06] py-5 text-xs text-[#6b7280] dark:border-slate-800 dark:text-slate-400">
-            <span>
-              &copy; {new Date().getFullYear()} NEETORA · Built by{' '}
-              <Link
-                to="/about"
-                className="font-semibold text-[#111111] hover:underline dark:text-slate-200"
-              >
-                Saif Ahmad
+            <div className="flex flex-wrap items-center gap-3">
+              <Link to="/" aria-label="NEETORA Home" className="inline-flex items-center">
+                <img
+                  src="/logo/logo-horizontal.png"
+                  alt="NEETORA"
+                  width={112}
+                  height={37}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-7 w-auto object-contain dark:rounded-lg dark:bg-white/95 dark:px-2 dark:py-0.5"
+                />
               </Link>
-            </span>
+              <span>
+                &copy; {new Date().getFullYear()} · Built by{' '}
+                <Link
+                  to="/about"
+                  className="font-semibold text-[#111111] hover:underline dark:text-slate-200"
+                >
+                  Saif Ahmad
+                </Link>
+              </span>
+            </div>
             <nav aria-label="Footer" className="flex flex-wrap gap-5">
               <Link to="/about" className="hover:text-[#111111] dark:hover:text-white">
                 About

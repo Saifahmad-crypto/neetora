@@ -23,6 +23,8 @@ import { fetchPublishedExams } from '../services/examService'
 import {
   getLastPracticedChapter,
   getLeagueInfo,
+  getLocalStudySessions,
+  getLocalStudyTasks,
   getMistakeBank,
   getStreakState,
   getTodayQuestionsCount,
@@ -81,8 +83,14 @@ export function DashboardPage() {
     },
   })
 
-  const tasks = data?.tasks ?? []
-  const sessions = data?.sessions ?? []
+  const tasks = useMemo(
+    () => (user ? (data?.tasks ?? []) : getLocalStudyTasks()),
+    [user, data?.tasks],
+  )
+  const sessions = useMemo(
+    () => (user ? (data?.sessions ?? []) : getLocalStudySessions()),
+    [user, data?.sessions],
+  )
   const practices = data?.practices ?? []
   const revisions = data?.revisions ?? []
   const backlog = data?.backlog ?? []

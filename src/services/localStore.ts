@@ -1,4 +1,4 @@
-import type { NeetSubject } from '../types/database'
+import type { NeetSubject, StudySession, StudyTask } from '../types/database'
 
 const BOOKMARKS_KEY = 'neetora-bookmarked-pyqs'
 const ANALYTICS_KEY = 'neetora-local-attempts'
@@ -6,6 +6,8 @@ const STREAK_KEY = 'neetora-daily-streak'
 const XP_KEY = 'neetora-xp-state'
 const MISTAKES_KEY = 'neetora-mistake-bank'
 const CHAPTER_PROGRESS_KEY = 'neetora-chapter-progress'
+const STUDY_TASKS_KEY = 'neetora-study-tasks'
+const STUDY_SESSIONS_KEY = 'neetora-study-sessions'
 
 export interface LocalAttemptRecord {
   id: string
@@ -316,4 +318,83 @@ export function getLastPracticedChapter(): ChapterProgress | null {
   return entries.sort((a, b) =>
     b.lastPracticedAt.localeCompare(a.lastPracticedAt),
   )[0]
+}
+
+export function getLocalStudyTasks(): StudyTask[] {
+  if (typeof window === 'undefined') return []
+  try {
+    const raw = window.localStorage.getItem(STUDY_TASKS_KEY)
+    return raw ? (JSON.parse(raw) as StudyTask[]) : []
+  } catch {
+    return []
+  }
+}
+
+export function saveLocalStudyTask(
+  input: Omit<StudyTask, 'id' | 'user_id' | 'created_at'>,
+): StudyTask {
+  const created: StudyTask = {
+    ...input,
+    id: `local-task-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+    user_id: 'guest',
+    created_at: new Date().toISOString(),
+  }
+  const next = [created, ...getLocalStudyTasks()].slice(0, 100)
+  try {
+    window.localStorage.setItem(STUDY_TASKS_KEY, JSON.stringify(next))
+  } catch {
+    // ignore storage quota errors
+  }
+  return created
+}
+
+export function updateLocalStudyTaskStatus(
+  taskId: string,
+  status: StudyTask['status'],
+): void {
+  const next = getLocalStudyTasks().map((t) =>
+    t.id === taskId ? { ...t, status } : t,
+  )
+  try {
+    window.localStorage.setItem(STUDY_TASKS_KEY, JSON.stringify(next))
+  } catch {
+    // ignore
+  }
+}
+
+export function deleteLocalStudyTask(taskId: string): void {
+  const next = getLocalStudyTasks().filter((t) => t.id !== taskId)
+  try {
+    window.localStorage.setItem(STUDY_TASKS_KEY, JSON.stringify(next))
+  } catch {
+    // ignore
+  }
+}
+
+export function getLocalStudySessions(): StudySession[] {
+  if (typeof window === 'undefined') return []
+  try {
+    const raw = window.localStorage.getItem(STUDY_SESSIONS_KEY)
+    return raw ? (JSON.parse(raw) as StudySession[]) : []
+  } catch {
+    return []
+  }
+}
+
+export function saveLocalStudySession(
+  input: Omit<StudySession, 'id' | 'user_id' | 'created_at'>,
+): StudySession {
+  const created: StudySession = {
+    ...input,
+    id: `local-session-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+    user_id: 'guest',
+    created_at: new Date().toISOString(),
+  }
+  const next = [created, ...getLocalStudySessions()].slice(0, 50)
+  try {
+    window.localStorage.setItem(STUDY_SESSIONS_KEY, JSON.stringify(next))
+  } catch {
+    // ignore storage quota errors
+  }
+  return created
 }

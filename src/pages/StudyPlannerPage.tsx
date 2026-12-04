@@ -16,23 +16,31 @@ import { NEET_SYLLABUS } from '../data/neetSyllabus'
 import { hasChapterPyqs } from '../data/pyqs/lazyCatalog'
 import {
   checkInDailyStreak,
+  deleteLocalStudyTask,
+  getLocalStudySessions,
+  getLocalStudyTasks,
   getStreakState,
+  saveLocalStudySession,
+  saveLocalStudyTask,
+  updateLocalStudyTaskStatus,
   type StreakState,
 } from '../services/localStore'
 import {
   createStudyTask,
   deleteStudyTask,
+  fetchStudySessions,
   fetchStudyTasks,
   logStudySession,
   updateStudyTaskStatus,
 } from '../services/studyService'
-import type { NeetSubject, StudyTask } from '../types/database'
+import type { NeetSubject, StudySession, StudyTask } from '../types/database'
 
 const SUBJECTS: NeetSubject[] = ['Physics', 'Chemistry', 'Biology']
 
 export function StudyPlannerPage() {
   const { user } = useAuth()
   const [tasks, setTasks] = useState<StudyTask[]>([])
+  const [sessions, setSessions] = useState<StudySession[]>([])
   const [streak, setStreak] = useState<StreakState>(() => getStreakState())
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -57,13 +65,19 @@ export function StudyPlannerPage() {
 
   useEffect(() => {
     if (!user) {
+      setTasks(getLocalStudyTasks())
+      setSessions(getLocalStudySessions())
       setLoading(false)
       return
     }
     let active = true
-    fetchStudyTasks(user.id)
-      .then((data) => {
-        if (active) setTasks(data)
+    setLoading(true)
+    Promise.all([fetchStudyTasks(user.id), fetchStudySessions(user.id)])
+      .then(([taskData, sessionData]) => {
+        if (active) {
+          setTasks(taskData)
+          setSessions(sessionData)
+        }
       })
       .catch((err) => {
         if (active) {
@@ -82,19 +96,25 @@ export function StudyPlannerPage() {
 
   const handleAddTask = async (e: FormEvent) => {
     e.preventDefault()
-    if (!user || title.trim().length < 2) return
+    if (title.trim().length < 2) return
     setError(null)
     setSaving(true)
+    const safeMinutes = Number.isFinite(durationMinutes)
+      ? Math.min(300, Math.max(10, Math.round(durationMinutes)))
+      : 45
+    const payload = {
+      title: title.trim(),
+      subject,
+      chapter: chapter.trim(),
+      scheduled_date: scheduledDate || new Date().toISOString().slice(0, 10),
+      duration_minutes: safeMinutes,
+      priority,
+      status: 'pending' as const,
+    }
     try {
-      const created = await createStudyTask(user.id, {
-        title: title.trim(),
-        subject,
-        chapter: chapter.trim(),
-        scheduled_date: scheduledDate,
-        duration_minutes: durationMinutes,
-        priority,
-        status: 'pending',
-      })
+      const created = user
+        ? await createStudyTask(user.id, payload)
+        : saveLocalStudyTask(payload)
       setTasks((prev) => [created, ...prev])
       setTitle('')
       setChapter('')
@@ -114,7 +134,11 @@ export function StudyPlannerPage() {
       prev.map((t) => (t.id === task.id ? { ...t, status: next } : t)),
     )
     try {
-      await updateStudyTaskStatus(task.id, next)
+      if (user && !task.id.startsWith('local-task-')) {
+        await updateStudyTaskStatus(task.id, next)
+      } else {
+        updateLocalStudyTaskStatus(task.id, next)
+      }
     } catch (err) {
       setTasks((prev) =>
         prev.map((t) => (t.id === task.id ? { ...t, status: prevStatus } : t)),
@@ -127,7 +151,11 @@ export function StudyPlannerPage() {
     const previous = tasks
     setTasks((prev) => prev.filter((t) => t.id !== id))
     try {
-      await deleteStudyTask(id)
+      if (user && !id.startsWith('local-task-')) {
+        await deleteStudyTask(id)
+      } else {
+        deleteLocalStudyTask(id)
+      }
     } catch (err) {
       setTasks(previous)
       setError(err instanceof Error ? err.message : 'Failed to delete task.')
@@ -136,18 +164,25 @@ export function StudyPlannerPage() {
 
   const handleLogSession = async (e: FormEvent) => {
     e.preventDefault()
-    if (!user || !sessionTopic.trim()) return
+    if (!sessionTopic.trim()) return
     setError(null)
     setLoggingSession(true)
     setSessionSuccess(false)
+    const safeMinutes = Number.isFinite(sessionMinutes)
+      ? Math.min(480, Math.max(5, Math.round(sessionMinutes)))
+      : 45
+    const payload = {
+      subject: sessionSubject,
+      topic: sessionTopic.trim(),
+      duration_minutes: safeMinutes,
+      questions_solved: 0,
+      session_date: new Date().toISOString().slice(0, 10),
+    }
     try {
-      await logStudySession(user.id, {
-        subject: sessionSubject,
-        topic: sessionTopic.trim(),
-        duration_minutes: sessionMinutes,
-        questions_solved: 0,
-        session_date: new Date().toISOString().slice(0, 10),
-      })
+      const created = user
+        ? await logStudySession(user.id, payload)
+        : saveLocalStudySession(payload)
+      setSessions((prev) => [created, ...prev].slice(0, 50))
       setSessionTopic('')
       setSessionSuccess(true)
     } catch (err) {
@@ -403,8 +438,8 @@ export function StudyPlannerPage() {
           </form>
         </div>
 
-        {/* Right: Task List */}
-        <div className="lg:col-span-7">
+        {/* Right: Task List & Recent Sessions */}
+        <div className="space-y-6 lg:col-span-7">
           <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
             <div className="flex items-center justify-between">
               <h2 className="text-base font-semibold">Scheduled tasks</h2>
@@ -473,6 +508,39 @@ export function StudyPlannerPage() {
                     </li>
                   )
                 })}
+              </ul>
+            )}
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+            <div className="flex items-center justify-between">
+              <h2 className="text-base font-semibold">Recent study sessions</h2>
+              <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium dark:bg-slate-800">
+                {sessions.length} logged
+              </span>
+            </div>
+            {sessions.length === 0 ? (
+              <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+                No study sessions logged yet. Use &ldquo;Log study session&rdquo; on the left to record your study blocks.
+              </p>
+            ) : (
+              <ul className="mt-3 divide-y divide-slate-100 dark:divide-slate-800">
+                {sessions.slice(0, 8).map((s) => (
+                  <li
+                    key={s.id}
+                    className="flex items-center justify-between gap-3 py-2.5 text-sm"
+                  >
+                    <div className="min-w-0">
+                      <p className="truncate font-medium">{s.topic}</p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                        {s.subject} · {s.session_date}
+                      </p>
+                    </div>
+                    <span className="shrink-0 rounded-full bg-teal-500/15 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-teal-700 dark:text-teal-300">
+                      {s.duration_minutes} min
+                    </span>
+                  </li>
+                ))}
               </ul>
             )}
           </div>

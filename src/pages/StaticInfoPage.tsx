@@ -200,10 +200,11 @@ export function StaticInfoPage({ kind }: { kind: StaticPageKind }) {
             (localStorage) and never leave your device.
           </p>
           <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-            If you choose to create an optional account, your profile, study
-            tasks, notes, and test attempts are protected by Supabase Row Level
-            Security (RLS) so only you can access your personal records. We
-            never sell student data or expose API secrets in client code.
+            If you choose to log in (optional), your email and study progress
+            (including your Forest streak, study tasks, notes, and test
+            attempts) are stored in Supabase and protected by Row Level Security
+            (RLS) so only you can access your personal records. We never sell
+            student data or expose API secrets in client code.
           </p>
           <p className="text-xs text-slate-500 dark:text-slate-400">
             Last updated: December 2026

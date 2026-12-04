@@ -63,6 +63,10 @@ import {
   setSoundEnabled,
 } from '../services/soundFx'
 import { downloadOrShareScoreCard } from '../services/shareCard'
+import {
+  notifyForestUpdated,
+  recordGuestForestSolves,
+} from '../services/forestService'
 import { launchConfettiBurst } from '../services/confetti'
 import { logStudySession, savePracticeAttempt } from '../services/studyService'
 import type { NeetSubject } from '../types/database'
@@ -501,6 +505,7 @@ export function NcertPracticePage() {
     checkInDailyStreak()
 
     if (!user) {
+      recordGuestForestSolves(correct + wrong)
       setSubmitted(true)
       return
     }
@@ -524,6 +529,7 @@ export function NcertPracticePage() {
           session_date: nowIso.slice(0, 10),
         }),
       ])
+      notifyForestUpdated()
       setSubmitted(true)
       setSavedBanner(true)
     } catch (err) {

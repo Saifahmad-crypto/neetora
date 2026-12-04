@@ -9,6 +9,7 @@ import {
 } from 'react'
 import type { AuthError, Session, User } from '@supabase/supabase-js'
 import { getSupabaseClient, isSupabaseConfigured } from '../lib/supabase'
+import { mergeGuestForestOnLogin } from '../services/forestService'
 import {
   fetchStudentProfile,
   upsertStudentProfile,
@@ -89,6 +90,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser(initialSession?.user ?? null)
       if (initialSession?.user) {
         await loadProfile(initialSession.user.id)
+        void mergeGuestForestOnLogin(initialSession.user.id)
       }
       if (active) {
         setLoading(false)
@@ -103,6 +105,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser(nextSession?.user ?? null)
       if (nextSession?.user) {
         void loadProfile(nextSession.user.id)
+        void mergeGuestForestOnLogin(nextSession.user.id)
       } else {
         setProfile(null)
         setProfileLoading(false)

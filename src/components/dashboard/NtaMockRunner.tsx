@@ -10,7 +10,13 @@ import {
   Sparkles,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { useAuth } from '../../context/AuthContext'
 import { NCERT_QUESTION_BANK, type NcertMcq } from '../../data/ncertQuestions'
+import {
+  notifyForestUpdated,
+  recordGuestForestSolves,
+} from '../../services/forestService'
+import { savePracticeAttempt } from '../../services/studyService'
 import {
   checkInDailyStreak,
   getStreakState,
@@ -58,6 +64,7 @@ export function NtaMockRunner({
   durationMinutes = 20,
   mockTitle = 'NTA Full Mock (24 Qs)',
 }: NtaMockRunnerProps) {
+  const { user } = useAuth()
   const questions =
     customQuestions && customQuestions.length > 0
       ? customQuestions
@@ -132,6 +139,20 @@ export function NtaMockRunner({
     })
     checkInDailyStreak()
     launchConfettiBurst()
+    if (!user) {
+      recordGuestForestSolves(correct + wrong)
+    } else if (correct + wrong > 0) {
+      void savePracticeAttempt(user.id, {
+        subject: 'Biology',
+        chapter: mockTitle,
+        total_questions: questions.length,
+        correct_count: correct,
+        wrong_count: wrong,
+        score,
+      })
+        .then(() => notifyForestUpdated())
+        .catch(() => {})
+    }
     try {
       window.localStorage.removeItem(MOCK_RESUME_KEY)
     } catch {
@@ -139,7 +160,7 @@ export function NtaMockRunner({
     }
     setSubmitted(true)
     onComplete()
-  }, [answers, onComplete, questions, submitted, timeLeft, totalSeconds])
+  }, [answers, mockTitle, onComplete, questions, submitted, timeLeft, totalSeconds, user])
 
   useEffect(() => {
     if (submitted) return

@@ -15,6 +15,7 @@ import {
 import { Link } from 'react-router-dom'
 import { QuickPyqPreview } from '../components/dashboard/QuickPyqPreview'
 import { StatusStrip } from '../components/dashboard/StatusStrip'
+import { TodayPlantWidget } from '../components/forest/StudyForestSection'
 import { AppShell } from '../components/layout/AppShell'
 import { useAuth } from '../context/AuthContext'
 import { TIME_RANGES, type TimeRangeKey } from '../data/dashboardContent'
@@ -355,11 +356,7 @@ export function DashboardPage() {
             </span>
           </h1>
           <p className="mt-1 text-xs text-[#6b7280] dark:text-slate-400">
-            {dailyGoalHours}h daily goal ·{' '}
-            <span className="capitalize">
-              {profile?.preparation_mode ?? 'self-study'}
-            </span>{' '}
-            mode · {profile?.preferred_language ?? 'English'}
+            No login needed. Optional login to sync progress.
           </p>
         </div>
 
@@ -559,6 +556,9 @@ export function DashboardPage() {
           ) : (
             <StatusStrip profile={profile} />
           )}
+
+          {/* Small Today's Plant Forest Widget */}
+          <TodayPlantWidget />
 
           {/* Interactive Real NEET PYQ Sample */}
           <QuickPyqPreview />

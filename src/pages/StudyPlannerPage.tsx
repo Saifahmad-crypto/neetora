@@ -8,6 +8,7 @@ import {
   Plus,
   Trash2,
 } from 'lucide-react'
+import { StudyForestSection } from '../components/forest/StudyForestSection'
 import { AppShell } from '../components/layout/AppShell'
 import { useAuth } from '../context/AuthContext'
 import { NCERT_QUESTION_BANK } from '../data/ncertQuestions'
@@ -180,6 +181,10 @@ export function StudyPlannerPage() {
           <span>{error}</span>
         </div>
       )}
+
+      <div className="mb-6">
+        <StudyForestSection />
+      </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Left: Add Task + Log Study Time */}

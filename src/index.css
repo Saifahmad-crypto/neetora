@@ -46,3 +46,35 @@
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
 }
+
+@keyframes forestSway {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(1.5deg); }
+}
+
+@keyframes forestPop {
+  0% { transform: scale(0.92); opacity: 0.7; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.forest-sway {
+  transform-origin: bottom center;
+  animation: forestSway 3.6s ease-in-out infinite;
+}
+
+.forest-pop {
+  transform-origin: bottom center;
+  animation: forestPop 0.35s ease-out;
+}
+
+.forest-wilted {
+  transform: rotate(6deg);
+  transform-origin: bottom center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .forest-sway,
+  .forest-pop {
+    animation: none;
+  }
+}

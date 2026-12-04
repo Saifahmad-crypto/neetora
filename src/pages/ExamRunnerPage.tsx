@@ -8,6 +8,7 @@ import {
 } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { notifyForestUpdated } from '../services/forestService'
 import {
   autosaveAttempt,
   fetchExamQuestions,
@@ -93,6 +94,7 @@ export function ExamRunnerPage() {
         timeRef.current,
         questions,
       )
+      notifyForestUpdated()
       setSubmitted(true)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to submit exam.')

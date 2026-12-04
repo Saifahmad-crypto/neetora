@@ -45,7 +45,7 @@ const HOME_JSON_LD = [
         name: 'How much does NEETORA cost?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'NEETORA is 100% free, no login needed to practice chapter-wise PYQs, take NTA-style OMR mock tests, use flashcards, or check analytics.',
+          text: 'NEETORA is 100% free, no login needed to practice chapter-wise PYQs, take NTA-style OMR mock tests, use flashcards, or check analytics. Optional login to sync progress across devices.',
         },
       },
       {

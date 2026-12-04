@@ -16,7 +16,7 @@ export const ROUTE_SEO_LIST: RouteSeoMeta[] = [
     canonical: 'https://neetora.vercel.app/',
     heading: 'NEETORA – Free NEET PYQs, Mock Tests & NCERT AI Doubt Solver',
     summary:
-      'Master NCERT Class 11 and 12 Physics, Chemistry, and Biology with chapter-wise PYQs (2019–2025), NTA-style OMR mock tests, weak-chapter analytics, and NCERT-grounded AI doubt solving. 100% free, no login needed.',
+      'Master NCERT Class 11 and 12 Physics, Chemistry, and Biology with chapter-wise PYQs (2019–2025), NTA-style OMR mock tests, weak-chapter analytics, and NCERT-grounded AI doubt solving. 100% free, no login needed. Optional login to sync progress.',
   },
   {
     path: '/ncert-practice',
@@ -279,7 +279,8 @@ export function PrerenderPage({ meta }: { meta: RouteSeoMeta }) {
                     <dd>
                       NEETORA is 100% free, no login needed to practice
                       chapter-wise PYQs, take NTA-style OMR mock tests, use
-                      flashcards, or check analytics.
+                      flashcards, or check analytics. Optional login to sync
+                      progress across devices.
                     </dd>
                   </div>
                   <div>

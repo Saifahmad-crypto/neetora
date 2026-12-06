@@ -21,7 +21,12 @@
     "chapter": "Kinetic Theory",
     "class": "11",
     "question": "The ratio of specific heats γ = C_p / C_v for a monatomic ideal gas is:",
-    "options": ["7 / 5", "5 / 3", "4 / 3", "9 / 7"],
+    "options": [
+      "7 / 5",
+      "5 / 3",
+      "4 / 3",
+      "9 / 7"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "For a monatomic gas (f = 3), C_v = (3/2)R and C_p = (5/2)R, so γ = C_p / C_v = 5 / 3.",
     "ncertRef": "Class 11 Physics · Ch 12 (Specific Heat Capacity)"
@@ -32,7 +37,12 @@
     "chapter": "Kinetic Theory",
     "class": "11",
     "question": "At what temperature will the root-mean-square (rms) speed of oxygen molecules be double its value at 300 K?",
-    "options": ["600 K", "900 K", "1200 K", "1500 K"],
+    "options": [
+      "600 K",
+      "900 K",
+      "1200 K",
+      "1500 K"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Since v_rms = √(3RT/M), v_rms ∝ √T. To double v_rms, temperature T must become 2² = 4 times: 4 × 300 K = 1200 K.",
     "ncertRef": "Class 11 Physics · Ch 12 (Kinetic Theory of an Ideal Gas)"
@@ -43,7 +53,12 @@
     "chapter": "Kinetic Theory",
     "class": "11",
     "question": "How many degrees of freedom does a rigid diatomic gas molecule (such as N₂ or O₂ at room temperature) have?",
-    "options": ["3", "5", "6", "7"],
+    "options": [
+      "3",
+      "5",
+      "6",
+      "7"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "A rigid diatomic molecule has 3 translational degrees of freedom and 2 rotational degrees of freedom, giving a total of 5 degrees of freedom.",
     "ncertRef": "Class 11 Physics · Ch 12 (Law of Equipartition of Energy)"
@@ -86,7 +101,12 @@
     "chapter": "Kinetic Theory",
     "class": "11",
     "question": "The ratio of rms speed of hydrogen (M = 2 g/mol) to that of oxygen (M = 32 g/mol) at the same temperature is:",
-    "options": ["1 : 4", "4 : 1", "1 : 16", "16 : 1"],
+    "options": [
+      "1 : 4",
+      "4 : 1",
+      "1 : 16",
+      "16 : 1"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "At constant temperature, v_rms ∝ 1 / √M. Thus v_H₂ / v_O₂ = √(32 / 2) = √16 = 4 : 1.",
     "ncertRef": "Class 11 Physics · Ch 12 (Kinetic Theory of an Ideal Gas)"
@@ -129,9 +149,56 @@
     "chapter": "Kinetic Theory",
     "class": "11",
     "question": "Molar specific heat at constant volume C_v for a rigid diatomic gas is:",
-    "options": ["(3/2) R", "(5/2) R", "(7/2) R", "3 R"],
+    "options": [
+      "(3/2) R",
+      "(5/2) R",
+      "(7/2) R",
+      "3 R"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "For a rigid diatomic gas (f = 5), internal energy U = (5/2)RT per mole, so C_v = dU/dT = (5/2) R.",
     "ncertRef": "Class 11 Physics · Ch 12 (Specific Heat Capacity)"
+  },
+  {
+    "id": "phy-kinetic--2025-14",
+    "year": 2025,
+    "chapter": "Kinetic Theory",
+    "class": "11",
+    "question": "An oxygen cylinder of volume 30 litre has 18.20 moles of oxygen. After some oxygen is withdrawn from the cylinder, its gauge pressure drops to 11 atmospheric pressure at temperature 27°C. The mass of the oxygen withdrawn from the cylinder is nearly equal to : [Given, R = 100/12 J mol⁻¹ K⁻¹, and molecular mass of O₂ = 32, 1 atm pressure = 1.01 × 10⁵ N/m]",
+    "options": [
+      "0.125 kg",
+      "0.144 kg",
+      "0.116 kg",
+      "0.156 kg"
+    ],
+    "correctIndex": 2,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2025-45": 14
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "phy-kinetic--2026-7",
+    "year": 2026,
+    "chapter": "Kinetic Theory",
+    "class": "11",
+    "question": "A flask contains argon and chlorine in the ratio of 2 : 1 by mass. The temperature of the mixture is 27°C. The ratio of root mean square speed of the molecules of the two gases (v_rms^Ar / v_rms^Cl) is : (Atomic mass of argon = 40.0 u and molecular mass of chlorine = 70.0 u)",
+    "options": [
+      "√7 / 2",
+      "7 / 4",
+      "7 / 2",
+      "2 / √7"
+    ],
+    "correctIndex": 0,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 7
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

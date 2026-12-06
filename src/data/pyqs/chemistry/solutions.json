@@ -53,7 +53,12 @@
     "chapter": "Solutions",
     "class": "12",
     "question": "What is the van 't Hoff factor (i) for a 100% dissociated dilute aqueous solution of K₄[Fe(CN)₆]?",
-    "options": ["2", "4", "5", "6"],
+    "options": [
+      "2",
+      "4",
+      "5",
+      "6"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "K₄[Fe(CN)₆] dissociates into 4 K⁺ ions and 1 [Fe(CN)₆]⁴⁻ ion, yielding a total of 5 ions per formula unit (i = 5).",
     "ncertRef": "Class 12 Chemistry · Ch 1 (Abnormal Molar Masses)"
@@ -128,7 +133,12 @@
     "chapter": "Solutions",
     "class": "12",
     "question": "What is the molality of a solution prepared by dissolving 18 g of glucose (molar mass = 180 g/mol) in 500 g of water?",
-    "options": ["0.1 m", "0.2 m", "0.4 m", "0.5 m"],
+    "options": [
+      "0.1 m",
+      "0.2 m",
+      "0.4 m",
+      "0.5 m"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Moles of glucose = 18 / 180 = 0.1 mol. Mass of solvent = 0.5 kg. Molality = 0.1 / 0.5 = 0.2 mol/kg (0.2 m).",
     "ncertRef": "Class 12 Chemistry · Ch 1 (Expressing Concentration of Solutions)"
@@ -148,5 +158,47 @@
     "correctIndex": 1,
     "ncertExplanation": "From ΔT_b = K_b m, K_b = ΔT_b / m has units K / (mol kg⁻¹) = K kg mol⁻¹.",
     "ncertRef": "Class 12 Chemistry · Ch 1 (Elevation of Boiling Point)"
+  },
+  {
+    "id": "che-solution-2026-71",
+    "year": 2026,
+    "chapter": "Solutions",
+    "class": "12",
+    "question": "Identify the correct statements :\nA. The molality of 2.5 g of ethanoic acid (Molar mass : 60 g mol⁻¹) in 75 g of benzene solution is 0.556 m.\nB. The molarity of a solution containing 5 g of NaOH (molar mass : 40 g mol⁻¹) in 450 mL of solution is 0.278 M at 298 K.\nC. Aquatic species are more comfortable in cold water.\nD. The solubility of gas increases with decrease in pressure.\nE. For a binary mixture of A and B, the number of moles of A and B are n_A and n_B respectively. The mole fraction of B will be x_B = n_A / (n_A + n_B).\nChoose the correct answer from the options given below :",
+    "options": [
+      "A, B and C only",
+      "A and B only",
+      "A and C only",
+      "A, D and E only"
+    ],
+    "correctIndex": 0,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 71
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "che-solution-2026-89",
+    "year": 2026,
+    "chapter": "Solutions",
+    "class": "12",
+    "question": "Mixture of chloroform and acetone forms a solution with negative deviation from Raoult's law due to :",
+    "options": [
+      "increase in escaping tendency of molecules of each component.",
+      "formation of hydrogen bonding between acetone and chloroform.",
+      "stronger intermolecular forces between chloroform molecules than those between chloroform and acetone molecules.",
+      "repulsive forces."
+    ],
+    "correctIndex": 1,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 89
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

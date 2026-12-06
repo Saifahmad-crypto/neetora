@@ -21,7 +21,12 @@
     "chapter": "Aldehydes & Ketones",
     "class": "12",
     "question": "Which of the following compounds undergoes Cannizzaro reaction (disproportionation in concentrated alkali)?",
-    "options": ["Acetaldehyde", "Acetone", "Benzaldehyde", "Propanal"],
+    "options": [
+      "Acetaldehyde",
+      "Acetone",
+      "Benzaldehyde",
+      "Propanal"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Aldehydes that do not have an α-hydrogen atom (such as benzaldehyde and formaldehyde) undergo self-oxidation and reduction (Cannizzaro reaction) on heating with concentrated alkali.",
     "ncertRef": "Class 12 Chemistry · Ch 8 (Cannizzaro Reaction)"
@@ -48,7 +53,12 @@
     "chapter": "Aldehydes & Ketones",
     "class": "12",
     "question": "Which of the following carbonyl compounds gives a positive iodoform test (yellow precipitate of CHI₃ with I₂/NaOH)?",
-    "options": ["Methanal", "Propanal", "Propanone", "Benzophenone"],
+    "options": [
+      "Methanal",
+      "Propanal",
+      "Propanone",
+      "Benzophenone"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Compounds containing a CH₃–C(=O)– group (such as propanone, CH₃COCH₃) give a positive haloform/iodoform test.",
     "ncertRef": "Class 12 Chemistry · Ch 8 (Haloform Reaction)"
@@ -91,7 +101,12 @@
     "chapter": "Aldehydes & Ketones",
     "class": "12",
     "question": "Which of the following carbonyl compounds is most reactive towards nucleophilic addition reactions?",
-    "options": ["HCHO", "CH₃CHO", "CH₃COCH₃", "C₆H₅COCH₃"],
+    "options": [
+      "HCHO",
+      "CH₃CHO",
+      "CH₃COCH₃",
+      "C₆H₅COCH₃"
+    ],
     "correctIndex": 0,
     "ncertExplanation": "Methanal (HCHO) has no bulky alkyl groups (least steric hindrance) and no +I electron-donating groups, making its carbonyl carbon most electrophilic and most reactive.",
     "ncertRef": "Class 12 Chemistry · Ch 8 (Nucleophilic Addition Reactions)"
@@ -134,9 +149,35 @@
     "chapter": "Aldehydes & Ketones",
     "class": "12",
     "question": "Which of the following carboxylic acids is the strongest acid?",
-    "options": ["CH₃COOH", "ClCH₂COOH", "Cl₂CHCOOH", "Cl₃CCOOH"],
+    "options": [
+      "CH₃COOH",
+      "ClCH₂COOH",
+      "Cl₂CHCOOH",
+      "Cl₃CCOOH"
+    ],
     "correctIndex": 3,
     "ncertExplanation": "Trichloroacetic acid (Cl₃CCOOH) has three strongly electron-withdrawing (−I) chlorine atoms that stabilise the carboxylate conjugate base most effectively.",
     "ncertRef": "Class 12 Chemistry · Ch 8 (Acidity of Carboxylic Acids)"
+  },
+  {
+    "id": "che-aldehyde-2026-58",
+    "year": 2026,
+    "chapter": "Aldehydes & Ketones",
+    "class": "12",
+    "question": "Compound P (C₈H₈O) gives a red orange precipitate with 2,4-DNP reagent and it does not reduce Fehling's reagent. On drastic oxidation with chromic acid, P gives an aromatic product Q that produces effervescence on treating with aq. NaHCO₃. Compounds P and Q, respectively, are :",
+    "options": [
+      "Option (1)",
+      "Option (2)",
+      "Option (3)",
+      "Option (4)"
+    ],
+    "correctIndex": 3,
+    "needsImage": true,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 58
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

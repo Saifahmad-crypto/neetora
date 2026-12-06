@@ -5,7 +5,12 @@
     "chapter": "Principles of Inheritance & Variation",
     "class": "12",
     "question": "A cross between an F1 hybrid and its homozygous recessive parent is called:",
-    "options": ["Monohybrid cross", "Dihybrid cross", "Test cross", "Reciprocal cross"],
+    "options": [
+      "Monohybrid cross",
+      "Dihybrid cross",
+      "Test cross",
+      "Reciprocal cross"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "In a test cross, an organism showing a dominant phenotype is crossed with the recessive parent instead of self-crossing to determine its genotype.",
     "ncertRef": "Class 12 Biology · Ch 5 (Test Cross)"
@@ -16,7 +21,12 @@
     "chapter": "Principles of Inheritance & Variation",
     "class": "12",
     "question": "In snapdragon (Antirrhinum sp.), a cross between true-breeding red (RR) and white (rr) flowers produces pink (Rr) F1 plants. The F2 phenotypic ratio is:",
-    "options": ["3 : 1", "1 : 2 : 1", "9 : 3 : 3 : 1", "2 : 1"],
+    "options": [
+      "3 : 1",
+      "1 : 2 : 1",
+      "9 : 3 : 3 : 1",
+      "2 : 1"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Incomplete dominance in Snapdragon gives an F2 phenotypic ratio of 1 Red (RR) : 2 Pink (Rr) : 1 White (rr), matching the genotypic ratio 1:2:1.",
     "ncertRef": "Class 12 Biology · Ch 5 (Incomplete Dominance)"
@@ -27,7 +37,12 @@
     "chapter": "Principles of Inheritance & Variation",
     "class": "12",
     "question": "Which genetic disorder is caused by the presence of an additional copy of chromosome number 21 (trisomy of 21)?",
-    "options": ["Turner’s syndrome", "Klinefelter’s syndrome", "Down’s syndrome", "Phenylketonuria"],
+    "options": [
+      "Turner’s syndrome",
+      "Klinefelter’s syndrome",
+      "Down’s syndrome",
+      "Phenylketonuria"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "The cause of Down’s syndrome is the presence of an additional copy of chromosome number 21 (trisomy of 21), first described by Langdon Down (1866).",
     "ncertRef": "Class 12 Biology · Ch 5 (Chromosomal Disorders)"
@@ -63,5 +78,152 @@
     "correctIndex": 1,
     "ncertExplanation": "Because there are three alleles (IA, IB, i), there are 6 different combinations (genotypes) producing 4 different phenotypes (A, B, AB, O).",
     "ncertRef": "Class 12 Biology · Ch 5 (Co-dominance & Multiple Alleles)"
+  },
+  {
+    "id": "bio-principl-2026-108",
+    "year": 2026,
+    "chapter": "Principles of Inheritance & Variation",
+    "class": "12",
+    "question": "Match List I with List II :\nList I:\nA. Incomplete dominance\nB. Co-dominance\nC. Pleiotropy\nD. Polygenic inheritance\nList II:\nI. Human skin colour\nII. Inheritance of flower colour in Antirrhinum sp.\nIII. Phenylketonuria disease in humans\nIV. ABO blood groups\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-II, B-IV, C-III, D-I",
+      "A-I, B-III, C-II, D-IV",
+      "A-I, B-IV, C-III, D-II",
+      "A-II, B-I, C-III, D-IV"
+    ],
+    "correctIndex": 0,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 108
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-principl-2026-124",
+    "year": 2026,
+    "chapter": "Principles of Inheritance & Variation",
+    "class": "12",
+    "question": "Which of the following statements are true with reference to the sex-determination in honeybees ?\nA. An offspring formed from the union of a sperm and an egg, develops as a female (queen or worker).\nB. An unfertilized egg develops as a male by parthenogenesis.\nC. A male has half the number of chromosomes than that of a female.\nD. Males produce sperms by meiosis.\nE. Honeybees have a haplodiploid sex-determination system.\nChoose the correct answer from the options given below :",
+    "options": [
+      "A, B, C and E only",
+      "B, C, D and E only",
+      "A, B, C and D only",
+      "A, B, D and E only"
+    ],
+    "correctIndex": 0,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 124
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-principl-2026-135",
+    "year": 2026,
+    "chapter": "Principles of Inheritance & Variation",
+    "class": "12",
+    "question": "Which one of the following disorders is caused by the substitution of Glutamic acid (Glu) by Valine (Val) at the sixth position of the beta globin chain of the haemoglobin molecule ?",
+    "options": [
+      "Thalassemia",
+      "Sickle-cell anaemia",
+      "Phenylketonuria",
+      "Haemophilia"
+    ],
+    "correctIndex": 1,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 135
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-principl-2026-143",
+    "year": 2026,
+    "chapter": "Principles of Inheritance & Variation",
+    "class": "12",
+    "question": "What is the probability of having children with 'O' blood group where both mother and father are heterozygous for 'A' and 'B' blood group, respectively ?",
+    "options": [
+      "25%",
+      "0%",
+      "75%",
+      "50%"
+    ],
+    "correctIndex": 0,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 143
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-principl-2026-160",
+    "year": 2026,
+    "chapter": "Principles of Inheritance & Variation",
+    "class": "12",
+    "question": "The sixth mutant codon of beta globin gene causing polymerization of Haemoglobin and change in RBC shape is __________.",
+    "options": [
+      "GUG",
+      "AUG",
+      "GAG",
+      "CAG"
+    ],
+    "correctIndex": 0,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 160
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-principl-2026-168",
+    "year": 2026,
+    "chapter": "Principles of Inheritance & Variation",
+    "class": "12",
+    "question": "In a population of a grasshopper species, the chromosome number of some members is 23 and some other members possess 24 chromosomes. The 23 and 24 chromosome-bearing members in this species are __________.",
+    "options": [
+      "females and males, respectively",
+      "all males",
+      "males and females, respectively",
+      "all females"
+    ],
+    "correctIndex": 2,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 168
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-principl-2026-169",
+    "year": 2026,
+    "chapter": "Principles of Inheritance & Variation",
+    "class": "12",
+    "question": "In which animal do haploid cells divide mitotically to produce gametes ?",
+    "options": [
+      "Male honeybees",
+      "Male earthworms",
+      "Male frogs",
+      "Male grasshoppers"
+    ],
+    "correctIndex": 0,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 169
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

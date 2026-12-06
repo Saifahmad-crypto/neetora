@@ -21,7 +21,12 @@
     "chapter": "Evolution",
     "class": "12",
     "question": "According to Hardy-Weinberg principle, if the frequency of a dominant allele (p) is 0.6 and recessive allele (q) is 0.4, what is the frequency of heterozygous individuals (Aa) in the population?",
-    "options": ["0.16", "0.36", "0.48", "0.24"],
+    "options": [
+      "0.16",
+      "0.36",
+      "0.48",
+      "0.24"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "According to p^2 + 2pq + q^2 = 1, the frequency of heterozygous individuals (Aa) is 2pq = 2 × 0.6 × 0.4 = 0.48.",
     "ncertRef": "Class 12 Biology · Ch 6 (Hardy-Weinberg Principle)"
@@ -153,5 +158,68 @@
     "correctIndex": 1,
     "ncertExplanation": "Natural selection can lead to stabilisation (more individuals acquire mean character value), directional change (more individuals acquire value other than the mean character value), or disruption.",
     "ncertRef": "Class 12 Biology · Ch 6 (A Brief Account of Evolution)"
+  },
+  {
+    "id": "bio-evolutio-2026-145",
+    "year": 2026,
+    "chapter": "Evolution",
+    "class": "12",
+    "question": "Which of the following is not an example of convergent evolution ?",
+    "options": [
+      "Flippers of penguins and dolphins",
+      "Eyes of octopuses and mammals",
+      "Fore limbs of whales and bats",
+      "Wings of butterflies and birds"
+    ],
+    "correctIndex": 2,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 145
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-evolutio-2026-148",
+    "year": 2026,
+    "chapter": "Evolution",
+    "class": "12",
+    "question": "Match List I with List II with respect to chronology of evolution of life forms :\nList I:\nA. About 65 mya\nB. About 500 mya\nC. About 350 mya\nD. About 320 mya\nList II:\nI. Jawless fish probably evolved\nII. The dinosaurs suddenly disappeared from the earth\nIII. Seaweeds and few plants probably existed\nIV. Invertebrates were formed and became active\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-III, B-IV, C-I, D-II",
+      "A-I, B-II, C-III, D-IV",
+      "A-II, B-IV, C-III, D-I",
+      "A-II, B-IV, C-I, D-III"
+    ],
+    "correctIndex": 3,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 148
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-evolutio-2026-178",
+    "year": 2026,
+    "chapter": "Evolution",
+    "class": "12",
+    "question": "Evolution of human appears parallel to the progressive development of brain and language skills. As such, the evolution of individual species in the sequence of their appearance is :",
+    "options": [
+      "Ramapithecus → Homo habilis → Homo erectus → Neanderthal → Homo sapiens",
+      "Homo sapiens → Ramapithecus → Homo habilis → Neanderthal → Homo erectus",
+      "Homo habilis → Homo erectus → Ramapithecus → Neanderthal → Homo sapiens",
+      "Neanderthal → Ramapithecus → Homo habilis → Homo erectus → Homo sapiens"
+    ],
+    "correctIndex": 0,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 178
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

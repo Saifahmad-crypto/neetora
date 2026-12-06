@@ -21,7 +21,12 @@
     "chapter": "Laws of Motion",
     "class": "11",
     "question": "A block of mass m rests on a rough horizontal surface with coefficient of static friction μ. The minimum horizontal force required to just move it is:",
-    "options": ["μmg / 2", "mg / μ", "μmg", "2μmg"],
+    "options": [
+      "μmg / 2",
+      "mg / μ",
+      "μmg",
+      "2μmg"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Limiting static friction f_max = μN = μmg on a horizontal surface.",
     "ncertRef": "Class 11 Physics · Ch 4 (Friction)"
@@ -32,7 +37,12 @@
     "chapter": "Laws of Motion",
     "class": "11",
     "question": "A ball of mass 0.15 kg is dropped from a height 10 m, strikes the ground and rebounds to the same height. The magnitude of impulse imparted to the ball is (g = 10 m/s²):",
-    "options": ["0 kg·m/s", "4.2 kg·m/s", "2.1 kg·m/s", "1.4 kg·m/s"],
+    "options": [
+      "0 kg·m/s",
+      "4.2 kg·m/s",
+      "2.1 kg·m/s",
+      "1.4 kg·m/s"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Speed before impact v = √(2gh) = √(200) = 10√2 ≈ 14.14 m/s. Since it rebounds to the same height, Δp = 2mv = 2 × 0.15 × 14.14 ≈ 4.2 kg·m/s.",
     "ncertRef": "Class 11 Physics · Ch 4 (Impulse)"
@@ -43,7 +53,12 @@
     "chapter": "Laws of Motion",
     "class": "11",
     "question": "Two bodies of mass 4 kg and 6 kg are tied to the ends of a massless string. The string passes over a pulley which is frictionless. The acceleration of the system in terms of acceleration due to gravity (g) is:",
-    "options": ["g", "g / 2", "g / 5", "g / 10"],
+    "options": [
+      "g",
+      "g / 2",
+      "g / 5",
+      "g / 10"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Acceleration of Atwood's machine a = (m₂ − m₁)g / (m₁ + m₂) = (6 − 4)g / (6 + 4) = 2g / 10 = g / 5.",
     "ncertRef": "Class 11 Physics · Ch 4 (Equilibrium & Connected Bodies)"
@@ -54,7 +69,12 @@
     "chapter": "Laws of Motion",
     "class": "11",
     "question": "A car negotiates a banked curve of radius 90 m on a frictionless road. If the banking angle is 45°, the optimum speed of the car is (g = 10 m/s²):",
-    "options": ["20 m/s", "30 m/s", "15 m/s", "10 m/s"],
+    "options": [
+      "20 m/s",
+      "30 m/s",
+      "15 m/s",
+      "10 m/s"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Optimum speed on a banked frictionless road is v = √(rg tan θ) = √(90 × 10 × tan 45°) = √900 = 30 m/s.",
     "ncertRef": "Class 11 Physics · Ch 4 (Circular Motion – Banking of Roads)"
@@ -81,7 +101,12 @@
     "chapter": "Laws of Motion",
     "class": "11",
     "question": "A block of mass 10 kg is in contact against the inner wall of a hollow cylindrical drum of radius 1 m. The coefficient of friction between the block and the inner wall is 0.1. The minimum angular velocity needed for the cylinder to keep the block stationary when the cylinder is vertical and rotating about its axis is (g = 10 m/s²):",
-    "options": ["10 rad/s", "10 / 2π rad/s", "√10 rad/s", "10π rad/s"],
+    "options": [
+      "10 rad/s",
+      "10 / 2π rad/s",
+      "√10 rad/s",
+      "10π rad/s"
+    ],
     "correctIndex": 0,
     "ncertExplanation": "Normal reaction N = mω²r. For no slipping, μN ≥ mg ⇒ μmω²r ≥ mg ⇒ ω_min = √(g / μr) = √(10 / (0.1 × 1)) = 10 rad/s.",
     "ncertRef": "Class 11 Physics · Ch 4 (Circular Motion & Friction)"
@@ -92,7 +117,12 @@
     "chapter": "Laws of Motion",
     "class": "11",
     "question": "A block of mass 2 kg is placed on an inclined plane of angle 30°. If the coefficient of static friction is 0.8, what is the frictional force acting on the block (g = 10 m/s²)?",
-    "options": ["8√3 N", "10 N", "16 N", "20 N"],
+    "options": [
+      "8√3 N",
+      "10 N",
+      "16 N",
+      "20 N"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Downward component mg sin 30° = 2 × 10 × 0.5 = 10 N. Limiting friction f_max = μmg cos 30° = 0.8 × 20 × (√3/2) ≈ 13.86 N > 10 N. Since the block stays at rest, static friction equals 10 N.",
     "ncertRef": "Class 11 Physics · Ch 4 (Friction)"
@@ -103,7 +133,12 @@
     "chapter": "Laws of Motion",
     "class": "11",
     "question": "A bullet of mass 10 g moving with a velocity of 100 m/s hits a wooden block and comes to rest after penetrating 5 cm into it. The average resistive force offered by the wooden block is:",
-    "options": ["100 N", "500 N", "1000 N", "2000 N"],
+    "options": [
+      "100 N",
+      "500 N",
+      "1000 N",
+      "2000 N"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Using work-energy theorem: F·s = ½mv² ⇒ F = (0.5 × 0.01 × 100²) / 0.05 = 50 / 0.05 = 1000 N.",
     "ncertRef": "Class 11 Physics · Ch 4 (Newton's Second Law)"
@@ -123,5 +158,89 @@
     "correctIndex": 1,
     "ncertExplanation": "Thrust T = m(g + a) = 20,000 × (9.8 + 5.0) = 20,000 × 14.8 = 2.96 × 10⁵ N.",
     "ncertRef": "Class 11 Physics · Ch 4 (NCERT Exercise)"
+  },
+  {
+    "id": "phy-laws-of--2025-4",
+    "year": 2025,
+    "chapter": "Laws of Motion",
+    "class": "11",
+    "question": "There are two inclined surfaces of equal length (L) and same angle of inclination 45° with the horizontal. One of them is rough and the other is perfectly smooth. A given body takes 2 times as much time to slide down on rough surface than on the smooth surface. The coefficient of kinetic friction (μ_k) between the object and the rough surface is close to",
+    "options": [
+      "0.25",
+      "0.40",
+      "0.5",
+      "0.75"
+    ],
+    "correctIndex": 3,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2025-45": 4
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "phy-laws-of--2025-10",
+    "year": 2025,
+    "chapter": "Laws of Motion",
+    "class": "11",
+    "question": "A ball of mass 0.5 kg is dropped from a height of 40 m. The ball hits the ground and rises to a height of 10 m. The impulse imparted to the ball during its collision with the ground is (Take g = 9.8 m/s²)",
+    "options": [
+      "21 NS",
+      "7 NS",
+      "0",
+      "84 NS"
+    ],
+    "correctIndex": 0,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2025-45": 10
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "phy-laws-of--2026-11",
+    "year": 2026,
+    "chapter": "Laws of Motion",
+    "class": "11",
+    "question": "A box of mass 15 kg is kept on the floor of a stationary trolley. The coefficient of static friction between the box and the trolley is 0.12. Keeping the box in stationary state over the trolley, the maximum acceleration with which the trolley can be moved horizontally in m s⁻² is : (g = 10 m/s²)",
+    "options": [
+      "2.1",
+      "1.8",
+      "1.5",
+      "1.2"
+    ],
+    "correctIndex": 3,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 11
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "phy-laws-of--2026-22",
+    "year": 2026,
+    "chapter": "Laws of Motion",
+    "class": "11",
+    "question": "The magnitude and direction of the acceleration produced in a body of mass 5 kg when two mutually perpendicular forces 8 N and 6 N act on it, are respectively :",
+    "options": [
+      "20 m s⁻²; tan⁻¹ (4/3) with 8 N force",
+      "2 m s⁻²; tan⁻¹ (3/4) with 6 N force",
+      "2 m s⁻²; tan⁻¹ (4/3) with 8 N force",
+      "2 m s⁻²; tan⁻¹ (3/4) with 8 N force"
+    ],
+    "correctIndex": 3,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 22
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

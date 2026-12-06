@@ -5,7 +5,12 @@
     "chapter": "Photosynthesis in Higher Plants",
     "class": "11",
     "question": "In C4 plants, the primary CO2 acceptor in mesophyll cells is:",
-    "options": ["RuBP (5-carbon)", "PEP (3-carbon)", "OAA (4-carbon)", "3-PGA (3-carbon)"],
+    "options": [
+      "RuBP (5-carbon)",
+      "PEP (3-carbon)",
+      "OAA (4-carbon)",
+      "3-PGA (3-carbon)"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "In C4 plants, the primary CO2 acceptor is a 3-carbon molecule phosphoenol pyruvate (PEP) present in mesophyll cells, and the enzyme responsible for this fixation is PEPcase.",
     "ncertRef": "Class 11 Biology · Ch 13 (The C4 Pathway)"
@@ -16,7 +21,12 @@
     "chapter": "Photosynthesis in Higher Plants",
     "class": "11",
     "question": "The reaction centre in Photosystem I (PS I) has an absorption peak at:",
-    "options": ["680 nm", "700 nm", "650 nm", "450 nm"],
+    "options": [
+      "680 nm",
+      "700 nm",
+      "650 nm",
+      "450 nm"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "In PS I, the reaction centre chlorophyll a has an absorption peak at 700 nm, hence is called P700, while in PS II it has absorption maxima at 680 nm (P680).",
     "ncertRef": "Class 11 Biology · Ch 13 (Light Reaction)"
@@ -27,7 +37,12 @@
     "chapter": "Photosynthesis in Higher Plants",
     "class": "11",
     "question": "How many ATP and NADPH molecules are required to fix one molecule of CO2 in the Calvin cycle (C3 pathway)?",
-    "options": ["2 ATP and 2 NADPH", "3 ATP and 2 NADPH", "1 ATP and 2 NADPH", "18 ATP and 12 NADPH"],
+    "options": [
+      "2 ATP and 2 NADPH",
+      "3 ATP and 2 NADPH",
+      "1 ATP and 2 NADPH",
+      "18 ATP and 12 NADPH"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "For every CO2 molecule entering the Calvin cycle, 3 molecules of ATP and 2 of NADPH are required (so 18 ATP and 12 NADPH for one glucose).",
     "ncertRef": "Class 11 Biology · Ch 13 (The Calvin Cycle)"
@@ -38,7 +53,12 @@
     "chapter": "Photosynthesis in Higher Plants",
     "class": "11",
     "question": "Which mineral ions are essential for the splitting of water (photolysis) during photosynthesis?",
-    "options": ["Mg²⁺ and Fe²⁺", "Mn²⁺ and Cl⁻", "Zn²⁺ and Cu²⁺", "K⁺ and Ca²⁺"],
+    "options": [
+      "Mg²⁺ and Fe²⁺",
+      "Mn²⁺ and Cl⁻",
+      "Zn²⁺ and Cu²⁺",
+      "K⁺ and Ca²⁺"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Water splitting complex is associated with PS II and requires manganese (Mn²⁺) and chloride (Cl⁻) ions to release O2, protons, and electrons.",
     "ncertRef": "Class 11 Biology · Ch 13 (Splitting of Water)"
@@ -778,5 +798,68 @@
     "correctIndex": 1,
     "ncertExplanation": "Even though water is one of the reactants in the light reaction, the effect of water as a factor is more through its effect on the plant, rather than directly on photosynthesis. Water stress causes stomata to close (reducing CO2 availability) and makes leaves wilt (reducing surface area and metabolic activity).",
     "ncertRef": "Class 11 Biology · Ch 13 (Factors Affecting Photosynthesis - Water)"
+  },
+  {
+    "id": "bio-photosyn-2026-111",
+    "year": 2026,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "Find the incorrect statement(s) about photosynthesis from the following :\nA. The water splitting complex is associated with PS I.\nB. C₄ plants use the C₃ pathway of CO₂ fixation as the main biosynthetic pathway.\nC. In C₄ plants, photorespiration does not occur.\nD. C₃ plants exhibit 'Kranz' anatomy.\nE. ATP synthesis in chloroplast occurs through chemiosmosis.\nChoose the answer from the options given below :",
+    "options": [
+      "B and C only",
+      "B only",
+      "B and E only",
+      "A and D only"
+    ],
+    "correctIndex": 3,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 111
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-photosyn-2026-116",
+    "year": 2026,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "The enzyme required for carboxylation in the Calvin cycle is :",
+    "options": [
+      "Hexokinase",
+      "PEP carboxylase",
+      "RuBP carboxylase - oxygenase",
+      "Carboxypeptidase"
+    ],
+    "correctIndex": 2,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 116
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-photosyn-2026-117",
+    "year": 2026,
+    "chapter": "Photosynthesis in Higher Plants",
+    "class": "11",
+    "question": "How many ATP and NADPH molecules are required to make one molecule of glucose through the Calvin pathway ?",
+    "options": [
+      "18 ATP and 12 NADPH",
+      "12 ATP and 18 NADPH",
+      "24 ATP and 18 NADPH",
+      "6 ATP and 12 NADPH"
+    ],
+    "correctIndex": 0,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 117
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

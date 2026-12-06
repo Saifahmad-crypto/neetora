@@ -5,7 +5,12 @@
     "chapter": "Respiration in Plants",
     "class": "11",
     "question": "What is the net gain of ATP when each molecule of glucose is converted to two molecules of pyruvic acid during glycolysis?",
-    "options": ["Two ATP", "Four ATP", "Eight ATP", "Thirty-eight ATP"],
+    "options": [
+      "Two ATP",
+      "Four ATP",
+      "Eight ATP",
+      "Thirty-eight ATP"
+    ],
     "correctIndex": 0,
     "ncertExplanation": "During glycolysis, 2 ATP molecules are utilised in the preparatory phase and 4 ATP molecules are synthesised by substrate-level phosphorylation, giving a net gain of 2 ATP per glucose molecule.",
     "ncertRef": "Class 11 Biology · Ch 12 (Glycolysis)"
@@ -48,7 +53,12 @@
     "chapter": "Respiration in Plants",
     "class": "11",
     "question": "The number of substrate-level phosphorylations in one turn of citric acid cycle is:",
-    "options": ["Zero", "One", "Two", "Three"],
+    "options": [
+      "Zero",
+      "One",
+      "Two",
+      "Three"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "In one turn of the citric acid cycle, there is only one substrate-level phosphorylation step, during the conversion of succinyl-CoA to succinic acid where a molecule of GTP is synthesised.",
     "ncertRef": "Class 11 Biology · Ch 12 (Tricarboxylic Acid Cycle)"
@@ -75,7 +85,12 @@
     "chapter": "Respiration in Plants",
     "class": "11",
     "question": "Respiratory Quotient (RQ) value of tripalmitin (a fatty acid) is:",
-    "options": ["1.0", "0.9", "0.7", "Greater than 1"],
+    "options": [
+      "1.0",
+      "0.9",
+      "0.7",
+      "Greater than 1"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "When fats are used in respiration, the RQ is less than 1. Calculations for a fatty acid, tripalmitin, show RQ = 102 CO2 / 145 O2 = 0.7.",
     "ncertRef": "Class 11 Biology · Ch 12 (Respiratory Quotient)"
@@ -102,7 +117,12 @@
     "chapter": "Respiration in Plants",
     "class": "11",
     "question": "Which of the following acts as the final hydrogen acceptor in aerobic respiration?",
-    "options": ["NAD+", "FAD+", "Cytochrome c", "Oxygen"],
+    "options": [
+      "NAD+",
+      "FAD+",
+      "Cytochrome c",
+      "Oxygen"
+    ],
     "correctIndex": 3,
     "ncertExplanation": "Although the aerobic process of respiration takes place only in the presence of oxygen, the role of oxygen is limited to the terminal stage where it acts as the final hydrogen acceptor.",
     "ncertRef": "Class 11 Biology · Ch 12 (Electron Transport System)"
@@ -129,7 +149,12 @@
     "chapter": "Respiration in Plants",
     "class": "11",
     "question": "During glycolysis, phosphorylation of glucose to glucose-6-phosphate is catalysed by:",
-    "options": ["Invertase", "Hexokinase", "Enolase", "Pyruvate kinase"],
+    "options": [
+      "Invertase",
+      "Hexokinase",
+      "Enolase",
+      "Pyruvate kinase"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Glucose and fructose are phosphorylated to give rise to glucose-6-phosphate by the activity of the enzyme hexokinase.",
     "ncertRef": "Class 11 Biology · Ch 12 (Glycolysis)"
@@ -300,7 +325,12 @@
     "chapter": "Respiration in Plants",
     "class": "11",
     "question": "How many molecules of NADH + H⁺ are produced per molecule of glucose during glycolysis?",
-    "options": ["One", "Two", "Four", "Six"],
+    "options": [
+      "One",
+      "Two",
+      "Four",
+      "Six"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Since one glucose (6C) forms two molecules of PGAL (3C each), two oxidation steps occur, yielding 2 molecules of NADH + H⁺ per glucose molecule.",
     "ncertRef": "Class 11 Biology · Ch 12 (Glycolysis)"
@@ -375,7 +405,12 @@
     "chapter": "Respiration in Plants",
     "class": "11",
     "question": "Yeasts poison themselves to death when the concentration of alcohol in the fermentation medium reaches about:",
-    "options": ["3%", "7%", "13%", "25%"],
+    "options": [
+      "3%",
+      "7%",
+      "13%",
+      "25%"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Alcoholic fermentation is hazardous because both acid and alcohol are toxic; yeasts poison themselves to death when the concentration of alcohol reaches about 13 per cent.",
     "ncertRef": "Class 11 Biology · Ch 12 (Fermentation)"
@@ -674,7 +709,12 @@
     "chapter": "Respiration in Plants",
     "class": "11",
     "question": "According to the NCERT respiratory balance sheet, what is the theoretical net gain of ATP molecules for each molecule of glucose completely oxidised in aerobic respiration?",
-    "options": ["2 ATP", "24 ATP", "32 ATP", "38 ATP"],
+    "options": [
+      "2 ATP",
+      "24 ATP",
+      "32 ATP",
+      "38 ATP"
+    ],
     "correctIndex": 3,
     "ncertExplanation": "Under the assumptions of the NCERT respiratory balance sheet (including 2 ATP net from glycolysis, 2 GTP/ATP from TCA, and 34 ATP from 10 NADH + 2 FADH2 via ETS), there can be a net gain of 38 ATP molecules during aerobic respiration of one molecule of glucose.",
     "ncertRef": "Class 11 Biology · Ch 12 (The Respiratory Balance Sheet)"
@@ -758,5 +798,47 @@
     "correctIndex": 1,
     "ncertExplanation": "When carbohydrates are used as substrate and are completely oxidised, the RQ is 1.0 (equal amounts of CO2 and O2 are evolved and consumed). When proteins are respiratory substrates, the RQ is about 0.9.",
     "ncertRef": "Class 11 Biology · Ch 12 (Respiratory Quotient)"
+  },
+  {
+    "id": "bio-respirat-2026-107",
+    "year": 2026,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "2 (C₅₁H₉₈O₆) + 145 O₂ → 102 CO₂ + 98 H₂O + energy\nThe Respiratory Quotient (RQ) of a biomolecule used for respiration, as per the above equation, would be :",
+    "options": [
+      "Between 0.5 and 0.95",
+      "Less than 0.5",
+      "1.0",
+      "Between 1.25 and 2"
+    ],
+    "correctIndex": 0,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 107
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-respirat-2026-128",
+    "year": 2026,
+    "chapter": "Respiration in Plants",
+    "class": "11",
+    "question": "Match List I with List II :\nList I (Process):\nA. Glycolysis\nB. ETS\nC. Accumulation of protons\nD. Krebs' cycle\nList II (Location):\nI. Inner mitochondrial membrane\nII. Mitochondrial matrix\nIII. Cytoplasm\nIV. Intermembrane space\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-IV, B-II, C-I, D-III",
+      "A-II, B-III, C-IV, D-I",
+      "A-III, B-I, C-IV, D-II",
+      "A-I, B-IV, C-III, D-II"
+    ],
+    "correctIndex": 2,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 128
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

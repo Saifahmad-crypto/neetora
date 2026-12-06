@@ -21,7 +21,12 @@
     "chapter": "Body Fluids and Circulation",
     "class": "11",
     "question": "Which of the following formed elements of blood is the most abundant and constitutes 60–65% of total WBCs?",
-    "options": ["Lymphocytes", "Monocytes", "Neutrophils", "Eosinophils"],
+    "options": [
+      "Lymphocytes",
+      "Monocytes",
+      "Neutrophils",
+      "Eosinophils"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Neutrophils are the most abundant cells (60–65 per cent) of the total WBCs and are phagocytic cells.",
     "ncertRef": "Class 11 Biology · Ch 15 (Formed Elements)"
@@ -64,7 +69,12 @@
     "chapter": "Body Fluids and Circulation",
     "class": "11",
     "question": "Which enzyme converts inactive fibrinogen into active fibrin during blood coagulation?",
-    "options": ["Thrombokinase", "Prothrombin", "Thrombin", "Plasmin"],
+    "options": [
+      "Thrombokinase",
+      "Prothrombin",
+      "Thrombin",
+      "Plasmin"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Fibrins are formed by the conversion of inactive fibrinogens in the plasma by the enzyme thrombin.",
     "ncertRef": "Class 11 Biology · Ch 15 (Coagulation of Blood)"
@@ -107,7 +117,12 @@
     "chapter": "Body Fluids and Circulation",
     "class": "11",
     "question": "Which of the following WBCs are involved in inflammatory reactions and secrete histamine, serotonin, and heparin?",
-    "options": ["Neutrophils", "Basophils", "Eosinophils", "Monocytes"],
+    "options": [
+      "Neutrophils",
+      "Basophils",
+      "Eosinophils",
+      "Monocytes"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Basophils are the least abundant (0.5–1 per cent) among WBCs and secrete histamine, serotonin, heparin, etc., and are involved in inflammatory reactions.",
     "ncertRef": "Class 11 Biology · Ch 15 (Formed Elements)"
@@ -230,7 +245,12 @@
     "chapter": "Body Fluids and Circulation",
     "class": "11",
     "question": "Which type of white blood cells constitute 2–3% of total WBCs, resist infections, and are also associated with allergic reactions?",
-    "options": ["Basophils", "Eosinophils", "Monocytes", "Neutrophils"],
+    "options": [
+      "Basophils",
+      "Eosinophils",
+      "Monocytes",
+      "Neutrophils"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Eosinophils (2–3 per cent) resist infections and are also associated with allergic reactions.",
     "ncertRef": "Class 11 Biology · Ch 15 (Formed Elements)"
@@ -321,7 +341,12 @@
     "chapter": "Body Fluids and Circulation",
     "class": "11",
     "question": "Approximately what percentage of humans possess the Rh antigen (similar to the one present in Rhesus monkeys) on the surface of their RBCs?",
-    "options": ["20%", "50%", "80%", "95%"],
+    "options": [
+      "20%",
+      "50%",
+      "80%",
+      "95%"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "An antigen similar to one present in Rhesus monkeys (hence Rh) is observed on the surface of RBCs of majority (nearly 80 per cent) of humans. Such individuals are called Rh positive (Rh+ve).",
     "ncertRef": "Class 11 Biology · Ch 15 (Blood Groups – Rh Grouping)"
@@ -476,7 +501,12 @@
     "chapter": "Body Fluids and Circulation",
     "class": "11",
     "question": "Atrial systole increases the flow of blood into the ventricles by approximately:",
-    "options": ["10 per cent", "30 per cent", "50 per cent", "70 per cent"],
+    "options": [
+      "10 per cent",
+      "30 per cent",
+      "50 per cent",
+      "70 per cent"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "The SAN generates an action potential which stimulates both the atria to undergo a simultaneous contraction – the atrial systole. This increases the flow of blood into the ventricles by about 30 per cent.",
     "ncertRef": "Class 11 Biology · Ch 15 (Cardiac Cycle)"
@@ -768,5 +798,47 @@
     "correctIndex": 2,
     "ncertExplanation": "Cardiac output = Stroke volume × Heart rate (number of beats per minute) = 80 mL × 75 min⁻¹ = 6000 mL (6 litres) per minute.",
     "ncertRef": "Class 11 Biology · Ch 15 (Cardiac Cycle)"
+  },
+  {
+    "id": "bio-body-flu-2026-150",
+    "year": 2026,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "The WBC count of a person's blood sample is 8000/cu.mm. How many eosinophils and lymphocytes would be in the same blood sample approximately ?",
+    "options": [
+      "300 - 500/cu.mm and 1200 - 1500/cu.mm, respectively",
+      "160 - 240/cu.mm and 1600 - 2000/cu.mm, respectively",
+      "300 - 500/cu.mm and 500 - 700/cu.mm, respectively",
+      "100 - 120/cu.mm and 160 - 200/cu.mm, respectively"
+    ],
+    "correctIndex": 1,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 150
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-body-flu-2026-157",
+    "year": 2026,
+    "chapter": "Body Fluids and Circulation",
+    "class": "11",
+    "question": "Select the incorrect statements with reference to Rh grouping.\nA. Erythroblastosis foetalis is a condition observed having foetus with Rh⁻ᵛᵉ blood and mother with Rh⁺ᵛᵉ blood.\nB. Rh antigen is observed on RBCs in the majority of human beings.\nC. Before blood transfusion, Rh group should also be matched.\nD. Rh incompatibility is observed when a pregnant mother is Rh⁻ᵛᵉ and the foetus is Rh⁺ᵛᵉ.\nE. Erythroblastosis foetalis can be avoided by administering anti-Rh antibodies to the mother immediately after the delivery of the second child.\nChoose the answer from the options given below :",
+    "options": [
+      "C and D only",
+      "A and B only",
+      "A and E only",
+      "B and C only"
+    ],
+    "correctIndex": 2,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 157
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

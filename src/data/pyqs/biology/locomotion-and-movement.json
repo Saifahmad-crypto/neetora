@@ -117,7 +117,12 @@
     "chapter": "Locomotion and Movement",
     "class": "11",
     "question": "Which ion binds to a subunit of troponin on actin filaments during muscle contraction, thereby removing the masking of active sites for myosin?",
-    "options": ["Na+", "K+", "Ca2+", "Mg2+"],
+    "options": [
+      "Na+",
+      "K+",
+      "Ca2+",
+      "Mg2+"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Increase in Ca2+ level leads to the binding of calcium with a subunit of troponin on actin filaments and thereby removes the masking of active sites for myosin.",
     "ncertRef": "Class 11 Biology · Ch 17 (Mechanism of Muscle Contraction)"
@@ -128,7 +133,12 @@
     "chapter": "Locomotion and Movement",
     "class": "11",
     "question": "Inflammation of joints due to accumulation of uric acid crystals is called:",
-    "options": ["Osteoporosis", "Gout", "Arthritis", "Tetany"],
+    "options": [
+      "Osteoporosis",
+      "Gout",
+      "Arthritis",
+      "Tetany"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Gout is the inflammation of joints due to accumulation of uric acid crystals.",
     "ncertRef": "Class 11 Biology · Ch 17 (Disorders of Muscular and Skeletal System)"
@@ -788,5 +798,68 @@
     "correctIndex": 2,
     "ncertExplanation": "Osteoporosis is an age-related disorder characterised by decreased bone mass and increased chances of fractures. Decreased levels of estrogen is a common cause.",
     "ncertRef": "Class 11 Biology · Ch 17 (Disorders of Muscular and Skeletal System)"
+  },
+  {
+    "id": "bio-locomoti-2026-161",
+    "year": 2026,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "Choose the correct statements regarding muscle contraction.\nA. A motor neuron carries a signal sent by the Central Nervous System (CNS) to the sarcolemma of the muscle fibre.\nB. The neural signal generates an action potential which causes the release of Ca⁺⁺ into sarcoplasm.\nC. Increase in Ca⁺⁺ inactivates the actin for breaking cross bridges.\nD. Actin binds to the myosin head to form a cross bridge.\nE. Shortening of sarcomere takes place, by pulling actin filaments towards the centre of 'A' band.\nChoose the correct answer from the options given below :",
+    "options": [
+      "C and D only",
+      "A and B only",
+      "C and E only",
+      "A, B, D and E only"
+    ],
+    "correctIndex": 3,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 161
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-locomoti-2026-162",
+    "year": 2026,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "Which of the following statements are correct with reference to human endoskeleton ?\nA. Human skull is monocondylic.\nB. The joint between any two adjoining vertebrae is a cartilaginous joint.\nC. In human beings, the number of cervical vertebrae is seven.\nD. All ribs except the last 2 pairs are bicephalic.\nE. The occipital bone of skull is articulated with atlas vertebra.\nChoose the correct answer from the options given below :",
+    "options": [
+      "B and E only",
+      "B, C and E only",
+      "C, D and E only",
+      "A, B and D only"
+    ],
+    "correctIndex": 1,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 162
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-locomoti-2026-177",
+    "year": 2026,
+    "chapter": "Locomotion and Movement",
+    "class": "11",
+    "question": "Match List I with List II related to muscular/skeletal system :\nList I:\nA. Tetany\nB. Arthritis\nC. Myasthenia gravis\nD. Muscular dystrophy\nList II:\nI. Inflammation of joints\nII. Autoimmune disorder affecting neuromuscular junction\nIII. Wild contraction in muscle due to low Ca⁺⁺ in body fluid\nIV. Progressive degeneration of skeletal muscle\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-III, B-I, C-II, D-IV",
+      "A-I, B-II, C-III, D-IV",
+      "A-IV, B-III, C-II, D-I",
+      "A-III, B-II, C-I, D-IV"
+    ],
+    "correctIndex": 0,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 177
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

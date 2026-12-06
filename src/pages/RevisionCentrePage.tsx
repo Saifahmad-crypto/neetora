@@ -437,8 +437,13 @@ export function RevisionCentrePage() {
                 </div>
                 <p className="mt-2 text-sm font-medium">{q.question}</p>
                 <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-                  Answer: <strong>{q.options[q.correctIndex]}</strong> —{' '}
-                  {q.explanation}
+                  Answer:{' '}
+                  <strong>
+                    {q.correctIndex !== null
+                      ? q.options[q.correctIndex]
+                      : 'Dropped / Multiple correct'}
+                  </strong>{' '}
+                  — {q.explanation}
                 </p>
               </article>
             ))

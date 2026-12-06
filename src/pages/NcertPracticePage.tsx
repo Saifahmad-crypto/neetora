@@ -354,6 +354,7 @@ export function NcertPracticePage() {
     if (instantCheck) {
       const targetQ = baseQuestions.find((q) => q.id === questionId)
       if (targetQ) {
+        if (targetQ.correctIndex === null) return
         if (optionIndex === targetQ.correctIndex) {
           const nextCombo = comboCount + 1
           const gained = nextCombo >= 3 ? 15 : 10
@@ -437,6 +438,7 @@ export function NcertPracticePage() {
     const nowIso = new Date().toISOString()
 
     for (const q of baseQuestions) {
+      if (q.correctIndex === null) continue
       const pick = answers[q.id]
       if (pick === undefined) continue
       if (pick === q.correctIndex) {
@@ -608,7 +610,12 @@ export function NcertPracticePage() {
   const handleRetryWrongOnly = () => {
     const wrongIds = new Set(
       baseQuestions
-        .filter((q) => answers[q.id] !== undefined && answers[q.id] !== q.correctIndex)
+        .filter(
+          (q) =>
+            q.correctIndex !== null &&
+            answers[q.id] !== undefined &&
+            answers[q.id] !== q.correctIndex,
+        )
         .map((q) => q.id),
     )
     if (wrongIds.size === 0) return
@@ -623,10 +630,13 @@ export function NcertPracticePage() {
   }
 
   const correctCount = baseQuestions.filter(
-    (q) => answers[q.id] === q.correctIndex,
+    (q) => q.correctIndex !== null && answers[q.id] === q.correctIndex,
   ).length
   const wrongCount = baseQuestions.filter(
-    (q) => answers[q.id] !== undefined && answers[q.id] !== q.correctIndex,
+    (q) =>
+      q.correctIndex !== null &&
+      answers[q.id] !== undefined &&
+      answers[q.id] !== q.correctIndex,
   ).length
   const attemptedCount = correctCount + wrongCount
   const score = correctCount * 4 - wrongCount
@@ -772,6 +782,26 @@ export function NcertPracticePage() {
         <h2 className="mt-3 text-base font-medium leading-relaxed text-slate-900 dark:text-slate-100">
           {q.question}
         </h2>
+
+        {q.needsImage && q.imageUrl && (
+          <img
+            src={q.imageUrl}
+            alt={`Diagram for ${q.id}`}
+            loading="lazy"
+            decoding="async"
+            className="mt-3 max-h-64 rounded-xl border border-slate-200 bg-white object-contain p-2 dark:border-slate-700"
+          />
+        )}
+        {q.needsImage && !q.imageUrl && (
+          <p className="mt-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs text-amber-800 dark:text-amber-200">
+            Figure/diagram question (image crop pending from PDF).
+          </p>
+        )}
+        {q.correctIndex === null && (
+          <p className="mt-2 rounded-lg border border-slate-300 bg-slate-100 px-3 py-1.5 text-xs text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+            Dropped or multiple-correct in official key — excluded from graded tests.
+          </p>
+        )}
 
         <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           {q.options.map((opt, idx) => {

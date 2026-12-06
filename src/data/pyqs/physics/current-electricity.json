@@ -5,7 +5,12 @@
     "chapter": "Current Electricity",
     "class": "12",
     "question": "A wire of resistance R is stretched to double its length, keeping its volume constant. Its new resistance becomes:",
-    "options": ["R / 2", "2R", "4R", "8R"],
+    "options": [
+      "R / 2",
+      "2R",
+      "4R",
+      "8R"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "R = ρL/A. When L doubles and volume AL stays constant, A halves, so R' = ρ(2L)/(A/2) = 4R.",
     "ncertRef": "Class 12 Physics · Ch 3 (Resistivity)"
@@ -16,7 +21,12 @@
     "chapter": "Current Electricity",
     "class": "12",
     "question": "A cell of emf 2 V and internal resistance 0.5 Ω is connected to an external resistor of 3.5 Ω. The terminal potential difference across the cell is:",
-    "options": ["1.50 V", "1.75 V", "2.00 V", "0.25 V"],
+    "options": [
+      "1.50 V",
+      "1.75 V",
+      "2.00 V",
+      "0.25 V"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Current I = E / (R + r) = 2 / (3.5 + 0.5) = 0.5 A. Terminal voltage V = IR = 0.5 × 3.5 = 1.75 V.",
     "ncertRef": "Class 12 Physics · Ch 3 (Cells, EMF, Internal Resistance)"
@@ -75,7 +85,12 @@
     "chapter": "Current Electricity",
     "class": "12",
     "question": "An electric heater is rated 1000 W, 220 V. The resistance of its heating element is:",
-    "options": ["22 Ω", "48.4 Ω", "100 Ω", "220 Ω"],
+    "options": [
+      "22 Ω",
+      "48.4 Ω",
+      "100 Ω",
+      "220 Ω"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Using P = V² / R, resistance R = V² / P = 220² / 1000 = 48,400 / 1000 = 48.4 Ω.",
     "ncertRef": "Class 12 Physics · Ch 3 (Electrical Energy, Power)"
@@ -102,7 +117,12 @@
     "chapter": "Current Electricity",
     "class": "12",
     "question": "Two identical cells each of emf E and internal resistance r are connected in parallel across an external resistance R. The equivalent emf of the combination is:",
-    "options": ["E / 2", "E", "2E", "E / r"],
+    "options": [
+      "E / 2",
+      "E",
+      "2E",
+      "E / r"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "For two identical cells in parallel, E_eq = (E/r + E/r) / (1/r + 1/r) = E, with equivalent internal resistance r/2.",
     "ncertRef": "Class 12 Physics · Ch 3 (Cells in Series and in Parallel)"
@@ -113,7 +133,12 @@
     "chapter": "Current Electricity",
     "class": "12",
     "question": "A current of 3.2 A flows through a copper wire. How many electrons cross any cross-section of the wire per second? (e = 1.6 × 10⁻¹⁹ C)",
-    "options": ["2 × 10¹⁸", "2 × 10¹⁹", "2 × 10²⁰", "5 × 10¹⁸"],
+    "options": [
+      "2 × 10¹⁸",
+      "2 × 10¹⁹",
+      "2 × 10²⁰",
+      "5 × 10¹⁸"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Number of electrons per second n/t = I / e = 3.2 / (1.6 × 10⁻¹⁹) = 2 × 10¹⁹.",
     "ncertRef": "Class 12 Physics · Ch 3 (Electric Current)"
@@ -133,5 +158,110 @@
     "correctIndex": 0,
     "ncertExplanation": "Red = 2, Black = 0, Orange multiplier = 10³, Gold tolerance = ±5%. Resistance = 20 × 10³ Ω ± 5% = 20 kΩ ± 5%.",
     "ncertRef": "Class 12 Physics · Ch 3 (Colour Code for Resistors)"
+  },
+  {
+    "id": "phy-current--2025-6",
+    "year": 2025,
+    "chapter": "Current Electricity",
+    "class": "12",
+    "question": "The current passing through the battery in the given circuit, is :",
+    "options": [
+      "2.0 A",
+      "0.5 A",
+      "2.5 A",
+      "1.5 A"
+    ],
+    "correctIndex": 1,
+    "needsImage": true,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2025-45": 6
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "phy-current--2026-6",
+    "year": 2026,
+    "chapter": "Current Electricity",
+    "class": "12",
+    "question": "A resistor is connected to a battery of 12 V emf and internal resistance 2 Ω. If the current in the circuit is 0.6 A, the terminal voltage of the battery is :",
+    "options": [
+      "10 V",
+      "1.2 V",
+      "12 V",
+      "10.8 V"
+    ],
+    "correctIndex": 3,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 6
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "phy-current--2026-27",
+    "year": 2026,
+    "chapter": "Current Electricity",
+    "class": "12",
+    "question": "A uniform metallic wire having resistance 4 Ω is bent to form a square loop (ABCD) (see figure). A resistance of 2 Ω is connected between points B and D and a battery of 2 V is connected across points A and C as shown in the figure. Now the value of current (I) is :",
+    "options": [
+      "2 A",
+      "8 A",
+      "4.5 A",
+      "4 A"
+    ],
+    "correctIndex": 0,
+    "needsImage": true,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 27
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "phy-current--2026-28",
+    "year": 2026,
+    "chapter": "Current Electricity",
+    "class": "12",
+    "question": "A room heater is rated 400 W, 220 V. If the supply voltage drops to 200 V, what will be the power consumed (approximately) ?",
+    "options": [
+      "200 W",
+      "400 W",
+      "331 W",
+      "121 W"
+    ],
+    "correctIndex": 2,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 28
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "phy-current--2026-37",
+    "year": 2026,
+    "chapter": "Current Electricity",
+    "class": "12",
+    "question": "In a metre bridge experiment (see figure), the positions of the cell, E, and galvanometer, G, are interchanged. We shall observe in the galvanometer :",
+    "options": [
+      "Only the left-sided deflection",
+      "There will be no deflection irrespective of the position of the jockey",
+      "Only the right-sided deflection",
+      "Both right-sided and left-sided deflection and at balance point, no deflection"
+    ],
+    "correctIndex": 3,
+    "needsImage": true,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 37
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

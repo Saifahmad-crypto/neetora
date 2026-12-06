@@ -149,9 +149,56 @@
     "chapter": "Microbes in Human Welfare",
     "class": "12",
     "question": "Which free-living fungus is very common in root ecosystems and is an effective biocontrol agent of several plant pathogens?",
-    "options": ["Glomus", "Trichoderma", "Rhizobium", "Azospirillum"],
+    "options": [
+      "Glomus",
+      "Trichoderma",
+      "Rhizobium",
+      "Azospirillum"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Trichoderma species are free-living fungi that are very common in the root ecosystems and are effective biocontrol agents of several plant pathogens.",
     "ncertRef": "Class 12 Biology · Ch 8 (Microbes as Biocontrol Agents)"
+  },
+  {
+    "id": "bio-microbes-2026-158",
+    "year": 2026,
+    "chapter": "Microbes in Human Welfare",
+    "class": "12",
+    "question": "Match List I with List II :\nList I (Bioactive molecules):\nA. Streptokinase\nB. Statins\nC. Lipases\nD. Cyclosporin A\nList II (Importance):\nI. Immunosuppressive agent\nII. Removal of clots from the blood vessels\nIII. Blood cholesterol-lowering agent\nIV. Detergent formulations\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-II, B-III, C-I, D-IV",
+      "A-IV, B-III, C-II, D-I",
+      "A-III, B-II, C-IV, D-I",
+      "A-II, B-III, C-IV, D-I"
+    ],
+    "correctIndex": 3,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 158
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-microbes-2026-171",
+    "year": 2026,
+    "chapter": "Microbes in Human Welfare",
+    "class": "12",
+    "question": "What is the reason behind production of large holes in 'Swiss Cheese' ?",
+    "options": [
+      "The production of large amount of CO₂ by Propionibacterium shermanii",
+      "The production of large amount of CO₂ by Clostridium butylicum",
+      "The production of large amount of CO₂ and H₂ by lactic acid bacteria called Lactobacillus",
+      "The production of large amount of CO₂ and H₂ by Trichoderma polysporum"
+    ],
+    "correctIndex": 0,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 171
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

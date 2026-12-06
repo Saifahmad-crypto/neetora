@@ -5,7 +5,12 @@
     "chapter": "Human Health and Disease",
     "class": "12",
     "question": "Which of the following is NOT a lymphoid organ?",
-    "options": ["Spleen", "Thymus", "Pancreas", "Peyer's patches"],
+    "options": [
+      "Spleen",
+      "Thymus",
+      "Pancreas",
+      "Peyer's patches"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Bone marrow and thymus are primary lymphoid organs, while spleen, lymph nodes, tonsils, Peyer's patches of small intestine and appendix are secondary lymphoid organs. Pancreas is not a lymphoid organ.",
     "ncertRef": "Class 12 Biology · Ch 7 (Lymphoid Organs)"
@@ -16,7 +21,12 @@
     "chapter": "Human Health and Disease",
     "class": "12",
     "question": "Typhoid fever in humans is caused by Salmonella typhi and can be confirmed by which diagnostic test?",
-    "options": ["ELISA test", "Widal test", "Mantoux test", "Biopsy"],
+    "options": [
+      "ELISA test",
+      "Widal test",
+      "Mantoux test",
+      "Biopsy"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Salmonella typhi is a pathogenic bacterium which causes typhoid fever in human beings; typhoid fever could be confirmed by Widal test.",
     "ncertRef": "Class 12 Biology · Ch 7 (Common Diseases in Humans)"
@@ -27,7 +37,12 @@
     "chapter": "Human Health and Disease",
     "class": "12",
     "question": "The yellowish fluid colostrum secreted by mother during the initial days of lactation has abundant antibodies of which class to protect the infant?",
-    "options": ["IgG", "IgM", "IgA", "IgE"],
+    "options": [
+      "IgG",
+      "IgM",
+      "IgA",
+      "IgE"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "The yellowish fluid colostrum secreted by mother during the initial days of lactation has abundant antibodies (IgA) to protect the infant (passive immunity).",
     "ncertRef": "Class 12 Biology · Ch 7 (Active and Passive Immunity)"
@@ -86,7 +101,12 @@
     "chapter": "Human Health and Disease",
     "class": "12",
     "question": "Which type of antibody is mainly produced in response to allergens (allergic reactions)?",
-    "options": ["IgA", "IgG", "IgE", "IgD"],
+    "options": [
+      "IgA",
+      "IgG",
+      "IgE",
+      "IgD"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "The exaggerated response of the immune system to certain antigens present in the environment is called allergy; the antibodies produced to these are of IgE type.",
     "ncertRef": "Class 12 Biology · Ch 7 (Allergies)"
@@ -113,7 +133,12 @@
     "chapter": "Human Health and Disease",
     "class": "12",
     "question": "Which of the following is an auto-immune disease?",
-    "options": ["Typhoid", "Rheumatoid arthritis", "Filariasis", "Ascariasis"],
+    "options": [
+      "Typhoid",
+      "Rheumatoid arthritis",
+      "Filariasis",
+      "Ascariasis"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Rheumatoid arthritis which affects many people in our society is an auto-immune disease where the body attacks self-cells.",
     "ncertRef": "Class 12 Biology · Ch 7 (Auto Immunity)"
@@ -133,5 +158,47 @@
     "correctIndex": 1,
     "ncertExplanation": "After getting into the body of the person, the virus enters into macrophages where RNA genome of the virus replicates to form viral DNA with the help of the enzyme reverse transcriptase.",
     "ncertRef": "Class 12 Biology · Ch 7 (AIDS)"
+  },
+  {
+    "id": "bio-human-he-2026-139",
+    "year": 2026,
+    "chapter": "Human Health and Disease",
+    "class": "12",
+    "question": "The following are the stages of life cycle of Plasmodium. Arrange the stages in the proper order.\nA. The parasites reproduce asexually in RBCs, bursting the cells.\nB. The parasites reproduce asexually in liver cells, bursting the cells and releasing into blood.\nC. Gametocytes develop in RBCs.\nD. Sporozoites reach the liver through the blood.\nE. Female mosquito injects sporozoites into humans during bite.\nChoose the correct answer from the options given below :",
+    "options": [
+      "E, D, B, A, C",
+      "A, B, C, D, E",
+      "C, A, B, D, E",
+      "E, C, D, B, A"
+    ],
+    "correctIndex": 0,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 139
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-human-he-2026-151",
+    "year": 2026,
+    "chapter": "Human Health and Disease",
+    "class": "12",
+    "question": "Match List I with List II :\nList I (Drug):\nA. Nicotine\nB. Morphine\nC. Heroin\nD. Cocaine\nList II (Effect):\nI. Causes sense of euphoria and increased energy\nII. Stimulates adrenal gland to release catecholamines into blood circulation\nIII. Effective sedative and painkiller\nIV. A depressant; slows down body function\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-III, B-II, C-I, D-IV",
+      "A-II, B-III, C-I, D-IV",
+      "A-II, B-III, C-IV, D-I",
+      "A-III, B-II, C-IV, D-I"
+    ],
+    "correctIndex": 2,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 151
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

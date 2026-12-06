@@ -37,7 +37,12 @@
     "chapter": "Biodiversity and Conservation",
     "class": "12",
     "question": "In Alexander von Humboldt's Species-Area relationship (log S = log C + Z log A), for frugivorous birds and mammals in the tropical forests of different continents, the slope (Z) is found to be:",
-    "options": ["0.1 to 0.2", "0.6", "1.15", "2.5"],
+    "options": [
+      "0.1 to 0.2",
+      "0.6",
+      "1.15",
+      "2.5"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "For frugivorous birds and mammals in the tropical forests of different continents, the slope (Z) is found to be 1.15 (much steeper than the 0.1–0.2 range for smaller areas).",
     "ncertRef": "Class 12 Biology · Ch 13 (Patterns of Biodiversity)"
@@ -48,7 +53,12 @@
     "chapter": "Biodiversity and Conservation",
     "class": "12",
     "question": "According to Robert May's conservative and scientifically sound estimate, the global species diversity is about:",
-    "options": ["1.5 million", "7 million", "20 million", "50 million"],
+    "options": [
+      "1.5 million",
+      "7 million",
+      "20 million",
+      "50 million"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "A more conservative and scientifically sound estimate made by Robert May places the global species diversity at about 7 million.",
     "ncertRef": "Class 12 Biology · Ch 13 (How Many Species are There on Earth?)"
@@ -139,9 +149,119 @@
     "chapter": "Biodiversity and Conservation",
     "class": "12",
     "question": "Among all animal groups on Earth, which taxonomic group has the highest number of known species (making up more than 70% of all recorded animals)?",
-    "options": ["Molluscs", "Crustaceans", "Insects", "Fishes"],
+    "options": [
+      "Molluscs",
+      "Crustaceans",
+      "Insects",
+      "Fishes"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Among animals, insects are the most species-rich taxonomic group, making up more than 70 per cent of the total (out of every 10 animals on this planet, 7 are insects).",
     "ncertRef": "Class 12 Biology · Ch 13 (Biodiversity on Earth)"
+  },
+  {
+    "id": "bio-biodiver-2026-94",
+    "year": 2026,
+    "chapter": "Biodiversity and Conservation",
+    "class": "12",
+    "question": "Exploring molecular, genetic and species-level diversity for products of economic importance is called :",
+    "options": [
+      "Biofortification",
+      "Bioremediation",
+      "Bioprospecting",
+      "Biomagnification"
+    ],
+    "correctIndex": 2,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 94
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-biodiver-2026-97",
+    "year": 2026,
+    "chapter": "Biodiversity and Conservation",
+    "class": "12",
+    "question": "Since the origin and diversification of life on Earth, there have been five episodes of mass extinction of species. How is the sixth extinction, which is in progress, different from the previous episodes ?",
+    "options": [
+      "The present net species extinction rate is zero.",
+      "The current species extinction rate is nearly 10 times faster than that in previous episodes.",
+      "The present species extinction rates are 100 to 1000 times faster than in the pre-human times.",
+      "The current species extinction rates are far lower than those in previous episodes."
+    ],
+    "correctIndex": 1,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 97
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-biodiver-2026-102",
+    "year": 2026,
+    "chapter": "Biodiversity and Conservation",
+    "class": "12",
+    "question": "Which of the following statements are correct ?\nA. The Amazon rainforest being cut and cleared for cultivation of soyabeans is an example of habitat loss.\nB. Steller's sea cow and passenger pigeon became extinct due to over-exploitation by humans.\nC. The Nile perch introduced into Lake Victoria in East Africa helped in population growth of cichlid fish in the lake.\nD. Water hyacinth is an invasive species.\nE. When a species becomes extinct, the plant and animal species associated with it are not affected.\nChoose the correct answer from the options given below :",
+    "options": [
+      "A, B and E only",
+      "A, B and D only",
+      "C, D and E only",
+      "B, C and D only"
+    ],
+    "correctIndex": 1,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 102
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-biodiver-2026-119",
+    "year": 2026,
+    "chapter": "Biodiversity and Conservation",
+    "class": "12",
+    "question": "Which of the following is an in situ conservation method ?",
+    "options": [
+      "Sacred Groves",
+      "Wildlife Safari Parks",
+      "Botanical Gardens",
+      "Seed Banks"
+    ],
+    "correctIndex": 0,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 119
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-biodiver-2026-127",
+    "year": 2026,
+    "chapter": "Biodiversity and Conservation",
+    "class": "12",
+    "question": "\"The Evil Quartet\" of biodiversity loss includes which of the following ?",
+    "options": [
+      "Over-exploitation; Alien species invasions; Air pollution; Co-extinctions",
+      "Habitat loss and fragmentation; Air pollution; Water pollution; Co-extinctions",
+      "Habitat loss and fragmentation; over-exploitation; Alien species invasions; Co-extinctions",
+      "Over-exploitation; Alien species invasions; Soil pollution; Co-extinctions"
+    ],
+    "correctIndex": 2,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 127
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

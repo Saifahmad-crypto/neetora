@@ -5,7 +5,12 @@
     "chapter": "Oscillations",
     "class": "11",
     "question": "The time period of a simple pendulum of length L on the surface of the Earth is T. If its length is made 4L, its new time period becomes:",
-    "options": ["T / 2", "T", "2T", "4T"],
+    "options": [
+      "T / 2",
+      "T",
+      "2T",
+      "4T"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Time period T = 2π√(L/g), so T ∝ √L. When length becomes 4L, time period becomes √4 = 2 times (2T).",
     "ncertRef": "Class 11 Physics · Ch 13 (The Simple Pendulum)"
@@ -16,7 +21,12 @@
     "chapter": "Oscillations",
     "class": "11",
     "question": "A particle executes simple harmonic motion (SHM) with amplitude A. At what displacement x from the mean position are its kinetic energy and potential energy equal?",
-    "options": ["A / 2", "A / √2", "A / 4", "√3 A / 2"],
+    "options": [
+      "A / 2",
+      "A / √2",
+      "A / 4",
+      "√3 A / 2"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Setting K = U gives ½k(A² − x²) = ½kx² ⇒ A² = 2x² ⇒ x = A / √2.",
     "ncertRef": "Class 11 Physics · Ch 13 (Energy in SHM)"
@@ -27,7 +37,12 @@
     "chapter": "Oscillations",
     "class": "11",
     "question": "The phase difference between displacement and acceleration of a particle executing SHM is:",
-    "options": ["0 rad", "π/2 rad", "π rad", "2π rad"],
+    "options": [
+      "0 rad",
+      "π/2 rad",
+      "π rad",
+      "2π rad"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "In SHM, a = −ω²x = ω²A sin(ωt + φ + π), so acceleration is opposite in direction to displacement, corresponding to a phase difference of π rad.",
     "ncertRef": "Class 11 Physics · Ch 13 (Velocity and Acceleration in SHM)"
@@ -38,7 +53,12 @@
     "chapter": "Oscillations",
     "class": "11",
     "question": "A mass m suspended from a spring of spring constant k oscillates vertically with time period T. If the spring is cut into two equal halves and the same mass m is suspended from one half, the new time period is:",
-    "options": ["T / 2", "T / √2", "√2 T", "2T"],
+    "options": [
+      "T / 2",
+      "T / √2",
+      "√2 T",
+      "2T"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Cutting a spring into two equal halves doubles its spring constant to 2k. Thus T' = 2π√(m / 2k) = T / √2.",
     "ncertRef": "Class 11 Physics · Ch 13 (Force Law for SHM)"
@@ -49,7 +69,12 @@
     "chapter": "Oscillations",
     "class": "11",
     "question": "A particle executes SHM according to x = 5 sin(2πt + π/4) cm. Its maximum speed is:",
-    "options": ["5π cm/s", "10π cm/s", "2.5π cm/s", "20π cm/s"],
+    "options": [
+      "5π cm/s",
+      "10π cm/s",
+      "2.5π cm/s",
+      "20π cm/s"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Here amplitude A = 5 cm and angular frequency ω = 2π rad/s. Maximum speed v_max = ωA = 2π × 5 = 10π cm/s.",
     "ncertRef": "Class 11 Physics · Ch 13 (Velocity and Acceleration in SHM)"
@@ -76,7 +101,12 @@
     "chapter": "Oscillations",
     "class": "11",
     "question": "What is the length of a seconds pendulum (time period = 2 s) at a place where g = π² m/s²?",
-    "options": ["0.5 m", "1.0 m", "1.5 m", "2.0 m"],
+    "options": [
+      "0.5 m",
+      "1.0 m",
+      "1.5 m",
+      "2.0 m"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "T = 2π√(L / g) ⇒ 2 = 2π√(L / π²) ⇒ 1 = √L ⇒ L = 1.0 m.",
     "ncertRef": "Class 11 Physics · Ch 13 (The Simple Pendulum)"
@@ -128,5 +158,47 @@
     "correctIndex": 0,
     "ncertExplanation": "When two springs are connected in parallel, both undergo the same displacement x, so total restoring force F = −(k₁ + k₂)x, giving k_eff = k₁ + k₂.",
     "ncertRef": "Class 11 Physics · Ch 13 (Oscillations due to a Spring)"
+  },
+  {
+    "id": "phy-oscillat-2026-5",
+    "year": 2026,
+    "chapter": "Oscillations",
+    "class": "11",
+    "question": "For a simple pendulum, having time period T, the variation of kinetic energy (K.E.) with time (t) is represented by :",
+    "options": [
+      "Graph (1)",
+      "Graph (2)",
+      "Graph (3)",
+      "Graph (4)"
+    ],
+    "correctIndex": 2,
+    "needsImage": true,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 5
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "phy-oscillat-2026-33",
+    "year": 2026,
+    "chapter": "Oscillations",
+    "class": "11",
+    "question": "Savitha, a XI standard student, while conducting an experiment to determine the effective length of a simple pendulum L, notes down the data of time taken to complete 30 oscillations as 60 s and hence calculates the length of the simple pendulum as : (Take π² = 9.8, and g = 9.8 m/s²)",
+    "options": [
+      "0.75 m",
+      "1.5 m",
+      "2 m",
+      "1 m"
+    ],
+    "correctIndex": 3,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 33
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

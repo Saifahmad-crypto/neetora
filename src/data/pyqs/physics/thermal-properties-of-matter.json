@@ -5,7 +5,12 @@
     "chapter": "Thermal Properties of Matter",
     "class": "11",
     "question": "At what temperature do the Celsius and Fahrenheit scales show the exact same numerical reading?",
-    "options": ["−40°", "0°", "−32°", "+40°"],
+    "options": [
+      "−40°",
+      "0°",
+      "−32°",
+      "+40°"
+    ],
     "correctIndex": 0,
     "ncertExplanation": "Using C/5 = (F − 32)/9 and setting C = F = x: x/5 = (x − 32)/9 ⇒ 9x = 5x − 160 ⇒ 4x = −160 ⇒ x = −40°.",
     "ncertRef": "Class 11 Physics · Ch 10 (Measurement of Temperature)"
@@ -32,7 +37,12 @@
     "chapter": "Thermal Properties of Matter",
     "class": "11",
     "question": "According to Wien's displacement law, if the absolute temperature of a black body is doubled, the wavelength λ_m corresponding to maximum spectral emission becomes:",
-    "options": ["Double", "Half", "Four times", "One-fourth"],
+    "options": [
+      "Double",
+      "Half",
+      "Four times",
+      "One-fourth"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Wien's displacement law states λ_m T = constant. When T is doubled, λ_m becomes half.",
     "ncertRef": "Class 11 Physics · Ch 10 (Wien's Displacement Law)"
@@ -43,7 +53,12 @@
     "chapter": "Thermal Properties of Matter",
     "class": "11",
     "question": "If the absolute temperature of a black body is increased from T to 2T, the rate of heat radiation per unit area increases by a factor of:",
-    "options": ["2", "4", "8", "16"],
+    "options": [
+      "2",
+      "4",
+      "8",
+      "16"
+    ],
     "correctIndex": 3,
     "ncertExplanation": "By Stefan-Boltzmann law, radiant energy emitted per unit area per unit time H/A = σT⁴. Doubling T increases emission by 2⁴ = 16 times.",
     "ncertRef": "Class 11 Physics · Ch 10 (Stefan-Boltzmann Law)"
@@ -54,7 +69,12 @@
     "chapter": "Thermal Properties of Matter",
     "class": "11",
     "question": "How much heat is required to convert 10 g of ice at 0°C into water at 0°C? (Latent heat of fusion of ice = 80 cal/g)",
-    "options": ["80 cal", "400 cal", "800 cal", "5400 cal"],
+    "options": [
+      "80 cal",
+      "400 cal",
+      "800 cal",
+      "5400 cal"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Q = m L_f = 10 g × 80 cal/g = 800 cal.",
     "ncertRef": "Class 11 Physics · Ch 10 (Change of State)"
@@ -97,7 +117,12 @@
     "chapter": "Thermal Properties of Matter",
     "class": "11",
     "question": "A hot body cools from 80°C to 70°C in 2 minutes when the surrounding temperature is 30°C. Its average rate of cooling during this interval is:",
-    "options": ["2.5°C/min", "5°C/min", "10°C/min", "15°C/min"],
+    "options": [
+      "2.5°C/min",
+      "5°C/min",
+      "10°C/min",
+      "15°C/min"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Average rate of cooling = ΔT / Δt = (80 − 70)°C / 2 min = 5°C/min.",
     "ncertRef": "Class 11 Physics · Ch 10 (Newton's Law of Cooling)"
@@ -133,5 +158,26 @@
     "correctIndex": 1,
     "ncertExplanation": "At 100°C, steam carries extra latent heat of vaporisation (22.6 × 10⁵ J/kg or 540 cal/g) compared to boiling water at the same temperature.",
     "ncertRef": "Class 11 Physics · Ch 10 (Change of State)"
+  },
+  {
+    "id": "phy-thermal--2025-19",
+    "year": 2025,
+    "chapter": "Thermal Properties of Matter",
+    "class": "11",
+    "question": "Three identical heat conducting rods are connected in series as shown in the figure. The rods on the sides have thermal conductivity 2K while that in the middle has thermal conductivity K. The left end of the combination is maintained at temperature 3T and the right end at T. The rods are thermally insulated from outside. In steady state, temperature at the left junction is T₁ and that at the right junction is T₂. The ratio T₁/T₂ is",
+    "options": [
+      "3/2",
+      "4/3",
+      "5/3",
+      "5/4"
+    ],
+    "correctIndex": 2,
+    "needsImage": true,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2025-45": 19
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

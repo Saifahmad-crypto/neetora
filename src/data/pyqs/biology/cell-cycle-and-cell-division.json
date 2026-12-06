@@ -798,5 +798,26 @@
     "correctIndex": 1,
     "ncertExplanation": "The M phase starts with the nuclear division, corresponding to the separation of daughter chromosomes (karyokinesis) and usually ends with division of cytoplasm (cytokinesis). Cell division is a progressive process and very clear-cut lines cannot be drawn between various stages.",
     "ncertRef": "Class 11 Biology · Ch 10 (M Phase)"
+  },
+  {
+    "id": "bio-cell-cyc-2026-101",
+    "year": 2026,
+    "chapter": "Cell Cycle & Cell Division",
+    "class": "11",
+    "question": "Match List I with List II :\nList I (Phase of cell cycle):\nA. G₁ phase\nB. S phase\nC. G₂ phase\nD. M phase\nList II (Activity):\nI. Actual cell division occurs\nII. Cell is metabolically active and continuously grows but does not replicate its DNA\nIII. Synthesis of DNA occurs and the amount of DNA per cell doubles\nIV. Proteins are synthesized while cell growth continues\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-IV, B-I, C-II, D-III",
+      "A-I, B-II, C-III, D-IV",
+      "A-III, B-IV, C-I, D-II",
+      "A-II, B-III, C-IV, D-I"
+    ],
+    "correctIndex": 3,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 101
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

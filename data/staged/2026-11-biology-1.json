@@ -1,0 +1,618 @@
+[
+  {
+    "qNo": 91,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Morphology of Flowering Plants",
+    "needsImage": false,
+    "question": "In angiosperms, root hairs arise from which of the following regions of the root ?",
+    "options": [
+      "The root cap zone",
+      "The region of meristematic activity",
+      "The region of elongation",
+      "The region of maturation"
+    ]
+  },
+  {
+    "qNo": 92,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Plant Kingdom",
+    "needsImage": false,
+    "question": "In which one of the following, the ovules are not enclosed by an ovary wall and remain exposed ?",
+    "options": ["Funaria", "Pinus", "Selaginella", "Wolffia"]
+  },
+  {
+    "qNo": 93,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Molecular Basis of Inheritance",
+    "needsImage": false,
+    "question": "In the lac operon, the z gene codes for :",
+    "options": [
+      "permease",
+      "transacetylase",
+      "beta-galactosidase",
+      "the repressor of lac operon"
+    ]
+  },
+  {
+    "qNo": 94,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Biodiversity and Conservation",
+    "needsImage": false,
+    "question": "Exploring molecular, genetic and species-level diversity for products of economic importance is called :",
+    "options": [
+      "Biofortification",
+      "Bioremediation",
+      "Bioprospecting",
+      "Biomagnification"
+    ]
+  },
+  {
+    "qNo": 95,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Biotechnology: Principles & Processes",
+    "needsImage": false,
+    "question": "Match List I with List II :\nList I:\nA. Genetically modified organism\nB. Thermostable DNA polymerase\nC. Ti plasmid\nD. pBR322\nList II:\nI. Agrobacterium tumefaciens\nII. Bt cotton\nIII. Thermus aquaticus\nIV. Escherichia coli\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-II, B-III, C-I, D-IV",
+      "A-II, B-I, C-IV, D-III",
+      "A-I, B-IV, C-III, D-II",
+      "A-I, B-II, C-IV, D-III"
+    ]
+  },
+  {
+    "qNo": 96,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Ecosystem",
+    "needsImage": false,
+    "question": "Match List I with List II :\nList I:\nA. Productivity\nB. Net primary productivity\nC. Gross primary productivity\nD. Secondary productivity\nList II:\nI. Gross primary productivity minus respiration losses\nII. Rate of formation of new organic matter by consumers\nIII. Rate of biomass production\nIV. Rate of production of organic matter during photosynthesis\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-III, B-I, C-IV, D-II",
+      "A-I, B-II, C-III, D-IV",
+      "A-I, B-III, C-IV, D-II",
+      "A-III, B-I, C-II, D-IV"
+    ]
+  },
+  {
+    "qNo": 97,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Biodiversity and Conservation",
+    "needsImage": false,
+    "question": "Since the origin and diversification of life on Earth, there have been five episodes of mass extinction of species. How is the sixth extinction, which is in progress, different from the previous episodes ?",
+    "options": [
+      "The present net species extinction rate is zero.",
+      "The current species extinction rate is nearly 10 times faster than that in previous episodes.",
+      "The present species extinction rates are 100 to 1000 times faster than in the pre-human times.",
+      "The current species extinction rates are far lower than those in previous episodes."
+    ]
+  },
+  {
+    "qNo": 98,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Biomolecules",
+    "needsImage": false,
+    "question": "Alpha-helix is found in which level of protein structure ?",
+    "options": [
+      "Secondary structure",
+      "Tertiary structure",
+      "Primary structure",
+      "Quaternary structure"
+    ]
+  },
+  {
+    "qNo": 99,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Anatomy of Flowering Plants",
+    "needsImage": false,
+    "question": "The main function of bulliform cells in grasses is :",
+    "options": [
+      "to make the leaf impermeable to fungal spores.",
+      "to transport water.",
+      "to perform photosynthesis.",
+      "to minimize water loss during water stress."
+    ]
+  },
+  {
+    "qNo": 100,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Biotechnology: Principles & Processes",
+    "needsImage": false,
+    "question": "Identify the correct sequence of steps in each cycle of Polymerase Chain Reaction :",
+    "options": [
+      "Extension → Annealing → Denaturation",
+      "Annealing → Denaturation → Extension",
+      "Denaturation → Extension → Annealing",
+      "Denaturation → Annealing → Extension"
+    ]
+  },
+  {
+    "qNo": 101,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Cell Cycle & Cell Division",
+    "needsImage": false,
+    "question": "Match List I with List II :\nList I (Phase of cell cycle):\nA. G₁ phase\nB. S phase\nC. G₂ phase\nD. M phase\nList II (Activity):\nI. Actual cell division occurs\nII. Cell is metabolically active and continuously grows but does not replicate its DNA\nIII. Synthesis of DNA occurs and the amount of DNA per cell doubles\nIV. Proteins are synthesized while cell growth continues\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-IV, B-I, C-II, D-III",
+      "A-I, B-II, C-III, D-IV",
+      "A-III, B-IV, C-I, D-II",
+      "A-II, B-III, C-IV, D-I"
+    ]
+  },
+  {
+    "qNo": 102,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Biodiversity and Conservation",
+    "needsImage": false,
+    "question": "Which of the following statements are correct ?\nA. The Amazon rainforest being cut and cleared for cultivation of soyabeans is an example of habitat loss.\nB. Steller's sea cow and passenger pigeon became extinct due to over-exploitation by humans.\nC. The Nile perch introduced into Lake Victoria in East Africa helped in population growth of cichlid fish in the lake.\nD. Water hyacinth is an invasive species.\nE. When a species becomes extinct, the plant and animal species associated with it are not affected.\nChoose the correct answer from the options given below :",
+    "options": [
+      "A, B and E only",
+      "A, B and D only",
+      "C, D and E only",
+      "B, C and D only"
+    ]
+  },
+  {
+    "qNo": 103,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Molecular Basis of Inheritance",
+    "needsImage": false,
+    "question": "Which of the following statements are correct with reference to a transcription unit ?\nA. A transcription unit in DNA is defined primarily by three regions : promoter, structural gene and terminator.\nB. The promoter is said to be located towards the 5'-end of the structural gene.\nC. The promoter is a DNA sequence that provides binding site for RNA polymerase.\nD. The promoter defines the template and coding strands.\nE. The terminator is located towards the 3'-end of the coding strand and it defines the end of the process of transcription.\nChoose the correct answer from the options given below :",
+    "options": [
+      "A, B, C and D only",
+      "A, C, D and E only",
+      "B, C, D and E only",
+      "A, B, C, D and E"
+    ]
+  },
+  {
+    "qNo": 104,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "The Living World",
+    "needsImage": false,
+    "question": "Which one of the following statements is not true about the universal rules of binomial nomenclature ?",
+    "options": [
+      "Biological names are generally in Latin.",
+      "Both the words in a biological name, when handwritten, are separately underlined or printed in italics.",
+      "The specific epithet in the biological name starts with a small letter.",
+      "The first word in the biological name represents the specific epithet, while the second component denotes the genus."
+    ]
+  },
+  {
+    "qNo": 105,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Ecosystem",
+    "needsImage": false,
+    "question": "Match List I with List II :\nList I:\nA. Decomposition\nB. Detritus\nC. Mineralisation\nD. Humification\nList II:\nI. Accumulation of dark coloured amorphous colloidal substance\nII. Release of inorganic nutrients by the activity of microbes in soil\nIII. Breaking down of complex organic matter into inorganic substances\nIV. Dead remains of plants and animals including fecal matter\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-IV, B-III, C-I, D-II",
+      "A-III, B-IV, C-II, D-I",
+      "A-I, B-II, C-III, D-IV",
+      "A-III, B-II, C-I, D-IV"
+    ]
+  },
+  {
+    "qNo": 106,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Cell: The Unit of Life",
+    "needsImage": false,
+    "question": "Which one of the following is the site for active ribosomal RNA synthesis ?",
+    "options": ["Centrosome", "Chromatin", "Nucleolus", "Kinetochore"]
+  },
+  {
+    "qNo": 107,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Respiration in Plants",
+    "needsImage": false,
+    "question": "2 (C₅₁H₉₈O₆) + 145 O₂ → 102 CO₂ + 98 H₂O + energy\nThe Respiratory Quotient (RQ) of a biomolecule used for respiration, as per the above equation, would be :",
+    "options": [
+      "Between 0.5 and 0.95",
+      "Less than 0.5",
+      "1.0",
+      "Between 1.25 and 2"
+    ]
+  },
+  {
+    "qNo": 108,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Principles of Inheritance & Variation",
+    "needsImage": false,
+    "question": "Match List I with List II :\nList I:\nA. Incomplete dominance\nB. Co-dominance\nC. Pleiotropy\nD. Polygenic inheritance\nList II:\nI. Human skin colour\nII. Inheritance of flower colour in Antirrhinum sp.\nIII. Phenylketonuria disease in humans\nIV. ABO blood groups\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-II, B-IV, C-III, D-I",
+      "A-I, B-III, C-II, D-IV",
+      "A-I, B-IV, C-III, D-II",
+      "A-II, B-I, C-III, D-IV"
+    ]
+  },
+  {
+    "qNo": 109,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Molecular Basis of Inheritance",
+    "needsImage": false,
+    "question": "Arrange the following steps of DNA fingerprinting in a correct sequence.\nA. Isolation of DNA and its digestion by restriction endonucleases.\nB. Hybridisation using a labelled VNTR probe.\nC. Transferring of separated DNA fragments to synthetic membranes.\nD. Detection of hybridised DNA fragments by autoradiography.\nE. Separation of DNA fragments by electrophoresis.\nChoose the correct answer from the options given below :",
+    "options": [
+      "A, B, D, C, E",
+      "A, D, B, E, C",
+      "A, E, C, B, D",
+      "A, E, B, C, D"
+    ]
+  },
+  {
+    "qNo": 110,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Molecular Basis of Inheritance",
+    "needsImage": false,
+    "question": "Which of the following statements are correct with reference to packaging of DNA helix ?\nA. Histones are organized to form a unit of eight molecules called histone octamer.\nB. Histones are negatively charged basic proteins.\nC. Histones are rich in the basic amino acid residues - lysine and arginine.\nD. The positively charged DNA is wrapped around the histone octamer to form nucleosome.\nE. The packaging of chromatin at higher levels requires an additional set of proteins called non-histone chromosomal proteins.\nChoose the correct answer from the options given below :",
+    "options": [
+      "A, C and E only",
+      "B, D and E only",
+      "C, D and E only",
+      "A, B and D only"
+    ]
+  },
+  {
+    "qNo": 111,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Photosynthesis in Higher Plants",
+    "needsImage": false,
+    "question": "Find the incorrect statement(s) about photosynthesis from the following :\nA. The water splitting complex is associated with PS I.\nB. C₄ plants use the C₃ pathway of CO₂ fixation as the main biosynthetic pathway.\nC. In C₄ plants, photorespiration does not occur.\nD. C₃ plants exhibit 'Kranz' anatomy.\nE. ATP synthesis in chloroplast occurs through chemiosmosis.\nChoose the answer from the options given below :",
+    "options": [
+      "B and C only",
+      "B only",
+      "B and E only",
+      "A and D only"
+    ]
+  },
+  {
+    "qNo": 112,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Biotechnology and its Applications",
+    "needsImage": false,
+    "question": "Arrange the following steps of somatic hybridisation in a correct sequence.\nA. Digestion of cell walls.\nB. Isolation of naked protoplasts.\nC. Fusion of protoplasts to get hybrid protoplast.\nD. Isolation of single cells from two different varieties of plants.\nE. Growing of hybrid protoplast to form a new plant.\nChoose the correct answer from the options given below :",
+    "options": [
+      "D, A, B, C, E",
+      "E, B, A, D, C",
+      "D, B, A, E, C",
+      "E, A, B, C, D"
+    ]
+  },
+  {
+    "qNo": 113,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Anatomy of Flowering Plants",
+    "needsImage": false,
+    "question": "Match List I with List II :\nList I:\nA. Conjunctive tissue\nB. Casparian strips\nC. Subsidiary cells\nD. Starch sheath\nList II:\nI. Specialised cells in the vicinity of guard cells\nII. Endodermal cells rich in starch\nIII. Tissue between xylem and phloem\nIV. Endodermal cells with suberin deposition\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-IV, B-III, C-I, D-II",
+      "A-III, B-IV, C-II, D-I",
+      "A-III, B-IV, C-I, D-II",
+      "A-IV, B-III, C-II, D-I"
+    ]
+  },
+  {
+    "qNo": 114,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Plant Growth and Development",
+    "needsImage": false,
+    "question": "Which one of the following is not a characteristic of plant cells in the phase of elongation ?",
+    "options": [
+      "New cell wall deposition",
+      "Cell enlargement",
+      "Increased vacuolation",
+      "Large conspicuous nuclei"
+    ]
+  },
+  {
+    "qNo": 115,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Plant Growth and Development",
+    "needsImage": false,
+    "question": "Match List I with List II :\nList I (Growth Regulator):\nA. 2,4-D\nB. GA₃\nC. Kinetin\nD. ABA\nList II (Function/Effect):\nI. Brewing industry\nII. Stimulation of stomatal closure\nIII. Herbicide\nIV. Nutrient mobilisation\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-III, B-I, C-IV, D-II",
+      "A-IV, B-III, C-II, D-I",
+      "A-I, B-IV, C-III, D-II",
+      "A-I, B-II, C-IV, D-III"
+    ]
+  },
+  {
+    "qNo": 116,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Photosynthesis in Higher Plants",
+    "needsImage": false,
+    "question": "The enzyme required for carboxylation in the Calvin cycle is :",
+    "options": [
+      "Hexokinase",
+      "PEP carboxylase",
+      "RuBP carboxylase - oxygenase",
+      "Carboxypeptidase"
+    ]
+  },
+  {
+    "qNo": 117,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Photosynthesis in Higher Plants",
+    "needsImage": false,
+    "question": "How many ATP and NADPH molecules are required to make one molecule of glucose through the Calvin pathway ?",
+    "options": [
+      "18 ATP and 12 NADPH",
+      "12 ATP and 18 NADPH",
+      "24 ATP and 18 NADPH",
+      "6 ATP and 12 NADPH"
+    ]
+  },
+  {
+    "qNo": 118,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Morphology of Flowering Plants",
+    "needsImage": true,
+    "page": 20,
+    "question": "Which of the following floral formula is the correct floral formula of Solanaceae family ?",
+    "options": [
+      "⊕ ⚥ K(5) C(5) A5 G_(2)",
+      "⊕ ⚥ K(5) C(5)◠A5 G_(2)",
+      "⊕ ⚥ K5 C5 A5 G_(2)",
+      "⊕ ⚥ K5 C(5)◠A5 G_(2)"
+    ]
+  },
+  {
+    "qNo": 119,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Biodiversity and Conservation",
+    "needsImage": false,
+    "question": "Which of the following is an in situ conservation method ?",
+    "options": [
+      "Sacred Groves",
+      "Wildlife Safari Parks",
+      "Botanical Gardens",
+      "Seed Banks"
+    ]
+  },
+  {
+    "qNo": 120,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Biotechnology: Principles & Processes",
+    "needsImage": false,
+    "question": "Which of the following statements are not true regarding restriction endonucleases ?\nA. They are called molecular scissors.\nB. These are the enzymes responsible for restricting the growth of bacteriophages in E. coli.\nC. They cut the DNA only at the centre of the palindromic sites.\nD. They remove nucleotides only from the ends of DNA fragments.\nE. They recognise specific palindromic base-pair sequences.\nChoose the answer from the options given below :",
+    "options": [
+      "A and B only",
+      "A and E only",
+      "D and E only",
+      "C and D only"
+    ]
+  },
+  {
+    "qNo": 121,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Morphology of Flowering Plants",
+    "needsImage": false,
+    "question": "In racemose inflorescence, __________.",
+    "options": [
+      "the main axis terminates in a flower",
+      "flowers are solitary",
+      "the growth is limited",
+      "flowers are borne in an acropetal succession"
+    ]
+  },
+  {
+    "qNo": 122,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "needsImage": false,
+    "question": "Arrange the following in the correct developmental sequence related to microsporogenesis :\nA. Microspore tetrads\nB. Sporogenous tissue\nC. Pollen grains\nD. Pollen mother cells\nChoose the correct answer from the options given below :",
+    "options": [
+      "D, A, C, B",
+      "B, D, A, C",
+      "B, D, C, A",
+      "A, D, C, B"
+    ]
+  },
+  {
+    "qNo": 123,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Biomolecules",
+    "needsImage": false,
+    "question": "Identify the correct statements about biomolecules.\nA. Lipids are generally water soluble.\nB. Proteins are polypeptides.\nC. Polysaccharides are long chains of sugars.\nD. Adenine and guanine are substituted pyrimidines.\nE. Almost all enzymes are proteins.\nChoose the correct answer from the options given below :",
+    "options": [
+      "B, D and E only",
+      "B, C and E only",
+      "A, B and C only",
+      "C, D and E only"
+    ]
+  },
+  {
+    "qNo": 124,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Principles of Inheritance & Variation",
+    "needsImage": false,
+    "question": "Which of the following statements are true with reference to the sex-determination in honeybees ?\nA. An offspring formed from the union of a sperm and an egg, develops as a female (queen or worker).\nB. An unfertilized egg develops as a male by parthenogenesis.\nC. A male has half the number of chromosomes than that of a female.\nD. Males produce sperms by meiosis.\nE. Honeybees have a haplodiploid sex-determination system.\nChoose the correct answer from the options given below :",
+    "options": [
+      "A, B, C and E only",
+      "B, C, D and E only",
+      "A, B, C and D only",
+      "A, B, D and E only"
+    ]
+  },
+  {
+    "qNo": 125,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Plant Growth and Development",
+    "needsImage": false,
+    "question": "Heterophyllous development in response to environment is an example of which of the following phenomena ?",
+    "options": [
+      "Redifferentiation",
+      "Elasticity",
+      "Dedifferentiation",
+      "Plasticity"
+    ]
+  },
+  {
+    "qNo": 126,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Biomolecules",
+    "needsImage": false,
+    "question": "Which of the following statements are correct regarding amino acids ?\nA. They are substituted methanes.\nB. Serine is an aromatic amino acid.\nC. Valine is a neutral amino acid.\nD. Lysine is an acidic amino acid.\nChoose the correct answer from the options given below :",
+    "options": [
+      "C and D only",
+      "B and C only",
+      "A and C only",
+      "A and B only"
+    ]
+  },
+  {
+    "qNo": 127,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Biodiversity and Conservation",
+    "needsImage": false,
+    "question": "\"The Evil Quartet\" of biodiversity loss includes which of the following ?",
+    "options": [
+      "Over-exploitation; Alien species invasions; Air pollution; Co-extinctions",
+      "Habitat loss and fragmentation; Air pollution; Water pollution; Co-extinctions",
+      "Habitat loss and fragmentation; over-exploitation; Alien species invasions; Co-extinctions",
+      "Over-exploitation; Alien species invasions; Soil pollution; Co-extinctions"
+    ]
+  },
+  {
+    "qNo": 128,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Respiration in Plants",
+    "needsImage": false,
+    "question": "Match List I with List II :\nList I (Process):\nA. Glycolysis\nB. ETS\nC. Accumulation of protons\nD. Krebs' cycle\nList II (Location):\nI. Inner mitochondrial membrane\nII. Mitochondrial matrix\nIII. Cytoplasm\nIV. Intermembrane space\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-IV, B-II, C-I, D-III",
+      "A-II, B-III, C-IV, D-I",
+      "A-III, B-I, C-IV, D-II",
+      "A-I, B-IV, C-III, D-II"
+    ]
+  },
+  {
+    "qNo": 129,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "needsImage": false,
+    "question": "Which one of the following is a triploid cell ?",
+    "options": [
+      "Synergid",
+      "Central cell",
+      "Zygote",
+      "Primary endosperm cell"
+    ]
+  },
+  {
+    "qNo": 130,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "needsImage": false,
+    "question": "Which one of the following types of pollination brings genetically different types of pollen grains to the stigma ?",
+    "options": ["Autogamy", "Xenogamy", "Geitonogamy", "Cleistogamy"]
+  },
+  {
+    "qNo": 131,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Morphology of Flowering Plants",
+    "needsImage": false,
+    "question": "Match List I with List II :\nList I (Placentation):\nA. Marginal\nB. Axile\nC. Parietal\nD. Basal\nList II (Example):\nI. Mustard\nII. Pea\nIII. Marigold\nIV. Lemon\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-II, B-IV, C-I, D-III",
+      "A-I, B-III, C-II, D-IV",
+      "A-III, B-I, C-IV, D-II",
+      "A-IV, B-II, C-I, D-III"
+    ]
+  },
+  {
+    "qNo": 132,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Biological Classification",
+    "needsImage": false,
+    "question": "The main criteria used for Five Kingdom Classification proposed by R.H. Whittaker (1969) included :\nA. Cell structure\nB. Body organization\nC. Presence of flagellum\nD. Reproduction\nE. Phylogenetic relationships\nChoose the correct answer from the options given below :",
+    "options": [
+      "A, B, C, D and E",
+      "B, C and D only",
+      "A, B, D and E only",
+      "A, B and E only"
+    ]
+  },
+  {
+    "qNo": 133,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Biomolecules",
+    "needsImage": false,
+    "question": "Match List I with List II :\nList I:\nA. Trypsin\nB. Morphine\nC. Concanavalin A\nD. Collagen\nList II:\nI. Intercellular ground substance\nII. Lectin\nIII. Enzyme\nIV. Alkaloid\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-III, B-IV, C-II, D-I",
+      "A-I, B-II, C-III, D-IV",
+      "A-IV, B-III, C-II, D-I",
+      "A-III, B-II, C-IV, D-I"
+    ]
+  },
+  {
+    "qNo": 134,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Biotechnology: Principles & Processes",
+    "needsImage": false,
+    "question": "Which of the following statements are correct with respect to DNA separation, isolation and visualization ?\nA. The cutting of DNA is done by molecular scissors.\nB. The DNA fragments separate according to their size in an agarose gel, upon electrophoresis.\nC. The separated DNA fragments can be seen without staining when exposed to UV light.\nD. The separated DNA fragments, when stained with ethidium bromide, can be seen in visible light.\nChoose the correct answer from the options given below :",
+    "options": [
+      "B and D only",
+      "A and B only",
+      "B and C only",
+      "A and D only"
+    ]
+  },
+  {
+    "qNo": 135,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Principles of Inheritance & Variation",
+    "needsImage": false,
+    "question": "Which one of the following disorders is caused by the substitution of Glutamic acid (Glu) by Valine (Val) at the sixth position of the beta globin chain of the haemoglobin molecule ?",
+    "options": [
+      "Thalassemia",
+      "Sickle-cell anaemia",
+      "Phenylketonuria",
+      "Haemophilia"
+    ]
+  }
+]

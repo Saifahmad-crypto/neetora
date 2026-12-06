@@ -5,7 +5,12 @@
     "chapter": "Thermodynamics",
     "class": "11",
     "question": "In an isothermal process for an ideal gas, which physical quantity remains constant?",
-    "options": ["Pressure", "Volume", "Internal energy", "Heat"],
+    "options": [
+      "Pressure",
+      "Volume",
+      "Internal energy",
+      "Heat"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "For an ideal gas, internal energy depends only on temperature. Since temperature is constant in an isothermal process, internal energy remains constant (ΔU = 0).",
     "ncertRef": "Class 11 Physics · Ch 11 (Thermodynamic Processes)"
@@ -16,7 +21,12 @@
     "chapter": "Thermodynamics",
     "class": "11",
     "question": "A Carnot engine operates between a source at 600 K and a sink at 300 K. Its maximum possible efficiency is:",
-    "options": ["25%", "50%", "75%", "100%"],
+    "options": [
+      "25%",
+      "50%",
+      "75%",
+      "100%"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Efficiency of a Carnot engine η = 1 − (T₂ / T₁) = 1 − (300 / 600) = 0.5 = 50%.",
     "ncertRef": "Class 11 Physics · Ch 11 (Carnot Engine)"
@@ -43,7 +53,12 @@
     "chapter": "Thermodynamics",
     "class": "11",
     "question": "According to the first law of thermodynamics, if 400 J of heat is supplied to a system and the system does 150 J of work on the surroundings, the change in internal energy ΔU is:",
-    "options": ["150 J", "250 J", "400 J", "550 J"],
+    "options": [
+      "150 J",
+      "250 J",
+      "400 J",
+      "550 J"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "From the first law of thermodynamics, ΔQ = ΔU + ΔW ⇒ ΔU = ΔQ − ΔW = 400 J − 150 J = 250 J.",
     "ncertRef": "Class 11 Physics · Ch 11 (First Law of Thermodynamics)"
@@ -86,7 +101,12 @@
     "chapter": "Thermodynamics",
     "class": "11",
     "question": "Which thermodynamic process takes place at constant volume (with zero work done)?",
-    "options": ["Isobaric", "Isothermal", "Isochoric", "Adiabatic"],
+    "options": [
+      "Isobaric",
+      "Isothermal",
+      "Isochoric",
+      "Adiabatic"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "In an isochoric process, volume V is constant (ΔV = 0), so work done by the gas W = ∫ P dV = 0.",
     "ncertRef": "Class 11 Physics · Ch 11 (Thermodynamic Processes)"
@@ -97,7 +117,12 @@
     "chapter": "Thermodynamics",
     "class": "11",
     "question": "An ideal refrigerator works between 270 K and 300 K. Its maximum coefficient of performance (COP) is:",
-    "options": ["3", "6", "9", "10"],
+    "options": [
+      "3",
+      "6",
+      "9",
+      "10"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Maximum COP of a refrigerator α = T₂ / (T₁ − T₂) = 270 / (300 − 270) = 270 / 30 = 9.",
     "ncertRef": "Class 11 Physics · Ch 11 (Refrigerators and Heat Pumps)"
@@ -108,7 +133,12 @@
     "chapter": "Thermodynamics",
     "class": "11",
     "question": "Which thermodynamic quantity is path-dependent rather than a state variable?",
-    "options": ["Internal energy", "Temperature", "Pressure", "Work"],
+    "options": [
+      "Internal energy",
+      "Temperature",
+      "Pressure",
+      "Work"
+    ],
     "correctIndex": 3,
     "ncertExplanation": "Internal energy, temperature, and pressure are state variables (depend only on the equilibrium state), whereas heat and work depend on the path taken.",
     "ncertRef": "Class 11 Physics · Ch 11 (Thermodynamic State Variables)"
@@ -119,9 +149,35 @@
     "chapter": "Thermodynamics",
     "class": "11",
     "question": "The Zeroth Law of Thermodynamics leads to the concept of:",
-    "options": ["Internal energy", "Entropy", "Temperature", "Work"],
+    "options": [
+      "Internal energy",
+      "Entropy",
+      "Temperature",
+      "Work"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "The Zeroth Law of Thermodynamics defines thermal equilibrium and leads to the concept of temperature.",
     "ncertRef": "Class 11 Physics · Ch 11 (Zeroth Law of Thermodynamics)"
+  },
+  {
+    "id": "phy-thermody-2026-34",
+    "year": 2026,
+    "chapter": "Thermodynamics",
+    "class": "11",
+    "question": "An electric heater supplies heat to a system at a rate of 100 W. If the system performs work at a rate of 75 J/s, then the rate at which internal energy increases will be :",
+    "options": [
+      "75 W",
+      "100 W",
+      "125 W",
+      "25 W"
+    ],
+    "correctIndex": 3,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 34
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

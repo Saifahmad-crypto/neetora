@@ -65,10 +65,11 @@ export function NtaMockRunner({
   mockTitle = 'NTA Full Mock (24 Qs)',
 }: NtaMockRunnerProps) {
   const { user } = useAuth()
-  const questions =
+  const questions = (
     customQuestions && customQuestions.length > 0
       ? customQuestions
       : NCERT_QUESTION_BANK
+  ).filter((q) => q.correctIndex !== null)
   const totalSeconds = durationMinutes * 60
   const signature = `${mockTitle}:${questions.length}:${questions[0]?.id ?? ''}`
   const initialSaved =
@@ -118,6 +119,7 @@ export function NtaMockRunner({
     let correct = 0
     let wrong = 0
     for (const q of questions) {
+      if (q.correctIndex === null) continue
       const pick = answers[q.id]
       if (pick === undefined) continue
       if (pick === q.correctIndex) correct += 1

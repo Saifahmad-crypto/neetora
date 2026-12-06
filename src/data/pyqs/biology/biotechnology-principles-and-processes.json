@@ -21,7 +21,12 @@
     "chapter": "Biotechnology: Principles & Processes",
     "class": "12",
     "question": "In gel electrophoresis, DNA fragments separate according to their size and are visualised after staining with ethidium bromide under:",
-    "options": ["Infrared light", "UV radiation", "X-rays", "Green visible light"],
+    "options": [
+      "Infrared light",
+      "UV radiation",
+      "X-rays",
+      "Green visible light"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "The separated DNA fragments can be visualised only after staining the DNA with ethidium bromide followed by exposure to UV radiation, appearing as bright orange bands.",
     "ncertRef": "Class 12 Biology · Ch 11 (Separation and Isolation of DNA Fragments)"
@@ -48,7 +53,12 @@
     "chapter": "Biotechnology: Principles & Processes",
     "class": "12",
     "question": "Which palindromic recognition sequence is cut by the restriction endonuclease EcoRI?",
-    "options": ["5'-GGATCC-3'", "5'-GAATTC-3'", "5'-AAGCTT-3'", "5'-CCCGGG-3'"],
+    "options": [
+      "5'-GGATCC-3'",
+      "5'-GAATTC-3'",
+      "5'-AAGCTT-3'",
+      "5'-CCCGGG-3'"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "EcoRI recognises the palindromic sequence 5'-GAATTC-3' and cuts between G and A on both strands to produce sticky ends.",
     "ncertRef": "Class 12 Biology · Ch 11 (Restriction Enzymes)"
@@ -59,9 +69,119 @@
     "chapter": "Biotechnology: Principles & Processes",
     "class": "12",
     "question": "During isolation of DNA from plant or bacterial cells, which reagent is added to precipitate purified DNA out of solution?",
-    "options": ["Chilled ethanol", "Warm chloroform", "Aqueous NaOH", "Phenol"],
+    "options": [
+      "Chilled ethanol",
+      "Warm chloroform",
+      "Aqueous NaOH",
+      "Phenol"
+    ],
     "correctIndex": 0,
     "ncertExplanation": "Purified DNA ultimately precipitates out after the addition of chilled ethanol, seen as a collection of fine threads in the suspension (spooling).",
     "ncertRef": "Class 12 Biology · Ch 11 (Isolation of the Genetic Material)"
+  },
+  {
+    "id": "bio-biotechn-2026-95",
+    "year": 2026,
+    "chapter": "Biotechnology: Principles & Processes",
+    "class": "12",
+    "question": "Match List I with List II :\nList I:\nA. Genetically modified organism\nB. Thermostable DNA polymerase\nC. Ti plasmid\nD. pBR322\nList II:\nI. Agrobacterium tumefaciens\nII. Bt cotton\nIII. Thermus aquaticus\nIV. Escherichia coli\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-II, B-III, C-I, D-IV",
+      "A-II, B-I, C-IV, D-III",
+      "A-I, B-IV, C-III, D-II",
+      "A-I, B-II, C-IV, D-III"
+    ],
+    "correctIndex": 0,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 95
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-biotechn-2026-100",
+    "year": 2026,
+    "chapter": "Biotechnology: Principles & Processes",
+    "class": "12",
+    "question": "Identify the correct sequence of steps in each cycle of Polymerase Chain Reaction :",
+    "options": [
+      "Extension → Annealing → Denaturation",
+      "Annealing → Denaturation → Extension",
+      "Denaturation → Extension → Annealing",
+      "Denaturation → Annealing → Extension"
+    ],
+    "correctIndex": 3,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 100
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-biotechn-2026-120",
+    "year": 2026,
+    "chapter": "Biotechnology: Principles & Processes",
+    "class": "12",
+    "question": "Which of the following statements are not true regarding restriction endonucleases ?\nA. They are called molecular scissors.\nB. These are the enzymes responsible for restricting the growth of bacteriophages in E. coli.\nC. They cut the DNA only at the centre of the palindromic sites.\nD. They remove nucleotides only from the ends of DNA fragments.\nE. They recognise specific palindromic base-pair sequences.\nChoose the answer from the options given below :",
+    "options": [
+      "A and B only",
+      "A and E only",
+      "D and E only",
+      "C and D only"
+    ],
+    "correctIndex": 3,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 120
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-biotechn-2026-134",
+    "year": 2026,
+    "chapter": "Biotechnology: Principles & Processes",
+    "class": "12",
+    "question": "Which of the following statements are correct with respect to DNA separation, isolation and visualization ?\nA. The cutting of DNA is done by molecular scissors.\nB. The DNA fragments separate according to their size in an agarose gel, upon electrophoresis.\nC. The separated DNA fragments can be seen without staining when exposed to UV light.\nD. The separated DNA fragments, when stained with ethidium bromide, can be seen in visible light.\nChoose the correct answer from the options given below :",
+    "options": [
+      "B and D only",
+      "A and B only",
+      "B and C only",
+      "A and D only"
+    ],
+    "correctIndex": 1,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 134
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-biotechn-2026-140",
+    "year": 2026,
+    "chapter": "Biotechnology: Principles & Processes",
+    "class": "12",
+    "question": "Insertion of a foreign DNA at BamHI site in an E. coli cloning vector pBR322 results in the loss of antibiotic resistance towards :",
+    "options": [
+      "Ampicillin and tetracycline",
+      "Ampicillin",
+      "Tetracycline",
+      "Gentamycin"
+    ],
+    "correctIndex": 2,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 140
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

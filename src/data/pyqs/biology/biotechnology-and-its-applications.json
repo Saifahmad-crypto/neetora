@@ -149,9 +149,77 @@
     "chapter": "Biotechnology and its Applications",
     "class": "12",
     "question": "What is the term for the use of bio-resources by multinational companies and other organisations without proper authorisation from the countries and people concerned without compensatory payment?",
-    "options": ["Bio-ethics", "Biopiracy", "Biopatent", "Bioremediation"],
+    "options": [
+      "Bio-ethics",
+      "Biopiracy",
+      "Biopatent",
+      "Bioremediation"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Biopiracy is the term used to refer to the use of bio-resources by multinational companies and other organisations without proper authorisation from the countries and people concerned without compensatory payment.",
     "ncertRef": "Class 12 Biology · Ch 10 (Ethical Issues)"
+  },
+  {
+    "id": "bio-biotechn-2026-112",
+    "year": 2026,
+    "chapter": "Biotechnology and its Applications",
+    "class": "12",
+    "question": "Arrange the following steps of somatic hybridisation in a correct sequence.\nA. Digestion of cell walls.\nB. Isolation of naked protoplasts.\nC. Fusion of protoplasts to get hybrid protoplast.\nD. Isolation of single cells from two different varieties of plants.\nE. Growing of hybrid protoplast to form a new plant.\nChoose the correct answer from the options given below :",
+    "options": [
+      "D, A, B, C, E",
+      "E, B, A, D, C",
+      "D, B, A, E, C",
+      "E, A, B, C, D"
+    ],
+    "correctIndex": 0,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 112
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-biotechn-2026-152",
+    "year": 2026,
+    "chapter": "Biotechnology and its Applications",
+    "class": "12",
+    "question": "The human protein named α-1-antitrypsin, obtained from transgenic animals, is used for the treatment of __________.",
+    "options": [
+      "Emphysema",
+      "Alzheimer's disease",
+      "Rheumatoid arthritis",
+      "Cystic fibrosis"
+    ],
+    "correctIndex": 0,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 152
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-biotechn-2026-172",
+    "year": 2026,
+    "chapter": "Biotechnology and its Applications",
+    "class": "12",
+    "question": "The toxin proteins isolated from Bacillus thuringiensis, coded by which of the following genes would control cotton bollworms and corn borer, respectively ?",
+    "options": [
+      "cryIAc and cryIAb",
+      "cryIAc and cryIIAb",
+      "cryIIAb and cryIAc",
+      "cryIAc and cryIIIAb"
+    ],
+    "correctIndex": 0,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 172
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

@@ -5,7 +5,12 @@
     "chapter": "The p-Block Elements",
     "class": "12",
     "question": "Which of the following Group 15 hydrides has the strongest reducing character?",
-    "options": ["NH₃", "PH₃", "AsH₃", "BiH₃"],
+    "options": [
+      "NH₃",
+      "PH₃",
+      "AsH₃",
+      "BiH₃"
+    ],
     "correctIndex": 3,
     "ncertExplanation": "Down Group 15, the M–H bond dissociation enthalpy decreases due to increasing atomic size, so BiH₃ is the least thermally stable and the strongest reducing agent.",
     "ncertRef": "Class 12 Chemistry · The p-Block Elements (Group 15)"
@@ -64,7 +69,12 @@
     "chapter": "The p-Block Elements",
     "class": "12",
     "question": "Which oxoacid of phosphorus has two P–H bonds, is monobasic, and acts as a strong reducing agent?",
-    "options": ["H₃PO₄", "H₃PO₃", "H₃PO₂", "H₄P₂O₇"],
+    "options": [
+      "H₃PO₄",
+      "H₃PO₃",
+      "H₃PO₂",
+      "H₄P₂O₇"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Hypophosphorous acid (H₃PO₂) has one P–OH, one P=O, and two P–H bonds; it is monobasic and a strong reducing agent.",
     "ncertRef": "Class 12 Chemistry · The p-Block Elements (Oxoacids of Phosphorus)"
@@ -75,7 +85,12 @@
     "chapter": "The p-Block Elements",
     "class": "12",
     "question": "Which noble gas has the lowest boiling point (4.2 K) and is used in cryogenics and meteorological balloons?",
-    "options": ["Helium", "Neon", "Argon", "Xenon"],
+    "options": [
+      "Helium",
+      "Neon",
+      "Argon",
+      "Xenon"
+    ],
     "correctIndex": 0,
     "ncertExplanation": "Helium has the lowest boiling point (4.2 K) of any known substance and is non-inflammable and light.",
     "ncertRef": "Class 12 Chemistry · The p-Block Elements (Group 18)"
@@ -102,7 +117,12 @@
     "chapter": "The p-Block Elements",
     "class": "12",
     "question": "Which Group 16 hydride has the highest boiling point due to intermolecular hydrogen bonding?",
-    "options": ["H₂O", "H₂S", "H₂Se", "H₂Te"],
+    "options": [
+      "H₂O",
+      "H₂S",
+      "H₂Se",
+      "H₂Te"
+    ],
     "correctIndex": 0,
     "ncertExplanation": "H₂O has an unusually high boiling point (373 K) compared to H₂S, H₂Se, and H₂Te due to strong intermolecular hydrogen bonding.",
     "ncertRef": "Class 12 Chemistry · The p-Block Elements (Group 16)"
@@ -113,7 +133,12 @@
     "chapter": "The p-Block Elements",
     "class": "12",
     "question": "Which halogen forms only one oxoacid (HOF) due to its small size and highest electronegativity?",
-    "options": ["Fluorine", "Chlorine", "Bromine", "Iodine"],
+    "options": [
+      "Fluorine",
+      "Chlorine",
+      "Bromine",
+      "Iodine"
+    ],
     "correctIndex": 0,
     "ncertExplanation": "Due to high electronegativity and small size, fluorine forms only one oxoacid, HOF (fluoric(I) acid or hypofluorous acid).",
     "ncertRef": "Class 12 Chemistry · The p-Block Elements (Group 17)"
@@ -124,9 +149,35 @@
     "chapter": "The p-Block Elements",
     "class": "12",
     "question": "What is the basicity of orthophosphorous acid (H₃PO₃)?",
-    "options": ["1", "2", "3", "4"],
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "H₃PO₃ has two ionisable P–OH bonds and one non-ionisable P–H bond, so it is dibasic (basicity = 2).",
     "ncertRef": "Class 12 Chemistry · The p-Block Elements (Oxoacids of Phosphorus)"
+  },
+  {
+    "id": "che-the-p-bl-2026-62",
+    "year": 2026,
+    "chapter": "The p-Block Elements",
+    "class": "12",
+    "question": "Identify the incorrect statement from the following :",
+    "options": [
+      "Nitrogen can form pπ-pπ multiple bonds with itself.",
+      "P(C₂H₅)₃ and As(C₆H₅)₃ form dπ-dπ bond with transition metals.",
+      "Phosphorus, arsenic and antimony show catenation property.",
+      "Nitrogen can form dπ-pπ bond with oxygen."
+    ],
+    "correctIndex": 3,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 88
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

@@ -37,7 +37,12 @@
     "chapter": "Biological Classification",
     "class": "11",
     "question": "Diatoms are the chief 'producers' in the oceans. Their cell walls are indestructible because they are embedded with:",
-    "options": ["Calcium carbonate", "Silica", "Chitin", "Cellulose"],
+    "options": [
+      "Calcium carbonate",
+      "Silica",
+      "Chitin",
+      "Cellulose"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "In diatoms, the cell walls form two thin overlapping shells (like a soap box) embedded with silica, making them indestructible and forming diatomaceous earth.",
     "ncertRef": "Class 11 Biology · Ch 2 (Chrysophytes)"
@@ -48,7 +53,12 @@
     "chapter": "Biological Classification",
     "class": "11",
     "question": "Match the fungal classes: Which class is commonly known as 'imperfect fungi' because only asexual or vegetative phases are known?",
-    "options": ["Phycomycetes", "Ascomycetes", "Basidiomycetes", "Deuteromycetes"],
+    "options": [
+      "Phycomycetes",
+      "Ascomycetes",
+      "Basidiomycetes",
+      "Deuteromycetes"
+    ],
     "correctIndex": 3,
     "ncertExplanation": "Deuteromycetes are commonly known as imperfect fungi because only the asexual or vegetative phases of these fungi are known (e.g., Alternaria, Colletotrichum, Trichoderma).",
     "ncertRef": "Class 11 Biology · Ch 2 (Deuteromycetes)"
@@ -75,7 +85,12 @@
     "chapter": "Biological Classification",
     "class": "11",
     "question": "Which organism causes 'red tides' in the sea by undergoing rapid multiplication?",
-    "options": ["Euglena", "Gonyaulax", "Paramecium", "Trypanosoma"],
+    "options": [
+      "Euglena",
+      "Gonyaulax",
+      "Paramecium",
+      "Trypanosoma"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Red dinoflagellates (Example: Gonyaulax) undergo such rapid multiplication that they make the sea appear red (red tides) and release toxins that may kill marine animals.",
     "ncertRef": "Class 11 Biology · Ch 2 (Dinoflagellates)"
@@ -134,7 +149,12 @@
     "chapter": "Biological Classification",
     "class": "11",
     "question": "In Nostoc and Anabaena, atmospheric nitrogen fixation takes place in specialised cells called:",
-    "options": ["Akinetes", "Heterocysts", "Hormogonia", "Conidia"],
+    "options": [
+      "Akinetes",
+      "Heterocysts",
+      "Hormogonia",
+      "Conidia"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Some cyanobacteria like Nostoc and Anabaena can fix atmospheric nitrogen in specialised cells called heterocysts.",
     "ncertRef": "Class 11 Biology · Ch 2 (Eubacteria)"
@@ -778,5 +798,26 @@
     "correctIndex": 1,
     "ncertExplanation": "Lichens are symbiotic associations between algae (phycobiont, autotrophic) and fungi (mycobiont, heterotrophic); lichens are very good pollution indicators as they do not grow in polluted areas.",
     "ncertRef": "Class 11 Biology · Ch 2 (Lichens)"
+  },
+  {
+    "id": "bio-biologic-2026-132",
+    "year": 2026,
+    "chapter": "Biological Classification",
+    "class": "11",
+    "question": "The main criteria used for Five Kingdom Classification proposed by R.H. Whittaker (1969) included :\nA. Cell structure\nB. Body organization\nC. Presence of flagellum\nD. Reproduction\nE. Phylogenetic relationships\nChoose the correct answer from the options given below :",
+    "options": [
+      "A, B, C, D and E",
+      "B, C and D only",
+      "A, B, D and E only",
+      "A, B and E only"
+    ],
+    "correctIndex": 2,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 132
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

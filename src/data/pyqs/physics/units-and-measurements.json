@@ -5,7 +5,12 @@
     "chapter": "Units and Measurements",
     "class": "11",
     "question": "The dimensional formula of Planck's constant (h) is:",
-    "options": ["[M L² T⁻¹]", "[M L² T⁻²]", "[M L T⁻¹]", "[M L² T⁻³]"],
+    "options": [
+      "[M L² T⁻¹]",
+      "[M L² T⁻²]",
+      "[M L T⁻¹]",
+      "[M L² T⁻³]"
+    ],
     "correctIndex": 0,
     "ncertExplanation": "From E = hν, h = E/ν = [M L² T⁻²] / [T⁻¹] = [M L² T⁻¹].",
     "ncertRef": "Class 11 Physics · Ch 1 (Dimensional Formulae)"
@@ -16,7 +21,12 @@
     "chapter": "Units and Measurements",
     "class": "11",
     "question": "A physical quantity P is related to four observables a, b, c and d as P = a³b² / (√c · d). The percentage errors of measurement in a, b, c and d are 1%, 3%, 4% and 2%, respectively. What is the percentage error in the quantity P?",
-    "options": ["10%", "13%", "15%", "12%"],
+    "options": [
+      "10%",
+      "13%",
+      "15%",
+      "12%"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "ΔP/P × 100% = 3(Δa/a) + 2(Δb/b) + (1/2)(Δc/c) + (Δd/d) = 3(1%) + 2(3%) + 0.5(4%) + 2% = 3% + 6% + 2% + 2% = 13%.",
     "ncertRef": "Class 11 Physics · Ch 1 (Combination of Errors)"
@@ -27,7 +37,12 @@
     "chapter": "Units and Measurements",
     "class": "11",
     "question": "The number of significant figures in 0.002300 is:",
-    "options": ["2", "4", "6", "7"],
+    "options": [
+      "2",
+      "4",
+      "6",
+      "7"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "If a number is less than 1, the zero(s) on the right of decimal point but to the left of the first non-zero digit are not significant, while trailing zeros in a number with a decimal point are significant. Thus 0.002300 has 4 significant figures (2, 3, 0, 0).",
     "ncertRef": "Class 11 Physics · Ch 1 (Significant Figures)"
@@ -54,7 +69,12 @@
     "chapter": "Units and Measurements",
     "class": "11",
     "question": "A screw gauge has a least count of 0.01 mm and there are 50 divisions in its circular scale. The pitch of the screw gauge is:",
-    "options": ["0.01 mm", "0.25 mm", "0.5 mm", "1.0 mm"],
+    "options": [
+      "0.01 mm",
+      "0.25 mm",
+      "0.5 mm",
+      "1.0 mm"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Least count = Pitch / Number of divisions on circular scale. Therefore, Pitch = 0.01 mm × 50 = 0.5 mm.",
     "ncertRef": "Class 11 Physics · Ch 1 (Measurement of Length)"
@@ -65,7 +85,12 @@
     "chapter": "Units and Measurements",
     "class": "11",
     "question": "In a vernier callipers, N divisions of vernier scale coincide with (N − 1) divisions of main scale (in which 1 division represents 1 mm). The least count of the instrument in cm is:",
-    "options": ["1 / N", "1 / (10N)", "1 / (N − 1)", "N / 10"],
+    "options": [
+      "1 / N",
+      "1 / (10N)",
+      "1 / (N − 1)",
+      "N / 10"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "1 VSD = ((N − 1)/N) MSD. Least count = 1 MSD − 1 VSD = (1/N) mm = 1/(10N) cm.",
     "ncertRef": "Class 11 Physics · Ch 1 (Measurement of Length)"
@@ -76,7 +101,12 @@
     "chapter": "Units and Measurements",
     "class": "11",
     "question": "Taking into account the significant figures, what is the value of 9.99 m − 0.0099 m?",
-    "options": ["9.98 m", "9.980 m", "9.9 m", "9.9801 m"],
+    "options": [
+      "9.98 m",
+      "9.980 m",
+      "9.9 m",
+      "9.9801 m"
+    ],
     "correctIndex": 0,
     "ncertExplanation": "9.99 − 0.0099 = 9.9801. In subtraction, the final result should retain as many decimal places as are there in the number with the least decimal places (2 decimal places in 9.99), giving 9.98 m.",
     "ncertRef": "Class 11 Physics · Ch 1 (Significant Figures)"
@@ -128,5 +158,68 @@
     "correctIndex": 0,
     "ncertExplanation": "From Stokes' law F = 6πηrv, η = F / (6πrv) = [M L T⁻²] / ([L][L T⁻¹]) = [M L⁻¹ T⁻¹].",
     "ncertRef": "Class 11 Physics · Ch 1 (Dimensional Formulae)"
+  },
+  {
+    "id": "phy-units-an-2026-1",
+    "year": 2026,
+    "chapter": "Units and Measurements",
+    "class": "11",
+    "question": "The speed of light in vacuum is taken as unity. If light takes 6 min 40 s to reach the Earth from the Sun, the distance between the Sun and the Earth in new unit is :",
+    "options": [
+      "3 × 10⁸",
+      "500",
+      "3 × 10¹⁰",
+      "400"
+    ],
+    "correctIndex": 3,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 1
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "phy-units-an-2026-14",
+    "year": 2026,
+    "chapter": "Units and Measurements",
+    "class": "11",
+    "question": "Each side of a metallic cube of mass 5.580 kg is measured to be 9.0 cm. Keeping the significant figures in view, the density of the material of the cube can be best expressed as X × 10³ kg m⁻³, where the value of X is :",
+    "options": [
+      "7.654",
+      "7.6",
+      "7.65",
+      "7.7"
+    ],
+    "correctIndex": 1,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 14
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "phy-units-an-2026-25",
+    "year": 2026,
+    "chapter": "Units and Measurements",
+    "class": "11",
+    "question": "In a vernier callipers, 20 VSD coincide with 16 MSD (each division of length 1 mm). The least count of the vernier callipers is :",
+    "options": [
+      "0.2 cm",
+      "0.01 cm",
+      "0.02 cm",
+      "0.1 cm"
+    ],
+    "correctIndex": 2,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 25
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

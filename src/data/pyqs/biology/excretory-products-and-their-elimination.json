@@ -21,7 +21,12 @@
     "chapter": "Excretory Products and their Elimination",
     "class": "11",
     "question": "Nitrogenous waste is excreted in the form of pellet or paste by:",
-    "options": ["Ornithorhynchus", "Salamandra", "Hippocampus", "Pavo"],
+    "options": [
+      "Ornithorhynchus",
+      "Salamandra",
+      "Hippocampus",
+      "Pavo"
+    ],
     "correctIndex": 3,
     "ncertExplanation": "Reptiles, birds (e.g., Pavo/peacock), land snails and insects excrete nitrogenous wastes as uric acid in the form of pellet or paste with a minimum loss of water and are called uricotelic animals.",
     "ncertRef": "Class 11 Biology · Ch 16 (Excretory Products)"
@@ -128,7 +133,12 @@
     "chapter": "Excretory Products and their Elimination",
     "class": "11",
     "question": "A fall in glomerular blood flow / GFR activates JG cells to release which enzyme that converts angiotensinogen in blood to angiotensin I?",
-    "options": ["Aldosterone", "Renin", "Vasopressin", "Angiotensin II"],
+    "options": [
+      "Aldosterone",
+      "Renin",
+      "Vasopressin",
+      "Angiotensin II"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "A fall in glomerular blood flow/glomerular blood pressure/GFR can activate the JG cells to release renin which converts angiotensinogen in blood to angiotensin I and further to angiotensin II.",
     "ncertRef": "Class 11 Biology · Ch 16 (Regulation of Kidney Function)"
@@ -139,7 +149,12 @@
     "chapter": "Excretory Products and their Elimination",
     "class": "11",
     "question": "On an average, how much urea is excreted out per day by a healthy adult human?",
-    "options": ["5–10 gm", "25–30 gm", "50–60 gm", "100–120 gm"],
+    "options": [
+      "5–10 gm",
+      "25–30 gm",
+      "50–60 gm",
+      "100–120 gm"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "An adult human excretes, on an average, 1 to 1.5 litres of urine per day, and on an average, 25–30 gm of urea is excreted out per day.",
     "ncertRef": "Class 11 Biology · Ch 16 (Micturition)"
@@ -783,5 +798,47 @@
     "correctIndex": 1,
     "ncertExplanation": "PCT is lined by simple cuboidal brush border epithelium which increases the surface area for reabsorption. Nearly all of the essential nutrients, and 70–80 per cent of electrolytes and water are reabsorbed by this segment.",
     "ncertRef": "Class 11 Biology · Ch 16 (Function of the Tubules)"
+  },
+  {
+    "id": "bio-excretor-2026-137",
+    "year": 2026,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "Arrange the following events occurring in Renin-Angiotensin mechanism in the correct order :\nA. Increase in blood pressure and Glomerular filtration rate.\nB. Reabsorption of Na⁺ and water from distal parts of tubule due to Aldosterone.\nC. Fall in Glomerular filtration rate.\nD. Vasoconstriction by Angiotensin II and release of Aldosterone.\nE. Renin converts Angiotensinogen into Angiotensin I, followed by Angiotensin II.\nChoose the correct answer from the options given below :",
+    "options": [
+      "A, C, E, B, D",
+      "C, A, B, D, E",
+      "A, D, B, E, C",
+      "C, E, D, B, A"
+    ],
+    "correctIndex": 3,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 137
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-excretor-2026-164",
+    "year": 2026,
+    "chapter": "Excretory Products and their Elimination",
+    "class": "11",
+    "question": "The JGA (Juxta Glomerular Apparatus) is a special sensitive region formed by cellular modifications in __________ related to the same nephron.",
+    "options": [
+      "Distal convoluted tubule and efferent renal arteriole",
+      "Proximal convoluted tubule and efferent renal arteriole",
+      "Proximal convoluted tubule and afferent renal arteriole",
+      "Distal convoluted tubule and afferent renal arteriole"
+    ],
+    "correctIndex": 3,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 164
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

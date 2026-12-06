@@ -21,7 +21,12 @@
     "chapter": "Classification of Elements & Periodicity",
     "class": "11",
     "question": "Which of the following oxides is amphoteric in nature?",
-    "options": ["Na₂O", "Cl₂O₇", "Al₂O₃", "N₂O"],
+    "options": [
+      "Na₂O",
+      "Cl₂O₇",
+      "Al₂O₃",
+      "N₂O"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Al₂O₃ is amphoteric (reacts with both acids and bases), Na₂O is basic, Cl₂O₇ is acidic, and N₂O is neutral.",
     "ncertRef": "Class 11 Chemistry · Ch 3 (Periodic Trends in Chemical Properties)"
@@ -48,7 +53,12 @@
     "chapter": "Classification of Elements & Periodicity",
     "class": "11",
     "question": "Which of the following isoelectronic ions has the smallest ionic radius?",
-    "options": ["O²⁻", "F⁻", "Na⁺", "Al³⁺"],
+    "options": [
+      "O²⁻",
+      "F⁻",
+      "Na⁺",
+      "Al³⁺"
+    ],
     "correctIndex": 3,
     "ncertExplanation": "Among isoelectronic species (all having 10 electrons), ionic radius decreases as nuclear charge Z increases. Al³⁺ (Z = 13) has the smallest radius.",
     "ncertRef": "Class 11 Chemistry · Ch 3 (Ionic Radius)"
@@ -59,7 +69,12 @@
     "chapter": "Classification of Elements & Periodicity",
     "class": "11",
     "question": "On the Pauling scale, which element has the highest electronegativity?",
-    "options": ["Oxygen", "Chlorine", "Fluorine", "Nitrogen"],
+    "options": [
+      "Oxygen",
+      "Chlorine",
+      "Fluorine",
+      "Nitrogen"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Fluorine is the most electronegative element in the periodic table with a Pauling electronegativity value of 4.0.",
     "ncertRef": "Class 11 Chemistry · Ch 3 (Electronegativity)"
@@ -70,7 +85,12 @@
     "chapter": "Classification of Elements & Periodicity",
     "class": "11",
     "question": "Which of the following pairs of elements exhibits a diagonal relationship in the periodic table?",
-    "options": ["Li and Na", "Be and Mg", "Li and Mg", "B and C"],
+    "options": [
+      "Li and Na",
+      "Be and Mg",
+      "Li and Mg",
+      "B and C"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Elements of the second period show similarities with diagonally adjacent elements of the third period (e.g., Li and Mg, Be and Al) due to similar charge/radius ratios.",
     "ncertRef": "Class 11 Chemistry · Ch 3 (Anomalous Properties of Second Period Elements)"
@@ -97,7 +117,12 @@
     "chapter": "Classification of Elements & Periodicity",
     "class": "11",
     "question": "Which of the following is a neutral oxide?",
-    "options": ["CO₂", "SO₂", "CO", "CaO"],
+    "options": [
+      "CO₂",
+      "SO₂",
+      "CO",
+      "CaO"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "CO, NO, and N₂O are neutral oxides, whereas CO₂ and SO₂ are acidic oxides and CaO is a basic oxide.",
     "ncertRef": "Class 11 Chemistry · Ch 3 (Periodic Trends in Chemical Properties)"
@@ -133,5 +158,26 @@
     "correctIndex": 2,
     "ncertExplanation": "d-block elements are characterised by the filling of inner d-orbitals and have the general outer electronic configuration (n − 1)d¹⁻¹⁰ ns⁰⁻².",
     "ncertRef": "Class 11 Chemistry · Ch 3 (d-Block Elements)"
+  },
+  {
+    "id": "che-classifi-2026-64",
+    "year": 2026,
+    "chapter": "Classification of Elements & Periodicity",
+    "class": "11",
+    "question": "The correct order of increasing metallic character of Na, Be, P, Mg and Si is :",
+    "options": [
+      "P < Si < Be < Mg < Na",
+      "P < Si < Na < Mg < Be",
+      "P < Mg < Be < Si < Na",
+      "Be < Si < P < Mg < Na"
+    ],
+    "correctIndex": 0,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 64
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

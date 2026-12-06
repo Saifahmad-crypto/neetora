@@ -5,7 +5,12 @@
     "chapter": "Haloalkanes and Haloarenes",
     "class": "12",
     "question": "Which of the following alkyl halides undergoes S_N1 reaction most rapidly?",
-    "options": ["CH₃–Br", "CH₃CH₂–Br", "(CH₃)₂CH–Br", "(CH₃)₃C–Br"],
+    "options": [
+      "CH₃–Br",
+      "CH₃CH₂–Br",
+      "(CH₃)₂CH–Br",
+      "(CH₃)₃C–Br"
+    ],
     "correctIndex": 3,
     "ncertExplanation": "S_N1 reactivity depends on carbocation stability. (CH₃)₃C–Br forms the most stable tertiary carbocation (CH₃)₃C⁺, so it reacts fastest.",
     "ncertRef": "Class 12 Chemistry · Ch 6 (Substitution Nucleophilic)"
@@ -32,7 +37,12 @@
     "chapter": "Haloalkanes and Haloarenes",
     "class": "12",
     "question": "Which reagent converts ethanol (CH₃CH₂OH) into chloroethane (CH₃CH₂Cl) most cleanly with gaseous byproducts (SO₂ and HCl)?",
-    "options": ["NaCl / H₂O", "SOCl₂", "Cl₂ / hν", "PCl₃ only"],
+    "options": [
+      "NaCl / H₂O",
+      "SOCl₂",
+      "Cl₂ / hν",
+      "PCl₃ only"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Thionyl chloride (SOCl₂) is preferred because the byproducts SO₂ and HCl are gases that escape, leaving pure chloroethane.",
     "ncertRef": "Class 12 Chemistry · Ch 6 (Preparation of Haloalkanes)"
@@ -43,7 +53,12 @@
     "chapter": "Haloalkanes and Haloarenes",
     "class": "12",
     "question": "According to Zaitsev's (Saytzeff's) rule, dehydrohalogenation of 2-bromopentane with alcoholic KOH gives predominantly:",
-    "options": ["Pent-1-ene", "Pent-2-ene", "Pentan-2-ol", "Pent-2-yne"],
+    "options": [
+      "Pent-1-ene",
+      "Pent-2-ene",
+      "Pentan-2-ol",
+      "Pent-2-yne"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "In dehydrohalogenation, the preferred product is the alkene with the greater number of alkyl groups attached to the doubly bonded carbon atoms (pent-2-ene).",
     "ncertRef": "Class 12 Chemistry · Ch 6 (Elimination Reactions)"
@@ -143,5 +158,47 @@
     "correctIndex": 1,
     "ncertExplanation": "Heating an alkyl chloride/bromide in the presence of a metallic fluoride such as AgF, Hg₂F₂, CoF₂, or SbF₃ yields alkyl fluorides (Swarts reaction).",
     "ncertRef": "Class 12 Chemistry · Ch 6 (Halogen Exchange)"
+  },
+  {
+    "id": "che-haloalka-2026-60",
+    "year": 2026,
+    "chapter": "Haloalkanes and Haloarenes",
+    "class": "12",
+    "question": "The following two reactions give the same foul smelling product Z.\nC₂H₅Cl —(X)→ Z\nC₂H₅CONH₂ —(Br₂, NaOH)→ Y —(CHCl₃/ethanolic KOH, Δ)→ Z\nX and Z, respectively, are :",
+    "options": [
+      "X = AgCN; Z = C₂H₅NC",
+      "X = KCN; Z = C₂H₅CN",
+      "X = AgCN; Z = C₂H₅CN",
+      "X = KCN; Z = C₂H₅NC"
+    ],
+    "correctIndex": 0,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 60
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "che-haloalka-2026-67",
+    "year": 2026,
+    "chapter": "Haloalkanes and Haloarenes",
+    "class": "12",
+    "question": "In the following reaction sequence, X and Z, respectively are :\nCH₃CH₂CH₂-OH + PCl₅ → CH₃CH₂CH₂Cl + X + HCl\nCH₃CH₂CH₂Cl —(alc. KOH, Δ)→ Y —(HBr / (C₆H₅CO)₂O₂)→ Z",
+    "options": [
+      "X = POCl₃; Z = CH₃-CH(Br)-CH₃",
+      "X = POCl₃; Z = CH₃CH₂CH₂-Br",
+      "X = H₃PO₃; Z = CH₃-CH(Br)-CH₃",
+      "X = H₃PO₃; Z = CH₃CH₂CH₂-Br"
+    ],
+    "correctIndex": 1,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 67
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

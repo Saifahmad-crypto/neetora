@@ -117,7 +117,12 @@
     "chapter": "Organisms and Populations",
     "class": "12",
     "question": "If a population has an age pyramid with a broad base of pre-reproductive individuals, narrower reproductive age group, and very narrow post-reproductive group, the population is:",
-    "options": ["Declining", "Stable", "Expanding (growing)", "Extinct"],
+    "options": [
+      "Declining",
+      "Stable",
+      "Expanding (growing)",
+      "Extinct"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "A triangular-shaped age pyramid with a broad base of pre-reproductive individuals reflects a growing/expanding population.",
     "ncertRef": "Class 12 Biology · Ch 11 (Population Attributes)"
@@ -153,5 +158,68 @@
     "correctIndex": 2,
     "ncertExplanation": "Brood parasitism in birds is a fascinating example of parasitism in which the parasitic bird (cuckoo/koel) lays its eggs in the nest of its host (crow) and lets the host incubate them.",
     "ncertRef": "Class 12 Biology · Ch 11 (Population Interactions – Parasitism)"
+  },
+  {
+    "id": "bio-organism-2026-156",
+    "year": 2026,
+    "chapter": "Organisms and Populations",
+    "class": "12",
+    "question": "Which of the following equations depicts Verhulst-Pearl logistic population growth ?",
+    "options": [
+      "dN/dt = rN ((K+N)/K)",
+      "dN/dt = rN ((K-N)/K)",
+      "dN/dt = rN ((K-N)/N)",
+      "dN/dt = rN (K/(K-N))"
+    ],
+    "correctIndex": 1,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 156
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-organism-2026-165",
+    "year": 2026,
+    "chapter": "Organisms and Populations",
+    "class": "12",
+    "question": "Which one of the following is an appropriate example of 'sexual deceit' ?",
+    "options": [
+      "Female wasp and fig",
+      "Ophrys and bumblebee",
+      "Sea anemone and clown fish",
+      "Cuckoo and crow"
+    ],
+    "correctIndex": 1,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 165
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-organism-2026-180",
+    "year": 2026,
+    "chapter": "Organisms and Populations",
+    "class": "12",
+    "question": "Choose the correct statements regarding population interactions between two species.\nA. In both parasitism and commensalism, only one species benefits and the other species is harmed.\nB. Both species benefit in mutualism.\nC. Both species benefit in commensalism.\nD. In parasitism, only one species benefits and the other species is harmed.\nE. In amensalism, one species is harmed and the other is unaffected.\nChoose the correct answer from the options given below :",
+    "options": [
+      "B and E only",
+      "A and B only",
+      "B, D and E only",
+      "A and D only"
+    ],
+    "correctIndex": 2,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 180
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

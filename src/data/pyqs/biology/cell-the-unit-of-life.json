@@ -798,5 +798,89 @@
     "correctIndex": 1,
     "ncertExplanation": "The outer membrane of the nuclear envelope usually remains continuous with the endoplasmic reticulum and also bears ribosomes on it.",
     "ncertRef": "Class 11 Biology · Ch 8 (Nucleus)"
+  },
+  {
+    "id": "bio-cell-the-2026-106",
+    "year": 2026,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "Which one of the following is the site for active ribosomal RNA synthesis ?",
+    "options": [
+      "Centrosome",
+      "Chromatin",
+      "Nucleolus",
+      "Kinetochore"
+    ],
+    "correctIndex": 2,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 106
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-cell-the-2026-155",
+    "year": 2026,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "Non-membrane bound cell organelles found in both prokaryotic and eukaryotic cells are __________.",
+    "options": [
+      "Ribosomes",
+      "Lysosomes",
+      "Centrosomes",
+      "Mitochondria"
+    ],
+    "correctIndex": 0,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 155
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-cell-the-2026-175",
+    "year": 2026,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "Choose the correct statements regarding cell organelles and their inclusions.\nA. The endomembrane system includes Golgi complex, endoplasmic reticulum and mitochondria.\nB. Rough endoplasmic reticulum bears ribosomes on its surface.\nC. Both mitochondria and plastids have circular DNA.\nD. A network of microtubules, microfilaments and intermediate filaments present in the cytoplasm is called cytoskeleton.\nE. Mitochondrion is a single membrane-bound structure.\nChoose the correct answer from the options given below :",
+    "options": [
+      "A and B only",
+      "A, B and C only",
+      "C, D and E only",
+      "B, C and D only"
+    ],
+    "correctIndex": 3,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 175
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-cell-the-2026-176",
+    "year": 2026,
+    "chapter": "Cell: The Unit of Life",
+    "class": "11",
+    "question": "Select the correct statements regarding cell membrane in eukaryotic cell.\nA. Membrane of human RBCs has approximately 52% protein.\nB. Major phospholipids are arranged in a bilayer.\nC. Extensions of the plasma membrane into the cell form mesosomes.\nD. Tails towards the inner part of lipids are hydrophobic and thus protected from aqueous medium.\nE. Glycocalyx is present on the outer surface of the plasma membrane.\nChoose the correct answer from the options given below :",
+    "options": [
+      "C, D and E only",
+      "B, C and E only",
+      "A, B and D only",
+      "A, C and E only"
+    ],
+    "correctIndex": 2,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 176
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

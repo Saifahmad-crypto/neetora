@@ -53,7 +53,12 @@
     "chapter": "Atomic Structure",
     "class": "11",
     "question": "Which of the following orbitals has the highest energy in a multi-electron atom according to the (n + l) rule?",
-    "options": ["4s", "3d", "4p", "3p"],
+    "options": [
+      "4s",
+      "3d",
+      "4p",
+      "3p"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "n + l values: 3p (4), 4s (4), 3d (5), 4p (5). Between 3d and 4p (both n + l = 5), 4p has higher n and therefore higher energy.",
     "ncertRef": "Class 11 Chemistry · Ch 2 (Energies of Orbitals)"
@@ -96,7 +101,12 @@
     "chapter": "Atomic Structure",
     "class": "11",
     "question": "The total number of orbitals associated with principal quantum number n = 3 is:",
-    "options": ["3", "6", "9", "18"],
+    "options": [
+      "3",
+      "6",
+      "9",
+      "18"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Number of orbitals in shell n is n² = 3² = 9 (one 3s, three 3p, and five 3d orbitals).",
     "ncertRef": "Class 11 Chemistry · Ch 2 (Quantum Numbers)"
@@ -123,7 +133,12 @@
     "chapter": "Atomic Structure",
     "class": "11",
     "question": "What is the energy of an electron in the second orbit (n = 2) of a He⁺ ion (Z = 2)? (Ground state energy of H = −13.6 eV)",
-    "options": ["−3.4 eV", "−13.6 eV", "−27.2 eV", "−54.4 eV"],
+    "options": [
+      "−3.4 eV",
+      "−13.6 eV",
+      "−27.2 eV",
+      "−54.4 eV"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "E_n = −13.6 × (Z² / n²) eV = −13.6 × (2² / 2²) = −13.6 eV.",
     "ncertRef": "Class 11 Chemistry · Ch 2 (Bohr's Model for Hydrogen Atom)"
@@ -143,5 +158,47 @@
     "correctIndex": 1,
     "ncertExplanation": "λ = h / (mv) = (6.626 × 10⁻³⁴) / (0.1 × 10) = 6.626 × 10⁻³⁴ m.",
     "ncertRef": "Class 11 Chemistry · Ch 2 (Dual Behaviour of Matter)"
+  },
+  {
+    "id": "che-atomic-s-2026-49",
+    "year": 2026,
+    "chapter": "Atomic Structure",
+    "class": "11",
+    "question": "Match List I with List II :\nList I (Quantum Numbers 'n' and 'l'):\nA. n = 2, l = 1\nB. n = 4, l = 0\nC. n = 5, l = 3\nD. n = 3, l = 2\nList II (Orbital):\nI. 3d\nII. 2p\nIII. 4s\nIV. 5f\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-IV, B-II, C-III, D-I",
+      "A-II, B-III, C-I, D-IV",
+      "A-II, B-III, C-IV, D-I",
+      "A-I, B-II, C-III, D-IV"
+    ],
+    "correctIndex": 2,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 49
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "che-atomic-s-2026-56",
+    "year": 2026,
+    "chapter": "Atomic Structure",
+    "class": "11",
+    "question": "A bulb is rated at 150 watt, converting 8% energy into light. If energy of one photon is 4.42 × 10⁻¹⁹ J, how many photons are emitted by the bulb per second ?",
+    "options": [
+      "2.71 × 10¹⁹",
+      "4.06 × 10¹⁹",
+      "27.2 × 10¹⁹",
+      "1.35 × 10¹⁹"
+    ],
+    "correctIndex": 0,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 56
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

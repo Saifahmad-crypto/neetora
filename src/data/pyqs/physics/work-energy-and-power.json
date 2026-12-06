@@ -5,7 +5,12 @@
     "chapter": "Work, Energy & Power",
     "class": "11",
     "question": "The potential energy of a long spring when stretched by 2 cm is U. If the spring is stretched by 8 cm, the potential energy stored in it will be:",
-    "options": ["4 U", "8 U", "16 U", "2 U"],
+    "options": [
+      "4 U",
+      "8 U",
+      "16 U",
+      "2 U"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Spring potential energy U = ½kx², so U ∝ x². When x increases 4 times (from 2 cm to 8 cm), potential energy becomes 4² = 16 U.",
     "ncertRef": "Class 11 Physics · Ch 5 (Potential Energy of a Spring)"
@@ -16,7 +21,12 @@
     "chapter": "Work, Energy & Power",
     "class": "11",
     "question": "An electric lift with a maximum load of 2000 kg (lift + passengers) is moving up with a constant speed of 1.5 m/s. The frictional force opposing the motion is 3000 N. The minimum power delivered by the motor to the lift is (g = 10 m/s²):",
-    "options": ["23,000 W", "30,000 W", "34,500 W", "20,000 W"],
+    "options": [
+      "23,000 W",
+      "30,000 W",
+      "34,500 W",
+      "20,000 W"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Total downward force F = mg + f = 2000(10) + 3000 = 23,000 N. Minimum power P = F·v = 23,000 × 1.5 = 34,500 W.",
     "ncertRef": "Class 11 Physics · Ch 5 (Power)"
@@ -43,7 +53,12 @@
     "chapter": "Work, Energy & Power",
     "class": "11",
     "question": "If the linear momentum of a body increases by 50%, its kinetic energy increases by:",
-    "options": ["50%", "100%", "125%", "225%"],
+    "options": [
+      "50%",
+      "100%",
+      "125%",
+      "225%"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "K = p² / (2m). New p′ = 1.5p, so K′ = (1.5)² K = 2.25 K, which is a 125% increase.",
     "ncertRef": "Class 11 Physics · Ch 5 (Kinetic Energy)"
@@ -70,7 +85,12 @@
     "chapter": "Work, Energy & Power",
     "class": "11",
     "question": "A force F = 20 + 10y acts on a particle in y-direction where F is in newton and y in metre. Work done by this force to move the particle from y = 0 to y = 1 m is:",
-    "options": ["20 J", "25 J", "30 J", "5 J"],
+    "options": [
+      "20 J",
+      "25 J",
+      "30 J",
+      "5 J"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "W = ∫₀¹ (20 + 10y) dy = [20y + 5y²]₀¹ = 20 + 5 = 25 J.",
     "ncertRef": "Class 11 Physics · Ch 5 (Work Done by a Variable Force)"
@@ -81,7 +101,12 @@
     "chapter": "Work, Energy & Power",
     "class": "11",
     "question": "A body of mass 4 kg initially at rest is subject to a force of 16 N. What is the kinetic energy acquired by the body at the end of 10 s?",
-    "options": ["1600 J", "3200 J", "6400 J", "800 J"],
+    "options": [
+      "1600 J",
+      "3200 J",
+      "6400 J",
+      "800 J"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "a = F/m = 16/4 = 4 m/s². After 10 s, v = 4 × 10 = 40 m/s. K = ½mv² = 0.5 × 4 × 1600 = 3200 J.",
     "ncertRef": "Class 11 Physics · Ch 5 (Work-Energy Theorem)"
@@ -108,7 +133,12 @@
     "chapter": "Work, Energy & Power",
     "class": "11",
     "question": "A bob of mass m suspended by a light string of length L is given a horizontal velocity v₀ at the lowest point such that it just completes a vertical circle. The minimum velocity v₀ required at the lowest point is:",
-    "options": ["√(2gL)", "√(3gL)", "√(4gL)", "√(5gL)"],
+    "options": [
+      "√(2gL)",
+      "√(3gL)",
+      "√(4gL)",
+      "√(5gL)"
+    ],
     "correctIndex": 3,
     "ncertExplanation": "To just complete a vertical circle, tension at the topmost point is zero (v_top = √(gL)). By energy conservation, ½mv₀² = ½mgL + 2mgL ⇒ v₀ = √(5gL).",
     "ncertRef": "Class 11 Physics · Ch 5 (Motion in a Vertical Circle)"
@@ -119,9 +149,98 @@
     "chapter": "Work, Energy & Power",
     "class": "11",
     "question": "A particle moves from position r₁ = (3î + 2ĵ − 6k̂) m to position r₂ = (14î + 13ĵ + 9k̂) m under the action of a force F = (4î + ĵ + 3k̂) N. The work done by the force is:",
-    "options": ["50 J", "75 J", "100 J", "125 J"],
+    "options": [
+      "50 J",
+      "75 J",
+      "100 J",
+      "125 J"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Displacement Δr = r₂ − r₁ = 11î + 11ĵ + 15k̂. Work W = F·Δr = 4(11) + 1(11) + 3(15) = 44 + 11 + 45 = 100 J.",
     "ncertRef": "Class 11 Physics · Ch 5 (Work)"
+  },
+  {
+    "id": "phy-work-ene-2025-5",
+    "year": 2025,
+    "chapter": "Work, Energy & Power",
+    "class": "11",
+    "question": "The kinetic energies of two similar cars A and B are 100 J and 225 J respectively. On applying breaks, car A stops after 1000 m and car B stops after 1500 m. If F_A and F_B are the forces applied by the breaks on cars A and B, respectively, then the ratio F_A / F_B is",
+    "options": [
+      "3/2",
+      "2/3",
+      "1/3",
+      "1/2"
+    ],
+    "correctIndex": 1,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2025-45": 5
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "phy-work-ene-2025-7",
+    "year": 2025,
+    "chapter": "Work, Energy & Power",
+    "class": "11",
+    "question": "A bob of heavy mass m is suspended by a light string of length l. The bob is given a horizontal velocity v₀ as shown in figure. If the string gets slack at some point P making an angle θ from the horizontal, the ratio of the speed v of the bob at point P to its initial speed v₀ is :",
+    "options": [
+      "(sin θ)^(1/2)",
+      "(1 / (2 + 3 sin θ))^(1/2)",
+      "(cos θ / (2 + 3 sin θ))^(1/2)",
+      "(sin θ / (2 + 3 sin θ))^(1/2)"
+    ],
+    "correctIndex": 3,
+    "needsImage": true,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2025-45": 7
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "phy-work-ene-2026-16",
+    "year": 2026,
+    "chapter": "Work, Energy & Power",
+    "class": "11",
+    "question": "The sum of kinetic energy and potential energy of a simple pendulum bob is 0.02 joule. The speed of the simple pendulum bob at equilibrium position is approximately : (Consider mass of the bob = 20 g)",
+    "options": [
+      "0.2 m/s",
+      "1.41 m/s",
+      "14.1 m/s",
+      "2.0 m/s"
+    ],
+    "correctIndex": 1,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 16
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "phy-work-ene-2026-24",
+    "year": 2026,
+    "chapter": "Work, Energy & Power",
+    "class": "11",
+    "question": "The power of a crane, which lifts a mass of 1000 kg to a height of 20 m in 10 s is : (g = 9.8 m/s²)",
+    "options": [
+      "19.6 W",
+      "39.2 W",
+      "19.6 kW",
+      "39.2 kW"
+    ],
+    "correctIndex": 2,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 24
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

@@ -5,7 +5,12 @@
     "chapter": "Biomolecules",
     "class": "12",
     "question": "Which of the following is a non-reducing sugar?",
-    "options": ["Glucose", "Maltose", "Lactose", "Sucrose"],
+    "options": [
+      "Glucose",
+      "Maltose",
+      "Lactose",
+      "Sucrose"
+    ],
     "correctIndex": 3,
     "ncertExplanation": "In sucrose, the reducing groups of glucose (C1) and fructose (C2) are involved in glycosidic bond formation, so sucrose is a non-reducing sugar.",
     "ncertRef": "Class 12 Chemistry · Ch 10 (Disaccharides)"
@@ -16,7 +21,12 @@
     "chapter": "Biomolecules",
     "class": "12",
     "question": "Which nitrogenous base is present in RNA but NOT in DNA?",
-    "options": ["Adenine", "Guanine", "Cytosine", "Uracil"],
+    "options": [
+      "Adenine",
+      "Guanine",
+      "Cytosine",
+      "Uracil"
+    ],
     "correctIndex": 3,
     "ncertExplanation": "DNA contains A, G, C, and T (thymine), whereas RNA contains A, G, C, and U (uracil).",
     "ncertRef": "Class 12 Chemistry · Ch 10 (Nucleic Acids)"
@@ -27,7 +37,12 @@
     "chapter": "Biomolecules",
     "class": "12",
     "question": "Deficiency of which vitamin causes scurvy (bleeding gums)?",
-    "options": ["Vitamin A", "Vitamin B₁", "Vitamin C", "Vitamin D"],
+    "options": [
+      "Vitamin A",
+      "Vitamin B₁",
+      "Vitamin C",
+      "Vitamin D"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Deficiency of Vitamin C (ascorbic acid) causes scurvy.",
     "ncertRef": "Class 12 Chemistry · Ch 10 (Vitamins)"
@@ -38,7 +53,12 @@
     "chapter": "Biomolecules",
     "class": "12",
     "question": "Which of the following naturally occurring α-amino acids is optically inactive?",
-    "options": ["Alanine", "Glycine", "Valine", "Serine"],
+    "options": [
+      "Alanine",
+      "Glycine",
+      "Valine",
+      "Serine"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Glycine (H₂N–CH₂–COOH) lacks an asymmetric α-carbon atom, so it is optically inactive.",
     "ncertRef": "Class 12 Chemistry · Ch 10 (Proteins – Amino Acids)"
@@ -97,7 +117,12 @@
     "chapter": "Biomolecules",
     "class": "12",
     "question": "Which of the following vitamins is fat-soluble?",
-    "options": ["Vitamin B₁", "Vitamin B₁₂", "Vitamin C", "Vitamin D"],
+    "options": [
+      "Vitamin B₁",
+      "Vitamin B₁₂",
+      "Vitamin C",
+      "Vitamin D"
+    ],
     "correctIndex": 3,
     "ncertExplanation": "Vitamins A, D, E, and K are fat-soluble, whereas B-group vitamins and Vitamin C are water-soluble.",
     "ncertRef": "Class 12 Chemistry · Ch 10 (Classification of Vitamins)"
@@ -133,5 +158,26 @@
     "correctIndex": 2,
     "ncertExplanation": "A nucleoside consists of a nitrogenous base attached to a pentose sugar, whereas a nucleotide additionally has a phosphate group attached at the 5' position of the sugar.",
     "ncertRef": "Class 12 Chemistry · Ch 10 (Nucleic Acids)"
+  },
+  {
+    "id": "che-biomolec-2026-51",
+    "year": 2026,
+    "chapter": "Biomolecules",
+    "class": "12",
+    "question": "The correct statement with regard to the secondary structure of DNA/RNA is :",
+    "options": [
+      "RNA possesses a single strand helix structure and contains thymine as one of the four bases.",
+      "DNA possesses a double strand helix structure and contains thymine as one of the four bases.",
+      "RNA possesses a double strand helix structure and contains uracil as one of the four bases.",
+      "DNA possesses a single strand helix structure and contains uracil as one of the four bases."
+    ],
+    "correctIndex": 1,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 51
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

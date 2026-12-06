@@ -9,8 +9,12 @@ export interface NcertMcq {
   ncertRef: string
   question: string
   options: string[]
-  correctIndex: number
+  correctIndex: number | null
   explanation: string
+  needsImage?: boolean
+  imageUrl?: string
+  chapterVerified?: boolean
+  setNumbers?: Record<string, number>
 }
 
 export const NCERT_QUESTION_BANK: NcertMcq[] = [

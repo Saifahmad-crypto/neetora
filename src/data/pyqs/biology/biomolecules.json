@@ -798,5 +798,110 @@
     "correctIndex": 1,
     "ncertExplanation": "The protein portion of such enzymes is called the apoenzyme, and the non-protein constituent is the cofactor. Catalytic activity is lost when the cofactor is removed from the enzyme.",
     "ncertRef": "Class 11 Biology · Ch 9 (Cofactors)"
+  },
+  {
+    "id": "bio-biomolec-2026-98",
+    "year": 2026,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "Alpha-helix is found in which level of protein structure ?",
+    "options": [
+      "Secondary structure",
+      "Tertiary structure",
+      "Primary structure",
+      "Quaternary structure"
+    ],
+    "correctIndex": 0,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 98
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-biomolec-2026-123",
+    "year": 2026,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "Identify the correct statements about biomolecules.\nA. Lipids are generally water soluble.\nB. Proteins are polypeptides.\nC. Polysaccharides are long chains of sugars.\nD. Adenine and guanine are substituted pyrimidines.\nE. Almost all enzymes are proteins.\nChoose the correct answer from the options given below :",
+    "options": [
+      "B, D and E only",
+      "B, C and E only",
+      "A, B and C only",
+      "C, D and E only"
+    ],
+    "correctIndex": 1,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 123
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-biomolec-2026-126",
+    "year": 2026,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "Which of the following statements are correct regarding amino acids ?\nA. They are substituted methanes.\nB. Serine is an aromatic amino acid.\nC. Valine is a neutral amino acid.\nD. Lysine is an acidic amino acid.\nChoose the correct answer from the options given below :",
+    "options": [
+      "C and D only",
+      "B and C only",
+      "A and C only",
+      "A and B only"
+    ],
+    "correctIndex": 2,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 126
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-biomolec-2026-133",
+    "year": 2026,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "Match List I with List II :\nList I:\nA. Trypsin\nB. Morphine\nC. Concanavalin A\nD. Collagen\nList II:\nI. Intercellular ground substance\nII. Lectin\nIII. Enzyme\nIV. Alkaloid\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-III, B-IV, C-II, D-I",
+      "A-I, B-II, C-III, D-IV",
+      "A-IV, B-III, C-II, D-I",
+      "A-III, B-II, C-IV, D-I"
+    ],
+    "correctIndex": 0,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 133
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-biomolec-2026-141",
+    "year": 2026,
+    "chapter": "Biomolecules",
+    "class": "11",
+    "question": "The following reaction depicts the activity of a particular class of enzymes :\nC(X) - C(Y) —(E)→ X - Y + C = C\n(Substrate)         (Product)  (Product)\nIdentify the enzyme class 'E' from the following options :",
+    "options": [
+      "Transferases",
+      "Isomerases",
+      "Lyases",
+      "Ligases"
+    ],
+    "correctIndex": 2,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 141
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

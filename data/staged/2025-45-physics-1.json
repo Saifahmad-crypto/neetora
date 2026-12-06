@@ -1,0 +1,251 @@
+[
+  {
+    "qNo": 1,
+    "subject": "Physics",
+    "class": "11",
+    "chapter": "Mechanical Properties of Fluids",
+    "needsImage": true,
+    "page": 2,
+    "question": "Consider a water tank shown in the figure. It has one wall at x = L and can be taken to be very wide in the z direction. When filled with a liquid of surface tension S and density ρ, the liquid surface makes angle θ₀ (θ₀ << 1) with the x-axis at x = L. If y(x) is the height of the surface then the equation for y(x) is : (take θ(x) = sin θ(x) = tan θ(x) = dy/dx, g is the acceleration due to gravity)",
+    "options": [
+      "d²y/dx² = (ρg/S) x",
+      "d²y/dx² = (ρg/S) y",
+      "d²y/dx² = √(ρg/S)",
+      "dy/dx = √(ρg/S) x"
+    ]
+  },
+  {
+    "qNo": 2,
+    "subject": "Physics",
+    "class": "12",
+    "chapter": "Ray Optics",
+    "needsImage": false,
+    "question": "A microscope has an objective of focal length 2 cm, eyepiece of focal length 4 cm and the tube length of 40 cm. If the distance of distinct vision of eye is 25 cm, the magnification in the microscope is",
+    "options": ["100", "125", "150", "250"]
+  },
+  {
+    "qNo": 3,
+    "subject": "Physics",
+    "class": "12",
+    "chapter": "Moving Charges & Magnetism",
+    "needsImage": false,
+    "question": "An electron (mass 9×10⁻³¹ kg and charge 1.6×10⁻¹⁹ C) moving with speed c/100 (c = speed of light) is injected into a magnetic field B⃗ of magnitude 9×10⁻⁴ T perpendicular to its direction of motion. We wish to apply an uniform electric field E⃗ together with the magnetic field so that the electron does not deflect from its path. Then (speed of light c = 3×10⁸ ms⁻¹)",
+    "options": [
+      "E⃗ is perpendicular to B⃗ and its magnitude is 27×10⁴ V m⁻¹",
+      "E⃗ is perpendicular to B⃗ and its magnitude is 27×10² V m⁻¹",
+      "E⃗ is parallel to B⃗ and its magnitude is 27×10² V m⁻¹",
+      "E⃗ is parallel to B⃗ and its magnitude is 27×10⁴ V m⁻¹"
+    ]
+  },
+  {
+    "qNo": 4,
+    "subject": "Physics",
+    "class": "11",
+    "chapter": "Laws of Motion",
+    "needsImage": false,
+    "question": "There are two inclined surfaces of equal length (L) and same angle of inclination 45° with the horizontal. One of them is rough and the other is perfectly smooth. A given body takes 2 times as much time to slide down on rough surface than on the smooth surface. The coefficient of kinetic friction (μ_k) between the object and the rough surface is close to",
+    "options": ["0.25", "0.40", "0.5", "0.75"]
+  },
+  {
+    "qNo": 5,
+    "subject": "Physics",
+    "class": "11",
+    "chapter": "Work, Energy & Power",
+    "needsImage": false,
+    "question": "The kinetic energies of two similar cars A and B are 100 J and 225 J respectively. On applying breaks, car A stops after 1000 m and car B stops after 1500 m. If F_A and F_B are the forces applied by the breaks on cars A and B, respectively, then the ratio F_A / F_B is",
+    "options": ["3/2", "2/3", "1/3", "1/2"]
+  },
+  {
+    "qNo": 6,
+    "subject": "Physics",
+    "class": "12",
+    "chapter": "Current Electricity",
+    "needsImage": true,
+    "page": 3,
+    "question": "The current passing through the battery in the given circuit, is :",
+    "options": ["2.0 A", "0.5 A", "2.5 A", "1.5 A"]
+  },
+  {
+    "qNo": 7,
+    "subject": "Physics",
+    "class": "11",
+    "chapter": "Work, Energy & Power",
+    "needsImage": true,
+    "page": 4,
+    "question": "A bob of heavy mass m is suspended by a light string of length l. The bob is given a horizontal velocity v₀ as shown in figure. If the string gets slack at some point P making an angle θ from the horizontal, the ratio of the speed v of the bob at point P to its initial speed v₀ is :",
+    "options": [
+      "(sin θ)^(1/2)",
+      "(1 / (2 + 3 sin θ))^(1/2)",
+      "(cos θ / (2 + 3 sin θ))^(1/2)",
+      "(sin θ / (2 + 3 sin θ))^(1/2)"
+    ]
+  },
+  {
+    "qNo": 8,
+    "subject": "Physics",
+    "class": "12",
+    "chapter": "Semiconductors",
+    "needsImage": true,
+    "page": 4,
+    "question": "The output (Y) of the given logic implementation is similar to the output of an/a _________ gate.",
+    "options": ["AND", "NAND", "OR", "NOR"]
+  },
+  {
+    "qNo": 9,
+    "subject": "Physics",
+    "class": "12",
+    "chapter": "Electromagnetic Waves",
+    "needsImage": false,
+    "question": "The electric field in a plane electromagnetic wave is given by E_z = 60 cos (5x + 1.5×10⁹ t) V/m. Then expression for the corresponding magnetic field is (here subscripts denote the direction of the field) :",
+    "options": [
+      "B_y = 2×10⁻⁷ cos (5x + 1.5×10⁹ t) T",
+      "B_x = 2×10⁻⁷ cos (5x + 1.5×10⁹ t) T",
+      "B_z = 60 cos (5x + 1.5×10⁹ t) T",
+      "B_y = 60 sin (5x + 1.5×10⁹ t) T"
+    ]
+  },
+  {
+    "qNo": 10,
+    "subject": "Physics",
+    "class": "11",
+    "chapter": "Laws of Motion",
+    "needsImage": false,
+    "question": "A ball of mass 0.5 kg is dropped from a height of 40 m. The ball hits the ground and rises to a height of 10 m. The impulse imparted to the ball during its collision with the ground is (Take g = 9.8 m/s²)",
+    "options": ["21 NS", "7 NS", "0", "84 NS"]
+  },
+  {
+    "qNo": 11,
+    "subject": "Physics",
+    "class": "12",
+    "chapter": "Electromagnetic Induction",
+    "needsImage": true,
+    "page": 5,
+    "question": "AB is a part of an electrical circuit (see figure). The potential difference \"V_A - V_B\", at the instant when current i = 2 A and is increasing at a rate of 1 amp/second is :",
+    "options": ["5 volt", "6 volt", "9 volt", "10 volt"]
+  },
+  {
+    "qNo": 12,
+    "subject": "Physics",
+    "class": "12",
+    "chapter": "Moving Charges & Magnetism",
+    "needsImage": false,
+    "question": "A 2 amp current is flowing through two different small circular copper coils having radii ratio 1:2. The ratio of their respective magnetic moments will be",
+    "options": ["1:4", "1:2", "2:1", "4:1"]
+  },
+  {
+    "qNo": 13,
+    "subject": "Physics",
+    "class": "12",
+    "chapter": "Ray Optics",
+    "needsImage": false,
+    "question": "In a certain camera, a combination of four similar thin convex lenses are arranged axially in contact. Then the power of the combination and the total magnification in comparison to the power (p) and magnification (m) for each lens will be, respectively -",
+    "options": [
+      "4p and 4m",
+      "p⁴ and 4m",
+      "4p and m⁴",
+      "p⁴ and m⁴"
+    ]
+  },
+  {
+    "qNo": 14,
+    "subject": "Physics",
+    "class": "11",
+    "chapter": "Kinetic Theory",
+    "needsImage": false,
+    "question": "An oxygen cylinder of volume 30 litre has 18.20 moles of oxygen. After some oxygen is withdrawn from the cylinder, its gauge pressure drops to 11 atmospheric pressure at temperature 27°C. The mass of the oxygen withdrawn from the cylinder is nearly equal to : [Given, R = 100/12 J mol⁻¹ K⁻¹, and molecular mass of O₂ = 32, 1 atm pressure = 1.01 × 10⁵ N/m]",
+    "options": ["0.125 kg", "0.144 kg", "0.116 kg", "0.156 kg"]
+  },
+  {
+    "qNo": 15,
+    "subject": "Physics",
+    "class": "11",
+    "chapter": "Motion in a Straight Line",
+    "needsImage": false,
+    "question": "In some appropriate units, time (t) and position (x) relation of a moving particle is given by t = x² + x. The acceleration of the particle is",
+    "options": [
+      "-2 / (x+2)³",
+      "-2 / (2x+1)³",
+      "+2 / (x+1)³",
+      "+2 / (2x+1)"
+    ]
+  },
+  {
+    "qNo": 16,
+    "subject": "Physics",
+    "class": "12",
+    "chapter": "Alternating Current",
+    "needsImage": false,
+    "question": "To an ac power supply of 220 V at 50 Hz, a resistor of 20 Ω, a capacitor of reactance 25 Ω and an inductor of reactance 45 Ω are connected in series. The corresponding current in the circuit and the phase angle between the current and the voltage is, respectively -",
+    "options": [
+      "7.8 A and 30°",
+      "7.8 A and 45°",
+      "15.6 A and 30°",
+      "15.6 A and 45°"
+    ]
+  },
+  {
+    "qNo": 17,
+    "subject": "Physics",
+    "class": "11",
+    "chapter": "System of Particles & Rotational Motion",
+    "needsImage": false,
+    "question": "The Sun rotates around its centre once in 27 days. What will be the period of revolution if the Sun were to expand to twice its present radius without any external influence? Assume the Sun to be a sphere of uniform density.",
+    "options": ["100 days", "105 days", "115 days", "108 days"]
+  },
+  {
+    "qNo": 18,
+    "subject": "Physics",
+    "class": "12",
+    "chapter": "Modern Physics",
+    "needsImage": false,
+    "question": "A model for quantized motion of an electron in a uniform magnetic field B states that the flux passing through the orbit of the electron is n(h/e) where n is an integer, h is Planck's constant and e is the magnitude of electron's charge. According to the model, the magnetic moment of an electron in its lowest energy state will be (m is the mass of the electron)",
+    "options": [
+      "he / (πm)",
+      "he / (2πm)",
+      "heB / (πm)",
+      "heB / (2πm)"
+    ]
+  },
+  {
+    "qNo": 19,
+    "subject": "Physics",
+    "class": "11",
+    "chapter": "Thermal Properties of Matter",
+    "needsImage": true,
+    "page": 7,
+    "question": "Three identical heat conducting rods are connected in series as shown in the figure. The rods on the sides have thermal conductivity 2K while that in the middle has thermal conductivity K. The left end of the combination is maintained at temperature 3T and the right end at T. The rods are thermally insulated from outside. In steady state, temperature at the left junction is T₁ and that at the right junction is T₂. The ratio T₁/T₂ is",
+    "options": ["3/2", "4/3", "5/3", "5/4"]
+  },
+  {
+    "qNo": 20,
+    "subject": "Physics",
+    "class": "12",
+    "chapter": "Electrostatic Potential & Capacitance",
+    "needsImage": false,
+    "question": "The plates of a parallel plate capacitor are separated by d. Two slabs of different dielectric constant K₁ and K₂ with thickness 3/8 d and d/2, respectively are inserted in the capacitor. Due to this, the capacitance becomes two times larger than when there is nothing between the plates. If K₁ = 1.25 K₂, the value of K₁ is :",
+    "options": ["2.66", "2.33", "1.60", "1.33"]
+  },
+  {
+    "qNo": 21,
+    "subject": "Physics",
+    "class": "11",
+    "chapter": "Motion in a Straight Line",
+    "needsImage": false,
+    "question": "Two cities X and Y are connected by a regular bus service with a bus leaving in either direction every T min. A girl is driving scooty with a speed of 60 km/h in the direction X to Y notices that a bus goes past her every 30 minutes in the direction of her motion, and every 10 minutes in the opposite direction. Choose the correct option for the period T of the bus service and the speed (assumed constant) of the buses.",
+    "options": [
+      "9 min, 40 km/h",
+      "25 min, 100 km/h",
+      "10 min, 90 km/h",
+      "15 min, 120 km/h"
+    ]
+  },
+  {
+    "qNo": 22,
+    "subject": "Physics",
+    "class": "11",
+    "chapter": "System of Particles & Rotational Motion",
+    "needsImage": false,
+    "question": "A uniform rod of mass 20 kg and length 5 m leans against a smooth vertical wall making an angle of 60° with it. The other end rests on a rough horizontal floor. The friction force that the floor exerts on the rod is (take g = 10 m/s²)",
+    "options": ["100 N", "100√3 N", "200 N", "200√3 N"]
+  }
+]

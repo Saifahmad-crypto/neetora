@@ -37,7 +37,12 @@
     "chapter": "Thermodynamics",
     "class": "11",
     "question": "Which of the following is an intensive property?",
-    "options": ["Mass", "Volume", "Enthalpy", "Temperature"],
+    "options": [
+      "Mass",
+      "Volume",
+      "Enthalpy",
+      "Temperature"
+    ],
     "correctIndex": 3,
     "ncertExplanation": "Temperature is independent of the quantity or size of matter present in the system, so it is an intensive property.",
     "ncertRef": "Class 11 Chemistry · Ch 5 (Extensive and Intensive Properties)"
@@ -80,7 +85,12 @@
     "chapter": "Thermodynamics",
     "class": "11",
     "question": "Which law of thermodynamics states that the entropy of a pure crystalline substance at absolute zero (0 K) is zero?",
-    "options": ["Zeroth law", "First law", "Second law", "Third law"],
+    "options": [
+      "Zeroth law",
+      "First law",
+      "Second law",
+      "Third law"
+    ],
     "correctIndex": 3,
     "ncertExplanation": "The Third Law of Thermodynamics states that the entropy of any pure crystalline substance approaches zero as the temperature approaches absolute zero.",
     "ncertRef": "Class 11 Chemistry · Ch 5 (Spontaneity – Entropy)"
@@ -107,7 +117,12 @@
     "chapter": "Thermodynamics",
     "class": "11",
     "question": "If 500 J of heat is absorbed by a system and 200 J of work is done by the system, the change in internal energy ΔU (using ΔU = q + w) is:",
-    "options": ["+700 J", "+300 J", "−300 J", "−700 J"],
+    "options": [
+      "+700 J",
+      "+300 J",
+      "−300 J",
+      "−700 J"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Heat absorbed q = +500 J; work done by the system w = −200 J. Therefore ΔU = q + w = +500 − 200 = +300 J.",
     "ncertRef": "Class 11 Chemistry · Ch 5 (First Law of Thermodynamics)"
@@ -118,7 +133,12 @@
     "chapter": "Thermodynamics",
     "class": "11",
     "question": "For the sublimation of solid camphor, camphor(s) → camphor(g), the entropy change ΔS is:",
-    "options": ["Positive", "Negative", "Zero", "Infinite"],
+    "options": [
+      "Positive",
+      "Negative",
+      "Zero",
+      "Infinite"
+    ],
     "correctIndex": 0,
     "ncertExplanation": "Sublimation converts an ordered solid into a disordered gas, so randomness increases and ΔS > 0 (positive).",
     "ncertRef": "Class 11 Chemistry · Ch 5 (Entropy and Spontaneity)"
@@ -129,9 +149,56 @@
     "chapter": "Thermodynamics",
     "class": "11",
     "question": "At equilibrium, the value of Gibbs energy change ΔG for a process at constant temperature and pressure is:",
-    "options": ["Positive", "Negative", "Zero", "Maximum"],
+    "options": [
+      "Positive",
+      "Negative",
+      "Zero",
+      "Maximum"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "For a system in equilibrium at constant temperature and pressure, ΔG = 0.",
     "ncertRef": "Class 11 Chemistry · Ch 5 (Gibbs Energy Change)"
+  },
+  {
+    "id": "che-thermody-2026-48",
+    "year": 2026,
+    "chapter": "Thermodynamics",
+    "class": "11",
+    "question": "Consider the following reaction : 2A (g) + B (g) → 2D (g)\nΔU° = -10 kJ mol⁻¹ and ΔS° = -44 J K⁻¹ at 298 K.\nIdentify the correct option with ΔG° for the reaction and spontaneity of the reaction at 298 K. (Given : R = 8.31 J mol⁻¹ K⁻¹)",
+    "options": [
+      "-1.635 kJ mol⁻¹, spontaneous",
+      "-0.63568 kJ mol⁻¹, spontaneous",
+      "+0.63568 kJ mol⁻¹, non-spontaneous",
+      "+1.635 kJ mol⁻¹, non-spontaneous"
+    ],
+    "correctIndex": 2,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 48
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "che-thermody-2026-74",
+    "year": 2026,
+    "chapter": "Thermodynamics",
+    "class": "11",
+    "question": "At a certain temperature, T (K), during a process, 500 J is absorbed by the system and work of 200 J is done by the system. Then change in internal energy of the system is :",
+    "options": [
+      "400 J",
+      "300 J",
+      "700 J",
+      "500 J"
+    ],
+    "correctIndex": 1,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 74
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

@@ -69,7 +69,12 @@
     "chapter": "Sexual Reproduction in Flowering Plants",
     "class": "12",
     "question": "Persistent nucellus in the seed (seen in black pepper and beet) is known as:",
-    "options": ["Pericarp", "Perisperm", "Scutellum", "Coleorhiza"],
+    "options": [
+      "Pericarp",
+      "Perisperm",
+      "Scutellum",
+      "Coleorhiza"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Occasionally, in some seeds such as black pepper and beet, remnants of nucellus are also persistent. This residual, persistent nucellus is the perisperm.",
     "ncertRef": "Class 12 Biology · Ch 1 (Post-fertilisation: Seed)"
@@ -112,7 +117,12 @@
     "chapter": "Sexual Reproduction in Flowering Plants",
     "class": "12",
     "question": "In double fertilisation, the Primary Endosperm Nucleus (PEN) formed by triple fusion is:",
-    "options": ["Haploid", "Diploid", "Triploid", "Tetraploid"],
+    "options": [
+      "Haploid",
+      "Diploid",
+      "Triploid",
+      "Tetraploid"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Triple fusion involves the fusion of one haploid male gamete with two haploid polar nuclei located in the central cell to produce a triploid primary endosperm nucleus (PEN).",
     "ncertRef": "Class 12 Biology · Ch 1 (Double Fertilisation)"
@@ -123,7 +133,12 @@
     "chapter": "Sexual Reproduction in Flowering Plants",
     "class": "12",
     "question": "Transfer of pollen grains from the anther to the stigma of another flower of the same plant is called:",
-    "options": ["Autogamy", "Geitonogamy", "Xenogamy", "Cleistogamy"],
+    "options": [
+      "Autogamy",
+      "Geitonogamy",
+      "Xenogamy",
+      "Cleistogamy"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Geitonogamy is the transfer of pollen grains from the anther to the stigma of another flower of the same plant; functionally it is cross-pollination involving a pollinating agent, but genetically it is similar to autogamy.",
     "ncertRef": "Class 12 Biology · Ch 1 (Kinds of Pollination)"
@@ -134,7 +149,12 @@
     "chapter": "Sexual Reproduction in Flowering Plants",
     "class": "12",
     "question": "Production of seeds without fertilisation (as seen in some species of Asteraceae and grasses) is called:",
-    "options": ["Parthenocarpy", "Apomixis", "Polyembryony", "Syngamy"],
+    "options": [
+      "Parthenocarpy",
+      "Apomixis",
+      "Polyembryony",
+      "Syngamy"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Some flowering plants such as some species of Asteraceae and grasses have evolved a special mechanism to produce seeds without fertilisation, called apomixis.",
     "ncertRef": "Class 12 Biology · Ch 1 (Apomixis and Polyembryony)"
@@ -778,5 +798,68 @@
     "correctIndex": 1,
     "ncertExplanation": "As the seed matures, its water content is reduced and seeds become relatively dry (10-15 per cent moisture by mass). The general metabolic activity of the embryo slows down. The embryo may enter a state of inactivity called dormancy, or if favourable conditions are available (adequate moisture, oxygen and suitable temperature), they germinate.",
     "ncertRef": "Class 12 Biology · Ch 1 (Post-fertilisation: Seed)"
+  },
+  {
+    "id": "bio-sexual-r-2026-122",
+    "year": 2026,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "Arrange the following in the correct developmental sequence related to microsporogenesis :\nA. Microspore tetrads\nB. Sporogenous tissue\nC. Pollen grains\nD. Pollen mother cells\nChoose the correct answer from the options given below :",
+    "options": [
+      "D, A, C, B",
+      "B, D, A, C",
+      "B, D, C, A",
+      "A, D, C, B"
+    ],
+    "correctIndex": 1,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 122
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-sexual-r-2026-129",
+    "year": 2026,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "Which one of the following is a triploid cell ?",
+    "options": [
+      "Synergid",
+      "Central cell",
+      "Zygote",
+      "Primary endosperm cell"
+    ],
+    "correctIndex": 3,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 129
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-sexual-r-2026-130",
+    "year": 2026,
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "class": "12",
+    "question": "Which one of the following types of pollination brings genetically different types of pollen grains to the stigma ?",
+    "options": [
+      "Autogamy",
+      "Xenogamy",
+      "Geitonogamy",
+      "Cleistogamy"
+    ],
+    "correctIndex": 1,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 130
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

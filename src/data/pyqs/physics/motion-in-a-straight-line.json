@@ -21,7 +21,12 @@
     "chapter": "Motion in a Straight Line",
     "class": "11",
     "question": "A ball is thrown vertically downward with a velocity of 20 m/s from the top of a tower. It hits the ground after some time with a velocity of 80 m/s. The height of the tower is (g = 10 m/s²):",
-    "options": ["360 m", "340 m", "320 m", "300 m"],
+    "options": [
+      "360 m",
+      "340 m",
+      "320 m",
+      "300 m"
+    ],
     "correctIndex": 3,
     "ncertExplanation": "Using v² = u² + 2gh: 80² = 20² + 2(10)h ⇒ 6400 − 400 = 20h ⇒ h = 6000 / 20 = 300 m.",
     "ncertRef": "Class 11 Physics · Ch 2 (Kinematic Equations)"
@@ -48,7 +53,12 @@
     "chapter": "Motion in a Straight Line",
     "class": "11",
     "question": "A ball is thrown vertically upward with velocity u. The ratio of distances travelled by it in the first half of its ascent time and the second half of its ascent time is:",
-    "options": ["1 : 1", "2 : 1", "3 : 1", "4 : 1"],
+    "options": [
+      "1 : 1",
+      "2 : 1",
+      "3 : 1",
+      "4 : 1"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Time of ascent T = u/g, max height H = u²/(2g). In the second half of ascent (from T/2 to T), distance covered is ½g(T/2)² = H/4. Thus distance in first half = 3H/4, giving ratio 3 : 1.",
     "ncertRef": "Class 11 Physics · Ch 2 (Motion Under Gravity)"
@@ -107,7 +117,12 @@
     "chapter": "Motion in a Straight Line",
     "class": "11",
     "question": "A car moving along a straight highway with speed of 126 km/h is brought to a stop within a distance of 200 m. What is the retardation of the car (assumed uniform)?",
-    "options": ["3.06 m/s²", "2.05 m/s²", "4.06 m/s²", "1.53 m/s²"],
+    "options": [
+      "3.06 m/s²",
+      "2.05 m/s²",
+      "4.06 m/s²",
+      "1.53 m/s²"
+    ],
     "correctIndex": 0,
     "ncertExplanation": "u = 126 km/h = 126 × 5/18 = 35 m/s. Using v² = u² + 2as with v = 0, a = −35² / (2 × 200) = −1225 / 400 = −3.06 m/s².",
     "ncertRef": "Class 11 Physics · Ch 2 (NCERT Example 2.6)"
@@ -134,9 +149,98 @@
     "chapter": "Motion in a Straight Line",
     "class": "11",
     "question": "If the position of a particle is given by x(t) = 4t² − 16t + 20 (in metres), at what time t is its instantaneous velocity zero?",
-    "options": ["1 s", "2 s", "4 s", "8 s"],
+    "options": [
+      "1 s",
+      "2 s",
+      "4 s",
+      "8 s"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Instantaneous velocity v = dx/dt = 8t − 16. Setting v = 0 gives 8t = 16 ⇒ t = 2 s.",
     "ncertRef": "Class 11 Physics · Ch 2 (Instantaneous Velocity)"
+  },
+  {
+    "id": "phy-motion-i-2025-15",
+    "year": 2025,
+    "chapter": "Motion in a Straight Line",
+    "class": "11",
+    "question": "In some appropriate units, time (t) and position (x) relation of a moving particle is given by t = x² + x. The acceleration of the particle is",
+    "options": [
+      "-2 / (x+2)³",
+      "-2 / (2x+1)³",
+      "+2 / (x+1)³",
+      "+2 / (2x+1)"
+    ],
+    "correctIndex": 1,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2025-45": 15
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "phy-motion-i-2025-21",
+    "year": 2025,
+    "chapter": "Motion in a Straight Line",
+    "class": "11",
+    "question": "Two cities X and Y are connected by a regular bus service with a bus leaving in either direction every T min. A girl is driving scooty with a speed of 60 km/h in the direction X to Y notices that a bus goes past her every 30 minutes in the direction of her motion, and every 10 minutes in the opposite direction. Choose the correct option for the period T of the bus service and the speed (assumed constant) of the buses.",
+    "options": [
+      "9 min, 40 km/h",
+      "25 min, 100 km/h",
+      "10 min, 90 km/h",
+      "15 min, 120 km/h"
+    ],
+    "correctIndex": 3,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2025-45": 21
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "phy-motion-i-2026-15",
+    "year": 2026,
+    "chapter": "Motion in a Straight Line",
+    "class": "11",
+    "question": "The following plots show variation of velocity (v) with time (t), of a ball thrown vertically upward, and falling back. Which of the following plots is/are correct ?",
+    "options": [
+      "C only",
+      "D only",
+      "B only",
+      "A and E only"
+    ],
+    "correctIndex": 0,
+    "needsImage": true,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 15
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "phy-motion-i-2026-26",
+    "year": 2026,
+    "chapter": "Motion in a Straight Line",
+    "class": "11",
+    "question": "When a ruler falls vertically, 5 different persons catch it with different reaction times. (g = 9.8 m s⁻²)\nA. Person A has reaction time of 0.20 s.\nB. Person B has reaction time of 0.22 s.\nC. Person C has reaction time of 0.18 s.\nD. Person D has reaction time of 0.19 s.\nE. Person E has reaction time of 0.21 s.\nWhat is the correct order of the distance travelled by the ruler for each person ?",
+    "options": [
+      "B > E > A > C > D",
+      "C > D > A > B > E",
+      "B > E > A > D > C",
+      "C > D > A > E > B"
+    ],
+    "correctIndex": 2,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 26
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

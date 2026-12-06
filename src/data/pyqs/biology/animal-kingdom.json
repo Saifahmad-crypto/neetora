@@ -5,7 +5,12 @@
     "chapter": "Animal Kingdom",
     "class": "11",
     "question": "Bilaterally symmetrical and acoelomate animals are exemplified by:",
-    "options": ["Ctenophora", "Platyhelminthes", "Aschelminthes", "Annelida"],
+    "options": [
+      "Ctenophora",
+      "Platyhelminthes",
+      "Aschelminthes",
+      "Annelida"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Platyhelminthes (flatworms) are bilaterally symmetrical, triploblastic, and acoelomate animals with organ level of organisation.",
     "ncertRef": "Class 11 Biology · Ch 4 (Phylum Platyhelminthes)"
@@ -32,7 +37,12 @@
     "chapter": "Animal Kingdom",
     "class": "11",
     "question": "In which phylum is a water vascular system present, helping in locomotion, capture and transport of food, and respiration?",
-    "options": ["Porifera", "Echinodermata", "Mollusca", "Hemichordata"],
+    "options": [
+      "Porifera",
+      "Echinodermata",
+      "Mollusca",
+      "Hemichordata"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "The most distinctive feature of echinoderms is the presence of a water vascular system (Note: Porifera has a water transport or canal system).",
     "ncertRef": "Class 11 Biology · Ch 4 (Phylum Echinodermata)"
@@ -43,7 +53,12 @@
     "chapter": "Animal Kingdom",
     "class": "11",
     "question": "Which class of vertebrates has a jawless circular mouth for sucking, 6–15 pairs of gill slits, and lacks scales and paired fins?",
-    "options": ["Chondrichthyes", "Osteichthyes", "Cyclostomata", "Amphibia"],
+    "options": [
+      "Chondrichthyes",
+      "Osteichthyes",
+      "Cyclostomata",
+      "Amphibia"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "All living members of the class Cyclostomata (e.g., Petromyzon, Myxine) are ectoparasites on some fishes, have an elongated body with 6–15 pairs of gill slits, a sucking circular mouth without jaws, and lack scales and paired fins.",
     "ncertRef": "Class 11 Biology · Ch 4 (Class Cyclostomata)"
@@ -70,7 +85,12 @@
     "chapter": "Animal Kingdom",
     "class": "11",
     "question": "Malpighian tubules serve as excretory organs in which phylum?",
-    "options": ["Annelida", "Arthropoda", "Mollusca", "Aschelminthes"],
+    "options": [
+      "Annelida",
+      "Arthropoda",
+      "Mollusca",
+      "Aschelminthes"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "In Phylum Arthropoda, excretion takes place through malpighian tubules, whereas Annelida uses nephridia and Platyhelminthes uses flame cells.",
     "ncertRef": "Class 11 Biology · Ch 4 (Phylum Arthropoda)"
@@ -81,7 +101,12 @@
     "chapter": "Animal Kingdom",
     "class": "11",
     "question": "Radula, a file-like rasping organ for feeding, is present in the mouth of members of:",
-    "options": ["Arthropoda", "Mollusca", "Annelida", "Echinodermata"],
+    "options": [
+      "Arthropoda",
+      "Mollusca",
+      "Annelida",
+      "Echinodermata"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "In Phylum Mollusca, the mouth contains a file-like rasping organ for feeding, called radula.",
     "ncertRef": "Class 11 Biology · Ch 4 (Phylum Mollusca)"
@@ -92,7 +117,12 @@
     "chapter": "Animal Kingdom",
     "class": "11",
     "question": "Metamerism (true segmentation where the body is externally and internally divided into segments with serial repetition of at least some organs) is observed in:",
-    "options": ["Earthworm (Annelida)", "Taenia", "Asterias", "Pila"],
+    "options": [
+      "Earthworm (Annelida)",
+      "Taenia",
+      "Asterias",
+      "Pila"
+    ],
     "correctIndex": 0,
     "ncertExplanation": "In some animals, the body is externally and internally divided into segments with a serial repetition of at least some organs—for example, in earthworm (Annelida), this phenomenon is known as metamerism.",
     "ncertRef": "Class 11 Biology · Ch 4 (Segmentation)"
@@ -119,7 +149,12 @@
     "chapter": "Animal Kingdom",
     "class": "11",
     "question": "Pneumatic (hollow with air cavities) long bones and air sacs connected to lungs are characteristic of:",
-    "options": ["Reptilia", "Aves", "Amphibia", "Mammalia"],
+    "options": [
+      "Reptilia",
+      "Aves",
+      "Amphibia",
+      "Mammalia"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "In Class Aves, the endoskeleton is fully ossified and the long bones are hollow with air cavities (pneumatic), and air sacs connected to lungs supplement respiration.",
     "ncertRef": "Class 11 Biology · Ch 4 (Class Aves)"
@@ -178,7 +213,12 @@
     "chapter": "Animal Kingdom",
     "class": "11",
     "question": "In diploblastic animals such as coelenterates, what undifferentiated layer is present between the external ectoderm and the internal endoderm?",
-    "options": ["Mesoderm", "Mesoglea", "Coelom", "Notochord"],
+    "options": [
+      "Mesoderm",
+      "Mesoglea",
+      "Coelom",
+      "Notochord"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Animals in which the cells are arranged in two embryonic layers (external ectoderm and internal endoderm) are diploblastic (e.g., coelenterates), and an undifferentiated layer, mesoglea, is present in between the ectoderm and endoderm.",
     "ncertRef": "Class 11 Biology · Ch 4 (Diploblastic and Triploblastic Organisation)"
@@ -189,7 +229,12 @@
     "chapter": "Animal Kingdom",
     "class": "11",
     "question": "Which phylum consists of pseudocoelomate animals in which the body cavity is not lined by mesoderm, instead the mesoderm is present as scattered pouches between ectoderm and endoderm?",
-    "options": ["Platyhelminthes", "Aschelminthes", "Annelida", "Mollusca"],
+    "options": [
+      "Platyhelminthes",
+      "Aschelminthes",
+      "Annelida",
+      "Mollusca"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "In Aschelminthes (roundworms), the body cavity is not lined by mesoderm; instead, the mesoderm is present as scattered pouches in between the ectoderm and endoderm. Such a body cavity is called a pseudocoelom.",
     "ncertRef": "Class 11 Biology · Ch 4 (Coelom)"
@@ -232,7 +277,12 @@
     "chapter": "Animal Kingdom",
     "class": "11",
     "question": "Which of the following is a freshwater sponge whose body is supported by a skeleton made up of spicules or spongin fibres?",
-    "options": ["Sycon (Scypha)", "Spongilla", "Euspongia", "Adamsia"],
+    "options": [
+      "Sycon (Scypha)",
+      "Spongilla",
+      "Euspongia",
+      "Adamsia"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Examples of Porifera include Sycon (Scypha), Spongilla (Fresh water sponge), and Euspongia (Bath sponge). Their body is supported by a skeleton made up of spicules or spongin fibres.",
     "ncertRef": "Class 11 Biology · Ch 4 (Phylum Porifera)"
@@ -339,7 +389,12 @@
     "chapter": "Animal Kingdom",
     "class": "11",
     "question": "Which is the largest phylum of Animalia (comprising over two-thirds of all named species on earth), characterised by a chitinous exoskeleton and jointed appendages?",
-    "options": ["Mollusca", "Arthropoda", "Annelida", "Chordata"],
+    "options": [
+      "Mollusca",
+      "Arthropoda",
+      "Annelida",
+      "Chordata"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Arthropoda is the largest phylum of Animalia which includes insects; over two-thirds of all named species on earth are arthropods. Their body is covered by a chitinous exoskeleton, consists of head, thorax, and abdomen, and has jointed appendages.",
     "ncertRef": "Class 11 Biology · Ch 4 (Phylum Arthropoda)"
@@ -350,7 +405,12 @@
     "chapter": "Animal Kingdom",
     "class": "11",
     "question": "In Phylum Arthropoda, which balancing organ is present along with sensory organs like antennae and compound/simple eyes?",
-    "options": ["Tympanum", "Statocyst", "Osphradium", "Otocyst of echinoderms"],
+    "options": [
+      "Tympanum",
+      "Statocyst",
+      "Osphradium",
+      "Otocyst of echinoderms"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "In arthropods, sensory organs like antennae, eyes (compound and simple), and statocysts or balancing organs are present. Respiratory organs are gills, book gills, book lungs, or tracheal system.",
     "ncertRef": "Class 11 Biology · Ch 4 (Phylum Arthropoda)"
@@ -569,7 +629,12 @@
     "chapter": "Animal Kingdom",
     "class": "11",
     "question": "Which of the following is a limbless amphibian?",
-    "options": ["Salamandra", "Hyla", "Ichthyophis", "Bufo"],
+    "options": [
+      "Salamandra",
+      "Hyla",
+      "Ichthyophis",
+      "Bufo"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Examples of Class Amphibia are Bufo (Toad), Rana (Frog), Hyla (Tree frog), Salamandra (Salamander), and Ichthyophis (Limbless amphibia).",
     "ncertRef": "Class 11 Biology · Ch 4 (Class Amphibia)"
@@ -733,5 +798,89 @@
     "correctIndex": 1,
     "ncertExplanation": "Ctenophora is distinguished by eight external rows of ciliated comb plates; Hemichordata has a stomochord in the collar region and a proboscis gland for excretion. Porifera has choanocytes/canal system, Cnidaria has cnidoblasts, Platyhelminthes has flame cells, Annelida has nephridia, Arthropoda has jointed appendages/malpighian tubules, Mollusca has radula/mantle, and Echinodermata has a water vascular system.",
     "ncertRef": "Class 11 Biology · Ch 4 (Summary of Phyla)"
+  },
+  {
+    "id": "bio-animal-k-2026-147",
+    "year": 2026,
+    "chapter": "Animal Kingdom",
+    "class": "11",
+    "question": "A group of researchers procured some fish-like animals and upon investigation the following characters were observed :\nA. Endoskeleton was made of cartilage.\nB. Ectoparasitic; as they were found attached on fish skin with their circular sucking mouth.\nC. Paired fins and scales were absent, but 7 pairs of gill slits were present.\nWhich of the following species of animals did they consider to fit best with these characters ?",
+    "options": [
+      "Scoliodon sp.",
+      "Petromyzon sp.",
+      "Exocoetus sp.",
+      "Branchiostoma sp."
+    ],
+    "correctIndex": 1,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 147
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-animal-k-2026-153",
+    "year": 2026,
+    "chapter": "Animal Kingdom",
+    "class": "11",
+    "question": "Select the set of fishes which belong to the class Osteichthyes :",
+    "options": [
+      "Devil fish, Cuttlefish and Hagfish",
+      "Saw fish, Fighting fish and Dog fish",
+      "Starfish, Hagfish and Cuttlefish",
+      "Flying fish, Angel fish and Fighting fish"
+    ],
+    "correctIndex": 3,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 153
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-animal-k-2026-154",
+    "year": 2026,
+    "chapter": "Animal Kingdom",
+    "class": "11",
+    "question": "Select the incorrect statements from the following :\nA. Digestive system in Platyhelminthes is incomplete.\nB. Bilateral symmetry is a characteristic feature of adult Echinoderms.\nC. Pseudocoelom is possessed by Aschelminthes.\nD. Notochord is persistent throughout life in the class Chondrichthyes.\nE. Members of class Reptilia maintain a constant body temperature.\nChoose the answer from the options given below :",
+    "options": [
+      "A and C only",
+      "B and E only",
+      "C and D only",
+      "B and D only"
+    ],
+    "correctIndex": 1,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 154
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-animal-k-2026-179",
+    "year": 2026,
+    "chapter": "Animal Kingdom",
+    "class": "11",
+    "question": "The flightless bird with forelimbs modified as paddle-like structures suited for swimming is known as :",
+    "options": [
+      "Struthio",
+      "Neophron",
+      "Aptenodytes",
+      "Psittacula"
+    ],
+    "correctIndex": 2,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 179
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

@@ -21,7 +21,12 @@
     "chapter": "Alternating Current",
     "class": "12",
     "question": "In a series LCR circuit at resonance, the phase difference between the applied AC voltage and the current is:",
-    "options": ["0°", "45°", "90°", "180°"],
+    "options": [
+      "0°",
+      "45°",
+      "90°",
+      "180°"
+    ],
     "correctIndex": 0,
     "ncertExplanation": "At resonance, X_L = X_C, so the circuit behaves as purely resistive and the phase difference between voltage and current is 0°.",
     "ncertRef": "Class 12 Physics · Ch 7 (Resonance)"
@@ -32,7 +37,12 @@
     "chapter": "Alternating Current",
     "class": "12",
     "question": "The resonant angular frequency ω₀ of a series LCR circuit with inductance L and capacitance C is:",
-    "options": ["√(LC)", "1 / √(LC)", "L / C", "1 / (LC)"],
+    "options": [
+      "√(LC)",
+      "1 / √(LC)",
+      "L / C",
+      "1 / (LC)"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "At resonance, ω₀ L = 1 / (ω₀ C) ⇒ ω₀ = 1 / √(LC).",
     "ncertRef": "Class 12 Physics · Ch 7 (Resonance)"
@@ -59,7 +69,12 @@
     "chapter": "Alternating Current",
     "class": "12",
     "question": "A series LCR circuit has R = 30 Ω, X_L = 80 Ω, and X_C = 40 Ω. Its impedance Z is:",
-    "options": ["30 Ω", "40 Ω", "50 Ω", "70 Ω"],
+    "options": [
+      "30 Ω",
+      "40 Ω",
+      "50 Ω",
+      "70 Ω"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Impedance Z = √[R² + (X_L − X_C)²] = √[30² + (80 − 40)²] = √(900 + 1600) = 50 Ω.",
     "ncertRef": "Class 12 Physics · Ch 7 (AC Voltage Applied to a Series LCR Circuit)"
@@ -86,7 +101,12 @@
     "chapter": "Alternating Current",
     "class": "12",
     "question": "An ideal step-up transformer has 200 turns in the primary coil and 1000 turns in the secondary coil. If the primary is connected to a 220 V AC supply, the output voltage across the secondary is:",
-    "options": ["44 V", "220 V", "1100 V", "2200 V"],
+    "options": [
+      "44 V",
+      "220 V",
+      "1100 V",
+      "2200 V"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "For an ideal transformer, V_s / V_p = N_s / N_p ⇒ V_s = 220 × (1000 / 200) = 1100 V.",
     "ncertRef": "Class 12 Physics · Ch 7 (Transformers)"
@@ -129,9 +149,77 @@
     "chapter": "Alternating Current",
     "class": "12",
     "question": "A 100 Ω resistor is connected to a 220 V, 50 Hz AC supply. The RMS value of current in the circuit is:",
-    "options": ["1.1 A", "2.2 A", "3.1 A", "4.4 A"],
+    "options": [
+      "1.1 A",
+      "2.2 A",
+      "3.1 A",
+      "4.4 A"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "I_rms = V_rms / R = 220 / 100 = 2.2 A.",
     "ncertRef": "Class 12 Physics · Ch 7 (NCERT Example 7.1)"
+  },
+  {
+    "id": "phy-alternat-2025-16",
+    "year": 2025,
+    "chapter": "Alternating Current",
+    "class": "12",
+    "question": "To an ac power supply of 220 V at 50 Hz, a resistor of 20 Ω, a capacitor of reactance 25 Ω and an inductor of reactance 45 Ω are connected in series. The corresponding current in the circuit and the phase angle between the current and the voltage is, respectively -",
+    "options": [
+      "7.8 A and 30°",
+      "7.8 A and 45°",
+      "15.6 A and 30°",
+      "15.6 A and 45°"
+    ],
+    "correctIndex": 1,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2025-45": 16
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "phy-alternat-2026-19",
+    "year": 2026,
+    "chapter": "Alternating Current",
+    "class": "12",
+    "question": "An ac circuit contains a resistance of 1 kΩ, a capacitor of 0.1 μF and an inductor of 1 mH connected in series. The resonance frequency of the circuit is approximately :",
+    "options": [
+      "13.5 kHz",
+      "10.1 kHz",
+      "20.7 kHz",
+      "15.9 kHz"
+    ],
+    "correctIndex": 3,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 19
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "phy-alternat-2026-38",
+    "year": 2026,
+    "chapter": "Alternating Current",
+    "class": "12",
+    "question": "The peak value of an alternating current is 5 A and frequency is 60 Hz. How long will the current, starting from zero, take to reach the peak value ?",
+    "options": [
+      "1/120 s",
+      "1/60 s",
+      "1/30 s",
+      "1/240 s"
+    ],
+    "correctIndex": 3,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 38
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

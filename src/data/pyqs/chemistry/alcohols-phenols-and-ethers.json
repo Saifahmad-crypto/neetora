@@ -101,7 +101,12 @@
     "chapter": "Alcohols, Phenols and Ethers",
     "class": "12",
     "question": "Heating ethanol with concentrated H₂SO₄ at 443 K (170°C) produces predominantly:",
-    "options": ["Ethoxyethane", "Ethene", "Ethanal", "Ethanoic acid"],
+    "options": [
+      "Ethoxyethane",
+      "Ethene",
+      "Ethanal",
+      "Ethanoic acid"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Dehydration of ethanol with conc. H₂SO₄ at 443 K gives ethene (CH₂=CH₂), whereas at 413 K with excess ethanol it gives ethoxyethane.",
     "ncertRef": "Class 12 Chemistry · Ch 7 (Dehydration of Alcohols)"
@@ -144,9 +149,56 @@
     "chapter": "Alcohols, Phenols and Ethers",
     "class": "12",
     "question": "When phenol is heated with zinc dust, the major organic product formed is:",
-    "options": ["Toluene", "Benzene", "Benzoic acid", "Cyclohexanol"],
+    "options": [
+      "Toluene",
+      "Benzene",
+      "Benzoic acid",
+      "Cyclohexanol"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Phenol is reduced to benzene on heating with zinc dust (C₆H₅OH + Zn → C₆H₆ + ZnO).",
     "ncertRef": "Class 12 Chemistry · Ch 7 (Reactions of Phenols)"
+  },
+  {
+    "id": "che-alcohols-2026-65",
+    "year": 2026,
+    "chapter": "Alcohols, Phenols and Ethers",
+    "class": "12",
+    "question": "Match List I with List II :\nList I: Reactions A, B, C, D (alcohols/phenols conversions)\nList II:\nI. (i) oleum; (ii) NaOH, Δ; (iii) H⁺\nII. (i) O₂; (ii) H₂O/H⁺\nIII. (i) CH₃OH, H⁺; (ii) H₂, catalyst\nIV. (i) conc. H₂SO₄, Δ; (ii) H⁺/H₂O\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-II, B-III, C-I, D-IV",
+      "A-II, B-III, C-IV, D-I",
+      "A-II, B-IV, C-III, D-I",
+      "A-I, B-III, C-IV, D-II"
+    ],
+    "correctIndex": 1,
+    "needsImage": true,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 65
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "che-alcohols-2026-69",
+    "year": 2026,
+    "chapter": "Alcohols, Phenols and Ethers",
+    "class": "12",
+    "question": "The functional group that can be identified through phthalein dye test is :",
+    "options": [
+      "Aldehyde",
+      "Phenolic",
+      "Carboxylic acid",
+      "Alcohol"
+    ],
+    "correctIndex": 1,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 69
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

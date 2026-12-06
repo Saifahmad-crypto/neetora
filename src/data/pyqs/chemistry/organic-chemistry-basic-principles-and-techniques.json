@@ -5,7 +5,12 @@
     "chapter": "Organic Chemistry: Basic Principles & Techniques",
     "class": "11",
     "question": "Which of the following carbocations is the most stable?",
-    "options": ["CH₃⁺", "CH₃CH₂⁺", "(CH₃)₂CH⁺", "(CH₃)₃C⁺"],
+    "options": [
+      "CH₃⁺",
+      "CH₃CH₂⁺",
+      "(CH₃)₂CH⁺",
+      "(CH₃)₃C⁺"
+    ],
     "correctIndex": 3,
     "ncertExplanation": "Tertiary carbocation (CH₃)₃C⁺ is stabilised by 9 hyperconjugable α-hydrogens and three +I methyl groups, making it the most stable.",
     "ncertRef": "Class 11 Chemistry · Ch 8 (Fundamental Concepts in Organic Reaction Mechanism)"
@@ -32,7 +37,12 @@
     "chapter": "Organic Chemistry: Basic Principles & Techniques",
     "class": "11",
     "question": "Which of the following species is an electrophile?",
-    "options": ["NH₃", "CN⁻", "BF₃", "H₂O"],
+    "options": [
+      "NH₃",
+      "CN⁻",
+      "BF₃",
+      "H₂O"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "BF₃ is electron-deficient (6 electrons around boron) and seeks an electron pair, so it acts as an electrophile, whereas NH₃, CN⁻, and H₂O are nucleophiles.",
     "ncertRef": "Class 11 Chemistry · Ch 8 (Electrophiles and Nucleophiles)"
@@ -91,7 +101,12 @@
     "chapter": "Organic Chemistry: Basic Principles & Techniques",
     "class": "11",
     "question": "In Kjeldahl's method for quantitative estimation of nitrogen, nitrogen present in the organic compound is first converted into:",
-    "options": ["NH₃ gas directly", "(NH₄)₂SO₄", "N₂ gas", "HNO₃"],
+    "options": [
+      "NH₃ gas directly",
+      "(NH₄)₂SO₄",
+      "N₂ gas",
+      "HNO₃"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Heating the organic compound with concentrated H₂SO₄ converts nitrogen quantitatively into ammonium sulphate, (NH₄)₂SO₄.",
     "ncertRef": "Class 11 Chemistry · Ch 8 (Quantitative Analysis)"
@@ -143,5 +158,89 @@
     "correctIndex": 2,
     "ncertExplanation": "The inductive effect is a permanent effect involving displacement of σ-electrons along a saturated carbon chain.",
     "ncertRef": "Class 11 Chemistry · Ch 8 (Inductive Effect)"
+  },
+  {
+    "id": "che-organic--2026-52",
+    "year": 2026,
+    "chapter": "Organic Chemistry: Basic Principles & Techniques",
+    "class": "11",
+    "question": "The pair of molecules that are metamers among the following is :",
+    "options": [
+      "CH₃CH₂CH₂OH and CH₃-CH(OH)-CH₃",
+      "CH₃CH₂CH₂CH₂CH₃ and (CH₃)₂CHCH₂CH₃",
+      "H₃C-C(=O)-CH₃ and H₃C-CH₂-C(=O)-H",
+      "CH₃OCH₂CH₂CH₃ and CH₃CH₂OCH₂CH₃"
+    ],
+    "correctIndex": 3,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 52
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "che-organic--2026-55",
+    "year": 2026,
+    "chapter": "Organic Chemistry: Basic Principles & Techniques",
+    "class": "11",
+    "question": "The correct IUPAC name of the following compound is :\nCH₃ - CH₂ - CH(CH₂-CH₃) - CH₂ - CH(CH₃) - CH₂ - CH₃",
+    "options": [
+      "3-ethyl-5-methylheptane",
+      "2,4-diethylhexane",
+      "3-methyl-5-ethylheptane",
+      "3,5-diethylhexane"
+    ],
+    "correctIndex": 0,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 55
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "che-organic--2026-72",
+    "year": 2026,
+    "chapter": "Organic Chemistry: Basic Principles & Techniques",
+    "class": "11",
+    "question": "During Lassaigne's test, the elements present in an organic compound are converted from :",
+    "options": [
+      "ionic form to ionic form",
+      "covalent form to ionic form",
+      "covalent form to covalent form",
+      "ionic form to covalent form"
+    ],
+    "correctIndex": 1,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 72
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "che-organic--2026-77",
+    "year": 2026,
+    "chapter": "Organic Chemistry: Basic Principles & Techniques",
+    "class": "11",
+    "question": "In a test tube containing a salt, a few drops of dilute H₂SO₄ was added, which gave colourless vapours having the smell of vinegar. The vapours turned the blue litmus paper red. Identify the correct anion from the following :",
+    "options": [
+      "Sulphide, S²⁻",
+      "Sulphate, SO₄²⁻",
+      "Acetate, CH₃COO⁻",
+      "Carbonate, CO₃²⁻"
+    ],
+    "correctIndex": 2,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 77
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

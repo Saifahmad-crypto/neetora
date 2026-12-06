@@ -798,5 +798,47 @@
     "correctIndex": 2,
     "ncertExplanation": "The female reproductive system of cockroach consists of two large ovaries lying laterally in the 2nd–6th abdominal segments. Each ovary is formed of a group of eight ovarian tubules or ovarioles, containing a chain of developing ova.",
     "ncertRef": "Class 11 Biology · Ch 7 (Cockroach – Reproductive System)"
+  },
+  {
+    "id": "bio-structur-2026-146",
+    "year": 2026,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "Male frogs can be distinguished from female frogs due to the presence of :\nA. Bulging eyes\nB. Vocal sacs\nC. Webbed digits in feet\nD. Copulatory pad on first digit of fore limbs\nE. Olive green-coloured skin with dark irregular spots\nChoose the correct answer from the options given below :",
+    "options": [
+      "B and C only",
+      "C and E only",
+      "A and B only",
+      "B and D only"
+    ],
+    "correctIndex": 3,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 146
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-structur-2026-166",
+    "year": 2026,
+    "chapter": "Structural Organisation in Animals",
+    "class": "11",
+    "question": "Choose the correct statements regarding frog's anatomy :\nA. Hepatic portal system is the special venous connection between liver and intestine.\nB. There are twelve pairs of cranial nerves arising from the brain.\nC. The ureters and oviducts open separately into the cloaca in female frogs.\nD. Hind-brain consists of cerebellum, medulla oblongata and optic lobes.\nE. Sinus venosus joins the right atrium of heart.\nChoose the correct answer from the options given below :",
+    "options": [
+      "A, B and C only",
+      "B and D only",
+      "B and C only",
+      "A, C and E only"
+    ],
+    "correctIndex": 3,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 166
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

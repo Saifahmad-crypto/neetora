@@ -1,0 +1,492 @@
+[
+  {
+    "qNo": 1,
+    "subject": "Physics",
+    "class": "11",
+    "chapter": "Units and Measurements",
+    "needsImage": false,
+    "question": "The speed of light in vacuum is taken as unity. If light takes 6 min 40 s to reach the Earth from the Sun, the distance between the Sun and the Earth in new unit is :",
+    "options": ["3 × 10⁸", "500", "3 × 10¹⁰", "400"]
+  },
+  {
+    "qNo": 2,
+    "subject": "Physics",
+    "class": "11",
+    "chapter": "Mechanical Properties of Solids",
+    "needsImage": false,
+    "question": "Match List I with List II :\nList I:\nA. Young's Modulus\nB. Compressibility\nC. Bulk Modulus\nD. Poisson's Ratio\nList II:\nI. (Δd / ΔL)(L / d)\nII. F L / (A ΔL)\nIII. -(1 / ΔP)(ΔV / V)\nIV. -P (V / ΔV)\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-IV, B-I, C-II, D-III",
+      "A-III, B-II, C-I, D-IV",
+      "A-I, B-IV, C-III, D-II",
+      "A-II, B-III, C-IV, D-I"
+    ]
+  },
+  {
+    "qNo": 3,
+    "subject": "Physics",
+    "class": "12",
+    "chapter": "Semiconductors",
+    "needsImage": true,
+    "page": 2,
+    "question": "The current I in the circuit shown below is : (All diodes are ideal and identical)",
+    "options": ["5/3 A", "5/9 A", "1/3 A", "15/2 A"]
+  },
+  {
+    "qNo": 4,
+    "subject": "Physics",
+    "class": "11",
+    "chapter": "System of Particles & Rotational Motion",
+    "needsImage": false,
+    "question": "The angular speed of a flywheel is increased from 600 rpm to 1200 rpm in 10 s. The number of revolutions completed by the flywheel during this time is :",
+    "options": ["900", "600", "150", "300"]
+  },
+  {
+    "qNo": 5,
+    "subject": "Physics",
+    "class": "11",
+    "chapter": "Oscillations",
+    "needsImage": true,
+    "page": 2,
+    "question": "For a simple pendulum, having time period T, the variation of kinetic energy (K.E.) with time (t) is represented by :",
+    "options": ["Graph (1)", "Graph (2)", "Graph (3)", "Graph (4)"]
+  },
+  {
+    "qNo": 6,
+    "subject": "Physics",
+    "class": "12",
+    "chapter": "Current Electricity",
+    "needsImage": false,
+    "question": "A resistor is connected to a battery of 12 V emf and internal resistance 2 Ω. If the current in the circuit is 0.6 A, the terminal voltage of the battery is :",
+    "options": ["10 V", "1.2 V", "12 V", "10.8 V"]
+  },
+  {
+    "qNo": 7,
+    "subject": "Physics",
+    "class": "11",
+    "chapter": "Kinetic Theory",
+    "needsImage": false,
+    "question": "A flask contains argon and chlorine in the ratio of 2 : 1 by mass. The temperature of the mixture is 27°C. The ratio of root mean square speed of the molecules of the two gases (v_rms^Ar / v_rms^Cl) is : (Atomic mass of argon = 40.0 u and molecular mass of chlorine = 70.0 u)",
+    "options": ["√7 / 2", "7 / 4", "7 / 2", "2 / √7"]
+  },
+  {
+    "qNo": 8,
+    "subject": "Physics",
+    "class": "12",
+    "chapter": "Ray Optics",
+    "needsImage": true,
+    "page": 3,
+    "question": "A ray of monochromatic light is passing through an equilateral prism (ABC) as shown in the figure. The refracted ray (QR) is parallel to its base (BC) and the angle of incidence (i) is 50°. Then the angle of deviation (δ) is :",
+    "options": ["45°", "35°", "40°", "55°"]
+  },
+  {
+    "qNo": 9,
+    "subject": "Physics",
+    "class": "12",
+    "chapter": "Dual Nature of Radiation & Matter",
+    "needsImage": false,
+    "question": "Match List I with List II :\nList I:\nA. E = hν\nB. Diffraction and Interference\nC. λ = h/p\nD. Compton effect\nList II:\nI. de Broglie wavelength\nII. Particle nature of light\nIII. Wave nature of light\nIV. Energy of photon\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-IV, B-I, C-II, D-III",
+      "A-IV, B-III, C-II, D-I",
+      "A-I, B-IV, C-III, D-II",
+      "A-IV, B-III, C-I, D-II"
+    ]
+  },
+  {
+    "qNo": 10,
+    "subject": "Physics",
+    "class": "12",
+    "chapter": "Modern Physics",
+    "needsImage": false,
+    "question": "In the first excited state of hydrogen atom, the energy of its electron is -3.4 eV. The radial distance of the electron from the hydrogen nucleus in this case is approximately : (Take 1 eV = 1.6 × 10⁻¹⁹ J, e = 1.6 × 10⁻¹⁹ C and 1/(4πε₀) = 9 × 10⁹ N m²/C²)",
+    "options": ["2.1 × 10⁻⁹ m", "2.1 × 10⁻⁸ m", "2.1 × 10⁻¹⁰ m", "2.1 × 10⁻¹¹ m"]
+  },
+  {
+    "qNo": 11,
+    "subject": "Physics",
+    "class": "11",
+    "chapter": "Laws of Motion",
+    "needsImage": false,
+    "question": "A box of mass 15 kg is kept on the floor of a stationary trolley. The coefficient of static friction between the box and the trolley is 0.12. Keeping the box in stationary state over the trolley, the maximum acceleration with which the trolley can be moved horizontally in m s⁻² is : (g = 10 m/s²)",
+    "options": ["2.1", "1.8", "1.5", "1.2"]
+  },
+  {
+    "qNo": 12,
+    "subject": "Physics",
+    "class": "12",
+    "chapter": "Electrostatic Potential & Capacitance",
+    "needsImage": true,
+    "page": 3,
+    "question": "Five capacitors of capacitances C₁ = C₂ = C₃ = C₄ = 10 μF and C₅ = 2.5 μF are connected as shown, along with a battery of 50 V. The equivalent capacitance and the charges on each capacitor respectively are :",
+    "options": [
+      "5 μF, 125 μC on C₁ to C₄ and 25 μC on C₅",
+      "5 μF, 125 μC on all capacitors",
+      "5 μF, 250 μC on all capacitors",
+      "4 μF, 250 μC on C₁ to C₄ and 125 μC on C₅"
+    ]
+  },
+  {
+    "qNo": 13,
+    "subject": "Physics",
+    "class": "11",
+    "chapter": "Gravitation",
+    "needsImage": false,
+    "question": "The amount of work done to raise a mass 'm' from the surface of the Earth to a height equal to the radius of the Earth 'R', will be :",
+    "options": ["2 mg R", "mg R / 4", "mg R", "mg R / 2"]
+  },
+  {
+    "qNo": 14,
+    "subject": "Physics",
+    "class": "11",
+    "chapter": "Units and Measurements",
+    "needsImage": false,
+    "question": "Each side of a metallic cube of mass 5.580 kg is measured to be 9.0 cm. Keeping the significant figures in view, the density of the material of the cube can be best expressed as X × 10³ kg m⁻³, where the value of X is :",
+    "options": ["7.654", "7.6", "7.65", "7.7"]
+  },
+  {
+    "qNo": 15,
+    "subject": "Physics",
+    "class": "11",
+    "chapter": "Motion in a Straight Line",
+    "needsImage": true,
+    "page": 4,
+    "question": "The following plots show variation of velocity (v) with time (t), of a ball thrown vertically upward, and falling back. Which of the following plots is/are correct ?",
+    "options": ["C only", "D only", "B only", "A and E only"]
+  },
+  {
+    "qNo": 16,
+    "subject": "Physics",
+    "class": "11",
+    "chapter": "Work, Energy & Power",
+    "needsImage": false,
+    "question": "The sum of kinetic energy and potential energy of a simple pendulum bob is 0.02 joule. The speed of the simple pendulum bob at equilibrium position is approximately : (Consider mass of the bob = 20 g)",
+    "options": ["0.2 m/s", "1.41 m/s", "14.1 m/s", "2.0 m/s"]
+  },
+  {
+    "qNo": 17,
+    "subject": "Physics",
+    "class": "12",
+    "chapter": "Wave Optics",
+    "needsImage": false,
+    "question": "In Young's double slit experiment, using monochromatic light of wavelength λ, the intensity of light at a point on the screen where the path difference is λ, is K units. The intensity of light at a point where the path difference is λ/3 will be :",
+    "options": ["K/4", "K", "2 K", "K/2"]
+  },
+  {
+    "qNo": 18,
+    "subject": "Physics",
+    "class": "12",
+    "chapter": "Semiconductors",
+    "needsImage": true,
+    "page": 4,
+    "question": "In the circuit shown below, the voltage appearing across the diode D will be of the form :",
+    "options": ["Waveform (1)", "Waveform (2)", "Waveform (3)", "Waveform (4)"]
+  },
+  {
+    "qNo": 19,
+    "subject": "Physics",
+    "class": "12",
+    "chapter": "Alternating Current",
+    "needsImage": false,
+    "question": "An ac circuit contains a resistance of 1 kΩ, a capacitor of 0.1 μF and an inductor of 1 mH connected in series. The resonance frequency of the circuit is approximately :",
+    "options": ["13.5 kHz", "10.1 kHz", "20.7 kHz", "15.9 kHz"]
+  },
+  {
+    "qNo": 20,
+    "subject": "Physics",
+    "class": "12",
+    "chapter": "Wave Optics",
+    "needsImage": false,
+    "question": "In interference and diffraction, the light energy is redistributed. If it reduces in one region, producing a dark fringe, it increases in another region, producing a bright fringe.\nA. As there is no gain or loss of energy, these phenomena are consistent with the principle of conservation of energy.\nB. Diffraction and interference are characteristics exhibited only by light waves.\nChoose the correct answer from the options given below :",
+    "options": [
+      "A is true and B is also true",
+      "A is false, but B is true",
+      "A is true, but B is false",
+      "Both A and B are false"
+    ]
+  },
+  {
+    "qNo": 21,
+    "subject": "Physics",
+    "class": "11",
+    "chapter": "Waves",
+    "needsImage": false,
+    "question": "For a travelling harmonic wave y(x, t) = 2.0 cos 2π(10 t - 0.0080 x + 0.35), where x and y are in cm and t in s. The phase difference between oscillatory motion of two points separated by a distance of 0.5 m is :",
+    "options": ["0.08 π rad", "0.8 π rad", "8 π rad", "0.008 π rad"]
+  },
+  {
+    "qNo": 22,
+    "subject": "Physics",
+    "class": "11",
+    "chapter": "Laws of Motion",
+    "needsImage": false,
+    "question": "The magnitude and direction of the acceleration produced in a body of mass 5 kg when two mutually perpendicular forces 8 N and 6 N act on it, are respectively :",
+    "options": [
+      "20 m s⁻²; tan⁻¹ (4/3) with 8 N force",
+      "2 m s⁻²; tan⁻¹ (3/4) with 6 N force",
+      "2 m s⁻²; tan⁻¹ (4/3) with 8 N force",
+      "2 m s⁻²; tan⁻¹ (3/4) with 8 N force"
+    ]
+  },
+  {
+    "qNo": 23,
+    "subject": "Physics",
+    "class": "12",
+    "chapter": "Electrostatic Potential & Capacitance",
+    "needsImage": false,
+    "question": "Consider two uncharged capacitors of equal capacitance 200 pF. One of them is charged by a 100 V supply and disconnected. Now this capacitor is connected to the uncharged capacitor. The amount of electrostatic energy lost in the process is :",
+    "options": ["0.5 × 10⁻⁶ J", "1.0 J", "1.0 × 10⁻⁶ J", "0.5 J"]
+  },
+  {
+    "qNo": 24,
+    "subject": "Physics",
+    "class": "11",
+    "chapter": "Work, Energy & Power",
+    "needsImage": false,
+    "question": "The power of a crane, which lifts a mass of 1000 kg to a height of 20 m in 10 s is : (g = 9.8 m/s²)",
+    "options": ["19.6 W", "39.2 W", "19.6 kW", "39.2 kW"]
+  },
+  {
+    "qNo": 25,
+    "subject": "Physics",
+    "class": "11",
+    "chapter": "Units and Measurements",
+    "needsImage": false,
+    "question": "In a vernier callipers, 20 VSD coincide with 16 MSD (each division of length 1 mm). The least count of the vernier callipers is :",
+    "options": ["0.2 cm", "0.01 cm", "0.02 cm", "0.1 cm"]
+  },
+  {
+    "qNo": 26,
+    "subject": "Physics",
+    "class": "11",
+    "chapter": "Motion in a Straight Line",
+    "needsImage": false,
+    "question": "When a ruler falls vertically, 5 different persons catch it with different reaction times. (g = 9.8 m s⁻²)\nA. Person A has reaction time of 0.20 s.\nB. Person B has reaction time of 0.22 s.\nC. Person C has reaction time of 0.18 s.\nD. Person D has reaction time of 0.19 s.\nE. Person E has reaction time of 0.21 s.\nWhat is the correct order of the distance travelled by the ruler for each person ?",
+    "options": [
+      "B > E > A > C > D",
+      "C > D > A > B > E",
+      "B > E > A > D > C",
+      "C > D > A > E > B"
+    ]
+  },
+  {
+    "qNo": 27,
+    "subject": "Physics",
+    "class": "12",
+    "chapter": "Current Electricity",
+    "needsImage": true,
+    "page": 6,
+    "question": "A uniform metallic wire having resistance 4 Ω is bent to form a square loop (ABCD) (see figure). A resistance of 2 Ω is connected between points B and D and a battery of 2 V is connected across points A and C as shown in the figure. Now the value of current (I) is :",
+    "options": ["2 A", "8 A", "4.5 A", "4 A"]
+  },
+  {
+    "qNo": 28,
+    "subject": "Physics",
+    "class": "12",
+    "chapter": "Current Electricity",
+    "needsImage": false,
+    "question": "A room heater is rated 400 W, 220 V. If the supply voltage drops to 200 V, what will be the power consumed (approximately) ?",
+    "options": ["200 W", "400 W", "331 W", "121 W"]
+  },
+  {
+    "qNo": 29,
+    "subject": "Physics",
+    "class": "12",
+    "chapter": "Moving Charges & Magnetism",
+    "needsImage": false,
+    "question": "A 100-turn closely wound circular coil of radius 5 cm has a magnetic field of 3.14 × 10⁻³ T at its centre. The current flowing through the coil, and the magnitude of the magnetic moment of this coil are, respectively : (Take μ₀ = 4π × 10⁻⁷ T m/A)",
+    "options": [
+      "2 A, 10 A m²",
+      "2.5 A, 20 A m²",
+      "2 A, 4 A m²",
+      "2.5 A, 2 A m²"
+    ]
+  },
+  {
+    "qNo": 30,
+    "subject": "Physics",
+    "class": "12",
+    "chapter": "Electromagnetic Induction",
+    "needsImage": false,
+    "question": "A rectangular wire loop of sides 8 cm and 3 cm with a small cut, is moving out of a region of uniform magnetic field of magnitude 0.3 T directed normal to the plane of the loop. The emf developed across the cut, if the velocity of the loop is 2 cm s⁻¹, in a direction normal to the shorter side of the loop, will be :",
+    "options": [
+      "4.8 × 10⁻⁴ volt",
+      "1.2 × 10⁻⁴ volt",
+      "1.3 × 10⁻⁴ volt",
+      "1.8 × 10⁻⁴ volt"
+    ]
+  },
+  {
+    "qNo": 31,
+    "subject": "Physics",
+    "class": "12",
+    "chapter": "Nuclei",
+    "needsImage": false,
+    "question": "Four statements are given (A is mass number) :\nA. The volume of a nucleus is proportional to A^(1/3).\nB. The volume of a nucleus is proportional to A.\nC. The difference in mass of an atom and its nucleus is called the mass defect.\nD. The difference in mass of a nucleus and its constituents is called the mass defect.\nChoose the correct answer from the options given below :",
+    "options": [
+      "A and C are true, but B and D are false",
+      "B and C are true, but A and D are false",
+      "A and D are true, but B and C are false",
+      "B and D are true, but A and C are false"
+    ]
+  },
+  {
+    "qNo": 32,
+    "subject": "Physics",
+    "class": "12",
+    "chapter": "Nuclei",
+    "needsImage": false,
+    "question": "An unknown nucleus has a nuclear density of 2.29 × 10¹⁷ kg/m³ and mass of 19.926 × 10⁻²⁷ kg. Its mass number A is approximately : (Take R₀ = 1.2 × 10⁻¹⁵ m, 4π = 12.56)",
+    "options": ["12", "20", "16", "19"]
+  },
+  {
+    "qNo": 33,
+    "subject": "Physics",
+    "class": "11",
+    "chapter": "Oscillations",
+    "needsImage": false,
+    "question": "Savitha, a XI standard student, while conducting an experiment to determine the effective length of a simple pendulum L, notes down the data of time taken to complete 30 oscillations as 60 s and hence calculates the length of the simple pendulum as : (Take π² = 9.8, and g = 9.8 m/s²)",
+    "options": ["0.75 m", "1.5 m", "2 m", "1 m"]
+  },
+  {
+    "qNo": 34,
+    "subject": "Physics",
+    "class": "11",
+    "chapter": "Thermodynamics",
+    "needsImage": false,
+    "question": "An electric heater supplies heat to a system at a rate of 100 W. If the system performs work at a rate of 75 J/s, then the rate at which internal energy increases will be :",
+    "options": ["75 W", "100 W", "125 W", "25 W"]
+  },
+  {
+    "qNo": 35,
+    "subject": "Physics",
+    "class": "11",
+    "chapter": "System of Particles & Rotational Motion",
+    "needsImage": true,
+    "page": 7,
+    "question": "A thin wire of length 'L' and linear mass density 'm' is bent into a circular ring (in x-y plane) with centre 'C' as shown in figure. The moment of inertia of the ring about an axis yy' will be :",
+    "options": [
+      "3 mL³ / (8 π)",
+      "3 mL³ / (8 π²)",
+      "3 mL² / (8 π)",
+      "3 mL² / (8 π²)"
+    ]
+  },
+  {
+    "qNo": 36,
+    "subject": "Physics",
+    "class": "12",
+    "chapter": "Moving Charges & Magnetism",
+    "needsImage": false,
+    "question": "A galvanometer of resistance 100 Ω gives full scale deflection for a current of 1 mA. It is converted into an ammeter of range 0 – 10 A. The shunt required is :",
+    "options": ["0.01 Ω", "0.10 Ω", "1.0 Ω", "0.001 Ω"]
+  },
+  {
+    "qNo": 37,
+    "subject": "Physics",
+    "class": "12",
+    "chapter": "Current Electricity",
+    "needsImage": true,
+    "page": 7,
+    "question": "In a metre bridge experiment (see figure), the positions of the cell, E, and galvanometer, G, are interchanged. We shall observe in the galvanometer :",
+    "options": [
+      "Only the left-sided deflection",
+      "There will be no deflection irrespective of the position of the jockey",
+      "Only the right-sided deflection",
+      "Both right-sided and left-sided deflection and at balance point, no deflection"
+    ]
+  },
+  {
+    "qNo": 38,
+    "subject": "Physics",
+    "class": "12",
+    "chapter": "Alternating Current",
+    "needsImage": false,
+    "question": "The peak value of an alternating current is 5 A and frequency is 60 Hz. How long will the current, starting from zero, take to reach the peak value ?",
+    "options": ["1/120 s", "1/60 s", "1/30 s", "1/240 s"]
+  },
+  {
+    "qNo": 39,
+    "subject": "Physics",
+    "class": "12",
+    "chapter": "Moving Charges & Magnetism",
+    "needsImage": true,
+    "page": 7,
+    "question": "The figure given below shows a long straight solid wire of circular cross-section of radius 'a' carrying steady current I. The current I is uniformly distributed across its cross-section. The plot which correctly represents the variation of magnetic field (B) with distance (r) from the axis of the conductor in the region is :",
+    "options": ["Graph (1)", "Graph (2)", "Graph (3)", "Graph (4)"]
+  },
+  {
+    "qNo": 40,
+    "subject": "Physics",
+    "class": "12",
+    "chapter": "Semiconductors",
+    "needsImage": false,
+    "question": "Two statements are given below :\nA. When the forward bias voltage across a p-n junction diode increases above a certain threshold voltage, the diode current increases significantly.\nB. This current is called reverse saturation current.\nChoose the correct answer from the options given below :",
+    "options": [
+      "Both Statements A and B are true",
+      "Statement A is true, but Statement B is false",
+      "Both Statements A and B are false",
+      "Statement A is false, but Statement B is true"
+    ]
+  },
+  {
+    "qNo": 41,
+    "subject": "Physics",
+    "class": "12",
+    "chapter": "Electrostatics",
+    "needsImage": false,
+    "question": "Which of the following statements are correct ?\nA. Inside a conductor, the electrostatic field is zero.\nB. Electric field at the surface of a charged conductor does not depend on its surface charge density.\nC. The interior of a charged conductor can have no excess charge in the static situation.\nD. At the surface of a charged conductor, the electrostatic field must be normal to the surface at every point.\nE. The electrostatic potential is zero everywhere inside a charged conductor.\nChoose the correct answer from the options given below :",
+    "options": [
+      "A, B and D only",
+      "A, C and E only",
+      "A, C and D only",
+      "C, D and E only"
+    ]
+  },
+  {
+    "qNo": 42,
+    "subject": "Physics",
+    "class": "12",
+    "chapter": "Dual Nature of Radiation & Matter",
+    "needsImage": false,
+    "question": "For a metal of work function 6.6 eV, which of the following wavelengths of incident radiation does not give rise to the photoelectric effect ? (Take Planck's constant as 6.6 × 10⁻³⁴ J s)",
+    "options": ["100 nm", "150 nm", "200 nm", "50 nm"]
+  },
+  {
+    "qNo": 43,
+    "subject": "Physics",
+    "class": "12",
+    "chapter": "Ray Optics",
+    "needsImage": false,
+    "question": "In a concave lens, a ray of light emanating from the object parallel to the principal axis of the lens after refraction :",
+    "options": [
+      "passes through 2F, which is the radius of curvature of the lens.",
+      "appears to diverge from the first principal focus.",
+      "emerges parallel to the principal axis.",
+      "passes through the second principal focus."
+    ]
+  },
+  {
+    "qNo": 44,
+    "subject": "Physics",
+    "class": "11",
+    "chapter": "Mechanical Properties of Fluids",
+    "needsImage": false,
+    "question": "A submarine is designed to withstand an absolute pressure of 100 atm. How deep can it go below the water surface ? (Consider the density of water = 1000 kg m⁻³, 1 atm = 1 × 10⁵ Pa and gravitational acceleration g = 10 m/s²)",
+    "options": ["990 m", "9900 m", "99 m", "9000 m"]
+  },
+  {
+    "qNo": 45,
+    "subject": "Physics",
+    "class": "12",
+    "chapter": "Electromagnetic Waves",
+    "needsImage": false,
+    "question": "Match List I with List II :\nList I (Electromagnetic wave):\nA. Microwave\nB. Visible light\nC. Gamma rays\nD. Infra-red rays\nList II (Production):\nI. Electrons in atoms emit light when they move from a higher energy level to a lower energy level\nII. Radioactive decay of nucleus\nIII. Vibration of atoms and molecules\nIV. Klystron valve or magnetron valve\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-III, B-I, C-II, D-IV",
+      "A-III, B-IV, C-I, D-II",
+      "A-IV, B-I, C-II, D-III",
+      "A-IV, B-III, C-II, D-I"
+    ]
+  }
+]

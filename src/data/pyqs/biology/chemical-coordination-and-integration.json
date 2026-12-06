@@ -37,7 +37,12 @@
     "chapter": "Chemical Coordination and Integration",
     "class": "11",
     "question": "Which of the following hormones plays a major role in the differentiation of T-lymphocytes, which provide cell-mediated immunity?",
-    "options": ["Melatonin", "Thymosins", "Thyroxine", "Cortisol"],
+    "options": [
+      "Melatonin",
+      "Thymosins",
+      "Thyroxine",
+      "Cortisol"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "The thymus gland secretes peptide hormones called thymosins, which play a major role in the differentiation of T-lymphocytes that provide cell-mediated immunity.",
     "ncertRef": "Class 11 Biology · Ch 19 (Thymus)"
@@ -64,7 +69,12 @@
     "chapter": "Chemical Coordination and Integration",
     "class": "11",
     "question": "Which hormone regulates the 24-hour (diurnal) rhythm of our body, sleep-wake cycle, and body temperature?",
-    "options": ["Thyroxine", "Melatonin", "Aldosterone", "Prolactin"],
+    "options": [
+      "Thyroxine",
+      "Melatonin",
+      "Aldosterone",
+      "Prolactin"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "The pineal gland secretes a hormone called melatonin, which plays a very important role in the regulation of a 24-hour (diurnal) rhythm of our body (sleep-wake cycle, body temperature).",
     "ncertRef": "Class 11 Biology · Ch 19 (Pineal Gland)"
@@ -107,7 +117,12 @@
     "chapter": "Chemical Coordination and Integration",
     "class": "11",
     "question": "Which of the following hormones is a hyperglycemic hormone secreted by alpha cells of Islets of Langerhans?",
-    "options": ["Insulin", "Glucagon", "Somatostatin", "Gastrin"],
+    "options": [
+      "Insulin",
+      "Glucagon",
+      "Somatostatin",
+      "Gastrin"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Glucagon is a peptide hormone secreted by alpha cells of Islets of Langerhans; it acts mainly on liver cells (hepatocytes) and stimulates glycogenolysis resulting in increased blood sugar (hyperglycemia).",
     "ncertRef": "Class 11 Biology · Ch 19 (Pancreas)"
@@ -783,5 +798,26 @@
     "correctIndex": 0,
     "ncertExplanation": "Several other non-endocrine tissues secrete hormones called growth factors. These factors are essential for the normal growth of tissues and their repairing/regeneration.",
     "ncertRef": "Class 11 Biology · Ch 19 (Hormones of Heart, Kidney and GI Tract)"
+  },
+  {
+    "id": "bio-chemical-2026-136",
+    "year": 2026,
+    "chapter": "Chemical Coordination and Integration",
+    "class": "11",
+    "question": "Match List I with List II :\nList I:\nA. Cortisol\nB. Aldosterone\nC. Cholecystokinin\nD. Progesterone\nList II:\nI. Stimulates the formation of alveoli in mammary glands\nII. Produces anti-inflammatory reactions\nIII. Stimulates reabsorption of Na⁺ and water from renal tubule\nIV. Stimulates secretion of pancreatic enzymes and bile juice\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-III, B-II, C-IV, D-I",
+      "A-IV, B-II, C-I, D-III",
+      "A-II, B-III, C-IV, D-I",
+      "A-II, B-III, C-I, D-IV"
+    ],
+    "correctIndex": 2,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 136
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

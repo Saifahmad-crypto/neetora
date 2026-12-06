@@ -21,7 +21,12 @@
     "chapter": "Breathing and Exchange of Gases",
     "class": "11",
     "question": "Under normal physiological conditions in humans, every 100 ml of oxygenated blood can deliver around how much O2 to the tissues?",
-    "options": ["2 ml of O2", "5 ml of O2", "10 ml of O2", "20 ml of O2"],
+    "options": [
+      "2 ml of O2",
+      "5 ml of O2",
+      "10 ml of O2",
+      "20 ml of O2"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Every 100 ml of oxygenated blood can deliver around 5 ml of O2 to the tissues under normal physiological conditions.",
     "ncertRef": "Class 11 Biology · Ch 14 (Transport of Oxygen)"
@@ -64,7 +69,12 @@
     "chapter": "Breathing and Exchange of Gases",
     "class": "11",
     "question": "Approximately what percentage of CO2 is transported in the form of bicarbonate ions (HCO3-) by blood?",
-    "options": ["7%", "20–25%", "70%", "97%"],
+    "options": [
+      "7%",
+      "20–25%",
+      "70%",
+      "97%"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Nearly 20–25 per cent of CO2 is transported by RBCs as carbamino-haemoglobin, whereas 70 per cent of it is carried as bicarbonate, and about 7 per cent is carried in a dissolved state through plasma.",
     "ncertRef": "Class 11 Biology · Ch 14 (Transport of Carbon dioxide)"
@@ -75,7 +85,12 @@
     "chapter": "Breathing and Exchange of Gases",
     "class": "11",
     "question": "Tidal Volume (TV) and Expiratory Reserve Volume (ERV) of an athlete are 500 mL and 1000 mL respectively. What will be his Expiratory Capacity (EC) if the Residual Volume (RV) is 1200 mL?",
-    "options": ["1500 mL", "1700 mL", "2200 mL", "2700 mL"],
+    "options": [
+      "1500 mL",
+      "1700 mL",
+      "2200 mL",
+      "2700 mL"
+    ],
     "correctIndex": 0,
     "ncertExplanation": "Expiratory Capacity (EC) is the total volume of air a person can expire after a normal inspiration, which equals TV + ERV = 500 mL + 1000 mL = 1500 mL.",
     "ncertRef": "Class 11 Biology · Ch 14 (Respiratory Volumes and Capacities)"
@@ -102,7 +117,12 @@
     "chapter": "Breathing and Exchange of Gases",
     "class": "11",
     "question": "Which of the following is an occupational respiratory disorder caused by long exposure to dust (especially in grinding or stone-breaking industries) leading to fibrosis?",
-    "options": ["Asthma", "Emphysema", "Silicosis / Asbestosis", "Pneumonia"],
+    "options": [
+      "Asthma",
+      "Emphysema",
+      "Silicosis / Asbestosis",
+      "Pneumonia"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "In certain industries, especially those involving grinding or stone-breaking, long exposure can give rise to inflammation leading to fibrosis (proliferation of fibrous tissues) and serious lung damage, such as silicosis or asbestosis.",
     "ncertRef": "Class 11 Biology · Ch 14 (Disorders of Respiratory System)"
@@ -113,7 +133,12 @@
     "chapter": "Breathing and Exchange of Gases",
     "class": "11",
     "question": "Pneumotaxic centre, which can moderate the functions of the respiratory rhythm centre, is located in:",
-    "options": ["Medulla oblongata", "Pons", "Cerebellum", "Hypothalamus"],
+    "options": [
+      "Medulla oblongata",
+      "Pons",
+      "Cerebellum",
+      "Hypothalamus"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Another centre present in the pons region of the brain called pneumotaxic centre can moderate the functions of the respiratory rhythm centre (present in medulla).",
     "ncertRef": "Class 11 Biology · Ch 14 (Regulation of Respiration)"
@@ -124,7 +149,12 @@
     "chapter": "Breathing and Exchange of Gases",
     "class": "11",
     "question": "Chronic disorder in which alveolar walls are damaged due to which respiratory surface is decreased (one of the major causes being cigarette smoking) is:",
-    "options": ["Asthma", "Emphysema", "Bronchitis", "Fibrosis"],
+    "options": [
+      "Asthma",
+      "Emphysema",
+      "Bronchitis",
+      "Fibrosis"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Emphysema is a chronic disorder in which alveolar walls are damaged due to which respiratory surface is decreased. One of the major causes of this is cigarette smoking.",
     "ncertRef": "Class 11 Biology · Ch 14 (Disorders of Respiratory System)"
@@ -183,7 +213,12 @@
     "chapter": "Breathing and Exchange of Gases",
     "class": "11",
     "question": "During swallowing, food is prevented from entering the larynx through the glottis by a thin elastic cartilaginous flap called:",
-    "options": ["Uvula", "Epiglottis", "Pharynx", "Pleura"],
+    "options": [
+      "Uvula",
+      "Epiglottis",
+      "Pharynx",
+      "Pleura"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "During swallowing glottis can be covered by a thin elastic cartilaginous flap called epiglottis to prevent the entry of food into the larynx.",
     "ncertRef": "Class 11 Biology · Ch 14 (Human Respiratory System)"
@@ -306,7 +341,12 @@
     "chapter": "Breathing and Exchange of Gases",
     "class": "11",
     "question": "Humans have the ability to increase the strength of inspiration and expiration with the help of additional muscles located in the:",
-    "options": ["Neck", "Abdomen", "Back", "Pelvis"],
+    "options": [
+      "Neck",
+      "Abdomen",
+      "Back",
+      "Pelvis"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "We have the ability to increase the strength of inspiration and expiration with the help of additional muscles in the abdomen.",
     "ncertRef": "Class 11 Biology · Ch 14 (Mechanism of Breathing)"
@@ -525,7 +565,12 @@
     "chapter": "Breathing and Exchange of Gases",
     "class": "11",
     "question": "Each haemoglobin molecule can carry a maximum of how many molecules of O2?",
-    "options": ["One", "Two", "Four", "Eight"],
+    "options": [
+      "One",
+      "Two",
+      "Four",
+      "Eight"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Haemoglobin is a red coloured iron containing pigment present in the RBCs. O2 can bind with haemoglobin in a reversible manner to form oxyhaemoglobin; each haemoglobin molecule can carry a maximum of four molecules of O2.",
     "ncertRef": "Class 11 Biology · Ch 14 (Transport of Oxygen)"
@@ -536,7 +581,12 @@
     "chapter": "Breathing and Exchange of Gases",
     "class": "11",
     "question": "When percentage saturation of haemoglobin with O2 is plotted against pO2, the oxygen dissociation curve obtained is:",
-    "options": ["Hyperbolic", "Linear", "Sigmoid", "Bell-shaped"],
+    "options": [
+      "Hyperbolic",
+      "Linear",
+      "Sigmoid",
+      "Bell-shaped"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "A sigmoid curve is obtained when percentage saturation of haemoglobin with O2 is plotted against the pO2. This curve is called the Oxygen dissociation curve.",
     "ncertRef": "Class 11 Biology · Ch 14 (Transport of Oxygen)"
@@ -611,7 +661,12 @@
     "chapter": "Breathing and Exchange of Gases",
     "class": "11",
     "question": "Every 100 ml of deoxygenated blood delivers approximately how much CO2 to the alveoli?",
-    "options": ["2 ml of CO2", "4 ml of CO2", "5 ml of CO2", "10 ml of CO2"],
+    "options": [
+      "2 ml of CO2",
+      "4 ml of CO2",
+      "5 ml of CO2",
+      "10 ml of CO2"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Every 100 ml of deoxygenated blood delivers approximately 4 ml of CO2 to the alveoli.",
     "ncertRef": "Class 11 Biology · Ch 14 (Transport of Carbon dioxide)"
@@ -718,7 +773,12 @@
     "chapter": "Breathing and Exchange of Gases",
     "class": "11",
     "question": "Difficulty in breathing causing wheezing due to inflammation of bronchi and bronchioles is a characteristic feature of:",
-    "options": ["Emphysema", "Asthma", "Silicosis", "Pneumonia"],
+    "options": [
+      "Emphysema",
+      "Asthma",
+      "Silicosis",
+      "Pneumonia"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Asthma is a difficulty in breathing causing wheezing due to inflammation of bronchi and bronchioles.",
     "ncertRef": "Class 11 Biology · Ch 14 (Disorders of Respiratory System)"
@@ -738,5 +798,68 @@
     "correctIndex": 0,
     "ncertExplanation": "Respiration involves: (i) breathing or pulmonary ventilation, (ii) diffusion of gases across alveolar membrane, (iii) transport of gases by the blood, (iv) diffusion of O2 and CO2 between blood and tissues, and (v) utilisation of O2 by the cells for catabolic reactions.",
     "ncertRef": "Class 11 Biology · Ch 14 (Mechanism of Breathing)"
+  },
+  {
+    "id": "bio-breathin-2026-138",
+    "year": 2026,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "In humans, respiration occurs in the following steps. Arrange these steps in the correct order.\nA. Diffusion of O₂ and CO₂ between blood and tissues\nB. Diffusion of O₂ and CO₂ across alveolar membrane\nC. Pulmonary ventilation by which atmospheric air is drawn in and CO₂ rich alveolar air is released out\nD. Cellular respiration\nE. Transport of gases by the blood\nChoose the correct answer from the options given below :",
+    "options": [
+      "A, B, C, D, E",
+      "E, A, C, D, B",
+      "C, B, E, A, D",
+      "C, A, B, E, D"
+    ],
+    "correctIndex": 2,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 138
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-breathin-2026-144",
+    "year": 2026,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "Match List I with List II :\nList I (Respiratory Volume):\nA. ERV (Expiratory Reserve Volume)\nB. RV (Residual Volume)\nC. IRV (Inspiratory Reserve Volume)\nD. TV (Tidal Volume)\nList II (Capacity in mL):\nI. 2500 - 3000 mL\nII. 500 mL\nIII. 1000 - 1100 mL\nIV. 1100 - 1200 mL\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-III, B-IV, C-I, D-II",
+      "A-III, B-I, C-IV, D-II",
+      "A-I, B-III, C-II, D-IV",
+      "A-I, B-II, C-III, D-IV"
+    ],
+    "correctIndex": 0,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 144
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-breathin-2026-159",
+    "year": 2026,
+    "chapter": "Breathing and Exchange of Gases",
+    "class": "11",
+    "question": "Match List I with List II :\nList I:\nA. Molluscs\nB. Reptiles\nC. Adult amphibians\nD. Amoeba\nList II:\nI. Pulmonary respiration only\nII. Branchial respiration\nIII. Cellular respiration\nIV. Pulmonary and Cutaneous respiration\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-II, B-I, C-IV, D-III",
+      "A-I, B-II, C-IV, D-III",
+      "A-II, B-I, C-III, D-IV",
+      "A-III, B-II, C-I, D-IV"
+    ],
+    "correctIndex": 0,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 159
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

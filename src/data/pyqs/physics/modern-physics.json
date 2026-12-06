@@ -5,7 +5,12 @@
     "chapter": "Modern Physics",
     "class": "12",
     "question": "In the Bohr model of the hydrogen atom, the energy of an electron in the nth orbit is proportional to:",
-    "options": ["n²", "1 / n", "−1 / n²", "n"],
+    "options": [
+      "n²",
+      "1 / n",
+      "−1 / n²",
+      "n"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "E_n = −13.6 / n² eV for a hydrogen atom, hence proportional to −1 / n².",
     "ncertRef": "Class 12 Physics · Ch 12 (Atoms)"
@@ -16,7 +21,12 @@
     "chapter": "Modern Physics",
     "class": "12",
     "question": "The radius of the first Bohr orbit (Bohr radius a₀) of a hydrogen atom is 0.53 Å. What is the radius of the 3rd Bohr orbit?",
-    "options": ["1.06 Å", "1.59 Å", "4.77 Å", "9.00 Å"],
+    "options": [
+      "1.06 Å",
+      "1.59 Å",
+      "4.77 Å",
+      "9.00 Å"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "For hydrogen, r_n = n² a₀. For n = 3, r₃ = 3² × 0.53 Å = 9 × 0.53 = 4.77 Å.",
     "ncertRef": "Class 12 Physics · Ch 12 (Bohr Model)"
@@ -43,7 +53,12 @@
     "chapter": "Modern Physics",
     "class": "12",
     "question": "According to Bohr's second postulate, the angular momentum L of an electron in the nth stationary orbit is quantised as:",
-    "options": ["n h", "n h / (2π)", "h / (2π n)", "n² h / (2π)"],
+    "options": [
+      "n h",
+      "n h / (2π)",
+      "h / (2π n)",
+      "n² h / (2π)"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Bohr's quantisation condition states that L = n h / (2π), where n = 1, 2, 3, ...",
     "ncertRef": "Class 12 Physics · Ch 12 (Bohr Model)"
@@ -54,7 +69,12 @@
     "chapter": "Modern Physics",
     "class": "12",
     "question": "The ionisation energy of a hydrogen atom in its ground state (n = 1) is:",
-    "options": ["3.4 eV", "10.2 eV", "13.6 eV", "27.2 eV"],
+    "options": [
+      "3.4 eV",
+      "10.2 eV",
+      "13.6 eV",
+      "27.2 eV"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Ground state energy E₁ = −13.6 eV, so 13.6 eV is required to remove the electron to n = ∞.",
     "ncertRef": "Class 12 Physics · Ch 12 (Energy Levels)"
@@ -81,7 +101,12 @@
     "chapter": "Modern Physics",
     "class": "12",
     "question": "When an electron in a hydrogen atom transitions from n = 3 to n = 2, the energy of the emitted photon is (E₁ = −13.6 eV):",
-    "options": ["1.51 eV", "1.89 eV", "3.40 eV", "10.2 eV"],
+    "options": [
+      "1.51 eV",
+      "1.89 eV",
+      "3.40 eV",
+      "10.2 eV"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "E₃ = −13.6/9 = −1.51 eV and E₂ = −13.6/4 = −3.40 eV. Emitted photon energy ΔE = E₃ − E₂ = 1.89 eV.",
     "ncertRef": "Class 12 Physics · Ch 12 (Line Spectra of Hydrogen Atom)"
@@ -92,7 +117,12 @@
     "chapter": "Modern Physics",
     "class": "12",
     "question": "What is the ratio of the kinetic energy (K) to the total energy (E) of an electron in a Bohr orbit of hydrogen?",
-    "options": ["+1", "−1", "+2", "−2"],
+    "options": [
+      "+1",
+      "−1",
+      "+2",
+      "−2"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "In a Bohr orbit, K = +13.6/n² eV and E = −13.6/n² eV, so K / E = −1.",
     "ncertRef": "Class 12 Physics · Ch 12 (Bohr Model)"
@@ -119,9 +149,56 @@
     "chapter": "Modern Physics",
     "class": "12",
     "question": "For a hydrogen atom, the orbital speed v_n of an electron in the nth Bohr orbit is proportional to:",
-    "options": ["n", "n²", "1 / n", "1 / n²"],
+    "options": [
+      "n",
+      "n²",
+      "1 / n",
+      "1 / n²"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "In the Bohr model, orbital speed v_n = e² / (2 ε₀ n h), which is inversely proportional to n (1 / n).",
     "ncertRef": "Class 12 Physics · Ch 12 (Bohr Model)"
+  },
+  {
+    "id": "phy-modern-p-2025-18",
+    "year": 2025,
+    "chapter": "Modern Physics",
+    "class": "12",
+    "question": "A model for quantized motion of an electron in a uniform magnetic field B states that the flux passing through the orbit of the electron is n(h/e) where n is an integer, h is Planck's constant and e is the magnitude of electron's charge. According to the model, the magnetic moment of an electron in its lowest energy state will be (m is the mass of the electron)",
+    "options": [
+      "he / (πm)",
+      "he / (2πm)",
+      "heB / (πm)",
+      "heB / (2πm)"
+    ],
+    "correctIndex": 1,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2025-45": 18
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "phy-modern-p-2026-10",
+    "year": 2026,
+    "chapter": "Modern Physics",
+    "class": "12",
+    "question": "In the first excited state of hydrogen atom, the energy of its electron is -3.4 eV. The radial distance of the electron from the hydrogen nucleus in this case is approximately : (Take 1 eV = 1.6 × 10⁻¹⁹ J, e = 1.6 × 10⁻¹⁹ C and 1/(4πε₀) = 9 × 10⁹ N m²/C²)",
+    "options": [
+      "2.1 × 10⁻⁹ m",
+      "2.1 × 10⁻⁸ m",
+      "2.1 × 10⁻¹⁰ m",
+      "2.1 × 10⁻¹¹ m"
+    ],
+    "correctIndex": 2,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 10
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

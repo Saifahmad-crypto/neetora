@@ -101,7 +101,12 @@
     "chapter": "Anatomy of Flowering Plants",
     "class": "11",
     "question": "In roots, the arrangement of primary xylem with protoxylem towards the periphery and metaxylem towards the centre is called:",
-    "options": ["Endarch", "Exarch", "Mesarch", "Polyarch"],
+    "options": [
+      "Endarch",
+      "Exarch",
+      "Mesarch",
+      "Polyarch"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "In stems, protoxylem lies towards the centre (pith) and metaxylem towards the periphery (endarch). In roots, protoxylem lies towards periphery and metaxylem towards the centre (exarch).",
     "ncertRef": "Class 11 Biology · Ch 6 (Xylem)"
@@ -793,5 +798,47 @@
     "correctIndex": 1,
     "ncertExplanation": "Both apical meristems and intercalary meristems are primary meristems because they appear early in life of a plant and contribute to the formation of the primary plant body.",
     "ncertRef": "Class 11 Biology · Ch 6 (Meristematic Tissues)"
+  },
+  {
+    "id": "bio-anatomy--2026-99",
+    "year": 2026,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "The main function of bulliform cells in grasses is :",
+    "options": [
+      "to make the leaf impermeable to fungal spores.",
+      "to transport water.",
+      "to perform photosynthesis.",
+      "to minimize water loss during water stress."
+    ],
+    "correctIndex": 3,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 99
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-anatomy--2026-113",
+    "year": 2026,
+    "chapter": "Anatomy of Flowering Plants",
+    "class": "11",
+    "question": "Match List I with List II :\nList I:\nA. Conjunctive tissue\nB. Casparian strips\nC. Subsidiary cells\nD. Starch sheath\nList II:\nI. Specialised cells in the vicinity of guard cells\nII. Endodermal cells rich in starch\nIII. Tissue between xylem and phloem\nIV. Endodermal cells with suberin deposition\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-IV, B-III, C-I, D-II",
+      "A-III, B-IV, C-II, D-I",
+      "A-III, B-IV, C-I, D-II",
+      "A-IV, B-III, C-II, D-I"
+    ],
+    "correctIndex": 2,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 113
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

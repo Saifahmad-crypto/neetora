@@ -21,7 +21,12 @@
     "chapter": "Moving Charges & Magnetism",
     "class": "12",
     "question": "A proton enters a uniform magnetic field B perpendicular to its velocity v. The trajectory followed by the proton is:",
-    "options": ["Straight line", "Parabolic", "Circular", "Elliptical"],
+    "options": [
+      "Straight line",
+      "Parabolic",
+      "Circular",
+      "Elliptical"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "When velocity is perpendicular to a uniform magnetic field, the Lorentz force qvB acts perpendicular to v and provides constant centripetal force, resulting in a circular path.",
     "ncertRef": "Class 12 Physics · Ch 4 (Motion in a Magnetic Field)"
@@ -80,7 +85,12 @@
     "chapter": "Moving Charges & Magnetism",
     "class": "12",
     "question": "Work done by a static magnetic field on a moving charged particle is always:",
-    "options": ["Positive", "Negative", "Zero", "Equal to ½mv²"],
+    "options": [
+      "Positive",
+      "Negative",
+      "Zero",
+      "Equal to ½mv²"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Magnetic Lorentz force F = q(v × B) is always perpendicular to velocity v, so instantaneous power F · v = 0 and work done is always zero.",
     "ncertRef": "Class 12 Physics · Ch 4 (Magnetic Force)"
@@ -91,7 +101,12 @@
     "chapter": "Moving Charges & Magnetism",
     "class": "12",
     "question": "The cyclotron frequency ν_c of a particle of charge q and mass m in a uniform magnetic field B is:",
-    "options": ["qB / m", "qB / (2π m)", "2π m / (qB)", "m / (qB)"],
+    "options": [
+      "qB / m",
+      "qB / (2π m)",
+      "2π m / (qB)",
+      "m / (qB)"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Cyclotron frequency ν_c = ω / (2π) = qB / (2π m), which is independent of the particle's speed.",
     "ncertRef": "Class 12 Physics · Ch 4 (Motion in a Magnetic Field)"
@@ -102,7 +117,12 @@
     "chapter": "Moving Charges & Magnetism",
     "class": "12",
     "question": "A galvanometer of resistance 50 Ω gives full-scale deflection for a current of 2 mA. What series resistance is required to convert it into a voltmeter of range 0–10 V?",
-    "options": ["4950 Ω", "5000 Ω", "5050 Ω", "4900 Ω"],
+    "options": [
+      "4950 Ω",
+      "5000 Ω",
+      "5050 Ω",
+      "4900 Ω"
+    ],
     "correctIndex": 0,
     "ncertExplanation": "Series resistance R = (V / I_g) − G = (10 / 0.002) − 50 = 5000 − 50 = 4950 Ω.",
     "ncertRef": "Class 12 Physics · Ch 4 (The Moving Coil Galvanometer)"
@@ -113,7 +133,12 @@
     "chapter": "Moving Charges & Magnetism",
     "class": "12",
     "question": "A straight wire of length 0.5 m carrying a current of 4 A is placed perpendicular to a uniform magnetic field of 0.2 T. The magnitude of magnetic force acting on the wire is:",
-    "options": ["0.2 N", "0.4 N", "0.8 N", "1.6 N"],
+    "options": [
+      "0.2 N",
+      "0.4 N",
+      "0.8 N",
+      "1.6 N"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Force F = I L B sin 90° = 4 × 0.5 × 0.2 × 1 = 0.4 N.",
     "ncertRef": "Class 12 Physics · Ch 4 (Magnetic Force on a Current-Carrying Conductor)"
@@ -133,5 +158,110 @@
     "correctIndex": 1,
     "ncertExplanation": "Ampere's circuital law states ∮ B · dl = μ₀ I_enclosed.",
     "ncertRef": "Class 12 Physics · Ch 4 (Ampere's Circuital Law)"
+  },
+  {
+    "id": "phy-moving-c-2025-3",
+    "year": 2025,
+    "chapter": "Moving Charges & Magnetism",
+    "class": "12",
+    "question": "An electron (mass 9×10⁻³¹ kg and charge 1.6×10⁻¹⁹ C) moving with speed c/100 (c = speed of light) is injected into a magnetic field B⃗ of magnitude 9×10⁻⁴ T perpendicular to its direction of motion. We wish to apply an uniform electric field E⃗ together with the magnetic field so that the electron does not deflect from its path. Then (speed of light c = 3×10⁸ ms⁻¹)",
+    "options": [
+      "E⃗ is perpendicular to B⃗ and its magnitude is 27×10⁴ V m⁻¹",
+      "E⃗ is perpendicular to B⃗ and its magnitude is 27×10² V m⁻¹",
+      "E⃗ is parallel to B⃗ and its magnitude is 27×10² V m⁻¹",
+      "E⃗ is parallel to B⃗ and its magnitude is 27×10⁴ V m⁻¹"
+    ],
+    "correctIndex": 1,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2025-45": 3
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "phy-moving-c-2025-12",
+    "year": 2025,
+    "chapter": "Moving Charges & Magnetism",
+    "class": "12",
+    "question": "A 2 amp current is flowing through two different small circular copper coils having radii ratio 1:2. The ratio of their respective magnetic moments will be",
+    "options": [
+      "1:4",
+      "1:2",
+      "2:1",
+      "4:1"
+    ],
+    "correctIndex": 0,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2025-45": 12
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "phy-moving-c-2026-29",
+    "year": 2026,
+    "chapter": "Moving Charges & Magnetism",
+    "class": "12",
+    "question": "A 100-turn closely wound circular coil of radius 5 cm has a magnetic field of 3.14 × 10⁻³ T at its centre. The current flowing through the coil, and the magnitude of the magnetic moment of this coil are, respectively : (Take μ₀ = 4π × 10⁻⁷ T m/A)",
+    "options": [
+      "2 A, 10 A m²",
+      "2.5 A, 20 A m²",
+      "2 A, 4 A m²",
+      "2.5 A, 2 A m²"
+    ],
+    "correctIndex": 3,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 29
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "phy-moving-c-2026-36",
+    "year": 2026,
+    "chapter": "Moving Charges & Magnetism",
+    "class": "12",
+    "question": "A galvanometer of resistance 100 Ω gives full scale deflection for a current of 1 mA. It is converted into an ammeter of range 0 – 10 A. The shunt required is :",
+    "options": [
+      "0.01 Ω",
+      "0.10 Ω",
+      "1.0 Ω",
+      "0.001 Ω"
+    ],
+    "correctIndex": 0,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 36
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "phy-moving-c-2026-39",
+    "year": 2026,
+    "chapter": "Moving Charges & Magnetism",
+    "class": "12",
+    "question": "The figure given below shows a long straight solid wire of circular cross-section of radius 'a' carrying steady current I. The current I is uniformly distributed across its cross-section. The plot which correctly represents the variation of magnetic field (B) with distance (r) from the axis of the conductor in the region is :",
+    "options": [
+      "Graph (1)",
+      "Graph (2)",
+      "Graph (3)",
+      "Graph (4)"
+    ],
+    "correctIndex": 0,
+    "needsImage": true,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 39
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

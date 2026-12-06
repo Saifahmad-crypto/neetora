@@ -5,7 +5,12 @@
     "chapter": "Plant Kingdom",
     "class": "11",
     "question": "Which group of plants is known as the 'amphibians of the plant kingdom'?",
-    "options": ["Algae", "Bryophytes", "Pteridophytes", "Gymnosperms"],
+    "options": [
+      "Algae",
+      "Bryophytes",
+      "Pteridophytes",
+      "Gymnosperms"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Bryophytes are called amphibians of the plant kingdom because these plants can live in soil but are dependent on water for sexual reproduction.",
     "ncertRef": "Class 11 Biology · Ch 3 (Bryophytes)"
@@ -32,7 +37,12 @@
     "chapter": "Plant Kingdom",
     "class": "11",
     "question": "Gemmae are green, multicellular, asexual buds produced in small receptacles called gemma cups in:",
-    "options": ["Funaria", "Marchantia", "Selaginella", "Spirogyra"],
+    "options": [
+      "Funaria",
+      "Marchantia",
+      "Selaginella",
+      "Spirogyra"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "In liverworts like Marchantia, asexual reproduction takes place by fragmentation of thalli, or by the formation of specialised structures called gemmae in gemma cups.",
     "ncertRef": "Class 11 Biology · Ch 3 (Liverworts)"
@@ -75,7 +85,12 @@
     "chapter": "Plant Kingdom",
     "class": "11",
     "question": "Which moss is used as packing material for trans-shipment of living material because of its capacity to hold water?",
-    "options": ["Funaria", "Polytrichum", "Sphagnum", "Marchantia"],
+    "options": [
+      "Funaria",
+      "Polytrichum",
+      "Sphagnum",
+      "Marchantia"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Species of Sphagnum, a moss, provide peat used as fuel and as packing material for trans-shipment of living material because of their capacity to hold water.",
     "ncertRef": "Class 11 Biology · Ch 3 (Mosses)"
@@ -86,7 +101,12 @@
     "chapter": "Plant Kingdom",
     "class": "11",
     "question": "Coralloid roots associated with N2-fixing cyanobacteria are found in:",
-    "options": ["Pinus", "Cycas", "Cedrus", "Ginkgo"],
+    "options": [
+      "Pinus",
+      "Cycas",
+      "Cedrus",
+      "Ginkgo"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "In Cycas, small specialised roots called coralloid roots are associated with N2-fixing cyanobacteria, whereas Pinus has fungal association in the form of mycorrhiza.",
     "ncertRef": "Class 11 Biology · Ch 3 (Gymnosperms)"
@@ -193,7 +213,12 @@
     "chapter": "Plant Kingdom",
     "class": "11",
     "question": "In algae, isogamous sexual reproduction involving non-flagellated (non-motile) but similar-sized gametes is seen in:",
-    "options": ["Ulothrix", "Spirogyra", "Volvox", "Eudorina"],
+    "options": [
+      "Ulothrix",
+      "Spirogyra",
+      "Volvox",
+      "Eudorina"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "In Spirogyra, the gametes are non-flagellated (non-motile) but similar in size (isogamous). In Ulothrix, gametes are flagellated and similar in size.",
     "ncertRef": "Class 11 Biology · Ch 3 (Algae)"
@@ -236,7 +261,12 @@
     "chapter": "Plant Kingdom",
     "class": "11",
     "question": "Which unicellular green alga is rich in proteins and used as a food supplement even by space travellers?",
-    "options": ["Spirogyra", "Chlorella", "Volvox", "Gracilaria"],
+    "options": [
+      "Spirogyra",
+      "Chlorella",
+      "Volvox",
+      "Gracilaria"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Chlorella, a unicellular alga rich in proteins, is used as a food supplement even by space travellers.",
     "ncertRef": "Class 11 Biology · Ch 3 (Algae)"
@@ -343,7 +373,12 @@
     "chapter": "Plant Kingdom",
     "class": "11",
     "question": "Which of the following is NOT a member of Phaeophyceae (brown algae)?",
-    "options": ["Ectocarpus", "Dictyota", "Polysiphonia", "Sargassum"],
+    "options": [
+      "Ectocarpus",
+      "Dictyota",
+      "Polysiphonia",
+      "Sargassum"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Ectocarpus, Dictyota, Laminaria, Sargassum, and Fucus are common brown algae (Phaeophyceae). Polysiphonia is a red alga (Rhodophyceae).",
     "ncertRef": "Class 11 Biology · Ch 3 (Phaeophyceae)"
@@ -482,7 +517,12 @@
     "chapter": "Plant Kingdom",
     "class": "11",
     "question": "Which of the following is NOT an example of a moss?",
-    "options": ["Funaria", "Polytrichum", "Sphagnum", "Marchantia"],
+    "options": [
+      "Funaria",
+      "Polytrichum",
+      "Sphagnum",
+      "Marchantia"
+    ],
     "correctIndex": 3,
     "ncertExplanation": "Common examples of mosses are Funaria, Polytrichum, and Sphagnum, whereas Marchantia is a liverwort.",
     "ncertRef": "Class 11 Biology · Ch 3 (Mosses)"
@@ -493,7 +533,12 @@
     "chapter": "Plant Kingdom",
     "class": "11",
     "question": "Evolutionarily, which group represents the first terrestrial plants to possess vascular tissues (xylem and phloem)?",
-    "options": ["Bryophytes", "Pteridophytes", "Algae", "Gymnosperms"],
+    "options": [
+      "Bryophytes",
+      "Pteridophytes",
+      "Algae",
+      "Gymnosperms"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Pteridophytes are the first terrestrial plants to possess vascular tissues—xylem and phloem—and their main plant body is a sporophyte differentiated into true root, stem, and leaves.",
     "ncertRef": "Class 11 Biology · Ch 3 (Pteridophytes)"
@@ -600,7 +645,12 @@
     "chapter": "Plant Kingdom",
     "class": "11",
     "question": "Which of the following is the giant redwood tree, one of the tallest tree species belonging to gymnosperms?",
-    "options": ["Cycas", "Pinus", "Sequoia", "Cedrus"],
+    "options": [
+      "Cycas",
+      "Pinus",
+      "Sequoia",
+      "Cedrus"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Gymnosperms include medium-sized trees or tall trees and shrubs; one of the gymnosperms, the giant redwood tree Sequoia, is one of the tallest tree species.",
     "ncertRef": "Class 11 Biology · Ch 3 (Gymnosperms)"
@@ -659,7 +709,12 @@
     "chapter": "Plant Kingdom",
     "class": "11",
     "question": "In gymnosperms, how many functional megaspores from the megaspore tetrad develop into a multicellular female gametophyte bearing two or more archegonia?",
-    "options": ["Four", "Two", "One", "Three"],
+    "options": [
+      "Four",
+      "Two",
+      "One",
+      "Three"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "In gymnosperms, the megaspore mother cell divides meiotically to form four megaspores. One of the megaspores enclosed within the megasporangium (nucellus) develops into a multicellular female gametophyte that bears two or more archegonia (female sex organs).",
     "ncertRef": "Class 11 Biology · Ch 3 (Gymnosperms)"
@@ -702,7 +757,12 @@
     "chapter": "Plant Kingdom",
     "class": "11",
     "question": "Which alga is an exception among algae in exhibiting a diplontic life cycle pattern?",
-    "options": ["Ectocarpus", "Polysiphonia", "Fucus", "Spirogyra"],
+    "options": [
+      "Ectocarpus",
+      "Polysiphonia",
+      "Fucus",
+      "Spirogyra"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "While most algal genera are haplontic and some (Ectocarpus, Polysiphonia, kelps) are haplo-diplontic, Fucus (an alga) exhibits a diplontic life cycle, like all seed-bearing plants (gymnosperms and angiosperms).",
     "ncertRef": "Class 11 Biology · Ch 3 (Plant Life Cycles)"
@@ -738,5 +798,26 @@
     "correctIndex": 2,
     "ncertExplanation": "Algae are useful to man in a variety of ways: at least half of the total carbon dioxide fixation on earth is carried out by algae through photosynthesis, increasing the level of dissolved oxygen in their immediate environment.",
     "ncertRef": "Class 11 Biology · Ch 3 (Algae)"
+  },
+  {
+    "id": "bio-plant-ki-2026-92",
+    "year": 2026,
+    "chapter": "Plant Kingdom",
+    "class": "11",
+    "question": "In which one of the following, the ovules are not enclosed by an ovary wall and remain exposed ?",
+    "options": [
+      "Funaria",
+      "Pinus",
+      "Selaginella",
+      "Wolffia"
+    ],
+    "correctIndex": 1,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 92
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

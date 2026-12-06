@@ -5,7 +5,12 @@
     "chapter": "The d- and f-Block Elements",
     "class": "12",
     "question": "Which of the following 3d transition metal ions is colourless in aqueous solution?",
-    "options": ["Ti³⁺", "V³⁺", "Cu²⁺", "Sc³⁺"],
+    "options": [
+      "Ti³⁺",
+      "V³⁺",
+      "Cu²⁺",
+      "Sc³⁺"
+    ],
     "correctIndex": 3,
     "ncertExplanation": "Sc³⁺ has a 3d⁰ configuration with no unpaired d-electrons, so d–d electronic transitions cannot occur and it is colourless.",
     "ncertRef": "Class 12 Chemistry · Ch 4 (Formation of Coloured Ions)"
@@ -16,7 +21,12 @@
     "chapter": "The d- and f-Block Elements",
     "class": "12",
     "question": "What is the spin-only magnetic moment (in BM) of Fe²⁺ (Z = 26) in aqueous solution?",
-    "options": ["2.83 BM", "3.87 BM", "4.90 BM", "5.92 BM"],
+    "options": [
+      "2.83 BM",
+      "3.87 BM",
+      "4.90 BM",
+      "5.92 BM"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Fe²⁺ has configuration [Ar] 3d⁶ with n = 4 unpaired electrons. Spin-only magnetic moment μ = √(n(n + 2)) = √(4 × 6) = √24 ≈ 4.90 BM.",
     "ncertRef": "Class 12 Chemistry · Ch 4 (Magnetic Properties)"
@@ -43,7 +53,12 @@
     "chapter": "The d- and f-Block Elements",
     "class": "12",
     "question": "Which element of the 3d transition series exhibits the largest number of oxidation states (from +2 up to +7)?",
-    "options": ["Chromium", "Manganese", "Iron", "Cobalt"],
+    "options": [
+      "Chromium",
+      "Manganese",
+      "Iron",
+      "Cobalt"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Manganese (3d⁵ 4s²) shows the maximum number of oxidation states in the 3d series (+2, +3, +4, +5, +6, and +7).",
     "ncertRef": "Class 12 Chemistry · Ch 4 (Oxidation States)"
@@ -70,7 +85,12 @@
     "chapter": "The d- and f-Block Elements",
     "class": "12",
     "question": "Which of the following ions is a strong reducing agent in aqueous solution because it readily oxidises to the stable half-filled t₂g³ configuration?",
-    "options": ["Mn³⁺", "Cr²⁺", "Fe³⁺", "Co³⁺"],
+    "options": [
+      "Mn³⁺",
+      "Cr²⁺",
+      "Fe³⁺",
+      "Co³⁺"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Cr²⁺ (d⁴) is strongly reducing because it readily loses an electron to form Cr³⁺ (d³), which has a stable half-filled t₂g level in aqueous octahedral coordination.",
     "ncertRef": "Class 12 Chemistry · Ch 4 (Trends in M³⁺/M²⁺ Standard Electrode Potentials)"
@@ -81,7 +101,12 @@
     "chapter": "The d- and f-Block Elements",
     "class": "12",
     "question": "In acidic medium, potassium dichromate (K₂Cr₂O₇) oxidises Fe²⁺ to Fe³⁺ and is itself reduced to:",
-    "options": ["Cr²⁺", "Cr³⁺", "CrO₄²⁻", "CrO₂"],
+    "options": [
+      "Cr²⁺",
+      "Cr³⁺",
+      "CrO₄²⁻",
+      "CrO₂"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Cr₂O₇²⁻ + 14H⁺ + 6Fe²⁺ → 2Cr³⁺ + 6Fe³⁺ + 7H₂O.",
     "ncertRef": "Class 12 Chemistry · Ch 4 (Some Important Compounds of Transition Elements)"
@@ -92,7 +117,12 @@
     "chapter": "The d- and f-Block Elements",
     "class": "12",
     "question": "What is the most common and stable oxidation state exhibited by all lanthanoids?",
-    "options": ["+2", "+3", "+4", "+5"],
+    "options": [
+      "+2",
+      "+3",
+      "+4",
+      "+5"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "In the lanthanoids, +3 is the predominant and most common oxidation state.",
     "ncertRef": "Class 12 Chemistry · Ch 4 (The Lanthanoids)"
@@ -128,5 +158,68 @@
     "correctIndex": 1,
     "ncertExplanation": "Both Mn²⁺ and Fe³⁺ are isoelectronic with 3d⁵ configuration (5 unpaired electrons each), giving the same magnetic moment of ~5.92 BM.",
     "ncertRef": "Class 12 Chemistry · Ch 4 (Magnetic Properties)"
+  },
+  {
+    "id": "che-the-d-an-2026-47",
+    "year": 2026,
+    "chapter": "The d- and f-Block Elements",
+    "class": "12",
+    "question": "Match List I with List II :\nList I (Transition metal/compound/complex):\nA. V₂O₅\nB. Fe\nC. PdCl₂\nD. Ni complex\nList II (Catalytic Role):\nI. Preparation of ammonia from N₂/H₂ mixture\nII. Polymerisation of alkynes\nIII. Preparation of H₂SO₄ from SO₂\nIV. Oxidation of ethyne to ethanal\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-III, B-IV, C-I, D-II",
+      "A-IV, B-I, C-III, D-II",
+      "A-II, B-I, C-IV, D-III",
+      "A-III, B-I, C-IV, D-II"
+    ],
+    "correctIndex": 3,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 47
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "che-the-d-an-2026-66",
+    "year": 2026,
+    "chapter": "The d- and f-Block Elements",
+    "class": "12",
+    "question": "Although +3 oxidation state is most common in lanthanoids, cerium still shows +4 oxidation state because :",
+    "options": [
+      "After losing one more electron, it acquires 4f¹⁴ electronic configuration.",
+      "Its nearest inert gas is Radon.",
+      "Its atomic number is 61.",
+      "After losing one more electron, it acquires 4f⁰ electronic configuration."
+    ],
+    "correctIndex": 3,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 66
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "che-the-d-an-2026-80",
+    "year": 2026,
+    "chapter": "The d- and f-Block Elements",
+    "class": "12",
+    "question": "The calculated 'spin-only' magnetic moment of Ti²⁺ (3d²) is :",
+    "options": [
+      "5.92 BM",
+      "3.87 BM",
+      "2.84 BM",
+      "4.90 BM"
+    ],
+    "correctIndex": 2,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 80
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

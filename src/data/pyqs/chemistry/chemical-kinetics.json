@@ -5,7 +5,12 @@
     "chapter": "Chemical Kinetics",
     "class": "12",
     "question": "What is the SI unit of the rate constant k for a first-order reaction?",
-    "options": ["mol L⁻¹ s⁻¹", "s⁻¹", "L mol⁻¹ s⁻¹", "L² mol⁻² s⁻¹"],
+    "options": [
+      "mol L⁻¹ s⁻¹",
+      "s⁻¹",
+      "L mol⁻¹ s⁻¹",
+      "L² mol⁻² s⁻¹"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "For an nth-order reaction, units of k are (mol L⁻¹)^(1−n) s⁻¹. Setting n = 1 gives s⁻¹.",
     "ncertRef": "Class 12 Chemistry · Ch 3 (Units of Rate Constant)"
@@ -32,7 +37,12 @@
     "chapter": "Chemical Kinetics",
     "class": "12",
     "question": "A first-order reaction has a rate constant k = 6.93 × 10⁻³ s⁻¹. What is its half-life?",
-    "options": ["10 s", "50 s", "100 s", "200 s"],
+    "options": [
+      "10 s",
+      "50 s",
+      "100 s",
+      "200 s"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "t₁/₂ = 0.693 / k = 0.693 / (6.93 × 10⁻³) = 100 s.",
     "ncertRef": "Class 12 Chemistry · Ch 3 (First Order Reactions)"
@@ -43,7 +53,12 @@
     "chapter": "Chemical Kinetics",
     "class": "12",
     "question": "According to the Arrhenius equation k = A e^(−E_a / RT), the slope of the linear plot of ln k versus (1/T) is:",
-    "options": ["E_a / R", "−E_a / R", "−E_a / (2.303 R)", "ln A"],
+    "options": [
+      "E_a / R",
+      "−E_a / R",
+      "−E_a / (2.303 R)",
+      "ln A"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Taking natural logarithm: ln k = −(E_a / R)(1/T) + ln A. Thus the slope of ln k vs 1/T is −E_a / R.",
     "ncertRef": "Class 12 Chemistry · Ch 3 (Temperature Dependence of Rate)"
@@ -70,7 +85,12 @@
     "chapter": "Chemical Kinetics",
     "class": "12",
     "question": "For the reaction 2A + B → C, the experimental rate law is Rate = k [A]¹ [B]². What is the overall order of the reaction?",
-    "options": ["1", "2", "3", "4"],
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Overall order = sum of exponents in the rate law = 1 + 2 = 3.",
     "ncertRef": "Class 12 Chemistry · Ch 3 (Order of a Reaction)"
@@ -129,9 +149,77 @@
     "chapter": "Chemical Kinetics",
     "class": "12",
     "question": "A first-order reaction is 75% complete in 60 minutes. How much time does it take for 50% completion?",
-    "options": ["15 minutes", "20 minutes", "30 minutes", "45 minutes"],
+    "options": [
+      "15 minutes",
+      "20 minutes",
+      "30 minutes",
+      "45 minutes"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "For a first-order reaction, 75% completion corresponds to 2 half-lives (t₇₅% = 2 t₅₀%). Thus t₅₀% = 60 / 2 = 30 minutes.",
     "ncertRef": "Class 12 Chemistry · Ch 3 (First Order Reactions)"
+  },
+  {
+    "id": "che-chemical-2026-54",
+    "year": 2026,
+    "chapter": "Chemical Kinetics",
+    "class": "12",
+    "question": "Match List I with List II :\nList I (Order of reaction):\nA. Zero order\nB. First order\nC. Second order\nD. Third order\nList II (Unit of rate constant):\nI. mol⁻¹ L s⁻¹\nII. mol⁻² L² s⁻¹\nIII. s⁻¹\nIV. mol L⁻¹ s⁻¹\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-IV, B-II, C-I, D-III",
+      "A-IV, B-III, C-I, D-II",
+      "A-IV, B-III, C-II, D-I",
+      "A-I, B-II, C-III, D-IV"
+    ],
+    "correctIndex": 1,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 54
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "che-chemical-2026-75",
+    "year": 2026,
+    "chapter": "Chemical Kinetics",
+    "class": "12",
+    "question": "For a certain reaction R → Product, the plot of concentration [R] vs time has a negative slope as shown. The order of reaction is :",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "2.5"
+    ],
+    "correctIndex": 0,
+    "needsImage": true,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 75
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "che-chemical-2026-86",
+    "year": 2026,
+    "chapter": "Chemical Kinetics",
+    "class": "12",
+    "question": "Given below is an expression for the rate constant of a first order reaction occurring at a certain temperature, T (K).\nln k = 14.34 - (1.25 × 10⁴) / T\nThe energy of activation in kcal mol⁻¹ for the reaction is : (Given : k in s⁻¹, R = 1.987 cal mol⁻¹ K⁻¹)",
+    "options": [
+      "24.84",
+      "14.34",
+      "18.63",
+      "12.42"
+    ],
+    "correctIndex": 0,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 86
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

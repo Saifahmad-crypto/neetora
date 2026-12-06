@@ -5,7 +5,12 @@
     "chapter": "Chemical Bonding",
     "class": "11",
     "question": "According to VSEPR theory, which molecule has a trigonal pyramidal geometry?",
-    "options": ["BF₃", "NH₃", "CH₄", "SF₆"],
+    "options": [
+      "BF₃",
+      "NH₃",
+      "CH₄",
+      "SF₆"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "NH₃ has 3 bond pairs and 1 lone pair on nitrogen (sp³ hybridised), resulting in a trigonal pyramidal geometry.",
     "ncertRef": "Class 11 Chemistry · Ch 4 (VSEPR Theory)"
@@ -16,7 +21,12 @@
     "chapter": "Chemical Bonding",
     "class": "11",
     "question": "According to Molecular Orbital Theory (MOT), which of the following diatomic molecules is paramagnetic?",
-    "options": ["N₂", "C₂", "O₂", "F₂"],
+    "options": [
+      "N₂",
+      "C₂",
+      "O₂",
+      "F₂"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "O₂ has two unpaired electrons in its degenerate π*₂px and π*₂py antibonding molecular orbitals, making it paramagnetic.",
     "ncertRef": "Class 11 Chemistry · Ch 4 (Molecular Orbital Theory)"
@@ -43,7 +53,12 @@
     "chapter": "Chemical Bonding",
     "class": "11",
     "question": "Which of the following molecules has zero net dipole moment?",
-    "options": ["NH₃", "NF₃", "BF₃", "H₂O"],
+    "options": [
+      "NH₃",
+      "NF₃",
+      "BF₃",
+      "H₂O"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "BF₃ has a symmetrical trigonal planar geometry where the three B–F bond dipoles cancel each other out, giving a net dipole moment of zero.",
     "ncertRef": "Class 11 Chemistry · Ch 4 (Dipole Moment)"
@@ -86,7 +101,12 @@
     "chapter": "Chemical Bonding",
     "class": "11",
     "question": "Identify the molecule in which the central atom is sp³d hybridised and the shape is T-shaped:",
-    "options": ["PCl₅", "SF₄", "ClF₃", "XeF₂"],
+    "options": [
+      "PCl₅",
+      "SF₄",
+      "ClF₃",
+      "XeF₂"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "ClF₃ has 3 bond pairs and 2 lone pairs on Cl (steric number 5, sp³d hybridised), which occupy equatorial positions to give a T-shaped geometry.",
     "ncertRef": "Class 11 Chemistry · Ch 4 (VSEPR Theory)"
@@ -138,5 +158,68 @@
     "correctIndex": 1,
     "ncertExplanation": "Extensive intermolecular hydrogen bonding between H₂O molecules requires extra thermal energy to break during boiling.",
     "ncertRef": "Class 11 Chemistry · Ch 4 (Hydrogen Bonding)"
+  },
+  {
+    "id": "che-chemical-2026-59",
+    "year": 2026,
+    "chapter": "Chemical Bonding",
+    "class": "11",
+    "question": "Match List I with List II :\nList I:\nA. C₂H₄\nB. C₂H₂\nC. CH₄\nD. NH₃\nList II:\nI. 3 σ bonds, 2 π bonds\nII. 3 σ bonds, one lone pair\nIII. 4 σ bonds\nIV. 5 σ bonds, 1 π bond\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-III, B-IV, C-II, D-I",
+      "A-IV, B-I, C-III, D-II",
+      "A-I, B-II, C-IV, D-III",
+      "A-II, B-III, C-I, D-IV"
+    ],
+    "correctIndex": 1,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 59
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "che-chemical-2026-76",
+    "year": 2026,
+    "chapter": "Chemical Bonding",
+    "class": "11",
+    "question": "Identify the correct statement about ClF₃ from the following options :",
+    "options": [
+      "It has T-shaped geometry with two lone pairs on Cl atom.",
+      "It has T-shaped geometry with three lone pairs on Cl atom.",
+      "It has a trigonal pyramidal geometry with two lone pairs on Cl atom.",
+      "It has a planar trigonal geometry with two lone pairs on Cl atom."
+    ],
+    "correctIndex": 0,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 76
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "che-chemical-2026-82",
+    "year": 2026,
+    "chapter": "Chemical Bonding",
+    "class": "11",
+    "question": "The correct formal charges on oxygen atoms numbered 2, 1 and 3 respectively are :",
+    "options": [
+      "-1, 0, +1",
+      "0, +1, -1",
+      "0, 0, 0",
+      "+1, 0, -1"
+    ],
+    "correctIndex": 1,
+    "needsImage": true,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 82
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

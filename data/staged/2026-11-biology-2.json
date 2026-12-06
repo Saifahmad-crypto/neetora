@@ -1,0 +1,607 @@
+[
+  {
+    "qNo": 136,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Chemical Coordination and Integration",
+    "needsImage": false,
+    "question": "Match List I with List II :\nList I:\nA. Cortisol\nB. Aldosterone\nC. Cholecystokinin\nD. Progesterone\nList II:\nI. Stimulates the formation of alveoli in mammary glands\nII. Produces anti-inflammatory reactions\nIII. Stimulates reabsorption of Na⁺ and water from renal tubule\nIV. Stimulates secretion of pancreatic enzymes and bile juice\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-III, B-II, C-IV, D-I",
+      "A-IV, B-II, C-I, D-III",
+      "A-II, B-III, C-IV, D-I",
+      "A-II, B-III, C-I, D-IV"
+    ]
+  },
+  {
+    "qNo": 137,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Excretory Products and their Elimination",
+    "needsImage": false,
+    "question": "Arrange the following events occurring in Renin-Angiotensin mechanism in the correct order :\nA. Increase in blood pressure and Glomerular filtration rate.\nB. Reabsorption of Na⁺ and water from distal parts of tubule due to Aldosterone.\nC. Fall in Glomerular filtration rate.\nD. Vasoconstriction by Angiotensin II and release of Aldosterone.\nE. Renin converts Angiotensinogen into Angiotensin I, followed by Angiotensin II.\nChoose the correct answer from the options given below :",
+    "options": [
+      "A, C, E, B, D",
+      "C, A, B, D, E",
+      "A, D, B, E, C",
+      "C, E, D, B, A"
+    ]
+  },
+  {
+    "qNo": 138,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Breathing and Exchange of Gases",
+    "needsImage": false,
+    "question": "In humans, respiration occurs in the following steps. Arrange these steps in the correct order.\nA. Diffusion of O₂ and CO₂ between blood and tissues\nB. Diffusion of O₂ and CO₂ across alveolar membrane\nC. Pulmonary ventilation by which atmospheric air is drawn in and CO₂ rich alveolar air is released out\nD. Cellular respiration\nE. Transport of gases by the blood\nChoose the correct answer from the options given below :",
+    "options": [
+      "A, B, C, D, E",
+      "E, A, C, D, B",
+      "C, B, E, A, D",
+      "C, A, B, E, D"
+    ]
+  },
+  {
+    "qNo": 139,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Human Health and Disease",
+    "needsImage": false,
+    "question": "The following are the stages of life cycle of Plasmodium. Arrange the stages in the proper order.\nA. The parasites reproduce asexually in RBCs, bursting the cells.\nB. The parasites reproduce asexually in liver cells, bursting the cells and releasing into blood.\nC. Gametocytes develop in RBCs.\nD. Sporozoites reach the liver through the blood.\nE. Female mosquito injects sporozoites into humans during bite.\nChoose the correct answer from the options given below :",
+    "options": [
+      "E, D, B, A, C",
+      "A, B, C, D, E",
+      "C, A, B, D, E",
+      "E, C, D, B, A"
+    ]
+  },
+  {
+    "qNo": 140,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Biotechnology: Principles & Processes",
+    "needsImage": false,
+    "question": "Insertion of a foreign DNA at BamHI site in an E. coli cloning vector pBR322 results in the loss of antibiotic resistance towards :",
+    "options": [
+      "Ampicillin and tetracycline",
+      "Ampicillin",
+      "Tetracycline",
+      "Gentamycin"
+    ]
+  },
+  {
+    "qNo": 141,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Biomolecules",
+    "needsImage": false,
+    "question": "The following reaction depicts the activity of a particular class of enzymes :\nC(X) - C(Y) —(E)→ X - Y + C = C\n(Substrate)         (Product)  (Product)\nIdentify the enzyme class 'E' from the following options :",
+    "options": ["Transferases", "Isomerases", "Lyases", "Ligases"]
+  },
+  {
+    "qNo": 142,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Neural Control and Coordination",
+    "needsImage": false,
+    "question": "The specific receptors for neurotransmitters in a synapse are present on __________.",
+    "options": [
+      "Schwann cell",
+      "Pre-synaptic membrane",
+      "Myelin sheath",
+      "Post-synaptic membrane"
+    ]
+  },
+  {
+    "qNo": 143,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Principles of Inheritance & Variation",
+    "needsImage": false,
+    "question": "What is the probability of having children with 'O' blood group where both mother and father are heterozygous for 'A' and 'B' blood group, respectively ?",
+    "options": ["25%", "0%", "75%", "50%"]
+  },
+  {
+    "qNo": 144,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Breathing and Exchange of Gases",
+    "needsImage": false,
+    "question": "Match List I with List II :\nList I (Respiratory Volume):\nA. ERV (Expiratory Reserve Volume)\nB. RV (Residual Volume)\nC. IRV (Inspiratory Reserve Volume)\nD. TV (Tidal Volume)\nList II (Capacity in mL):\nI. 2500 - 3000 mL\nII. 500 mL\nIII. 1000 - 1100 mL\nIV. 1100 - 1200 mL\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-III, B-IV, C-I, D-II",
+      "A-III, B-I, C-IV, D-II",
+      "A-I, B-III, C-II, D-IV",
+      "A-I, B-II, C-III, D-IV"
+    ]
+  },
+  {
+    "qNo": 145,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Evolution",
+    "needsImage": false,
+    "question": "Which of the following is not an example of convergent evolution ?",
+    "options": [
+      "Flippers of penguins and dolphins",
+      "Eyes of octopuses and mammals",
+      "Fore limbs of whales and bats",
+      "Wings of butterflies and birds"
+    ]
+  },
+  {
+    "qNo": 146,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Structural Organisation in Animals",
+    "needsImage": false,
+    "question": "Male frogs can be distinguished from female frogs due to the presence of :\nA. Bulging eyes\nB. Vocal sacs\nC. Webbed digits in feet\nD. Copulatory pad on first digit of fore limbs\nE. Olive green-coloured skin with dark irregular spots\nChoose the correct answer from the options given below :",
+    "options": [
+      "B and C only",
+      "C and E only",
+      "A and B only",
+      "B and D only"
+    ]
+  },
+  {
+    "qNo": 147,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Animal Kingdom",
+    "needsImage": false,
+    "question": "A group of researchers procured some fish-like animals and upon investigation the following characters were observed :\nA. Endoskeleton was made of cartilage.\nB. Ectoparasitic; as they were found attached on fish skin with their circular sucking mouth.\nC. Paired fins and scales were absent, but 7 pairs of gill slits were present.\nWhich of the following species of animals did they consider to fit best with these characters ?",
+    "options": [
+      "Scoliodon sp.",
+      "Petromyzon sp.",
+      "Exocoetus sp.",
+      "Branchiostoma sp."
+    ]
+  },
+  {
+    "qNo": 148,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Evolution",
+    "needsImage": false,
+    "question": "Match List I with List II with respect to chronology of evolution of life forms :\nList I:\nA. About 65 mya\nB. About 500 mya\nC. About 350 mya\nD. About 320 mya\nList II:\nI. Jawless fish probably evolved\nII. The dinosaurs suddenly disappeared from the earth\nIII. Seaweeds and few plants probably existed\nIV. Invertebrates were formed and became active\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-III, B-IV, C-I, D-II",
+      "A-I, B-II, C-III, D-IV",
+      "A-II, B-IV, C-III, D-I",
+      "A-II, B-IV, C-I, D-III"
+    ]
+  },
+  {
+    "qNo": 149,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Reproductive Health",
+    "needsImage": false,
+    "question": "Match List I with List II :\nList I:\nA. Progestasert\nB. Multiload 375\nC. Diaphragm\nD. Saheli\nList II:\nI. Barrier made of rubber used by females\nII. Oral contraceptive\nIII. Hormone releasing IUD\nIV. Copper releasing IUD\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-III, B-IV, C-I, D-II",
+      "A-IV, B-II, C-I, D-III",
+      "A-IV, B-III, C-I, D-II",
+      "A-III, B-IV, C-II, D-I"
+    ]
+  },
+  {
+    "qNo": 150,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Body Fluids and Circulation",
+    "needsImage": false,
+    "question": "The WBC count of a person's blood sample is 8000/cu.mm. How many eosinophils and lymphocytes would be in the same blood sample approximately ?",
+    "options": [
+      "300 - 500/cu.mm and 1200 - 1500/cu.mm, respectively",
+      "160 - 240/cu.mm and 1600 - 2000/cu.mm, respectively",
+      "300 - 500/cu.mm and 500 - 700/cu.mm, respectively",
+      "100 - 120/cu.mm and 160 - 200/cu.mm, respectively"
+    ]
+  },
+  {
+    "qNo": 151,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Human Health and Disease",
+    "needsImage": false,
+    "question": "Match List I with List II :\nList I (Drug):\nA. Nicotine\nB. Morphine\nC. Heroin\nD. Cocaine\nList II (Effect):\nI. Causes sense of euphoria and increased energy\nII. Stimulates adrenal gland to release catecholamines into blood circulation\nIII. Effective sedative and painkiller\nIV. A depressant; slows down body function\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-III, B-II, C-I, D-IV",
+      "A-II, B-III, C-I, D-IV",
+      "A-II, B-III, C-IV, D-I",
+      "A-III, B-II, C-IV, D-I"
+    ]
+  },
+  {
+    "qNo": 152,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Biotechnology and its Applications",
+    "needsImage": false,
+    "question": "The human protein named α-1-antitrypsin, obtained from transgenic animals, is used for the treatment of __________.",
+    "options": [
+      "Emphysema",
+      "Alzheimer's disease",
+      "Rheumatoid arthritis",
+      "Cystic fibrosis"
+    ]
+  },
+  {
+    "qNo": 153,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Animal Kingdom",
+    "needsImage": false,
+    "question": "Select the set of fishes which belong to the class Osteichthyes :",
+    "options": [
+      "Devil fish, Cuttlefish and Hagfish",
+      "Saw fish, Fighting fish and Dog fish",
+      "Starfish, Hagfish and Cuttlefish",
+      "Flying fish, Angel fish and Fighting fish"
+    ]
+  },
+  {
+    "qNo": 154,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Animal Kingdom",
+    "needsImage": false,
+    "question": "Select the incorrect statements from the following :\nA. Digestive system in Platyhelminthes is incomplete.\nB. Bilateral symmetry is a characteristic feature of adult Echinoderms.\nC. Pseudocoelom is possessed by Aschelminthes.\nD. Notochord is persistent throughout life in the class Chondrichthyes.\nE. Members of class Reptilia maintain a constant body temperature.\nChoose the answer from the options given below :",
+    "options": [
+      "A and C only",
+      "B and E only",
+      "C and D only",
+      "B and D only"
+    ]
+  },
+  {
+    "qNo": 155,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Cell: The Unit of Life",
+    "needsImage": false,
+    "question": "Non-membrane bound cell organelles found in both prokaryotic and eukaryotic cells are __________.",
+    "options": ["Ribosomes", "Lysosomes", "Centrosomes", "Mitochondria"]
+  },
+  {
+    "qNo": 156,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Organisms and Populations",
+    "needsImage": false,
+    "question": "Which of the following equations depicts Verhulst-Pearl logistic population growth ?",
+    "options": [
+      "dN/dt = rN ((K+N)/K)",
+      "dN/dt = rN ((K-N)/K)",
+      "dN/dt = rN ((K-N)/N)",
+      "dN/dt = rN (K/(K-N))"
+    ]
+  },
+  {
+    "qNo": 157,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Body Fluids and Circulation",
+    "needsImage": false,
+    "question": "Select the incorrect statements with reference to Rh grouping.\nA. Erythroblastosis foetalis is a condition observed having foetus with Rh⁻ᵛᵉ blood and mother with Rh⁺ᵛᵉ blood.\nB. Rh antigen is observed on RBCs in the majority of human beings.\nC. Before blood transfusion, Rh group should also be matched.\nD. Rh incompatibility is observed when a pregnant mother is Rh⁻ᵛᵉ and the foetus is Rh⁺ᵛᵉ.\nE. Erythroblastosis foetalis can be avoided by administering anti-Rh antibodies to the mother immediately after the delivery of the second child.\nChoose the answer from the options given below :",
+    "options": [
+      "C and D only",
+      "A and B only",
+      "A and E only",
+      "B and C only"
+    ]
+  },
+  {
+    "qNo": 158,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Microbes in Human Welfare",
+    "needsImage": false,
+    "question": "Match List I with List II :\nList I (Bioactive molecules):\nA. Streptokinase\nB. Statins\nC. Lipases\nD. Cyclosporin A\nList II (Importance):\nI. Immunosuppressive agent\nII. Removal of clots from the blood vessels\nIII. Blood cholesterol-lowering agent\nIV. Detergent formulations\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-II, B-III, C-I, D-IV",
+      "A-IV, B-III, C-II, D-I",
+      "A-III, B-II, C-IV, D-I",
+      "A-II, B-III, C-IV, D-I"
+    ]
+  },
+  {
+    "qNo": 159,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Breathing and Exchange of Gases",
+    "needsImage": false,
+    "question": "Match List I with List II :\nList I:\nA. Molluscs\nB. Reptiles\nC. Adult amphibians\nD. Amoeba\nList II:\nI. Pulmonary respiration only\nII. Branchial respiration\nIII. Cellular respiration\nIV. Pulmonary and Cutaneous respiration\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-II, B-I, C-IV, D-III",
+      "A-I, B-II, C-IV, D-III",
+      "A-II, B-I, C-III, D-IV",
+      "A-III, B-II, C-I, D-IV"
+    ]
+  },
+  {
+    "qNo": 160,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Principles of Inheritance & Variation",
+    "needsImage": false,
+    "question": "The sixth mutant codon of beta globin gene causing polymerization of Haemoglobin and change in RBC shape is __________.",
+    "options": ["GUG", "AUG", "GAG", "CAG"]
+  },
+  {
+    "qNo": 161,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Locomotion and Movement",
+    "needsImage": false,
+    "question": "Choose the correct statements regarding muscle contraction.\nA. A motor neuron carries a signal sent by the Central Nervous System (CNS) to the sarcolemma of the muscle fibre.\nB. The neural signal generates an action potential which causes the release of Ca⁺⁺ into sarcoplasm.\nC. Increase in Ca⁺⁺ inactivates the actin for breaking cross bridges.\nD. Actin binds to the myosin head to form a cross bridge.\nE. Shortening of sarcomere takes place, by pulling actin filaments towards the centre of 'A' band.\nChoose the correct answer from the options given below :",
+    "options": [
+      "C and D only",
+      "A and B only",
+      "C and E only",
+      "A, B, D and E only"
+    ]
+  },
+  {
+    "qNo": 162,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Locomotion and Movement",
+    "needsImage": false,
+    "question": "Which of the following statements are correct with reference to human endoskeleton ?\nA. Human skull is monocondylic.\nB. The joint between any two adjoining vertebrae is a cartilaginous joint.\nC. In human beings, the number of cervical vertebrae is seven.\nD. All ribs except the last 2 pairs are bicephalic.\nE. The occipital bone of skull is articulated with atlas vertebra.\nChoose the correct answer from the options given below :",
+    "options": [
+      "B and E only",
+      "B, C and E only",
+      "C, D and E only",
+      "A, B and D only"
+    ]
+  },
+  {
+    "qNo": 163,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Human Reproduction",
+    "needsImage": false,
+    "question": "Spermatogonia undergo a series of cell divisions to produce sperms. Select the correct statements from the following :\nA. Spermatogonia always undergo meiotic cell division.\nB. Primary spermatocytes divide mitotically to produce secondary spermatocytes.\nC. Secondary spermatocytes, through their second meiotic division, produce haploid spermatids.\nD. Spermatids produce spermatozoa through mitosis.\nE. Spermatids transform into spermatozoa by spermiogenesis.\nChoose the correct answer from the options given below :",
+    "options": [
+      "A and E only",
+      "C and E only",
+      "A, C and E only",
+      "B, C and D only"
+    ]
+  },
+  {
+    "qNo": 164,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Excretory Products and their Elimination",
+    "needsImage": false,
+    "question": "The JGA (Juxta Glomerular Apparatus) is a special sensitive region formed by cellular modifications in __________ related to the same nephron.",
+    "options": [
+      "Distal convoluted tubule and efferent renal arteriole",
+      "Proximal convoluted tubule and efferent renal arteriole",
+      "Proximal convoluted tubule and afferent renal arteriole",
+      "Distal convoluted tubule and afferent renal arteriole"
+    ]
+  },
+  {
+    "qNo": 165,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Organisms and Populations",
+    "needsImage": false,
+    "question": "Which one of the following is an appropriate example of 'sexual deceit' ?",
+    "options": [
+      "Female wasp and fig",
+      "Ophrys and bumblebee",
+      "Sea anemone and clown fish",
+      "Cuckoo and crow"
+    ]
+  },
+  {
+    "qNo": 166,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Structural Organisation in Animals",
+    "needsImage": false,
+    "question": "Choose the correct statements regarding frog's anatomy :\nA. Hepatic portal system is the special venous connection between liver and intestine.\nB. There are twelve pairs of cranial nerves arising from the brain.\nC. The ureters and oviducts open separately into the cloaca in female frogs.\nD. Hind-brain consists of cerebellum, medulla oblongata and optic lobes.\nE. Sinus venosus joins the right atrium of heart.\nChoose the correct answer from the options given below :",
+    "options": [
+      "A, B and C only",
+      "B and D only",
+      "B and C only",
+      "A, C and E only"
+    ]
+  },
+  {
+    "qNo": 167,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Human Reproduction",
+    "needsImage": false,
+    "question": "Match List I with List II related to embryonic development at various months of pregnancy :\nList I:\nA. The foetus movement starts and hair appears on the head\nB. The foetus develops limbs and digits\nC. The foetus develops external genital organs\nD. The foetus body is covered with fine hair; eyelids separate and eyelashes are formed\nList II:\nI. 24 weeks of pregnancy\nII. 20 weeks of pregnancy\nIII. 8 weeks of pregnancy\nIV. 12 weeks of pregnancy\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-IV, B-II, C-III, D-I",
+      "A-II, B-III, C-IV, D-I",
+      "A-III, B-II, C-IV, D-I",
+      "A-II, B-IV, C-III, D-I"
+    ]
+  },
+  {
+    "qNo": 168,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Principles of Inheritance & Variation",
+    "needsImage": false,
+    "question": "In a population of a grasshopper species, the chromosome number of some members is 23 and some other members possess 24 chromosomes. The 23 and 24 chromosome-bearing members in this species are __________.",
+    "options": [
+      "females and males, respectively",
+      "all males",
+      "males and females, respectively",
+      "all females"
+    ]
+  },
+  {
+    "qNo": 169,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Principles of Inheritance & Variation",
+    "needsImage": false,
+    "question": "In which animal do haploid cells divide mitotically to produce gametes ?",
+    "options": [
+      "Male honeybees",
+      "Male earthworms",
+      "Male frogs",
+      "Male grasshoppers"
+    ]
+  },
+  {
+    "qNo": 170,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Human Reproduction",
+    "needsImage": false,
+    "question": "Arrange the following cell layers/structures around the female gamete, from outer to inner side :\nA. Zona pellucida\nB. Perivitelline space\nC. Corona radiata\nD. Plasma membrane of ovum\nChoose the correct answer from the options given below :",
+    "options": [
+      "D, B, A, C",
+      "C, A, D, B",
+      "C, A, B, D",
+      "A, C, B, D"
+    ]
+  },
+  {
+    "qNo": 171,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Microbes in Human Welfare",
+    "needsImage": false,
+    "question": "What is the reason behind production of large holes in 'Swiss Cheese' ?",
+    "options": [
+      "The production of large amount of CO₂ by Propionibacterium shermanii",
+      "The production of large amount of CO₂ by Clostridium butylicum",
+      "The production of large amount of CO₂ and H₂ by lactic acid bacteria called Lactobacillus",
+      "The production of large amount of CO₂ and H₂ by Trichoderma polysporum"
+    ]
+  },
+  {
+    "qNo": 172,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Biotechnology and its Applications",
+    "needsImage": false,
+    "question": "The toxin proteins isolated from Bacillus thuringiensis, coded by which of the following genes would control cotton bollworms and corn borer, respectively ?",
+    "options": [
+      "cryIAc and cryIAb",
+      "cryIAc and cryIIAb",
+      "cryIIAb and cryIAc",
+      "cryIAc and cryIIIAb"
+    ]
+  },
+  {
+    "qNo": 173,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Ecosystem",
+    "needsImage": false,
+    "question": "Ecological pyramids represent the relationship between the organisms at different trophic levels and they are generally inverted for :",
+    "options": [
+      "Pyramid of number in grassland",
+      "Pyramid of energy in pond ecosystem",
+      "Pyramid of biomass in grassland",
+      "Pyramid of biomass in sea"
+    ]
+  },
+  {
+    "qNo": 174,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Reproductive Health",
+    "needsImage": false,
+    "question": "Choose the correct statement regarding GIFT to overcome infertility.",
+    "options": [
+      "Ova collected from a female donor are transferred to the uterus of an infertile female.",
+      "Early embryos with up to 8 blastomeres are transferred to the uterus of an infertile female.",
+      "Early embryos with up to 8 blastomeres are transferred into the fallopian tube of an infertile female.",
+      "It is the transfer of an ovum collected from a donor into the fallopian tube of another female who cannot produce ovum but can provide suitable environment for fertilization and development."
+    ]
+  },
+  {
+    "qNo": 175,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Cell: The Unit of Life",
+    "needsImage": false,
+    "question": "Choose the correct statements regarding cell organelles and their inclusions.\nA. The endomembrane system includes Golgi complex, endoplasmic reticulum and mitochondria.\nB. Rough endoplasmic reticulum bears ribosomes on its surface.\nC. Both mitochondria and plastids have circular DNA.\nD. A network of microtubules, microfilaments and intermediate filaments present in the cytoplasm is called cytoskeleton.\nE. Mitochondrion is a single membrane-bound structure.\nChoose the correct answer from the options given below :",
+    "options": [
+      "A and B only",
+      "A, B and C only",
+      "C, D and E only",
+      "B, C and D only"
+    ]
+  },
+  {
+    "qNo": 176,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Cell: The Unit of Life",
+    "needsImage": false,
+    "question": "Select the correct statements regarding cell membrane in eukaryotic cell.\nA. Membrane of human RBCs has approximately 52% protein.\nB. Major phospholipids are arranged in a bilayer.\nC. Extensions of the plasma membrane into the cell form mesosomes.\nD. Tails towards the inner part of lipids are hydrophobic and thus protected from aqueous medium.\nE. Glycocalyx is present on the outer surface of the plasma membrane.\nChoose the correct answer from the options given below :",
+    "options": [
+      "C, D and E only",
+      "B, C and E only",
+      "A, B and D only",
+      "A, C and E only"
+    ]
+  },
+  {
+    "qNo": 177,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Locomotion and Movement",
+    "needsImage": false,
+    "question": "Match List I with List II related to muscular/skeletal system :\nList I:\nA. Tetany\nB. Arthritis\nC. Myasthenia gravis\nD. Muscular dystrophy\nList II:\nI. Inflammation of joints\nII. Autoimmune disorder affecting neuromuscular junction\nIII. Wild contraction in muscle due to low Ca⁺⁺ in body fluid\nIV. Progressive degeneration of skeletal muscle\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-III, B-I, C-II, D-IV",
+      "A-I, B-II, C-III, D-IV",
+      "A-IV, B-III, C-II, D-I",
+      "A-III, B-II, C-I, D-IV"
+    ]
+  },
+  {
+    "qNo": 178,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Evolution",
+    "needsImage": false,
+    "question": "Evolution of human appears parallel to the progressive development of brain and language skills. As such, the evolution of individual species in the sequence of their appearance is :",
+    "options": [
+      "Ramapithecus → Homo habilis → Homo erectus → Neanderthal → Homo sapiens",
+      "Homo sapiens → Ramapithecus → Homo habilis → Neanderthal → Homo erectus",
+      "Homo habilis → Homo erectus → Ramapithecus → Neanderthal → Homo sapiens",
+      "Neanderthal → Ramapithecus → Homo habilis → Homo erectus → Homo sapiens"
+    ]
+  },
+  {
+    "qNo": 179,
+    "subject": "Biology",
+    "class": "11",
+    "chapter": "Animal Kingdom",
+    "needsImage": false,
+    "question": "The flightless bird with forelimbs modified as paddle-like structures suited for swimming is known as :",
+    "options": ["Struthio", "Neophron", "Aptenodytes", "Psittacula"]
+  },
+  {
+    "qNo": 180,
+    "subject": "Biology",
+    "class": "12",
+    "chapter": "Organisms and Populations",
+    "needsImage": false,
+    "question": "Choose the correct statements regarding population interactions between two species.\nA. In both parasitism and commensalism, only one species benefits and the other species is harmed.\nB. Both species benefit in mutualism.\nC. Both species benefit in commensalism.\nD. In parasitism, only one species benefits and the other species is harmed.\nE. In amensalism, one species is harmed and the other is unaffected.\nChoose the correct answer from the options given below :",
+    "options": [
+      "B and E only",
+      "A and B only",
+      "B, D and E only",
+      "A and D only"
+    ]
+  }
+]

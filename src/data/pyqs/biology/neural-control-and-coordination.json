@@ -5,7 +5,12 @@
     "chapter": "Neural Control and Coordination",
     "class": "11",
     "question": "Which part of the brain contains centres which control respiration, cardiovascular reflexes, and gastric secretions?",
-    "options": ["Cerebellum", "Medulla oblongata", "Hypothalamus", "Pons"],
+    "options": [
+      "Cerebellum",
+      "Medulla oblongata",
+      "Hypothalamus",
+      "Pons"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "The medulla of the brain is connected to the spinal cord and contains centres which control respiration, cardiovascular reflexes and gastric secretions.",
     "ncertRef": "Class 11 Biology · Ch 18 (Hindbrain)"
@@ -793,5 +798,26 @@
     "correctIndex": 0,
     "ncertExplanation": "Thalamus is the major coordinating centre for sensory and motor signaling; cerebellum has a very convoluted surface for additional neurons; corpora quadrigemina are four round lobes on dorsal midbrain; limbic system with hypothalamus regulates sexual behaviour and emotional reactions.",
     "ncertRef": "Class 11 Biology · Ch 18 (Human Brain)"
+  },
+  {
+    "id": "bio-neural-c-2026-142",
+    "year": 2026,
+    "chapter": "Neural Control and Coordination",
+    "class": "11",
+    "question": "The specific receptors for neurotransmitters in a synapse are present on __________.",
+    "options": [
+      "Schwann cell",
+      "Pre-synaptic membrane",
+      "Myelin sheath",
+      "Post-synaptic membrane"
+    ],
+    "correctIndex": 3,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 142
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

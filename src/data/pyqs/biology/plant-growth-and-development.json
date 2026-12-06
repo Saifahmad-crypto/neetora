@@ -5,7 +5,12 @@
     "chapter": "Plant Growth and Development",
     "class": "11",
     "question": "Which plant hormone promotes bolting (internode elongation just prior to flowering) in beet, cabbages and many plants with rosette habit?",
-    "options": ["Auxin", "Gibberellin", "Cytokinin", "Abscisic acid"],
+    "options": [
+      "Auxin",
+      "Gibberellin",
+      "Cytokinin",
+      "Abscisic acid"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Gibberellins promote bolting (internode elongation just prior to flowering) in beet, cabbages and many plants with rosette habit.",
     "ncertRef": "Class 11 Biology · Ch 13 (Gibberellins)"
@@ -32,7 +37,12 @@
     "chapter": "Plant Growth and Development",
     "class": "11",
     "question": "Plants follow different pathways in response to environment or phases of life to form different kinds of structures. This ability is called:",
-    "options": ["Elasticity", "Plasticity", "Differentiation", "Dedifferentiation"],
+    "options": [
+      "Elasticity",
+      "Plasticity",
+      "Differentiation",
+      "Dedifferentiation"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Plasticity is the ability of plants to follow different pathways in response to environment or phases of life to form different kinds of structures (e.g., heterophylly in cotton, coriander, larkspur, and buttercup).",
     "ncertRef": "Class 11 Biology · Ch 13 (Plasticity)"
@@ -43,7 +53,12 @@
     "chapter": "Plant Growth and Development",
     "class": "11",
     "question": "Name the plant growth regulator which upon spraying on sugarcane crop increases the length of stem, thus increasing the yield of sugarcane crop:",
-    "options": ["Cytokinin", "Gibberellin", "Ethylene", "Abscisic acid"],
+    "options": [
+      "Cytokinin",
+      "Gibberellin",
+      "Ethylene",
+      "Abscisic acid"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Sugarcane stores carbohydrate as sugar in its stems. Spraying sugarcane crop with gibberellins increases the length of the stem, thus increasing the yield by as much as 20 tonnes per acre.",
     "ncertRef": "Class 11 Biology · Ch 13 (Gibberellins)"
@@ -54,7 +69,12 @@
     "chapter": "Plant Growth and Development",
     "class": "11",
     "question": "Which plant hormone is commonly known as the 'stress hormone' because it increases the tolerance of plants to various kinds of stresses and stimulates closure of stomata?",
-    "options": ["Auxin", "Cytokinin", "Abscisic acid (ABA)", "Gibberellic acid"],
+    "options": [
+      "Auxin",
+      "Cytokinin",
+      "Abscisic acid (ABA)",
+      "Gibberellic acid"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "ABA stimulates the closure of stomata and increases the tolerance of plants to various kinds of stresses; therefore, it is also called the stress hormone.",
     "ncertRef": "Class 11 Biology · Ch 13 (Abscisic Acid)"
@@ -81,7 +101,12 @@
     "chapter": "Plant Growth and Development",
     "class": "11",
     "question": "The phenomenon of apical dominance in higher plants is mainly controlled by:",
-    "options": ["Auxin", "Ethylene", "Abscisic acid", "Gibberellin"],
+    "options": [
+      "Auxin",
+      "Ethylene",
+      "Abscisic acid",
+      "Gibberellin"
+    ],
     "correctIndex": 0,
     "ncertExplanation": "In most higher plants, the growing apical bud inhibits the growth of the lateral (axillary) buds, a phenomenon called apical dominance controlled by auxin.",
     "ncertRef": "Class 11 Biology · Ch 13 (Auxins)"
@@ -92,7 +117,12 @@
     "chapter": "Plant Growth and Development",
     "class": "11",
     "question": "Which of the following plant growth regulators helps to overcome apical dominance and delays leaf senescence?",
-    "options": ["Abscisic acid", "Ethylene", "Cytokinin", "Auxin"],
+    "options": [
+      "Abscisic acid",
+      "Ethylene",
+      "Cytokinin",
+      "Auxin"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Cytokinins help overcome apical dominance and promote nutrient mobilisation which helps in the delay of leaf senescence.",
     "ncertRef": "Class 11 Biology · Ch 13 (Cytokinins)"
@@ -103,7 +133,12 @@
     "chapter": "Plant Growth and Development",
     "class": "11",
     "question": "Increase in female flowers and yield in cucumbers is promoted by which gaseous plant growth regulator?",
-    "options": ["Auxin", "Cytokinin", "Ethylene", "Gibberellin"],
+    "options": [
+      "Auxin",
+      "Cytokinin",
+      "Ethylene",
+      "Gibberellin"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Ethylene promotes female flowers in cucumbers thereby increasing the yield.",
     "ncertRef": "Class 11 Biology · Ch 13 (Ethylene)"
@@ -146,7 +181,12 @@
     "chapter": "Plant Growth and Development",
     "class": "11",
     "question": "One single maize root apical meristem can give rise to more than how many new cells per hour?",
-    "options": ["1,750", "17,500", "3,50,000", "1,75,000"],
+    "options": [
+      "1,750",
+      "17,500",
+      "3,50,000",
+      "1,75,000"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "According to NCERT, one single maize root apical meristem can give rise to more than 17,500 new cells per hour, whereas cells in a watermelon may increase in size by up to 3,50,000 times.",
     "ncertRef": "Class 11 Biology · Ch 13 (Growth is Measurable)"
@@ -381,7 +421,12 @@
     "chapter": "Plant Growth and Development",
     "class": "11",
     "question": "Which of the following plants exhibits heterophylly in response to difference in environment (terrestrial versus aquatic habitats)?",
-    "options": ["Cotton", "Coriander", "Larkspur", "Buttercup"],
+    "options": [
+      "Cotton",
+      "Coriander",
+      "Larkspur",
+      "Buttercup"
+    ],
     "correctIndex": 3,
     "ncertExplanation": "Difference in shapes of leaves produced in air and those produced in water in buttercup (Ranunculus) represents heterophyllous development due to environment.",
     "ncertRef": "Class 11 Biology · Ch 13 (Development)"
@@ -504,7 +549,12 @@
     "chapter": "Plant Growth and Development",
     "class": "11",
     "question": "Miller et al. (1955) identified and crystallised the cytokinesis-promoting active substance from tobacco callus experiments and termed it:",
-    "options": ["Zeatin", "Kinetin", "Auxin", "Dormin"],
+    "options": [
+      "Zeatin",
+      "Kinetin",
+      "Auxin",
+      "Dormin"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "F. Skoog and co-workers observed callus proliferation from tobacco internodal segments with auxin plus yeast extract, coconut milk, or DNA; Miller et al. (1955) later identified and crystallised the cytokinesis-promoting active substance that they termed kinetin.",
     "ncertRef": "Class 11 Biology · Ch 13 (The Discovery of Plant Growth Regulators)"
@@ -627,7 +677,12 @@
     "chapter": "Plant Growth and Development",
     "class": "11",
     "question": "Spraying juvenile conifers with which plant growth regulator hastens the maturity period, leading to early seed production?",
-    "options": ["Auxin", "Gibberellin", "Cytokinin", "Abscisic acid"],
+    "options": [
+      "Auxin",
+      "Gibberellin",
+      "Cytokinin",
+      "Abscisic acid"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Spraying juvenile conifers with gibberellins (GAs) hastens the maturity period, thus leading to early seed production.",
     "ncertRef": "Class 11 Biology · Ch 13 (Gibberellins)"
@@ -654,7 +709,12 @@
     "chapter": "Plant Growth and Development",
     "class": "11",
     "question": "Which naturally occurring cytokinin was isolated from corn-kernels and coconut milk?",
-    "options": ["Kinetin", "Zeatin", "IAA", "Ethephon"],
+    "options": [
+      "Kinetin",
+      "Zeatin",
+      "IAA",
+      "Ethephon"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Kinetin does not occur naturally in plants. Search for natural substances with cytokinin-like activities led to the isolation of zeatin from corn-kernels and coconut milk.",
     "ncertRef": "Class 11 Biology · Ch 13 (Cytokinins)"
@@ -681,7 +741,12 @@
     "chapter": "Plant Growth and Development",
     "class": "11",
     "question": "Horizontal growth of seedlings, swelling of the axis, and apical hook formation in dicot seedlings are induced by:",
-    "options": ["Auxin", "Gibberellin", "Ethylene", "Cytokinin"],
+    "options": [
+      "Auxin",
+      "Gibberellin",
+      "Ethylene",
+      "Cytokinin"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Influences of ethylene on plants include horizontal growth of seedlings, swelling of the axis and apical hook formation in dicot seedlings.",
     "ncertRef": "Class 11 Biology · Ch 13 (Ethylene)"
@@ -692,7 +757,12 @@
     "chapter": "Plant Growth and Development",
     "class": "11",
     "question": "In deep water rice plants, rapid internode/petiole elongation that helps leaves and upper parts of the shoot remain above water is promoted by:",
-    "options": ["Abscisic acid", "Ethylene", "Cytokinin", "Auxin"],
+    "options": [
+      "Abscisic acid",
+      "Ethylene",
+      "Cytokinin",
+      "Auxin"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Ethylene promotes rapid internode/petiole elongation in deep water rice plants, helping leaves/upper parts of the shoot to remain above water.",
     "ncertRef": "Class 11 Biology · Ch 13 (Ethylene)"
@@ -728,5 +798,68 @@
     "correctIndex": 1,
     "ncertExplanation": "ABA plays an important role in seed development, maturation and dormancy, helping seeds withstand desiccation. In most situations, ABA acts as an antagonist to GAs (gibberellic acids).",
     "ncertRef": "Class 11 Biology · Ch 13 (Abscisic Acid)"
+  },
+  {
+    "id": "bio-plant-gr-2026-114",
+    "year": 2026,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "Which one of the following is not a characteristic of plant cells in the phase of elongation ?",
+    "options": [
+      "New cell wall deposition",
+      "Cell enlargement",
+      "Increased vacuolation",
+      "Large conspicuous nuclei"
+    ],
+    "correctIndex": 3,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 114
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-plant-gr-2026-115",
+    "year": 2026,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "Match List I with List II :\nList I (Growth Regulator):\nA. 2,4-D\nB. GA₃\nC. Kinetin\nD. ABA\nList II (Function/Effect):\nI. Brewing industry\nII. Stimulation of stomatal closure\nIII. Herbicide\nIV. Nutrient mobilisation\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-III, B-I, C-IV, D-II",
+      "A-IV, B-III, C-II, D-I",
+      "A-I, B-IV, C-III, D-II",
+      "A-I, B-II, C-IV, D-III"
+    ],
+    "correctIndex": 0,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 115
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-plant-gr-2026-125",
+    "year": 2026,
+    "chapter": "Plant Growth and Development",
+    "class": "11",
+    "question": "Heterophyllous development in response to environment is an example of which of the following phenomena ?",
+    "options": [
+      "Redifferentiation",
+      "Elasticity",
+      "Dedifferentiation",
+      "Plasticity"
+    ],
+    "correctIndex": 3,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 125
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

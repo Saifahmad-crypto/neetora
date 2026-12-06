@@ -101,7 +101,12 @@
     "chapter": "Electromagnetic Waves",
     "class": "12",
     "question": "Which electromagnetic waves are often called 'heat waves' because water molecules in most materials readily absorb them and increase thermal motion?",
-    "options": ["X-rays", "Gamma rays", "Infrared waves", "Radio waves"],
+    "options": [
+      "X-rays",
+      "Gamma rays",
+      "Infrared waves",
+      "Radio waves"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Infrared waves are sometimes referred to as heat waves because water molecules and CO₂ readily absorb them, increasing thermal agitation.",
     "ncertRef": "Class 12 Physics · Ch 8 (Electromagnetic Spectrum)"
@@ -144,9 +149,56 @@
     "chapter": "Electromagnetic Waves",
     "class": "12",
     "question": "If a plane electromagnetic wave of energy U is completely absorbed by a non-reflecting surface, the momentum p transferred to the surface is:",
-    "options": ["U c", "U / c", "2U / c", "Zero"],
+    "options": [
+      "U c",
+      "U / c",
+      "2U / c",
+      "Zero"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "When electromagnetic energy U is completely absorbed by a surface, the total momentum delivered is p = U / c.",
     "ncertRef": "Class 12 Physics · Ch 8 (Nature of Electromagnetic Waves)"
+  },
+  {
+    "id": "phy-electrom-2025-9",
+    "year": 2025,
+    "chapter": "Electromagnetic Waves",
+    "class": "12",
+    "question": "The electric field in a plane electromagnetic wave is given by E_z = 60 cos (5x + 1.5×10⁹ t) V/m. Then expression for the corresponding magnetic field is (here subscripts denote the direction of the field) :",
+    "options": [
+      "B_y = 2×10⁻⁷ cos (5x + 1.5×10⁹ t) T",
+      "B_x = 2×10⁻⁷ cos (5x + 1.5×10⁹ t) T",
+      "B_z = 60 cos (5x + 1.5×10⁹ t) T",
+      "B_y = 60 sin (5x + 1.5×10⁹ t) T"
+    ],
+    "correctIndex": 0,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2025-45": 9
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "phy-electrom-2026-45",
+    "year": 2026,
+    "chapter": "Electromagnetic Waves",
+    "class": "12",
+    "question": "Match List I with List II :\nList I (Electromagnetic wave):\nA. Microwave\nB. Visible light\nC. Gamma rays\nD. Infra-red rays\nList II (Production):\nI. Electrons in atoms emit light when they move from a higher energy level to a lower energy level\nII. Radioactive decay of nucleus\nIII. Vibration of atoms and molecules\nIV. Klystron valve or magnetron valve\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-III, B-I, C-II, D-IV",
+      "A-III, B-IV, C-I, D-II",
+      "A-IV, B-I, C-II, D-III",
+      "A-IV, B-III, C-II, D-I"
+    ],
+    "correctIndex": 2,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 45
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

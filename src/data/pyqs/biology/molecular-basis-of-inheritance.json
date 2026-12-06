@@ -21,7 +21,12 @@
     "chapter": "Molecular Basis of Inheritance",
     "class": "12",
     "question": "In the lac operon, which gene codes for permease that increases permeability of the cell to β-galactosides?",
-    "options": ["lac z", "lac y", "lac a", "lac i"],
+    "options": [
+      "lac z",
+      "lac y",
+      "lac a",
+      "lac i"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "In the lac operon, the z gene codes for β-galactosidase, the y gene codes for permease, and the a gene encodes a transacetylase.",
     "ncertRef": "Class 12 Biology · Ch 6 (The Lac Operon)"
@@ -73,5 +78,89 @@
     "correctIndex": 1,
     "ncertExplanation": "An mRNA has some additional sequences that are not translated (UTRs), present at both 5'-end (before start codon) and 3'-end (after stop codon), required for efficient translation.",
     "ncertRef": "Class 12 Biology · Ch 6 (Translation)"
+  },
+  {
+    "id": "bio-molecula-2026-93",
+    "year": 2026,
+    "chapter": "Molecular Basis of Inheritance",
+    "class": "12",
+    "question": "In the lac operon, the z gene codes for :",
+    "options": [
+      "permease",
+      "transacetylase",
+      "beta-galactosidase",
+      "the repressor of lac operon"
+    ],
+    "correctIndex": 2,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 93
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-molecula-2026-103",
+    "year": 2026,
+    "chapter": "Molecular Basis of Inheritance",
+    "class": "12",
+    "question": "Which of the following statements are correct with reference to a transcription unit ?\nA. A transcription unit in DNA is defined primarily by three regions : promoter, structural gene and terminator.\nB. The promoter is said to be located towards the 5'-end of the structural gene.\nC. The promoter is a DNA sequence that provides binding site for RNA polymerase.\nD. The promoter defines the template and coding strands.\nE. The terminator is located towards the 3'-end of the coding strand and it defines the end of the process of transcription.\nChoose the correct answer from the options given below :",
+    "options": [
+      "A, B, C and D only",
+      "A, C, D and E only",
+      "B, C, D and E only",
+      "A, B, C, D and E"
+    ],
+    "correctIndex": 3,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 103
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-molecula-2026-109",
+    "year": 2026,
+    "chapter": "Molecular Basis of Inheritance",
+    "class": "12",
+    "question": "Arrange the following steps of DNA fingerprinting in a correct sequence.\nA. Isolation of DNA and its digestion by restriction endonucleases.\nB. Hybridisation using a labelled VNTR probe.\nC. Transferring of separated DNA fragments to synthetic membranes.\nD. Detection of hybridised DNA fragments by autoradiography.\nE. Separation of DNA fragments by electrophoresis.\nChoose the correct answer from the options given below :",
+    "options": [
+      "A, B, D, C, E",
+      "A, D, B, E, C",
+      "A, E, C, B, D",
+      "A, E, B, C, D"
+    ],
+    "correctIndex": 2,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 109
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-molecula-2026-110",
+    "year": 2026,
+    "chapter": "Molecular Basis of Inheritance",
+    "class": "12",
+    "question": "Which of the following statements are correct with reference to packaging of DNA helix ?\nA. Histones are organized to form a unit of eight molecules called histone octamer.\nB. Histones are negatively charged basic proteins.\nC. Histones are rich in the basic amino acid residues - lysine and arginine.\nD. The positively charged DNA is wrapped around the histone octamer to form nucleosome.\nE. The packaging of chromatin at higher levels requires an additional set of proteins called non-histone chromosomal proteins.\nChoose the correct answer from the options given below :",
+    "options": [
+      "A, C and E only",
+      "B, D and E only",
+      "C, D and E only",
+      "A, B and D only"
+    ],
+    "correctIndex": 0,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 110
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

@@ -5,7 +5,12 @@
     "chapter": "Human Reproduction",
     "class": "12",
     "question": "The hormone that reaches peak levels in the middle of the menstrual cycle to trigger ovulation is:",
-    "options": ["Progesterone", "FSH", "LH", "Oxytocin"],
+    "options": [
+      "Progesterone",
+      "FSH",
+      "LH",
+      "Oxytocin"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Rapid secretion of LH leading to its maximum level during the mid-cycle (called LH surge) induces rupture of the Graafian follicle and thereby the release of ovum (ovulation).",
     "ncertRef": "Class 12 Biology · Ch 3 (Menstrual Cycle)"
@@ -16,7 +21,12 @@
     "chapter": "Human Reproduction",
     "class": "12",
     "question": "Which cells in the human testis secrete testosterone (androgens)?",
-    "options": ["Sertoli cells", "Leydig cells", "Spermatogonia", "Primary spermatocytes"],
+    "options": [
+      "Sertoli cells",
+      "Leydig cells",
+      "Spermatogonia",
+      "Primary spermatocytes"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "The interstitial spaces outside the seminiferous tubules contain small blood vessels and interstitial cells or Leydig cells, which synthesise and secrete testicular hormones called androgens.",
     "ncertRef": "Class 12 Biology · Ch 3 (Male Reproductive System)"
@@ -43,7 +53,12 @@
     "chapter": "Human Reproduction",
     "class": "12",
     "question": "Which extra-embryonic hormone is produced ONLY during pregnancy in humans?",
-    "options": ["Progesterone", "Estrogen", "hCG (human chorionic gonadotropin)", "Prolactin"],
+    "options": [
+      "Progesterone",
+      "Estrogen",
+      "hCG (human chorionic gonadotropin)",
+      "Prolactin"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Hormones such as hCG, hPL (human placental lactogen), and relaxin are produced in women only during pregnancy.",
     "ncertRef": "Class 12 Biology · Ch 3 (Pregnancy and Embryonic Development)"
@@ -63,5 +78,68 @@
     "correctIndex": 2,
     "ncertExplanation": "The sperm head contains an elongated haploid nucleus, the anterior portion of which is covered by a cap-like structure, acrosome, filled with enzymes that help fertilisation of the ovum.",
     "ncertRef": "Class 12 Biology · Ch 3 (Gametogenesis)"
+  },
+  {
+    "id": "bio-human-re-2026-163",
+    "year": 2026,
+    "chapter": "Human Reproduction",
+    "class": "12",
+    "question": "Spermatogonia undergo a series of cell divisions to produce sperms. Select the correct statements from the following :\nA. Spermatogonia always undergo meiotic cell division.\nB. Primary spermatocytes divide mitotically to produce secondary spermatocytes.\nC. Secondary spermatocytes, through their second meiotic division, produce haploid spermatids.\nD. Spermatids produce spermatozoa through mitosis.\nE. Spermatids transform into spermatozoa by spermiogenesis.\nChoose the correct answer from the options given below :",
+    "options": [
+      "A and E only",
+      "C and E only",
+      "A, C and E only",
+      "B, C and D only"
+    ],
+    "correctIndex": 1,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 163
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-human-re-2026-167",
+    "year": 2026,
+    "chapter": "Human Reproduction",
+    "class": "12",
+    "question": "Match List I with List II related to embryonic development at various months of pregnancy :\nList I:\nA. The foetus movement starts and hair appears on the head\nB. The foetus develops limbs and digits\nC. The foetus develops external genital organs\nD. The foetus body is covered with fine hair; eyelids separate and eyelashes are formed\nList II:\nI. 24 weeks of pregnancy\nII. 20 weeks of pregnancy\nIII. 8 weeks of pregnancy\nIV. 12 weeks of pregnancy\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-IV, B-II, C-III, D-I",
+      "A-II, B-III, C-IV, D-I",
+      "A-III, B-II, C-IV, D-I",
+      "A-II, B-IV, C-III, D-I"
+    ],
+    "correctIndex": 1,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 167
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-human-re-2026-170",
+    "year": 2026,
+    "chapter": "Human Reproduction",
+    "class": "12",
+    "question": "Arrange the following cell layers/structures around the female gamete, from outer to inner side :\nA. Zona pellucida\nB. Perivitelline space\nC. Corona radiata\nD. Plasma membrane of ovum\nChoose the correct answer from the options given below :",
+    "options": [
+      "D, B, A, C",
+      "C, A, D, B",
+      "C, A, B, D",
+      "A, C, B, D"
+    ],
+    "correctIndex": 2,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 170
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

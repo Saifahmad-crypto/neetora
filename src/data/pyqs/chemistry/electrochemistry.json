@@ -21,7 +21,12 @@
     "chapter": "Electrochemistry",
     "class": "12",
     "question": "How many Faradays of electricity are required to deposit 1 mole of Al from molten Al₂O₃?",
-    "options": ["1 F", "2 F", "3 F", "6 F"],
+    "options": [
+      "1 F",
+      "2 F",
+      "3 F",
+      "6 F"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Al³⁺ + 3e⁻ → Al(s). Reduction of 1 mole of Al³⁺ ions requires 3 moles of electrons, i.e., 3 F.",
     "ncertRef": "Class 12 Chemistry · Ch 2 (Faraday's Laws of Electrolysis)"
@@ -48,7 +53,12 @@
     "chapter": "Electrochemistry",
     "class": "12",
     "question": "Given E°(Zn²⁺/Zn) = −0.76 V and E°(Cu²⁺/Cu) = +0.34 V, what is the standard EMF (E°_cell) of a Daniell cell?",
-    "options": ["0.42 V", "0.76 V", "1.10 V", "−1.10 V"],
+    "options": [
+      "0.42 V",
+      "0.76 V",
+      "1.10 V",
+      "−1.10 V"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "E°_cell = E°_cathode − E°_anode = 0.34 V − (−0.76 V) = +1.10 V.",
     "ncertRef": "Class 12 Chemistry · Ch 2 (Galvanic Cells)"
@@ -139,9 +149,56 @@
     "chapter": "Electrochemistry",
     "class": "12",
     "question": "Which metal is coated on iron surfaces (galvanisation) to protect them from corrosion?",
-    "options": ["Copper", "Zinc", "Silver", "Lead"],
+    "options": [
+      "Copper",
+      "Zinc",
+      "Silver",
+      "Lead"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Zinc has a more negative standard reduction potential than iron, so it acts as a sacrificial anode and protects iron from rusting.",
     "ncertRef": "Class 12 Chemistry · Ch 2 (Corrosion)"
+  },
+  {
+    "id": "che-electroc-2026-73",
+    "year": 2026,
+    "chapter": "Electrochemistry",
+    "class": "12",
+    "question": "A solution of copper sulphate is electrolysed for 10 minutes with a current of 1.5 amperes. The mass of copper deposited at cathode is : (Given : Molar mass of Cu = 63 g mol⁻¹; 1 F = 96487 C mol⁻¹)",
+    "options": [
+      "1.7018 g",
+      "0.2938 g",
+      "2.4036 g",
+      "0.5876 g"
+    ],
+    "correctIndex": 1,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 73
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "che-electroc-2026-79",
+    "year": 2026,
+    "chapter": "Electrochemistry",
+    "class": "12",
+    "question": "Calculate emf of the half cell given below :\nPt (s) | H₂ (g, 2 atm) | HCl (aq, 0.02 M)\nE°_(H₂/H⁺) = 0 V\n(Given : 2.303 RT / F = 0.059, log 2 = 0.3010)",
+    "options": [
+      "-0.109 V",
+      "0.035 V",
+      "-0.035 V",
+      "0.109 V"
+    ],
+    "correctIndex": 3,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 79
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

@@ -21,7 +21,12 @@
     "chapter": "The Living World",
     "class": "11",
     "question": "Which one of the following belongs to the family Muscidae?",
-    "options": ["Fire fly", "Grasshopper", "Cockroach", "House fly"],
+    "options": [
+      "Fire fly",
+      "Grasshopper",
+      "Cockroach",
+      "House fly"
+    ],
     "correctIndex": 3,
     "ncertExplanation": "As per NCERT Table 1.1 (Organisms with their Taxonomic Categories), Housefly (Musca domestica) belongs to family Muscidae, order Diptera, class Insecta.",
     "ncertRef": "Class 11 Biology · Ch 1 (Table 1.1 Taxonomic Categories)"
@@ -112,7 +117,12 @@
     "chapter": "The Living World",
     "class": "11",
     "question": "Which taxonomic category includes related orders?",
-    "options": ["Family", "Genus", "Class", "Division"],
+    "options": [
+      "Family",
+      "Genus",
+      "Class",
+      "Division"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Class includes related orders. For example, order Primata and order Carnivora are placed in class Mammalia.",
     "ncertRef": "Class 11 Biology · Ch 1 (Class)"
@@ -788,5 +798,26 @@
     "correctIndex": 0,
     "ncertExplanation": "In NCERT Ch 1, each rank or taxon represents a unit of classification; these taxonomic groups/categories are distinct biological entities at any level (e.g., Dogs, Mammals, Wheat, Animals).",
     "ncertRef": "Class 11 Biology · Ch 1 (Taxonomic Categories)"
+  },
+  {
+    "id": "bio-the-livi-2026-104",
+    "year": 2026,
+    "chapter": "The Living World",
+    "class": "11",
+    "question": "Which one of the following statements is not true about the universal rules of binomial nomenclature ?",
+    "options": [
+      "Biological names are generally in Latin.",
+      "Both the words in a biological name, when handwritten, are separately underlined or printed in italics.",
+      "The specific epithet in the biological name starts with a small letter.",
+      "The first word in the biological name represents the specific epithet, while the second component denotes the genus."
+    ],
+    "correctIndex": 3,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 104
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

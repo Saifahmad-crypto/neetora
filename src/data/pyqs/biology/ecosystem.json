@@ -69,7 +69,12 @@
     "chapter": "Ecosystem",
     "class": "12",
     "question": "Approximately how much of the Photosynthetically Active Radiation (PAR) is captured by plants to sustain the entire living world?",
-    "options": ["0.5–1%", "2–10%", "20–30%", "50%"],
+    "options": [
+      "0.5–1%",
+      "2–10%",
+      "20–30%",
+      "50%"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Plants capture only 2–10 per cent of the PAR and this small amount of energy sustains the entire living world.",
     "ncertRef": "Class 12 Biology · Ch 12 (Energy Flow)"
@@ -128,7 +133,12 @@
     "chapter": "Ecosystem",
     "class": "12",
     "question": "According to the 10% law of energy transfer in a grazing food chain, if 10,000 J of energy is available at the producer level, how much energy will be available to the secondary consumer (3rd trophic level)?",
-    "options": ["1000 J", "100 J", "10 J", "1 J"],
+    "options": [
+      "1000 J",
+      "100 J",
+      "10 J",
+      "1 J"
+    ],
     "correctIndex": 1,
     "ncertExplanation": "Only 10% of the energy is transferred to each trophic level from the lower trophic level: Producers (10,000 J) → Primary consumer (1,000 J) → Secondary consumer (100 J).",
     "ncertRef": "Class 12 Biology · Ch 12 (Energy Flow)"
@@ -148,5 +158,68 @@
     "correctIndex": 1,
     "ncertExplanation": "Limitations of ecological pyramids include: they do not take into account the same species belonging to two or more trophic levels, they assume a simple food chain, and saprophytes are not given any place in ecological pyramids.",
     "ncertRef": "Class 12 Biology · Ch 12 (Ecological Pyramids)"
+  },
+  {
+    "id": "bio-ecosyste-2026-96",
+    "year": 2026,
+    "chapter": "Ecosystem",
+    "class": "12",
+    "question": "Match List I with List II :\nList I:\nA. Productivity\nB. Net primary productivity\nC. Gross primary productivity\nD. Secondary productivity\nList II:\nI. Gross primary productivity minus respiration losses\nII. Rate of formation of new organic matter by consumers\nIII. Rate of biomass production\nIV. Rate of production of organic matter during photosynthesis\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-III, B-I, C-IV, D-II",
+      "A-I, B-II, C-III, D-IV",
+      "A-I, B-III, C-IV, D-II",
+      "A-III, B-I, C-II, D-IV"
+    ],
+    "correctIndex": 0,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 96
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-ecosyste-2026-105",
+    "year": 2026,
+    "chapter": "Ecosystem",
+    "class": "12",
+    "question": "Match List I with List II :\nList I:\nA. Decomposition\nB. Detritus\nC. Mineralisation\nD. Humification\nList II:\nI. Accumulation of dark coloured amorphous colloidal substance\nII. Release of inorganic nutrients by the activity of microbes in soil\nIII. Breaking down of complex organic matter into inorganic substances\nIV. Dead remains of plants and animals including fecal matter\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-IV, B-III, C-I, D-II",
+      "A-III, B-IV, C-II, D-I",
+      "A-I, B-II, C-III, D-IV",
+      "A-III, B-II, C-I, D-IV"
+    ],
+    "correctIndex": 1,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 105
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "bio-ecosyste-2026-173",
+    "year": 2026,
+    "chapter": "Ecosystem",
+    "class": "12",
+    "question": "Ecological pyramids represent the relationship between the organisms at different trophic levels and they are generally inverted for :",
+    "options": [
+      "Pyramid of number in grassland",
+      "Pyramid of energy in pond ecosystem",
+      "Pyramid of biomass in grassland",
+      "Pyramid of biomass in sea"
+    ],
+    "correctIndex": 3,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 173
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

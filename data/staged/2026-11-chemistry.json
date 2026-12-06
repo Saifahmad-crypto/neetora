@@ -1,0 +1,588 @@
+[
+  {
+    "qNo": 46,
+    "subject": "Chemistry",
+    "class": "12",
+    "chapter": "Amines",
+    "needsImage": false,
+    "question": "Select the reagents that reduce nitriles to primary amines :\nA. (i) LiAlH₄; (ii) H₂O\nB. Sn + HCl\nC. H₂/Ni\nD. Na(Hg)/C₂H₅OH\nE. Br₂/aq. NaOH\nChoose the correct answer from the options given below :",
+    "options": [
+      "B, D and E only",
+      "A, C and D only",
+      "A, D and E only",
+      "A, B and C only"
+    ]
+  },
+  {
+    "qNo": 47,
+    "subject": "Chemistry",
+    "class": "12",
+    "chapter": "The d- and f-Block Elements",
+    "needsImage": false,
+    "question": "Match List I with List II :\nList I (Transition metal/compound/complex):\nA. V₂O₅\nB. Fe\nC. PdCl₂\nD. Ni complex\nList II (Catalytic Role):\nI. Preparation of ammonia from N₂/H₂ mixture\nII. Polymerisation of alkynes\nIII. Preparation of H₂SO₄ from SO₂\nIV. Oxidation of ethyne to ethanal\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-III, B-IV, C-I, D-II",
+      "A-IV, B-I, C-III, D-II",
+      "A-II, B-I, C-IV, D-III",
+      "A-III, B-I, C-IV, D-II"
+    ]
+  },
+  {
+    "qNo": 48,
+    "subject": "Chemistry",
+    "class": "11",
+    "chapter": "Thermodynamics",
+    "needsImage": false,
+    "question": "Consider the following reaction : 2A (g) + B (g) → 2D (g)\nΔU° = -10 kJ mol⁻¹ and ΔS° = -44 J K⁻¹ at 298 K.\nIdentify the correct option with ΔG° for the reaction and spontaneity of the reaction at 298 K. (Given : R = 8.31 J mol⁻¹ K⁻¹)",
+    "options": [
+      "-1.635 kJ mol⁻¹, spontaneous",
+      "-0.63568 kJ mol⁻¹, spontaneous",
+      "+0.63568 kJ mol⁻¹, non-spontaneous",
+      "+1.635 kJ mol⁻¹, non-spontaneous"
+    ]
+  },
+  {
+    "qNo": 49,
+    "subject": "Chemistry",
+    "class": "11",
+    "chapter": "Atomic Structure",
+    "needsImage": false,
+    "question": "Match List I with List II :\nList I (Quantum Numbers 'n' and 'l'):\nA. n = 2, l = 1\nB. n = 4, l = 0\nC. n = 5, l = 3\nD. n = 3, l = 2\nList II (Orbital):\nI. 3d\nII. 2p\nIII. 4s\nIV. 5f\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-IV, B-II, C-III, D-I",
+      "A-II, B-III, C-I, D-IV",
+      "A-II, B-III, C-IV, D-I",
+      "A-I, B-II, C-III, D-IV"
+    ]
+  },
+  {
+    "qNo": 50,
+    "subject": "Chemistry",
+    "class": "11",
+    "chapter": "Equilibrium",
+    "needsImage": false,
+    "question": "In a qualitative analysis, Bi³⁺ is detected by appearance of precipitate of BiO(OH)(s). Calculate pH when the following equilibrium exists at 298 K :\nBiO(OH)(s) ⇌ BiO⁺ (aq) + OH⁻ (aq), K = 4 × 10⁻¹⁰\n(Given : log 2 = 0.3010)",
+    "options": ["8.714", "4.699", "5.286", "9.301"]
+  },
+  {
+    "qNo": 51,
+    "subject": "Chemistry",
+    "class": "12",
+    "chapter": "Biomolecules",
+    "needsImage": false,
+    "question": "The correct statement with regard to the secondary structure of DNA/RNA is :",
+    "options": [
+      "RNA possesses a single strand helix structure and contains thymine as one of the four bases.",
+      "DNA possesses a double strand helix structure and contains thymine as one of the four bases.",
+      "RNA possesses a double strand helix structure and contains uracil as one of the four bases.",
+      "DNA possesses a single strand helix structure and contains uracil as one of the four bases."
+    ]
+  },
+  {
+    "qNo": 52,
+    "subject": "Chemistry",
+    "class": "11",
+    "chapter": "Organic Chemistry: Basic Principles & Techniques",
+    "needsImage": false,
+    "question": "The pair of molecules that are metamers among the following is :",
+    "options": [
+      "CH₃CH₂CH₂OH and CH₃-CH(OH)-CH₃",
+      "CH₃CH₂CH₂CH₂CH₃ and (CH₃)₂CHCH₂CH₃",
+      "H₃C-C(=O)-CH₃ and H₃C-CH₂-C(=O)-H",
+      "CH₃OCH₂CH₂CH₃ and CH₃CH₂OCH₂CH₃"
+    ]
+  },
+  {
+    "qNo": 53,
+    "subject": "Chemistry",
+    "class": "12",
+    "chapter": "Coordination Compounds",
+    "needsImage": false,
+    "question": "Match List I with List II :\nList I (Complex):\nA. [Pt(NH₃)₂Cl₂]\nB. [Co(en)₃]³⁺\nC. [Co(NH₃)₅NO₂]Cl₂\nD. [Cr(H₂O)₆]Cl₃\nList II (Type of isomerism):\nI. Optical\nII. Solvate\nIII. Geometrical\nIV. Linkage\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-III, B-I, C-II, D-IV",
+      "A-I, B-III, C-II, D-IV",
+      "A-II, B-IV, C-III, D-I",
+      "A-III, B-I, C-IV, D-II"
+    ]
+  },
+  {
+    "qNo": 54,
+    "subject": "Chemistry",
+    "class": "12",
+    "chapter": "Chemical Kinetics",
+    "needsImage": false,
+    "question": "Match List I with List II :\nList I (Order of reaction):\nA. Zero order\nB. First order\nC. Second order\nD. Third order\nList II (Unit of rate constant):\nI. mol⁻¹ L s⁻¹\nII. mol⁻² L² s⁻¹\nIII. s⁻¹\nIV. mol L⁻¹ s⁻¹\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-IV, B-II, C-I, D-III",
+      "A-IV, B-III, C-I, D-II",
+      "A-IV, B-III, C-II, D-I",
+      "A-I, B-II, C-III, D-IV"
+    ]
+  },
+  {
+    "qNo": 55,
+    "subject": "Chemistry",
+    "class": "11",
+    "chapter": "Organic Chemistry: Basic Principles & Techniques",
+    "needsImage": false,
+    "question": "The correct IUPAC name of the following compound is :\nCH₃ - CH₂ - CH(CH₂-CH₃) - CH₂ - CH(CH₃) - CH₂ - CH₃",
+    "options": [
+      "3-ethyl-5-methylheptane",
+      "2,4-diethylhexane",
+      "3-methyl-5-ethylheptane",
+      "3,5-diethylhexane"
+    ]
+  },
+  {
+    "qNo": 56,
+    "subject": "Chemistry",
+    "class": "11",
+    "chapter": "Atomic Structure",
+    "needsImage": false,
+    "question": "A bulb is rated at 150 watt, converting 8% energy into light. If energy of one photon is 4.42 × 10⁻¹⁹ J, how many photons are emitted by the bulb per second ?",
+    "options": [
+      "2.71 × 10¹⁹",
+      "4.06 × 10¹⁹",
+      "27.2 × 10¹⁹",
+      "1.35 × 10¹⁹"
+    ]
+  },
+  {
+    "qNo": 57,
+    "subject": "Chemistry",
+    "class": "11",
+    "chapter": "Hydrocarbons",
+    "needsImage": false,
+    "question": "Methane reacts with steam at 1273 K in the presence of nickel catalyst to form :",
+    "options": [
+      "CO and H₂O",
+      "CO₂ and H₂",
+      "CO and H₂",
+      "CO₂ and H₂O"
+    ]
+  },
+  {
+    "qNo": 58,
+    "subject": "Chemistry",
+    "class": "12",
+    "chapter": "Aldehydes & Ketones",
+    "needsImage": true,
+    "page": 11,
+    "question": "Compound P (C₈H₈O) gives a red orange precipitate with 2,4-DNP reagent and it does not reduce Fehling's reagent. On drastic oxidation with chromic acid, P gives an aromatic product Q that produces effervescence on treating with aq. NaHCO₃. Compounds P and Q, respectively, are :",
+    "options": ["Option (1)", "Option (2)", "Option (3)", "Option (4)"]
+  },
+  {
+    "qNo": 59,
+    "subject": "Chemistry",
+    "class": "11",
+    "chapter": "Chemical Bonding",
+    "needsImage": false,
+    "question": "Match List I with List II :\nList I:\nA. C₂H₄\nB. C₂H₂\nC. CH₄\nD. NH₃\nList II:\nI. 3 σ bonds, 2 π bonds\nII. 3 σ bonds, one lone pair\nIII. 4 σ bonds\nIV. 5 σ bonds, 1 π bond\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-III, B-IV, C-II, D-I",
+      "A-IV, B-I, C-III, D-II",
+      "A-I, B-II, C-IV, D-III",
+      "A-II, B-III, C-I, D-IV"
+    ]
+  },
+  {
+    "qNo": 60,
+    "subject": "Chemistry",
+    "class": "12",
+    "chapter": "Haloalkanes and Haloarenes",
+    "needsImage": false,
+    "question": "The following two reactions give the same foul smelling product Z.\nC₂H₅Cl —(X)→ Z\nC₂H₅CONH₂ —(Br₂, NaOH)→ Y —(CHCl₃/ethanolic KOH, Δ)→ Z\nX and Z, respectively, are :",
+    "options": [
+      "X = AgCN; Z = C₂H₅NC",
+      "X = KCN; Z = C₂H₅CN",
+      "X = AgCN; Z = C₂H₅CN",
+      "X = KCN; Z = C₂H₅NC"
+    ]
+  },
+  {
+    "qNo": 61,
+    "subject": "Chemistry",
+    "class": "11",
+    "chapter": "Some Basic Concepts of Chemistry",
+    "needsImage": false,
+    "question": "The number of hydrogen atoms present in 5.4 g of urea is : (Given : Molar mass of urea : 60 g mol⁻¹, N_A : 6.022 × 10²³ particles mol⁻¹)",
+    "options": [
+      "1.084 × 10²³",
+      "1.084 × 10²²",
+      "2.168 × 10²²",
+      "2.168 × 10²³"
+    ]
+  },
+  {
+    "qNo": 62,
+    "subject": "Chemistry",
+    "class": "12",
+    "chapter": "The p-Block Elements",
+    "needsImage": false,
+    "question": "Identify the incorrect statement from the following :",
+    "options": [
+      "Nitrogen can form pπ-pπ multiple bonds with itself.",
+      "P(C₂H₅)₃ and As(C₆H₅)₃ form dπ-dπ bond with transition metals.",
+      "Phosphorus, arsenic and antimony show catenation property.",
+      "Nitrogen can form dπ-pπ bond with oxygen."
+    ]
+  },
+  {
+    "qNo": 63,
+    "subject": "Chemistry",
+    "class": "12",
+    "chapter": "Coordination Compounds",
+    "needsImage": false,
+    "question": "Which one of the following is an ambidentate ligand ?",
+    "options": [
+      "Ethane-1,2-diamine",
+      "Ethylenediaminetetraacetate ion",
+      "Thiocyanate",
+      "Oxalate"
+    ]
+  },
+  {
+    "qNo": 64,
+    "subject": "Chemistry",
+    "class": "11",
+    "chapter": "Classification of Elements & Periodicity",
+    "needsImage": false,
+    "question": "The correct order of increasing metallic character of Na, Be, P, Mg and Si is :",
+    "options": [
+      "P < Si < Be < Mg < Na",
+      "P < Si < Na < Mg < Be",
+      "P < Mg < Be < Si < Na",
+      "Be < Si < P < Mg < Na"
+    ]
+  },
+  {
+    "qNo": 65,
+    "subject": "Chemistry",
+    "class": "12",
+    "chapter": "Alcohols, Phenols and Ethers",
+    "needsImage": true,
+    "page": 12,
+    "question": "Match List I with List II :\nList I: Reactions A, B, C, D (alcohols/phenols conversions)\nList II:\nI. (i) oleum; (ii) NaOH, Δ; (iii) H⁺\nII. (i) O₂; (ii) H₂O/H⁺\nIII. (i) CH₃OH, H⁺; (ii) H₂, catalyst\nIV. (i) conc. H₂SO₄, Δ; (ii) H⁺/H₂O\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-II, B-III, C-I, D-IV",
+      "A-II, B-III, C-IV, D-I",
+      "A-II, B-IV, C-III, D-I",
+      "A-I, B-III, C-IV, D-II"
+    ]
+  },
+  {
+    "qNo": 66,
+    "subject": "Chemistry",
+    "class": "12",
+    "chapter": "The d- and f-Block Elements",
+    "needsImage": false,
+    "question": "Although +3 oxidation state is most common in lanthanoids, cerium still shows +4 oxidation state because :",
+    "options": [
+      "After losing one more electron, it acquires 4f¹⁴ electronic configuration.",
+      "Its nearest inert gas is Radon.",
+      "Its atomic number is 61.",
+      "After losing one more electron, it acquires 4f⁰ electronic configuration."
+    ]
+  },
+  {
+    "qNo": 67,
+    "subject": "Chemistry",
+    "class": "12",
+    "chapter": "Haloalkanes and Haloarenes",
+    "needsImage": false,
+    "question": "In the following reaction sequence, X and Z, respectively are :\nCH₃CH₂CH₂-OH + PCl₅ → CH₃CH₂CH₂Cl + X + HCl\nCH₃CH₂CH₂Cl —(alc. KOH, Δ)→ Y —(HBr / (C₆H₅CO)₂O₂)→ Z",
+    "options": [
+      "X = POCl₃; Z = CH₃-CH(Br)-CH₃",
+      "X = POCl₃; Z = CH₃CH₂CH₂-Br",
+      "X = H₃PO₃; Z = CH₃-CH(Br)-CH₃",
+      "X = H₃PO₃; Z = CH₃CH₂CH₂-Br"
+    ]
+  },
+  {
+    "qNo": 68,
+    "subject": "Chemistry",
+    "class": "12",
+    "chapter": "Coordination Compounds",
+    "needsImage": false,
+    "question": "Match List I with List II :\nList I (Complex/ion):\nA. [Pt(Cl₂)(NH₃)₂]\nB. [Co(NH₃)₆]Cl₃\nC. [NiCl₄]²⁻\nD. [Fe(CO)₅]\nList II (Shape/geometry):\nI. Octahedral\nII. Trigonal bipyramidal\nIII. Square planar\nIV. Tetrahedral\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-III, B-IV, C-I, D-II",
+      "A-III, B-I, C-IV, D-II",
+      "A-IV, B-I, C-III, D-II",
+      "A-I, B-III, C-IV, D-II"
+    ]
+  },
+  {
+    "qNo": 69,
+    "subject": "Chemistry",
+    "class": "12",
+    "chapter": "Alcohols, Phenols and Ethers",
+    "needsImage": false,
+    "question": "The functional group that can be identified through phthalein dye test is :",
+    "options": [
+      "Aldehyde",
+      "Phenolic",
+      "Carboxylic acid",
+      "Alcohol"
+    ]
+  },
+  {
+    "qNo": 70,
+    "subject": "Chemistry",
+    "class": "11",
+    "chapter": "Hydrocarbons",
+    "needsImage": true,
+    "page": 13,
+    "question": "Two products X and Y are formed in the following reaction sequence.\nBenzene + CH₃Cl —(Anhydr. AlCl₃)→ W —(dil. HNO₃ + dil. H₂SO₄, warm)→ X + Y\nThe suitable method that can be used for the separation of products X and Y is :",
+    "options": [
+      "Fractional distillation",
+      "Sublimation",
+      "Differential extraction",
+      "Continuous extraction"
+    ]
+  },
+  {
+    "qNo": 71,
+    "subject": "Chemistry",
+    "class": "12",
+    "chapter": "Solutions",
+    "needsImage": false,
+    "question": "Identify the correct statements :\nA. The molality of 2.5 g of ethanoic acid (Molar mass : 60 g mol⁻¹) in 75 g of benzene solution is 0.556 m.\nB. The molarity of a solution containing 5 g of NaOH (molar mass : 40 g mol⁻¹) in 450 mL of solution is 0.278 M at 298 K.\nC. Aquatic species are more comfortable in cold water.\nD. The solubility of gas increases with decrease in pressure.\nE. For a binary mixture of A and B, the number of moles of A and B are n_A and n_B respectively. The mole fraction of B will be x_B = n_A / (n_A + n_B).\nChoose the correct answer from the options given below :",
+    "options": [
+      "A, B and C only",
+      "A and B only",
+      "A and C only",
+      "A, D and E only"
+    ]
+  },
+  {
+    "qNo": 72,
+    "subject": "Chemistry",
+    "class": "11",
+    "chapter": "Organic Chemistry: Basic Principles & Techniques",
+    "needsImage": false,
+    "question": "During Lassaigne's test, the elements present in an organic compound are converted from :",
+    "options": [
+      "ionic form to ionic form",
+      "covalent form to ionic form",
+      "covalent form to covalent form",
+      "ionic form to covalent form"
+    ]
+  },
+  {
+    "qNo": 73,
+    "subject": "Chemistry",
+    "class": "12",
+    "chapter": "Electrochemistry",
+    "needsImage": false,
+    "question": "A solution of copper sulphate is electrolysed for 10 minutes with a current of 1.5 amperes. The mass of copper deposited at cathode is : (Given : Molar mass of Cu = 63 g mol⁻¹; 1 F = 96487 C mol⁻¹)",
+    "options": ["1.7018 g", "0.2938 g", "2.4036 g", "0.5876 g"]
+  },
+  {
+    "qNo": 74,
+    "subject": "Chemistry",
+    "class": "11",
+    "chapter": "Thermodynamics",
+    "needsImage": false,
+    "question": "At a certain temperature, T (K), during a process, 500 J is absorbed by the system and work of 200 J is done by the system. Then change in internal energy of the system is :",
+    "options": ["400 J", "300 J", "700 J", "500 J"]
+  },
+  {
+    "qNo": 75,
+    "subject": "Chemistry",
+    "class": "12",
+    "chapter": "Chemical Kinetics",
+    "needsImage": true,
+    "page": 13,
+    "question": "For a certain reaction R → Product, the plot of concentration [R] vs time has a negative slope as shown. The order of reaction is :",
+    "options": ["0", "1", "2", "2.5"]
+  },
+  {
+    "qNo": 76,
+    "subject": "Chemistry",
+    "class": "11",
+    "chapter": "Chemical Bonding",
+    "needsImage": false,
+    "question": "Identify the correct statement about ClF₃ from the following options :",
+    "options": [
+      "It has T-shaped geometry with two lone pairs on Cl atom.",
+      "It has T-shaped geometry with three lone pairs on Cl atom.",
+      "It has a trigonal pyramidal geometry with two lone pairs on Cl atom.",
+      "It has a planar trigonal geometry with two lone pairs on Cl atom."
+    ]
+  },
+  {
+    "qNo": 77,
+    "subject": "Chemistry",
+    "class": "11",
+    "chapter": "Organic Chemistry: Basic Principles & Techniques",
+    "needsImage": false,
+    "question": "In a test tube containing a salt, a few drops of dilute H₂SO₄ was added, which gave colourless vapours having the smell of vinegar. The vapours turned the blue litmus paper red. Identify the correct anion from the following :",
+    "options": [
+      "Sulphide, S²⁻",
+      "Sulphate, SO₄²⁻",
+      "Acetate, CH₃COO⁻",
+      "Carbonate, CO₃²⁻"
+    ]
+  },
+  {
+    "qNo": 78,
+    "subject": "Chemistry",
+    "class": "11",
+    "chapter": "Equilibrium",
+    "needsImage": false,
+    "question": "At 298 K, a certain buffer solution contains equal concentrations of X⁻ and HX, K_b for X⁻ is 10⁻¹⁰. What is the pH of this buffer solution ?",
+    "options": ["2", "4", "6", "10"]
+  },
+  {
+    "qNo": 79,
+    "subject": "Chemistry",
+    "class": "12",
+    "chapter": "Electrochemistry",
+    "needsImage": false,
+    "question": "Calculate emf of the half cell given below :\nPt (s) | H₂ (g, 2 atm) | HCl (aq, 0.02 M)\nE°_(H₂/H⁺) = 0 V\n(Given : 2.303 RT / F = 0.059, log 2 = 0.3010)",
+    "options": ["-0.109 V", "0.035 V", "-0.035 V", "0.109 V"]
+  },
+  {
+    "qNo": 80,
+    "subject": "Chemistry",
+    "class": "12",
+    "chapter": "The d- and f-Block Elements",
+    "needsImage": false,
+    "question": "The calculated 'spin-only' magnetic moment of Ti²⁺ (3d²) is :",
+    "options": ["5.92 BM", "3.87 BM", "2.84 BM", "4.90 BM"]
+  },
+  {
+    "qNo": 81,
+    "subject": "Chemistry",
+    "class": "12",
+    "chapter": "The p-Block Elements",
+    "needsImage": false,
+    "question": "Identify the incorrect statement from the following :",
+    "options": [
+      "Carbon has the ability to form pπ-pπ multiple bond with itself.",
+      "ECl₃ (E = B and Al) is a monomer when E = B and a dimer when E = Al.",
+      "The order of catenation property of Group 14 elements is C >> Si > Ge ≈ Sn.",
+      "Oxygen exhibits only -2 oxidation state."
+    ]
+  },
+  {
+    "qNo": 82,
+    "subject": "Chemistry",
+    "class": "11",
+    "chapter": "Chemical Bonding",
+    "needsImage": true,
+    "page": 14,
+    "question": "The correct formal charges on oxygen atoms numbered 2, 1 and 3 respectively are :",
+    "options": [
+      "-1, 0, +1",
+      "0, +1, -1",
+      "0, 0, 0",
+      "+1, 0, -1"
+    ]
+  },
+  {
+    "qNo": 83,
+    "subject": "Chemistry",
+    "class": "11",
+    "chapter": "Redox Reactions",
+    "needsImage": false,
+    "question": "Phenolphthalein is used as an indicator for the titration of sodium hydroxide solution against a standard solution of oxalic acid. The colour change that is observed at an alkaline pH close to the equivalence point during this titration is :",
+    "options": [
+      "pinkish red to yellow",
+      "yellow to pinkish red",
+      "pink to colourless",
+      "colourless to pink"
+    ]
+  },
+  {
+    "qNo": 84,
+    "subject": "Chemistry",
+    "class": "11",
+    "chapter": "Some Basic Concepts of Chemistry",
+    "needsImage": false,
+    "question": "When 1 dm³ of CO₂ gas is passed over hot coke, the volume of gaseous mixture after complete reaction at STP becomes 1.4 dm³. The composition of the gaseous mixture at STP is :",
+    "options": [
+      "0.8 dm³ of CO, 0.8 dm³ of CO₂",
+      "0.8 dm³ of CO, 0.6 dm³ of CO₂",
+      "0.6 dm³ of CO, 0.8 dm³ of CO₂",
+      "0.6 dm³ of CO, 0.4 dm³ of CO₂"
+    ]
+  },
+  {
+    "qNo": 85,
+    "subject": "Chemistry",
+    "class": "12",
+    "chapter": "Amines",
+    "needsImage": false,
+    "question": "The major product Z formed in the following sequence of reactions is :\nC₂H₆ —(Cl₂, UV light)→ X (monochlorinated product) —(NH₃)→ Y —((i) NaNO₂, HCl; (ii) H₂O)→ Z",
+    "options": [
+      "C₂H₅NO₂",
+      "C₂H₅-N=N-OH",
+      "C₂H₅OH",
+      "C₂H₅NH₂"
+    ]
+  },
+  {
+    "qNo": 86,
+    "subject": "Chemistry",
+    "class": "12",
+    "chapter": "Chemical Kinetics",
+    "needsImage": false,
+    "question": "Given below is an expression for the rate constant of a first order reaction occurring at a certain temperature, T (K).\nln k = 14.34 - (1.25 × 10⁴) / T\nThe energy of activation in kcal mol⁻¹ for the reaction is : (Given : k in s⁻¹, R = 1.987 cal mol⁻¹ K⁻¹)",
+    "options": ["24.84", "14.34", "18.63", "12.42"]
+  },
+  {
+    "qNo": 87,
+    "subject": "Chemistry",
+    "class": "11",
+    "chapter": "Equilibrium",
+    "needsImage": false,
+    "question": "Given below are certain reactions. Identify the reaction for which K_p ≠ K_c.",
+    "options": [
+      "H₂O (g) + CO (g) ⇌ H₂ (g) + CO₂ (g)",
+      "N₂ (g) + 3H₂ (g) ⇌ 2NH₃ (g)",
+      "H₂ (g) + I₂ (g) ⇌ 2HI (g)",
+      "N₂ (g) + O₂ (g) ⇌ 2NO (g)"
+    ]
+  },
+  {
+    "qNo": 88,
+    "subject": "Chemistry",
+    "class": "11",
+    "chapter": "Classification of Elements & Periodicity",
+    "needsImage": false,
+    "question": "Identify the incorrect statement from the following :",
+    "options": [
+      "The largest and the smallest species among Mg, Mg²⁺, Al and Al³⁺ are Al and Mg²⁺, respectively.",
+      "The IUPAC name of the element with atomic number 107 is Unnilseptium.",
+      "The similarity in behaviour of Li with Mg is referred to as 'diagonal relationship'.",
+      "The oxidation state and covalency of Al in [AlCl(H₂O)₅]²⁺ are 3 and 6 respectively."
+    ]
+  },
+  {
+    "qNo": 89,
+    "subject": "Chemistry",
+    "class": "12",
+    "chapter": "Solutions",
+    "needsImage": false,
+    "question": "Mixture of chloroform and acetone forms a solution with negative deviation from Raoult's law due to :",
+    "options": [
+      "increase in escaping tendency of molecules of each component.",
+      "formation of hydrogen bonding between acetone and chloroform.",
+      "stronger intermolecular forces between chloroform molecules than those between chloroform and acetone molecules.",
+      "repulsive forces."
+    ]
+  },
+  {
+    "qNo": 90,
+    "subject": "Chemistry",
+    "class": "11",
+    "chapter": "Hydrocarbons",
+    "needsImage": true,
+    "page": 15,
+    "question": "The number of chlorine atoms present in the organic products X and Y of the following reactions, respectively, are :\nBenzene + 6Cl₂ —(Anhydr. AlCl₃, dark, cold)→ X\nBenzene + 3Cl₂ —(UV, 500 K)→ Y",
+    "options": ["3 and 3", "6 and 3", "6 and 6", "3 and 6"]
+  }
+]

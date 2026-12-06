@@ -37,7 +37,12 @@
     "chapter": "Coordination Compounds",
     "class": "12",
     "question": "Which of the following is a bidentate chelating ligand?",
-    "options": ["CN⁻", "NH₃", "C₂O₄²⁻ (oxalate)", "SCN⁻"],
+    "options": [
+      "CN⁻",
+      "NH₃",
+      "C₂O₄²⁻ (oxalate)",
+      "SCN⁻"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Oxalate ion (C₂O₄²⁻) binds to a central metal atom through two donor oxygen atoms, forming a stable 5-membered chelate ring.",
     "ncertRef": "Class 12 Chemistry · Ch 5 (Definitions of Important Terms)"
@@ -48,7 +53,12 @@
     "chapter": "Coordination Compounds",
     "class": "12",
     "question": "According to the spectrochemical series, which of the following is the strongest field ligand?",
-    "options": ["Cl⁻", "H₂O", "NH₃", "CO"],
+    "options": [
+      "Cl⁻",
+      "H₂O",
+      "NH₃",
+      "CO"
+    ],
     "correctIndex": 3,
     "ncertExplanation": "In the spectrochemical series (Cl⁻ < H₂O < NH₃ < en < CN⁻ < CO), CO produces the largest crystal field splitting Δ.",
     "ncertRef": "Class 12 Chemistry · Ch 5 (Crystal Field Theory)"
@@ -75,7 +85,12 @@
     "chapter": "Coordination Compounds",
     "class": "12",
     "question": "In [Fe(H₂O)₆]³⁺, how many unpaired electrons are present? (H₂O is a weak field ligand; Z of Fe = 26)",
-    "options": ["1", "3", "4", "5"],
+    "options": [
+      "1",
+      "3",
+      "4",
+      "5"
+    ],
     "correctIndex": 3,
     "ncertExplanation": "Fe³⁺ has 3d⁵ configuration. Since H₂O is a weak-field ligand (Δ₀ < P), all 5 d-electrons remain unpaired (high-spin t₂g³ e_g²).",
     "ncertRef": "Class 12 Chemistry · Ch 5 (Crystal Field Theory)"
@@ -102,7 +117,12 @@
     "chapter": "Coordination Compounds",
     "class": "12",
     "question": "What is the coordination number of platinum in [Pt(en)₂Cl₂]²⁺?",
-    "options": ["2", "4", "6", "8"],
+    "options": [
+      "2",
+      "4",
+      "6",
+      "8"
+    ],
     "correctIndex": 2,
     "ncertExplanation": "Each ethylenediamine (en) ligand is bidentate (2 × 2 = 4 donor atoms) and each Cl⁻ is monodentate (2 donor atoms), giving a coordination number of 6.",
     "ncertRef": "Class 12 Chemistry · Ch 5 (Coordination Number)"
@@ -138,5 +158,68 @@
     "correctIndex": 1,
     "ncertExplanation": "AgCl reacts with excess NH₃(aq) to form the soluble diamminesilver(I) complex ion, [Ag(NH₃)₂]⁺.",
     "ncertRef": "Class 12 Chemistry · Ch 5 (Importance and Applications)"
+  },
+  {
+    "id": "che-coordina-2026-53",
+    "year": 2026,
+    "chapter": "Coordination Compounds",
+    "class": "12",
+    "question": "Match List I with List II :\nList I (Complex):\nA. [Pt(NH₃)₂Cl₂]\nB. [Co(en)₃]³⁺\nC. [Co(NH₃)₅NO₂]Cl₂\nD. [Cr(H₂O)₆]Cl₃\nList II (Type of isomerism):\nI. Optical\nII. Solvate\nIII. Geometrical\nIV. Linkage\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-III, B-I, C-II, D-IV",
+      "A-I, B-III, C-II, D-IV",
+      "A-II, B-IV, C-III, D-I",
+      "A-III, B-I, C-IV, D-II"
+    ],
+    "correctIndex": 3,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 53
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "che-coordina-2026-63",
+    "year": 2026,
+    "chapter": "Coordination Compounds",
+    "class": "12",
+    "question": "Which one of the following is an ambidentate ligand ?",
+    "options": [
+      "Ethane-1,2-diamine",
+      "Ethylenediaminetetraacetate ion",
+      "Thiocyanate",
+      "Oxalate"
+    ],
+    "correctIndex": 2,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 63
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
+  },
+  {
+    "id": "che-coordina-2026-68",
+    "year": 2026,
+    "chapter": "Coordination Compounds",
+    "class": "12",
+    "question": "Match List I with List II :\nList I (Complex/ion):\nA. [Pt(Cl₂)(NH₃)₂]\nB. [Co(NH₃)₆]Cl₃\nC. [NiCl₄]²⁻\nD. [Fe(CO)₅]\nList II (Shape/geometry):\nI. Octahedral\nII. Trigonal bipyramidal\nIII. Square planar\nIV. Tetrahedral\nChoose the correct answer from the options given below :",
+    "options": [
+      "A-III, B-IV, C-I, D-II",
+      "A-III, B-I, C-IV, D-II",
+      "A-IV, B-I, C-III, D-II",
+      "A-I, B-III, C-IV, D-II"
+    ],
+    "correctIndex": 1,
+    "needsImage": false,
+    "chapterVerified": false,
+    "setNumbers": {
+      "2026-11": 68
+    },
+    "ncertExplanation": "",
+    "ncertRef": ""
   }
 ]

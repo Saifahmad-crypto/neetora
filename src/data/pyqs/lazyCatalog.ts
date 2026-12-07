@@ -200,6 +200,10 @@ function shuffleSlice<T>(items: T[], count: number): T[] {
   return copy.slice(0, count)
 }
 
+function isGradedReady(q: NcertMcq): boolean {
+  return q.correctIndex !== null && (!q.needsImage || Boolean(q.imageUrl))
+}
+
 export async function generatePyqMockSet(
   mode: 'full' | NeetSubject,
 ): Promise<NcertMcq[]> {
@@ -210,14 +214,12 @@ export async function generatePyqMockSet(
       loadSubjectQuestions('Biology'),
     ])
     return [
-      ...shuffleSlice(phy.filter((q) => q.correctIndex !== null), 45),
-      ...shuffleSlice(chem.filter((q) => q.correctIndex !== null), 45),
-      ...shuffleSlice(bio.filter((q) => q.correctIndex !== null), 90),
+      ...shuffleSlice(phy.filter(isGradedReady), 45),
+      ...shuffleSlice(chem.filter(isGradedReady), 45),
+      ...shuffleSlice(bio.filter(isGradedReady), 90),
     ]
   }
-  const pool = (await loadSubjectQuestions(mode)).filter(
-    (q) => q.correctIndex !== null,
-  )
+  const pool = (await loadSubjectQuestions(mode)).filter(isGradedReady)
   return shuffleSlice(pool, 45)
 }
 
@@ -228,9 +230,9 @@ export async function generateDailySprintSet(): Promise<NcertMcq[]> {
     loadSubjectQuestions('Physics'),
   ])
   return [
-    ...shuffleSlice(bio.filter((q) => q.correctIndex !== null), 4),
-    ...shuffleSlice(chem.filter((q) => q.correctIndex !== null), 3),
-    ...shuffleSlice(phy.filter((q) => q.correctIndex !== null), 3),
+    ...shuffleSlice(bio.filter(isGradedReady), 4),
+    ...shuffleSlice(chem.filter(isGradedReady), 3),
+    ...shuffleSlice(phy.filter(isGradedReady), 3),
   ]
 }
 
@@ -242,8 +244,5 @@ export async function generateCustomChapterTest(
   const lists = await Promise.all(
     selections.map((s) => loadChapterQuestions(s.subject, s.chapter)),
   )
-  return shuffleSlice(
-    lists.flat().filter((q) => q.correctIndex !== null),
-    count,
-  )
+  return shuffleSlice(lists.flat().filter(isGradedReady), count)
 }

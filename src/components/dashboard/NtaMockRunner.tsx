@@ -69,7 +69,7 @@ export function NtaMockRunner({
     customQuestions && customQuestions.length > 0
       ? customQuestions
       : NCERT_QUESTION_BANK
-  ).filter((q) => q.correctIndex !== null)
+  ).filter((q) => q.correctIndex !== null && (!q.needsImage || Boolean(q.imageUrl)))
   const totalSeconds = durationMinutes * 60
   const signature = `${mockTitle}:${questions.length}:${questions[0]?.id ?? ''}`
   const initialSaved =

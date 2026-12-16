@@ -385,6 +385,162 @@ export const BIOHACK_PDF_EXTRACTED: Record<string, BioHackItem[]> = {
       "type": "fib",
       "prompt": "___ is called brittle star.",
       "answer": "Ophiura"
+    },
+    {
+      "id": "bh-pdf-98",
+      "type": "tf",
+      "prompt": "Body of both osteichthyes and chondrichthyes is streamlined. (T/F)",
+      "answer": "True"
+    },
+    {
+      "id": "bh-pdf-99",
+      "type": "fib",
+      "prompt": "In Osteichthyes, they have ___ pairs of gills which are covered by ___ on each side.",
+      "answer": "4, operculum"
+    },
+    {
+      "id": "bh-pdf-100",
+      "type": "fib",
+      "prompt": "Skin of Osteichthyes has ___ / ___ scales.",
+      "answer": "cycloid, ctenoid"
+    },
+    {
+      "id": "bh-pdf-101",
+      "type": "tf",
+      "prompt": "Both osteichthyes and chondrichthyes are cold-blooded (poikilothermous). (T/F)",
+      "answer": "True"
+    },
+    {
+      "id": "bh-pdf-102",
+      "type": "fib",
+      "prompt": "___ is called Rohu & ___ is called Angel fish.",
+      "answer": "Labeo, Pterophyllum"
+    },
+    {
+      "id": "bh-pdf-103",
+      "type": "fib",
+      "prompt": "In amphibians, body is divided into ___ and ___, and sometimes ___ may be present.",
+      "answer": "head, trunk, tail"
+    },
+    {
+      "id": "bh-pdf-104",
+      "type": "tf",
+      "prompt": "Amphibians have scales. (T/F)",
+      "answer": "False"
+    },
+    {
+      "id": "bh-pdf-105",
+      "type": "tf",
+      "prompt": "Amphibian eyes have eyelids. (T/F)",
+      "answer": "True"
+    },
+    {
+      "id": "bh-pdf-106",
+      "type": "fib",
+      "prompt": "In amphibians, ___ represents the ear.",
+      "answer": "Tympanum"
+    },
+    {
+      "id": "bh-pdf-107",
+      "type": "fib",
+      "prompt": "In amphibians, ___, ___, and ___ open into common chamber called cloaca.",
+      "answer": "alimentary canal, urinary tract, reproductive tract"
+    },
+    {
+      "id": "bh-pdf-108",
+      "type": "tf",
+      "prompt": "Amphibian heart has 1 auricle and 2 ventricles. (T/F)",
+      "answer": "False"
+    },
+    {
+      "id": "bh-pdf-109",
+      "type": "fib",
+      "prompt": "___ is called Toad & ___ is a limbless amphibian.",
+      "answer": "Bufo, Ichthyophis"
+    },
+    {
+      "id": "bh-pdf-110",
+      "type": "tf",
+      "prompt": "All reptiles are terrestrial. (T/F)",
+      "answer": "False"
+    },
+    {
+      "id": "bh-pdf-111",
+      "type": "fib",
+      "prompt": "In reptiles, body is covered by dry and ___ skin with epidermal ___ or ___.",
+      "answer": "cornified, scales, scutes"
+    },
+    {
+      "id": "bh-pdf-112",
+      "type": "tf",
+      "prompt": "Reptiles have external ear. (T/F)",
+      "answer": "False"
+    },
+    {
+      "id": "bh-pdf-113",
+      "type": "fib",
+      "prompt": "In reptiles, ___ represent ear.",
+      "answer": "Tympanum"
+    },
+    {
+      "id": "bh-pdf-114",
+      "type": "fib",
+      "prompt": "External ears or ___ are present",
+      "answer": "pinnae"
+    },
+    {
+      "id": "bh-pdf-115",
+      "type": "tf",
+      "prompt": "Some mammals have same type of teeth. T/F",
+      "answer": "False"
+    },
+    {
+      "id": "bh-pdf-116",
+      "type": "fib",
+      "prompt": "Most unique mammalian character is - ___",
+      "answer": "mammary glands"
+    },
+    {
+      "id": "bh-pdf-117",
+      "type": "fib",
+      "prompt": "Skin is unique as it possess ___",
+      "answer": "hair"
+    },
+    {
+      "id": "bh-pdf-118",
+      "type": "tf",
+      "prompt": "All animals show sexual reproduction. T/F",
+      "answer": "False"
+    },
+    {
+      "id": "bh-pdf-119",
+      "type": "fib",
+      "prompt": "___ absorbs nutrients directly from its body surface (i.e. no digestive system)",
+      "answer": "Tapeworm (Taenia)"
+    },
+    {
+      "id": "bh-pdf-120",
+      "type": "tf",
+      "prompt": "All annelids are aquatic. T/F",
+      "answer": "False"
+    },
+    {
+      "id": "bh-pdf-121",
+      "type": "tf",
+      "prompt": "In Annelids both circulatory and respiratory systems are present. T/F",
+      "answer": "False"
+    },
+    {
+      "id": "bh-pdf-122",
+      "type": "tf",
+      "prompt": "Neural system consists of a single ganglia connected by lateral nerves to a double ventral nerve cord. T/F",
+      "answer": "False"
+    },
+    {
+      "id": "bh-pdf-123",
+      "type": "tf",
+      "prompt": "Hemichordates are worm like. T/F",
+      "answer": "True"
     }
   ],
   "the-living-world": [
@@ -585,6 +741,92 @@ export const BIOHACK_PDF_EXTRACTED: Record<string, BioHackItem[]> = {
       "type": "fib",
       "prompt": "Genus & class of mango: ___",
       "answer": "Mangifera, Dicotyledonae"
+    }
+  ],
+  "morphology-of-flowering-plants": [
+    {
+      "id": "bh-pdf-124",
+      "type": "fib",
+      "prompt": "___ meristem change to floral meristem to make a flower.",
+      "answer": "Shoot apical"
+    },
+    {
+      "id": "bh-pdf-125",
+      "type": "tf",
+      "prompt": "While making a flower, internodes don't elongate and axis condenses.",
+      "answer": "True"
+    },
+    {
+      "id": "bh-pdf-126",
+      "type": "tf",
+      "prompt": "When a shoot tip transforms into a flower, it is always solitary.",
+      "answer": "True"
+    },
+    {
+      "id": "bh-pdf-127",
+      "type": "fib",
+      "prompt": "The arrangement of flower on floral axis is termed as ___.",
+      "answer": "inflorescence"
+    },
+    {
+      "id": "bh-pdf-128",
+      "type": "tf",
+      "prompt": "In racemose, flowers are arranged basipetally.",
+      "answer": "False"
+    },
+    {
+      "id": "bh-pdf-129",
+      "type": "fib",
+      "prompt": "Reproductive unit of angiosperms is ___.",
+      "answer": "flower"
+    },
+    {
+      "id": "bh-pdf-130",
+      "type": "fib",
+      "prompt": "Swollen end of pedicel is called ___.",
+      "answer": "thalamus or receptacle"
+    },
+    {
+      "id": "bh-pdf-131",
+      "type": "fib",
+      "prompt": "Accessory whorls of a flower are ___ and ___.",
+      "answer": "calyx, corolla"
+    },
+    {
+      "id": "bh-pdf-132",
+      "type": "fib",
+      "prompt": "In ___, the calyx and corolla are not distinct hence called ___.",
+      "answer": "lily, perianth"
+    },
+    {
+      "id": "bh-pdf-133",
+      "type": "fib",
+      "prompt": "When both androecium and gynoecium are present in a flower, it is called ___.",
+      "answer": "bisexual"
+    },
+    {
+      "id": "bh-pdf-134",
+      "type": "fib",
+      "prompt": "Actinomorphic means ___ symmetry.",
+      "answer": "radial"
+    },
+    {
+      "id": "bh-pdf-135",
+      "type": "tf",
+      "prompt": "Plants without bracts is called abractate.",
+      "answer": "False"
+    },
+    {
+      "id": "bh-pdf-136",
+      "type": "tf",
+      "prompt": "Ovaries are classified as hypo, epi and perigynous ovaries.",
+      "answer": "False"
+    },
+    {
+      "id": "bh-pdf-137",
+      "type": "tf",
+      "prompt": "Hypogynous flowers have inferior ovary.",
+      "answer": "False"
     }
   ]
 }

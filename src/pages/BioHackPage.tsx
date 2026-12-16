@@ -72,6 +72,10 @@ export default function BioHackPage() {
   const [tfChoice, setTfChoice] = useState<Record<string, 'True' | 'False'>>(
     {},
   )
+  const [fibInput, setFibInput] = useState<Record<string, string>>({})
+  const [fibChecked, setFibChecked] = useState<
+    Record<string, 'correct' | 'wrong'>
+  >({})
   const [progress, setProgress] = useState<ProgressMap>(() => loadProgress())
 
   const chapters = useMemo(
@@ -265,20 +269,74 @@ export default function BioHackPage() {
             })}
           </div>
         ) : (
-          <div className="mt-4">
+          <div className="mt-4 space-y-3">
             {!isRevealed ? (
-              <button
-                type="button"
-                onClick={() =>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  const typed = (fibInput[item.id] ?? '').trim().toLowerCase()
+                  const expected = item.answer.trim().toLowerCase()
+                  const isMatch =
+                    typed.length > 0 &&
+                    (typed === expected ||
+                      expected
+                        .split(/[,/]/)
+                        .some((part) => part.trim() === typed))
+                  setFibChecked((prev) => ({
+                    ...prev,
+                    [item.id]: isMatch ? 'correct' : 'wrong',
+                  }))
                   setRevealed((prev) => ({ ...prev, [item.id]: true }))
-                }
-                className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200"
+                  if (typed.length > 0) {
+                    markProgress(item.id, isMatch ? 'mastered' : 'review')
+                  }
+                }}
+                className="flex flex-wrap items-center gap-2"
               >
-                <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                Reveal Answer
-              </button>
+                <input
+                  type="text"
+                  value={fibInput[item.id] ?? ''}
+                  onChange={(e) =>
+                    setFibInput((prev) => ({
+                      ...prev,
+                      [item.id]: e.target.value,
+                    }))
+                  }
+                  placeholder="Type your answer..."
+                  className="min-w-[200px] flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-medium text-slate-900 outline-none focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                />
+                <button
+                  type="submit"
+                  className="rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
+                >
+                  Check
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setRevealed((prev) => ({ ...prev, [item.id]: true }))
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200"
+                >
+                  <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                  Reveal
+                </button>
+              </form>
             ) : (
               <div className="space-y-3">
+                {fibChecked[item.id] && (fibInput[item.id] ?? '').trim() && (
+                  <div
+                    className={`rounded-xl border px-3.5 py-2 text-xs font-semibold ${
+                      fibChecked[item.id] === 'correct'
+                        ? 'border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200'
+                        : 'border-rose-300 bg-rose-50 text-rose-800 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-200'
+                    }`}
+                  >
+                    {fibChecked[item.id] === 'correct'
+                      ? 'Correct!'
+                      : `Your answer: "${fibInput[item.id]}"`}
+                  </div>
+                )}
                 <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5 text-sm font-semibold text-emerald-900 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-200">
                   Answer: {item.answer}
                 </div>

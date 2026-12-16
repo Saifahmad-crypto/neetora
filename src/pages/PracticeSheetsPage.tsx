@@ -1,0 +1,143 @@
+import { useState } from 'react'
+import { CheckCircle2, ChevronLeft, RotateCcw, XCircle } from 'lucide-react'
+import { AppShell } from '../components/layout/AppShell'
+import { PRACTICE_SHEETS } from '../data/sheets/practiceSheetsData'
+
+export default function PracticeSheetsPage() {
+  const [selectedSlug, setSelectedSlug] = useState<string | null>(null)
+  const [answers, setAnswers] = useState<Record<string, number>>({})
+
+  const activeSheet = selectedSlug
+    ? PRACTICE_SHEETS.find((s) => s.slug === selectedSlug) ?? null
+    : null
+
+  return (
+    <AppShell
+      title="Practice Sheets"
+      subtitle="Topic-wise coaching test papers & DPP practice sheets"
+    >
+      <div className="mx-auto max-w-4xl space-y-4">
+        {!activeSheet ? (
+          <div className="grid gap-3 sm:grid-cols-2">
+            {PRACTICE_SHEETS.map((sheet) => (
+              <button
+                key={sheet.slug}
+                type="button"
+                onClick={() => setSelectedSlug(sheet.slug)}
+                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:border-teal-400 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="rounded-md bg-teal-500/10 px-2 py-0.5 text-[11px] font-bold text-teal-700 dark:text-teal-300">
+                      {sheet.subject} · {sheet.source}
+                    </span>
+                    <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                      {sheet.items.length} Questions
+                    </span>
+                  </div>
+                  <h3 className="mt-2 text-sm font-bold text-slate-900 group-hover:text-teal-700 dark:text-white dark:group-hover:text-teal-300">
+                    {sheet.title}
+                  </h3>
+                </div>
+              </button>
+            ))}
+          </div>
+        ) : (
+          <>
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setSelectedSlug(null)}
+                  className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                >
+                  <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                  Sheets
+                </button>
+                <span className="text-sm font-bold text-slate-900 dark:text-white">
+                  {activeSheet.title}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setAnswers({})}
+                className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300"
+              >
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                Reset
+              </button>
+            </div>
+
+            <div className="space-y-4">
+              {activeSheet.items.map((item, idx) => {
+                const chosen = answers[item.id]
+                const hasChosen = chosen !== undefined
+                return (
+                  <div
+                    key={item.id}
+                    className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+                  >
+                    <div className="mb-2 flex items-center justify-between gap-2">
+                      <span className="rounded-lg bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                        Q{idx + 1}
+                      </span>
+                    </div>
+                    <p className="text-sm font-medium leading-relaxed text-slate-900 dark:text-slate-100">
+                      {item.question}
+                    </p>
+                    <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                      {item.options.map((opt, optIdx) => {
+                        const isSelected = chosen === optIdx
+                        const isCorrect = item.answerIndex === optIdx
+                        let style =
+                          'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+                        if (hasChosen) {
+                          if (isCorrect) {
+                            style =
+                              'border-emerald-500 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200'
+                          } else if (isSelected) {
+                            style =
+                              'border-rose-500 bg-rose-50 text-rose-800 dark:bg-rose-950/40 dark:text-rose-200'
+                          }
+                        }
+                        return (
+                          <button
+                            key={optIdx}
+                            type="button"
+                            onClick={() =>
+                              setAnswers((prev) => ({
+                                ...prev,
+                                [item.id]: optIdx,
+                              }))
+                            }
+                            className={`flex items-center justify-between rounded-xl border px-3.5 py-2 text-left text-xs font-semibold transition ${style}`}
+                          >
+                            <span>
+                              ({optIdx + 1}) {opt}
+                            </span>
+                            {hasChosen && isCorrect && (
+                              <CheckCircle2
+                                className="h-4 w-4 shrink-0 text-emerald-600"
+                                aria-hidden="true"
+                              />
+                            )}
+                            {hasChosen && isSelected && !isCorrect && (
+                              <XCircle
+                                className="h-4 w-4 shrink-0 text-rose-600"
+                                aria-hidden="true"
+                              />
+                            )}
+                          </button>
+                        )
+                      })}
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          </>
+        )}
+      </div>
+    </AppShell>
+  )
+}

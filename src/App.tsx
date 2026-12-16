@@ -59,6 +59,7 @@ const BioHackPage = lazy(() => import('./pages/BioHackPage'))
 const PhyHackPage = lazy(() => import('./pages/PhyHackPage'))
 const ChemHackPage = lazy(() => import('./pages/ChemHackPage'))
 const JeePracticePage = lazy(() => import('./pages/JeePracticePage'))
+const PracticeSheetsPage = lazy(() => import('./pages/PracticeSheetsPage'))
 const StaticInfoPage = lazy(() =>
   import('./pages/StaticInfoPage').then((m) => ({ default: m.StaticInfoPage })),
 )
@@ -218,6 +219,7 @@ export function App() {
                   <Route path="/phy-hack" element={<PhyHackPage />} />
                   <Route path="/chem-hack" element={<ChemHackPage />} />
                   <Route path="/jee-practice" element={<JeePracticePage />} />
+                  <Route path="/practice-sheets" element={<PracticeSheetsPage />} />
                   <Route path="/notes-bank" element={<NotesBankPage />} />
                   <Route path="/backlog" element={<BacklogManagerPage />} />
                   <Route path="/exam/:examId" element={<ExamRunnerPage />} />

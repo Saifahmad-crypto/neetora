@@ -1,6 +1,7 @@
 import { BIOHACK_CLASS11_EXTRA } from './biohackClass11Extra'
 import { BIOHACK_CLASS12_EXTRA } from './biohackClass12Extra'
 import { BIOHACK_MORE_QUESTIONS } from './biohackMoreQuestions'
+import { BIOHACK_PDF_EXTRACTED } from './biohackPdfExtracted'
 
 export type BioHackQuestionType = 'tf' | 'fib'
 
@@ -312,5 +313,9 @@ export const BIOHACK_CHAPTERS: BioHackChapter[] = [
   ...BIOHACK_CLASS12_EXTRA,
 ].map((ch) => ({
   ...ch,
-  items: [...ch.items, ...(BIOHACK_MORE_QUESTIONS[ch.slug] ?? [])],
+  items: [
+    ...ch.items,
+    ...(BIOHACK_MORE_QUESTIONS[ch.slug] ?? []),
+    ...(BIOHACK_PDF_EXTRACTED[ch.slug] ?? []),
+  ],
 }))

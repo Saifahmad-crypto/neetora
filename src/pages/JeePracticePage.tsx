@@ -1,6 +1,7 @@
-import { useState } from 'react'
-import { CheckCircle2, ChevronLeft, RotateCcw, XCircle } from 'lucide-react'
+import { useCallback, useState } from 'react'
+import { CheckCircle2, ChevronLeft, ChevronRight, RotateCcw, XCircle } from 'lucide-react'
 import { AppShell } from '../components/layout/AppShell'
+import { useMcqFocusMode } from '../components/practice/useMcqFocusMode'
 import { JEE_PRACTICE_CHAPTERS } from '../data/jee/jeePracticeData'
 
 export default function JeePracticePage() {
@@ -10,6 +11,15 @@ export default function JeePracticePage() {
   const activeChapter = selectedSlug
     ? JEE_PRACTICE_CHAPTERS.find((c) => c.slug === selectedSlug) ?? null
     : null
+
+  const handleSelect = useCallback((id: string, idx: number) => {
+    setAnswers((prev) => ({ ...prev, [id]: idx }))
+  }, [])
+
+  const { viewMode, setViewMode, cardIndex, setCardIndex } = useMcqFocusMode(
+    activeChapter?.items ?? [],
+    handleSelect,
+  )
 
   return (
     <AppShell
@@ -58,18 +68,66 @@ export default function JeePracticePage() {
                   {activeChapter.title}
                 </span>
               </div>
-              <button
-                type="button"
-                onClick={() => setAnswers({})}
-                className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300"
-              >
-                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                Reset
-              </button>
+              <div className="flex items-center gap-2">
+                <div className="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-0.5 dark:border-slate-700 dark:bg-slate-800">
+                  <button
+                    type="button"
+                    onClick={() => setViewMode('focus')}
+                    className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${viewMode === 'focus' ? 'bg-amber-600 text-white' : 'text-slate-600 dark:text-slate-300'}`}
+                  >
+                    Focus
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setViewMode('list')}
+                    className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${viewMode === 'list' ? 'bg-amber-600 text-white' : 'text-slate-600 dark:text-slate-300'}`}
+                  >
+                    List
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setAnswers({})}
+                  className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                  Reset
+                </button>
+              </div>
             </div>
 
+            {viewMode === 'focus' && (
+              <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                <span>
+                  Question {cardIndex + 1} of {activeChapter.items.length} · Keys: 1–4 select, ←/→ navigate
+                </span>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    disabled={cardIndex === 0}
+                    onClick={() => setCardIndex((i) => Math.max(0, i - 1))}
+                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 font-semibold text-slate-700 disabled:opacity-40 dark:border-slate-700 dark:text-slate-200"
+                  >
+                    <ChevronLeft className="h-3.5 w-3.5" /> Prev
+                  </button>
+                  <button
+                    type="button"
+                    disabled={cardIndex >= activeChapter.items.length - 1}
+                    onClick={() => setCardIndex((i) => Math.min(activeChapter.items.length - 1, i + 1))}
+                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 font-semibold text-slate-700 disabled:opacity-40 dark:border-slate-700 dark:text-slate-200"
+                  >
+                    Next <ChevronRight className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
+            )}
+
             <div className="space-y-4">
-              {activeChapter.items.map((item, idx) => {
+              {(viewMode === 'focus'
+                ? activeChapter.items.slice(cardIndex, cardIndex + 1)
+                : activeChapter.items
+              ).map((item, idx) => {
+                const displayNum = viewMode === 'focus' ? cardIndex + 1 : idx + 1
                 const chosen = answers[item.id]
                 const hasChosen = chosen !== undefined
                 return (
@@ -79,7 +137,7 @@ export default function JeePracticePage() {
                   >
                     <div className="mb-2 flex items-center justify-between gap-2">
                       <span className="rounded-lg bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                        Q{idx + 1}
+                        Q{displayNum}
                       </span>
                       <span className="rounded-full bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-bold text-amber-700 dark:text-amber-300">
                         {item.tag}

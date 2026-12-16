@@ -193,4 +193,22 @@ export const PHYHACK_CHAPTERS: PhyHackChapter[] = [
       { id: 'ph-ecf-35', tag: 'NCERT Unsolved 1.10', question: 'Electric dipole (p = 4 × 10⁻⁹ C m) aligned at 30° with uniform E = 5 × 10⁴ N/C. Magnitude of torque:', options: ['1 × 10⁻⁴ Nm', '4 × 10⁻⁶ Nm', '3 × 10⁻² Nm', '6 × 10⁻⁴ Nm'], answerIndex: 0 },
     ],
   },
+  {
+    slug: 'newtons-laws-of-motion',
+    title: "Newton's Laws of Motion",
+    classLevel: '11',
+    unit: 'Mechanics',
+    items: [
+      { id: 'ph-nlm-4', tag: 'NCERT Unsolved', question: 'One end of a string of length l is connected to mass m and the other to a peg on a smooth horizontal table. If it moves in a circle with speed v, net force towards centre is:', options: ['T', 'T - mv²/l', 'T + mv²/l', '0'], answerIndex: 0 },
+      { id: 'ph-nlm-5', tag: 'NCERT Unsolved', question: 'A constant retarding force of 50 N is applied to a 20 kg body moving initially at 15 m/s. Time taken to stop:', options: ['3 s', '6 s', '9 s', '12 s'], answerIndex: 1 },
+      { id: 'ph-nlm-6', tag: 'NCERT Unsolved', question: 'A constant force on a 3.0 kg body changes its speed from 2.0 m/s to 3.5 m/s in 25 s (direction unchanged). Magnitude of force:', options: ['0.18 N', '0.36 N', '0.09 N', '1.8 N'], answerIndex: 0 },
+      { id: 'ph-nlm-7', tag: 'NCERT Unsolved', question: 'A 5 kg body is acted upon by two perpendicular forces 8 N and 6 N. Magnitude of acceleration:', options: ['1 m/s²', '2 m/s²', '3 m/s²', '4 m/s²'], answerIndex: 1 },
+      { id: 'ph-nlm-8', tag: 'NCERT Unsolved', question: 'Three-wheeler (400 kg) + driver (65 kg) moving at 36 km/h stops in 4.0 s. Average retarding force:', options: ['1162.5 N', '1000 N', '2325 N', '581.25 N'], answerIndex: 0 },
+      { id: 'ph-nlm-9', tag: 'NCERT Unsolved', question: 'A rocket with lift-off mass 20,000 kg is blasted upwards with initial acceleration 5.0 m/s² (g = 10 m/s²). Initial thrust:', options: ['1 × 10⁵ N', '2 × 10⁵ N', '3 × 10⁵ N', '4 × 10⁵ N'], answerIndex: 2 },
+      { id: 'ph-nlm-14', tag: 'NCERT Unsolved', question: 'Position-time graph of a 4 kg particle: x = 0 for t < 0, rises linearly to x = 3 m at t = 4 s, then constant x = 3 m for t > 4 s. Impulse at t = 0 and t = 4 s:', options: ['+3 kg m/s, -3 kg m/s', '+4 kg m/s, -4 kg m/s', '+12 kg m/s, -12 kg m/s', '0, 0'], answerIndex: 0, diagramSvg: '<svg viewBox="0 0 200 120" class="h-24 w-auto stroke-current text-slate-800 dark:text-slate-200" fill="none" stroke-width="2"><line x1="30" y1="95" x2="185" y2="95"/><line x1="45" y1="15" x2="45" y2="105"/><polyline points="30,95 45,95 110,40 175,40"/><text x="20" y="44" font-size="10" fill="currentColor" stroke="none">3</text><text x="106" y="108" font-size="10" fill="currentColor" stroke="none">4</text><text x="165" y="108" font-size="10" fill="currentColor" stroke="none">t(s)</text><text x="48" y="22" font-size="10" fill="currentColor" stroke="none">x(m)</text></svg>' },
+      { id: 'ph-nlm-16', tag: 'NCERT Unsolved', question: 'Two masses 8 kg and 12 kg are connected by a light inextensible string over a frictionless pulley (g = 10 m/s²). Acceleration and tension:', options: ['2 m/s², 96 N', '4 m/s², 96 N', '2 m/s², 48 N', '5 m/s², 100 N'], answerIndex: 0 },
+      { id: 'ph-nlm-18', tag: 'NCERT Unsolved', question: 'Two billiard balls each of mass 0.05 kg moving in opposite directions at 6 m/s collide and rebound with same speed. Impulse imparted to each:', options: ['0.3 kg m/s', '0.6 kg m/s', '1.2 kg m/s', '0.15 kg m/s'], answerIndex: 1 },
+      { id: 'ph-nlm-19', tag: 'NCERT Unsolved', question: 'A 0.020 kg shell is fired by a 100 kg gun with muzzle speed 80 m/s. Recoil speed of gun:', options: ['0.016 m/s', '0.16 m/s', '1.6 m/s', '0.008 m/s'], answerIndex: 0 },
+    ],
+  },
 ]

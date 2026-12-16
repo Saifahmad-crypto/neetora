@@ -1,9 +1,10 @@
-const CACHE_NAME = 'neetora-offline-v3'
+const CACHE_NAME = 'neetora-offline-v4'
 const PRECACHE_URLS = [
   '/',
   '/ncert-practice',
   '/mock-tests',
   '/revision-centre',
+  '/bio-hack',
   '/ai-tutor',
   '/manifest.webmanifest',
   '/favicon.svg',

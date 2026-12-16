@@ -1,3 +1,6 @@
+import { BIOHACK_CLASS11_EXTRA } from './biohackClass11Extra'
+import { BIOHACK_CLASS12_EXTRA } from './biohackClass12Extra'
+
 export type BioHackQuestionType = 'tf' | 'fib'
 
 export interface BioHackItem {
@@ -19,7 +22,7 @@ export interface BioHackChapter {
   items: BioHackItem[]
 }
 
-export const BIOHACK_CHAPTERS: BioHackChapter[] = [
+const BASE_BIOHACK_CHAPTERS: BioHackChapter[] = [
   {
     slug: 'the-living-world',
     title: 'The Living World',
@@ -300,4 +303,10 @@ export const BIOHACK_CHAPTERS: BioHackChapter[] = [
       },
     ],
   },
+]
+
+export const BIOHACK_CHAPTERS: BioHackChapter[] = [
+  ...BASE_BIOHACK_CHAPTERS,
+  ...BIOHACK_CLASS11_EXTRA,
+  ...BIOHACK_CLASS12_EXTRA,
 ]

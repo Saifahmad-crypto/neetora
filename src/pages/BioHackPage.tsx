@@ -67,9 +67,7 @@ export default function BioHackPage() {
   const [typeFilter, setTypeFilter] = useState<FilterType>('All')
   const [viewMode, setViewMode] = useState<'focus' | 'list'>('focus')
   const [cardIndex, setCardIndex] = useState(0)
-  const [selectedSlug, setSelectedSlug] = useState<string>(
-    BIOHACK_CHAPTERS[0].slug,
-  )
+  const [selectedSlug, setSelectedSlug] = useState<string | null>(null)
   const [revealed, setRevealed] = useState<Record<string, boolean>>({})
   const [tfChoice, setTfChoice] = useState<Record<string, 'True' | 'False'>>(
     {},
@@ -85,7 +83,10 @@ export default function BioHackPage() {
   )
 
   const activeChapter = useMemo(
-    () => chapters.find((c) => c.slug === selectedSlug) ?? chapters[0],
+    () =>
+      selectedSlug
+        ? chapters.find((c) => c.slug === selectedSlug) ?? null
+        : null,
     [chapters, selectedSlug],
   )
 
@@ -320,48 +321,102 @@ export default function BioHackPage() {
       subtitle="Line-by-line NCERT True/False & Fill-in-the-Blanks for 340+ Biology"
     >
       <div className="mx-auto max-w-4xl space-y-4">
-        {/* Compact Single-Bar Controls */}
-        <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex flex-wrap items-center gap-2">
-            <select
-              aria-label="Filter by class"
-              value={classFilter}
-              onChange={(e) => {
-                setClassFilter(e.target.value as 'All' | '11' | '12')
-                setCardIndex(0)
-              }}
-              className="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
-            >
-              <option value="All">All Classes</option>
-              <option value="11">Class 11</option>
-              <option value="12">Class 12</option>
-            </select>
+        {!activeChapter ? (
+          <>
+            {/* Chapter Directory Header */}
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <div className="flex flex-wrap items-center gap-2">
+                {(['All', '11', '12'] as const).map((cls) => (
+                  <button
+                    key={cls}
+                    type="button"
+                    onClick={() => setClassFilter(cls)}
+                    className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
+                      classFilter === cls
+                        ? 'bg-emerald-600 text-white shadow-sm'
+                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
+                    }`}
+                  >
+                    {cls === 'All' ? 'All Classes' : `Class ${cls}`}
+                  </button>
+                ))}
+              </div>
+              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                {chapters.length} Chapters · Select a chapter to start
+              </span>
+            </div>
 
-            <select
-              aria-label="Select chapter"
-              value={activeChapter?.slug ?? ''}
-              onChange={(e) => {
-                setSelectedSlug(e.target.value)
-                setCardIndex(0)
-              }}
-              className="max-w-[230px] truncate rounded-xl border border-emerald-300 bg-emerald-50/70 px-3 py-1.5 text-xs font-bold text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200 sm:max-w-xs"
-            >
+            {/* Chapter Cards Grid */}
+            <div className="grid gap-3 sm:grid-cols-2">
               {chapters.map((ch) => {
                 const chMastered = ch.items.filter(
                   (i) => progress[i.id] === 'mastered',
                 ).length
+                const pct = Math.round((chMastered / ch.items.length) * 100)
                 return (
-                  <option key={ch.slug} value={ch.slug}>
-                    {ch.classLevel}th · {ch.title} ({chMastered}/{ch.items.length})
-                  </option>
+                  <button
+                    key={ch.slug}
+                    type="button"
+                    onClick={() => {
+                      setSelectedSlug(ch.slug)
+                      setCardIndex(0)
+                    }}
+                    className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:border-emerald-400 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-emerald-700"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="rounded-md bg-emerald-500/10 px-2 py-0.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
+                          Class {ch.classLevel}
+                        </span>
+                        <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                          {ch.items.length} Questions
+                        </span>
+                      </div>
+                      <h3 className="mt-2 text-sm font-bold text-slate-900 group-hover:text-emerald-700 dark:text-white dark:group-hover:text-emerald-300">
+                        {ch.title}
+                      </h3>
+                      <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                        {ch.unit}
+                      </p>
+                    </div>
+                    <div className="mt-3 flex items-center gap-2">
+                      <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                        <div
+                          className="h-full rounded-full bg-emerald-500 transition-all"
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                      <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">
+                        {chMastered}/{ch.items.length}
+                      </span>
+                    </div>
+                  </button>
                 )
               })}
-            </select>
+            </div>
+          </>
+        ) : (
+          <>
+            {/* Compact Single-Bar Controls */}
+            <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setSelectedSlug(null)}
+                  className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                >
+                  <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                  Chapters
+                </button>
 
-            <span className="rounded-full bg-emerald-500/10 px-2.5 py-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
-              {masteredCount}/{activeChapter?.items.length ?? 0}
-            </span>
-          </div>
+                <span className="text-xs font-bold text-slate-900 dark:text-white sm:text-sm">
+                  {activeChapter.title}
+                </span>
+
+                <span className="rounded-full bg-emerald-500/10 px-2.5 py-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
+                  {masteredCount}/{activeChapter.items.length}
+                </span>
+              </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
             <select
@@ -473,6 +528,8 @@ export default function BioHackPage() {
           <div className="space-y-4">
             {items.map((item, idx) => renderCard(item, idx))}
           </div>
+        )}
+          </>
         )}
       </div>
     </AppShell>

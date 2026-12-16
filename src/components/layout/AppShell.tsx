@@ -186,9 +186,13 @@ export function AppShell({
             {
               heading: 'Study',
               items: STUDENT_NAV.filter((i) =>
-                ['/dashboard', '/ncert-practice', '/mock-tests', '/ai-tutor'].includes(
-                  i.to,
-                ),
+                [
+                  '/dashboard',
+                  '/ncert-practice',
+                  '/bio-hack',
+                  '/mock-tests',
+                  '/ai-tutor',
+                ].includes(i.to),
               ),
             },
             {

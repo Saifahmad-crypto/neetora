@@ -48,6 +48,8 @@ function prefetchRoute(to: string) {
     '/analytics': () => import('../../pages/TestAnalyticsPage'),
     '/revision-centre': () => import('../../pages/RevisionCentrePage'),
     '/bio-hack': () => import('../../pages/BioHackPage'),
+    '/phy-hack': () => import('../../pages/PhyHackPage'),
+    '/chem-hack': () => import('../../pages/ChemHackPage'),
     '/notes-bank': () => import('../../pages/NotesBankPage'),
     '/backlog': () => import('../../pages/BacklogManagerPage'),
   }
@@ -58,8 +60,7 @@ const STUDENT_NAV = [
   { label: 'Overview', to: '/dashboard', icon: Home },
   { label: 'AI NEET Tutor', to: '/ai-tutor', icon: Bot },
   { label: 'Study Planner', to: '/study-planner', icon: CalendarDays },
-  { label: 'NCERT Practice', to: '/ncert-practice', icon: BookOpen },
-  { label: 'Bio Hack', to: '/bio-hack', icon: BookOpen },
+  { label: 'PYQ Practice', to: '/ncert-practice', icon: BookOpen },
   { label: 'Mock Tests', to: '/mock-tests', icon: BarChart3 },
   { label: 'Analytics', to: '/analytics', icon: BarChart3 },
   { label: 'Revision Centre', to: '/revision-centre', icon: RotateCcw },
@@ -189,7 +190,6 @@ export function AppShell({
                 [
                   '/dashboard',
                   '/ncert-practice',
-                  '/bio-hack',
                   '/mock-tests',
                   '/ai-tutor',
                 ].includes(i.to),
@@ -250,6 +250,55 @@ export function AppShell({
                     </li>
                   )
                 })}
+                {group.heading === 'Study' && (
+                  <li>
+                    <details
+                      open={['/bio-hack', '/phy-hack', '/chem-hack'].includes(
+                        location.pathname,
+                      )}
+                      className="group"
+                    >
+                      <summary className="flex w-full cursor-pointer list-none items-center justify-between rounded-full px-4 py-2 text-[13px] font-medium text-[#52525b] transition-colors hover:bg-black/[0.04] hover:text-[#111111] dark:text-slate-300 dark:hover:bg-slate-800/70">
+                        <span className="flex items-center gap-3">
+                          <BookOpen
+                            className="h-4 w-4 shrink-0"
+                            strokeWidth={1.75}
+                            aria-hidden="true"
+                          />
+                          <span>NCERT Hack</span>
+                        </span>
+                        <span className="text-[10px] text-slate-400 transition-transform group-open:rotate-90">
+                          ▶
+                        </span>
+                      </summary>
+                      <ul className="mt-1 space-y-1 pl-7">
+                        {[
+                          { label: 'Bio Hack', to: '/bio-hack' },
+                          { label: 'Phy Hack', to: '/phy-hack' },
+                          { label: 'Chem Hack', to: '/chem-hack' },
+                        ].map((sub) => {
+                          const subActive = location.pathname === sub.to
+                          return (
+                            <li key={sub.to}>
+                              <Link
+                                to={sub.to}
+                                onMouseEnter={() => prefetchRoute(sub.to)}
+                                onClick={() => setMobileOpen(false)}
+                                className={`block rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
+                                  subActive
+                                    ? 'bg-[#111111] text-white dark:bg-violet-600'
+                                    : 'text-[#52525b] hover:bg-black/[0.04] hover:text-[#111111] dark:text-slate-300 dark:hover:bg-slate-800/70'
+                                }`}
+                              >
+                                {sub.label}
+                              </Link>
+                            </li>
+                          )
+                        })}
+                      </ul>
+                    </details>
+                  </li>
+                )}
               </ul>
             </div>
           ))}

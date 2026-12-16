@@ -326,4 +326,22 @@ export const JEE_PRACTICE_CHAPTERS: JeePracticeChapter[] = [
       { id: 'jee-ce-41', tag: 'JEE Adv 2026', question: 'Metal wire (A = 0.5 mm², L = 100 m, ρ_m = 6.35×10³ kg/m³, M = 63.5 g/mol, σ = 2×10⁸ mho/m) across 2 V, r = 1 Ω. Drift velocity (mm/s):', options: ['0.052', '0.104', '0.208', '0.156'], answerIndex: 2 },
     ],
   },
+  {
+    slug: 'graphical-kinematics-jee',
+    title: 'Motion in a Straight Line — Graphs',
+    subject: 'Physics',
+    classLevel: '11',
+    items: [
+      { id: 'jee-gk-1', tag: 'JEE Main 2025', question: 'Velocity-time graph of an airplane: v rises linearly from 200 m/s (t=0) to 400 m/s (t=2 s), then stays 400 m/s. Distance covered in first 30.5 s (in km):', options: ['9', '6', '3', '12'], answerIndex: 3, diagramSvg: '<svg viewBox="0 0 220 120" class="h-28 w-auto stroke-current text-slate-800 dark:text-slate-200" fill="none" stroke-width="2"><line x1="30" y1="100" x2="200" y2="100"/><line x1="30" y1="100" x2="30" y2="15"/><polyline points="30,60 55,30 190,30"/><text x="5" y="34" font-size="10" fill="currentColor" stroke="none">400</text><text x="5" y="64" font-size="10" fill="currentColor" stroke="none">200</text><text x="52" y="114" font-size="10" fill="currentColor" stroke="none">2</text><text x="175" y="114" font-size="10" fill="currentColor" stroke="none">t(s)</text></svg>' },
+      { id: 'jee-gk-2', tag: 'JEE Main 2025', question: 'v-t graph: v rises linearly from 0 to 10 m/s (t=0 to 2 s), then stays 10 m/s (t=2 to 4 s). Distance covered in t = 0 to 4 s:', options: ['30 m', '10 m', '13 m', '11 m'], answerIndex: 0 },
+      { id: 'jee-gk-3', tag: 'JEE Main 2023', question: 'v-t graph: +8 m/s (0–2s), -2 m/s (2–4s), +4 m/s (4–8s), -2 m/s (8–10s). Ratio of displacement to distance in 0 to 10 s:', options: ['1 : 1', '1 : 4', '1 : 2', '1 : 3'], answerIndex: 3 },
+      { id: 'jee-gk-4', tag: 'JEE Main 2023', question: 'v-t graph (0–25 s): trapezoid above axis (0–20 s, peak 20 m/s) and triangle below axis (20–25 s, -20 m/s). Ratio of distance to displacement:', options: ['3/5', '1/2', '5/3', '1'], answerIndex: 2 },
+      { id: 'jee-gk-8', tag: 'JEE Main 2020', question: 'v-t graph: rises 0→4 m/s (0–2s), flat 4 m/s (2–3s), drops to -2 m/s at 5s (crossing t-axis at S = 4.333 s), returns to 0 at 6s. Total distance in 6 s:', options: ['12 m', '49/4 m', '11 m', '37/3 m'], answerIndex: 3 },
+      { id: 'jee-gk-9', tag: 'JEE Main 2026', question: 'v-t plot: triangle +5 m/s (0–20 s) and triangle -5 m/s (20–40 s). Total distance travelled and average velocity in 40 s:', options: ['25 m and zero', '50 m and zero', '100 m and zero', '100 m and 2.5 m/s'], answerIndex: 2, diagramSvg: '<svg viewBox="0 0 220 120" class="h-28 w-auto stroke-current text-slate-800 dark:text-slate-200" fill="none" stroke-width="2"><line x1="20" y1="60" x2="200" y2="60"/><line x1="30" y1="15" x2="30" y2="105"/><polyline points="30,60 70,25 110,60 150,95 190,60"/><text x="10" y="28" font-size="10" fill="currentColor" stroke="none">+5</text><text x="10" y="98" font-size="10" fill="currentColor" stroke="none">-5</text><text x="105" y="74" font-size="10" fill="currentColor" stroke="none">20</text><text x="182" y="74" font-size="10" fill="currentColor" stroke="none">40</text></svg>' },
+      { id: 'jee-gk-13', tag: 'JEE Main 2023', question: 'Statement I: Area under velocity-time graph gives distance travelled. Statement II: Area under acceleration-time graph equals change in velocity.', options: ['Both Statement I and II are true', 'Statement I true, II false', 'Statement I incorrect, II true', 'Both false'], answerIndex: 0 },
+      { id: 'jee-gk-15', tag: 'RE NEET 2026', question: 'Particle moves along straight line with s(t) = αt² - βt + γ (α = 1 m/s², β = 6 m/s, γ = 5 m). Average speed from t = 0 to 6 s:', options: ['0', '12', '6', '3'], answerIndex: 3 },
+      { id: 'jee-gk-18', tag: 'JEE Main 2021', question: 'A scooter accelerates from rest for t₁ at constant rate a₁, then retards at constant rate a₂ for t₂ and comes to rest. Ratio t₁/t₂:', options: ['(a₁+a₂)/a₂', 'a₂/a₁', 'a₁/a₂', '(a₁+a₂)/a₁'], answerIndex: 1 },
+      { id: 'jee-gk-19', tag: 'JEE Main 2021', question: 'A car accelerates from rest at rate α, then decelerates at rate β to rest in total time t. Total distance travelled:', options: ['4αβt²/(α+β)', '2αβt²/(α+β)', 'αβt² / [2(α+β)]', 'αβt² / [4(α+β)]'], answerIndex: 2 },
+    ],
+  },
 ]

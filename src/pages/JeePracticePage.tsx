@@ -1,6 +1,8 @@
 import { useCallback, useState } from 'react'
-import { CheckCircle2, ChevronLeft, ChevronRight, RotateCcw, XCircle } from 'lucide-react'
+import { CheckCircle2, ChevronLeft, ChevronRight, RotateCcw, Sparkles, XCircle } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
+import { ShareScorecardButton } from '../components/practice/ShareScorecardButton'
 import { useMcqFocusMode } from '../components/practice/useMcqFocusMode'
 import { JEE_PRACTICE_CHAPTERS } from '../data/jee/jeePracticeData'
 
@@ -85,6 +87,12 @@ export default function JeePracticePage() {
                     List
                   </button>
                 </div>
+                <ShareScorecardButton
+                  title={`JEE Main: ${activeChapter.title}`}
+                  correct={activeChapter.items.filter((i) => answers[i.id] === i.answerIndex).length}
+                  attempted={activeChapter.items.filter((i) => answers[i.id] !== undefined).length}
+                  total={activeChapter.items.length}
+                />
                 <button
                   type="button"
                   onClick={() => setAnswers({})}
@@ -199,6 +207,16 @@ export default function JeePracticePage() {
                         )
                       })}
                     </div>
+                    {hasChosen && chosen !== item.answerIndex && (
+                      <div className="mt-3 flex justify-end">
+                        <Link
+                          to={`/ai-tutor?subject=${encodeURIComponent(activeChapter.subject)}&q=${encodeURIComponent(`Explain this ${activeChapter.subject} question step-by-step:\n${item.question}\nCorrect answer: ${item.options[item.answerIndex]}`)}`}
+                          className="inline-flex items-center gap-1 rounded-lg bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700 hover:bg-amber-100 dark:bg-amber-950/50 dark:text-amber-300"
+                        >
+                          <Sparkles className="h-3.5 w-3.5" /> Explain with AI
+                        </Link>
+                      </div>
+                    )}
                   </div>
                 )
               })}

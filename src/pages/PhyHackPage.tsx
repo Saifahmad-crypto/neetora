@@ -1,6 +1,8 @@
 import { useCallback, useState } from 'react'
-import { CheckCircle2, ChevronLeft, ChevronRight, RotateCcw, XCircle } from 'lucide-react'
+import { CheckCircle2, ChevronLeft, ChevronRight, RotateCcw, Sparkles, XCircle } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
+import { ShareScorecardButton } from '../components/practice/ShareScorecardButton'
 import { useMcqFocusMode } from '../components/practice/useMcqFocusMode'
 import { PHYHACK_CHAPTERS } from '../data/phyhack/phyhackData'
 
@@ -88,6 +90,12 @@ export default function PhyHackPage() {
                     List
                   </button>
                 </div>
+                <ShareScorecardButton
+                  title={`Phy Hack: ${activeChapter.title}`}
+                  correct={activeChapter.items.filter((i) => answers[i.id] === i.answerIndex).length}
+                  attempted={activeChapter.items.filter((i) => answers[i.id] !== undefined).length}
+                  total={activeChapter.items.length}
+                />
                 <button
                   type="button"
                   onClick={() => setAnswers({})}
@@ -206,6 +214,16 @@ export default function PhyHackPage() {
                         )
                       })}
                     </div>
+                    {hasChosen && chosen !== item.answerIndex && (
+                      <div className="mt-3 flex justify-end">
+                        <Link
+                          to={`/ai-tutor?subject=Physics&q=${encodeURIComponent(`Explain this NEET Physics question step-by-step:\n${item.question}\nCorrect answer: ${item.options[item.answerIndex]}`)}`}
+                          className="inline-flex items-center gap-1 rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700 hover:bg-indigo-100 dark:bg-indigo-950/50 dark:text-indigo-300"
+                        >
+                          <Sparkles className="h-3.5 w-3.5" /> Explain with AI
+                        </Link>
+                      </div>
+                    )}
                   </div>
                 )
               })}

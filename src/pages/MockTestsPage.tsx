@@ -12,6 +12,7 @@ import {
 import { Link } from 'react-router-dom'
 import { NtaMockRunner } from '../components/dashboard/NtaMockRunner'
 import { AppShell } from '../components/layout/AppShell'
+import { RankPredictorCard } from '../components/dashboard/RankPredictorCard'
 import { useAuth } from '../context/AuthContext'
 import type { NcertMcq } from '../data/ncertQuestions'
 import {
@@ -182,6 +183,7 @@ export function MockTestsPage() {
         </div>
       }
     >
+      <RankPredictorCard />
       {error && (
         <div
           role="alert"

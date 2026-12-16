@@ -1,6 +1,8 @@
 import { useCallback, useState } from 'react'
-import { CheckCircle2, ChevronLeft, ChevronRight, RotateCcw, XCircle } from 'lucide-react'
+import { CheckCircle2, ChevronLeft, ChevronRight, RotateCcw, Sparkles, XCircle } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
+import { ShareScorecardButton } from '../components/practice/ShareScorecardButton'
 import { useMcqFocusMode } from '../components/practice/useMcqFocusMode'
 import { PRACTICE_SHEETS } from '../data/sheets/practiceSheetsData'
 
@@ -85,6 +87,12 @@ export default function PracticeSheetsPage() {
                     List
                   </button>
                 </div>
+                <ShareScorecardButton
+                  title={activeSheet.title}
+                  correct={activeSheet.items.filter((i) => i.answerIndex !== undefined && answers[i.id] === i.answerIndex).length}
+                  attempted={activeSheet.items.filter((i) => answers[i.id] !== undefined).length}
+                  total={activeSheet.items.length}
+                />
                 <button
                   type="button"
                   onClick={() => setAnswers({})}
@@ -196,6 +204,16 @@ export default function PracticeSheetsPage() {
                         )
                       })}
                     </div>
+                    {hasChosen && item.answerIndex !== undefined && chosen !== item.answerIndex && (
+                      <div className="mt-3 flex justify-end">
+                        <Link
+                          to={`/ai-tutor?subject=${encodeURIComponent(activeSheet.subject)}&q=${encodeURIComponent(`Explain this ${activeSheet.subject} question step-by-step:\n${item.question}\nCorrect answer: ${item.options[item.answerIndex]}`)}`}
+                          className="inline-flex items-center gap-1 rounded-lg bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-700 hover:bg-teal-100 dark:bg-teal-950/50 dark:text-teal-300"
+                        >
+                          <Sparkles className="h-3.5 w-3.5" /> Explain with AI
+                        </Link>
+                      </div>
+                    )}
                   </div>
                 )
               })}

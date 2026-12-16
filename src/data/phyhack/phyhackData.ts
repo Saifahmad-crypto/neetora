@@ -4,6 +4,7 @@ export interface PhyHackItem {
   options: [string, string, string, string]
   answerIndex: number
   tag?: string
+  diagramSvg?: string
 }
 
 export interface PhyHackChapter {

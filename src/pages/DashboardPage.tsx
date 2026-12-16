@@ -91,12 +91,13 @@ export function DashboardPage() {
     () => (user ? (data?.sessions ?? []) : getLocalStudySessions()),
     [user, data?.sessions],
   )
-  const practices = data?.practices ?? []
-  const revisions = data?.revisions ?? []
-  const backlog = data?.backlog ?? []
-  const exams = data?.exams ?? []
+  const practices = useMemo(() => data?.practices ?? [], [data?.practices])
+  const revisions = useMemo(() => data?.revisions ?? [], [data?.revisions])
+  const backlog = useMemo(() => data?.backlog ?? [], [data?.backlog])
+  const exams = useMemo(() => data?.exams ?? [], [data?.exams])
 
-  const todayStr = new Date().toISOString().slice(0, 10)
+  const [todayStr] = useState(() => new Date().toISOString().slice(0, 10))
+  const [nowMs] = useState(() => Date.now())
   const dailyGoalHours = profile?.daily_study_hours ?? 6
 
   const todayMinutes = useMemo(
@@ -338,10 +339,10 @@ export function DashboardPage() {
     const offset = (7 - mayFirst.getDay()) % 7
     const examDate = new Date(targetYear, 4, 1 + offset)
     const diff = Math.ceil(
-      (examDate.getTime() - Date.now()) / (1000 * 60 * 60 * 24),
+      (examDate.getTime() - nowMs) / (1000 * 60 * 60 * 24),
     )
     return Math.max(0, diff)
-  }, [targetYear])
+  }, [targetYear, nowMs])
 
   const isFirstTimeUser = totalQuestionsSolved === 0 && todayPyqCount === 0
 

@@ -48,7 +48,7 @@ function normalizeText(str) {
   return String(str || '')
     .toLowerCase()
     .replace(/\s+/g, ' ')
-    .replace(/[.,:;?!()\[\]{}'"`’‘“”\-–—]/g, '')
+    .replace(/[.,:;?!()[\]{}'"`’‘“”\-–—]/g, '')
     .trim()
 }
 

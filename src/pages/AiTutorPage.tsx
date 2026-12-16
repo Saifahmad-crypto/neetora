@@ -101,11 +101,9 @@ export function AiTutorPage() {
 
   useEffect(() => {
     if (!user) {
-      setLoadingHistory(false)
       return
     }
     let active = true
-    setLoadingHistory(true)
     fetchAiMessages(user.id)
       .then((rows) => {
         if (active) setMessages(rows)

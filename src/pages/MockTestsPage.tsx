@@ -135,7 +135,6 @@ export function MockTestsPage() {
 
   useEffect(() => {
     if (!user) {
-      setLoading(false)
       return
     }
     let active = true

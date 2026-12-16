@@ -38,7 +38,6 @@ export function NotesBankPage() {
 
   useEffect(() => {
     if (!user) {
-      setLoading(false)
       return
     }
     let active = true

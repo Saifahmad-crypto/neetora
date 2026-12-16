@@ -55,6 +55,7 @@ const RevisionCentrePage = lazy(() =>
     default: m.RevisionCentrePage,
   })),
 )
+const BioHackPage = lazy(() => import('./pages/BioHackPage'))
 const StaticInfoPage = lazy(() =>
   import('./pages/StaticInfoPage').then((m) => ({ default: m.StaticInfoPage })),
 )
@@ -182,6 +183,7 @@ export function App() {
                     element={<Navigate to="/mock-tests" replace />}
                   />
                   <Route path="/revision-centre" element={<RevisionCentrePage />} />
+                  <Route path="/bio-hack" element={<BioHackPage />} />
                   <Route path="/notes-bank" element={<NotesBankPage />} />
                   <Route path="/backlog" element={<BacklogManagerPage />} />
                   <Route path="/exam/:examId" element={<ExamRunnerPage />} />

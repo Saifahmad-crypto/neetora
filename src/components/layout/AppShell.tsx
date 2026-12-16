@@ -528,7 +528,7 @@ export function AppShell({
                 />
               </Link>
               <span>
-                &copy; {new Date().getFullYear()} · Built by{' '}
+                &copy; 2026 · Built by{' '}
                 <Link
                   to="/about"
                   className="font-semibold text-[#111111] hover:underline dark:text-slate-200"

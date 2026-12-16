@@ -22,7 +22,9 @@ export function AdminGuard({ children }: AdminGuardProps) {
   const location = useLocation()
   const [retryingRole, setRetryingRole] = useState(false)
 
-  const [mfaChecking, setMfaChecking] = useState(true)
+  const [mfaChecking, setMfaChecking] = useState(
+    Boolean(isSupabaseConfigured && user && isAdmin),
+  )
   const [needsMfa, setNeedsMfa] = useState(false)
   const [totpFactorId, setTotpFactorId] = useState<string | null>(null)
   const [mfaCode, setMfaCode] = useState('')
@@ -32,7 +34,6 @@ export function AdminGuard({ children }: AdminGuardProps) {
   useEffect(() => {
     let active = true
     if (!isSupabaseConfigured || !user || !isAdmin) {
-      setMfaChecking(false)
       return
     }
 

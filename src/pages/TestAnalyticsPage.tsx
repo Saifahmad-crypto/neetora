@@ -18,12 +18,11 @@ export function TestAnalyticsPage() {
   const [localAttempts] = useState<LocalAttemptRecord[]>(() =>
     getLocalAttempts(),
   )
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(Boolean(user))
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     if (!user) {
-      setLoading(false)
       return
     }
     let active = true

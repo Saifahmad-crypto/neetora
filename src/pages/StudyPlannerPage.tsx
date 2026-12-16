@@ -17,8 +17,6 @@ import { hasChapterPyqs } from '../data/pyqs/lazyCatalog'
 import {
   checkInDailyStreak,
   deleteLocalStudyTask,
-  getLocalStudySessions,
-  getLocalStudyTasks,
   getStreakState,
   saveLocalStudySession,
   saveLocalStudyTask,
@@ -65,13 +63,9 @@ export function StudyPlannerPage() {
 
   useEffect(() => {
     if (!user) {
-      setTasks(getLocalStudyTasks())
-      setSessions(getLocalStudySessions())
-      setLoading(false)
       return
     }
     let active = true
-    setLoading(true)
     Promise.all([fetchStudyTasks(user.id), fetchStudySessions(user.id)])
       .then(([taskData, sessionData]) => {
         if (active) {

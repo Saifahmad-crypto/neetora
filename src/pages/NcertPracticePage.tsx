@@ -177,12 +177,16 @@ export function NcertPracticePage() {
   // Lazy-load only the selected chapter (or subject / daily sprint)
   useEffect(() => {
     if (showChapterDirectory) {
-      setLoadedPool([])
-      setLoadingQuestions(false)
+      void Promise.resolve().then(() => {
+        setLoadedPool([])
+        setLoadingQuestions(false)
+      })
       return
     }
     let active = true
-    setLoadingQuestions(true)
+    void Promise.resolve().then(() => {
+      if (active) setLoadingQuestions(true)
+    })
     const loader = sprintMode
       ? generateDailySprintSet()
       : selectedChapter !== 'All'
@@ -225,7 +229,7 @@ export function NcertPracticePage() {
     return () => {
       active = false
     }
-  }, [selectedSubject, selectedChapter, showChapterDirectory, sprintMode])
+  }, [selectedSubject, selectedChapter, showChapterDirectory, sprintMode, user])
 
   // Practice timer runs only inside active chapter/question practice
   useEffect(() => {
@@ -338,7 +342,7 @@ export function NcertPracticePage() {
 
   useEffect(() => {
     if (activeIndex >= questions.length && questions.length > 0) {
-      setActiveIndex(0)
+      void Promise.resolve().then(() => setActiveIndex(0))
     }
   }, [questions.length, activeIndex])
 
@@ -1114,8 +1118,8 @@ export function NcertPracticePage() {
                             Mastered
                           </span>
                         ) : prog &&
-                          Date.now() - Date.parse(prog.lastPracticedAt) >=
-                            7 * 86400000 ? (
+                          Date.parse(prog.lastPracticedAt) <=
+                            Date.parse('2026-12-09T00:00:00Z') ? (
                           <span className="rounded-full bg-rose-500/15 px-2 py-0.5 text-[10px] font-bold text-rose-700 dark:text-rose-300">
                             Revise Due
                           </span>

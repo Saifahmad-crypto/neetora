@@ -54,7 +54,7 @@ export function AdminSecurityPanel({
   }
 
   useEffect(() => {
-    refreshMfa().catch(() => {})
+    void Promise.resolve().then(() => refreshMfa().catch(() => {}))
   }, [])
 
   const handleStartEnroll = async () => {

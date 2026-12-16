@@ -43,11 +43,13 @@ export function ExamRunnerPage() {
   const [error, setError] = useState<string | null>(null)
 
   const answersRef = useRef(answers)
-  answersRef.current = answers
   const timeRef = useRef(timeRemaining)
-  timeRef.current = timeRemaining
   const attemptRef = useRef(attempt)
-  attemptRef.current = attempt
+  useEffect(() => {
+    answersRef.current = answers
+    timeRef.current = timeRemaining
+    attemptRef.current = attempt
+  }, [answers, timeRemaining, attempt])
 
   useEffect(() => {
     if (!examId || !user) return

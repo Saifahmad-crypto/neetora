@@ -36,7 +36,6 @@ export function BacklogManagerPage() {
 
   useEffect(() => {
     if (!user) {
-      setLoading(false)
       return
     }
     let active = true

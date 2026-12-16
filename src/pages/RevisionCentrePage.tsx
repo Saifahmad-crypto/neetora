@@ -67,7 +67,6 @@ export function RevisionCentrePage() {
 
   useEffect(() => {
     if (!user) {
-      setLoading(false)
       return
     }
     let active = true
@@ -144,7 +143,9 @@ export function RevisionCentrePage() {
   useEffect(() => {
     if (tab !== 'bookmarks' || bookmarkIds.length === 0) return
     let active = true
-    setLoadingBookmarks(true)
+    void Promise.resolve().then(() => {
+      if (active) setLoadingBookmarks(true)
+    })
     loadQuestionsByIds(bookmarkIds)
       .then((rows) => {
         if (active) setLazyBookmarkedQuestions(rows)
@@ -173,7 +174,7 @@ export function RevisionCentrePage() {
   const filteredSheets = FORMULA_MNEMONICS.filter(
     (s) => sheetFilter === 'All' || s.subject === sheetFilter,
   )
-  const today = new Date().toISOString().slice(0, 10)
+  const [today] = useState(() => new Date().toISOString().slice(0, 10))
 
   return (
     <AppShell

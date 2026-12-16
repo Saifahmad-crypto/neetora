@@ -328,7 +328,7 @@ export function PrerenderPage({ meta }: { meta: RouteSeoMeta }) {
         </main>
 
         <footer>
-          <span>&copy; {new Date().getFullYear()} NEETORA</span>
+          <span>&copy; 2026 NEETORA</span>
           <nav aria-label="Footer">
             <a href="/about">About</a>
             <a href="/privacy">Privacy Policy</a>

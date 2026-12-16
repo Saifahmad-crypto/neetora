@@ -4,6 +4,7 @@ export interface PracticeSheetItem {
   options: [string, string, string, string]
   /** Optional: 0-based index when answer key is available */
   answerIndex?: number
+  diagramSvg?: string
 }
 
 export interface PracticeSheet {
@@ -50,6 +51,39 @@ export const PRACTICE_SHEETS: PracticeSheet[] = [
       { id: 'bat-cap-48', question: 'Air capacitor: A = 10⁻² m², d = 8.854 mm, V = 200 V. Capacitance and charge:', options: ['10 pF; 2.0×10⁻⁹ C', '20 pF; 4.0×10⁻⁹ C', '5 pF; 1.0×10⁻⁹ C', '10 pF; 1.0×10⁻⁹ C'], answerIndex: 0 },
       { id: 'bat-cap-49', question: 'Dielectric (K = 5) inserted into capacitor (C₀ = 10 pF, Q₀ = 2 nC, V₀ = 200 V) after disconnecting supply. New Q, C, V:', options: ['10 nC; 50 pF; 200 V', '2 nC; 50 pF; 40 V', '2 nC; 10 pF; 40 V', '0.4 nC; 50 pF; 40 V'], answerIndex: 1 },
       { id: 'bat-cap-50', question: 'Effective capacitances of two capacitors in series and parallel are 2 µF and 9 µF. Individual capacitances:', options: ['5 µF, 4 µF', '6 µF, 3 µF', '7 µF, 2 µF', '8 µF, 1 µF'], answerIndex: 1 },
+    ],
+  },
+  {
+    slug: 'bat-current-electricity',
+    title: 'Current Electricity — B.A.T. Test Sheet',
+    subject: 'Physics',
+    source: 'Baseline Assessment Test',
+    items: [
+      { id: 'bat-ce-2', question: 'When key K is open, voltmeter reads 10.0 V and ammeter 0 A. When closed, voltmeter reads 6.0 V and ammeter 2.0 A. Internal resistance r and external R:', options: ['2.0 Ω, 3.0 Ω', '3.0 Ω, 2.0 Ω', '4.0 Ω, 1.5 Ω', '1.0 Ω, 5.0 Ω'], answerIndex: 0 },
+      { id: 'bat-ce-4', question: 'A battery supplies 0.9 A through 2 Ω and 0.3 A through 7 Ω when connected one by one. Internal resistance of battery:', options: ['2 Ω', '1.2 Ω', '1 Ω', '0.5 Ω'], answerIndex: 3 },
+      { id: 'bat-ce-5', question: 'A heater coil rated (P, V) is cut into two equal parts; one part is connected to V volt. Power consumed:', options: ['P', 'P/2', 'P/4', '2P'], answerIndex: 3 },
+      { id: 'bat-ce-7', question: 'Two wires P, Q of same material: Q has twice the diameter and half the length of P. If RP = R, then RQ is:', options: ['R', 'R/2', 'R/8', '2R'], answerIndex: 2 },
+      { id: 'bat-ce-19', question: 'A cubical network consists of 12 identical resistors of R = 6 Ω across its body diagonal. Equivalent resistance:', options: ['7.5 Ω', '3 Ω', '6 Ω', '5 Ω'], answerIndex: 3 },
+      { id: 'bat-ce-25', question: 'Infinite ladder of 2 Ω resistors (series 2 Ω on top & bottom, 2 Ω vertical rungs). Equivalent resistance:', options: ['(1+√3) Ω', '(2+√3) Ω', '2(1+√3) Ω', '4(1+√3) Ω'], answerIndex: 2, diagramSvg: '<svg viewBox="0 0 240 90" class="h-24 w-auto stroke-current text-slate-800 dark:text-slate-200" fill="none" stroke-width="2"><line x1="20" y1="20" x2="210" y2="20"/><line x1="20" y1="70" x2="210" y2="70"/><line x1="80" y1="20" x2="80" y2="70"/><line x1="140" y1="20" x2="140" y2="70"/><line x1="190" y1="20" x2="190" y2="70"/><text x="45" y="14" font-size="9" fill="currentColor" stroke="none">2Ω</text><text x="105" y="14" font-size="9" fill="currentColor" stroke="none">2Ω</text><text x="84" y="48" font-size="9" fill="currentColor" stroke="none">2Ω</text><text x="144" y="48" font-size="9" fill="currentColor" stroke="none">2Ω</text></svg>' },
+      { id: 'bat-ce-28', question: 'VA - VB between A and B (I = 4 A flowing A→B through 3 Ω, +4 V - cell, and 2 Ω):', options: ['+16 V', '-24 V', '+24 V', '+20 V'], answerIndex: 2 },
+      { id: 'bat-ce-41', question: 'Current i(t) is +8 A (t=2 to 6 s), drops linearly to 0 at t=8 s, then -8 A at t=10 s. Electric charge in t=2 to t=10 s:', options: ['32 C', '40 C', '24 C', '16 C'], answerIndex: 0 },
+      { id: 'bat-ce-42', question: 'If a copper wire is stretched to increase its length by 30%, percentage increase in resistance:', options: ['30%', '60%', '69%', '75%'], answerIndex: 2 },
+      { id: 'bat-ce-46', question: 'Three bulbs 25 W, 50 W, 100 W (220 V) connected in series across 220 V mains. Which glows most brightly?', options: ['100 W bulb', '50 W bulb', '25 W bulb', 'All equally'], answerIndex: 2 },
+    ],
+  },
+  {
+    slug: 'hcv-current-electricity-obj1',
+    title: 'Current Electricity — HCV Objective I',
+    subject: 'Physics',
+    source: 'Selected HCV Problems',
+    items: [
+      { id: 'hcv-ce-1', question: 'A metallic resistor is connected across a battery. If collisions of free electrons with lattice decrease (e.g., cooling), current will:', options: ['increase', 'decrease', 'remain constant', 'become zero'], answerIndex: 0 },
+      { id: 'hcv-ce-2', question: 'Two resistors A and B have RA < RB. Resistivities ρA and ρB:', options: ['ρA > ρB', 'ρA = ρB', 'ρA < ρB', 'Information not sufficient'], answerIndex: 3 },
+      { id: 'hcv-ce-3', question: 'The product of resistivity and conductivity of a cylindrical conductor depends on:', options: ['temperature', 'material', 'area of cross section', 'none of these'], answerIndex: 3 },
+      { id: 'hcv-ce-6', question: 'A resistor R is connected to an ideal battery. If R is decreased, power dissipated in the resistor will:', options: ['increase', 'decrease', 'remain unchanged', 'none of these'], answerIndex: 0 },
+      { id: 'hcv-ce-8', question: 'Two resistors R and 2R are connected in series. Thermal energy developed in R and 2R are in ratio:', options: ['1 : 2', '2 : 1', '1 : 4', '4 : 1'], answerIndex: 0 },
+      { id: 'hcv-ce-9', question: 'Two resistances R and 2R are connected in parallel. Thermal energy developed in R and 2R are in ratio:', options: ['1 : 2', '2 : 1', '1 : 4', '4 : 1'], answerIndex: 1 },
+      { id: 'hcv-ce-10', question: 'A uniform wire of resistance 50 Ω is cut into 5 equal parts and connected in parallel. Equivalent resistance:', options: ['2 Ω', '10 Ω', '250 Ω', '6250 Ω'], answerIndex: 0 },
     ],
   },
 ]

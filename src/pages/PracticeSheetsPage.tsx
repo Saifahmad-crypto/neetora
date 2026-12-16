@@ -85,6 +85,13 @@ export default function PracticeSheetsPage() {
                     <p className="text-sm font-medium leading-relaxed text-slate-900 dark:text-slate-100">
                       {item.question}
                     </p>
+                    {item.diagramSvg && (
+                      <div
+                        className="my-3 flex justify-center rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800/60"
+                        // Static trusted SVG authored in practiceSheetsData.ts
+                        dangerouslySetInnerHTML={{ __html: item.diagramSvg }}
+                      />
+                    )}
                     <div className="mt-3 grid gap-2 sm:grid-cols-2">
                       {item.options.map((opt, optIdx) => {
                         const isSelected = chosen === optIdx

@@ -47,6 +47,7 @@ function prefetchRoute(to: string) {
     '/mock-tests': () => import('../../pages/MockTestsPage'),
     '/analytics': () => import('../../pages/TestAnalyticsPage'),
     '/revision-centre': () => import('../../pages/RevisionCentrePage'),
+    '/bio-hack': () => import('../../pages/BioHackPage'),
     '/notes-bank': () => import('../../pages/NotesBankPage'),
     '/backlog': () => import('../../pages/BacklogManagerPage'),
   }
@@ -61,6 +62,7 @@ const STUDENT_NAV = [
   { label: 'Mock Tests', to: '/mock-tests', icon: BarChart3 },
   { label: 'Analytics', to: '/analytics', icon: BarChart3 },
   { label: 'Revision Centre', to: '/revision-centre', icon: RotateCcw },
+  { label: 'Bio Hack', to: '/bio-hack', icon: BookOpen },
   { label: 'Notes & Formulas', to: '/notes-bank', icon: BookMarked },
   { label: 'Backlog Manager', to: '/backlog', icon: Archive },
 ] as const

@@ -7,7 +7,6 @@ import {
   LayoutGrid,
   List,
   RotateCcw,
-  Sparkles,
   XCircle,
 } from 'lucide-react'
 import { AppShell } from '../components/layout/AppShell'

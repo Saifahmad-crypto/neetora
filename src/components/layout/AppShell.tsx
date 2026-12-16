@@ -50,6 +50,7 @@ function prefetchRoute(to: string) {
     '/bio-hack': () => import('../../pages/BioHackPage'),
     '/phy-hack': () => import('../../pages/PhyHackPage'),
     '/chem-hack': () => import('../../pages/ChemHackPage'),
+    '/jee-practice': () => import('../../pages/JeePracticePage'),
     '/notes-bank': () => import('../../pages/NotesBankPage'),
     '/backlog': () => import('../../pages/BacklogManagerPage'),
   }
@@ -61,6 +62,7 @@ const STUDENT_NAV = [
   { label: 'AI NEET Tutor', to: '/ai-tutor', icon: Bot },
   { label: 'Study Planner', to: '/study-planner', icon: CalendarDays },
   { label: 'PYQ Practice', to: '/ncert-practice', icon: BookOpen },
+  { label: 'JEE Main Practice', to: '/jee-practice', icon: BookOpen },
   { label: 'Mock Tests', to: '/mock-tests', icon: BarChart3 },
   { label: 'Analytics', to: '/analytics', icon: BarChart3 },
   { label: 'Revision Centre', to: '/revision-centre', icon: RotateCcw },
@@ -190,6 +192,7 @@ export function AppShell({
                 [
                   '/dashboard',
                   '/ncert-practice',
+                  '/jee-practice',
                   '/mock-tests',
                   '/ai-tutor',
                 ].includes(i.to),

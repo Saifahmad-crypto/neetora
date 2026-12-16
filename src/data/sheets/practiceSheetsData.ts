@@ -108,4 +108,69 @@ export const PRACTICE_SHEETS: PracticeSheet[] = [
       { id: 'cbts1-180', question: 'All prokaryotes have a cell wall surrounding the cell membrane except in ___.', options: ['blue-green algae', 'Gram positive bacteria', 'purple and green photosynthetic bacteria', 'Mycoplasma'], answerIndex: 3 },
     ],
   },
+  {
+    slug: 'ctg-physics-highlights',
+    title: 'CTG Physics — Conceptual & Graphical',
+    subject: 'Physics',
+    source: 'CTG Physics 250 Questions',
+    items: [
+      {
+        id: 'ctg-phy-1',
+        question: 'For the velocity-time (v-t) graph shown (a straight line from v = 0 at t = 0 to v = 20 m/s at t = 4 s, then constant at 20 m/s up to t = 8 s), the total displacement in 8 s is:',
+        options: ['80 m', '120 m', '160 m', '100 m'],
+        answerIndex: 1,
+        diagramSvg: '<svg viewBox="0 0 220 120" class="h-24 w-auto stroke-current text-slate-800 dark:text-slate-200" fill="none" stroke-width="2"><line x1="30" y1="15" x2="30" y2="100" /><line x1="30" y1="100" x2="200" y2="100" /><polyline points="30,100 105,35 180,35" stroke-width="2.5" /><line x1="105" y1="35" x2="105" y2="100" stroke-dasharray="3 3" stroke-width="1" /><line x1="180" y1="35" x2="180" y2="100" stroke-dasharray="3 3" stroke-width="1" /><text x="10" y="38" font-size="10" fill="currentColor" stroke="none">20</text><text x="100" y="114" font-size="10" fill="currentColor" stroke="none">4</text><text x="175" y="114" font-size="10" fill="currentColor" stroke="none">8</text><text x="190" y="114" font-size="10" fill="currentColor" stroke="none">t(s)</text><text x="6" y="18" font-size="10" fill="currentColor" stroke="none">v</text></svg>',
+      },
+      {
+        id: 'ctg-phy-2',
+        question: 'A particle moves in a circle of radius R with constant speed v. The magnitude of average acceleration over a half-revolution is:',
+        options: ['v² / R', '2v² / (πR)', 'v² / (πR)', 'Zero'],
+        answerIndex: 1,
+      },
+      {
+        id: 'ctg-phy-3',
+        question: 'A block of mass m rests on a rough inclined plane of angle θ. As θ increases, the limiting friction force before slipping:',
+        options: ['increases', 'decreases', 'remains constant', 'becomes zero'],
+        answerIndex: 1,
+      },
+      {
+        id: 'ctg-phy-4',
+        question: 'Two identical springs of spring constant k are connected in series and then in parallel. The ratio of their effective spring constants (k_series : k_parallel) is:',
+        options: ['1 : 2', '2 : 1', '1 : 4', '4 : 1'],
+        answerIndex: 2,
+      },
+    ],
+  },
+  {
+    slug: 'reneet-modern-physics',
+    title: 'RENEET Revision — Modern Physics',
+    subject: 'Physics',
+    source: 'RENEET Revision Modern Physics',
+    items: [
+      {
+        id: 'rn-mp-1',
+        question: 'The work function of a photosensitive metal is 2.0 eV. If light of photon energy 3.5 eV is incident on it, the maximum kinetic energy of emitted photoelectrons is:',
+        options: ['1.5 eV', '2.0 eV', '3.5 eV', '5.5 eV'],
+        answerIndex: 0,
+      },
+      {
+        id: 'rn-mp-2',
+        question: 'If the kinetic energy of a free electron is doubled, its de Broglie wavelength changes by a factor of:',
+        options: ['1 / 2', '2', '1 / √2', '√2'],
+        answerIndex: 2,
+      },
+      {
+        id: 'rn-mp-3',
+        question: 'In a hydrogen atom, the ratio of the radius of the 3rd Bohr orbit to the 1st Bohr orbit is:',
+        options: ['3 : 1', '1 : 3', '9 : 1', '1 : 9'],
+        answerIndex: 2,
+      },
+      {
+        id: 'rn-mp-4',
+        question: 'The half-life of a radioactive substance is 20 minutes. The time taken for 75% of the sample to decay is:',
+        options: ['20 minutes', '40 minutes', '60 minutes', '80 minutes'],
+        answerIndex: 1,
+      },
+    ],
+  },
 ]

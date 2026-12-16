@@ -130,6 +130,22 @@ export function Sidebar({
                 </li>
               )
             })}
+            <li>
+              <Link
+                to="/bio-hack"
+                onClick={onCloseMobile}
+                className="flex w-full items-center justify-between rounded-full px-4 py-2.5 text-sm font-medium text-[#52525b] transition-colors hover:bg-black/[0.04] hover:text-[#111111]"
+              >
+                <span className="flex items-center gap-3">
+                  <Sparkles
+                    className="h-4 w-4 shrink-0"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <span>Bio Hack</span>
+                </span>
+              </Link>
+            </li>
           </ul>
         </nav>
       </div>

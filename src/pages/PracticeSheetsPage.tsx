@@ -3,12 +3,12 @@ import { CheckCircle2, ChevronLeft, ChevronRight, RotateCcw, Sparkles, XCircle }
 import { Link } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { ShareScorecardButton } from '../components/practice/ShareScorecardButton'
-import { useMcqFocusMode } from '../components/practice/useMcqFocusMode'
+import { useMcqFocusMode, usePersistedAnswers } from '../components/practice/useMcqFocusMode'
 import { PRACTICE_SHEETS } from '../data/sheets/practiceSheetsData'
 
 export default function PracticeSheetsPage() {
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null)
-  const [answers, setAnswers] = useState<Record<string, number>>({})
+  const [answers, setAnswers] = usePersistedAnswers('neetora_sheets_answers')
 
   const activeSheet = selectedSlug
     ? PRACTICE_SHEETS.find((s) => s.slug === selectedSlug) ?? null

@@ -3,12 +3,12 @@ import { CheckCircle2, ChevronLeft, ChevronRight, RotateCcw, Sparkles, XCircle }
 import { Link } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { ShareScorecardButton } from '../components/practice/ShareScorecardButton'
-import { useMcqFocusMode } from '../components/practice/useMcqFocusMode'
+import { useMcqFocusMode, usePersistedAnswers } from '../components/practice/useMcqFocusMode'
 import { PHYHACK_CHAPTERS } from '../data/phyhack/phyhackData'
 
 export default function PhyHackPage() {
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null)
-  const [answers, setAnswers] = useState<Record<string, number>>({})
+  const [answers, setAnswers] = usePersistedAnswers('neetora_phyhack_answers')
 
   const activeChapter = selectedSlug
     ? PHYHACK_CHAPTERS.find((c) => c.slug === selectedSlug) ?? null

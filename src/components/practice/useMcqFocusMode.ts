@@ -1,5 +1,26 @@
 import { useEffect, useState } from 'react'
 
+export function usePersistedAnswers(storageKey: string) {
+  const [answers, setAnswers] = useState<Record<string, number>>(() => {
+    try {
+      const raw = localStorage.getItem(storageKey)
+      return raw ? (JSON.parse(raw) as Record<string, number>) : {}
+    } catch {
+      return {}
+    }
+  })
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(answers))
+    } catch {
+      // ignore storage errors
+    }
+  }, [storageKey, answers])
+
+  return [answers, setAnswers] as const
+}
+
 export interface McqFocusItem {
   id: string
   options: readonly string[]

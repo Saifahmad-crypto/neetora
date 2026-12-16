@@ -59,10 +59,10 @@ const STUDENT_NAV = [
   { label: 'AI NEET Tutor', to: '/ai-tutor', icon: Bot },
   { label: 'Study Planner', to: '/study-planner', icon: CalendarDays },
   { label: 'NCERT Practice', to: '/ncert-practice', icon: BookOpen },
+  { label: 'Bio Hack', to: '/bio-hack', icon: BookOpen },
   { label: 'Mock Tests', to: '/mock-tests', icon: BarChart3 },
   { label: 'Analytics', to: '/analytics', icon: BarChart3 },
   { label: 'Revision Centre', to: '/revision-centre', icon: RotateCcw },
-  { label: 'Bio Hack', to: '/bio-hack', icon: BookOpen },
   { label: 'Notes & Formulas', to: '/notes-bank', icon: BookMarked },
   { label: 'Backlog Manager', to: '/backlog', icon: Archive },
 ] as const

@@ -189,5 +189,9 @@ export const BIOHACK_MORE_QUESTIONS: Record<string, BioHackItem[]> = {
     { id: 'bh-bd-4', type: 'fib', prompt: '___ (Amazon rainforest) is called the ‘lungs of the planet’.', answer: 'Amazonia' },
     { id: 'bh-bd-5', type: 'tf', prompt: 'The Evil Quartet of biodiversity loss includes habitat loss & fragmentation, over-exploitation, alien species invasions, and co-extinctions.', answer: 'True' },
     { id: 'bh-bd-6', type: 'fib', prompt: 'There are ___ biodiversity hotspots in the world, including Western Ghats and Sri Lanka, Indo-Burma, and Himalaya.', answer: '34' },
+    { id: 'bh-bd-7', type: 'fib', prompt: 'In situ conservation includes biosphere reserves, national parks, wildlife sanctuaries, and ___.', answer: 'sacred groves' },
+    { id: 'bh-bd-8', type: 'tf', prompt: 'The Earth Summit (1992) was held in Rio de Janeiro for conservation of biodiversity.', answer: 'True' },
+    { id: 'bh-bd-9', type: 'fib', prompt: 'The IUCN Red List (2004) documents the extinction of ___ species in the last 500 years.', answer: '784' },
+    { id: 'bh-bd-10', type: 'tf', prompt: 'Cryopreservation of gametes of threatened species at -196°C is an example of ex situ conservation.', answer: 'True' },
   ],
 }

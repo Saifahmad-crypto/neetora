@@ -19,6 +19,7 @@ import {
   X,
 } from 'lucide-react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { StudyTimerPill } from '../dashboard/StudyTimerPill'
 import { useAuth } from '../../context/AuthContext'
 import { useTheme } from '../../context/ThemeContext'
 import { CHAPTER_META_INDEX } from '../../data/pyqs/lazyCatalog'
@@ -522,6 +523,7 @@ export function AppShell({
 
             <div className="flex items-center gap-2.5 sm:gap-3">
               <PomodoroWidget />
+              <StudyTimerPill />
               {actions}
               {user ? (
                 <>

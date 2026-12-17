@@ -7,7 +7,7 @@ interface SamplePyq {
   year: number
   ncertRef: string
   chapter: string
-  subject: 'Biology'
+  subject: 'Biology' | 'Physics' | 'Chemistry'
   question: string
   options: [string, string, string, string]
   correctIndex: number
@@ -15,6 +15,50 @@ interface SamplePyq {
 }
 
 const SAMPLE_PYQS: SamplePyq[] = [
+  {
+    id: 'phy-emw-1',
+    year: 2023,
+    ncertRef: 'Class 12 Physics · Ch 8 (EM Waves)',
+    chapter: 'Electromagnetic Waves',
+    subject: 'Physics',
+    question: 'In a plane electromagnetic wave, the average energy density of the electric field (u_E) and magnetic field (u_B) satisfy:',
+    options: ['u_E < u_B', 'u_E = ½ u_B', 'u_E = u_B', 'u_E > u_B'],
+    correctIndex: 2,
+    explanation: 'In an electromagnetic wave, energy is equally shared between the electric and magnetic fields: u_E = u_B.',
+  },
+  {
+    id: 'chem-goc-1',
+    year: 2022,
+    ncertRef: 'Class 11 Chemistry · Organic Chemistry',
+    chapter: 'GOC & Hydrocarbons',
+    subject: 'Chemistry',
+    question: 'Which of the following carbocations is the most stable?',
+    options: ['(CH₃)₃C⁺', '(CH₃)₂CH⁺', 'CH₃CH₂⁺', 'CH₃⁺'],
+    correctIndex: 0,
+    explanation: 'Tertiary butyl carbocation (CH₃)₃C⁺ has 9 α-hydrogens for hyperconjugation and +I effect from three methyl groups, making it the most stable.',
+  },
+  {
+    id: 'bio-cell-1',
+    year: 2024,
+    ncertRef: 'Class 11 Biology · Ch 8 (Cell)',
+    chapter: 'Cell: The Unit of Life',
+    subject: 'Biology',
+    question: 'Which of the following organelles is NOT bound by a membrane?',
+    options: ['Lysosome', 'Ribosome', 'Peroxisome', 'Vacuole'],
+    correctIndex: 1,
+    explanation: 'Ribosomes are non-membrane bound organelles found in both prokaryotic and eukaryotic cells.',
+  },
+  {
+    id: 'phy-ce-1',
+    year: 2024,
+    ncertRef: 'Class 12 Physics · Ch 3 (Current Electricity)',
+    chapter: 'Current Electricity',
+    subject: 'Physics',
+    question: 'A 10 V battery with internal resistance 1 Ω is connected across a 4 Ω external resistor. The terminal voltage of the battery is:',
+    options: ['4 V', '6 V', '8 V', '10 V'],
+    correctIndex: 2,
+    explanation: 'I = E / (R + r) = 10 / (4 + 1) = 2 A. Terminal voltage V = E - Ir = 10 - 2(1) = 8 V.',
+  },
   {
     id: 'bio-lw-2',
     year: 2021,
@@ -66,7 +110,9 @@ const SAMPLE_PYQS: SamplePyq[] = [
 ]
 
 export function QuickPyqPreview() {
-  const [index, setIndex] = useState(0)
+  const [index, setIndex] = useState(() =>
+    Math.floor(Math.random() * SAMPLE_PYQS.length),
+  )
   const [selected, setSelected] = useState<number | null>(null)
 
   const q = SAMPLE_PYQS[index]

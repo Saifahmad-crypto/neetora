@@ -433,7 +433,7 @@ export default function BioHackPage() {
                       <h3 className="mt-2 text-sm font-bold text-slate-900 group-hover:text-emerald-700 dark:text-white dark:group-hover:text-emerald-300">
                         {ch.title}
                       </h3>
-                      <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                      <p className="mt-0.5 text-sm text-slate-700 dark:text-slate-300">
                         {ch.unit}
                       </p>
                     </div>

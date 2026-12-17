@@ -442,7 +442,7 @@ export function DashboardPage() {
                 <p className="truncate text-base font-bold text-slate-900 dark:text-white">
                   {lastChapter ? lastChapter.chapter : 'The Living World'}
                 </p>
-                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                <p className="mt-1 text-sm text-slate-700 dark:text-slate-300">
                   {lastChapter
                     ? `${lastChapter.subject} · ${lastChapter.attempted}/${lastChapter.totalQuestions} solved`
                     : '50 NCERT PYQs · Instant check'}
@@ -488,7 +488,7 @@ export function DashboardPage() {
                 <p className="text-base font-bold tabular-nums text-slate-900 dark:text-white">
                   {mistakeCount > 0 ? `${mistakeCount} to Revise` : 'All Clear'}
                 </p>
-                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                <p className="mt-1 text-sm text-slate-700 dark:text-slate-300">
                   {mistakeCount > 0
                     ? 'Quiz your wrong PYQs'
                     : 'Wrong answers save here'}

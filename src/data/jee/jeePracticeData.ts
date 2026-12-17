@@ -516,4 +516,37 @@ export const JEE_PRACTICE_CHAPTERS: JeePracticeChapter[] = [
       { id: 'cap26-4', tag: 'JEE Main 2026', question: 'In steady state, a 2 V cell with 6 Ω, 4 Ω, and 2 Ω resistors has a 2 μF capacitor across the 4 Ω–6 Ω branch. Potential difference across the capacitor is:', options: ['0.5 V', '1.5 V', '0 V', '2 V'], answerIndex: 1 },
     ],
   },
+  {
+    slug: 'current-electricity-jee-2026',
+    title: 'Current Electricity (DPP-01 & 5-Yr PYQ)',
+    subject: 'Physics',
+    classLevel: '12',
+    items: [
+      { id: 'ce26-dpp-4', tag: 'JEE Main 2023', question: 'Potentials at points a, b, c are 30 V, 12 V, 2 V connected to a junction via 10 Ω, 20 Ω, 30 Ω respectively. Current through 20 Ω resistor is:', options: ['0.4 A', '0.2 A', '0.6 A', '1.0 A'], answerIndex: 0 },
+      { id: 'ce26-dpp-7', tag: 'JEE Main 2023', question: 'Resistance of a wire is 5 Ω. Its new resistance if stretched to 5 times its original length is:', options: ['625 Ω', '5 Ω', '125 Ω', '25 Ω'], answerIndex: 2 },
+      { id: 'ce26-dpp-16', tag: 'JEE Main 2026', question: 'Four parallel branches (27 V, 3 Ω; 27 V, 3 Ω; 14 V+13 V, 3 Ω; 27 V, 3 Ω) with an extra 3 Ω + 3 Ω diagonal. Voltage and current between A and B are:', options: ['24 V, 12 A', '24 V, 4 A', '18 V, 12 A', '27 V, 4 A'], answerIndex: 1 },
+      { id: 'ce26-dpp-18', tag: 'JEE Main 2026', question: 'A cell gives 0.25 A across 5 Ω and 0.5 A across 2 Ω. Internal resistance of the cell is:', options: ['1 Ω', '2 Ω', '3 Ω', '4 Ω'], answerIndex: 0 },
+      {
+        id: 'ce26-dpp-19',
+        tag: 'JEE Main 2026',
+        question: 'In a two-loop circuit with 2 V, 3 Ω, 4 Ω and 6 Ω + 3 V, heat generated across 6 Ω in 100 s is α/100 J. Value of α (nearest integer) is:',
+        options: ['3477', '347', '527', '34.7'],
+        answerIndex: 0,
+        diagramSvg: '<svg viewBox="0 0 200 110" class="h-24 w-auto stroke-current text-slate-800 dark:text-slate-200" fill="none" stroke-width="2"><rect x="30" y="20" width="140" height="70" /><line x1="100" y1="20" x2="100" y2="55" /><line x1="100" y1="55" x2="170" y2="55" /><text x="45" y="45" font-size="10" fill="currentColor" stroke="none">3Ω</text><text x="115" y="16" font-size="10" fill="currentColor" stroke="none">6Ω, 3V</text><text x="125" y="68" font-size="10" fill="currentColor" stroke="none">4Ω</text><text x="90" y="102" font-size="10" fill="currentColor" stroke="none">2V</text></svg>',
+      },
+      { id: 'ce26-dpp-20', tag: 'JEE Main 2026', question: 'Two cells (1 V, 2 Ω) and (2 V, 1 Ω) in parallel give 1 A through R. If polarity of one cell is reversed, current through R becomes α/5 A. Value of α is:', options: ['2', '3', '4', '6'], answerIndex: 1 },
+    ],
+  },
+  {
+    slug: 'capacitor-levelup-jee',
+    title: 'Capacitor (Level Up JEE Main 2025–2026)',
+    subject: 'Physics',
+    classLevel: '12',
+    items: [
+      { id: 'caplu-1', tag: 'JEE Main 2026', question: 'A parallel plate capacitor has capacitance C in vacuum. A dielectric slab of thickness d/3 and constant K is inserted. New capacitance is:', options: ['4KC / (3K - 1)', '3CK² / (2K + 1)²', '3KC / (2K + 1)', 'CK / (2 + K)'], answerIndex: 2 },
+      { id: 'caplu-4', tag: 'JEE Main 2026', question: 'A 1 μF parallel plate capacitor is charged to 20 V with plate separation 1 μm. Energy density between plates is:', options: ['1.8 × 10³ J/m³', '2 × 10⁻⁴ J/m³', '2 × 10² J/m³', '1.8 × 10⁵ J/m³'], answerIndex: 0 },
+      { id: 'caplu-5', tag: 'JEE Main 2025', question: 'Two infinitely large parallel plates have surface charge densities +σ and -2σ. Force on a +q charge at the midpoint is:', options: ['σq / (4ε₀)', '3σq / (2ε₀)', '3σq / (4ε₀)', 'σq / (2ε₀)'], answerIndex: 1 },
+      { id: 'caplu-7', tag: 'JEE Main 2025', question: 'Three 5 μF capacitors: C₁ and C₂ in series, in parallel with C₃. When C₁ is filled with dielectric K = 4, effective capacitance between A and B is:', options: ['22.5 μF', '7.5 μF', '9 μF', '30 μF'], answerIndex: 2 },
+    ],
+  },
 ]

@@ -230,4 +230,20 @@ export const PRACTICE_SHEETS: PracticeSheet[] = [
       { id: 'rn-ms-25', question: 'When mass M is suspended from a wire of length L, length becomes (L + l). Elastic potential energy stored is:', options: ['½ Mgl', '½ MgL', 'Mgl', 'MgL'], answerIndex: 0 },
     ],
   },
+  {
+    slug: 'neet-pyq-current-electricity',
+    title: 'Current Electricity — 16 Yrs NEET PYQ (2011–2026)',
+    subject: 'Physics',
+    source: 'NEET UG PYQ',
+    items: [
+      { id: 'n16-ce-1', question: 'A charged particle has drift velocity 7.5 × 10⁻⁴ m/s in an electric field 3 × 10⁻¹⁰ V/m. Its mobility (in m²/V·s) is:', options: ['2.25 × 10¹⁵', '2.5 × 10⁶', '2.5 × 10⁻⁶', '2.25 × 10⁻¹⁵'], answerIndex: 1 },
+      { id: 'n16-ce-6', question: 'A wire of resistance R is cut into 8 equal pieces. Two sets of 4 pieces in parallel are connected in series. Net effective resistance is:', options: ['R / 16', 'R / 8', 'R / 64', 'R / 32'], answerIndex: 0 },
+      { id: 'n16-ce-10', question: 'A wire of resistance 100 Ω is divided into 10 equal parts. First 5 in series, next 5 in parallel, then both combinations in series. Final resistance is:', options: ['26 Ω', '52 Ω', '55 Ω', '60 Ω'], answerIndex: 1 },
+      { id: 'n16-ce-21', question: '50 V is applied between A and B of a bridge (AC = 1 Ω, CB = 2 Ω, AD = 3 Ω, DB = 4 Ω, with CD shorted). Current through branch CD is:', options: ['2.5 A', '3.0 A', '1.5 A', '2.0 A'], answerIndex: 3 },
+      { id: 'n16-ce-30', question: 'A resistor is connected to a 12 V battery with internal resistance 2 Ω. If current is 0.6 A, terminal voltage of the battery is:', options: ['10 V', '10.8 V', '12 V', '1.2 V'], answerIndex: 1 },
+      { id: 'n16-ce-47', question: 'A galvanometer of resistance 100 Ω gives full scale deflection for 1 mA. Shunt required to convert it into a 0–10 A ammeter is:', options: ['0.01 Ω', '0.10 Ω', '0.001 Ω', '1.0 Ω'], answerIndex: 0 },
+      { id: 'n16-ce-48', question: 'Two heaters A (1 kW) and B (2 kW) are connected first in series and then in parallel to a fixed source. Ratio of power outputs is:', options: ['1 : 1', '2 : 9', '1 : 2', '2 : 3'], answerIndex: 1 },
+      { id: 'n16-ce-58', question: 'A room heater is rated 400 W, 220 V. If supply voltage drops to 200 V, power consumed (approximately) is:', options: ['121 W', '331 W', '200 W', '400 W'], answerIndex: 1 },
+    ],
+  },
 ]

@@ -361,4 +361,25 @@ export const PHYHACK_CHAPTERS: PhyHackChapter[] = [
       { id: 'ph-wav-85', tag: 'NCERT 14.16', question: 'A steel rod 100 cm long is clamped at its middle. Fundamental frequency of longitudinal vibrations is 2.53 kHz. Speed of sound in steel is:', options: ['5.06 km/s', '2.53 km/s', '1.26 km/s', '10.12 km/s'], answerIndex: 0 },
     ],
   },
+  {
+    slug: 'laws-of-motion-ncert',
+    title: 'Laws of Motion',
+    classLevel: '11',
+    unit: 'NCERT Vol. 1 · Ch 4',
+    items: [
+      { id: 'ph-lom-2', tag: 'NCERT 4.2', question: 'A pebble of mass 0.05 kg is thrown vertically upwards (g = 10 m/s²). Net force on the pebble at the highest point is:', options: ['Zero', '0.5 N downwards', '0.5 N upwards', '5 N downwards'], answerIndex: 1 },
+      { id: 'ph-lom-4', tag: 'NCERT 4.4', question: 'A particle of mass m tied to a string of length l moves in a horizontal circle with speed v. Net force directed towards the centre is:', options: ['T', 'T - mv²/l', 'T + mv²/l', '0'], answerIndex: 0 },
+      { id: 'ph-lom-9', tag: 'NCERT 4.9', question: 'A rocket with lift-off mass 20,000 kg is blasted upwards with initial acceleration 5.0 m/s² (g = 10 m/s²). Initial thrust of the blast is:', options: ['1 × 10⁵ N', '2 × 10⁵ N', '3 × 10⁵ N', '4 × 10⁵ N'], answerIndex: 2 },
+      { id: 'ph-lom-13', tag: 'NCERT 4.13', question: 'A 70 kg man stands on a weighing scale in a lift moving downwards with uniform acceleration 5 m/s² (g = 10 m/s²). Reading on the scale is:', options: ['700 N', '1050 N', '350 N', '0 N'], answerIndex: 2 },
+      {
+        id: 'ph-lom-14',
+        tag: 'NCERT 4.14',
+        question: 'The x-t graph of a 4 kg particle goes linearly from (0, 0) to (4 s, 3 m) and is constant afterwards. Impulse at t = 0 and t = 4 s are:',
+        options: ['+3 kg·m/s, -3 kg·m/s', '+12 kg·m/s, -12 kg·m/s', '0, 0', '+4 kg·m/s, -4 kg·m/s'],
+        answerIndex: 0,
+        diagramSvg: '<svg viewBox="0 0 180 110" class="h-24 w-auto stroke-current text-slate-800 dark:text-slate-200" fill="none" stroke-width="2"><line x1="25" y1="15" x2="25" y2="95" /><line x1="15" y1="85" x2="165" y2="85" /><polyline points="15,85 25,85 95,35 150,35" stroke-width="2.5" /><text x="10" y="38" font-size="10" fill="currentColor" stroke="none">3</text><text x="92" y="98" font-size="10" fill="currentColor" stroke="none">4 t(s)</text><text x="28" y="20" font-size="10" fill="currentColor" stroke="none">x(m)</text></svg>',
+      },
+      { id: 'ph-lom-16', tag: 'NCERT 4.16', question: 'Two masses 8 kg and 12 kg are connected over a frictionless pulley (g = 10 m/s²). Acceleration and tension are:', options: ['2 m/s², 96 N', '4 m/s², 96 N', '2 m/s², 48 N', '5 m/s², 100 N'], answerIndex: 0 },
+    ],
+  },
 ]

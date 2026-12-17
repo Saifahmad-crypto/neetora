@@ -9,6 +9,7 @@ import { PRACTICE_SHEETS } from '../data/sheets/practiceSheetsData'
 
 export default function PracticeSheetsPage() {
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null)
+  const [subjectFilter, setSubjectFilter] = useState<'All' | 'Biology' | 'Physics' | 'Chemistry'>('All')
   const [zenMode, setZenMode] = useState(false)
   const [answers, setAnswers] = usePersistedAnswers('neetora_sheets_answers')
 
@@ -33,8 +34,33 @@ export default function PracticeSheetsPage() {
     >
       <div className="mx-auto max-w-4xl space-y-4">
         {!activeSheet ? (
-          <div className="grid gap-3 sm:grid-cols-2">
-            {PRACTICE_SHEETS.map((sheet) => (
+          <div className="space-y-4">
+            <div className="flex flex-wrap gap-2">
+              {(['All', 'Biology', 'Physics', 'Chemistry'] as const).map((subj) => {
+                const count =
+                  subj === 'All'
+                    ? PRACTICE_SHEETS.length
+                    : PRACTICE_SHEETS.filter((s) => s.subject === subj).length
+                return (
+                  <button
+                    key={subj}
+                    type="button"
+                    onClick={() => setSubjectFilter(subj)}
+                    className={`rounded-xl px-3.5 py-1.5 text-xs font-bold transition ${
+                      subjectFilter === subj
+                        ? 'bg-teal-600 text-white shadow-sm'
+                        : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+                    }`}
+                  >
+                    {subj} ({count})
+                  </button>
+                )
+              })}
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2">
+            {PRACTICE_SHEETS.filter(
+              (s) => subjectFilter === 'All' || s.subject === subjectFilter,
+            ).map((sheet) => (
               <button
                 key={sheet.slug}
                 type="button"
@@ -56,6 +82,7 @@ export default function PracticeSheetsPage() {
                 </div>
               </button>
             ))}
+            </div>
           </div>
         ) : (
           <>

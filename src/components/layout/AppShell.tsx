@@ -20,6 +20,7 @@ import {
 } from 'lucide-react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { StudyTimerPill } from '../dashboard/StudyTimerPill'
+import { InstallPwaBanner } from '../dashboard/InstallPwaBanner'
 import { useAuth } from '../../context/AuthContext'
 import { useTheme } from '../../context/ThemeContext'
 import { CHAPTER_META_INDEX } from '../../data/pyqs/lazyCatalog'
@@ -575,7 +576,10 @@ export function AppShell({
             </div>
           )}
 
-          <main className="mt-6 flex-1">{children}</main>
+          <main className="mt-6 flex-1">
+            <InstallPwaBanner />
+            {children}
+          </main>
 
           <footer className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-black/[0.06] py-5 text-xs text-[#6b7280] dark:border-slate-800 dark:text-slate-400">
             <div className="flex flex-wrap items-center gap-3">

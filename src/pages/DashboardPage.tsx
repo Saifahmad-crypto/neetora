@@ -14,6 +14,8 @@ import {
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { QuickPyqPreview } from '../components/dashboard/QuickPyqPreview'
+import { DailyChallengeCard } from '../components/dashboard/DailyChallengeCard'
+import { WeakChaptersCard } from '../components/dashboard/WeakChaptersCard'
 import { StatusStrip } from '../components/dashboard/StatusStrip'
 import { TodayPlantWidget } from '../components/forest/StudyForestSection'
 import { AppShell } from '../components/layout/AppShell'
@@ -570,6 +572,8 @@ export function DashboardPage() {
           <TodayPlantWidget />
 
           {/* Interactive Real NEET PYQ Sample */}
+          <DailyChallengeCard />
+          <WeakChaptersCard />
           <QuickPyqPreview />
 
           {/* Compact Needs Attention */}

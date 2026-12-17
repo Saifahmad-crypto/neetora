@@ -380,6 +380,11 @@ export const PHYHACK_CHAPTERS: PhyHackChapter[] = [
         diagramSvg: '<svg viewBox="0 0 180 110" class="h-24 w-auto stroke-current text-slate-800 dark:text-slate-200" fill="none" stroke-width="2"><line x1="25" y1="15" x2="25" y2="95" /><line x1="15" y1="85" x2="165" y2="85" /><polyline points="15,85 25,85 95,35 150,35" stroke-width="2.5" /><text x="10" y="38" font-size="10" fill="currentColor" stroke="none">3</text><text x="92" y="98" font-size="10" fill="currentColor" stroke="none">4 t(s)</text><text x="28" y="20" font-size="10" fill="currentColor" stroke="none">x(m)</text></svg>',
       },
       { id: 'ph-lom-16', tag: 'NCERT 4.16', question: 'Two masses 8 kg and 12 kg are connected over a frictionless pulley (g = 10 m/s²). Acceleration and tension are:', options: ['2 m/s², 96 N', '4 m/s², 96 N', '2 m/s², 48 N', '5 m/s², 100 N'], answerIndex: 0 },
+      { id: 'ph-lom-18', tag: 'NCERT 4.18', question: 'Two billiard balls of mass 0.05 kg moving in opposite directions at 6 m/s collide and rebound with the same speed. Impulse imparted to each ball is:', options: ['0.3 kg·m/s', '0.6 kg·m/s', '1.2 kg·m/s', '0.15 kg·m/s'], answerIndex: 1 },
+      { id: 'ph-lom-19', tag: 'NCERT 4.19', question: 'A shell of mass 0.020 kg is fired by a gun of mass 100 kg with muzzle speed 80 m/s. Recoil speed of the gun is:', options: ['0.016 m/s', '0.16 m/s', '1.6 m/s', '0.008 m/s'], answerIndex: 0 },
+      { id: 'ph-lom-21', tag: 'NCERT 4.21', question: 'A 0.25 kg stone tied to a 1.5 m string is whirled at 40 rev/min in a horizontal circle. Maximum speed if string withstands 200 N is:', options: ['24.5 m/s', '34.6 m/s', '17.3 m/s', '40 m/s'], answerIndex: 1 },
+      { id: 'ph-lom-22', tag: 'NCERT 4.22', question: 'If the string breaks suddenly while whirling in a horizontal circle, the stone:', options: ['moves radially outwards', 'flies off tangentially', 'falls straight down', 'moves radially inwards'], answerIndex: 1 },
+      { id: 'ph-lom-23', tag: 'NCERT 4.23', question: 'Why does a cricketer move his hands backwards while holding a catch?', options: ['To decrease momentum change', 'To increase time of impact and reduce force', 'To decrease impulse', 'To increase acceleration'], answerIndex: 1 },
     ],
   },
 ]

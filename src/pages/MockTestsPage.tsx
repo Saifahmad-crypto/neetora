@@ -14,6 +14,7 @@ import { NtaMockRunner } from '../components/dashboard/NtaMockRunner'
 import { AppShell } from '../components/layout/AppShell'
 import { RankPredictorCard } from '../components/dashboard/RankPredictorCard'
 import { QuickRandomMockCard } from '../components/dashboard/QuickRandomMockCard'
+import { CustomTestBuilderCard } from '../components/dashboard/CustomTestBuilderCard'
 import { useAuth } from '../context/AuthContext'
 import type { NcertMcq } from '../data/ncertQuestions'
 import {
@@ -186,6 +187,7 @@ export function MockTestsPage() {
     >
       <RankPredictorCard />
       <QuickRandomMockCard />
+      <CustomTestBuilderCard />
       {error && (
         <div
           role="alert"

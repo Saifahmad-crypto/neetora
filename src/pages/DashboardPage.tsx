@@ -16,6 +16,7 @@ import { Link } from 'react-router-dom'
 import { QuickPyqPreview } from '../components/dashboard/QuickPyqPreview'
 import { DailyChallengeCard } from '../components/dashboard/DailyChallengeCard'
 import { WeakChaptersCard } from '../components/dashboard/WeakChaptersCard'
+import { MilestoneBadgesCard } from '../components/dashboard/MilestoneBadgesCard'
 import { StatusStrip } from '../components/dashboard/StatusStrip'
 import { TodayPlantWidget } from '../components/forest/StudyForestSection'
 import { AppShell } from '../components/layout/AppShell'
@@ -574,6 +575,7 @@ export function DashboardPage() {
           {/* Interactive Real NEET PYQ Sample */}
           <DailyChallengeCard />
           <WeakChaptersCard />
+          <MilestoneBadgesCard />
           <QuickPyqPreview />
 
           {/* Compact Needs Attention */}

@@ -73,9 +73,9 @@ export const PRACTICE_SHEETS: PracticeSheet[] = [
   },
   {
     slug: 'hcv-current-electricity-obj1',
-    title: 'Current Electricity — HCV Objective I',
+    title: 'Current Electricity — Neetoraa Concept Objective I',
     subject: 'Physics',
-    source: 'Selected HCV Problems',
+    source: 'Selected Neetoraa Concept Problems',
     items: [
       { id: 'hcv-ce-1', question: 'A metallic resistor is connected across a battery. If collisions of free electrons with lattice decrease (e.g., cooling), current will:', options: ['increase', 'decrease', 'remain constant', 'become zero'], answerIndex: 0 },
       { id: 'hcv-ce-2', question: 'Two resistors A and B have RA < RB. Resistivities ρA and ρB:', options: ['ρA > ρB', 'ρA = ρB', 'ρA < ρB', 'Information not sufficient'], answerIndex: 3 },
@@ -110,9 +110,9 @@ export const PRACTICE_SHEETS: PracticeSheet[] = [
   },
   {
     slug: 'ctg-physics-highlights',
-    title: 'CTG Physics — Conceptual & Graphical',
+    title: 'Neetoraa Physics — Conceptual & Graphical',
     subject: 'Physics',
-    source: 'CTG Physics 250 Questions',
+    source: 'Neetoraa Concept Bank',
     items: [
       {
         id: 'ctg-phy-1',
@@ -143,9 +143,9 @@ export const PRACTICE_SHEETS: PracticeSheet[] = [
   },
   {
     slug: 'reneet-modern-physics',
-    title: 'RENEET Revision — Modern Physics',
+    title: 'Neetoraa Revision — Modern Physics',
     subject: 'Physics',
-    source: 'RENEET Revision Modern Physics',
+    source: 'Neetoraa Revision',
     items: [
       {
         id: 'rn-mp-1',
@@ -175,9 +175,9 @@ export const PRACTICE_SHEETS: PracticeSheet[] = [
   },
   {
     slug: 'reneet-surface-tension-viscosity',
-    title: 'RENEET Revision — Surface Tension & Viscosity',
+    title: 'Neetoraa Revision — Surface Tension & Viscosity',
     subject: 'Physics',
-    source: 'RENEET Revision',
+    source: 'Neetoraa Revision',
     items: [
       { id: 'rn-stv-3', question: 'The amount of energy required to form a soap bubble of radius 2 cm from a soap solution (T = 0.03 N/m) is nearly:', options: ['5.06 × 10⁻⁴ J', '3.01 × 10⁻⁴ J', '50.1 × 10⁻⁴ J', '30.16 × 10⁻⁴ J'], answerIndex: 1 },
       { id: 'rn-stv-4', question: 'A thin flat circular disc of radius 4.5 cm is placed gently over water (T = 0.07 N/m). Excess force required to lift it is:', options: ['19.8 mN', '198 N', '1.98 mN', '99 N'], answerIndex: 0 },
@@ -198,9 +198,9 @@ export const PRACTICE_SHEETS: PracticeSheet[] = [
   },
   {
     slug: 'reneet-semiconductor',
-    title: 'RENEET Revision — Semiconductor & Logic Gates',
+    title: 'Neetoraa Revision — Semiconductor & Logic Gates',
     subject: 'Physics',
-    source: 'RENEET Revision',
+    source: 'Neetoraa Revision',
     items: [
       { id: 'rn-sc-2', question: 'A 5 V battery is connected across X and Y with D₁ (forward, 10 Ω) and D₂ (reverse, 5 Ω) silicon diodes (0.7 V drop). Current supplied is:', options: ['~0.5 A', '~1.5 A', '~0.86 A', '~0.43 A'], answerIndex: 3 },
       { id: 'rn-sc-6', question: 'Two NOT-inputted NAND/AND gates feeding a NOR/NAND stage (bubbled inputs to AND followed by NOT) is equivalent to:', options: ['NOR Gate', 'OR Gate', 'AND Gate', 'NAND Gate'], answerIndex: 0 },
@@ -218,9 +218,9 @@ export const PRACTICE_SHEETS: PracticeSheet[] = [
   },
   {
     slug: 'reneet-mechanical-solids',
-    title: 'RENEET Revision — Mechanical Properties of Solids',
+    title: 'Neetoraa Revision — Mechanical Properties of Solids',
     subject: 'Physics',
-    source: 'RENEET Revision',
+    source: 'Neetoraa Revision',
     items: [
       { id: 'rn-ms-1', question: 'Four wires of the same material under same tension: which has the largest extension?', options: ['L = 100 cm, d = 1 mm', 'L = 200 cm, d = 2 mm', 'L = 300 cm, d = 3 mm', 'L = 50 cm, d = 0.5 mm'], answerIndex: 3 },
       { id: 'rn-ms-3', question: 'Y_steel = 2 Y_brass. Two wires of same L and A are suspended. For equal extension, weights added to steel and brass must be in ratio:', options: ['1 : 1', '1 : 2', '2 : 1', '4 : 1'], answerIndex: 2 },
@@ -248,9 +248,9 @@ export const PRACTICE_SHEETS: PracticeSheet[] = [
   },
   {
     slug: 'newlight-sbts-08',
-    title: 'New Light SBTS-08 (Physics · Chem · Bio)',
+    title: 'Neetoraa Rank Booster Set-08 (Physics · Chem · Bio)',
     subject: 'Physics',
-    source: 'New Light Test Series',
+    source: 'Neetoraa Test Series',
     items: [
       { id: 'sbts8-1', question: 'Power radiated by a black body is R and it radiates maximum energy around λ₀. If temperature is changed so λ_max becomes λ₀/2, new power radiated is:', options: ['2 R', '16 R', '8 R', '64 R'], answerIndex: 1 },
       { id: 'sbts8-3', question: '10 litres of a liquid (s = 0.2 cal/g·°C) has the same thermal capacity as 20 litres of liquid (s = 0.3 cal/g·°C). Ratio of their densities is:', options: ['3 : 1', '1 : 3', '1 : 6', '6 : 1'], answerIndex: 0 },
@@ -290,9 +290,9 @@ export const PRACTICE_SHEETS: PracticeSheet[] = [
   },
   {
     slug: 'newlight-sbts-08-bio',
-    title: 'New Light SBTS-08 — Biology (Q91–Q180)',
+    title: 'Neetoraa Rank Booster Set-08 — Biology (Q91–Q180)',
     subject: 'Biology',
-    source: 'New Light Test Series',
+    source: 'Neetoraa Test Series',
     items: [
       { id: 'sbts8-b91', question: 'Which statement is incorrect regarding ECG?', options: ['Different lead configuration gives roughly different shape', 'Multiple leads are attached to thoracic area', 'T-wave represents return of ventricles from normal to excited state', 'P-wave leads to contraction of atria'], answerIndex: 2 },
       { id: 'sbts8-b92', question: 'The fluid present in the vessels of lymphatic system is called:', options: ['Blood', 'Lymph', 'Thrombus', 'All of these'], answerIndex: 1 },

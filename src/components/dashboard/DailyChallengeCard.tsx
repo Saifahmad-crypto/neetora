@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
-import { CheckCircle2, Flame, XCircle } from 'lucide-react'
+import { CheckCircle2, Flame, Trophy, XCircle } from 'lucide-react'
+import { ShareScorecardButton } from '../practice/ShareScorecardButton'
 import { PHYHACK_CHAPTERS } from '../../data/phyhack/phyhackData'
 import { JEE_PRACTICE_CHAPTERS } from '../../data/jee/jeePracticeData'
 
@@ -46,6 +47,20 @@ export function DailyChallengeCard() {
 
       {expanded && (
         <div className="mt-4 space-y-3">
+          {attempted === questions.length && (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-bold text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-200">
+              <span className="inline-flex items-center gap-2">
+                <Trophy className="h-4 w-4 text-amber-500" />
+                Sprint Complete! You scored {correct}/{questions.length} ({Math.round((correct / questions.length) * 100)}%)
+              </span>
+              <ShareScorecardButton
+                title="Neetoraa Daily 5-Q Challenge"
+                correct={correct}
+                attempted={attempted}
+                total={questions.length}
+              />
+            </div>
+          )}
           {questions.map((q, idx) => {
             const chosen = answers[q.id]
             const hasChosen = chosen !== undefined

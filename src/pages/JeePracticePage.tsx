@@ -75,14 +75,14 @@ export default function JeePracticePage() {
                   <button
                     type="button"
                     onClick={() => setViewMode('focus')}
-                    className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${viewMode === 'focus' ? 'bg-amber-600 text-white' : 'text-slate-600 dark:text-slate-300'}`}
+                    className={`rounded-lg px-2.5 py-1 text-sm font-medium transition ${viewMode === 'focus' ? 'bg-amber-600 text-white' : 'text-slate-600 dark:text-slate-300'}`}
                   >
                     Focus
                   </button>
                   <button
                     type="button"
                     onClick={() => setViewMode('list')}
-                    className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${viewMode === 'list' ? 'bg-amber-600 text-white' : 'text-slate-600 dark:text-slate-300'}`}
+                    className={`rounded-lg px-2.5 py-1 text-sm font-medium transition ${viewMode === 'list' ? 'bg-amber-600 text-white' : 'text-slate-600 dark:text-slate-300'}`}
                   >
                     List
                   </button>
@@ -186,7 +186,7 @@ export default function JeePracticePage() {
                                 [item.id]: optIdx,
                               }))
                             }
-                            className={`flex items-center justify-between rounded-xl border px-3.5 py-2 text-left text-xs font-semibold transition ${style}`}
+                            className={`flex items-center justify-between rounded-xl border px-3.5 py-2 text-left text-sm font-medium transition ${style}`}
                           >
                             <span>
                               ({optIdx + 1}) {opt}

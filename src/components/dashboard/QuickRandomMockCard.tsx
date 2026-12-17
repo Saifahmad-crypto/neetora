@@ -167,7 +167,7 @@ export function QuickRandomMockCard() {
                 <span className="font-bold">Q{idx + 1}</span>
                 <span>{q.sourceLabel}</span>
               </div>
-              <p className="mb-2.5 text-sm font-medium text-slate-900 dark:text-white">{q.question}</p>
+              <p className="mb-2.5 text-base font-medium leading-relaxed text-slate-900 dark:text-slate-100">{q.question}</p>
               <div className="grid gap-1.5 sm:grid-cols-2">
                 {q.options.map((opt, optIdx) => {
                   const isSelected = chosen === optIdx
@@ -185,7 +185,7 @@ export function QuickRandomMockCard() {
                       type="button"
                       disabled={submitted}
                       onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: optIdx }))}
-                      className={`flex items-center justify-between rounded-lg border px-3 py-1.5 text-left text-xs font-semibold ${cls}`}
+                      className={`flex items-center justify-between rounded-lg border px-3 py-1.5 text-left text-sm font-medium ${cls}`}
                     >
                       <span>({optIdx + 1}) {opt}</span>
                       {submitted && isCorrect && <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />}

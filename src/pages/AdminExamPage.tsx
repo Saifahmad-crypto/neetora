@@ -564,6 +564,7 @@ export function AdminExamPage() {
           users={users}
           attempts={attempts}
           reports={reports}
+          auditLogs={auditLogs}
           onUsersChange={setUsers}
           onError={setError}
         />

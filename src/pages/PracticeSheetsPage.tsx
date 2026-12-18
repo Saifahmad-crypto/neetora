@@ -11,6 +11,7 @@ export default function PracticeSheetsPage() {
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null)
   const [subjectFilter, setSubjectFilter] = useState<'All' | 'Biology' | 'Physics' | 'Chemistry'>('All')
   const [zenMode, setZenMode] = useState(false)
+  const [listLimit, setListLimit] = useState(20)
   const [answers, setAnswers] = usePersistedAnswers('neetora_sheets_answers')
 
   const activeSheet = selectedSlug
@@ -67,7 +68,10 @@ export default function PracticeSheetsPage() {
               <button
                 key={sheet.slug}
                 type="button"
-                onClick={() => setSelectedSlug(sheet.slug)}
+                onClick={() => {
+                  setSelectedSlug(sheet.slug)
+                  setListLimit(20)
+                }}
                 className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:border-teal-400 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
               >
                 <div>
@@ -187,7 +191,7 @@ export default function PracticeSheetsPage() {
             <div className="space-y-4">
               {(viewMode === 'focus'
                 ? activeSheet.items.slice(cardIndex, cardIndex + 1)
-                : activeSheet.items
+                : activeSheet.items.slice(0, listLimit)
               ).map((item, idx) => {
                 const displayNum = viewMode === 'focus' ? cardIndex + 1 : idx + 1
                 const chosen = answers[item.id]

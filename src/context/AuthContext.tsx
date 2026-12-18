@@ -149,12 +149,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const verifySignUpOtp = useCallback(async (email: string, token: string) => {
     const supabase = getSupabaseClient()
+    const cleanEmail = email.trim()
+    const cleanToken = token.trim()
     const { error } = await supabase.auth.verifyOtp({
-      email: email.trim(),
-      token: token.trim(),
+      email: cleanEmail,
+      token: cleanToken,
       type: 'signup',
     })
-    return { error }
+    if (error) {
+      const { error: emailErr } = await supabase.auth.verifyOtp({
+        email: cleanEmail,
+        token: cleanToken,
+        type: 'email',
+      })
+      return { error: emailErr }
+    }
+    return { error: null }
   }, [])
 
   const resendSignUpOtp = useCallback(async (email: string) => {

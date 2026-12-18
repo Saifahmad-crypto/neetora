@@ -561,8 +561,8 @@ export default function BioHackPage() {
               if (touchStartX.current === null) return
               const dx = (e.changedTouches[0]?.clientX ?? 0) - touchStartX.current
               touchStartX.current = null
-              if (dx < -50) setCurrentIndex((i) => Math.min(items.length - 1, i + 1))
-              else if (dx > 50) setCurrentIndex((i) => Math.max(0, i - 1))
+              if (dx < -50) setCurrentIdx((i: number) => Math.min(items.length - 1, i + 1))
+              else if (dx > 50) setCurrentIdx((i: number) => Math.max(0, i - 1))
             }}
           >
             {/* Progress bar + Font Size + Copy */}

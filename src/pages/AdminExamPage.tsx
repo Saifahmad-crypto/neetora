@@ -15,6 +15,7 @@ import {
   Users,
 } from 'lucide-react'
 import { AdminActivityPanel } from '../components/admin/AdminActivityPanel'
+import { AdminInsightsPanel } from '../components/admin/AdminInsightsPanel'
 import { AdminModerationPanel } from '../components/admin/AdminModerationPanel'
 import { AdminPyqCmsPanel } from '../components/admin/AdminPyqCmsPanel'
 import { AdminSecurityPanel } from '../components/admin/AdminSecurityPanel'
@@ -63,6 +64,7 @@ type AdminTab =
   | 'results'
   | 'pyq'
   | 'moderation'
+  | 'insights'
   | 'security'
 
 export function AdminExamPage() {
@@ -379,6 +381,7 @@ export function AdminExamPage() {
     { id: 'results', label: 'Result Verification', badge: attempts.length },
     { id: 'pyq', label: 'PYQ CMS', badge: customPyqs.length },
     { id: 'moderation', label: 'Moderation', badge: openReportsCount },
+    { id: 'insights', label: 'Insights & Tools' },
     { id: 'security', label: 'Security & 2FA' },
   ]
 
@@ -582,6 +585,8 @@ export function AdminExamPage() {
           onReportsChange={setReports}
           onError={setError}
         />
+      ) : tab === 'insights' ? (
+        <AdminInsightsPanel exams={exams} attempts={attempts} />
       ) : tab === 'security' ? (
         <AdminSecurityPanel auditLogs={auditLogs} onError={setError} />
       ) : tab === 'exams' ? (

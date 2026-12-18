@@ -60,7 +60,10 @@ export default function PracticeSheetsPage() {
             <div className="grid gap-3 sm:grid-cols-2">
             {PRACTICE_SHEETS.filter(
               (s) => subjectFilter === 'All' || s.subject === subjectFilter,
-            ).map((sheet) => (
+            ).map((sheet) => {
+              const solved = sheet.items.filter((i) => answers[i.id] !== undefined).length
+              const pct = sheet.items.length > 0 ? Math.round((solved / sheet.items.length) * 100) : 0
+              return (
               <button
                 key={sheet.slug}
                 type="button"
@@ -73,15 +76,19 @@ export default function PracticeSheetsPage() {
                       {sheet.subject} · {sheet.source}
                     </span>
                     <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                      {sheet.items.length} Questions
+                      {solved}/{sheet.items.length} solved
                     </span>
                   </div>
                   <h3 className="mt-2 text-sm font-bold text-slate-900 group-hover:text-teal-700 dark:text-white dark:group-hover:text-teal-300">
                     {sheet.title}
                   </h3>
+                  <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                    <div className="h-full rounded-full bg-teal-600 transition-all" style={{ width: `${pct}%` }} />
+                  </div>
                 </div>
               </button>
-            ))}
+              )
+            })}
             </div>
           </div>
         ) : (

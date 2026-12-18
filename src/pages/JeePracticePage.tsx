@@ -35,7 +35,10 @@ export default function JeePracticePage() {
       <div className="mx-auto max-w-4xl space-y-4">
         {!activeChapter ? (
           <div className="grid gap-3 sm:grid-cols-2">
-            {JEE_PRACTICE_CHAPTERS.map((ch) => (
+            {JEE_PRACTICE_CHAPTERS.map((ch) => {
+              const solved = ch.items.filter((i) => answers[i.id] !== undefined).length
+              const pct = ch.items.length > 0 ? Math.round((solved / ch.items.length) * 100) : 0
+              return (
               <button
                 key={ch.slug}
                 type="button"
@@ -48,15 +51,19 @@ export default function JeePracticePage() {
                       {ch.subject} · Class {ch.classLevel}
                     </span>
                     <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                      {ch.items.length} Questions
+                      {solved}/{ch.items.length} solved
                     </span>
                   </div>
                   <h3 className="mt-2 text-sm font-bold text-slate-900 group-hover:text-amber-700 dark:text-white dark:group-hover:text-amber-300">
                     {ch.title}
                   </h3>
+                  <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                    <div className="h-full rounded-full bg-amber-500 transition-all" style={{ width: `${pct}%` }} />
+                  </div>
                 </div>
               </button>
-            ))}
+              )
+            })}
           </div>
         ) : (
           <>

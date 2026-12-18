@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
-import { AlertCircle, ArrowRight, Loader2, LogOut } from 'lucide-react'
+import { AlertCircle, ArrowRight, Loader2 } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
-import { BrandLogo } from '../components/common/BrandLogo'
+import { AppShell } from '../components/layout/AppShell'
 import { ProfileEnhancementsPanel } from '../components/dashboard/ProfileEnhancementsPanel'
 import { Button } from '../components/common/Button'
 import { useAuth } from '../context/AuthContext'
@@ -23,7 +23,7 @@ const LANGUAGES: PreferredLanguage[] = ['English', 'Hindi', 'Hinglish']
 const STUDY_HOUR_PRESETS = [2, 4, 6, 8, 10, 12] as const
 
 export function OnboardingPage() {
-  const { user, profile, saveOnboardingProfile, signOut } = useAuth()
+  const { profile, saveOnboardingProfile } = useAuth()
   const navigate = useNavigate()
 
   const [fullName, setFullName] = useState(profile?.full_name ?? '')
@@ -72,35 +72,17 @@ export function OnboardingPage() {
     }
   }
 
-  const handleSignOut = async () => {
-    await signOut()
-    navigate('/login', { replace: true })
-  }
-
   return (
-    <div className="flex min-h-svh flex-col bg-[#f6f7f8] text-[#111315]">
-      <header className="mx-auto flex h-18 w-full max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <BrandLogo />
-        <div className="flex items-center gap-3">
-          {user?.email && (
-            <span className="hidden text-xs text-[#5f666d] sm:inline">
-              {user.email}
-            </span>
-          )}
-          <Button variant="ghost" size="sm" onClick={handleSignOut}>
-            <LogOut className="h-4 w-4" aria-hidden="true" />
-            <span>Log out</span>
-          </Button>
-        </div>
-      </header>
-
-      <main className="flex flex-1 items-center justify-center px-4 py-8 sm:px-6">
-        <div className="w-full max-w-2xl">
-          <ProfileEnhancementsPanel />
-          <div className="rounded-3xl border border-[#111315]/8 bg-white p-7 shadow-[0_18px_45px_-22px_rgba(17,19,21,0.18)] sm:p-9">
-            <span className="inline-block rounded-full bg-[#f6ee62] px-3 py-1 text-xs font-semibold text-[#111315]">
-              Student Onboarding
-            </span>
+    <AppShell
+      title="My Profile & Preferences"
+      subtitle="Manage your NEET target, dream college, study goals & progress backup"
+    >
+      <div className="mx-auto max-w-4xl space-y-6">
+        <ProfileEnhancementsPanel />
+        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-slate-900">
+          <span className="inline-block rounded-full bg-indigo-500/10 px-3 py-1 text-xs font-semibold text-indigo-700 dark:text-indigo-300">
+            Account & Target Details
+          </span>
             <h1 className="mt-4 text-2xl font-semibold tracking-tight text-[#111315] sm:text-3xl">
               Personalize your NEETORA profile
             </h1>
@@ -306,15 +288,14 @@ export function OnboardingPage() {
                   </>
                 ) : (
                   <>
-                    <span>Complete setup</span>
+                    <span>Save Profile</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </>
                 )}
               </Button>
             </form>
           </div>
-        </div>
-      </main>
-    </div>
+      </div>
+    </AppShell>
   )
 }

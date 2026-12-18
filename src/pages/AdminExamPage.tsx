@@ -562,6 +562,8 @@ export function AdminExamPage() {
         <AdminUsersPanel
           currentUserId={user.id}
           users={users}
+          attempts={attempts}
+          reports={reports}
           onUsersChange={setUsers}
           onError={setError}
         />

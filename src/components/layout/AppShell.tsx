@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { OnboardingTourModal } from '../onboarding/OnboardingTourModal'
+import { ToastContainer } from '../ui/Toast'
+import { StatusBanners } from './StatusBanners'
 import {
   Archive,
   BarChart3,
@@ -707,6 +709,7 @@ export function AppShell({
         </nav>
       )}
       <OnboardingTourModal />
+      <ToastContainer />
     </div>
   )
 }

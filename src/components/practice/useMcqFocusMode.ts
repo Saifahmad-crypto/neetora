@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { getSupabaseClient } from '../../lib/supabase'
 
 export function usePersistedAnswers(storageKey: string) {
   const [answers, setAnswers] = useState<Record<string, number>>(() => {
@@ -10,12 +11,44 @@ export function usePersistedAnswers(storageKey: string) {
     }
   })
 
+  // Pull cloud progress on mount if logged in
+  useEffect(() => {
+    let active = true
+    try {
+      const supabase = getSupabaseClient()
+      supabase.auth.getUser().then(({ data }) => {
+        if (!active || !data.user) return
+        const cloud = data.user.user_metadata?.[storageKey] as Record<string, number> | undefined
+        if (cloud && typeof cloud === 'object') {
+          setAnswers((prev) => ({ ...cloud, ...prev }))
+        }
+      }).catch(() => {})
+    } catch {
+      // ignore if supabase not configured
+    }
+    return () => { active = false }
+  }, [storageKey])
+
+  // Save to localStorage immediately & sync to Supabase cloud (debounced)
   useEffect(() => {
     try {
       localStorage.setItem(storageKey, JSON.stringify(answers))
     } catch {
       // ignore storage errors
     }
+    const timer = window.setTimeout(() => {
+      try {
+        const supabase = getSupabaseClient()
+        supabase.auth.getUser().then(({ data }) => {
+          if (data.user && Object.keys(answers).length > 0) {
+            supabase.auth.updateUser({ data: { [storageKey]: answers } }).catch(() => {})
+          }
+        }).catch(() => {})
+      } catch {
+        // ignore
+      }
+    }, 800)
+    return () => window.clearTimeout(timer)
   }, [storageKey, answers])
 
   return [answers, setAnswers] as const

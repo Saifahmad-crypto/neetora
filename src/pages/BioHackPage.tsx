@@ -552,9 +552,21 @@ export default function BioHackPage() {
             No questions match this filter in {activeChapter?.title}.
           </div>
         ) : viewMode === 'focus' && currentItem ? (
-          <div className="space-y-4">
-            {/* Progress bar */}
-            <div className="flex items-center gap-3">
+          <div
+            className={`space-y-4 ${fontSize === 'sm' ? 'text-sm' : fontSize === 'lg' ? 'text-lg' : 'text-base'}`}
+            onTouchStart={(e) => {
+              touchStartX.current = e.touches[0]?.clientX ?? null
+            }}
+            onTouchEnd={(e) => {
+              if (touchStartX.current === null) return
+              const dx = (e.changedTouches[0]?.clientX ?? 0) - touchStartX.current
+              touchStartX.current = null
+              if (dx < -50) setCurrentIndex((i) => Math.min(items.length - 1, i + 1))
+              else if (dx > 50) setCurrentIndex((i) => Math.max(0, i - 1))
+            }}
+          >
+            {/* Progress bar + Font Size + Copy */}
+            <div className="flex flex-wrap items-center gap-2">
               <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
                 <div
                   className="h-full rounded-full bg-emerald-500 transition-all"
@@ -562,6 +574,34 @@ export default function BioHackPage() {
                     width: `${Math.round(((safeIndex + 1) / items.length) * 100)}%`,
                   }}
                 />
+              </div>
+              <div className="flex items-center gap-1">
+                {(['sm', 'md', 'lg'] as const).map((sz) => (
+                  <button
+                    key={sz}
+                    type="button"
+                    onClick={() => setFontSize(sz)}
+                    className={`rounded-lg px-2 py-0.5 text-[11px] font-semibold uppercase ${
+                      fontSize === sz
+                        ? 'bg-emerald-600 text-white'
+                        : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+                    }`}
+                  >
+                    {sz}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => {
+                    navigator.clipboard?.writeText(
+                      `Q: ${currentItem.prompt}\nAns: ${currentItem.answer}`,
+                    )
+                    showToast('Question copied!')
+                  }}
+                  className="rounded-lg bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200"
+                >
+                  Copy
+                </button>
               </div>
               <span className="text-xs font-bold text-slate-600 dark:text-slate-300">
                 {safeIndex + 1} / {items.length}

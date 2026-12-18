@@ -127,6 +127,8 @@ export function AdminExamPage() {
           options: q.options.slice(0, 4),
           correct_option: q.correctIndex ?? 0,
           explanation: q.explanation || null,
+          marks: 4,
+          negative_marks: 1,
           order_index: questions.length + i,
         })
       }

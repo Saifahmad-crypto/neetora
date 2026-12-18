@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { AlertCircle, ArrowRight, Loader2, LogOut } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { BrandLogo } from '../components/common/BrandLogo'
+import { ProfileEnhancementsPanel } from '../components/dashboard/ProfileEnhancementsPanel'
 import { Button } from '../components/common/Button'
 import { useAuth } from '../context/AuthContext'
 import type {
@@ -94,7 +95,8 @@ export function OnboardingPage() {
       </header>
 
       <main className="flex flex-1 items-center justify-center px-4 py-8 sm:px-6">
-        <div className="w-full max-w-xl">
+        <div className="w-full max-w-2xl">
+          <ProfileEnhancementsPanel />
           <div className="rounded-3xl border border-[#111315]/8 bg-white p-7 shadow-[0_18px_45px_-22px_rgba(17,19,21,0.18)] sm:p-9">
             <span className="inline-block rounded-full bg-[#f6ee62] px-3 py-1 text-xs font-semibold text-[#111315]">
               Student Onboarding

@@ -56,6 +56,9 @@ const RevisionCentrePage = lazy(() =>
   })),
 )
 const BioHackPage = lazy(() => import('./pages/BioHackPage'))
+const NeetToolkitPage = lazy(() =>
+  import('./pages/NeetToolkitPage').then((m) => ({ default: m.NeetToolkitPage })),
+)
 const PhyHackPage = lazy(() => import('./pages/PhyHackPage'))
 const ChemHackPage = lazy(() => import('./pages/ChemHackPage'))
 const JeePracticePage = lazy(() => import('./pages/JeePracticePage'))
@@ -216,6 +219,7 @@ export function App() {
                   />
                   <Route path="/revision-centre" element={<RevisionCentrePage />} />
                   <Route path="/bio-hack" element={<BioHackPage />} />
+                  <Route path="/neet-toolkit" element={<NeetToolkitPage />} />
                   <Route path="/phy-hack" element={<PhyHackPage />} />
                   <Route path="/chem-hack" element={<ChemHackPage />} />
                   <Route path="/jee-practice" element={<JeePracticePage />} />

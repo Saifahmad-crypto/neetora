@@ -528,7 +528,11 @@ export function AppShell({
               <StudyTimerPill />
               {actions}
               {user ? (
-                <>
+                <Link
+                  to="/onboarding"
+                  className="flex items-center gap-2.5 rounded-full py-0.5 pl-2 pr-0.5 transition hover:bg-black/[0.04] dark:hover:bg-slate-800/60"
+                  title="Open Profile"
+                >
                   <div className="hidden text-right sm:block">
                     <p className="text-[13px] font-semibold">
                       {profile?.full_name ?? 'NEET Aspirant'}
@@ -543,7 +547,7 @@ export function AppShell({
                   >
                     {initials}
                   </div>
-                </>
+                </Link>
               ) : (
                 <div className="flex items-center gap-1.5">
                   <Link

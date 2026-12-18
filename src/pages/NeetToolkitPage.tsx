@@ -6,7 +6,6 @@ import {
   Copy,
   Eraser,
   FileText,
-  Flame,
   Keyboard,
   Layers,
   Sparkles,

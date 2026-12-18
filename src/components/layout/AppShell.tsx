@@ -150,6 +150,24 @@ export function AppShell({
     navigate('/', { replace: true })
   }
 
+  const [avatarPhoto, setAvatarPhoto] = useState<string | null>(() => {
+    try { return localStorage.getItem('neetora_avatar_photo') } catch { return null }
+  })
+  const [avatarColor, setAvatarColor] = useState<string>(() => {
+    try { return localStorage.getItem('neetora_avatar_color') ?? '#e8908c' } catch { return '#e8908c' }
+  })
+
+  useEffect(() => {
+    const sync = () => {
+      try {
+        setAvatarPhoto(localStorage.getItem('neetora_avatar_photo'))
+        setAvatarColor(localStorage.getItem('neetora_avatar_color') ?? '#e8908c')
+      } catch {}
+    }
+    window.addEventListener('neetora-avatar-updated', sync)
+    return () => window.removeEventListener('neetora-avatar-updated', sync)
+  }, [])
+
   const initials = (profile?.full_name || user?.email || 'NT')
     .trim()
     .split(/\s+/)
@@ -541,12 +559,21 @@ export function AppShell({
                       NEET {profile?.neet_attempt_year ?? 2027} · NEETORA
                     </p>
                   </div>
-                  <div
-                    aria-hidden="true"
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#e8908c] text-xs font-bold text-[#111111] shadow-xs"
-                  >
-                    {initials}
-                  </div>
+                  {avatarPhoto ? (
+                    <img
+                      src={avatarPhoto}
+                      alt="Profile"
+                      className="h-9 w-9 shrink-0 rounded-full object-cover shadow-xs"
+                    />
+                  ) : (
+                    <div
+                      aria-hidden="true"
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold text-[#111111] shadow-xs"
+                      style={{ backgroundColor: avatarColor }}
+                    >
+                      {initials}
+                    </div>
+                  )}
                 </Link>
               ) : (
                 <div className="flex items-center gap-1.5">

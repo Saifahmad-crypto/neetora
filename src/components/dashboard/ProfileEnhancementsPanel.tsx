@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { ArrowLeft, Download, Eye, RotateCcw, Sparkles, Trophy } from 'lucide-react'
+import { ArrowLeft, Camera, Download, Eye, RotateCcw, Sparkles, Trophy, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 
@@ -25,7 +25,29 @@ export function ProfileEnhancementsPanel() {
   const [avatarColor, setAvatarColor] = useState(
     () => localStorage.getItem('neetora_avatar_color') ?? '#e8908c',
   )
+  const [avatarPhoto, setAvatarPhoto] = useState<string | null>(
+    () => localStorage.getItem('neetora_avatar_photo'),
+  )
   const [sepia, setSepia] = useState(false)
+
+  const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+    const reader = new FileReader()
+    reader.onload = () => {
+      const result = typeof reader.result === 'string' ? reader.result : null
+      if (result) {
+        setAvatarPhoto(result)
+        try {
+          localStorage.setItem('neetora_avatar_photo', result)
+          window.dispatchEvent(new Event('neetora-avatar-updated'))
+        } catch {
+          // ignore quota errors
+        }
+      }
+    }
+    reader.readAsDataURL(file)
+  }
   const [confirmReset, setConfirmReset] = useState(false)
 
   const stats = useMemo(() => {
@@ -92,11 +114,42 @@ export function ProfileEnhancementsPanel() {
       <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div
-              className="flex h-14 w-14 items-center justify-center rounded-full text-lg font-extrabold text-slate-900 shadow-sm"
-              style={{ backgroundColor: avatarColor }}
-            >
-              {initials}
+            <div className="relative">
+              {avatarPhoto ? (
+                <img
+                  src={avatarPhoto}
+                  alt="Profile"
+                  className="h-14 w-14 rounded-full object-cover shadow-sm ring-2 ring-indigo-500/30"
+                />
+              ) : (
+                <div
+                  className="flex h-14 w-14 items-center justify-center rounded-full text-lg font-extrabold text-slate-900 shadow-sm"
+                  style={{ backgroundColor: avatarColor }}
+                >
+                  {initials}
+                </div>
+              )}
+              <label
+                className="absolute -right-1 -bottom-1 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-white bg-indigo-600 text-white shadow hover:bg-indigo-700 dark:border-slate-900"
+                title="Upload Profile Photo"
+              >
+                <Camera className="h-3 w-3" />
+                <input type="file" accept="image/*" onChange={handlePhotoUpload} className="hidden" />
+              </label>
+              {avatarPhoto && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAvatarPhoto(null)
+                    localStorage.removeItem('neetora_avatar_photo')
+                    window.dispatchEvent(new Event('neetora-avatar-updated'))
+                  }}
+                  title="Remove Photo"
+                  className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-rose-600 text-white shadow"
+                >
+                  <X className="h-3 w-3" />
+                </button>
+              )}
             </div>
             <div>
               <h2 className="text-base font-bold text-slate-900 dark:text-white">
@@ -114,6 +167,7 @@ export function ProfileEnhancementsPanel() {
                     onClick={() => {
                       setAvatarColor(c)
                       localStorage.setItem('neetora_avatar_color', c)
+                      window.dispatchEvent(new Event('neetora-avatar-updated'))
                     }}
                     className={`h-4 w-4 rounded-full border ${avatarColor === c ? 'ring-2 ring-indigo-500 ring-offset-1' : 'border-slate-300'}`}
                     style={{ backgroundColor: c }}

@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react'
-import { ArrowLeft, Camera, Download, Eye, RotateCcw, Sparkles, Trophy, X } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Camera, Download, RotateCcw, Sparkles, Trophy, X } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 
 const AVATAR_COLORS = ['#e8908c', '#6366f1', '#14b8a6', '#f59e0b', '#ec4899']
@@ -28,7 +27,6 @@ export function ProfileEnhancementsPanel() {
   const [avatarPhoto, setAvatarPhoto] = useState<string | null>(
     () => localStorage.getItem('neetora_avatar_photo'),
   )
-  const [sepia, setSepia] = useState(false)
 
   const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
@@ -90,26 +88,7 @@ export function ProfileEnhancementsPanel() {
   }
 
   return (
-    <div className="mb-6 space-y-4">
-      <div className="flex items-center justify-between">
-        <Link
-          to="/dashboard"
-          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" /> Back to Overview
-        </Link>
-        <button
-          type="button"
-          onClick={() => {
-            const next = !sepia
-            setSepia(next)
-            document.documentElement.style.filter = next ? 'sepia(0.22)' : ''
-          }}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
-        >
-          <Eye className="h-3.5 w-3.5" /> {sepia ? 'Normal Mode' : 'Warm Eye-Care'}
-        </button>
-      </div>
+    <div className="space-y-4">
 
       <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-wrap items-center justify-between gap-4">

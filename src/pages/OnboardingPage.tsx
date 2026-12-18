@@ -77,10 +77,11 @@ export function OnboardingPage() {
       title="My Profile & Preferences"
       subtitle="Manage your NEET target, dream college, study goals & progress backup"
     >
-      <div className="mx-auto max-w-4xl space-y-6">
-        <ProfileEnhancementsPanel />
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-slate-900">
-          <span className="inline-block rounded-full bg-indigo-500/10 px-3 py-1 text-xs font-semibold text-indigo-700 dark:text-indigo-300">
+      <div className="mx-auto max-w-3xl">
+        <div className="space-y-6 rounded-[22px] border border-black/[0.08] bg-white p-6 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-[#0d152a]">
+          <ProfileEnhancementsPanel />
+          <div>
+          <span className="inline-block rounded-full bg-teal-500/10 px-3 py-1 text-xs font-semibold text-teal-700 dark:text-teal-300">
             Account & Target Details
           </span>
             <h1 className="mt-4 text-2xl font-semibold tracking-tight text-[#111315] sm:text-3xl">
@@ -295,6 +296,7 @@ export function OnboardingPage() {
               </Button>
             </form>
           </div>
+        </div>
       </div>
     </AppShell>
   )

@@ -88,9 +88,8 @@ export function ProfileEnhancementsPanel() {
   }
 
   return (
-    <div className="space-y-4">
-
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+    <div className="border-b border-slate-100 pb-6 dark:border-slate-800">
+      <div>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
             <div className="relative">

@@ -865,6 +865,15 @@ export function DashboardPage() {
           </div>
         </section>
       )}
+      <div className="mt-6 grid gap-4 lg:grid-cols-3">
+        <QuickResumeCard />
+        <StudyBadgesWidget
+          questionsSolved={120}
+          streakDays={5}
+          accuracyPct={84}
+        />
+        <ActivityHeatmap dailyCounts={{}} />
+      </div>
     </AppShell>
   )
 }

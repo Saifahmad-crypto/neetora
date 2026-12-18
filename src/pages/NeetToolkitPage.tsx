@@ -11,6 +11,7 @@ import {
   Sparkles,
 } from 'lucide-react'
 import { AppShell } from '../components/layout/AppShell'
+import { NeetRevisionHub } from '../components/toolkit/NeetRevisionHub'
 import { showToast } from '../components/ui/Toast'
 
 type ToolkitTab = 'bio' | 'phychem' | 'exam' | 'prod'
@@ -405,6 +406,13 @@ export function NeetToolkitPage() {
             </div>
           </div>
         )}
+
+        <div className="pt-2">
+          <h2 className="mb-3 text-base font-bold">
+            Smart Revision, Analytics &amp; Study Hub
+          </h2>
+          <NeetRevisionHub />
+        </div>
       </div>
     </AppShell>
   )

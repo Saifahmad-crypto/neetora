@@ -410,7 +410,6 @@ export default function BioHackPage() {
                 placeholder="Search chapter..."
                 className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs outline-none focus:border-emerald-600 sm:w-56 dark:border-slate-700 dark:bg-slate-800"
               />
-              </div>
               <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                 {chapters.length} Chapters · Select a chapter to start
               </span>

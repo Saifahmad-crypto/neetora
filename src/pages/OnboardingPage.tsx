@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { AlertCircle, ArrowRight, Loader2, LogOut } from 'lucide-react'
-import { Navigate, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { BrandLogo } from '../components/common/BrandLogo'
 import { Button } from '../components/common/Button'
 import { useAuth } from '../context/AuthContext'
@@ -40,10 +40,6 @@ export function OnboardingPage() {
   )
   const [error, setError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
-
-  if (profile?.onboarding_completed) {
-    return <Navigate to="/dashboard" replace />
-  }
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()

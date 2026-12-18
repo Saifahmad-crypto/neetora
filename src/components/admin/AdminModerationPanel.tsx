@@ -139,7 +139,7 @@ export function AdminModerationPanel({
 
               {(() => {
                 const matchedQ = NCERT_QUESTION_BANK.find(
-                  (q) => q.id === r.question_id,
+                  (q) => q.id === r.reference_id,
                 )
                 if (!matchedQ) return null
                 return (

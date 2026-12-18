@@ -1,14 +1,7 @@
-const CACHE_NAME = 'neetora-offline-v4'
+const CACHE_NAME = 'neetora-offline-v5'
 const PRECACHE_URLS = [
-  '/',
-  '/ncert-practice',
-  '/mock-tests',
-  '/revision-centre',
-  '/bio-hack',
-  '/ai-tutor',
   '/manifest.webmanifest',
   '/favicon.svg',
-  '/og-image.jpg',
 ]
 
 self.addEventListener('install', (event) => {

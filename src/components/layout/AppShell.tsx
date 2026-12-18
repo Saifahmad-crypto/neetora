@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { OnboardingTourModal } from '../onboarding/OnboardingTourModal'
 import {
   Archive,
   BarChart3,
@@ -705,6 +706,7 @@ export function AppShell({
           })}
         </nav>
       )}
+      <OnboardingTourModal />
     </div>
   )
 }

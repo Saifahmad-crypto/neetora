@@ -316,7 +316,7 @@ export function AdminUsersPanel({
                             </p>
                           </div>
                           <span className="font-mono font-bold text-emerald-700 dark:text-emerald-400">
-                            {a.total_score ?? 0} marks
+                            {a.raw_score ?? 0} marks
                           </span>
                         </div>
                       ))}

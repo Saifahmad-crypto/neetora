@@ -16,6 +16,8 @@ import { RankPredictorCard } from '../components/dashboard/RankPredictorCard'
 import { QuickRandomMockCard } from '../components/dashboard/QuickRandomMockCard'
 import { CustomTestBuilderCard } from '../components/dashboard/CustomTestBuilderCard'
 import { DigitalOmrCard } from '../components/dashboard/DigitalOmrCard'
+import { SpeedDrillCard } from '../components/dashboard/SpeedDrillCard'
+import { ExamChecklistCard } from '../components/dashboard/ExamChecklistCard'
 import { useAuth } from '../context/AuthContext'
 import type { NcertMcq } from '../data/ncertQuestions'
 import {
@@ -190,6 +192,8 @@ export function MockTestsPage() {
       <QuickRandomMockCard />
       <CustomTestBuilderCard />
       <DigitalOmrCard />
+      <SpeedDrillCard />
+      <ExamChecklistCard />
       {error && (
         <div
           role="alert"

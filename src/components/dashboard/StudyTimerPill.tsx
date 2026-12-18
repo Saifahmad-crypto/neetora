@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
-import { Pause, Play, RotateCcw, Timer } from 'lucide-react'
+import { Eye, Pause, Play, RotateCcw, Timer } from 'lucide-react'
 
 const DEFAULT_SECONDS = 25 * 60
 
 export function StudyTimerPill() {
   const [seconds, setSeconds] = useState(DEFAULT_SECONDS)
   const [running, setRunning] = useState(false)
+  const [sepia, setSepia] = useState(false)
 
   useEffect(() => {
     if (!running) return
@@ -46,6 +47,19 @@ export function StudyTimerPill() {
         className="rounded-full p-0.5 text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
       >
         <RotateCcw className="h-3 w-3" />
+      </button>
+      <button
+        type="button"
+        onClick={() => {
+          const next = !sepia
+          setSepia(next)
+          document.documentElement.style.filter = next ? 'sepia(0.22)' : ''
+        }}
+        aria-label="Toggle warm eye-care mode"
+        title="Warm Eye-Care Mode"
+        className={`rounded-full p-0.5 ${sepia ? 'bg-amber-500/20 text-amber-600' : 'text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800'}`}
+      >
+        <Eye className="h-3 w-3" />
       </button>
     </div>
   )

@@ -49,4 +49,34 @@ export const CHEMHACK_CHAPTERS: ChemHackChapter[] = [
       { id: 'ch-goc-3', tag: 'NCERT 13.1', question: 'Ozonolysis of ethene followed by Zn/H₂O gives:', options: ['Acetaldehyde', 'Formaldehyde', 'Acetone', 'Acetic acid'], answerIndex: 1 },
     ],
   },
+  {
+    slug: 'chemical-kinetics-ncert',
+    title: 'Chemical Kinetics',
+    classLevel: '12',
+    unit: 'NCERT Physical Chemistry',
+    items: [
+      { id: 'ch-ck-1', tag: 'NCERT 4.1', question: 'Unit of rate constant for a first-order reaction is:', options: ['mol L⁻¹ s⁻¹', 's⁻¹', 'L mol⁻¹ s⁻¹', 'L² mol⁻² s⁻¹'], answerIndex: 1 },
+      { id: 'ch-ck-2', tag: 'NCERT 4.2', question: 'Half-life (t₁/₂) of a first-order reaction is:', options: ['Directly proportional to initial concentration', 'Inversely proportional to initial concentration', 'Independent of initial concentration', 'Zero'], answerIndex: 2 },
+    ],
+  },
+  {
+    slug: 'coordination-compounds-ncert',
+    title: 'Coordination Compounds',
+    classLevel: '12',
+    unit: 'NCERT Inorganic Chemistry',
+    items: [
+      { id: 'ch-cc-1', tag: 'NCERT 9.1', question: 'Which of the following is a bidentate ligand?', options: ['NH₃', 'H₂O', 'C₂O₄²⁻ (oxalate)', 'CN⁻'], answerIndex: 2 },
+      { id: 'ch-cc-2', tag: 'NCERT 9.2', question: 'Coordination number of Fe in [Fe(C₂O₄)₃]³⁻ is:', options: ['3', '4', '6', '2'], answerIndex: 2 },
+    ],
+  },
+  {
+    slug: 'aldehydes-ketones-ncert',
+    title: 'Aldehydes, Ketones & Carboxylic Acids',
+    classLevel: '12',
+    unit: 'NCERT Organic Chemistry',
+    items: [
+      { id: 'ch-ak-1', tag: 'NCERT 12.1', question: 'Which reagent distinguishes between aldehydes and ketones (silver mirror test)?', options: ['Lucas reagent', 'Tollen’s reagent', 'Grignard reagent', 'Hinsberg reagent'], answerIndex: 1 },
+      { id: 'ch-ak-2', tag: 'NCERT 12.2', question: 'Aldol condensation is shown by aldehydes/ketones having at least one:', options: ['α-hydrogen', 'β-hydrogen', 'γ-hydrogen', 'No α-hydrogen'], answerIndex: 0 },
+    ],
+  },
 ]

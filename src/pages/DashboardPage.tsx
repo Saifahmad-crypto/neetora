@@ -21,6 +21,10 @@ import { ExamCountdownCard } from '../components/dashboard/ExamCountdownCard'
 import { StatusStrip } from '../components/dashboard/StatusStrip'
 import { TodayPlantWidget } from '../components/forest/StudyForestSection'
 import { AppShell } from '../components/layout/AppShell'
+import { QuickResumeCard } from '../components/ui/QuickResumeCard'
+import { LoFiFocusToggle } from '../components/ui/LoFiFocusToggle'
+import { StudyBadgesWidget } from '../components/ui/StudyBadgesWidget'
+import { ActivityHeatmap } from '../components/ui/ActivityHeatmap'
 import { useAuth } from '../context/AuthContext'
 import { TIME_RANGES, type TimeRangeKey } from '../data/dashboardContent'
 import { fetchPublishedExams } from '../services/examService'
@@ -374,6 +378,7 @@ export function DashboardPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
+          <LoFiFocusToggle />
           <Link
             to="/ncert-practice?mode=sprint"
             className="inline-flex items-center gap-1.5 rounded-full bg-teal-600 px-4 py-2.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-teal-500"

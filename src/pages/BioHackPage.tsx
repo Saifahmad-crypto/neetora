@@ -77,13 +77,17 @@ export default function BioHackPage() {
     Record<string, 'correct' | 'wrong'>
   >({})
   const [progress, setProgress] = useState<ProgressMap>(() => loadProgress())
+  const [chapterSearch, setChapterSearch] = useState('')
 
   const chapters = useMemo(
     () =>
-      BIOHACK_CHAPTERS.filter(
-        (c) => classFilter === 'All' || c.classLevel === classFilter,
-      ),
-    [classFilter],
+      BIOHACK_CHAPTERS.filter((c) => {
+        if (classFilter !== 'All' && c.classLevel !== classFilter) return false
+        const q = chapterSearch.trim().toLowerCase()
+        if (!q) return true
+        return c.title.toLowerCase().includes(q)
+      }),
+    [classFilter, chapterSearch],
   )
 
   const activeChapter = useMemo(
@@ -398,6 +402,14 @@ export default function BioHackPage() {
                     {cls === 'All' ? 'All Classes' : `Class ${cls}`}
                   </button>
                 ))}
+              </div>
+              <input
+                type="search"
+                value={chapterSearch}
+                onChange={(e) => setChapterSearch(e.target.value)}
+                placeholder="Search chapter..."
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs outline-none focus:border-emerald-600 sm:w-56 dark:border-slate-700 dark:bg-slate-800"
+              />
               </div>
               <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                 {chapters.length} Chapters · Select a chapter to start

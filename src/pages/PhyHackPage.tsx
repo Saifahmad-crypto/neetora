@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { QuestionPalette } from '../components/practice/QuestionPalette'
 import { FormulaHintButton } from '../components/practice/FormulaHintButton'
+import { ScratchpadDrawer } from '../components/practice/ScratchpadDrawer'
 import { ShareScorecardButton } from '../components/practice/ShareScorecardButton'
 import { useMcqFocusMode, usePersistedAnswers } from '../components/practice/useMcqFocusMode'
 import { PHYHACK_CHAPTERS } from '../data/phyhack/phyhackData'
@@ -148,6 +149,7 @@ export default function PhyHackPage() {
                   {zenMode ? 'Exit Zen' : 'Zen'}
                 </button>
                 <FormulaHintButton />
+                <ScratchpadDrawer />
                 <ShareScorecardButton
                   title={`Phy Hack: ${activeChapter.title}`}
                   correct={activeChapter.items.filter((i) => answers[i.id] === i.answerIndex).length}

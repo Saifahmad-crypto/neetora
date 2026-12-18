@@ -17,6 +17,16 @@ export function RankPredictorCard() {
             {estimate.rankBand} · <span className="text-emerald-600 dark:text-emerald-400">{estimate.percentile}</span>
           </p>
           <p className="text-xs text-slate-600 dark:text-slate-300">{estimate.seatOutlook}</p>
+          <p className="text-[11px] font-semibold text-indigo-700 dark:text-indigo-300">
+            Probable Colleges:{' '}
+            {score >= 685
+              ? 'AIIMS Delhi, VMMC, MAMC, JIPMER'
+              : score >= 640
+                ? 'KGMU Lucknow, BHU, Seth GS, Top State GMCs'
+                : score >= 590
+                  ? 'State Quota GMCs, ESIC Medical Colleges'
+                  : 'Private / Deemed / State Mop-up Rounds'}
+          </p>
         </div>
         <div className="flex items-center gap-3">
           <input

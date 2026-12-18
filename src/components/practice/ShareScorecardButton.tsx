@@ -18,7 +18,7 @@ export function ShareScorecardButton({
   if (attempted === 0) return null
 
   const accuracy = Math.round((correct / attempted) * 100)
-  const text = `🎯 Neetoraa Scorecard\n📘 ${title}\n✅ Score: ${correct}/${attempted} (${accuracy}% accuracy · ${total} Qs)\nPractice free on Neetoraa!`
+  const text = `🎯 Neetoraa Challenge!\n📘 ${title}\n✅ I scored ${correct}/${attempted} (${accuracy}% · ${total} Qs). Can you beat my score?\n${window.location.origin}`
 
   const handleShare = async () => {
     try {

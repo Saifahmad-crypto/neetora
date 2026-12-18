@@ -15,6 +15,7 @@ import { AppShell } from '../components/layout/AppShell'
 import { RankPredictorCard } from '../components/dashboard/RankPredictorCard'
 import { QuickRandomMockCard } from '../components/dashboard/QuickRandomMockCard'
 import { CustomTestBuilderCard } from '../components/dashboard/CustomTestBuilderCard'
+import { DigitalOmrCard } from '../components/dashboard/DigitalOmrCard'
 import { useAuth } from '../context/AuthContext'
 import type { NcertMcq } from '../data/ncertQuestions'
 import {
@@ -188,6 +189,7 @@ export function MockTestsPage() {
       <RankPredictorCard />
       <QuickRandomMockCard />
       <CustomTestBuilderCard />
+      <DigitalOmrCard />
       {error && (
         <div
           role="alert"

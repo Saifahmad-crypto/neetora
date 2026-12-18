@@ -1,11 +1,14 @@
 import { useMemo, useState } from 'react'
-import { Search, Shield, ShieldCheck, UserCheck, Users } from 'lucide-react'
+import { Download, Eye, Search, Shield, ShieldCheck, UserCheck, Users, X } from 'lucide-react'
 import { updateUserRoleAdmin } from '../../services/adminService'
-import type { StudentProfile, UserRole } from '../../types/database'
+import type { AdminAttemptRow } from '../../services/examService'
+import type { ContentReport, StudentProfile, UserRole } from '../../types/database'
 
 interface AdminUsersPanelProps {
   currentUserId: string
   users: StudentProfile[]
+  attempts?: AdminAttemptRow[]
+  reports?: ContentReport[]
   onUsersChange: (next: StudentProfile[]) => void
   onError: (msg: string | null) => void
 }
@@ -13,12 +16,15 @@ interface AdminUsersPanelProps {
 export function AdminUsersPanel({
   currentUserId,
   users,
+  attempts = [],
+  reports = [],
   onUsersChange,
   onError,
 }: AdminUsersPanelProps) {
   const [query, setQuery] = useState('')
   const [roleFilter, setRoleFilter] = useState<'all' | UserRole>('all')
   const [updatingId, setUpdatingId] = useState<string | null>(null)
+  const [inspectUser, setInspectUser] = useState<StudentProfile | null>(null)
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -167,19 +173,29 @@ export function AdminUsersPanel({
                         </span>
                       </td>
                       <td className="px-4 py-3 text-right">
-                        <button
-                          type="button"
-                          disabled={isSelf || updatingId === u.id}
-                          onClick={() => handleToggleRole(u)}
-                          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-black/10 px-3 py-1 text-[11px] font-semibold text-[#111111] transition hover:bg-black/5 disabled:cursor-not-allowed disabled:opacity-45 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
-                        >
-                          <Shield className="h-3 w-3" />
-                          {updatingId === u.id
-                            ? 'Updating...'
-                            : u.role === 'admin'
-                              ? 'Demote'
-                              : 'Make Admin'}
-                        </button>
+                        <div className="flex items-center justify-end gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => setInspectUser(u)}
+                            className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 transition hover:bg-emerald-100 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300"
+                          >
+                            <Eye className="h-3 w-3" />
+                            <span>360°</span>
+                          </button>
+                          <button
+                            type="button"
+                            disabled={isSelf || updatingId === u.id}
+                            onClick={() => handleToggleRole(u)}
+                            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-black/10 px-3 py-1 text-[11px] font-semibold text-[#111111] transition hover:bg-black/5 disabled:cursor-not-allowed disabled:opacity-45 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                          >
+                            <Shield className="h-3 w-3" />
+                            {updatingId === u.id
+                              ? 'Updating...'
+                              : u.role === 'admin'
+                                ? 'Demote'
+                                : 'Make Admin'}
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   )
@@ -189,6 +205,152 @@ export function AdminUsersPanel({
           </table>
         </div>
       </div>
+
+      {inspectUser && (() => {
+        const userAttempts = attempts.filter((a) => a.user_id === inspectUser.id)
+        const userReports = reports.filter((r) => r.user_id === inspectUser.id)
+        const exportUserJson = () => {
+          const blob = new Blob(
+            [
+              JSON.stringify(
+                {
+                  profile: inspectUser,
+                  attempts: userAttempts,
+                  reports: userReports,
+                },
+                null,
+                2,
+              ),
+            ],
+            { type: 'application/json' },
+          )
+          const url = URL.createObjectURL(blob)
+          const a = document.createElement('a')
+          a.href = url
+          a.download = `neetora-user-${inspectUser.id.slice(0, 8)}.json`
+          a.click()
+          URL.revokeObjectURL(url)
+        }
+        return (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+            <div className="flex max-h-[85vh] w-full max-w-2xl flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-[#0d152a]">
+              <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-3 dark:border-slate-800">
+                <div>
+                  <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                    {inspectUser.full_name} — User 360°
+                  </h3>
+                  <p className="font-mono text-[11px] text-slate-500">
+                    ID: {inspectUser.id} • Role: {inspectUser.role}
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={exportUserJson}
+                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    <span>Export JSON</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setInspectUser(null)}
+                    className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="mt-4 flex-1 space-y-4 overflow-y-auto pr-1 text-xs">
+                <div className="grid grid-cols-2 gap-2.5 rounded-xl bg-slate-50 p-3 dark:bg-[#131d38] sm:grid-cols-3">
+                  <div>
+                    <span className="text-slate-500">NEET Year</span>
+                    <p className="font-semibold">{inspectUser.neet_attempt_year}</p>
+                  </div>
+                  <div>
+                    <span className="text-slate-500">Prep Mode</span>
+                    <p className="font-semibold capitalize">{inspectUser.preparation_mode}</p>
+                  </div>
+                  <div>
+                    <span className="text-slate-500">Language</span>
+                    <p className="font-semibold">{inspectUser.preferred_language}</p>
+                  </div>
+                  <div>
+                    <span className="text-slate-500">Daily Hours</span>
+                    <p className="font-semibold">{inspectUser.daily_study_hours} hrs/day</p>
+                  </div>
+                  <div>
+                    <span className="text-slate-500">Joined</span>
+                    <p className="font-semibold">
+                      {new Date(inspectUser.created_at).toLocaleDateString()}
+                    </p>
+                  </div>
+                  <div>
+                    <span className="text-slate-500">Attempts / Reports</span>
+                    <p className="font-semibold">
+                      {userAttempts.length} tests • {userReports.length} reports
+                    </p>
+                  </div>
+                </div>
+
+                <div>
+                  <h4 className="mb-2 font-semibold text-slate-800 dark:text-slate-200">
+                    Mock Test Attempts ({userAttempts.length})
+                  </h4>
+                  {userAttempts.length === 0 ? (
+                    <p className="text-slate-500">No mock test attempts yet.</p>
+                  ) : (
+                    <div className="space-y-1.5">
+                      {userAttempts.map((a) => (
+                        <div
+                          key={a.id}
+                          className="flex items-center justify-between rounded-xl border border-slate-200 px-3 py-2 dark:border-slate-800"
+                        >
+                          <div>
+                            <p className="font-semibold">
+                              {a.exam?.title ?? `Exam ${a.exam_id.slice(0, 6)}`}
+                            </p>
+                            <p className="text-[11px] text-slate-500">
+                              {new Date(a.started_at).toLocaleString()} • {a.status}
+                            </p>
+                          </div>
+                          <span className="font-mono font-bold text-emerald-700 dark:text-emerald-400">
+                            {a.score ?? 0} marks
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <div>
+                  <h4 className="mb-2 font-semibold text-slate-800 dark:text-slate-200">
+                    Submitted Reports ({userReports.length})
+                  </h4>
+                  {userReports.length === 0 ? (
+                    <p className="text-slate-500">No reports submitted.</p>
+                  ) : (
+                    <div className="space-y-1.5">
+                      {userReports.map((r) => (
+                        <div
+                          key={r.id}
+                          className="rounded-xl border border-slate-200 px-3 py-2 dark:border-slate-800"
+                        >
+                          <p className="font-semibold">{r.reason}</p>
+                          <p className="text-[11px] text-slate-500">
+                            Status: {r.status} • {new Date(r.created_at).toLocaleString()}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        )
+      })()}
     </div>
   )
 }

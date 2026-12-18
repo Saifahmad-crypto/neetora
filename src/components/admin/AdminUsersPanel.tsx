@@ -267,7 +267,7 @@ export function AdminUsersPanel({
         const userAttempts = attempts.filter((a) => a.user_id === inspectUser.id)
         const userReports = reports.filter((r) => r.user_id === inspectUser.id)
         const userLogs = auditLogs.filter(
-          (l) => l.admin_id === inspectUser.id || l.target_id === inspectUser.id,
+          (l) => l.actor_id === inspectUser.id || l.target_id === inspectUser.id,
         )
         const scores = userAttempts.map((a) => a.raw_score ?? 0)
         const bestScore = scores.length ? Math.max(...scores) : 0

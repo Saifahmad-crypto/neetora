@@ -2,13 +2,14 @@ import { useMemo, useState } from 'react'
 import { Download, Eye, Search, Shield, ShieldCheck, UserCheck, Users, X } from 'lucide-react'
 import { updateUserRoleAdmin } from '../../services/adminService'
 import type { AdminAttemptRow } from '../../services/examService'
-import type { ContentReport, StudentProfile, UserRole } from '../../types/database'
+import type { AdminAuditLog, ContentReport, StudentProfile, UserRole } from '../../types/database'
 
 interface AdminUsersPanelProps {
   currentUserId: string
   users: StudentProfile[]
   attempts?: AdminAttemptRow[]
   reports?: ContentReport[]
+  auditLogs?: AdminAuditLog[]
   onUsersChange: (next: StudentProfile[]) => void
   onError: (msg: string | null) => void
 }
@@ -18,6 +19,7 @@ export function AdminUsersPanel({
   users,
   attempts = [],
   reports = [],
+  auditLogs = [],
   onUsersChange,
   onError,
 }: AdminUsersPanelProps) {
@@ -81,6 +83,61 @@ export function AdminUsersPanel({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              const header = [
+                'ID',
+                'Name',
+                'Role',
+                'NEET Year',
+                'Prep Mode',
+                'Language',
+                'Daily Hours',
+                'Attempts',
+                'Best Score',
+                'Avg Score',
+                'Reports',
+                'Joined',
+              ].join(',')
+              const rows = filtered.map((u) => {
+                const ua = attempts.filter((a) => a.user_id === u.id)
+                const scores = ua.map((a) => a.raw_score ?? 0)
+                const best = scores.length ? Math.max(...scores) : 0
+                const avg = scores.length
+                  ? Math.round(scores.reduce((s, x) => s + x, 0) / scores.length)
+                  : 0
+                const ur = reports.filter((r) => r.user_id === u.id).length
+                return [
+                  u.id,
+                  `"${u.full_name.replace(/"/g, '""')}"`,
+                  u.role,
+                  u.neet_attempt_year,
+                  u.preparation_mode,
+                  u.preferred_language,
+                  u.daily_study_hours,
+                  ua.length,
+                  best,
+                  avg,
+                  ur,
+                  new Date(u.created_at).toISOString().slice(0, 10),
+                ].join(',')
+              })
+              const blob = new Blob([[header, ...rows].join('\n')], {
+                type: 'text/csv;charset=utf-8;',
+              })
+              const url = URL.createObjectURL(blob)
+              const a = document.createElement('a')
+              a.href = url
+              a.download = 'neetora-users-report.csv'
+              a.click()
+              URL.revokeObjectURL(url)
+            }}
+            className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-[#131d38] dark:text-slate-200"
+          >
+            <Download className="h-3.5 w-3.5" />
+            <span>Export CSV</span>
+          </button>
           <label className="relative flex items-center">
             <Search className="pointer-events-none absolute left-3 h-3.5 w-3.5 text-[#6b7280]" />
             <input
@@ -209,14 +266,29 @@ export function AdminUsersPanel({
       {inspectUser && (() => {
         const userAttempts = attempts.filter((a) => a.user_id === inspectUser.id)
         const userReports = reports.filter((r) => r.user_id === inspectUser.id)
+        const userLogs = auditLogs.filter(
+          (l) => l.admin_id === inspectUser.id || l.target_id === inspectUser.id,
+        )
+        const scores = userAttempts.map((a) => a.raw_score ?? 0)
+        const bestScore = scores.length ? Math.max(...scores) : 0
+        const avgScore = scores.length
+          ? Math.round(scores.reduce((s, x) => s + x, 0) / scores.length)
+          : 0
         const exportUserJson = () => {
           const blob = new Blob(
             [
               JSON.stringify(
                 {
                   profile: inspectUser,
+                  summary: {
+                    attemptsCount: userAttempts.length,
+                    bestScore,
+                    avgScore,
+                    reportsCount: userReports.length,
+                  },
                   attempts: userAttempts,
                   reports: userReports,
+                  auditLogs: userLogs,
                 },
                 null,
                 2,
@@ -292,6 +364,12 @@ export function AdminUsersPanel({
                       {userAttempts.length} tests • {userReports.length} reports
                     </p>
                   </div>
+                  <div>
+                    <span className="text-slate-500">Best / Avg Score</span>
+                    <p className="font-semibold text-emerald-700 dark:text-emerald-400">
+                      {bestScore} / {avgScore} marks
+                    </p>
+                  </div>
                 </div>
 
                 <div>
@@ -340,6 +418,30 @@ export function AdminUsersPanel({
                           <p className="font-semibold">{r.description}</p>
                           <p className="text-[11px] text-slate-500">
                             Status: {r.status} • {new Date(r.created_at).toLocaleString()}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                <div>
+                  <h4 className="mb-2 font-semibold text-slate-800 dark:text-slate-200">
+                    Activity & Audit Timeline ({userLogs.length})
+                  </h4>
+                  {userLogs.length === 0 ? (
+                    <p className="text-slate-500">No audit activity recorded.</p>
+                  ) : (
+                    <div className="space-y-1.5">
+                      {userLogs.slice(0, 15).map((l) => (
+                        <div
+                          key={l.id}
+                          className="rounded-xl border border-slate-200 px-3 py-2 dark:border-slate-800"
+                        >
+                          <p className="font-mono text-[11px] font-semibold">
+                            {l.action}
+                          </p>
+                          <p className="text-[11px] text-slate-500">
+                            {new Date(l.created_at).toLocaleString()}
                           </p>
                         </div>
                       ))}

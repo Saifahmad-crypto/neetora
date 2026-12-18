@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { CheckCircle2, Flag, MessageSquareWarning } from 'lucide-react'
 import { resolveContentReportAdmin } from '../../services/adminService'
+import { NCERT_QUESTION_BANK } from '../../data/ncertQuestions'
 import type { ContentReport } from '../../types/database'
 
 interface AdminModerationPanelProps {
@@ -135,6 +136,33 @@ export function AdminModerationPanel({
               <p className="mt-2.5 text-xs text-[#111111] dark:text-slate-100">
                 {r.description}
               </p>
+
+              {(() => {
+                const matchedQ = NCERT_QUESTION_BANK.find(
+                  (q) => q.id === r.target_id,
+                )
+                if (!matchedQ) return null
+                return (
+                  <div className="mt-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs dark:border-slate-800 dark:bg-slate-950/60">
+                    <div className="flex items-center gap-2 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
+                      <span>{matchedQ.subject}</span>
+                      <span>•</span>
+                      <span>{matchedQ.chapter}</span>
+                    </div>
+                    <p className="mt-1 font-medium text-slate-800 dark:text-slate-200">
+                      {matchedQ.question}
+                    </p>
+                    {matchedQ.correctIndex !== null && (
+                      <p className="mt-1 text-[11px] text-slate-500">
+                        Answer:{' '}
+                        <span className="font-semibold text-slate-700 dark:text-slate-300">
+                          {matchedQ.options[matchedQ.correctIndex]}
+                        </span>
+                      </p>
+                    )}
+                  </div>
+                )
+              })()}
 
               <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center">
                 <input

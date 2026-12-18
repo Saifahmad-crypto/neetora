@@ -96,8 +96,8 @@ export function SignUpPage() {
     setOtpMessage(null)
 
     const cleanOtp = otp.replace(/\D/g, '')
-    if (cleanOtp.length !== 6) {
-      setError('Please enter the 6-digit OTP sent to your email.')
+    if (cleanOtp.length < 6 || cleanOtp.length > 8) {
+      setError('Please enter the 6 to 8-digit OTP sent to your email.')
       return
     }
 
@@ -126,15 +126,15 @@ export function SignUpPage() {
       return
     }
     setResendCooldown(30)
-    setOtpMessage('A new 6-digit OTP has been sent to your email.')
+    setOtpMessage('A new verification OTP has been sent to your email.')
   }
 
   if (confirmationSent) {
     return (
       <AuthLayout
         badge="Verify Email OTP"
-        title="Enter 6-digit OTP"
-        subtitle={`We sent a 6-digit verification code to ${email}`}
+        title="Enter Verification OTP"
+        subtitle={`We sent a verification code to ${email}`}
       >
         <form onSubmit={handleVerifyOtp} className="space-y-4" noValidate>
           {error && (
@@ -168,22 +168,22 @@ export function SignUpPage() {
               htmlFor="signup-otp"
               className="block text-sm font-medium text-[#111315]"
             >
-              6-Digit Verification Code
+              Email Verification Code
             </label>
             <input
               id="signup-otp"
               type="text"
               inputMode="numeric"
               autoComplete="one-time-code"
-              maxLength={6}
+              maxLength={8}
               required
               value={otp}
-              onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
+              onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 8))}
               placeholder="000000"
               className="mt-1.5 block w-full rounded-xl border border-[#111315]/15 bg-[#f6f7f8] px-4 py-3 text-center font-mono text-xl font-bold tracking-[0.45em] text-[#111315] placeholder:text-[#5f666d]/40 focus:border-[#144d2b] focus:bg-white focus:outline-none"
             />
             <p className="mt-1.5 text-xs text-[#5f666d]">
-              Check your inbox/spam for the 6-digit OTP (or click the confirmation link if shown).
+              Check your inbox/spam for the 6–8 digit OTP (or click the confirmation link if shown).
             </p>
           </div>
 
@@ -191,7 +191,7 @@ export function SignUpPage() {
             type="submit"
             variant="primary"
             size="lg"
-            disabled={verifyingOtp || otp.length !== 6}
+            disabled={verifyingOtp || otp.length < 6}
             className="w-full"
           >
             {verifyingOtp ? (
@@ -202,7 +202,7 @@ export function SignUpPage() {
             ) : (
               <>
                 <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                <span>Verify 6-Digit OTP</span>
+                <span>Verify OTP</span>
               </>
             )}
           </Button>

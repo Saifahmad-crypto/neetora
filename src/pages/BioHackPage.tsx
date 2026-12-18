@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { showToast } from '../components/ui/Toast'
 import {
   CheckCircle2,
   ChevronLeft,
@@ -78,6 +79,8 @@ export default function BioHackPage() {
   >({})
   const [progress, setProgress] = useState<ProgressMap>(() => loadProgress())
   const [chapterSearch, setChapterSearch] = useState('')
+  const [fontSize, setFontSize] = useState<'sm' | 'md' | 'lg'>('md')
+  const touchStartX = useRef<number | null>(null)
 
   const chapters = useMemo(
     () =>

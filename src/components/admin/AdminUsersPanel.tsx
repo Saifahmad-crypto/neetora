@@ -309,14 +309,14 @@ export function AdminUsersPanel({
                         >
                           <div>
                             <p className="font-semibold">
-                              {a.exam?.title ?? `Exam ${a.exam_id.slice(0, 6)}`}
+                              {a.exams?.title ?? `Exam ${a.exam_id.slice(0, 6)}`}
                             </p>
                             <p className="text-[11px] text-slate-500">
                               {new Date(a.started_at).toLocaleString()} • {a.status}
                             </p>
                           </div>
                           <span className="font-mono font-bold text-emerald-700 dark:text-emerald-400">
-                            {a.score ?? 0} marks
+                            {a.total_score ?? 0} marks
                           </span>
                         </div>
                       ))}
@@ -337,7 +337,7 @@ export function AdminUsersPanel({
                           key={r.id}
                           className="rounded-xl border border-slate-200 px-3 py-2 dark:border-slate-800"
                         >
-                          <p className="font-semibold">{r.reason}</p>
+                          <p className="font-semibold">{r.description}</p>
                           <p className="text-[11px] text-slate-500">
                             Status: {r.status} • {new Date(r.created_at).toLocaleString()}
                           </p>

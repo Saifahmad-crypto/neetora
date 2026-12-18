@@ -21,6 +21,7 @@ import { AdminSecurityPanel } from '../components/admin/AdminSecurityPanel'
 import { AdminUsersPanel } from '../components/admin/AdminUsersPanel'
 import { AppShell } from '../components/layout/AppShell'
 import { useAuth } from '../context/AuthContext'
+import { NCERT_QUESTION_BANK } from '../data/ncertQuestions'
 import {
   fetchAllUsersAdmin,
   fetchAuditLogsAdmin,
@@ -97,6 +98,50 @@ export function AdminExamPage() {
   const [correctOpt, setCorrectOpt] = useState(0)
   const [qExplanation, setQExplanation] = useState('')
   const [addingQ, setAddingQ] = useState(false)
+
+  // Import from existing web question bank
+  const [bankOpen, setBankOpen] = useState(false)
+  const [bankSubject, setBankSubject] = useState<NeetSubject | 'All'>('All')
+  const [bankSearch, setBankSearch] = useState('')
+  const [bankSelectedIds, setBankSelectedIds] = useState<string[]>([])
+  const [importingBank, setImportingBank] = useState(false)
+
+  const handleImportFromBank = async () => {
+    if (!selectedExam || bankSelectedIds.length === 0) return
+    setImportingBank(true)
+    setError(null)
+    try {
+      const chosen = NCERT_QUESTION_BANK.filter(
+        (q) =>
+          bankSelectedIds.includes(q.id) &&
+          q.options.length >= 4 &&
+          q.correctIndex !== null,
+      )
+      for (let i = 0; i < chosen.length; i++) {
+        const q = chosen[i]
+        await createExamQuestion({
+          exam_id: selectedExam.id,
+          subject: q.subject,
+          question_text: q.question,
+          image_url: q.imageUrl ?? null,
+          options: q.options.slice(0, 4),
+          correct_option: q.correctIndex ?? 0,
+          explanation: q.explanation || null,
+          order_index: questions.length + i,
+        })
+      }
+      const updated = await fetchExamQuestions(selectedExam.id)
+      setQuestions(updated)
+      setBankSelectedIds([])
+      setBankOpen(false)
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : 'Could not import questions.',
+      )
+    } finally {
+      setImportingBank(false)
+    }
+  }
 
   // Result verification state
   const [inspectAttemptId, setInspectAttemptId] = useState<string | null>(null)
@@ -670,23 +715,33 @@ export function AdminExamPage() {
                   onSubmit={handleAddQuestion}
                   className="space-y-3.5 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]"
                 >
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="text-base font-semibold">
                       Add question to {selectedExam.title}
                     </h3>
-                    <select
-                      value={qSubject}
-                      onChange={(e) =>
-                        setQSubject(e.target.value as NeetSubject)
-                      }
-                      className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs dark:border-slate-700 dark:bg-[#131d38]"
-                    >
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setBankOpen(true)}
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-100 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300"
+                      >
+                        <BookOpen className="h-3.5 w-3.5" />
+                        <span>Import from Bank</span>
+                      </button>
+                      <select
+                        value={qSubject}
+                        onChange={(e) =>
+                          setQSubject(e.target.value as NeetSubject)
+                        }
+                        className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs dark:border-slate-700 dark:bg-[#131d38]"
+                      >
                       {SUBJECTS.map((s) => (
                         <option key={s} value={s}>
                           {s}
                         </option>
                       ))}
-                    </select>
+                      </select>
+                    </div>
                   </div>
 
                   <textarea
@@ -946,6 +1001,135 @@ export function AdminExamPage() {
               </article>
             ))
           )}
+        </div>
+      )}
+
+      {bankOpen && selectedExam && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+          <div className="flex max-h-[85vh] w-full max-w-2xl flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-xl dark:border-slate-800 dark:bg-[#0d152a]">
+            <div className="flex items-center justify-between gap-3 border-b border-slate-200 pb-3 dark:border-slate-800">
+              <div>
+                <h3 className="text-base font-semibold">
+                  Import from Web Question Bank
+                </h3>
+                <p className="text-xs text-slate-500">
+                  Select existing NEET questions to add to {selectedExam.title}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setBankOpen(false)}
+                className="rounded-lg px-2.5 py-1 text-xs font-medium text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+              >
+                Close
+              </button>
+            </div>
+
+            <div className="mt-3 flex flex-wrap gap-2">
+              <select
+                value={bankSubject}
+                onChange={(e) =>
+                  setBankSubject(e.target.value as NeetSubject | 'All')
+                }
+                className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs dark:border-slate-700 dark:bg-[#131d38]"
+              >
+                <option value="All">All Subjects</option>
+                {SUBJECTS.map((s) => (
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
+                ))}
+              </select>
+              <input
+                type="text"
+                value={bankSearch}
+                onChange={(e) => setBankSearch(e.target.value)}
+                placeholder="Search chapter or question..."
+                className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs outline-none focus:border-emerald-500 dark:border-slate-700 dark:bg-[#131d38]"
+              />
+            </div>
+
+            <div className="mt-3 flex-1 space-y-2 overflow-y-auto pr-1">
+              {NCERT_QUESTION_BANK.filter((q) => {
+                if (q.correctIndex === null || q.options.length < 4) return false
+                if (bankSubject !== 'All' && q.subject !== bankSubject)
+                  return false
+                if (
+                  questions.some(
+                    (existing) => existing.question_text === q.question,
+                  )
+                )
+                  return false
+                const term = bankSearch.trim().toLowerCase()
+                if (!term) return true
+                return (
+                  q.question.toLowerCase().includes(term) ||
+                  q.chapter.toLowerCase().includes(term)
+                )
+              })
+                .slice(0, 60)
+                .map((q) => {
+                  const checked = bankSelectedIds.includes(q.id)
+                  return (
+                    <label
+                      key={q.id}
+                      className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 text-xs transition ${
+                        checked
+                          ? 'border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/30'
+                          : 'border-slate-200 hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-[#131d38]'
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        onChange={(e) =>
+                          setBankSelectedIds((prev) =>
+                            e.target.checked
+                              ? [...prev, q.id]
+                              : prev.filter((id) => id !== q.id),
+                          )
+                        }
+                        className="mt-0.5 h-4 w-4 accent-emerald-600"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-2 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
+                          <span>{q.subject}</span>
+                          <span>•</span>
+                          <span>{q.chapter}</span>
+                        </div>
+                        <p className="mt-1 line-clamp-2 text-slate-800 dark:text-slate-200">
+                          {q.question}
+                        </p>
+                      </div>
+                    </label>
+                  )
+                })}
+            </div>
+
+            <div className="mt-3 flex items-center justify-between border-t border-slate-200 pt-3 dark:border-slate-800">
+              <span className="text-xs text-slate-500">
+                {bankSelectedIds.length} selected
+              </span>
+              <button
+                type="button"
+                disabled={bankSelectedIds.length === 0 || importingBank}
+                onClick={handleImportFromBank}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-emerald-700 disabled:opacity-50"
+              >
+                {importingBank ? (
+                  <>
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    <span>Importing...</span>
+                  </>
+                ) : (
+                  <>
+                    <Plus className="h-3.5 w-3.5" />
+                    <span>Add Selected ({bankSelectedIds.length})</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </AppShell>

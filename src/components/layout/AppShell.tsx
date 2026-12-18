@@ -708,6 +708,7 @@ export function AppShell({
           })}
         </nav>
       )}
+      <StatusBanners />
       <OnboardingTourModal />
       <ToastContainer />
     </div>

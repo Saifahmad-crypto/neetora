@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Award, Clock, Layers, ShieldAlert } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { showToast } from '../ui/Toast'
+import { OmrAndAnalyticsWidget } from './OmrAndAnalyticsWidget'
 
 type Category = 'General' | 'OBC' | 'EWS' | 'SC' | 'ST'
 
@@ -150,6 +151,8 @@ export function ExamStrategyTools() {
           {status}
         </p>
       </div>
+
+      <OmrAndAnalyticsWidget />
     </div>
   )
 }

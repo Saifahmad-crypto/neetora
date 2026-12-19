@@ -102,3 +102,9 @@
   overflow: hidden;
   background-color: var(--bg-surface);
 }
+
+/* Copy-protected exam mode */
+.exam-no-select {
+  -webkit-user-select: none;
+  user-select: none;
+}

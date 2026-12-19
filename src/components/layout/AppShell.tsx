@@ -326,6 +326,7 @@ export function AppShell({
                           { label: 'Bio Hack', to: '/bio-hack' },
                           { label: 'NEET Toolkit', to: '/neet-toolkit' },
                           { label: 'Leaderboard', to: '/leaderboard' },
+                          { label: 'Report Bug', to: '/report-bug' },
                           { label: 'Phy Hack', to: '/phy-hack' },
                           { label: 'Chem Hack', to: '/chem-hack' },
                         ].map((sub) => {

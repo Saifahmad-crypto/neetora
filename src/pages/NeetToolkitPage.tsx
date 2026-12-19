@@ -12,6 +12,7 @@ import {
 } from 'lucide-react'
 import { AppShell } from '../components/layout/AppShell'
 import { ExamStrategyTools } from '../components/exam/ExamStrategyTools'
+import { NcertMasteryTools } from '../components/toolkit/NcertMasteryTools'
 import { NeetRevisionHub } from '../components/toolkit/NeetRevisionHub'
 import { showToast } from '../components/ui/Toast'
 
@@ -233,6 +234,7 @@ export function NeetToolkitPage() {
                 </ul>
               </div>
             </div>
+            <NcertMasteryTools />
           </div>
         )}
 

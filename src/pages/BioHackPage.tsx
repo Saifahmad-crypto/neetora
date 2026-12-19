@@ -80,6 +80,7 @@ export default function BioHackPage() {
   const [progress, setProgress] = useState<ProgressMap>(() => loadProgress())
   const [chapterSearch, setChapterSearch] = useState('')
   const [fontSize, setFontSize] = useState<'sm' | 'md' | 'lg'>('md')
+  const [shuffleSeed, setShuffleSeed] = useState(0)
   const touchStartX = useRef<number | null>(null)
 
   const chapters = useMemo(
@@ -103,12 +104,18 @@ export default function BioHackPage() {
 
   const items = useMemo(() => {
     if (!activeChapter) return []
-    return activeChapter.items.filter((item) => {
+    const filtered = activeChapter.items.filter((item) => {
       if (typeFilter === 'All') return true
       if (typeFilter === 'review') return progress[item.id] === 'review'
       return item.type === typeFilter
     })
-  }, [activeChapter, typeFilter, progress])
+    if (shuffleSeed === 0) return filtered
+    return [...filtered].sort(
+      (a, b) =>
+        ((a.id.charCodeAt(0) + shuffleSeed) % 17) -
+        ((b.id.charCodeAt(0) + shuffleSeed) % 17),
+    )
+  }, [activeChapter, typeFilter, progress, shuffleSeed])
 
   const safeIndex = items.length > 0 ? Math.min(cardIndex, items.length - 1) : 0
   const currentItem: BioHackItem | undefined = items[safeIndex]
@@ -598,6 +605,17 @@ export default function BioHackPage() {
                     {sz}
                   </button>
                 ))}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShuffleSeed((s) => s + 1)
+                    setCardIndex(0)
+                    showToast('Questions shuffled!')
+                  }}
+                  className="rounded-lg bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200"
+                >
+                  Shuffle
+                </button>
                 <button
                   type="button"
                   onClick={() => {

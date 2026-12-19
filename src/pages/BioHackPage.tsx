@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useAuth } from '../context/AuthContext'
+import { syncStudyStatsToSupabase } from '../services/studySyncService'
 import { showToast } from '../components/ui/Toast'
 import {
   CheckCircle2,
@@ -64,6 +66,7 @@ function renderPromptWithBlanks(
 }
 
 export default function BioHackPage() {
+  const { user } = useAuth()
   const [classFilter, setClassFilter] = useState<'All' | '11' | '12'>('All')
   const [typeFilter, setTypeFilter] = useState<FilterType>('All')
   const [viewMode, setViewMode] = useState<'focus' | 'list'>('focus')
@@ -127,6 +130,12 @@ export default function BioHackPage() {
       ).length,
     [activeChapter, progress],
   )
+
+  useEffect(() => {
+    if (!user?.id) return
+    const totalMastered = Object.values(progress).filter((v) => v === 'mastered').length
+    syncStudyStatsToSupabase(user.id, { biohack_mastered: totalMastered })
+  }, [user?.id, progress])
 
   const markProgress = useCallback(
     (id: string, status: 'mastered' | 'review') => {

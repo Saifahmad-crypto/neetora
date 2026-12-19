@@ -3,6 +3,7 @@ import { OnboardingTourModal } from '../onboarding/OnboardingTourModal'
 import { ToastContainer } from '../ui/Toast'
 import { KeyboardShortcutsModal } from '../ui/KeyboardShortcutsModal'
 import { WhatsNewModal } from '../ui/WhatsNewModal'
+import { InstallAppBanner } from '../ui/InstallAppBanner'
 import { StatusBanners } from './StatusBanners'
 import {
   Archive,
@@ -736,6 +737,7 @@ export function AppShell({
       <ToastContainer />
       <KeyboardShortcutsModal />
       <WhatsNewModal />
+      <InstallAppBanner />
       <BackToTopButton />
     </div>
   )

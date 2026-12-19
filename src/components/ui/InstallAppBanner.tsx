@@ -1,0 +1,58 @@
+import { useEffect, useState } from 'react'
+import { Download, X } from 'lucide-react'
+
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>
+}
+
+export function InstallAppBanner() {
+  const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null)
+  const [dismissed, setDismissed] = useState(false)
+
+  useEffect(() => {
+    const handler = (e: Event) => {
+      e.preventDefault()
+      setDeferred(e as BeforeInstallPromptEvent)
+    }
+    window.addEventListener('beforeinstallprompt', handler)
+    return () => window.removeEventListener('beforeinstallprompt', handler)
+  }, [])
+
+  if (!deferred || dismissed) return null
+
+  return (
+    <div className="fixed bottom-20 left-4 right-4 z-40 mx-auto flex max-w-md items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-white p-3.5 shadow-xl sm:bottom-6 dark:border-emerald-800 dark:bg-[#0d152a]">
+      <div>
+        <p className="text-xs font-bold text-slate-900 dark:text-white">
+          Install NEETORA App
+        </p>
+        <p className="text-[11px] text-slate-500">
+          Faster access &amp; offline BioHack revision
+        </p>
+      </div>
+      <div className="flex items-center gap-1.5">
+        <button
+          type="button"
+          onClick={async () => {
+            await deferred.prompt()
+            await deferred.userChoice
+            setDeferred(null)
+          }}
+          className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700"
+        >
+          <Download className="h-3.5 w-3.5" />
+          <span>Install</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setDismissed(true)}
+          aria-label="Dismiss install prompt"
+          className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+        >
+          <X className="h-4 w-4" />
+        </button>
+      </div>
+    </div>
+  )
+}

@@ -3,6 +3,7 @@ import { Award, Clock, Layers, ShieldAlert } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { showToast } from '../ui/Toast'
 import { OmrAndAnalyticsWidget } from './OmrAndAnalyticsWidget'
+import { SubjectAccuracyAndRankWidget } from './SubjectAccuracyAndRankWidget'
 
 type Category = 'General' | 'OBC' | 'EWS' | 'SC' | 'ST'
 
@@ -153,6 +154,7 @@ export function ExamStrategyTools() {
       </div>
 
       <OmrAndAnalyticsWidget />
+      <SubjectAccuracyAndRankWidget />
     </div>
   )
 }

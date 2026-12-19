@@ -370,6 +370,13 @@ export function AdminUsersPanel({
                       {bestScore} / {avgScore} marks
                     </p>
                   </div>
+                  <div>
+                    <span className="text-slate-500">Study Stats (Synced)</span>
+                    <p className="font-semibold">
+                      {Number((inspectUser as unknown as Record<string, unknown>).questions_solved ?? 0)} Qs · Drill{' '}
+                      {Number((inspectUser as unknown as Record<string, unknown>).drill_best ?? 0)}
+                    </p>
+                  </div>
                 </div>
 
                 <div>

@@ -409,8 +409,16 @@ export default function BioHackPage() {
               <input
                 type="search"
                 value={chapterSearch}
-                onChange={(e) => setChapterSearch(e.target.value)}
-                placeholder="Search chapter..."
+                onChange={(e) => {
+                  const val = e.target.value
+                  setChapterSearch(val)
+                  const num = Number(val.trim())
+                  if (Number.isInteger(num) && num >= 1 && num <= BIOHACK_CHAPTERS.length) {
+                    setSelectedSlug(BIOHACK_CHAPTERS[num - 1].slug)
+                    setCardIndex(0)
+                  }
+                }}
+                placeholder="Search chapter or # (1-32)..."
                 className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs outline-none focus:border-emerald-600 sm:w-56 dark:border-slate-700 dark:bg-slate-800"
               />
               <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">

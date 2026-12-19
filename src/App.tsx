@@ -59,6 +59,9 @@ const BioHackPage = lazy(() => import('./pages/BioHackPage'))
 const NeetToolkitPage = lazy(() =>
   import('./pages/NeetToolkitPage').then((m) => ({ default: m.NeetToolkitPage })),
 )
+const NotFoundPage = lazy(() =>
+  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })),
+)
 const PhyHackPage = lazy(() => import('./pages/PhyHackPage'))
 const ChemHackPage = lazy(() => import('./pages/ChemHackPage'))
 const JeePracticePage = lazy(() => import('./pages/JeePracticePage'))
@@ -249,6 +252,7 @@ export function App() {
                   <Route path="/onboarding" element={<OnboardingPage />} />
 
                   <Route path="*" element={<Navigate to="/" replace />} />
+                  <Route path="*" element={<NotFoundPage />} />
                 </Routes>
               </Suspense>
               </AppErrorBoundary>

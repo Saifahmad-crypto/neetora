@@ -103,6 +103,12 @@ export function AppShell({
   const activeQuery = onSearchChange ? searchQuery : localQuery
 
   useEffect(() => {
+    if (title) {
+      document.title = `${title} | NEETORA`
+    }
+  }, [title])
+
+  useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
@@ -117,6 +123,12 @@ export function AppShell({
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [])
+
+  useEffect(() => {
+    if (title) {
+      document.title = `${title} | NEETORA`
+    }
+  }, [title])
 
   useEffect(() => {
     if (!mobileOpen) return
@@ -159,6 +171,12 @@ export function AppShell({
   const [avatarColor, setAvatarColor] = useState<string>(() => {
     try { return localStorage.getItem('neetora_avatar_color') ?? '#e8908c' } catch { return '#e8908c' }
   })
+
+  useEffect(() => {
+    if (title) {
+      document.title = `${title} | NEETORA`
+    }
+  }, [title])
 
   useEffect(() => {
     const sync = () => {

@@ -8,6 +8,7 @@ import {
   Volume2,
 } from 'lucide-react'
 import { showToast } from '../ui/Toast'
+import { AiStudyToolsWidget } from './AiStudyToolsWidget'
 
 export function NeetRevisionHub() {
   const [currentScore, setCurrentScore] = useState(540)
@@ -180,6 +181,8 @@ export function NeetRevisionHub() {
           <span>20. Battery Saver: {batterySaver ? 'ON' : 'OFF'}</span>
         </button>
       </div>
+
+      <AiStudyToolsWidget />
     </div>
   )
 }

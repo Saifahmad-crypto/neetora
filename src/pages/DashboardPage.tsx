@@ -25,6 +25,7 @@ import { QuickResumeCard } from '../components/ui/QuickResumeCard'
 import { LoFiFocusToggle } from '../components/ui/LoFiFocusToggle'
 import { StudyBadgesWidget } from '../components/ui/StudyBadgesWidget'
 import { ActivityHeatmap } from '../components/ui/ActivityHeatmap'
+import { DailyNcertFact } from '../components/ui/DailyNcertFact'
 import { useAuth } from '../context/AuthContext'
 import { TIME_RANGES, type TimeRangeKey } from '../data/dashboardContent'
 import { fetchPublishedExams } from '../services/examService'
@@ -873,6 +874,9 @@ export function DashboardPage() {
           accuracyPct={84}
         />
         <ActivityHeatmap dailyCounts={{}} />
+      </div>
+      <div className="mt-4">
+        <DailyNcertFact />
       </div>
     </AppShell>
   )

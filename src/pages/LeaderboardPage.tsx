@@ -40,8 +40,7 @@ export function LeaderboardPage() {
           accuracy: Math.max(74, 91 - idx * 2),
         }))
         setCompetitors(liveRows)
-      })
-      .catch(() => {})
+      }, () => {})
     return () => {
       active = false
     }

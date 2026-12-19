@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { OnboardingTourModal } from '../onboarding/OnboardingTourModal'
 import { ToastContainer } from '../ui/Toast'
+import { KeyboardShortcutsModal } from '../ui/KeyboardShortcutsModal'
 import { StatusBanners } from './StatusBanners'
 import {
   Archive,
@@ -731,6 +732,7 @@ export function AppShell({
       <StatusBanners />
       <OnboardingTourModal />
       <ToastContainer />
+      <KeyboardShortcutsModal />
       <BackToTopButton />
     </div>
   )

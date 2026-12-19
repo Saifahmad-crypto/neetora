@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { OnboardingTourModal } from '../onboarding/OnboardingTourModal'
 import { ToastContainer } from '../ui/Toast'
+import { BackToTopButton } from '../ui/BackToTopButton'
 import { StatusBanners } from './StatusBanners'
 import {
   Archive,
@@ -304,6 +305,7 @@ export function AppShell({
                       <ul className="mt-1 space-y-1 pl-7">
                         {[
                           { label: 'Bio Hack', to: '/bio-hack' },
+                          { label: 'NEET Toolkit', to: '/neet-toolkit' },
                           { label: 'Phy Hack', to: '/phy-hack' },
                           { label: 'Chem Hack', to: '/chem-hack' },
                         ].map((sub) => {
@@ -711,6 +713,7 @@ export function AppShell({
       <StatusBanners />
       <OnboardingTourModal />
       <ToastContainer />
+      <BackToTopButton />
     </div>
   )
 }

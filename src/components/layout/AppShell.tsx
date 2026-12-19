@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { OnboardingTourModal } from '../onboarding/OnboardingTourModal'
 import { ToastContainer } from '../ui/Toast'
-import { BackToTopButton } from '../ui/BackToTopButton'
 import { StatusBanners } from './StatusBanners'
 import {
   Archive,

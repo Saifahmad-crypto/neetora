@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Award, Flame, Medal, Trophy } from 'lucide-react'
 import { AppShell } from '../components/layout/AppShell'
 import { useAuth } from '../context/AuthContext'
+import { ShareRankCard } from '../components/ui/ShareRankCard'
 
 type BoardTab = 'weekly' | 'all-time' | 'mocks'
 
@@ -55,6 +56,8 @@ export function LeaderboardPage() {
             </div>
           </div>
         </div>
+
+        <ShareRankCard name={myName} rank={7} score={595} accuracy={84} />
 
         {/* Filter Tabs */}
         <div className="flex gap-2">

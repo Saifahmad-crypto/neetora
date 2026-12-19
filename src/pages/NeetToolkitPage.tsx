@@ -11,6 +11,7 @@ import {
   Sparkles,
 } from 'lucide-react'
 import { AppShell } from '../components/layout/AppShell'
+import { ExamStrategyTools } from '../components/exam/ExamStrategyTools'
 import { NeetRevisionHub } from '../components/toolkit/NeetRevisionHub'
 import { showToast } from '../components/ui/Toast'
 
@@ -314,6 +315,7 @@ export function NeetToolkitPage() {
                 Biology: Genetics &amp; Biotech (~18 Qs), Human Physiology (~16 Qs) · Physics: Current Electricity &amp; Optics · Chemistry: GOC &amp; Coordination Compounds.
               </p>
             </div>
+            <ExamStrategyTools />
           </div>
         )}
 

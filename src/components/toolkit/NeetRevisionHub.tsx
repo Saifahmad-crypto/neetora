@@ -9,6 +9,7 @@ import {
 } from 'lucide-react'
 import { showToast } from '../ui/Toast'
 import { AiStudyToolsWidget } from './AiStudyToolsWidget'
+import { PlannerHabitsWidget } from './PlannerHabitsWidget'
 
 export function NeetRevisionHub() {
   const [currentScore, setCurrentScore] = useState(540)
@@ -183,6 +184,7 @@ export function NeetRevisionHub() {
       </div>
 
       <AiStudyToolsWidget />
+      <PlannerHabitsWidget />
     </div>
   )
 }

@@ -14,6 +14,7 @@ import { AppShell } from '../components/layout/AppShell'
 import { ExamStrategyTools } from '../components/exam/ExamStrategyTools'
 import { NcertMasteryTools } from '../components/toolkit/NcertMasteryTools'
 import { NeetRevisionHub } from '../components/toolkit/NeetRevisionHub'
+import { StudentPowerHub } from '../components/toolkit/StudentPowerHub'
 import { showToast } from '../components/ui/Toast'
 
 type ToolkitTab = 'bio' | 'phychem' | 'exam' | 'prod'
@@ -408,6 +409,7 @@ export function NeetToolkitPage() {
                 <span>Share Progress Summary</span>
               </button>
             </div>
+            <StudentPowerHub />
           </div>
         )}
 

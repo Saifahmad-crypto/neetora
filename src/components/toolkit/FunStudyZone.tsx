@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Award, Dices, GraduationCap, Shuffle, Smile, Sparkles } from 'lucide-react'
 import { showToast } from '../ui/Toast'
+import { FunChallengesPack } from './FunChallengesPack'
 
 const MOODS = [
   { emoji: '🔥', label: 'Ready', tip: 'Full Josh! Aaj 50 PYQs + 1 BioHack chapter khatam karo!' },
@@ -236,6 +237,8 @@ export function FunStudyZone() {
           </button>
         </div>
       </div>
+
+      <FunChallengesPack />
     </div>
   )
 }

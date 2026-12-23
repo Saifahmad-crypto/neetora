@@ -15,6 +15,7 @@ import { ExamStrategyTools } from '../components/exam/ExamStrategyTools'
 import { NcertMasteryTools } from '../components/toolkit/NcertMasteryTools'
 import { NeetRevisionHub } from '../components/toolkit/NeetRevisionHub'
 import { StudentPowerHub } from '../components/toolkit/StudentPowerHub'
+import { FunStudyZone } from '../components/toolkit/FunStudyZone'
 import { showToast } from '../components/ui/Toast'
 
 type ToolkitTab = 'bio' | 'phychem' | 'exam' | 'prod'
@@ -410,6 +411,7 @@ export function NeetToolkitPage() {
               </button>
             </div>
             <StudentPowerHub />
+            <FunStudyZone />
           </div>
         )}
 

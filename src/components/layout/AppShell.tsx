@@ -113,7 +113,11 @@ export function AppShell({
     if (title) {
       document.title = `${title} | NEETORA`
     }
-  }, [title])
+    if (subtitle) {
+      const meta = document.querySelector('meta[name="description"]')
+      if (meta) meta.setAttribute('content', subtitle)
+    }
+  }, [title, subtitle])
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -135,7 +139,11 @@ export function AppShell({
     if (title) {
       document.title = `${title} | NEETORA`
     }
-  }, [title])
+    if (subtitle) {
+      const meta = document.querySelector('meta[name="description"]')
+      if (meta) meta.setAttribute('content', subtitle)
+    }
+  }, [title, subtitle])
 
   useEffect(() => {
     if (!mobileOpen) return
@@ -183,7 +191,11 @@ export function AppShell({
     if (title) {
       document.title = `${title} | NEETORA`
     }
-  }, [title])
+    if (subtitle) {
+      const meta = document.querySelector('meta[name="description"]')
+      if (meta) meta.setAttribute('content', subtitle)
+    }
+  }, [title, subtitle])
 
   useEffect(() => {
     const sync = () => {
@@ -662,7 +674,7 @@ export function AppShell({
                 />
               </Link>
               <span>
-                &copy; 2026 · Built by{' '}
+                &copy; {new Date().getFullYear()} · Built by{' '}
                 <Link
                   to="/about"
                   className="font-semibold text-[#111111] hover:underline dark:text-slate-200"

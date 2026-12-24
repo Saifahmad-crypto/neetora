@@ -27,6 +27,7 @@ interface DataTableProps<T> {
   emptyMessage?: string
   defaultSortKey?: string
   defaultSortDir?: 'asc' | 'desc'
+  pageSize?: number
 }
 
 export function DataTable<T>({
@@ -40,12 +41,14 @@ export function DataTable<T>({
   emptyMessage = 'No matching records found.',
   defaultSortKey,
   defaultSortDir = 'desc',
+  pageSize = 10,
 }: DataTableProps<T>) {
   const [search, setSearch] = useState('')
   const debouncedSearch = useDebounce(search, 180)
   const [activeChip, setActiveChip] = useState<string>('all')
   const [sortKey, setSortKey] = useState<string | null>(defaultSortKey ?? null)
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>(defaultSortDir)
+  const [page, setPage] = useState(1)
 
   const filteredAndSorted = useMemo(() => {
     const q = debouncedSearch.trim().toLowerCase()
@@ -76,6 +79,13 @@ export function DataTable<T>({
     })
   }, [rows, debouncedSearch, activeChip, filterChips, getSearchText, sortKey, sortDir, columns])
 
+  const totalPages = Math.max(1, Math.ceil(filteredAndSorted.length / pageSize))
+  const safePage = Math.min(page, totalPages)
+  const pagedRows = useMemo(
+    () => filteredAndSorted.slice((safePage - 1) * pageSize, safePage * pageSize),
+    [filteredAndSorted, safePage, pageSize],
+  )
+
   const handleSort = (key: string) => {
     if (sortKey === key) {
       setSortDir((d) => (d === 'asc' ? 'desc' : 'asc'))
@@ -93,7 +103,10 @@ export function DataTable<T>({
             <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter options">
               <button
                 type="button"
-                onClick={() => setActiveChip('all')}
+                onClick={() => {
+                  setActiveChip('all')
+                  setPage(1)
+                }}
                 className={`cursor-pointer rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                   activeChip === 'all'
                     ? 'bg-[#087F70] text-white'
@@ -106,7 +119,10 @@ export function DataTable<T>({
                 <button
                   key={chip.id}
                   type="button"
-                  onClick={() => setActiveChip(chip.id)}
+                  onClick={() => {
+                    setActiveChip(chip.id)
+                    setPage(1)
+                  }}
                   className={`cursor-pointer rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                     activeChip === chip.id
                       ? 'bg-[#087F70] text-white'
@@ -128,7 +144,10 @@ export function DataTable<T>({
               <input
                 type="search"
                 value={search}
-                onChange={(e) => setSearch(e.target.value)}
+                onChange={(e) => {
+                  setSearch(e.target.value)
+                  setPage(1)
+                }}
                 placeholder={searchPlaceholder}
                 className="w-full rounded-lg border border-[#E3E9E5] bg-[#F8FAF8] py-1.5 pr-3 pl-8 text-xs text-[#171B1A] placeholder:text-[#626B67] focus:border-[#087F70] focus:outline-none dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2] dark:placeholder:text-[#849188]"
               />
@@ -182,7 +201,7 @@ export function DataTable<T>({
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E3E9E5] dark:divide-[#344139]">
-              {filteredAndSorted.map((row) => (
+              {pagedRows.map((row) => (
                 <tr
                   key={getRowKey(row)}
                   onClick={onRowClick ? () => onRowClick(row) : undefined}
@@ -204,6 +223,32 @@ export function DataTable<T>({
               ))}
             </tbody>
           </table>
+        </div>
+      )}
+
+      {totalPages > 1 && (
+        <div className="flex items-center justify-between border-t border-[#E3E9E5] pt-2.5 text-xs text-[#626B67] dark:border-[#344139] dark:text-[#AAB7AE]">
+          <span>
+            Page {safePage} of {totalPages} · {filteredAndSorted.length} rows
+          </span>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              disabled={safePage <= 1}
+              onClick={() => setPage((p) => Math.max(1, p - 1))}
+              className="cursor-pointer rounded-lg border border-[#E3E9E5] bg-white px-2.5 py-1 font-semibold text-[#171B1A] hover:border-[#087F70] disabled:cursor-not-allowed disabled:opacity-45 dark:border-[#344139] dark:bg-[#19221E] dark:text-[#F1F5F2]"
+            >
+              Prev
+            </button>
+            <button
+              type="button"
+              disabled={safePage >= totalPages}
+              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+              className="cursor-pointer rounded-lg border border-[#E3E9E5] bg-white px-2.5 py-1 font-semibold text-[#171B1A] hover:border-[#087F70] disabled:cursor-not-allowed disabled:opacity-45 dark:border-[#344139] dark:bg-[#19221E] dark:text-[#F1F5F2]"
+            >
+              Next
+            </button>
+          </div>
         </div>
       )}
     </div>

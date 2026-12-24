@@ -1,4 +1,5 @@
 import { getSupabaseClient } from '../lib/supabase'
+import { fetchWithTimeout } from '../utils/fetchWithTimeout'
 import type {
   AiChatMessage,
   BacklogItem,
@@ -360,11 +361,15 @@ export async function generateAiStudyPack(
     headers.Authorization = `Bearer ${accessToken}`
   }
 
-  const res = await fetch('/api/ai-quiz', {
-    method: 'POST',
-    headers,
-    body: JSON.stringify(params),
-  })
+  const res = await fetchWithTimeout(
+    '/api/ai-quiz',
+    {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(params),
+    },
+    18_000,
+  )
 
   const data = (await res.json().catch(() => ({}))) as {
     error?: string
@@ -401,19 +406,23 @@ export async function askAiTutorStream(
     headers.Authorization = `Bearer ${accessToken}`
   }
 
-  const res = await fetch('/api/ai-tutor', {
-    method: 'POST',
-    headers,
-    body: JSON.stringify({
-      message,
-      subject,
-      history,
-      stream: true,
-      languageMode: options?.languageMode ?? 'English',
-      imageBase64: options?.imageBase64,
-      imageMimeType: options?.imageMimeType,
-    }),
-  })
+  const res = await fetchWithTimeout(
+    '/api/ai-tutor',
+    {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        message,
+        subject,
+        history,
+        stream: true,
+        languageMode: options?.languageMode ?? 'English',
+        imageBase64: options?.imageBase64,
+        imageMimeType: options?.imageMimeType,
+      }),
+    },
+    25_000,
+  )
 
   if (!res.ok || !res.body) {
     const body = (await res.json().catch(() => ({}))) as { error?: string }

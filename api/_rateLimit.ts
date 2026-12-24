@@ -215,6 +215,7 @@ export function enforceAiQuota(params: {
     24 * 60 * 60 * 1000,
   )
   if (!dailyMem.allowed) {
+    logApiEvent('warn', 'rate_limit_daily_exceeded', { endpoint, isGuest })
     return {
       allowed: false,
       status: 429,
@@ -235,4 +236,23 @@ export function enforceAiQuota(params: {
   )
 
   return { allowed: true }
+}
+
+/**
+ * Structured JSON logger for Vercel serverless functions (avoids logging PII/secrets).
+ */
+export function logApiEvent(
+  level: 'info' | 'warn' | 'error',
+  event: string,
+  meta: Record<string, string | number | boolean> = {},
+): void {
+  const payload = JSON.stringify({
+    ts: new Date().toISOString(),
+    level,
+    event,
+    ...meta,
+  })
+  if (level === 'error') console.error(payload)
+  else if (level === 'warn') console.warn(payload)
+  else console.info(payload)
 }

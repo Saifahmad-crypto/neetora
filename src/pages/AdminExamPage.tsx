@@ -878,6 +878,8 @@ export function AdminExamPage() {
                         <img
                           src={q.image_url}
                           alt={`Question ${i + 1} diagram`}
+                          loading="lazy"
+                          decoding="async"
                           className="mt-2 max-h-40 rounded-xl border border-slate-200 object-contain dark:border-slate-700"
                         />
                       )}

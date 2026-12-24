@@ -497,6 +497,8 @@ export function DashboardPage() {
                 </div>
               </div>
             </div>
+            <TodayPlantWidget />
+            <ExamCountdownCard />
           </div>
 
           {/* First-time User Welcome Guide OR Active Status Strip */}
@@ -568,11 +570,6 @@ export function DashboardPage() {
             <StatusStrip profile={profile} />
           )}
 
-          {/* Small Today's Plant Forest Widget */}
-          <TodayPlantWidget />
-
-          {/* Interactive Real NEET PYQ Sample */}
-          <ExamCountdownCard />
           <DailyChallengeCard />
           <WeakChaptersCard />
           <MilestoneBadgesCard />

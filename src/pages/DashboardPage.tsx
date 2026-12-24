@@ -3,7 +3,6 @@ import { useMemo, useState } from 'react'
 import {
   AlertTriangle,
   ArrowUpRight,
-  CalendarClock,
   Flame,
   Info,
   Plus,
@@ -12,12 +11,7 @@ import {
   Zap,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { DailyChallengeCard } from '../components/dashboard/DailyChallengeCard'
-import { WeakChaptersCard } from '../components/dashboard/WeakChaptersCard'
-import { MilestoneBadgesCard } from '../components/dashboard/MilestoneBadgesCard'
-import { ExamCountdownCard } from '../components/dashboard/ExamCountdownCard'
 import { StatusStrip } from '../components/dashboard/StatusStrip'
-import { TodayPlantWidget } from '../components/forest/StudyForestSection'
 import { AppShell } from '../components/layout/AppShell'
 import { QuickResumeCard } from '../components/ui/QuickResumeCard'
 import { LoFiFocusToggle } from '../components/ui/LoFiFocusToggle'
@@ -372,44 +366,97 @@ export function DashboardPage() {
       searchQuery={searchQuery}
       onSearchChange={setSearchQuery}
     >
-      {/* Clean Hero Header Row */}
-      <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-        <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6b7280] dark:text-slate-400">
-            TARGET NEET {targetYear} · {daysToNeet} DAYS LEFT
+      {/* Concept 1 + 3: Compact Editorial Header */}
+      <header className="border-b border-slate-200/80 pb-5 dark:border-slate-800">
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#144d2b] dark:text-emerald-400">
+            NEET {targetYear} · {daysToNeet}d left
           </p>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-[#111315] sm:text-3xl dark:text-white">
-            <span>Welcome,</span>{' '}
-            <span className="font-normal text-[#475569] dark:text-slate-300">
-              {firstName}
-            </span>
-          </h1>
-          <p className="mt-1 text-xs text-[#6b7280] dark:text-slate-400">
-            No login needed. Optional login to sync progress.
-          </p>
+          <span className="text-[11px] text-[#6b7280] dark:text-slate-400">
+            No login needed
+          </span>
+        </div>
+        <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-[#111315] sm:text-3xl dark:text-white">
+          Welcome, <span className="font-normal text-[#475569] dark:text-slate-300">{firstName}</span>
+        </h1>
+      </header>
+
+      {/* Concept 3: Command-First Daily Target & Primary Actions (Open Editorial Section) */}
+      <section className="border-b border-slate-200/80 py-5 dark:border-slate-800">
+        <div className="flex items-baseline justify-between gap-3">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#6b7280] dark:text-slate-400">
+              Today&apos;s Study Target
+            </p>
+            <div className="mt-1 flex items-center gap-2.5">
+              <span className="text-2xl font-semibold tabular-nums tracking-tight text-[#111315] dark:text-white">
+                {todayPyqCount} <span className="text-base font-normal text-[#6b7280]">/ {dailyPyqTarget} Qs</span>
+              </span>
+              <div className="inline-flex items-center gap-1">
+                <button
+                  type="button"
+                  aria-label="Decrease daily question target"
+                  onClick={() => {
+                    const next = Math.max(10, dailyPyqTarget - 10)
+                    setDailyPyqTarget(next)
+                    try {
+                      localStorage.setItem('neetora_daily_q_target', String(next))
+                    } catch {}
+                  }}
+                  className="inline-flex h-6 w-6 items-center justify-center rounded border border-slate-200 text-xs font-semibold text-[#475569] hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                >
+                  −
+                </button>
+                <button
+                  type="button"
+                  aria-label="Increase daily question target"
+                  onClick={() => {
+                    const next = Math.min(200, dailyPyqTarget + 10)
+                    setDailyPyqTarget(next)
+                    try {
+                      localStorage.setItem('neetora_daily_q_target', String(next))
+                    } catch {}
+                  }}
+                  className="inline-flex h-6 w-6 items-center justify-center rounded border border-slate-200 text-xs font-semibold text-[#475569] hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+          </div>
+          <span className="text-sm font-semibold tabular-nums text-[#144d2b] dark:text-emerald-400">
+            {dailyPyqPct}%
+          </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-200/80 dark:bg-slate-800">
+          <div
+            className="h-full rounded-full bg-[#144d2b] transition-all dark:bg-emerald-500"
+            style={{ width: `${dailyPyqPct}%` }}
+          />
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center gap-2.5">
           <Link
             to="/ncert-practice"
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#144d2b] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#185432]"
+            className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#144d2b] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#185432] sm:flex-initial"
           >
             <Plus className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Start Practice</span>
           </Link>
           <Link
             to="/ncert-practice?mode=sprint"
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50/80 px-3.5 py-2 text-xs font-semibold text-[#144d2b] transition-colors hover:bg-emerald-100/80 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-200 bg-transparent px-3.5 py-2 text-xs font-semibold text-[#144d2b] transition-colors hover:bg-emerald-50/60 dark:border-slate-700 dark:text-emerald-300 dark:hover:bg-emerald-950/30"
           >
-            <Zap className="h-3.5 w-3.5" aria-hidden="true" />
+            <Zap className="h-3.5 w-3.5 text-amber-500" aria-hidden="true" />
             <span>5-Min Sprint</span>
           </Link>
           <LoFiFocusToggle />
         </div>
-      </div>
+      </section>
 
       {/* Clean View Switcher (Editorial Underline Tabs) */}
-      <div className="mt-6 border-b border-slate-200 dark:border-slate-800">
+      <div className="mt-4 border-b border-slate-200 dark:border-slate-800">
         <div
           role="tablist"
           aria-label="Dashboard sections"
@@ -441,173 +488,76 @@ export function DashboardPage() {
       </div>
 
       {dashTab === 'today' && (
-        <div className="mt-6 space-y-6">
-          {/* Core 3 Action Cards */}
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            <div className="flex flex-col justify-between rounded-[22px] border border-white/85 bg-white/90 p-6 shadow-xs dark:border-slate-800 dark:bg-[#0d152a]">
-              <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">
-                  <Flame className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Today&apos;s Target</span>
-                </span>
-                <span className="rounded-full bg-teal-500/15 px-2.5 py-0.5 text-xs font-bold tabular-nums text-teal-700 dark:text-teal-300">
-                  {dailyPyqPct}%
-                </span>
-              </div>
-              <div className="mt-4">
-                <p className="text-base font-bold tabular-nums text-slate-900 dark:text-white">
-                  {todayPyqCount} / {dailyPyqTarget} Questions
-                  <span className="ml-2 inline-flex items-center gap-1 text-xs font-semibold">
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.preventDefault()
-                        e.stopPropagation()
-                        const next = Math.max(10, dailyPyqTarget - 10)
-                        setDailyPyqTarget(next)
-                        try {
-                          localStorage.setItem('neetora_daily_q_target', String(next))
-                        } catch {}
-                      }}
-                      className="rounded bg-slate-100 px-1.5 py-0.5 hover:bg-slate-200 dark:bg-slate-800"
-                    >
-                      −
-                    </button>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.preventDefault()
-                        e.stopPropagation()
-                        const next = Math.min(200, dailyPyqTarget + 10)
-                        setDailyPyqTarget(next)
-                        try {
-                          localStorage.setItem('neetora_daily_q_target', String(next))
-                        } catch {}
-                      }}
-                      className="rounded bg-slate-100 px-1.5 py-0.5 hover:bg-slate-200 dark:bg-slate-800"
-                    >
-                      +
-                    </button>
-                  </span>
-                </p>
-                <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
-                  <div
-                    className="h-full rounded-full bg-teal-500 transition-all"
-                    style={{ width: `${dailyPyqPct}%` }}
-                  />
-                </div>
-              </div>
-            </div>
-            <TodayPlantWidget />
-            <ExamCountdownCard />
-          </div>
-
-          {/* First-time User Welcome Guide OR Active Status Strip */}
+        <div className="mt-5 space-y-5">
+          {/* First-time User Editorial Onboarding OR Active Status Strip */}
           {isFirstTimeUser ? (
-            <section className="rounded-[22px] border border-black/[0.08] bg-white p-6 dark:border-slate-800 dark:bg-[#0d152a]">
-              <div className="flex flex-wrap items-center justify-between gap-2">
+            <section className="divide-y divide-slate-200/80 border-b border-slate-200/80 dark:divide-slate-800 dark:border-slate-800">
+              <div className="pb-3">
+                <h2 className="text-sm font-semibold text-[#111315] dark:text-white">
+                  Get Started
+                </h2>
+                <p className="mt-0.5 text-xs text-[#6b7280] dark:text-slate-400">
+                  Solve your first set to unlock progress analytics.
+                </p>
+              </div>
+              <Link
+                to="/ncert-practice"
+                className="flex items-center justify-between py-3 text-xs transition-colors hover:text-[#144d2b] dark:hover:text-emerald-400"
+              >
                 <div>
-                  <h2 className="text-lg font-bold text-[#111111] dark:text-white">
-                    Start in 3 Simple Steps
-                  </h2>
-                  <p className="mt-0.5 text-xs text-[#6b7280] dark:text-slate-400">
-                    Your full progress analytics will appear here once you solve your first set.
-                  </p>
+                  <span className="font-semibold text-[#111315] dark:text-white">1. Pick an NCERT Chapter</span>
+                  <p className="mt-0.5 text-[#6b7280] dark:text-slate-400">80 chapters across Bio, Chem &amp; Physics</p>
                 </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#d9f53b] px-3 py-1 text-[11px] font-semibold text-[#111111]">
-                  <CalendarClock className="h-3.5 w-3.5" aria-hidden="true" />
-                  {daysToNeet} days to NEET
-                </span>
-              </div>
-
-              <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
-                <Link
-                  to="/ncert-practice"
-                  className="rounded-2xl border border-black/[0.06] bg-[#f8f9fa] p-4 transition hover:border-teal-500/60 dark:border-slate-800 dark:bg-slate-900/60"
-                >
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-teal-600">
-                    Step 1
-                  </p>
-                  <p className="mt-1 text-sm font-bold text-[#111111] dark:text-white">
-                    Pick a Chapter
-                  </p>
-                  <p className="mt-1 text-xs text-[#6b7280] dark:text-slate-400">
-                    80 NCERT chapters across Bio, Chem &amp; Physics.
-                  </p>
-                </Link>
-
-                <Link
-                  to="/ncert-practice?mode=sprint"
-                  className="rounded-2xl border border-black/[0.06] bg-[#f8f9fa] p-4 transition hover:border-teal-500/60 dark:border-slate-800 dark:bg-slate-900/60"
-                >
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-teal-600">
-                    Step 2
-                  </p>
-                  <p className="mt-1 text-sm font-bold text-[#111111] dark:text-white">
-                    Try 5-Min Sprint
-                  </p>
-                  <p className="mt-1 text-xs text-[#6b7280] dark:text-slate-400">
-                    Solve 10 mixed PYQs to build your daily streak.
-                  </p>
-                </Link>
-
-                <Link
-                  to="/mock-tests"
-                  className="rounded-2xl border border-black/[0.06] bg-[#f8f9fa] p-4 transition hover:border-teal-500/60 dark:border-slate-800 dark:bg-slate-900/60"
-                >
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-teal-600">
-                    Step 3
-                  </p>
-                  <p className="mt-1 text-sm font-bold text-[#111111] dark:text-white">
-                    Take a Mini Mock
-                  </p>
-                  <p className="mt-1 text-xs text-[#6b7280] dark:text-slate-400">
-                    NTA-pattern timer with instant score &amp; rank estimate.
-                  </p>
-                </Link>
-              </div>
+                <span className="font-semibold text-[#144d2b] dark:text-emerald-400">Open →</span>
+              </Link>
+              <Link
+                to="/ncert-practice?mode=sprint"
+                className="flex items-center justify-between py-3 text-xs transition-colors hover:text-[#144d2b] dark:hover:text-emerald-400"
+              >
+                <div>
+                  <span className="font-semibold text-[#111315] dark:text-white">2. Try 5-Min Sprint</span>
+                  <p className="mt-0.5 text-[#6b7280] dark:text-slate-400">10 mixed PYQs to start your streak</p>
+                </div>
+                <span className="font-semibold text-[#144d2b] dark:text-emerald-400">Start →</span>
+              </Link>
+              <Link
+                to="/mock-tests"
+                className="flex items-center justify-between py-3 text-xs transition-colors hover:text-[#144d2b] dark:hover:text-emerald-400"
+              >
+                <div>
+                  <span className="font-semibold text-[#111315] dark:text-white">3. Take a Mini Mock</span>
+                  <p className="mt-0.5 text-[#6b7280] dark:text-slate-400">NTA-pattern timer with instant score</p>
+                </div>
+                <span className="font-semibold text-[#144d2b] dark:text-emerald-400">Go →</span>
+              </Link>
             </section>
           ) : (
             <StatusStrip profile={profile} />
           )}
 
-          <DailyChallengeCard />
-          <WeakChaptersCard />
-          <MilestoneBadgesCard />
-
-          {/* Compact Needs Attention */}
-          <section className="rounded-[22px] bg-white/95 p-6 shadow-xs dark:bg-[#0d152a]">
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <h2 className="text-base font-bold text-[#111111] dark:text-white">
-                  Recommended Next
-                </h2>
-                <p className="text-xs text-[#6b7280] dark:text-slate-400">
-                  Focused actions based on your recent activity
-                </p>
-              </div>
-              <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-[#111111] px-2 text-xs font-semibold text-white dark:bg-violet-600">
+          {/* Compact Editorial Recommended Next List */}
+          <section className="divide-y divide-slate-200/80 border-b border-slate-200/80 dark:divide-slate-800 dark:border-slate-800">
+            <div className="flex items-center justify-between pb-2.5">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.08em] text-[#6b7280] dark:text-slate-400">
+                Recommended Next
+              </h2>
+              <span className="text-xs font-semibold tabular-nums text-[#144d2b] dark:text-emerald-400">
                 {attentionFeed.length}
               </span>
             </div>
-
-            <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
-              {attentionFeed.slice(0, 4).map((item) => {
-                const isHigh = item.priority === 'high'
-                return (
-                  <div
-                    key={item.id}
-                    className="flex items-start justify-between gap-3 rounded-2xl border border-black/[0.05] bg-[#f8f9fa] p-4 dark:border-slate-800 dark:bg-slate-900/60"
-                  >
-                    <div className="flex items-start gap-3">
-                      <span
-                        aria-hidden="true"
-                        className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
-                          isHigh
-                            ? 'bg-[#fde2e1] text-[#dc2626]'
-                            : 'bg-white text-[#4b5563] dark:bg-slate-800 dark:text-slate-300'
-                        }`}
-                      >
+            {attentionFeed.slice(0, 3).map((item) => {
+              const isHigh = item.priority === 'high'
+              return (
+                <div key={item.id} className="flex items-start justify-between gap-3 py-3">
+                  <div className="flex items-start gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${
+                        isHigh
+                          ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
+                          : 'bg-slate-100 text-[#4b5563] dark:bg-slate-800 dark:text-slate-300'
+                      }`}
+                    >
                         {isHigh ? (
                           <AlertTriangle className="h-4 w-4" />
                         ) : (
@@ -632,7 +582,6 @@ export function DashboardPage() {
                   </div>
                 )
               })}
-            </div>
           </section>
         </div>
       )}

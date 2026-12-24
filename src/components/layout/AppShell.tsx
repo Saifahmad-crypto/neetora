@@ -82,7 +82,7 @@ const STUDENT_NAV = [
   { label: 'NEET Toolkit', to: '/neet-toolkit', icon: BookOpen },
   { label: 'Leaderboard', to: '/leaderboard', icon: BarChart3 },
   { label: 'Study Tracker', to: '/tracker', icon: BarChart3 },
-  { label: 'Report Bug', to: '/report-bug', icon: Archive },
+  { label: 'Report Bug', to: '/contact?report=bug', icon: Archive },
 ] as const
 
 export function AppShell({

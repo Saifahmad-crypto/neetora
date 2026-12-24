@@ -3,7 +3,6 @@ import { useMemo, useState } from 'react'
 import {
   AlertTriangle,
   ArrowUpRight,
-  BookOpen,
   CalendarClock,
   Flame,
   Info,
@@ -327,9 +326,7 @@ export function DashboardPage() {
     TIME_RANGES.find((r) => r.key === timeRange)?.label.toUpperCase() ??
     'LAST 7 DAYS'
 
-  const lastChapter = useMemo(() => getLastPracticedChapter(), [])
   const todayPyqCount = useMemo(() => getTodayQuestionsCount(), [])
-  const mistakeCount = useMemo(() => getMistakeBank().length, [])
   const streakState = useMemo(() => getStreakState(), [])
   const xpState = useMemo(() => getXpState(), [])
   const league = useMemo(

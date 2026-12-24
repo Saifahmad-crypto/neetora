@@ -425,7 +425,7 @@ export function StudyPlannerPage() {
               <button
                 type="submit"
                 disabled={loggingSession || !sessionTopic.trim()}
-                className="inline-flex w-full cursor-pointer items-center justify-center rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-teal-500 disabled:opacity-50"
+                className="inline-flex w-full cursor-pointer items-center justify-center rounded-xl bg-[#087F70] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#06695C] disabled:opacity-50"
               >
                 {loggingSession ? 'Logging...' : 'Log Study Time'}
               </button>

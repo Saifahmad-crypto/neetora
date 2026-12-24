@@ -57,7 +57,7 @@ export function ResetPasswordPage() {
           className="flex items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900"
         >
           <CheckCircle2
-            className="mt-0.5 h-5 w-5 shrink-0 text-[#144d2b]"
+            className="mt-0.5 h-5 w-5 shrink-0 text-[#087F70]"
             aria-hidden="true"
           />
           <div>
@@ -97,7 +97,7 @@ export function ResetPasswordPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="At least 8 characters"
-              className="mt-1.5 block w-full rounded-xl border border-[#111315]/15 bg-[#f6f7f8] px-3.5 py-2.5 text-sm text-[#111315] placeholder:text-[#5f666d]/60 focus:border-[#144d2b] focus:bg-white focus:outline-none"
+              className="mt-1.5 block w-full rounded-xl border border-[#111315]/15 bg-[#f6f7f8] px-3.5 py-2.5 text-sm text-[#111315] placeholder:text-[#5f666d]/60 focus:border-[#087F70] focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -116,7 +116,7 @@ export function ResetPasswordPage() {
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               placeholder="Re-enter new password"
-              className="mt-1.5 block w-full rounded-xl border border-[#111315]/15 bg-[#f6f7f8] px-3.5 py-2.5 text-sm text-[#111315] placeholder:text-[#5f666d]/60 focus:border-[#144d2b] focus:bg-white focus:outline-none"
+              className="mt-1.5 block w-full rounded-xl border border-[#111315]/15 bg-[#f6f7f8] px-3.5 py-2.5 text-sm text-[#111315] placeholder:text-[#5f666d]/60 focus:border-[#087F70] focus:bg-white focus:outline-none"
             />
           </div>
 

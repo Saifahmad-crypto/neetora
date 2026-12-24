@@ -80,7 +80,7 @@ export function LoginPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="mt-1.5 block w-full rounded-xl border border-[#111315]/15 bg-[#f6f7f8] px-3.5 py-2.5 text-sm text-[#111315] placeholder:text-[#5f666d]/60 focus:border-[#144d2b] focus:bg-white focus:outline-none"
+            className="mt-1.5 block w-full rounded-xl border border-[#111315]/15 bg-[#f6f7f8] px-3.5 py-2.5 text-sm text-[#111315] placeholder:text-[#5f666d]/60 focus:border-[#087F70] focus:bg-white focus:outline-none"
           />
         </div>
 
@@ -94,7 +94,7 @@ export function LoginPage() {
             </label>
             <Link
               to="/forgot-password"
-              className="text-xs font-medium text-[#144d2b] hover:underline"
+              className="text-xs font-medium text-[#087F70] hover:underline"
             >
               Forgot password?
             </Link>
@@ -108,7 +108,7 @@ export function LoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter your password"
-              className="block w-full rounded-xl border border-[#111315]/15 bg-[#f6f7f8] py-2.5 pr-11 pl-3.5 text-sm text-[#111315] placeholder:text-[#5f666d]/60 focus:border-[#144d2b] focus:bg-white focus:outline-none"
+              className="block w-full rounded-xl border border-[#111315]/15 bg-[#f6f7f8] py-2.5 pr-11 pl-3.5 text-sm text-[#111315] placeholder:text-[#5f666d]/60 focus:border-[#087F70] focus:bg-white focus:outline-none"
             />
             <button
               type="button"
@@ -147,7 +147,7 @@ export function LoginPage() {
         New to NEETORA?{' '}
         <Link
           to="/signup"
-          className="font-semibold text-[#144d2b] hover:underline"
+          className="font-semibold text-[#087F70] hover:underline"
         >
           Create an account
         </Link>

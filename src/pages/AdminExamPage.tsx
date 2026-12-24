@@ -398,7 +398,7 @@ export function AdminExamPage() {
             onClick={() => setTab(t.id)}
             className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition ${
               tab === t.id
-                ? 'bg-[#111111] text-white shadow-xs dark:bg-teal-600'
+                ? 'bg-[#111111] text-white shadow-xs dark:bg-[#087F70]'
                 : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-300'
             }`}
           >
@@ -644,7 +644,7 @@ export function AdminExamPage() {
               <button
                 type="submit"
                 disabled={creatingExam || examTitle.trim().length < 3}
-                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-teal-500 disabled:opacity-50"
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#087F70] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#06695C] disabled:opacity-50"
               >
                 <Plus className="h-4 w-4" aria-hidden="true" />
                 <span>Create Exam</span>
@@ -973,7 +973,7 @@ export function AdminExamPage() {
                     type="button"
                     disabled={releasingId === attempt.id}
                     onClick={() => handleVerifyAndRelease(attempt.id)}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-teal-600 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-500 disabled:opacity-50"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#087F70] px-4 py-2 text-xs font-semibold text-white hover:bg-[#06695C] disabled:opacity-50"
                   >
                     <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>

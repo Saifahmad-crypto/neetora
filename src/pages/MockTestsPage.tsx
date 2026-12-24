@@ -231,7 +231,7 @@ export function MockTestsPage() {
           </span>
           <Link
             to="/analytics"
-            className="rounded-full bg-teal-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-teal-500"
+            className="rounded-full bg-[#087F70] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#06695C]"
           >
             Open Analytics
           </Link>
@@ -258,7 +258,7 @@ export function MockTestsPage() {
               type="button"
               disabled={generatingMock}
               onClick={() => handleGenerateMock('full')}
-              className="cursor-pointer rounded-full bg-[#111111] px-4 py-2 text-xs font-semibold text-white hover:bg-[#27272a] disabled:opacity-50 dark:bg-teal-600 dark:hover:bg-teal-500"
+              className="cursor-pointer rounded-full bg-[#111111] px-4 py-2 text-xs font-semibold text-white hover:bg-[#27272a] disabled:opacity-50 dark:bg-[#087F70] dark:hover:bg-[#06695C]"
             >
               {generatingMock ? 'Building...' : 'Full NEET 180 Qs (720 Marks)'}
             </button>
@@ -295,7 +295,7 @@ export function MockTestsPage() {
                     onClick={() => setBuilderSubject(s)}
                     className={`cursor-pointer rounded-full px-3 py-1 text-xs font-semibold ${
                       builderSubject === s
-                        ? 'bg-[#111111] text-white dark:bg-violet-600'
+                        ? 'bg-[#111111] text-white dark:bg-[#087F70]'
                         : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
                     }`}
                   >
@@ -312,7 +312,7 @@ export function MockTestsPage() {
                     onClick={() => setCustomCount(cnt)}
                     className={`cursor-pointer rounded-full px-2.5 py-1 font-semibold ${
                       customCount === cnt
-                        ? 'bg-teal-600 text-white'
+                        ? 'bg-[#087F70] text-white'
                         : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
                     }`}
                   >
@@ -355,7 +355,7 @@ export function MockTestsPage() {
                 type="button"
                 disabled={selectedChapters.length === 0 || generatingMock}
                 onClick={handleLaunchCustomTest}
-                className="cursor-pointer rounded-full bg-teal-600 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-500 disabled:opacity-50"
+                className="cursor-pointer rounded-full bg-[#087F70] px-4 py-2 text-xs font-semibold text-white hover:bg-[#06695C] disabled:opacity-50"
               >
                 {generatingMock ? 'Building...' : `Launch ${customCount}-Q Custom Test`}
               </button>

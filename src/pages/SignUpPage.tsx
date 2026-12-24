@@ -156,7 +156,7 @@ export function SignUpPage() {
               className="flex items-start gap-2.5 rounded-2xl border border-emerald-200 bg-emerald-50 p-3.5 text-sm text-emerald-900"
             >
               <CheckCircle2
-                className="mt-0.5 h-4 w-4 shrink-0 text-[#144d2b]"
+                className="mt-0.5 h-4 w-4 shrink-0 text-[#087F70]"
                 aria-hidden="true"
               />
               <span>{otpMessage}</span>
@@ -180,7 +180,7 @@ export function SignUpPage() {
               value={otp}
               onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 8))}
               placeholder="000000"
-              className="mt-1.5 block w-full rounded-xl border border-[#111315]/15 bg-[#f6f7f8] px-4 py-3 text-center font-mono text-xl font-bold tracking-[0.45em] text-[#111315] placeholder:text-[#5f666d]/40 focus:border-[#144d2b] focus:bg-white focus:outline-none"
+              className="mt-1.5 block w-full rounded-xl border border-[#111315]/15 bg-[#f6f7f8] px-4 py-3 text-center font-mono text-xl font-bold tracking-[0.45em] text-[#111315] placeholder:text-[#5f666d]/40 focus:border-[#087F70] focus:bg-white focus:outline-none"
             />
             <p className="mt-1.5 text-xs text-[#5f666d]">
               Check your inbox/spam for the 6–8 digit OTP (or click the confirmation link if shown).
@@ -213,7 +213,7 @@ export function SignUpPage() {
             type="button"
             disabled={resendCooldown > 0 || resending}
             onClick={handleResendOtp}
-            className="cursor-pointer font-semibold text-[#144d2b] hover:underline disabled:cursor-not-allowed disabled:opacity-50"
+            className="cursor-pointer font-semibold text-[#087F70] hover:underline disabled:cursor-not-allowed disabled:opacity-50"
           >
             {resending
               ? 'Sending...'
@@ -221,7 +221,7 @@ export function SignUpPage() {
                 ? `Resend OTP in ${resendCooldown}s`
                 : 'Resend OTP'}
           </button>
-          <Link to="/login" className="font-semibold text-[#144d2b] hover:underline">
+          <Link to="/login" className="font-semibold text-[#087F70] hover:underline">
             Go to Log in
           </Link>
         </div>
@@ -265,7 +265,7 @@ export function SignUpPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="mt-1.5 block w-full rounded-xl border border-[#111315]/15 bg-[#f6f7f8] px-3.5 py-2.5 text-sm text-[#111315] placeholder:text-[#5f666d]/60 focus:border-[#144d2b] focus:bg-white focus:outline-none"
+              className="mt-1.5 block w-full rounded-xl border border-[#111315]/15 bg-[#f6f7f8] px-3.5 py-2.5 text-sm text-[#111315] placeholder:text-[#5f666d]/60 focus:border-[#087F70] focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -285,7 +285,7 @@ export function SignUpPage() {
               value={age}
               onChange={(e) => setAge(e.target.value)}
               placeholder="18"
-              className="mt-1.5 block w-full rounded-xl border border-[#111315]/15 bg-[#f6f7f8] px-3.5 py-2.5 text-sm text-[#111315] placeholder:text-[#5f666d]/60 focus:border-[#144d2b] focus:bg-white focus:outline-none"
+              className="mt-1.5 block w-full rounded-xl border border-[#111315]/15 bg-[#f6f7f8] px-3.5 py-2.5 text-sm text-[#111315] placeholder:text-[#5f666d]/60 focus:border-[#087F70] focus:bg-white focus:outline-none"
             />
           </div>
         </div>
@@ -310,7 +310,7 @@ export function SignUpPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Create a password"
-              className="block w-full rounded-xl border border-[#111315]/15 bg-[#f6f7f8] py-2.5 pr-11 pl-3.5 text-sm text-[#111315] placeholder:text-[#5f666d]/60 focus:border-[#144d2b] focus:bg-white focus:outline-none"
+              className="block w-full rounded-xl border border-[#111315]/15 bg-[#f6f7f8] py-2.5 pr-11 pl-3.5 text-sm text-[#111315] placeholder:text-[#5f666d]/60 focus:border-[#087F70] focus:bg-white focus:outline-none"
             />
             <button
               type="button"
@@ -342,7 +342,7 @@ export function SignUpPage() {
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
             placeholder="Re-enter your password"
-            className="mt-1.5 block w-full rounded-xl border border-[#111315]/15 bg-[#f6f7f8] px-3.5 py-2.5 text-sm text-[#111315] placeholder:text-[#5f666d]/60 focus:border-[#144d2b] focus:bg-white focus:outline-none"
+            className="mt-1.5 block w-full rounded-xl border border-[#111315]/15 bg-[#f6f7f8] px-3.5 py-2.5 text-sm text-[#111315] placeholder:text-[#5f666d]/60 focus:border-[#087F70] focus:bg-white focus:outline-none"
           />
         </div>
 
@@ -368,7 +368,7 @@ export function SignUpPage() {
         Already have an account?{' '}
         <Link
           to="/login"
-          className="font-semibold text-[#144d2b] hover:underline"
+          className="font-semibold text-[#087F70] hover:underline"
         >
           Log in
         </Link>

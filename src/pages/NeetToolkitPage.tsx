@@ -75,7 +75,7 @@ export function NeetToolkitPage() {
     if (!ctx) return
     ctx.lineWidth = 2
     ctx.lineCap = 'round'
-    ctx.strokeStyle = '#144d2b'
+    ctx.strokeStyle = '#087F70'
     ctx.lineTo(x, y)
     ctx.stroke()
   }

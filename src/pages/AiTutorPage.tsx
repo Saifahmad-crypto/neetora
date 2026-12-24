@@ -461,7 +461,7 @@ export function AiTutorPage() {
             {!user && (
               <Link
                 to="/login"
-                className="rounded-full border border-teal-500/30 bg-teal-500/10 px-2.5 py-1 text-[11px] font-medium text-teal-700 hover:bg-teal-500/20 dark:text-teal-300"
+                className="rounded-full border border-teal-500/30 bg-teal-500/10 px-2.5 py-1 text-[11px] font-medium text-teal-700 hover:bg-[#06695C]/20 dark:text-teal-300"
               >
                 Guest Trial: {Math.max(0, GUEST_TRIAL_LIMIT - guestUsed)}/{GUEST_TRIAL_LIMIT} left · Sign in free
               </Link>
@@ -483,7 +483,7 @@ export function AiTutorPage() {
               type="button"
               disabled={generatingPack !== null}
               onClick={() => handleGeneratePack('flashcards')}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-teal-500/30 bg-teal-500/10 px-3 py-1 text-xs font-medium text-teal-700 hover:bg-teal-500/20 disabled:opacity-50 dark:text-teal-300"
+              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-teal-500/30 bg-teal-500/10 px-3 py-1 text-xs font-medium text-teal-700 hover:bg-[#06695C]/20 disabled:opacity-50 dark:text-teal-300"
             >
               {generatingPack === 'flashcards' ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />

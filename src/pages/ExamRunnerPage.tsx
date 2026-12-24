@@ -254,7 +254,7 @@ export function ExamRunnerPage() {
               type="button"
               disabled={submitting}
               onClick={handleSubmit}
-              className="cursor-pointer rounded-full bg-teal-600 px-5 py-2 text-xs font-semibold text-white hover:bg-teal-500 disabled:opacity-50"
+              className="cursor-pointer rounded-full bg-[#087F70] px-5 py-2 text-xs font-semibold text-white hover:bg-[#06695C] disabled:opacity-50"
             >
               {submitting ? 'Submitting...' : 'Submit Exam'}
             </button>

@@ -502,33 +502,33 @@ export function DashboardPage() {
               </div>
               <Link
                 to="/ncert-practice"
-                className="flex items-center justify-between py-3 text-xs transition-colors hover:text-[#144d2b] dark:hover:text-emerald-400"
+                className="flex items-center justify-between py-3 text-xs transition-colors hover:text-[#087F70] dark:hover:text-emerald-400"
               >
                 <div>
                   <span className="font-semibold text-[#111315] dark:text-white">1. Pick an NCERT Chapter</span>
                   <p className="mt-0.5 text-[#6b7280] dark:text-slate-400">80 chapters across Bio, Chem &amp; Physics</p>
                 </div>
-                <span className="font-semibold text-[#144d2b] dark:text-emerald-400">Open →</span>
+                <span className="font-semibold text-[#087F70] dark:text-emerald-400">Open →</span>
               </Link>
               <Link
                 to="/ncert-practice?mode=sprint"
-                className="flex items-center justify-between py-3 text-xs transition-colors hover:text-[#144d2b] dark:hover:text-emerald-400"
+                className="flex items-center justify-between py-3 text-xs transition-colors hover:text-[#087F70] dark:hover:text-emerald-400"
               >
                 <div>
                   <span className="font-semibold text-[#111315] dark:text-white">2. Try 5-Min Sprint</span>
                   <p className="mt-0.5 text-[#6b7280] dark:text-slate-400">10 mixed PYQs to start your streak</p>
                 </div>
-                <span className="font-semibold text-[#144d2b] dark:text-emerald-400">Start →</span>
+                <span className="font-semibold text-[#087F70] dark:text-emerald-400">Start →</span>
               </Link>
               <Link
                 to="/mock-tests"
-                className="flex items-center justify-between py-3 text-xs transition-colors hover:text-[#144d2b] dark:hover:text-emerald-400"
+                className="flex items-center justify-between py-3 text-xs transition-colors hover:text-[#087F70] dark:hover:text-emerald-400"
               >
                 <div>
                   <span className="font-semibold text-[#111315] dark:text-white">3. Take a Mini Mock</span>
                   <p className="mt-0.5 text-[#6b7280] dark:text-slate-400">NTA-pattern timer with instant score</p>
                 </div>
-                <span className="font-semibold text-[#144d2b] dark:text-emerald-400">Go →</span>
+                <span className="font-semibold text-[#087F70] dark:text-emerald-400">Go →</span>
               </Link>
             </section>
           ) : (
@@ -541,7 +541,7 @@ export function DashboardPage() {
               <h2 className="text-xs font-semibold uppercase tracking-[0.08em] text-[#6b7280] dark:text-slate-400">
                 Recommended Next
               </h2>
-              <span className="text-xs font-semibold tabular-nums text-[#144d2b] dark:text-emerald-400">
+              <span className="text-xs font-semibold tabular-nums text-[#087F70] dark:text-emerald-400">
                 {attentionFeed.length}
               </span>
             </div>
@@ -575,7 +575,7 @@ export function DashboardPage() {
                     </div>
                     <Link
                       to={item.to}
-                      className="shrink-0 rounded-full bg-[#111111] px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-[#27272a] dark:bg-violet-600"
+                      className="shrink-0 rounded-full bg-[#111111] px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-[#27272a] dark:bg-[#087F70]"
                     >
                       {item.cta}
                     </Link>
@@ -673,7 +673,7 @@ export function DashboardPage() {
                       onClick={() => setTimeRange(range.key)}
                       className={`cursor-pointer rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                         isActive
-                          ? 'bg-[#111111] text-white dark:bg-violet-600'
+                          ? 'bg-[#111111] text-white dark:bg-[#087F70]'
                           : 'text-[#52525b] hover:text-[#111111] dark:text-slate-300'
                       }`}
                     >
@@ -791,7 +791,7 @@ export function DashboardPage() {
                     <td className="py-3.5 text-right">
                       <Link
                         to="/ncert-practice"
-                        className="inline-flex items-center gap-1 rounded-full bg-[#111111] px-3 py-1 text-xs font-medium text-white hover:bg-[#27272a] dark:bg-violet-600"
+                        className="inline-flex items-center gap-1 rounded-full bg-[#111111] px-3 py-1 text-xs font-medium text-white hover:bg-[#27272a] dark:bg-[#087F70]"
                       >
                         <span>Practice</span>
                         <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
@@ -808,7 +808,7 @@ export function DashboardPage() {
         <button
           type="button"
           onClick={() => setShowSecondary((s) => !s)}
-          className="inline-flex items-center gap-2 text-xs font-semibold text-[#144d2b] hover:underline dark:text-emerald-400"
+          className="inline-flex items-center gap-2 text-xs font-semibold text-[#087F70] hover:underline dark:text-emerald-400"
         >
           <span>
             {showSecondary

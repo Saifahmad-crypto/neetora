@@ -291,7 +291,7 @@ export function BacklogManagerPage() {
                     <button
                       type="button"
                       onClick={() => handleClear(item.id)}
-                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-teal-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-teal-500"
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#087F70] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#06695C]"
                     >
                       <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Mark Cleared</span>

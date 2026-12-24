@@ -11,7 +11,7 @@ function FounderAvatar() {
 
   if (imgFailed) {
     return (
-      <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#111111] text-lg font-bold text-[#d9f53b] dark:bg-teal-600 dark:text-white">
+      <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#111111] text-lg font-bold text-[#d9f53b] dark:bg-[#087F70] dark:text-white">
         SA
       </div>
     )
@@ -166,7 +166,7 @@ export function StaticInfoPage({ kind }: { kind: StaticPageKind }) {
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <Link
               to="/ncert-practice"
-              className="inline-flex rounded-full bg-[#111111] px-5 py-2.5 text-xs font-semibold text-white hover:bg-black/85 dark:bg-teal-600"
+              className="inline-flex rounded-full bg-[#111111] px-5 py-2.5 text-xs font-semibold text-white hover:bg-black/85 dark:bg-[#087F70]"
             >
               Start Practicing Free
             </Link>

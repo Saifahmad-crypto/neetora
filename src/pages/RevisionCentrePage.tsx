@@ -244,7 +244,7 @@ export function RevisionCentrePage() {
                 }}
                 className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium ${
                   cardSubject === subj
-                    ? 'bg-[#111111] text-white dark:bg-teal-600'
+                    ? 'bg-[#111111] text-white dark:bg-[#087F70]'
                     : 'bg-white text-slate-600 dark:bg-[#0d152a] dark:text-slate-300'
                 }`}
               >
@@ -304,7 +304,7 @@ export function RevisionCentrePage() {
               <button
                 type="button"
                 onClick={() => setFlipped((f) => !f)}
-                className="flex min-h-[240px] w-full cursor-pointer flex-col justify-between rounded-xl border border-slate-200/80 bg-white/95 p-7 text-left transition-colors hover:border-[#144d2b]/40 dark:border-slate-800 dark:bg-[#0d152a]"
+                className="flex min-h-[240px] w-full cursor-pointer flex-col justify-between rounded-xl border border-slate-200/80 bg-white/95 p-7 text-left transition-colors hover:border-[#087F70]/40 dark:border-slate-800 dark:bg-[#0d152a]"
               >
                 <div className="flex w-full items-center justify-between">
                   <span className="rounded-full bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-700 dark:text-teal-300">
@@ -364,7 +364,7 @@ export function RevisionCentrePage() {
                 onClick={() => setSheetFilter(subj)}
                 className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium ${
                   sheetFilter === subj
-                    ? 'bg-[#111111] text-white dark:bg-teal-600'
+                    ? 'bg-[#111111] text-white dark:bg-[#087F70]'
                     : 'bg-white text-slate-600 dark:bg-[#0d152a] dark:text-slate-300'
                 }`}
               >
@@ -464,7 +464,7 @@ export function RevisionCentrePage() {
               </p>
               <Link
                 to="/ncert-practice"
-                className="mt-4 inline-flex rounded-full bg-teal-600 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-500"
+                className="mt-4 inline-flex rounded-full bg-[#087F70] px-4 py-2 text-xs font-semibold text-white hover:bg-[#06695C]"
               >
                 Practice PYQs →
               </Link>
@@ -483,8 +483,8 @@ export function RevisionCentrePage() {
                   }}
                   className={`cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
                     mistakeQuizMode
-                      ? 'bg-[#111111] text-white dark:bg-violet-600'
-                      : 'bg-teal-600 text-white hover:bg-teal-500'
+                      ? 'bg-[#111111] text-white dark:bg-[#087F70]'
+                      : 'bg-[#087F70] text-white hover:bg-[#06695C]'
                   }`}
                 >
                   {mistakeQuizMode ? 'Show All Cards' : 'Quiz My Mistakes'}
@@ -559,7 +559,7 @@ export function RevisionCentrePage() {
                               setMistakes(removeMistake(mistakes[0].id))
                               setMistakeQuizPick(null)
                             }}
-                            className="cursor-pointer rounded-full bg-teal-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-teal-500"
+                            className="cursor-pointer rounded-full bg-[#087F70] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#06695C]"
                           >
                             Clear &amp; Next →
                           </button>
@@ -591,7 +591,7 @@ export function RevisionCentrePage() {
                       <button
                         type="button"
                         onClick={() => setMistakes(removeMistake(m.id))}
-                        className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-teal-600/10 px-2.5 py-1 font-semibold text-teal-700 hover:bg-teal-600/20 dark:text-teal-300"
+                        className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-[#087F70]/10 px-2.5 py-1 font-semibold text-teal-700 hover:bg-[#087F70]/20 dark:text-teal-300"
                       >
                         <Check className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Mark Revised</span>
@@ -713,7 +713,7 @@ export function RevisionCentrePage() {
                         <button
                           type="button"
                           onClick={() => handleReview(item)}
-                          className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-teal-600 px-3 py-2 text-xs font-semibold text-white hover:bg-teal-500"
+                          className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#087F70] px-3 py-2 text-xs font-semibold text-white hover:bg-[#06695C]"
                         >
                           <Check className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>Reviewed</span>

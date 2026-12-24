@@ -49,7 +49,7 @@ export default function PracticeSheetsPage() {
                     onClick={() => setSubjectFilter(subj)}
                     className={`rounded-xl px-3.5 py-1.5 text-xs font-bold transition ${
                       subjectFilter === subj
-                        ? 'bg-teal-600 text-white shadow-sm'
+                        ? 'bg-[#087F70] text-white shadow-sm'
                         : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
                     }`}
                   >
@@ -87,7 +87,7 @@ export default function PracticeSheetsPage() {
                     {sheet.title}
                   </h3>
                   <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
-                    <div className="h-full rounded-full bg-teal-600 transition-all" style={{ width: `${pct}%` }} />
+                    <div className="h-full rounded-full bg-[#087F70] transition-all" style={{ width: `${pct}%` }} />
                   </div>
                 </div>
               </button>
@@ -116,14 +116,14 @@ export default function PracticeSheetsPage() {
                   <button
                     type="button"
                     onClick={() => setViewMode('focus')}
-                    className={`rounded-lg px-2.5 py-1 text-sm font-medium transition ${viewMode === 'focus' ? 'bg-teal-600 text-white' : 'text-slate-600 dark:text-slate-300'}`}
+                    className={`rounded-lg px-2.5 py-1 text-sm font-medium transition ${viewMode === 'focus' ? 'bg-[#087F70] text-white' : 'text-slate-600 dark:text-slate-300'}`}
                   >
                     Focus
                   </button>
                   <button
                     type="button"
                     onClick={() => setViewMode('list')}
-                    className={`rounded-lg px-2.5 py-1 text-sm font-medium transition ${viewMode === 'list' ? 'bg-teal-600 text-white' : 'text-slate-600 dark:text-slate-300'}`}
+                    className={`rounded-lg px-2.5 py-1 text-sm font-medium transition ${viewMode === 'list' ? 'bg-[#087F70] text-white' : 'text-slate-600 dark:text-slate-300'}`}
                   >
                     List
                   </button>

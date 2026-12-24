@@ -409,7 +409,7 @@ export function MockTestsPage() {
         </div>
       </div>
 
-      {showNtaMock && (
+      {!showTools && showNtaMock && (
         <div className="mb-8">
           <NtaMockRunner
             key={generatedSet?.key ?? 'default-nta'}

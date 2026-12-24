@@ -8,6 +8,7 @@ import { fetchMyAttempts } from '../services/examService'
 import { getStreakState } from '../services/localStore'
 import { fetchPracticeAttempts } from '../services/studyService'
 import { ShareRankCard } from '../components/ui/ShareRankCard'
+import { AvatarFanOut } from '../components/ui/AvatarFanOut'
 
 type BoardTab = 'weekly' | 'all-time' | 'mocks'
 
@@ -196,10 +197,21 @@ export function LeaderboardPage() {
               </button>
             ))}
           </div>
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#626B67] dark:text-slate-400">
-            <Users className="h-3.5 w-3.5 text-[#087F70]" />
-            {userRows.length} {userRows.length === 1 ? 'user' : 'users'}
-          </span>
+          <div className="flex items-center gap-3">
+            <AvatarFanOut
+              users={userRows.map((u) => ({
+                id: u.id,
+                name: u.name,
+                subtitle: u.targetYear ? `NEET ${u.targetYear}` : undefined,
+                isMe: u.isMe,
+              }))}
+              maxVisible={5}
+            />
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#626B67] dark:text-slate-400">
+              <Users className="h-3.5 w-3.5 text-[#087F70]" />
+              {userRows.length} {userRows.length === 1 ? 'user' : 'users'}
+            </span>
+          </div>
         </div>
 
         {/* Real Users List */}

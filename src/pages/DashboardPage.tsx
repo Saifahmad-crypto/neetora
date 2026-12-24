@@ -15,6 +15,7 @@ import { StatusStrip } from '../components/dashboard/StatusStrip'
 import { AppShell } from '../components/layout/AppShell'
 import { NumberOdometer } from '../components/ui/NumberOdometer'
 import { TextDecode } from '../components/ui/TextDecode'
+import { DepthCarousel } from '../components/ui/DepthCarousel'
 import { QuickResumeCard } from '../components/ui/QuickResumeCard'
 import { LoFiFocusToggle } from '../components/ui/LoFiFocusToggle'
 import { StudyBadgesWidget } from '../components/ui/StudyBadgesWidget'
@@ -696,40 +697,78 @@ export function DashboardPage() {
                 ))}
               </div>
             ) : (
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                {kpiCards.map((card) => (
-                  <article
-                    key={card.id}
-                    className="flex min-h-[140px] flex-col justify-between rounded-[20px] border border-slate-200/80 bg-white/95 p-5 text-[#111111] shadow-xs transition-all hover:border-teal-500/40 dark:border-slate-800 dark:bg-[#19221E] dark:text-white"
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <h3 className="text-[13px] font-semibold text-slate-700 dark:text-slate-200">
-                        {card.title}
-                      </h3>
-                      <Link
-                        to={card.to}
-                        aria-label={`Open ${card.title}`}
-                        className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-[#111111] transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
-                      >
-                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </Link>
-                    </div>
-                    <div className="mt-4">
-                      <div className="flex items-center gap-2">
-                        <span className="font-kpi-display text-[28px] leading-none font-bold text-[#111111] dark:text-white">
-                          {card.value}
-                        </span>
-                        <span className="rounded-full bg-teal-500/15 px-2 py-0.5 text-[10px] font-bold text-teal-700 dark:text-teal-300">
-                          {card.badge}
-                        </span>
+              <>
+                <div className="sm:hidden">
+                  <DepthCarousel
+                    items={kpiCards}
+                    getKey={(card) => card.id}
+                    ariaLabel="Study KPI cards"
+                    renderItem={(card) => (
+                      <article className="flex min-h-[140px] flex-col justify-between rounded-[20px] border border-slate-200/80 bg-white/95 p-5 text-[#111111] shadow-xs dark:border-slate-800 dark:bg-[#19221E] dark:text-white">
+                        <div className="flex items-start justify-between gap-2">
+                          <h3 className="text-[13px] font-semibold text-slate-700 dark:text-slate-200">
+                            {card.title}
+                          </h3>
+                          <Link
+                            to={card.to}
+                            aria-label={`Open ${card.title}`}
+                            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-[#111111] transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                          >
+                            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          </Link>
+                        </div>
+                        <div className="mt-4">
+                          <div className="flex items-center gap-2">
+                            <span className="font-kpi-display text-[28px] leading-none font-bold text-[#111111] dark:text-white">
+                              {card.value}
+                            </span>
+                            <span className="rounded-full bg-teal-500/15 px-2 py-0.5 text-[10px] font-bold text-teal-700 dark:text-teal-300">
+                              {card.badge}
+                            </span>
+                          </div>
+                          <p className="mt-2 truncate text-[11px] text-slate-600 dark:text-slate-400">
+                            {card.caption}
+                          </p>
+                        </div>
+                      </article>
+                    )}
+                  />
+                </div>
+                <div className="hidden gap-4 sm:grid sm:grid-cols-2 xl:grid-cols-3">
+                  {kpiCards.map((card) => (
+                    <article
+                      key={card.id}
+                      className="flex min-h-[140px] flex-col justify-between rounded-[20px] border border-slate-200/80 bg-white/95 p-5 text-[#111111] shadow-xs transition-all hover:border-teal-500/40 dark:border-slate-800 dark:bg-[#19221E] dark:text-white"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <h3 className="text-[13px] font-semibold text-slate-700 dark:text-slate-200">
+                          {card.title}
+                        </h3>
+                        <Link
+                          to={card.to}
+                          aria-label={`Open ${card.title}`}
+                          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-[#111111] transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                        >
+                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </Link>
                       </div>
-                      <p className="mt-2 truncate text-[11px] text-slate-600 dark:text-slate-400">
-                        {card.caption}
-                      </p>
-                    </div>
-                  </article>
-                ))}
-              </div>
+                      <div className="mt-4">
+                        <div className="flex items-center gap-2">
+                          <span className="font-kpi-display text-[28px] leading-none font-bold text-[#111111] dark:text-white">
+                            {card.value}
+                          </span>
+                          <span className="rounded-full bg-teal-500/15 px-2 py-0.5 text-[10px] font-bold text-teal-700 dark:text-teal-300">
+                            {card.badge}
+                          </span>
+                        </div>
+                        <p className="mt-2 truncate text-[11px] text-slate-600 dark:text-slate-400">
+                          {card.caption}
+                        </p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </>
             )}
           </section>
         </div>

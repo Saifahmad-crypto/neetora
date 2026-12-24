@@ -120,6 +120,7 @@ export function DashboardPage() {
       return 50
     }
   })
+  const [showSecondary, setShowSecondary] = useState(false)
   const dailyGoalHours = customGoalHours
 
   const todayMinutes = useMemo(
@@ -854,27 +855,43 @@ export function DashboardPage() {
           </div>
         </section>
       )}
-      <div className="mt-6 grid items-stretch gap-4 lg:grid-cols-3">
-        <div className="flex flex-col gap-4">
-          <QuickResumeCard />
-          <DailyNcertFact />
-        </div>
-        <div className="flex flex-col gap-4">
-          <StudyBadgesWidget
-            questionsSolved={(() => {
-              try {
-                const raw = localStorage.getItem('neetora_biohack_progress_v1')
-                return raw ? Object.keys(JSON.parse(raw)).length : 0
-              } catch {
-                return 0
-              }
-            })()}
-            streakDays={1}
-            accuracyPct={85}
-          />
-          <ActivityHeatmap dailyCounts={{}} />
-        </div>
-        <ForestFocusWidget />
+      <div className="mt-6 border-t border-slate-200 pt-5 dark:border-slate-800">
+        <button
+          type="button"
+          onClick={() => setShowSecondary((s) => !s)}
+          className="inline-flex items-center gap-2 text-xs font-semibold text-[#144d2b] hover:underline dark:text-emerald-400"
+        >
+          <span>
+            {showSecondary
+              ? '▴ Hide Plant Growth, Badges & Activity'
+              : '▾ Show Plant Growth, Badges & Activity'}
+          </span>
+        </button>
+
+        {showSecondary && (
+          <div className="mt-4 grid items-stretch gap-4 lg:grid-cols-3">
+            <div className="flex flex-col gap-4">
+              <QuickResumeCard />
+              <DailyNcertFact />
+            </div>
+            <div className="flex flex-col gap-4">
+              <StudyBadgesWidget
+                questionsSolved={(() => {
+                  try {
+                    const raw = localStorage.getItem('neetora_biohack_progress_v1')
+                    return raw ? Object.keys(JSON.parse(raw)).length : 0
+                  } catch {
+                    return 0
+                  }
+                })()}
+                streakDays={1}
+                accuracyPct={85}
+              />
+              <ActivityHeatmap dailyCounts={{}} />
+            </div>
+            <ForestFocusWidget />
+          </div>
+        )}
       </div>
     </AppShell>
   )

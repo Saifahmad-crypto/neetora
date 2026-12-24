@@ -67,7 +67,7 @@ export function AdminUsersPanel({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-col gap-3 rounded-3xl border border-black/[0.06] bg-white/90 p-5 shadow-xs sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:bg-slate-900/80">
+      <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white/95 p-5 shadow-xs sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:bg-slate-900/80">
         <div className="flex items-center gap-2.5">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-50 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300">
             <Users className="h-4.5 w-4.5" />
@@ -165,7 +165,7 @@ export function AdminUsersPanel({
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-3xl border border-black/[0.06] bg-white/90 shadow-xs dark:border-slate-800 dark:bg-slate-900/80">
+      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white/95 shadow-xs dark:border-slate-800 dark:bg-slate-900/80">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[680px] text-left text-xs">
             <thead className="border-b border-black/[0.06] bg-[#f8f9fa] text-[11px] font-semibold uppercase tracking-wide text-[#6b7280] dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-400">

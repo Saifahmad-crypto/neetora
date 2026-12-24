@@ -125,7 +125,7 @@ export function AdminSecurityPanel({
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
       {/* Left: 2FA + Security Hardening Checklist */}
       <div className="space-y-5 lg:col-span-5">
-        <div className="rounded-3xl border border-black/[0.06] bg-white/90 p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900/80">
+        <div className="rounded-xl border border-slate-200 bg-white/95 p-5 dark:border-slate-800 dark:bg-slate-900/80">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <KeyRound className="h-4.5 w-4.5 text-teal-600" />
@@ -217,7 +217,7 @@ export function AdminSecurityPanel({
         </div>
 
         {/* Security Architecture Status */}
-        <div className="rounded-3xl border border-black/[0.06] bg-white/90 p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900/80">
+        <div className="rounded-xl border border-slate-200 bg-white/95 p-5 dark:border-slate-800 dark:bg-slate-900/80">
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-4.5 w-4.5 text-teal-600" />
             <h3 className="text-sm font-bold text-[#111111] dark:text-slate-50">
@@ -277,7 +277,7 @@ export function AdminSecurityPanel({
                   <span className="font-mono text-[11px] font-semibold text-teal-700 dark:text-teal-300">
                     {log.action}
                   </span>
-                  <span className="mx-1.5 text-[#9ca3af]">·</span>
+                  <span className="mx-1.5 text-[#475569] dark:text-slate-400">·</span>
                   <span className="text-[#52525b] dark:text-slate-300">
                     {log.target_type} {log.target_id ? `(${log.target_id.slice(0, 8)}...)` : ''}
                   </span>

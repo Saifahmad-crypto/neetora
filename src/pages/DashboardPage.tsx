@@ -407,12 +407,12 @@ export function DashboardPage() {
         </div>
       </div>
 
-      {/* Clean View Switcher */}
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+      {/* Clean View Switcher (Editorial Underline Tabs) */}
+      <div className="mt-6 border-b border-slate-200 dark:border-slate-800">
         <div
           role="tablist"
           aria-label="Dashboard sections"
-          className="inline-flex rounded-full border border-white/90 bg-white/80 p-1 shadow-xs backdrop-blur-md dark:border-slate-700 dark:bg-[#0d152a]"
+          className="flex gap-6 overflow-x-auto"
         >
           {(
             [
@@ -427,10 +427,10 @@ export function DashboardPage() {
               role="tab"
               aria-selected={dashTab === t.id}
               onClick={() => setDashTab(t.id)}
-              className={`cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
+              className={`cursor-pointer border-b-2 pb-2.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                 dashTab === t.id
-                  ? 'bg-[#111111] text-white dark:bg-violet-600'
-                  : 'text-[#52525b] hover:text-[#111111] dark:text-slate-300'
+                  ? 'border-[#144d2b] text-[#144d2b] dark:border-emerald-400 dark:text-emerald-400'
+                  : 'border-transparent text-[#52525b] hover:text-[#111315] dark:text-slate-300'
               }`}
             >
               {t.label}

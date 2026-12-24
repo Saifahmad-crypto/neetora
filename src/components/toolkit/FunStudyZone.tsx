@@ -42,7 +42,7 @@ export function FunStudyZone() {
   return (
     <div className="space-y-4">
       {/* 1. Emoji Mood Check-in */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
         <div className="flex items-center gap-2">
           <Smile className="h-4 w-4 text-emerald-600" />
           <h3 className="text-sm font-bold">Mood Check-in</h3>
@@ -72,7 +72,7 @@ export function FunStudyZone() {
 
       {/* 2. Daily Spin-the-Wheel & Doctor Coat Rank */}
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
           <div className="flex items-center gap-2">
             <Dices className="h-4 w-4 text-amber-500" />
             <h3 className="text-sm font-bold">Daily Bonus Spin</h3>
@@ -93,7 +93,7 @@ export function FunStudyZone() {
           )}
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
           <div className="flex items-center gap-2">
             <Award className="h-4 w-4 text-emerald-600" />
             <h3 className="text-sm font-bold">Doctor Coat Rank</h3>
@@ -106,7 +106,7 @@ export function FunStudyZone() {
 
       {/* 3. Lucky Chapter Picker & Dream College Card */}
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
           <div className="flex items-center gap-2">
             <Shuffle className="h-4 w-4 text-emerald-600" />
             <h3 className="text-sm font-bold">Lucky Chapter Picker</h3>
@@ -142,7 +142,7 @@ export function FunStudyZone() {
       </div>
 
       {/* 4. Bio Emoji Memory-Flip Break Game */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
         <div className="flex items-center justify-between">
           <h3 className="text-sm font-bold">1-Min Bio Memory Break</h3>
           <button
@@ -185,7 +185,7 @@ export function FunStudyZone() {
         </div>
       </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
           <h3 className="text-sm font-bold">Future Doctor Badge</h3>
           <div className="mt-2.5 flex gap-2 text-xs">
             <input

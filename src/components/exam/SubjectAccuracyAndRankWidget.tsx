@@ -23,7 +23,7 @@ export function SubjectAccuracyAndRankWidget() {
   return (
     <div className="space-y-4">
       {/* Subject Accuracy & Time Average + Daily Goal Streak */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Gauge className="h-4 w-4 text-emerald-600" />
@@ -58,7 +58,7 @@ export function SubjectAccuracyAndRankWidget() {
       </div>
 
       {/* NEET Rank Range Estimator */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
         <div className="flex items-center gap-2">
           <Target className="h-4 w-4 text-emerald-600" />
           <h3 className="text-sm font-bold">NEET Rank Range Estimator</h3>

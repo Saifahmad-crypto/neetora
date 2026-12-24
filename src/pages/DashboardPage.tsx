@@ -590,7 +590,7 @@ export function DashboardPage() {
         <div className="mt-6 space-y-6">
           {/* Streak + XP League */}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[22px] border border-white/85 bg-white/90 p-5 shadow-xs dark:border-slate-800 dark:bg-[#0d152a]">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[22px] border border-white/85 bg-white/90 p-5 shadow-xs dark:border-slate-800 dark:bg-[#19221E]">
               <div>
                 <div className="flex items-center gap-2">
                   <span className="inline-flex items-center gap-1 text-xs font-bold text-amber-600 dark:text-amber-400">
@@ -624,7 +624,7 @@ export function DashboardPage() {
               </div>
             </div>
 
-            <div className="rounded-[22px] border border-white/85 bg-white/90 p-5 shadow-xs dark:border-slate-800 dark:bg-[#0d152a]">
+            <div className="rounded-[22px] border border-white/85 bg-white/90 p-5 shadow-xs dark:border-slate-800 dark:bg-[#19221E]">
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold text-violet-700 dark:text-violet-300">
                   <Trophy className="h-4 w-4 text-amber-500" aria-hidden="true" />
@@ -661,7 +661,7 @@ export function DashboardPage() {
               <div
                 role="group"
                 aria-label="Select time range"
-                className="inline-flex flex-wrap rounded-full border border-white/90 bg-white/80 p-1 shadow-xs dark:border-slate-700 dark:bg-[#0d152a]"
+                className="inline-flex flex-wrap rounded-full border border-white/90 bg-white/80 p-1 shadow-xs dark:border-slate-700 dark:bg-[#19221E]"
               >
                 {TIME_RANGES.map((range) => {
                   const isActive = timeRange === range.key
@@ -689,7 +689,7 @@ export function DashboardPage() {
                 {[1, 2, 3, 4, 5, 6].map((n) => (
                   <div
                     key={n}
-                    className="h-36 animate-pulse rounded-[20px] bg-white/70 dark:bg-[#0d152a]"
+                    className="h-36 animate-pulse rounded-[20px] bg-white/70 dark:bg-[#19221E]"
                   />
                 ))}
               </div>
@@ -698,7 +698,7 @@ export function DashboardPage() {
                 {kpiCards.map((card) => (
                   <article
                     key={card.id}
-                    className="flex min-h-[140px] flex-col justify-between rounded-[20px] border border-slate-200/80 bg-white/95 p-5 text-[#111111] shadow-xs transition-all hover:border-teal-500/40 dark:border-slate-800 dark:bg-[#0d152a] dark:text-white"
+                    className="flex min-h-[140px] flex-col justify-between rounded-[20px] border border-slate-200/80 bg-white/95 p-5 text-[#111111] shadow-xs transition-all hover:border-teal-500/40 dark:border-slate-800 dark:bg-[#19221E] dark:text-white"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <h3 className="text-[13px] font-semibold text-slate-700 dark:text-slate-200">
@@ -734,7 +734,7 @@ export function DashboardPage() {
       )}
 
       {dashTab === 'subjects' && (
-        <section className="mt-6 rounded-[22px] bg-white p-6 shadow-xs dark:bg-[#0d152a]">
+        <section className="mt-6 rounded-[22px] bg-white p-6 shadow-xs dark:bg-[#19221E]">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h2 className="text-lg font-bold tracking-tight">

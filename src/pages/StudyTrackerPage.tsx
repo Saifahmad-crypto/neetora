@@ -115,7 +115,7 @@ export function StudyTrackerPage() {
     >
       <div className="mx-auto max-w-5xl space-y-5">
         {/* Chapter-wise Syllabus Chart */}
-        <div className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+        <div className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <CheckSquare className="h-4 w-4 text-[#087F70]" />
@@ -269,7 +269,7 @@ export function StudyTrackerPage() {
         </div>
 
         {/* Mock Test Score Tracker */}
-        <div className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+        <div className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
           <div className="flex items-center gap-2">
             <TrendingUp className="h-4 w-4 text-[#087F70]" />
             <h2 className="text-sm font-bold">Mock Test Score Tracker</h2>

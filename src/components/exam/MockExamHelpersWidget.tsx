@@ -17,7 +17,7 @@ export function MockExamHelpersWidget() {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-4 w-4 text-emerald-600" />
@@ -73,7 +73,7 @@ export function MockExamHelpersWidget() {
       </div>
 
       {/* Section-Wise Score Card */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
         <h3 className="text-sm font-bold">Section-Wise Score Breakdown</h3>
         <div className="mt-3 grid grid-cols-2 gap-2.5 text-xs sm:grid-cols-4">
           {[

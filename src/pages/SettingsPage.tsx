@@ -172,7 +172,7 @@ export function SettingsPage() {
         )}
 
         {/* 1. Study Plan & Language */}
-        <section className="space-y-4 rounded-xl border border-[#E3E9E5] bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+        <section className="space-y-4 rounded-xl border border-[#E3E9E5] bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-[#19221E]">
           <div className="flex items-center gap-2">
             <SlidersHorizontal className="h-4 w-4 text-[#087F70]" aria-hidden="true" />
             <h2 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#087F70] dark:text-emerald-400">
@@ -236,7 +236,7 @@ export function SettingsPage() {
         </section>
 
         {/* 2. Reminders & Practice Preferences */}
-        <section className="space-y-4 rounded-xl border border-[#E3E9E5] bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+        <section className="space-y-4 rounded-xl border border-[#E3E9E5] bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-[#19221E]">
           <div className="flex items-center gap-2">
             <Bell className="h-4 w-4 text-[#087F70]" aria-hidden="true" />
             <h2 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#087F70] dark:text-emerald-400">
@@ -314,7 +314,7 @@ export function SettingsPage() {
         </section>
 
         {/* 3. Privacy & Security */}
-        <section className="space-y-3 rounded-xl border border-[#E3E9E5] bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+        <section className="space-y-3 rounded-xl border border-[#E3E9E5] bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-[#19221E]">
           <div className="flex items-center gap-2">
             <Lock className="h-4 w-4 text-[#087F70]" aria-hidden="true" />
             <h2 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#087F70] dark:text-emerald-400">
@@ -357,7 +357,7 @@ export function SettingsPage() {
         </section>
 
         {/* 4. Data & Backup */}
-        <section className="rounded-xl border border-[#E3E9E5] bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+        <section className="rounded-xl border border-[#E3E9E5] bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-[#19221E]">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <div>
               <h2 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#087F70] dark:text-emerald-400">
@@ -400,7 +400,7 @@ export function SettingsPage() {
         </section>
 
         {/* 6. Sticky Save / Cancel Bar */}
-        <div className="sticky bottom-16 z-20 rounded-xl border border-[#E3E9E5] bg-white/95 px-4 py-3 shadow-md backdrop-blur-md lg:bottom-2 dark:border-slate-800 dark:bg-[#0d152a]/95">
+        <div className="sticky bottom-16 z-20 rounded-xl border border-[#E3E9E5] bg-white/95 px-4 py-3 shadow-md backdrop-blur-md lg:bottom-2 dark:border-slate-800 dark:bg-[#19221E]/95">
           <div className="flex flex-wrap items-center justify-between gap-3">
             {toast ? (
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#087F70] dark:text-emerald-400">

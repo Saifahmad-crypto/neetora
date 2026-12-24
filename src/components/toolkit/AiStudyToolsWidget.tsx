@@ -35,7 +35,7 @@ export function AiStudyToolsWidget() {
   return (
     <div className="space-y-4">
       {/* NCERT Line Finder */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
         <div className="flex items-center gap-2">
           <Search className="h-4 w-4 text-emerald-600" />
           <h3 className="text-sm font-bold">NCERT Line &amp; Chapter Finder</h3>
@@ -67,7 +67,7 @@ export function AiStudyToolsWidget() {
       </div>
 
       {/* Quick Flashcard Generator */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
         <div className="flex items-center gap-2">
           <Sparkles className="h-4 w-4 text-amber-500" />
           <h3 className="text-sm font-bold">Quick Flashcard Generator</h3>
@@ -100,7 +100,7 @@ export function AiStudyToolsWidget() {
       </div>
 
       {/* Study Buddy + Formula Hint + Doubt Tag */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 text-xs dark:border-slate-800 dark:bg-[#0d152a]">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 text-xs dark:border-slate-800 dark:bg-[#19221E]">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Bot className="h-4 w-4 text-emerald-600" />

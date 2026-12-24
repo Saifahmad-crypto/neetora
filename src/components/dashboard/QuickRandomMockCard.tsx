@@ -109,7 +109,7 @@ export function QuickRandomMockCard() {
   const secs = String(secondsLeft % 60).padStart(2, '0')
 
   return (
-    <div className="mb-6 space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#0d152a]">
+    <div className="mb-6 space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#19221E]">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
         <div className="flex items-center gap-3">
           <span className="text-sm font-bold text-slate-900 dark:text-white">

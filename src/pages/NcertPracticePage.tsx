@@ -97,7 +97,7 @@ function QuestionSkeleton() {
   return (
     <div className="space-y-4">
       <div className="h-14 animate-pulse rounded-2xl bg-slate-200/70 dark:bg-slate-800/60" />
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#0d152a]">
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#19221E]">
         <div className="h-4 w-48 animate-pulse rounded bg-slate-200 dark:bg-slate-800" />
         <div className="mt-4 h-6 w-full animate-pulse rounded bg-slate-200 dark:bg-slate-800" />
         <div className="mt-2 h-6 w-3/4 animate-pulse rounded bg-slate-200 dark:bg-slate-800" />
@@ -655,7 +655,7 @@ export function NcertPracticePage() {
     return (
       <article
         key={q.id}
-        className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-[#0d152a]"
+        className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-[#19221E]"
       >
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
           <span className="font-medium">
@@ -717,7 +717,7 @@ export function NcertPracticePage() {
         </div>
 
         {reportingQId === q.id && (
-          <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs dark:border-slate-700 dark:bg-[#131d38]">
+          <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs dark:border-slate-700 dark:bg-[#222D27]">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-semibold text-slate-700 dark:text-slate-200">
                 Report an issue with this question
@@ -813,7 +813,7 @@ export function NcertPracticePage() {
             const isCorrect = q.correctIndex === idx
 
             let style =
-              'border-slate-200 bg-slate-50 hover:border-teal-500/60 hover:bg-teal-50/40 dark:border-slate-700 dark:bg-[#131d38] dark:hover:border-teal-500/50'
+              'border-slate-200 bg-slate-50 hover:border-teal-500/60 hover:bg-teal-50/40 dark:border-slate-700 dark:bg-[#222D27] dark:hover:border-teal-500/50'
             if (revealAnswer) {
               if (isCorrect) {
                 style =
@@ -859,7 +859,7 @@ export function NcertPracticePage() {
         </div>
 
         {revealAnswer && (
-          <div className="mt-4 space-y-1.5 rounded-xl border border-slate-200/70 bg-slate-50 p-3.5 text-xs leading-relaxed text-slate-700 dark:border-slate-700/60 dark:bg-[#131d38] dark:text-slate-300">
+          <div className="mt-4 space-y-1.5 rounded-xl border border-slate-200/70 bg-slate-50 p-3.5 text-xs leading-relaxed text-slate-700 dark:border-slate-700/60 dark:bg-[#222D27] dark:text-slate-300">
             <p className="font-semibold text-teal-600 dark:text-teal-400">
               {q.ncertRef}
             </p>
@@ -888,7 +888,7 @@ export function NcertPracticePage() {
               className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
                 selectedSubject === subj
                   ? 'bg-[#087F70] text-white dark:bg-[#087F70]'
-                  : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-300'
+                  : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-300'
               }`}
             >
               {subj}
@@ -901,7 +901,7 @@ export function NcertPracticePage() {
             onChange={(e) =>
               handleReset(undefined, e.target.value as 'All' | '11' | '12')
             }
-            className="rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-200"
+            className="rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-200"
           >
             <option value="All">All Classes</option>
             <option value="11">Class 11</option>
@@ -912,7 +912,7 @@ export function NcertPracticePage() {
             aria-label="Filter by chapter"
             value={selectedChapter}
             onChange={(e) => handleReset(undefined, undefined, e.target.value)}
-            className="max-w-[230px] rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-200"
+            className="max-w-[230px] rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-200"
           >
             <option value="All">All Chapters</option>
             {chapters.map((ch) => (
@@ -928,7 +928,7 @@ export function NcertPracticePage() {
             onChange={(e) =>
               handleReset(undefined, undefined, undefined, e.target.value)
             }
-            className="rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-200"
+            className="rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-200"
           >
             {YEARS.map((yr) => (
               <option key={yr} value={yr}>
@@ -943,7 +943,7 @@ export function NcertPracticePage() {
             className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium transition-colors ${
               bookmarkedOnly
                 ? 'bg-amber-500 text-slate-950'
-                : 'border border-slate-200 bg-white text-slate-600 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-300'
+                : 'border border-slate-200 bg-white text-slate-600 dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-300'
             }`}
           >
             <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1024,7 +1024,7 @@ export function NcertPracticePage() {
                   streakDays: getStreakState().streakDays,
                 })
               }
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-teal-500/40 bg-white px-3.5 py-1.5 text-xs font-semibold text-teal-700 hover:bg-teal-50 dark:bg-[#0d152a] dark:text-teal-300"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-teal-500/40 bg-white px-3.5 py-1.5 text-xs font-semibold text-teal-700 hover:bg-teal-50 dark:bg-[#19221E] dark:text-teal-300"
             >
               <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Share Card</span>
@@ -1074,10 +1074,10 @@ export function NcertPracticePage() {
                   onChange={(e) => setChapterSearch(e.target.value)}
                   placeholder="Search chapter..."
                   aria-label="Search chapters"
-                  className="w-48 rounded-full border border-slate-200 bg-white py-1.5 pr-3 pl-8 text-xs text-slate-800 placeholder:text-slate-400 focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-100"
+                  className="w-48 rounded-full border border-slate-200 bg-white py-1.5 pr-3 pl-8 text-xs text-slate-800 placeholder:text-slate-400 focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-100"
                 />
               </div>
-              <span className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-300">
+              <span className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-300">
                 {chapters.length} Chapters · {totalSubjectPyqs} PYQs
               </span>
             </div>
@@ -1103,8 +1103,8 @@ export function NcertPracticePage() {
                   onClick={() => handleReset(undefined, undefined, ch.name)}
                   className={`group flex flex-col justify-between rounded-2xl border p-4 text-left transition-all ${
                     ch.hasData
-                      ? 'cursor-pointer border-slate-200 bg-white hover:border-teal-500/60 hover:shadow-sm dark:border-slate-800 dark:bg-[#0d152a] dark:hover:border-teal-500/50'
-                      : 'cursor-not-allowed border-dashed border-slate-200 bg-slate-50/70 opacity-60 dark:border-slate-800 dark:bg-[#0d152a]/50'
+                      ? 'cursor-pointer border-slate-200 bg-white hover:border-teal-500/60 hover:shadow-sm dark:border-slate-800 dark:bg-[#19221E] dark:hover:border-teal-500/50'
+                      : 'cursor-not-allowed border-dashed border-slate-200 bg-slate-50/70 opacity-60 dark:border-slate-800 dark:bg-[#19221E]/50'
                   }`}
                 >
                   <div>
@@ -1176,7 +1176,7 @@ export function NcertPracticePage() {
       ) : loadingQuestions ? (
         <QuestionSkeleton />
       ) : baseQuestions.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-8 text-center dark:border-slate-800 dark:bg-[#0d152a]">
+        <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-8 text-center dark:border-slate-800 dark:bg-[#19221E]">
           <p className="text-sm font-semibold">No PYQs match the selected filters</p>
           <button
             type="button"
@@ -1195,7 +1195,7 @@ export function NcertPracticePage() {
       ) : (
         <div className="space-y-4 pb-24 sm:pb-6">
           {/* Chapter Top Practice Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-[#0d152a]">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-[#19221E]">
             <div className="flex flex-wrap items-center gap-3">
               <button
                 type="button"
@@ -1232,7 +1232,7 @@ export function NcertPracticePage() {
               <button
                 type="button"
                 onClick={() => setRoughOpen(true)}
-                className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-[#131d38] dark:text-slate-200"
+                className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-[#222D27] dark:text-slate-200"
               >
                 <PenTool className="h-3 w-3" aria-hidden="true" />
                 <span>Rough Pad</span>
@@ -1240,7 +1240,7 @@ export function NcertPracticePage() {
               <button
                 type="button"
                 onClick={() => setFormulaOpen(true)}
-                className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-[#131d38] dark:text-slate-200"
+                className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-[#222D27] dark:text-slate-200"
               >
                 <Sparkles className="h-3 w-3" aria-hidden="true" />
                 <span>Formulas</span>
@@ -1254,7 +1254,7 @@ export function NcertPracticePage() {
                 }}
                 aria-label={soundOn ? 'Mute sound effects' : 'Enable sound effects'}
                 title={soundOn ? 'Sound ON' : 'Sound OFF'}
-                className="cursor-pointer rounded-full border border-slate-200 bg-slate-50 p-1.5 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-[#131d38] dark:text-slate-300"
+                className="cursor-pointer rounded-full border border-slate-200 bg-slate-50 p-1.5 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-[#222D27] dark:text-slate-300"
               >
                 {soundOn ? (
                   <Volume2 className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" aria-hidden="true" />
@@ -1276,7 +1276,7 @@ export function NcertPracticePage() {
                 <span>{instantCheck ? 'Instant Check: ON' : 'Test Mode'}</span>
               </button>
 
-              <div className="inline-flex rounded-full border border-slate-200 bg-slate-50 p-0.5 dark:border-slate-700 dark:bg-[#131d38]">
+              <div className="inline-flex rounded-full border border-slate-200 bg-slate-50 p-0.5 dark:border-slate-700 dark:bg-[#222D27]">
                 <button
                   type="button"
                   onClick={() => setPracticeMode('focus')}
@@ -1340,7 +1340,7 @@ export function NcertPracticePage() {
                   className={`cursor-pointer rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                     questionFilter === key
                       ? 'bg-[#087F70] text-white'
-                      : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-300'
+                      : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-300'
                   }`}
                 >
                   {label}
@@ -1353,7 +1353,7 @@ export function NcertPracticePage() {
                   setQuestionTypeFilter(e.target.value as QuestionTypeFilter)
                   setActiveIndex(0)
                 }}
-                className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-200"
+                className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-200"
               >
                 <option value="all">Pattern: All</option>
                 <option value="statement">Statement I/II</option>
@@ -1366,7 +1366,7 @@ export function NcertPracticePage() {
               <button
                 type="button"
                 onClick={() => setShowPalette((p) => !p)}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-200"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-200"
               >
                 <Layers className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{showPalette ? 'Hide Palette' : `Palette (${activeIndex + 1}/${questions.length})`}</span>
@@ -1389,7 +1389,7 @@ export function NcertPracticePage() {
           </div>
 
           {questions.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-8 text-center dark:border-slate-800 dark:bg-[#0d152a]">
+            <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-8 text-center dark:border-slate-800 dark:bg-[#19221E]">
               <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
                 No questions in this filter.
               </p>
@@ -1404,7 +1404,7 @@ export function NcertPracticePage() {
           ) : practiceMode === 'focus' ? (
             <div className="space-y-4">
               {showPalette && (
-                <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#0d152a]">
+                <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#19221E]">
                   <div className="mb-2 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                     <span>Jump to Question (Keys: 1-4 / A-D, ← →, B)</span>
                     <span>
@@ -1418,7 +1418,7 @@ export function NcertPracticePage() {
                       const revealed =
                         submitted || (instantCheck && ans !== undefined)
                       let pillClass =
-                        'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-[#131d38] dark:text-slate-300'
+                        'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-[#222D27] dark:text-slate-300'
                       if (revealed && ans !== undefined) {
                         pillClass =
                           ans === item.correctIndex
@@ -1451,7 +1451,7 @@ export function NcertPracticePage() {
               {renderQuestionCard(questions[activeIndex], activeIndex)}
 
               {/* Desktop & Mobile Sticky Navigation */}
-              <div className="fixed right-0 bottom-0 left-0 z-20 flex items-center justify-between gap-2 border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur-md sm:static sm:rounded-2xl sm:border sm:bg-white sm:px-4 dark:border-slate-800 dark:bg-[#0d152a]/95">
+              <div className="fixed right-0 bottom-0 left-0 z-20 flex items-center justify-between gap-2 border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur-md sm:static sm:rounded-2xl sm:border sm:bg-white sm:px-4 dark:border-slate-800 dark:bg-[#19221E]/95">
                 <button
                   type="button"
                   disabled={activeIndex === 0}

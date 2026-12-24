@@ -94,19 +94,19 @@ export function AdminActivityPanel() {
 
       {feed && (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#0d152a]">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#19221E]">
             <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Recent PYQ Solves</p>
             <p className="mt-1 text-xl font-bold tabular-nums">{feed.counts.practice}</p>
           </div>
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#0d152a]">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#19221E]">
             <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">AI Doubts Asked</p>
             <p className="mt-1 text-xl font-bold tabular-nums">{feed.counts.aiDoubts}</p>
           </div>
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#0d152a]">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#19221E]">
             <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Mock Exam Attempts</p>
             <p className="mt-1 text-xl font-bold tabular-nums">{feed.counts.exams}</p>
           </div>
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#0d152a]">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#19221E]">
             <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">New Feedback</p>
             <p className="mt-1 text-xl font-bold tabular-nums text-teal-600 dark:text-teal-400">
               {feed.counts.feedbackNew}
@@ -123,7 +123,7 @@ export function AdminActivityPanel() {
       ) : (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* Student Feedback Inbox */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+          <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
             <div className="mb-4 flex items-center gap-2">
               <MessageSquare className="h-4 w-4 text-teal-600" />
               <h3 className="text-sm font-bold">Student Feedback Inbox</h3>
@@ -137,7 +137,7 @@ export function AdminActivityPanel() {
                 {feed.feedback.map((item) => (
                   <div
                     key={item.id}
-                    className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-xs dark:border-slate-800 dark:bg-[#131d38]"
+                    className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-xs dark:border-slate-800 dark:bg-[#222D27]"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
@@ -161,7 +161,7 @@ export function AdminActivityPanel() {
                             e.target.value as SiteFeedbackItem['status'],
                           )
                         }
-                        className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium dark:border-slate-700 dark:bg-[#0d152a]"
+                        className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium dark:border-slate-700 dark:bg-[#19221E]"
                       >
                         <option value="new">New</option>
                         <option value="reviewed">Reviewed</option>
@@ -183,7 +183,7 @@ export function AdminActivityPanel() {
           </section>
 
           {/* Live Activity Timeline */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+          <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
             <div className="mb-4 flex items-center gap-2">
               <Activity className="h-4 w-4 text-violet-600" />
               <h3 className="text-sm font-bold">Recent Student Activity</h3>
@@ -204,7 +204,7 @@ export function AdminActivityPanel() {
                   return (
                     <div
                       key={ev.id}
-                      className="flex items-start gap-3 rounded-xl border border-slate-200/80 bg-slate-50/50 p-3 text-xs dark:border-slate-800 dark:bg-[#131d38]"
+                      className="flex items-start gap-3 rounded-xl border border-slate-200/80 bg-slate-50/50 p-3 text-xs dark:border-slate-800 dark:bg-[#222D27]"
                     >
                       <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-violet-500/10 text-violet-600 dark:text-violet-300">
                         <Icon className="h-3.5 w-3.5" />

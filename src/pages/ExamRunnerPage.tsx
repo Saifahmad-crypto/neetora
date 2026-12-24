@@ -201,7 +201,7 @@ export function ExamRunnerPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-svh items-center justify-center bg-slate-50 text-slate-900 dark:bg-[#080e1f] dark:text-slate-100">
+      <div className="flex min-h-svh items-center justify-center bg-slate-50 text-slate-900 dark:bg-[#111815] dark:text-slate-100">
         <Loader2 className="mr-2 h-5 w-5 animate-spin text-teal-500" aria-hidden="true" />
         <span className="text-sm">Preparing secure exam session...</span>
       </div>
@@ -210,8 +210,8 @@ export function ExamRunnerPage() {
 
   if (submitted) {
     return (
-      <div className="flex min-h-svh items-center justify-center bg-slate-50 p-4 text-slate-900 dark:bg-[#080e1f] dark:text-slate-100">
-        <div className="max-w-md rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-lg dark:border-slate-800 dark:bg-[#0d152a]">
+      <div className="flex min-h-svh items-center justify-center bg-slate-50 p-4 text-slate-900 dark:bg-[#111815] dark:text-slate-100">
+        <div className="max-w-md rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-lg dark:border-slate-800 dark:bg-[#19221E]">
           <CheckCircle2
             className="mx-auto h-10 w-10 text-teal-500"
             aria-hidden="true"
@@ -234,8 +234,8 @@ export function ExamRunnerPage() {
   }
 
   return (
-    <div className="min-h-svh bg-slate-50 text-slate-900 dark:bg-[#080e1f] dark:text-slate-100">
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 px-4 py-3 backdrop-blur-md sm:px-6 dark:border-slate-800 dark:bg-[#0d152a]/95">
+    <div className="min-h-svh bg-slate-50 text-slate-900 dark:bg-[#111815] dark:text-slate-100">
+      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 px-4 py-3 backdrop-blur-md sm:px-6 dark:border-slate-800 dark:bg-[#19221E]/95">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-base font-bold">{exam?.title ?? 'Exam'}</h1>
@@ -290,7 +290,7 @@ export function ExamRunnerPage() {
               className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
                 sectionFilter === sec
                   ? 'bg-emerald-600 text-white'
-                  : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:bg-[#0d152a] dark:text-slate-200'
+                  : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:bg-[#19221E] dark:text-slate-200'
               }`}
             >
               {sec === 'All' ? 'All Sections' : sec}
@@ -303,7 +303,7 @@ export function ExamRunnerPage() {
           .map((q, idx) => (
           <article
             key={q.id}
-            className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-[#0d152a]"
+            className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-[#19221E]"
           >
             <div className="flex items-center justify-between gap-2">
               <p className="text-xs font-semibold text-teal-600 dark:text-teal-400">
@@ -341,7 +341,7 @@ export function ExamRunnerPage() {
                     className={`cursor-pointer rounded-xl border px-4 py-3 text-left text-sm transition-colors ${
                       selected
                         ? 'border-violet-600 bg-violet-600/15 font-medium text-violet-900 dark:text-violet-200'
-                        : 'border-slate-200 bg-slate-50 hover:border-violet-400 dark:border-slate-700 dark:bg-[#131d38]'
+                        : 'border-slate-200 bg-slate-50 hover:border-violet-400 dark:border-slate-700 dark:bg-[#222D27]'
                     }`}
                   >
                     {opt}

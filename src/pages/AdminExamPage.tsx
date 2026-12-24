@@ -399,7 +399,7 @@ export function AdminExamPage() {
             className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition ${
               tab === t.id
                 ? 'bg-[#087F70] text-white shadow-xs dark:bg-[#087F70]'
-                : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-300'
+                : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-300'
             }`}
           >
             <span>{t.label}</span>
@@ -595,7 +595,7 @@ export function AdminExamPage() {
           <div className="space-y-5 lg:col-span-5">
             <form
               onSubmit={handleCreateExam}
-              className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]"
+              className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]"
             >
               <h2 className="text-base font-semibold">Create custom exam</h2>
               <input
@@ -604,14 +604,14 @@ export function AdminExamPage() {
                 value={examTitle}
                 onChange={(e) => setExamTitle(e.target.value)}
                 placeholder="Exam title (e.g. NEET Grand Mock #1)"
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#131d38]"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#222D27]"
               />
               <input
                 type="text"
                 value={examDesc}
                 onChange={(e) => setExamDesc(e.target.value)}
                 placeholder="Short instructions or syllabus scope"
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#131d38]"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#222D27]"
               />
               <div className="grid grid-cols-2 gap-3">
                 <div>
@@ -624,7 +624,7 @@ export function AdminExamPage() {
                     max={240}
                     value={duration}
                     onChange={(e) => setDuration(Number(e.target.value))}
-                    className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-[#131d38]"
+                    className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-[#222D27]"
                   />
                 </div>
                 <div>
@@ -637,7 +637,7 @@ export function AdminExamPage() {
                     max={720}
                     value={totalMarks}
                     onChange={(e) => setTotalMarks(Number(e.target.value))}
-                    className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-[#131d38]"
+                    className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-[#222D27]"
                   />
                 </div>
               </div>
@@ -658,7 +658,7 @@ export function AdminExamPage() {
                   className={`rounded-2xl border p-4 transition-colors ${
                     selectedExam?.id === exam.id
                       ? 'border-teal-500 bg-teal-500/5 dark:bg-teal-950/20'
-                      : 'border-slate-200 bg-white dark:border-slate-800 dark:bg-[#0d152a]'
+                      : 'border-slate-200 bg-white dark:border-slate-800 dark:bg-[#19221E]'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
@@ -714,7 +714,7 @@ export function AdminExamPage() {
           {/* Right: Question Builder (with Image Upload) */}
           <div className="lg:col-span-7">
             {!selectedExam ? (
-              <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-10 text-center dark:border-slate-800 dark:bg-[#0d152a]">
+              <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-10 text-center dark:border-slate-800 dark:bg-[#19221E]">
                 <p className="text-sm font-semibold">
                   Select or create an exam to manage its questions
                 </p>
@@ -723,7 +723,7 @@ export function AdminExamPage() {
               <div className="space-y-5">
                 <form
                   onSubmit={handleAddQuestion}
-                  className="space-y-3.5 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]"
+                  className="space-y-3.5 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="text-base font-semibold">
@@ -743,7 +743,7 @@ export function AdminExamPage() {
                         onChange={(e) =>
                           setQSubject(e.target.value as NeetSubject)
                         }
-                        className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs dark:border-slate-700 dark:bg-[#131d38]"
+                        className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs dark:border-slate-700 dark:bg-[#222D27]"
                       >
                       {SUBJECTS.map((s) => (
                         <option key={s} value={s}>
@@ -760,11 +760,11 @@ export function AdminExamPage() {
                     value={qText}
                     onChange={(e) => setQText(e.target.value)}
                     placeholder="Question text..."
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm dark:border-slate-700 dark:bg-[#131d38]"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm dark:border-slate-700 dark:bg-[#222D27]"
                   />
 
                   <div className="flex flex-wrap items-center gap-3">
-                    <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium hover:bg-slate-100 dark:border-slate-700 dark:bg-[#131d38]">
+                    <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium hover:bg-slate-100 dark:border-slate-700 dark:bg-[#222D27]">
                       <ImagePlus className="h-4 w-4 text-teal-500" aria-hidden="true" />
                       <span>
                         {uploadingImg ? 'Uploading...' : 'Upload diagram image'}
@@ -781,7 +781,7 @@ export function AdminExamPage() {
                       value={qImageUrl}
                       onChange={(e) => setQImageUrl(e.target.value)}
                       placeholder="Or paste image URL (optional)"
-                      className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-700 dark:bg-[#131d38]"
+                      className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-700 dark:bg-[#222D27]"
                     />
                   </div>
 
@@ -792,7 +792,7 @@ export function AdminExamPage() {
                       value={opt0}
                       onChange={(e) => setOpt0(e.target.value)}
                       placeholder="Option A"
-                      className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-[#131d38]"
+                      className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-[#222D27]"
                     />
                     <input
                       type="text"
@@ -800,7 +800,7 @@ export function AdminExamPage() {
                       value={opt1}
                       onChange={(e) => setOpt1(e.target.value)}
                       placeholder="Option B"
-                      className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-[#131d38]"
+                      className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-[#222D27]"
                     />
                     <input
                       type="text"
@@ -808,7 +808,7 @@ export function AdminExamPage() {
                       value={opt2}
                       onChange={(e) => setOpt2(e.target.value)}
                       placeholder="Option C"
-                      className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-[#131d38]"
+                      className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-[#222D27]"
                     />
                     <input
                       type="text"
@@ -816,7 +816,7 @@ export function AdminExamPage() {
                       value={opt3}
                       onChange={(e) => setOpt3(e.target.value)}
                       placeholder="Option D"
-                      className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-[#131d38]"
+                      className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-[#222D27]"
                     />
                   </div>
 
@@ -824,7 +824,7 @@ export function AdminExamPage() {
                     <select
                       value={correctOpt}
                       onChange={(e) => setCorrectOpt(Number(e.target.value))}
-                      className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-[#131d38]"
+                      className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-[#222D27]"
                     >
                       <option value={0}>Correct: Option A</option>
                       <option value={1}>Correct: Option B</option>
@@ -836,7 +836,7 @@ export function AdminExamPage() {
                       value={qExplanation}
                       onChange={(e) => setQExplanation(e.target.value)}
                       placeholder="Explanation (optional)"
-                      className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-[#131d38]"
+                      className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-[#222D27]"
                     />
                   </div>
 
@@ -855,7 +855,7 @@ export function AdminExamPage() {
                   {questions.map((q, i) => (
                     <div
                       key={q.id}
-                      className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#0d152a]"
+                      className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#19221E]"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <p className="text-sm font-medium">
@@ -892,7 +892,7 @@ export function AdminExamPage() {
         /* Tab 2: Result Verification & Anti-Cheat Inspection */
         <div className="space-y-4">
           {attempts.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-10 text-center dark:border-slate-800 dark:bg-[#0d152a]">
+            <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-10 text-center dark:border-slate-800 dark:bg-[#19221E]">
               <p className="text-sm font-semibold">
                 No submitted exam attempts yet
               </p>
@@ -901,7 +901,7 @@ export function AdminExamPage() {
             attempts.map((attempt) => (
               <article
                 key={attempt.id}
-                className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]"
+                className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]"
               >
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
@@ -941,7 +941,7 @@ export function AdminExamPage() {
                           [attempt.id]: Number(e.target.value),
                         }))
                       }
-                      className="mt-1 w-28 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm dark:border-slate-700 dark:bg-[#131d38]"
+                      className="mt-1 w-28 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm dark:border-slate-700 dark:bg-[#222D27]"
                     />
                   </div>
                   <div className="flex-1">
@@ -958,7 +958,7 @@ export function AdminExamPage() {
                         }))
                       }
                       placeholder="Optional note for student"
-                      className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm dark:border-slate-700 dark:bg-[#131d38]"
+                      className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm dark:border-slate-700 dark:bg-[#222D27]"
                     />
                   </div>
                   <button
@@ -985,7 +985,7 @@ export function AdminExamPage() {
                 </div>
 
                 {inspectAttemptId === attempt.id && (
-                  <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs dark:border-slate-700 dark:bg-[#131d38]">
+                  <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs dark:border-slate-700 dark:bg-[#222D27]">
                     <p className="flex items-center gap-1.5 font-semibold">
                       <ShieldAlert className="h-4 w-4 text-amber-500" aria-hidden="true" />
                       <span>Anti-Cheating Event Log</span>
@@ -1016,7 +1016,7 @@ export function AdminExamPage() {
 
       {bankOpen && selectedExam && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="flex max-h-[85vh] w-full max-w-2xl flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-xl dark:border-slate-800 dark:bg-[#0d152a]">
+          <div className="flex max-h-[85vh] w-full max-w-2xl flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-xl dark:border-slate-800 dark:bg-[#19221E]">
             <div className="flex items-center justify-between gap-3 border-b border-slate-200 pb-3 dark:border-slate-800">
               <div>
                 <h3 className="text-base font-semibold">
@@ -1041,7 +1041,7 @@ export function AdminExamPage() {
                 onChange={(e) =>
                   setBankSubject(e.target.value as NeetSubject | 'All')
                 }
-                className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs dark:border-slate-700 dark:bg-[#131d38]"
+                className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs dark:border-slate-700 dark:bg-[#222D27]"
               >
                 <option value="All">All Subjects</option>
                 {SUBJECTS.map((s) => (
@@ -1055,7 +1055,7 @@ export function AdminExamPage() {
                 value={bankSearch}
                 onChange={(e) => setBankSearch(e.target.value)}
                 placeholder="Search chapter or question..."
-                className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs outline-none focus:border-emerald-500 dark:border-slate-700 dark:bg-[#131d38]"
+                className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs outline-none focus:border-emerald-500 dark:border-slate-700 dark:bg-[#222D27]"
               />
             </div>
 

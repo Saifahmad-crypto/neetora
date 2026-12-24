@@ -237,7 +237,7 @@ export function TestAnalyticsPage() {
         <div className="space-y-6">
           {/* 1. Performance Overview */}
           <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="rounded-xl border border-[#E3E9E5] bg-white p-4 dark:border-slate-800 dark:bg-[#0d152a]">
+            <div className="rounded-xl border border-[#E3E9E5] bg-white p-4 dark:border-slate-800 dark:bg-[#19221E]">
               <p className="text-[11px] font-medium text-[#626B67] dark:text-slate-400">
                 Tests / Sets Completed
               </p>
@@ -245,7 +245,7 @@ export function TestAnalyticsPage() {
                 {analytics.totalTests}
               </p>
             </div>
-            <div className="rounded-xl border border-[#E3E9E5] bg-white p-4 dark:border-slate-800 dark:bg-[#0d152a]">
+            <div className="rounded-xl border border-[#E3E9E5] bg-white p-4 dark:border-slate-800 dark:bg-[#19221E]">
               <p className="text-[11px] font-medium text-[#626B67] dark:text-slate-400">
                 Questions Attempted
               </p>
@@ -253,7 +253,7 @@ export function TestAnalyticsPage() {
                 {analytics.attempted}
               </p>
             </div>
-            <div className="rounded-xl border border-[#E3E9E5] bg-white p-4 dark:border-slate-800 dark:bg-[#0d152a]">
+            <div className="rounded-xl border border-[#E3E9E5] bg-white p-4 dark:border-slate-800 dark:bg-[#19221E]">
               <p className="text-[11px] font-medium text-[#626B67] dark:text-slate-400">
                 Overall Accuracy
               </p>
@@ -261,7 +261,7 @@ export function TestAnalyticsPage() {
                 {analytics.accuracy !== null ? `${analytics.accuracy}%` : '—'}
               </p>
             </div>
-            <div className="rounded-xl border border-[#E3E9E5] bg-white p-4 dark:border-slate-800 dark:bg-[#0d152a]">
+            <div className="rounded-xl border border-[#E3E9E5] bg-white p-4 dark:border-slate-800 dark:bg-[#19221E]">
               <p className="text-[11px] font-medium text-[#626B67] dark:text-slate-400">
                 Avg Time / Question
               </p>
@@ -272,7 +272,7 @@ export function TestAnalyticsPage() {
           </section>
 
           {/* 2. Performance Trends */}
-          <section className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+          <section className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <TrendingUp className="h-4 w-4 text-[#087F70]" aria-hidden="true" />
@@ -352,7 +352,7 @@ export function TestAnalyticsPage() {
 
           {/* 3. Subject-wise Analysis & 5. Time Analysis */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <section className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+            <section className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
               <div className="flex items-center gap-2">
                 <BarChart3 className="h-4 w-4 text-[#087F70]" aria-hidden="true" />
                 <h2 className="text-sm font-semibold text-[#171B1A] dark:text-white">
@@ -383,7 +383,7 @@ export function TestAnalyticsPage() {
               </div>
             </section>
 
-            <section className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+            <section className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
               <div className="flex items-center gap-2">
                 <Clock className="h-4 w-4 text-[#F28C28]" aria-hidden="true" />
                 <h2 className="text-sm font-semibold text-[#171B1A] dark:text-white">
@@ -430,7 +430,7 @@ export function TestAnalyticsPage() {
 
           {/* 4. Chapter-wise Performance (Weak + Strongest) */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <section className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+            <section className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
               <h2 className="flex items-center gap-2 text-sm font-semibold text-[#171B1A] dark:text-white">
                 <AlertTriangle className="h-4 w-4 text-[#F28C28]" aria-hidden="true" />
                 <span>Weak Chapters (&lt; 75% accuracy)</span>
@@ -473,7 +473,7 @@ export function TestAnalyticsPage() {
               )}
             </section>
 
-            <section className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+            <section className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
               <h2 className="flex items-center gap-2 text-sm font-semibold text-[#171B1A] dark:text-white">
                 <CheckCircle2 className="h-4 w-4 text-[#087F70]" aria-hidden="true" />
                 <span>Strongest Chapters (&ge; 75% accuracy)</span>
@@ -508,7 +508,7 @@ export function TestAnalyticsPage() {
           </div>
 
           {/* 6. Recent Test Attempts (Clickable) */}
-          <section className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+          <section className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
             <h2 className="text-sm font-semibold text-[#171B1A] dark:text-white">
               Recent Test &amp; Practice Attempts
             </h2>

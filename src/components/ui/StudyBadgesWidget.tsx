@@ -36,7 +36,7 @@ export function StudyBadgesWidget({
   ]
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#0d152a]">
+    <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#19221E]">
       <div className="flex items-center justify-between">
         <div>
           <p className="text-xs font-semibold text-slate-500">Weekly XP</p>

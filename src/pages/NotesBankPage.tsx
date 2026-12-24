@@ -148,7 +148,7 @@ export function NotesBankPage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <form
           onSubmit={handleCreate}
-          className="h-fit space-y-3.5 rounded-xl border border-[#E3E9E5] bg-white p-5 lg:col-span-5 dark:border-slate-800 dark:bg-[#0d152a]"
+          className="h-fit space-y-3.5 rounded-xl border border-[#E3E9E5] bg-white p-5 lg:col-span-5 dark:border-slate-800 dark:bg-[#19221E]"
         >
           <h2 className="text-base font-semibold">Add note or formula</h2>
           <div className="grid grid-cols-2 gap-3">
@@ -156,7 +156,7 @@ export function NotesBankPage() {
               aria-label="Subject"
               value={subject}
               onChange={(e) => setSubject(e.target.value as NeetSubject)}
-              className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#131d38]"
+              className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#222D27]"
             >
               {SUBJECTS.map((s) => (
                 <option key={s} value={s}>
@@ -169,7 +169,7 @@ export function NotesBankPage() {
               value={chapter}
               onChange={(e) => setChapter(e.target.value)}
               placeholder="Chapter"
-              className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#131d38]"
+              className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#222D27]"
             />
           </div>
           <input
@@ -178,14 +178,14 @@ export function NotesBankPage() {
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="Title (e.g. Gauss's Law & Flux)"
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#131d38]"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#222D27]"
           />
           <input
             type="text"
             value={formulaText}
             onChange={(e) => setFormulaText(e.target.value)}
             placeholder="Key formula (optional, e.g. Φ = q / ε₀)"
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 font-mono text-xs focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#131d38]"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 font-mono text-xs focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#222D27]"
           />
           <textarea
             required
@@ -193,7 +193,7 @@ export function NotesBankPage() {
             value={content}
             onChange={(e) => setContent(e.target.value)}
             placeholder="Write concise notes or NCERT exceptions..."
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#131d38]"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#222D27]"
           />
           <button
             type="submit"
@@ -220,7 +220,7 @@ export function NotesBankPage() {
                   className={`cursor-pointer rounded-full px-3 py-1 text-xs font-medium ${
                     filterSubject === tab
                       ? 'bg-[#087F70] text-white'
-                      : 'bg-white text-slate-600 dark:bg-[#0d152a] dark:text-slate-300'
+                      : 'bg-white text-slate-600 dark:bg-[#19221E] dark:text-slate-300'
                   }`}
                 >
                   {tab}
@@ -238,7 +238,7 @@ export function NotesBankPage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search notes..."
-                className="rounded-full border border-slate-200 bg-white py-1.5 pr-3 pl-8 text-xs focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#0d152a]"
+                className="rounded-full border border-slate-200 bg-white py-1.5 pr-3 pl-8 text-xs focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#19221E]"
               />
             </div>
           </div>
@@ -249,7 +249,7 @@ export function NotesBankPage() {
               Loading notes...
             </div>
           ) : filtered.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-[#E3E9E5] bg-white p-10 text-center dark:border-slate-800 dark:bg-[#0d152a]">
+            <div className="rounded-xl border border-dashed border-[#E3E9E5] bg-white p-10 text-center dark:border-slate-800 dark:bg-[#19221E]">
               <BookMarked
                 className="mx-auto h-7 w-7 text-[#087F70]"
                 aria-hidden="true"
@@ -265,7 +265,7 @@ export function NotesBankPage() {
               {filtered.map((note) => (
                 <article
                   key={note.id}
-                  className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]"
+                  className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
@@ -314,7 +314,7 @@ export function NotesBankPage() {
                   </div>
 
                   {note.formula_text && (
-                    <div className="mt-3 rounded-xl bg-slate-100 px-3.5 py-2 font-mono text-xs text-[#087F70] dark:bg-[#131d38] dark:text-teal-300">
+                    <div className="mt-3 rounded-xl bg-slate-100 px-3.5 py-2 font-mono text-xs text-[#087F70] dark:bg-[#222D27] dark:text-teal-300">
                       {note.formula_text}
                     </div>
                   )}
@@ -331,7 +331,7 @@ export function NotesBankPage() {
 
       {/* Physical Constants & 1-Page Cheat Sheet */}
       <div className="mt-8 space-y-4 border-t border-[#E3E9E5] pt-6 dark:border-slate-800">
-        <div className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+        <div className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
           <h2 className="text-sm font-semibold text-[#171B1A] dark:text-white">
             1-Page High-Yield Cheat Sheet
           </h2>

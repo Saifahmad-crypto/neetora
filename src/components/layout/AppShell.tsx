@@ -435,7 +435,7 @@ export function AppShell({
           ) : (
             <Moon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
           )}
-          <span>{theme === 'dark' ? 'Busylamp Light' : 'Dark Navy'}</span>
+          <span>{theme === 'dark' ? 'Light Mode' : 'Dark Graphite'}</span>
         </button>
 
         {user ? (
@@ -463,7 +463,7 @@ export function AppShell({
   )
 
   return (
-    <div className="relative min-h-svh overflow-x-clip bg-[#eceeef] text-[#111111] dark:bg-[#080e1f] dark:text-slate-100">
+    <div className="relative min-h-svh overflow-x-clip bg-[#F8FAF8] text-[#171B1A] dark:bg-[#111815] dark:text-[#F1F5F2]">
       {/* Subtle Warm Top-Right Radial Accent */}
       <div
         aria-hidden="true"
@@ -488,7 +488,7 @@ export function AppShell({
               aria-hidden="true"
             />
             <aside
-              className="relative z-10 h-dvh max-h-dvh w-64 touch-pan-y overflow-y-auto overscroll-contain bg-[#f4f5f6] shadow-2xl dark:bg-[#0d152a]"
+              className="relative z-10 h-dvh max-h-dvh w-64 touch-pan-y overflow-y-auto overscroll-contain bg-[#f4f5f6] shadow-2xl dark:bg-[#19221E]"
               style={{ WebkitOverflowScrolling: 'touch' }}
             >
               {sidebarBody}
@@ -509,7 +509,7 @@ export function AppShell({
                 type="button"
                 onClick={() => setMobileOpen(true)}
                 aria-label="Open navigation menu"
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/85 text-[#111111] shadow-xs backdrop-blur-md hover:bg-white lg:hidden dark:bg-[#0d152a] dark:text-slate-100"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/85 text-[#111111] shadow-xs backdrop-blur-md hover:bg-white lg:hidden dark:bg-[#19221E] dark:text-slate-100"
               >
                 <Menu className="h-4.5 w-4.5" aria-hidden="true" />
               </button>
@@ -534,7 +534,7 @@ export function AppShell({
                       setSearchOpen(true)
                     }}
                     placeholder="Search chapters or tools..."
-                    className="h-10 w-full rounded-full border border-[#E3E9E5] bg-white pr-4 pl-10 text-sm text-[#171B1A] shadow-2xs placeholder:text-[#626B67] focus:border-[#087F70] focus:outline-none sm:pr-12 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-100"
+                    className="h-10 w-full rounded-full border border-[#E3E9E5] bg-white pr-4 pl-10 text-sm text-[#171B1A] shadow-2xs placeholder:text-[#626B67] focus:border-[#087F70] focus:outline-none sm:pr-12 dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-100"
                   />
                   <kbd className="pointer-events-none absolute right-3 hidden rounded-md bg-[#F8FAF8] px-1.5 py-0.5 font-sans text-[10px] font-medium text-[#626B67] sm:inline-block dark:bg-slate-800 dark:text-slate-400">
                     ⌘K
@@ -544,7 +544,7 @@ export function AppShell({
                 {searchOpen &&
                   (quickResults.pages.length > 0 ||
                     quickResults.chapters.length > 0) && (
-                    <div className="absolute top-12 left-0 z-50 max-h-80 w-[min(22rem,calc(100vw-2rem))] overflow-y-auto rounded-xl border border-[#E3E9E5] bg-white p-2 shadow-xl sm:right-0 sm:w-full dark:border-slate-700 dark:bg-[#0d152a]">
+                    <div className="absolute top-12 left-0 z-50 max-h-80 w-[min(22rem,calc(100vw-2rem))] overflow-y-auto rounded-xl border border-[#E3E9E5] bg-white p-2 shadow-xl sm:right-0 sm:w-full dark:border-slate-700 dark:bg-[#19221E]">
                       {quickResults.pages.length > 0 && (
                         <div className="mb-1">
                           <p className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#626B67] dark:text-slate-400">
@@ -643,7 +643,7 @@ export function AppShell({
                 <div className="flex items-center gap-1.5">
                   <Link
                     to="/login"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#111111] shadow-2xs transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-100"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#111111] shadow-2xs transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-100"
                   >
                     <LogIn className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Log in</span>
@@ -736,7 +736,7 @@ export function AppShell({
       {!hideMobileBottomNav && (
         <nav
           aria-label="Mobile quick navigation"
-          className="fixed right-0 bottom-0 left-0 z-30 flex items-center justify-around border-t border-[#E3E9E5] bg-white/95 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden dark:border-slate-800 dark:bg-[#0d152a]/95"
+          className="fixed right-0 bottom-0 left-0 z-30 flex items-center justify-around border-t border-[#E3E9E5] bg-white/95 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden dark:border-slate-800 dark:bg-[#19221E]/95"
         >
           {(
             [

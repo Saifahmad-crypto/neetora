@@ -55,7 +55,7 @@ export function CustomTestBuilderCard() {
 
   if (!questions) {
     return (
-      <div className="mb-6 rounded-2xl border border-indigo-200 bg-white p-4 shadow-sm dark:border-indigo-900/50 dark:bg-[#0d152a]">
+      <div className="mb-6 rounded-2xl border border-indigo-200 bg-white p-4 shadow-sm dark:border-indigo-900/50 dark:bg-[#19221E]">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-900 dark:text-white">
@@ -125,7 +125,7 @@ export function CustomTestBuilderCard() {
   const attempted = Object.keys(answers).length
 
   return (
-    <div className="mb-6 space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#0d152a]">
+    <div className="mb-6 space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#19221E]">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
         <span className="text-sm font-bold text-slate-900 dark:text-white">
           Custom Test ({attempted}/{questions.length} answered)

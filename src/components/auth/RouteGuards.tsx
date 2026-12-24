@@ -8,7 +8,7 @@ function FullPageSpinner() {
     <div
       role="status"
       aria-live="polite"
-      className="flex min-h-svh flex-col items-center justify-center gap-3 bg-slate-50 text-slate-900 dark:bg-[#080e1f] dark:text-slate-100"
+      className="flex min-h-svh flex-col items-center justify-center gap-3 bg-slate-50 text-slate-900 dark:bg-[#111815] dark:text-slate-100"
     >
       <Loader2
         className="h-7 w-7 animate-spin text-teal-500"

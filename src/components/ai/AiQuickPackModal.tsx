@@ -40,7 +40,7 @@ export function AiQuickPackModal({
       aria-label={mode === 'quiz' ? 'AI Quick Practice MCQs' : 'AI Formula Flashcards'}
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs"
     >
-      <div className="flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-[#0d152a]">
+      <div className="flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-[#19221E]">
         <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5 dark:border-slate-800">
           <div className="flex items-center gap-2">
             {mode === 'quiz' ? (
@@ -78,7 +78,7 @@ export function AiQuickPackModal({
               return (
                 <div
                   key={qIdx}
-                  className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-[#131d38]"
+                  className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-[#222D27]"
                 >
                   <div className="mb-2 flex items-center justify-between text-[11px] font-medium text-slate-500 dark:text-slate-400">
                     <span>Question {qIdx + 1}</span>
@@ -92,7 +92,7 @@ export function AiQuickPackModal({
                       const isThisSelected = selected === oIdx
                       const isCorrect = q.correctIndex === oIdx
                       let style =
-                        'border-slate-200 bg-white text-slate-700 hover:border-violet-400 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-200'
+                        'border-slate-200 bg-white text-slate-700 hover:border-violet-400 dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-200'
                       if (isAnswered) {
                         if (isCorrect) {
                           style =
@@ -147,7 +147,7 @@ export function AiQuickPackModal({
                   onClick={() =>
                     setFlipped((prev) => ({ ...prev, [idx]: !prev[idx] }))
                   }
-                  className="w-full cursor-pointer rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-left transition-colors hover:border-teal-500 dark:border-slate-800 dark:bg-[#131d38]"
+                  className="w-full cursor-pointer rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-left transition-colors hover:border-teal-500 dark:border-slate-800 dark:bg-[#222D27]"
                 >
                   <div className="mb-1.5 flex items-center justify-between text-[11px] font-medium text-slate-500 dark:text-slate-400">
                     <span>

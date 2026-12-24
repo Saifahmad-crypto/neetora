@@ -29,7 +29,7 @@ export function FunChallengesPack() {
   return (
     <div className="space-y-4">
       {/* 1. NEET Truth or Myth */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <HelpCircle className="h-4 w-4 text-emerald-600" />
@@ -73,7 +73,7 @@ export function FunChallengesPack() {
 
       {/* 2 & 3. Daily Topper Dare + 1-Tap Motivational Roar */}
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
           <div className="flex items-center gap-2">
             <Flame className="h-4 w-4 text-amber-500" />
             <h3 className="text-sm font-bold">Daily Topper Dare</h3>
@@ -90,7 +90,7 @@ export function FunChallengesPack() {
           </button>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
           <div className="flex items-center gap-2">
             <Zap className="h-4 w-4 text-amber-500" />
             <h3 className="text-sm font-bold">Low Feel Ho Raha Hai?</h3>
@@ -114,7 +114,7 @@ export function FunChallengesPack() {
 
       {/* 4 & 5. Medical College Dream Wall + Random PYQ Roulette */}
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
           <div className="flex items-center gap-2">
             <GraduationCap className="h-4 w-4 text-emerald-600" />
             <h3 className="text-sm font-bold">Medical College Dream Wall</h3>
@@ -140,7 +140,7 @@ export function FunChallengesPack() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
           <div className="flex items-center gap-2">
             <Shuffle className="h-4 w-4 text-emerald-600" />
             <h3 className="text-sm font-bold">Random PYQ Roulette</h3>

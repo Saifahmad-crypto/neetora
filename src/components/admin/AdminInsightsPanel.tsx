@@ -84,7 +84,7 @@ export function AdminInsightsPanel({ exams, attempts }: AdminInsightsPanelProps)
   return (
     <div className="space-y-5">
       {/* Global Announcement */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
         <div className="flex items-center gap-2">
           <Megaphone className="h-4 w-4 text-emerald-600" />
           <h3 className="text-sm font-bold">Global Announcement Banner</h3>
@@ -98,7 +98,7 @@ export function AdminInsightsPanel({ exams, attempts }: AdminInsightsPanelProps)
             value={announcement}
             onChange={(e) => setAnnouncement(e.target.value)}
             placeholder="e.g. NEET 2026 Grand Mock Test this Sunday at 2 PM!"
-            className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-emerald-600 dark:border-slate-700 dark:bg-[#131d38]"
+            className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-emerald-600 dark:border-slate-700 dark:bg-[#222D27]"
           />
           <button
             type="button"
@@ -111,7 +111,7 @@ export function AdminInsightsPanel({ exams, attempts }: AdminInsightsPanelProps)
       </div>
 
       {/* Content Coverage Map */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
         <div className="flex items-center gap-2">
           <BarChart3 className="h-4 w-4 text-emerald-600" />
           <h3 className="text-sm font-bold">Question Bank Coverage</h3>
@@ -120,7 +120,7 @@ export function AdminInsightsPanel({ exams, attempts }: AdminInsightsPanelProps)
           {(['Physics', 'Chemistry', 'Biology'] as NeetSubject[]).map((sub) => (
             <div
               key={sub}
-              className="rounded-xl bg-slate-50 p-3 dark:bg-[#131d38]"
+              className="rounded-xl bg-slate-50 p-3 dark:bg-[#222D27]"
             >
               <p className="text-xs text-slate-500">{sub}</p>
               <p className="mt-1 text-lg font-bold text-emerald-700 dark:text-emerald-400">
@@ -133,7 +133,7 @@ export function AdminInsightsPanel({ exams, attempts }: AdminInsightsPanelProps)
       </div>
 
       {/* Exam Leaderboard */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Trophy className="h-4 w-4 text-amber-500" />
@@ -143,7 +143,7 @@ export function AdminInsightsPanel({ exams, attempts }: AdminInsightsPanelProps)
             <select
               value={selectedExamId}
               onChange={(e) => setSelectedExamId(e.target.value)}
-              className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs dark:border-slate-700 dark:bg-[#131d38]"
+              className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs dark:border-slate-700 dark:bg-[#222D27]"
             >
               <option value="">All Exams</option>
               {exams.map((ex) => (

@@ -28,3 +28,27 @@
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
 }
+
+/* Premium Soft Graphite + Deep Teal Dark Theme */
+html.dark {
+  color-scheme: dark;
+  --bg-canvas: #111815;
+  --bg-surface: #19221E;
+  --bg-surface-muted: #222D27;
+  --bg-glass: rgba(25, 34, 30, 0.92);
+
+  --border-subtle: #344139;
+  --border-strong: #46574D;
+
+  --text-primary: #F1F5F2;
+  --text-secondary: #AAB7AE;
+  --text-muted: #849188;
+
+  --accent-forest: #20A889;
+  --accent-forest-mid: #1B9277;
+  --accent-forest-light: #2BC29F;
+  --accent-mint: #173D33;
+  --accent-orange: #F0A34A;
+  --color-error: #EF7777;
+  --color-success: #42B883;
+}

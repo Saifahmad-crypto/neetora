@@ -38,7 +38,7 @@ export function NeetRevisionHub() {
     <div className={compact ? 'space-y-2.5 text-xs' : 'space-y-4 text-xs'}>
       {/* 1–5: Mnemonic Vault, Cheat Sheets, Comparator, Audio TTS, Rapid Fire */}
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#0d152a]">
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#19221E]">
           <h4 className="text-sm font-bold">1. Mnemonic Vault</h4>
           <ul className="mt-2 space-y-1 text-slate-600 dark:text-slate-300">
             <li>• <strong>Taxonomic Hierarchy:</strong> Keep Pots Clean Or Family Gets Sick (Kingdom → Species)</li>
@@ -47,7 +47,7 @@ export function NeetRevisionHub() {
           </ul>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#0d152a]">
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#19221E]">
           <div className="flex items-center justify-between">
             <h4 className="text-sm font-bold">2 &amp; 4. 1-Page Cheat Sheet + Audio TTS</h4>
             <button
@@ -70,7 +70,7 @@ export function NeetRevisionHub() {
       </div>
 
       {/* 6–10: Target Score Gap & Analytics */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#0d152a]">
+      <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#19221E]">
         <h4 className="text-sm font-bold">6–10. Target Score Gap &amp; Balance Meter</h4>
         <div className="mt-3 grid gap-3 sm:grid-cols-3">
           <label className="block">
@@ -102,7 +102,7 @@ export function NeetRevisionHub() {
 
       {/* 11–15: Topper Tip, Partner Invite, Feedback */}
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#0d152a]">
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#19221E]">
           <div className="flex items-center gap-1.5 font-bold text-sm">
             <Sparkles className="h-4 w-4 text-amber-500" />
             <span>11 &amp; 12. Daily Tip &amp; Study Partner</span>
@@ -123,7 +123,7 @@ export function NeetRevisionHub() {
           </button>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#0d152a]">
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#19221E]">
           <h4 className="text-sm font-bold">15. Feedback &amp; Feature Request</h4>
           <div className="mt-2 flex gap-2">
             <input
@@ -150,7 +150,7 @@ export function NeetRevisionHub() {
       </div>
 
       {/* 16–20: Technical & Experience Toggles */}
-      <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#0d152a]">
+      <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#19221E]">
         <button
           type="button"
           onClick={() => setCompact((c) => !c)}

@@ -20,7 +20,7 @@ export function CommunityAndRoadmapTools() {
   return (
     <div className="space-y-4">
       {/* 6. 7-Day High-Weightage Crash Roadmap */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
         <div className="flex items-center gap-2">
           <Calendar className="h-4 w-4 text-emerald-600" />
           <h3 className="text-sm font-bold">7-Day High-Weightage Crash Plan</h3>
@@ -31,7 +31,7 @@ export function CommunityAndRoadmapTools() {
       </div>
 
       {/* 7. Peer Doubt Forum */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
         <div className="flex items-center gap-2">
           <MessageSquare className="h-4 w-4 text-emerald-600" />
           <h3 className="text-sm font-bold">Peer Doubt Forum</h3>
@@ -83,7 +83,7 @@ export function CommunityAndRoadmapTools() {
 
       {/* 8, 9, 10: Chemical Balancer + Parent WhatsApp Report */}
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
           <div className="flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-emerald-600" />
             <h3 className="text-sm font-bold">Chemical Equation Balancer</h3>
@@ -99,7 +99,7 @@ export function CommunityAndRoadmapTools() {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
           <div className="flex items-center gap-2">
             <Share2 className="h-4 w-4 text-emerald-600" />
             <h3 className="text-sm font-bold">Daily Parent WhatsApp Report</h3>

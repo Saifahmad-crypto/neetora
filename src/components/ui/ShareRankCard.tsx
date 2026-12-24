@@ -12,7 +12,7 @@ export function ShareRankCard({ name, rank, score, accuracy }: ShareRankCardProp
   const shareText = `🏆 NEETORA Rank #${rank} | ${name}\n📊 Best Score: ${score}/720 · 🎯 Accuracy: ${accuracy}%\nPrepare smarter on NEETORA!`
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#0d152a]">
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#19221E]">
       <div className="flex items-center gap-3">
         <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 text-amber-600 dark:bg-amber-950/40 dark:text-amber-400">
           <Trophy className="h-4 w-4" />

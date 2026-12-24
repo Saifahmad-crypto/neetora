@@ -51,7 +51,7 @@ export function StudentPowerHub() {
   return (
     <div className="space-y-4">
       {/* 1. AI Doubt History & Saved Notes */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
         <div className="flex items-center gap-2">
           <BookMarked className="h-4 w-4 text-emerald-600" />
           <h3 className="text-sm font-bold">Saved Doubts &amp; Quick Notes</h3>
@@ -98,7 +98,7 @@ export function StudentPowerHub() {
       </div>
 
       {/* 2. Custom Chapter-Mix Mini Test */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
         <h3 className="text-sm font-bold">Custom Subject-Mix Mini Test</h3>
         <div className="mt-2.5 flex flex-wrap gap-2 text-xs">
           {['Physics', 'Chemistry', 'Biology'].map((s) => (
@@ -127,7 +127,7 @@ export function StudentPowerHub() {
       </div>
 
       {/* 5. Exam Day Centre Vault */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
         <div className="flex items-center gap-2">
           <MapPin className="h-4 w-4 text-emerald-600" />
           <h3 className="text-sm font-bold">Exam Day Centre Vault</h3>

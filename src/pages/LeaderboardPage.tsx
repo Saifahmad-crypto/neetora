@@ -189,7 +189,7 @@ export function LeaderboardPage() {
                 className={`cursor-pointer rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
                   tab === t.id
                     ? 'bg-[#087F70] text-white'
-                    : 'border border-[#E3E9E5] bg-white text-[#626B67] hover:text-[#171B1A] dark:border-slate-800 dark:bg-[#0d152a] dark:text-slate-300'
+                    : 'border border-[#E3E9E5] bg-white text-[#626B67] hover:text-[#171B1A] dark:border-slate-800 dark:bg-[#19221E] dark:text-slate-300'
                 }`}
               >
                 {t.label}
@@ -203,7 +203,7 @@ export function LeaderboardPage() {
         </div>
 
         {/* Real Users List */}
-        <div className="overflow-hidden rounded-xl border border-[#E3E9E5] bg-white dark:border-slate-800 dark:bg-[#0d152a]">
+        <div className="overflow-hidden rounded-xl border border-[#E3E9E5] bg-white dark:border-slate-800 dark:bg-[#19221E]">
           <div className="divide-y divide-[#E3E9E5] dark:divide-slate-800">
             {userRows.map((c, idx) => (
               <div

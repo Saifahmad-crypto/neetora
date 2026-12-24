@@ -212,7 +212,7 @@ export function RevisionCentrePage() {
               className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
                 active
                   ? 'bg-[#087F70] text-white'
-                  : 'border border-slate-200 bg-white text-slate-600 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-300'
+                  : 'border border-slate-200 bg-white text-slate-600 dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-300'
               }`}
             >
               <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -248,7 +248,7 @@ export function RevisionCentrePage() {
                 className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium ${
                   cardSubject === subj
                     ? 'bg-[#087F70] text-white dark:bg-[#087F70]'
-                    : 'bg-white text-slate-600 dark:bg-[#0d152a] dark:text-slate-300'
+                    : 'bg-white text-slate-600 dark:bg-[#19221E] dark:text-slate-300'
                 }`}
               >
                 {subj}
@@ -264,7 +264,7 @@ export function RevisionCentrePage() {
                 setCardIndex(0)
                 setFlipped(false)
               }}
-              className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-200"
+              className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-200"
             >
               <option value="All">All Classes</option>
               <option value="11">Class 11</option>
@@ -279,7 +279,7 @@ export function RevisionCentrePage() {
                 setCardIndex(0)
                 setFlipped(false)
               }}
-              className="max-w-[230px] rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-200"
+              className="max-w-[230px] rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-200"
             >
               <option value="All">All Available Chapters</option>
               {flashcardChapterOptions.map((ch) => (
@@ -297,7 +297,7 @@ export function RevisionCentrePage() {
           </div>
 
           {!activeCard ? (
-            <div className="rounded-xl border border-dashed border-slate-200 bg-white/95 p-10 text-center dark:border-slate-800 dark:bg-[#0d152a]">
+            <div className="rounded-xl border border-dashed border-slate-200 bg-white/95 p-10 text-center dark:border-slate-800 dark:bg-[#19221E]">
               <p className="text-sm font-semibold">
                 Flashcards for this chapter are coming soon
               </p>
@@ -307,7 +307,7 @@ export function RevisionCentrePage() {
               <button
                 type="button"
                 onClick={() => setFlipped((f) => !f)}
-                className="flex min-h-[240px] w-full cursor-pointer flex-col justify-between rounded-xl border border-slate-200/80 bg-white/95 p-7 text-left transition-colors hover:border-[#087F70]/40 dark:border-slate-800 dark:bg-[#0d152a]"
+                className="flex min-h-[240px] w-full cursor-pointer flex-col justify-between rounded-xl border border-slate-200/80 bg-white/95 p-7 text-left transition-colors hover:border-[#087F70]/40 dark:border-slate-800 dark:bg-[#19221E]"
               >
                 <div className="flex w-full items-center justify-between">
                   <span className="rounded-full bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-700 dark:text-teal-300">
@@ -337,7 +337,7 @@ export function RevisionCentrePage() {
                         (i - 1 + filteredCards.length) % filteredCards.length,
                     )
                   }}
-                  className="cursor-pointer rounded-full border border-slate-200 bg-white px-5 py-2 text-xs font-semibold dark:border-slate-700 dark:bg-[#0d152a]"
+                  className="cursor-pointer rounded-full border border-slate-200 bg-white px-5 py-2 text-xs font-semibold dark:border-slate-700 dark:bg-[#19221E]"
                 >
                   Previous
                 </button>
@@ -368,7 +368,7 @@ export function RevisionCentrePage() {
                 className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium ${
                   sheetFilter === subj
                     ? 'bg-[#087F70] text-white dark:bg-[#087F70]'
-                    : 'bg-white text-slate-600 dark:bg-[#0d152a] dark:text-slate-300'
+                    : 'bg-white text-slate-600 dark:bg-[#19221E] dark:text-slate-300'
                 }`}
               >
                 {subj}
@@ -380,7 +380,7 @@ export function RevisionCentrePage() {
             {filteredSheets.map((sheet) => (
               <article
                 key={sheet.id}
-                className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]"
+                className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]"
               >
                 <div className="flex items-center justify-between">
                   <span className="rounded-full bg-[#D9F0E8] px-2.5 py-0.5 text-xs font-semibold text-[#087F70] dark:text-violet-300">
@@ -391,7 +391,7 @@ export function RevisionCentrePage() {
                   </span>
                 </div>
                 <h3 className="mt-3 text-base font-semibold">{sheet.title}</h3>
-                <p className="mt-2 rounded-xl bg-slate-100 p-3 font-mono text-xs leading-relaxed text-slate-800 dark:bg-[#131d38] dark:text-teal-300">
+                <p className="mt-2 rounded-xl bg-slate-100 p-3 font-mono text-xs leading-relaxed text-slate-800 dark:bg-[#222D27] dark:text-teal-300">
                   {sheet.content}
                 </p>
               </article>
@@ -408,7 +408,7 @@ export function RevisionCentrePage() {
               Loading bookmarked PYQs...
             </div>
           ) : bookmarkedQuestions.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-[#E3E9E5] bg-white p-10 text-center dark:border-slate-800 dark:bg-[#0d152a]">
+            <div className="rounded-xl border border-dashed border-[#E3E9E5] bg-white p-10 text-center dark:border-slate-800 dark:bg-[#19221E]">
               <Bookmark
                 className="mx-auto h-7 w-7 text-amber-500"
                 aria-hidden="true"
@@ -425,7 +425,7 @@ export function RevisionCentrePage() {
             bookmarkedQuestions.map((q) => (
               <article
                 key={q.id}
-                className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]"
+                className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]"
               >
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-xs font-semibold text-teal-600 dark:text-teal-400">
@@ -458,7 +458,7 @@ export function RevisionCentrePage() {
       {tab === 'mistakes' && (
         <div className="space-y-4">
           {mistakes.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-[#E3E9E5] bg-white p-10 text-center dark:border-slate-800 dark:bg-[#0d152a]">
+            <div className="rounded-xl border border-dashed border-[#E3E9E5] bg-white p-10 text-center dark:border-slate-800 dark:bg-[#19221E]">
               <p className="text-sm font-semibold text-slate-900 dark:text-white">
                 No mistakes saved yet
               </p>
@@ -474,7 +474,7 @@ export function RevisionCentrePage() {
             </div>
           ) : (
             <>
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E3E9E5] bg-white px-4 py-3 dark:border-slate-800 dark:bg-[#0d152a]">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E3E9E5] bg-white px-4 py-3 dark:border-slate-800 dark:bg-[#19221E]">
                 <p className="text-xs text-slate-600 dark:text-slate-300">
                   <strong>{mistakes.length}</strong> saved mistake{mistakes.length === 1 ? '' : 's'} — answer correctly in Quiz Mode to clear &amp; earn +10 XP!
                 </p>
@@ -495,7 +495,7 @@ export function RevisionCentrePage() {
               </div>
 
               {mistakeQuizMode && mistakes[0] ? (
-                <article className="mx-auto max-w-2xl rounded-xl border border-[#E3E9E5] bg-white p-6 dark:border-slate-800 dark:bg-[#0d152a]">
+                <article className="mx-auto max-w-2xl rounded-xl border border-[#E3E9E5] bg-white p-6 dark:border-slate-800 dark:bg-[#19221E]">
                   <div className="flex items-center justify-between gap-2 text-xs">
                     <span className="rounded-full bg-amber-500/15 px-2.5 py-0.5 font-semibold text-amber-700 dark:text-amber-300">
                       {mistakes[0].subject} · {mistakes[0].chapter} · NEET {mistakes[0].year}
@@ -513,7 +513,7 @@ export function RevisionCentrePage() {
                       const isCorrect = mistakes[0].correctIndex === idx
                       const revealed = mistakeQuizPick !== null
                       let style =
-                        'border-slate-200 bg-slate-50 hover:border-teal-500 dark:border-slate-700 dark:bg-[#131d38]'
+                        'border-slate-200 bg-slate-50 hover:border-teal-500 dark:border-slate-700 dark:bg-[#222D27]'
                       if (revealed) {
                         if (isCorrect) {
                           style =
@@ -545,7 +545,7 @@ export function RevisionCentrePage() {
                     })}
                   </div>
                   {mistakeQuizPick !== null && (
-                    <div className="mt-4 space-y-3 rounded-xl bg-slate-50 p-4 text-xs dark:bg-[#131d38]">
+                    <div className="mt-4 space-y-3 rounded-xl bg-slate-50 p-4 text-xs dark:bg-[#222D27]">
                       <p className="font-semibold text-teal-600 dark:text-teal-400">
                         {mistakeQuizPick === mistakes[0].correctIndex
                           ? 'Correct! +10 XP earned · Ready to clear this mistake.'
@@ -584,7 +584,7 @@ export function RevisionCentrePage() {
               {mistakes.map((m) => (
                 <article
                   key={m.id}
-                  className="flex flex-col justify-between rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]"
+                  className="flex flex-col justify-between rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]"
                 >
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -639,13 +639,13 @@ export function RevisionCentrePage() {
         <div>
           <form
             onSubmit={handleAdd}
-            className="flex flex-col gap-3 rounded-xl border border-[#E3E9E5] bg-white p-4 sm:flex-row sm:items-center dark:border-slate-800 dark:bg-[#0d152a]"
+            className="flex flex-col gap-3 rounded-xl border border-[#E3E9E5] bg-white p-4 sm:flex-row sm:items-center dark:border-slate-800 dark:bg-[#19221E]"
           >
             <select
               aria-label="Subject"
               value={subject}
               onChange={(e) => setSubject(e.target.value as NeetSubject)}
-              className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm dark:border-slate-700 dark:bg-[#131d38]"
+              className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm dark:border-slate-700 dark:bg-[#222D27]"
             >
               {SUBJECTS.map((s) => (
                 <option key={s} value={s}>
@@ -659,7 +659,7 @@ export function RevisionCentrePage() {
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
               placeholder="Add topic for spaced revision"
-              className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm dark:border-slate-700 dark:bg-[#131d38]"
+              className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm dark:border-slate-700 dark:bg-[#222D27]"
             />
             <button
               type="submit"
@@ -682,7 +682,7 @@ export function RevisionCentrePage() {
                 Loading revision queue...
               </div>
             ) : items.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-[#E3E9E5] bg-white p-10 text-center dark:border-slate-800 dark:bg-[#0d152a]">
+              <div className="rounded-xl border border-dashed border-[#E3E9E5] bg-white p-10 text-center dark:border-slate-800 dark:bg-[#19221E]">
                 <p className="text-sm font-semibold">
                   {user
                     ? 'Your spaced-repetition queue is empty'
@@ -696,7 +696,7 @@ export function RevisionCentrePage() {
                   return (
                     <article
                       key={item.id}
-                      className="flex flex-col justify-between rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]"
+                      className="flex flex-col justify-between rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]"
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2">

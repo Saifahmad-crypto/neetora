@@ -339,7 +339,7 @@ export function OnboardingPage() {
     >
       <form onSubmit={handleSubmit} className="mx-auto max-w-3xl space-y-6 pb-6">
         {/* 1. Student Identity Header with Optional Profile Banner */}
-        <section className="overflow-hidden rounded-xl border border-[#E3E9E5] bg-white dark:border-slate-800 dark:bg-[#0d152a]">
+        <section className="overflow-hidden rounded-xl border border-[#E3E9E5] bg-white dark:border-slate-800 dark:bg-[#19221E]">
           <div className={`h-14 w-full px-4 sm:px-5 flex items-center justify-between ${activeBannerCls}`}>
             <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#087F70] dark:text-emerald-400">
               NEET {attemptYear} · {educationStatus}
@@ -458,7 +458,7 @@ export function OnboardingPage() {
         )}
 
         {/* 2. Personal Study Statistics (Real Backend + Local Activity) */}
-        <section className="rounded-xl border border-[#E3E9E5] bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+        <section className="rounded-xl border border-[#E3E9E5] bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-[#19221E]">
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#087F70] dark:text-emerald-400">
               Personal Study Statistics
@@ -534,7 +534,7 @@ export function OnboardingPage() {
 
         {/* 3. Achievement Showcase */}
         {showAchievements && (
-          <section className="rounded-xl border border-[#E3E9E5] bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+          <section className="rounded-xl border border-[#E3E9E5] bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-[#19221E]">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Award className="h-4 w-4 text-[#F28C28]" />
@@ -581,7 +581,7 @@ export function OnboardingPage() {
         )}
 
         {/* 4. Editable Student Identity */}
-        <section className="space-y-4 rounded-xl border border-[#E3E9E5] bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+        <section className="space-y-4 rounded-xl border border-[#E3E9E5] bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-[#19221E]">
           <div className="flex items-center gap-2">
             <Target className="h-4 w-4 text-[#087F70]" />
             <h3 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#087F70] dark:text-emerald-400">
@@ -695,7 +695,7 @@ export function OnboardingPage() {
         </section>
 
         {/* 5. Profile Customization */}
-        <section className="space-y-4 rounded-xl border border-[#E3E9E5] bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+        <section className="space-y-4 rounded-xl border border-[#E3E9E5] bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-[#19221E]">
           <div className="flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-[#087F70]" />
             <h3 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#087F70] dark:text-emerald-400">
@@ -759,7 +759,7 @@ export function OnboardingPage() {
         </section>
 
         {/* 6. Preferences Shortcut */}
-        <section className="rounded-xl border border-[#E3E9E5] bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+        <section className="rounded-xl border border-[#E3E9E5] bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-[#19221E]">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <div>
               <h3 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#087F70] dark:text-emerald-400">
@@ -779,7 +779,7 @@ export function OnboardingPage() {
         </section>
 
         {/* 7. Sticky Save / Cancel Bar */}
-        <div className="sticky bottom-16 z-20 rounded-xl border border-[#E3E9E5] bg-white/95 px-4 py-3 shadow-md backdrop-blur-md lg:bottom-2 dark:border-slate-800 dark:bg-[#0d152a]/95">
+        <div className="sticky bottom-16 z-20 rounded-xl border border-[#E3E9E5] bg-white/95 px-4 py-3 shadow-md backdrop-blur-md lg:bottom-2 dark:border-slate-800 dark:bg-[#19221E]/95">
           <div className="flex flex-wrap items-center justify-between gap-3">
             {toast ? (
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#087F70] dark:text-emerald-400">

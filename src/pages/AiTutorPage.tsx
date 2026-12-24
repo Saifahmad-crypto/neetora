@@ -437,7 +437,7 @@ export function AiTutorPage() {
         ) : undefined
       }
     >
-      <div className="flex min-h-[460px] flex-col overflow-hidden rounded-xl border border-[#E3E9E5] bg-white lg:h-[calc(100svh-11rem)] dark:border-slate-800 dark:bg-[#0d152a]">
+      <div className="flex min-h-[460px] flex-col overflow-hidden rounded-xl border border-[#E3E9E5] bg-white lg:h-[calc(100svh-11rem)] dark:border-slate-800 dark:bg-[#19221E]">
         {/* Top Bar: Subject Segmented Control + Secondary Study Tools */}
         <div className="flex flex-col gap-2.5 border-b border-[#E3E9E5] bg-[#F8FAF8] px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-4 dark:border-slate-800 dark:bg-slate-900/60">
           <div

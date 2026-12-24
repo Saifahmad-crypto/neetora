@@ -22,7 +22,7 @@ export function QuickReferencePack() {
   return (
     <div className="space-y-4">
       {/* 2. Physical Constants Cheat-Sheet */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
         <div className="flex items-center gap-2">
           <Atom className="h-4 w-4 text-emerald-600" />
           <h3 className="text-sm font-bold">Physical Constants Cheat-Sheet</h3>
@@ -41,7 +41,7 @@ export function QuickReferencePack() {
 
       {/* 3. Biology Terminology + 7 & 9. BioHack Randomizer & Revision Nudge */}
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
           <div className="flex items-center gap-2">
             <BookOpen className="h-4 w-4 text-emerald-600" />
             <h3 className="text-sm font-bold">Key Biology Terminology</h3>

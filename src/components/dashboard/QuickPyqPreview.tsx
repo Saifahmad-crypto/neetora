@@ -125,7 +125,7 @@ export function QuickPyqPreview() {
   }
 
   return (
-    <section className="rounded-[22px] border border-black/[0.08] bg-white p-6 dark:border-slate-800 dark:bg-[#0d152a]">
+    <section className="rounded-[22px] border border-black/[0.08] bg-white p-6 dark:border-slate-800 dark:bg-[#19221E]">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <span className="rounded-md bg-[#111111] px-2 py-0.5 text-[11px] font-bold text-white dark:bg-teal-600">

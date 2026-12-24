@@ -18,7 +18,7 @@ export function NcertMasteryTools() {
   return (
     <div className="space-y-4">
       {/* 1. NCERT Summary Boxes */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
         <div className="flex items-center gap-2">
           <BookOpen className="h-4 w-4 text-emerald-600" />
           <h3 className="text-sm font-bold">NCERT Summary Boxes (Quick View)</h3>
@@ -29,7 +29,7 @@ export function NcertMasteryTools() {
       </div>
 
       {/* 2. Biology Scientists Quiz */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-amber-500" />
@@ -79,7 +79,7 @@ export function NcertMasteryTools() {
 
       {/* 3 & 4. Chemistry Formula Sheet PDF & Physics Derivations */}
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <FlaskConical className="h-4 w-4 text-emerald-600" />
@@ -101,7 +101,7 @@ export function NcertMasteryTools() {
           </ul>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
           <h3 className="text-sm font-bold">Physics Derivations Quick View</h3>
           <ul className="mt-2 space-y-1 text-xs text-slate-600 dark:text-slate-300">
             <li>• Escape Velocity: vₑ = √(2gR) = 11.2 km/s</li>
@@ -112,7 +112,7 @@ export function NcertMasteryTools() {
       </div>
 
       {/* 5. Diagram Zoom & Pan */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <ZoomIn className="h-4 w-4 text-emerald-600" />

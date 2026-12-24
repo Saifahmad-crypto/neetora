@@ -73,7 +73,7 @@ export function NeetToolkitPage() {
           <div
             role="tablist"
             aria-label="Toolkit categories"
-            className="inline-flex w-full overflow-x-auto rounded-xl border border-[#E3E9E5] bg-white p-0.5 sm:w-auto dark:border-slate-800 dark:bg-[#0d152a]"
+            className="inline-flex w-full overflow-x-auto rounded-xl border border-[#E3E9E5] bg-white p-0.5 sm:w-auto dark:border-slate-800 dark:bg-[#19221E]"
           >
             {(
               [
@@ -113,14 +113,14 @@ export function NeetToolkitPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search tools (e.g. Reactions, Units)..."
-              className="h-9 w-full rounded-xl border border-[#E3E9E5] bg-white pr-3 pl-8 text-xs text-[#171B1A] placeholder:text-[#626B67] focus:border-[#087F70] focus:ring-2 focus:ring-[#D9F0E8] focus:outline-none dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-100"
+              className="h-9 w-full rounded-xl border border-[#E3E9E5] bg-white pr-3 pl-8 text-xs text-[#171B1A] placeholder:text-[#626B67] focus:border-[#087F70] focus:ring-2 focus:ring-[#D9F0E8] focus:outline-none dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-100"
             />
           </label>
         </div>
 
         {/* Empty Search State */}
         {!hasBioVisible && !hasPhyChemVisible && (
-          <div className="rounded-xl border border-dashed border-[#E3E9E5] bg-white p-8 text-center dark:border-slate-800 dark:bg-[#0d152a]">
+          <div className="rounded-xl border border-dashed border-[#E3E9E5] bg-white p-8 text-center dark:border-slate-800 dark:bg-[#19221E]">
             <p className="text-sm font-semibold text-[#171B1A] dark:text-white">
               No matching subject tools found
             </p>
@@ -153,7 +153,7 @@ export function NeetToolkitPage() {
             </div>
 
             {matches.highlighter && (
-              <div className="rounded-xl border border-[#E3E9E5] bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+              <div className="rounded-xl border border-[#E3E9E5] bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-[#19221E]">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <h3 className="text-sm font-semibold text-[#171B1A] dark:text-white">
@@ -209,7 +209,7 @@ export function NeetToolkitPage() {
             {(matches.diagram || matches.assertion) && (
               <div className="grid gap-4 sm:grid-cols-2">
                 {matches.diagram && (
-                  <div className="rounded-xl border border-[#E3E9E5] bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+                  <div className="rounded-xl border border-[#E3E9E5] bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-[#19221E]">
                     <h3 className="text-sm font-semibold text-[#171B1A] dark:text-white">
                       Diagram Labeling Sequence
                     </h3>
@@ -230,7 +230,7 @@ export function NeetToolkitPage() {
                 )}
 
                 {matches.assertion && (
-                  <div className="flex flex-col justify-between rounded-xl border border-[#E3E9E5] bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+                  <div className="flex flex-col justify-between rounded-xl border border-[#E3E9E5] bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-[#19221E]">
                     <div>
                       <div className="flex items-center justify-between gap-2">
                         <h3 className="text-sm font-semibold text-[#171B1A] dark:text-white">
@@ -259,7 +259,7 @@ export function NeetToolkitPage() {
             )}
 
             {matches.match && (
-              <div className="rounded-xl border border-[#E3E9E5] bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+              <div className="rounded-xl border border-[#E3E9E5] bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-[#19221E]">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="text-sm font-semibold text-[#171B1A] dark:text-white">
                     Match-the-Following Drill
@@ -325,7 +325,7 @@ export function NeetToolkitPage() {
 
             <div className="grid gap-3 sm:grid-cols-2">
               {matches.units && (
-                <details open className="group rounded-xl border border-[#E3E9E5] bg-white p-4 dark:border-slate-800 dark:bg-[#0d152a]">
+                <details open className="group rounded-xl border border-[#E3E9E5] bg-white p-4 dark:border-slate-800 dark:bg-[#19221E]">
                   <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-[#171B1A] dark:text-white">
                     <span>Units &amp; Dimensions</span>
                     <ChevronDown className="h-4 w-4 text-[#626B67] transition-transform group-open:rotate-180" />
@@ -339,7 +339,7 @@ export function NeetToolkitPage() {
               )}
 
               {matches.reactions && (
-                <details open className="group rounded-xl border border-[#E3E9E5] bg-white p-4 dark:border-slate-800 dark:bg-[#0d152a]">
+                <details open className="group rounded-xl border border-[#E3E9E5] bg-white p-4 dark:border-slate-800 dark:bg-[#19221E]">
                   <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-[#171B1A] dark:text-white">
                     <span>Organic Named Reactions</span>
                     <ChevronDown className="h-4 w-4 text-[#626B67] transition-transform group-open:rotate-180" />
@@ -353,7 +353,7 @@ export function NeetToolkitPage() {
               )}
 
               {matches.periodic && (
-                <details className="group rounded-xl border border-[#E3E9E5] bg-white p-4 dark:border-slate-800 dark:bg-[#0d152a]">
+                <details className="group rounded-xl border border-[#E3E9E5] bg-white p-4 dark:border-slate-800 dark:bg-[#19221E]">
                   <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-[#171B1A] dark:text-white">
                     <span>Periodic Trends &amp; Exceptions</span>
                     <ChevronDown className="h-4 w-4 text-[#626B67] transition-transform group-open:rotate-180" />
@@ -365,7 +365,7 @@ export function NeetToolkitPage() {
               )}
 
               {matches.numerical && (
-                <details className="group rounded-xl border border-[#E3E9E5] bg-white p-4 dark:border-slate-800 dark:bg-[#0d152a]">
+                <details className="group rounded-xl border border-[#E3E9E5] bg-white p-4 dark:border-slate-800 dark:bg-[#19221E]">
                   <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-[#171B1A] dark:text-white">
                     <span>Numerical Guide &amp; Inorganic Vault</span>
                     <ChevronDown className="h-4 w-4 text-[#626B67] transition-transform group-open:rotate-180" />
@@ -387,7 +387,7 @@ export function NeetToolkitPage() {
         )}
 
         {/* Quick Shortcuts to Relocated Tools */}
-        <section className="rounded-xl border border-[#E3E9E5] bg-white p-4 dark:border-slate-800 dark:bg-[#0d152a]">
+        <section className="rounded-xl border border-[#E3E9E5] bg-white p-4 dark:border-slate-800 dark:bg-[#19221E]">
           <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#626B67] dark:text-slate-400">
             Other Tools Relocated to Their Dedicated Pages
           </p>

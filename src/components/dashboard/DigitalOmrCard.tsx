@@ -8,7 +8,7 @@ export function DigitalOmrCard() {
 
   if (!open) {
     return (
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-[#0d152a]">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-[#19221E]">
         <div>
           <h3 className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-900 dark:text-white">
             <CircleDot className="h-4 w-4 text-teal-600" /> Digital OMR Bubble Sheet
@@ -29,7 +29,7 @@ export function DigitalOmrCard() {
   }
 
   return (
-    <div className="mb-6 space-y-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-[#0d152a]">
+    <div className="mb-6 space-y-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-[#19221E]">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5 dark:border-slate-800">
         <span className="text-sm font-bold text-slate-900 dark:text-white">
           Digital OMR ({Object.keys(bubbles).length}/{count} marked)

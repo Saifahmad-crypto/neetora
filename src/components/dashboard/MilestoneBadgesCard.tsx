@@ -28,7 +28,7 @@ export function MilestoneBadgesCard() {
   )
 
   return (
-    <div className="rounded-[22px] border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#0d152a]">
+    <div className="rounded-[22px] border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#19221E]">
       <div className="mb-3 flex items-center justify-between">
         <span className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 dark:text-indigo-300">
           <Award className="h-4 w-4" /> Milestone Badges

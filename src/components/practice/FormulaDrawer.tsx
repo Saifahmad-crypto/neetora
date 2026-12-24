@@ -36,7 +36,7 @@ export function FormulaDrawer({
       aria-label="Quick Formula Sheet"
       className="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-xs"
     >
-      <div className="flex h-full w-full max-w-md flex-col bg-white p-4 shadow-2xl dark:bg-[#0d152a]">
+      <div className="flex h-full w-full max-w-md flex-col bg-white p-4 shadow-2xl dark:bg-[#19221E]">
         <div className="flex items-center justify-between border-b border-slate-200 pb-3 dark:border-slate-800">
           <div className="flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-teal-600" aria-hidden="true" />
@@ -65,7 +65,7 @@ export function FormulaDrawer({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search formula or mnemonic..."
-              className="w-full rounded-full border border-slate-200 bg-slate-50 py-1.5 pr-3 pl-8 text-xs focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#131d38]"
+              className="w-full rounded-full border border-slate-200 bg-slate-50 py-1.5 pr-3 pl-8 text-xs focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#222D27]"
             />
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -90,7 +90,7 @@ export function FormulaDrawer({
           {items.map((sheet) => (
             <article
               key={sheet.id}
-              className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-700 dark:bg-[#131d38]"
+              className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-700 dark:bg-[#222D27]"
             >
               <div className="flex items-center justify-between gap-2 text-[11px]">
                 <span className="font-semibold text-teal-600 dark:text-teal-400">

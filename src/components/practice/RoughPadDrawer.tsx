@@ -88,7 +88,7 @@ export function RoughPadDrawer({ open, onClose }: RoughPadDrawerProps) {
       aria-label="Rough Scratchpad"
       className="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-xs"
     >
-      <div className="flex h-full w-full max-w-md flex-col bg-white p-4 shadow-2xl dark:bg-[#0d152a]">
+      <div className="flex h-full w-full max-w-md flex-col bg-white p-4 shadow-2xl dark:bg-[#19221E]">
         <div className="flex items-center justify-between border-b border-slate-200 pb-3 dark:border-slate-800">
           <div>
             <h2 className="text-sm font-bold text-slate-900 dark:text-white">
@@ -145,7 +145,7 @@ export function RoughPadDrawer({ open, onClose }: RoughPadDrawerProps) {
           </button>
         </div>
 
-        <div className="relative flex-1 overflow-hidden rounded-2xl border border-slate-200 bg-[#fafafa] dark:border-slate-700 dark:bg-[#131d38]">
+        <div className="relative flex-1 overflow-hidden rounded-2xl border border-slate-200 bg-[#fafafa] dark:border-slate-700 dark:bg-[#222D27]">
           <canvas
             ref={canvasRef}
             onPointerDown={handlePointerDown}

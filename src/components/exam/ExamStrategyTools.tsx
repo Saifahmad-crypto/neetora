@@ -60,7 +60,7 @@ export function ExamStrategyTools() {
       {section === 'strategy' && (
         <>
           {/* Subject Order, Section Timer & Marathon Mode */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
         <div className="flex items-center gap-2">
           <Layers className="h-4 w-4 text-emerald-600" />
           <h3 className="text-sm font-bold">
@@ -143,7 +143,7 @@ export function ExamStrategyTools() {
       </div>
 
       {/* Category Cutoff Predictor */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
         <div className="flex items-center gap-2">
           <Award className="h-4 w-4 text-amber-500" />
           <h3 className="text-sm font-bold">Cutoff Predictor by Category</h3>

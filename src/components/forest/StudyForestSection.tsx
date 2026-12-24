@@ -56,7 +56,7 @@ export function TodayPlantWidget() {
   return (
     <Link
       to="/study-planner"
-      className="group flex items-center justify-between gap-4 rounded-[22px] border border-white/85 bg-white/90 p-5 shadow-xs transition-all hover:border-emerald-500/50 dark:border-slate-800 dark:bg-[#0d152a]"
+      className="group flex items-center justify-between gap-4 rounded-[22px] border border-white/85 bg-white/90 p-5 shadow-xs transition-all hover:border-emerald-500/50 dark:border-slate-800 dark:bg-[#19221E]"
     >
       <div className="flex items-center gap-3.5 min-w-0">
         <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-emerald-500/10">
@@ -105,7 +105,7 @@ export function StudyForestSection() {
     : null
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-[#0d152a]">
+    <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-[#19221E]">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <Trees className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
@@ -130,7 +130,7 @@ export function StudyForestSection() {
           <button
             type="button"
             onClick={() => current && setSelectedPlant(current)}
-            className="flex h-16 w-16 shrink-0 cursor-pointer items-center justify-center rounded-2xl bg-white shadow-xs transition-transform hover:scale-105 dark:bg-[#131d38]"
+            className="flex h-16 w-16 shrink-0 cursor-pointer items-center justify-center rounded-2xl bg-white shadow-xs transition-transform hover:scale-105 dark:bg-[#222D27]"
             aria-label={`Inspect ${currentMeta.name}`}
           >
             <ForestPlantSvg
@@ -208,7 +208,7 @@ export function StudyForestSection() {
                 className={`flex cursor-pointer flex-col items-center rounded-xl border p-2.5 text-center transition-colors ${
                   isSelected
                     ? 'border-emerald-500 bg-emerald-500/10'
-                    : 'border-slate-200 bg-slate-50/70 hover:border-emerald-400 dark:border-slate-800 dark:bg-[#131d38]'
+                    : 'border-slate-200 bg-slate-50/70 hover:border-emerald-400 dark:border-slate-800 dark:bg-[#222D27]'
                 }`}
               >
                 <ForestPlantSvg
@@ -228,7 +228,7 @@ export function StudyForestSection() {
         </div>
 
         {selectedPlant && selectedMeta && (
-          <div className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs dark:border-slate-700 dark:bg-[#131d38]">
+          <div className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs dark:border-slate-700 dark:bg-[#222D27]">
             <div>
               <span className="font-bold text-slate-900 dark:text-white">
                 {selectedMeta.name}

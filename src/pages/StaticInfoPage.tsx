@@ -85,8 +85,8 @@ export function StaticInfoPage({ kind }: { kind: StaticPageKind }) {
         title="About NEETORA"
         subtitle="Built by Saif Ahmad · Free, NCERT-exact NEET UG practice"
       >
-        <article className="max-w-3xl space-y-6 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800 dark:bg-[#0d152a]">
-          <div className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-[#f8f9fa] p-5 sm:flex-row sm:items-center dark:border-slate-800 dark:bg-[#131d38]">
+        <article className="max-w-3xl space-y-6 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800 dark:bg-[#19221E]">
+          <div className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-[#f8f9fa] p-5 sm:flex-row sm:items-center dark:border-slate-800 dark:bg-[#222D27]">
             <FounderAvatar />
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
@@ -125,7 +125,7 @@ export function StaticInfoPage({ kind }: { kind: StaticPageKind }) {
           </div>
 
           <div className="grid grid-cols-1 gap-4 pt-1 sm:grid-cols-3">
-            <section className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-[#131d38]">
+            <section className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-[#222D27]">
               <h4 className="text-sm font-bold text-slate-900 dark:text-white">
                 80 NCERT Chapters
               </h4>
@@ -135,7 +135,7 @@ export function StaticInfoPage({ kind }: { kind: StaticPageKind }) {
               </p>
             </section>
 
-            <section className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-[#131d38]">
+            <section className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-[#222D27]">
               <h4 className="text-sm font-bold text-slate-900 dark:text-white">
                 NTA +4 / -1 Mocks
               </h4>
@@ -145,7 +145,7 @@ export function StaticInfoPage({ kind }: { kind: StaticPageKind }) {
               </p>
             </section>
 
-            <section className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-[#131d38]">
+            <section className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-[#222D27]">
               <h4 className="text-sm font-bold text-slate-900 dark:text-white">
                 Built With Students
               </h4>
@@ -188,7 +188,7 @@ export function StaticInfoPage({ kind }: { kind: StaticPageKind }) {
         title="Privacy Policy"
         subtitle="How NEETORA handles your study data"
       >
-        <article className="max-w-3xl space-y-5 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800 dark:bg-[#0d152a]">
+        <article className="max-w-3xl space-y-5 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800 dark:bg-[#19221E]">
           <div className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
             <ShieldCheck className="h-3.5 w-3.5 text-teal-600" aria-hidden="true" />
             <span>Private by Default</span>
@@ -219,7 +219,7 @@ export function StaticInfoPage({ kind }: { kind: StaticPageKind }) {
       title="Contact NEETORA"
       subtitle="Questions, feedback, or NCERT question corrections"
     >
-      <article className="max-w-2xl space-y-5 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800 dark:bg-[#0d152a]">
+      <article className="max-w-2xl space-y-5 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800 dark:bg-[#19221E]">
         <div className="flex items-center gap-4">
           <FounderAvatar />
           <div>
@@ -241,7 +241,7 @@ export function StaticInfoPage({ kind }: { kind: StaticPageKind }) {
             <strong className="font-mono">{reportedQuestionId}</strong>. Mention this ID in your email or use the Send Feedback button in the footer.
           </div>
         )}
-        <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm dark:border-slate-700 dark:bg-[#131d38]">
+        <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm dark:border-slate-700 dark:bg-[#222D27]">
           <p className="font-semibold">Direct Email</p>
           <a
             href={`mailto:${FOUNDER_PROFILE.email}`}

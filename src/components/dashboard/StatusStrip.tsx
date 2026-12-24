@@ -44,7 +44,7 @@ export function StatusStrip({ profile }: StatusStripProps) {
   ]
 
   return (
-    <div className="grid grid-cols-2 gap-4 rounded-2xl border border-white/90 bg-white/75 px-5 py-3.5 shadow-[0_8px_24px_-16px_rgba(17,19,21,0.12)] backdrop-blur-md sm:grid-cols-4 lg:grid-cols-7 dark:border-slate-800 dark:bg-[#0d152a]">
+    <div className="grid grid-cols-2 gap-4 rounded-2xl border border-white/90 bg-white/75 px-5 py-3.5 shadow-[0_8px_24px_-16px_rgba(17,19,21,0.12)] backdrop-blur-md sm:grid-cols-4 lg:grid-cols-7 dark:border-slate-800 dark:bg-[#19221E]">
       {items.map((item) => (
         <div key={item.label} className="min-w-0">
           <div className="flex items-center gap-1.5">

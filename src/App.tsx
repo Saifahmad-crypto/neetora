@@ -109,7 +109,7 @@ function RouteFallback() {
       role="status"
       aria-live="polite"
       aria-label="Loading page"
-      className="min-h-svh bg-[#eceeef] p-6 text-[#111111] dark:bg-[#080e1f] dark:text-slate-100"
+      className="min-h-svh bg-[#eceeef] p-6 text-[#111111] dark:bg-[#111815] dark:text-slate-100"
     >
       <div className="mx-auto max-w-6xl space-y-5">
         <div className="h-9 w-56 animate-pulse rounded-xl bg-white/80 dark:bg-slate-800/70" />
@@ -168,7 +168,7 @@ class AppErrorBoundary extends Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="flex min-h-svh flex-col items-center justify-center bg-[#eceeef] p-6 text-center text-[#111111] dark:bg-[#080e1f] dark:text-slate-100">
+        <div className="flex min-h-svh flex-col items-center justify-center bg-[#eceeef] p-6 text-center text-[#111111] dark:bg-[#111815] dark:text-slate-100">
           <h1 className="text-xl font-bold">Something went wrong</h1>
           <p className="mt-2 max-w-md text-sm text-slate-600 dark:text-slate-400">
             Please check your internet connection or try reloading the page.

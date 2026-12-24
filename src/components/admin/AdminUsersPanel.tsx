@@ -133,7 +133,7 @@ export function AdminUsersPanel({
               a.click()
               URL.revokeObjectURL(url)
             }}
-            className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-[#131d38] dark:text-slate-200"
+            className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-[#222D27] dark:text-slate-200"
           >
             <Download className="h-3.5 w-3.5" />
             <span>Export CSV</span>
@@ -305,7 +305,7 @@ export function AdminUsersPanel({
         }
         return (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-            <div className="flex max-h-[85vh] w-full max-w-2xl flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-[#0d152a]">
+            <div className="flex max-h-[85vh] w-full max-w-2xl flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-[#19221E]">
               <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-3 dark:border-slate-800">
                 <div>
                   <h3 className="text-base font-bold text-slate-900 dark:text-white">
@@ -335,7 +335,7 @@ export function AdminUsersPanel({
               </div>
 
               <div className="mt-4 flex-1 space-y-4 overflow-y-auto pr-1 text-xs">
-                <div className="grid grid-cols-2 gap-2.5 rounded-xl bg-slate-50 p-3 dark:bg-[#131d38] sm:grid-cols-3">
+                <div className="grid grid-cols-2 gap-2.5 rounded-xl bg-slate-50 p-3 dark:bg-[#222D27] sm:grid-cols-3">
                   <div>
                     <span className="text-slate-500">NEET Year</span>
                     <p className="font-semibold">{inspectUser.neet_attempt_year}</p>

@@ -23,7 +23,7 @@ export function PlannerHabitsWidget() {
     <div className="space-y-4">
       {/* Weekly Target + Morning Warmup + Session Log */}
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
           <div className="flex items-center gap-2">
             <CalendarCheck className="h-4 w-4 text-emerald-600" />
             <h3 className="text-sm font-bold">Weekly Revision &amp; Warmup</h3>
@@ -41,7 +41,7 @@ export function PlannerHabitsWidget() {
           </button>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
           <div className="flex items-center gap-2">
             <Clock className="h-4 w-4 text-emerald-600" />
             <h3 className="text-sm font-bold">Today&apos;s Study Session Log</h3>
@@ -70,7 +70,7 @@ export function PlannerHabitsWidget() {
 
       {/* Backlog Priority Sorter + Sleep & Routine Guide */}
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-bold">Backlog Priority Sorter</h3>
             <div className="flex gap-1 text-[11px]">
@@ -105,7 +105,7 @@ export function PlannerHabitsWidget() {
           </ul>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
           <div className="flex items-center gap-2">
             <Moon className="h-4 w-4 text-indigo-500" />
             <h3 className="text-sm font-bold">Last 7 Days Sleep &amp; Routine</h3>

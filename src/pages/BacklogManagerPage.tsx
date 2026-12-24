@@ -143,7 +143,7 @@ export function BacklogManagerPage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <form
           onSubmit={handleAdd}
-          className="h-fit space-y-3.5 rounded-xl border border-[#E3E9E5] bg-white p-5 lg:col-span-5 dark:border-slate-800 dark:bg-[#0d152a]"
+          className="h-fit space-y-3.5 rounded-xl border border-[#E3E9E5] bg-white p-5 lg:col-span-5 dark:border-slate-800 dark:bg-[#19221E]"
         >
           <h2 className="text-base font-semibold">Add backlog chapter</h2>
           <div className="grid grid-cols-2 gap-3">
@@ -151,7 +151,7 @@ export function BacklogManagerPage() {
               aria-label="Subject"
               value={subject}
               onChange={(e) => setSubject(e.target.value as NeetSubject)}
-              className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#131d38]"
+              className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#222D27]"
             >
               {SUBJECTS.map((s) => (
                 <option key={s} value={s}>
@@ -165,7 +165,7 @@ export function BacklogManagerPage() {
               onChange={(e) =>
                 setPriority(e.target.value as 'high' | 'medium' | 'low')
               }
-              className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#131d38]"
+              className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#222D27]"
             >
               <option value="high">High priority</option>
               <option value="medium">Medium priority</option>
@@ -178,14 +178,14 @@ export function BacklogManagerPage() {
             value={chapter}
             onChange={(e) => setChapter(e.target.value)}
             placeholder="Chapter name (e.g. Rotational Motion)"
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#131d38]"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#222D27]"
           />
           <input
             type="text"
             value={reason}
             onChange={(e) => setReason(e.target.value)}
             placeholder="What's pending? (e.g. Missed PYQs + numericals)"
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#131d38]"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#222D27]"
           />
           <div>
             <label
@@ -202,7 +202,7 @@ export function BacklogManagerPage() {
               step={0.5}
               value={estimatedHours}
               onChange={(e) => setEstimatedHours(Number(e.target.value))}
-              className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#131d38]"
+              className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#222D27]"
             />
           </div>
           <button
@@ -226,7 +226,7 @@ export function BacklogManagerPage() {
               Loading backlog...
             </div>
           ) : items.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-[#E3E9E5] bg-white p-10 text-center dark:border-slate-800 dark:bg-[#0d152a]">
+            <div className="rounded-xl border border-dashed border-[#E3E9E5] bg-white p-10 text-center dark:border-slate-800 dark:bg-[#19221E]">
               <Archive
                 className="mx-auto h-7 w-7 text-teal-500"
                 aria-hidden="true"
@@ -241,7 +241,7 @@ export function BacklogManagerPage() {
             items.map((item) => (
               <article
                 key={item.id}
-                className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]"
+                className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>

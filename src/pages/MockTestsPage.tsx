@@ -238,7 +238,7 @@ export function MockTestsPage() {
       {activeSection === 'mocks' && (
         <>
           {/* Instant PYQ Mock Test Generator */}
-          <div className="mb-6 rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+          <div className="mb-6 rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
             <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
               <div>
                 <div className="flex items-center gap-1.5 text-xs font-semibold text-[#087F70] dark:text-emerald-400">
@@ -380,12 +380,12 @@ export function MockTestsPage() {
               Admin Custom Proctored Exams
             </h2>
             {loading ? (
-              <div className="mt-3 space-y-2 rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+              <div className="mt-3 space-y-2 rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
                 <div className="h-3 w-48 animate-pulse rounded bg-[#D9F0E8] dark:bg-slate-800" />
                 <div className="h-3 w-72 animate-pulse rounded bg-[#F8FAF8] dark:bg-slate-900" />
               </div>
             ) : exams.length === 0 ? (
-              <div className="mt-3 rounded-xl border border-dashed border-[#E3E9E5] bg-white p-6 text-center dark:border-slate-800 dark:bg-[#0d152a]">
+              <div className="mt-3 rounded-xl border border-dashed border-[#E3E9E5] bg-white p-6 text-center dark:border-slate-800 dark:bg-[#19221E]">
                 <Clock
                   className="mx-auto h-6 w-6 text-[#087F70]"
                   aria-hidden="true"
@@ -405,7 +405,7 @@ export function MockTestsPage() {
                   return (
                     <article
                       key={exam.id}
-                      className="flex flex-col justify-between rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]"
+                      className="flex flex-col justify-between rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]"
                     >
                       <div>
                         <h3 className="text-base font-semibold text-[#171B1A] dark:text-white">
@@ -454,7 +454,7 @@ export function MockTestsPage() {
 
       {activeSection === 'strategy' && (
         <div className="space-y-4">
-          <div className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+          <div className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
             <h2 className="text-sm font-semibold text-[#171B1A] dark:text-white">
               Last 10 Years High-Weightage Chapters
             </h2>

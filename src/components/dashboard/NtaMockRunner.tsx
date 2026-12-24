@@ -272,7 +272,7 @@ export function NtaMockRunner({
       })
 
     return (
-      <div className="space-y-5 rounded-xl border border-[#E3E9E5] bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-[#0d152a]">
+      <div className="space-y-5 rounded-xl border border-[#E3E9E5] bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-[#19221E]">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E3E9E5] pb-4 dark:border-slate-800">
           <div className="flex items-center gap-3">
             <CheckCircle2 className="h-8 w-8 text-[#087F70]" aria-hidden="true" />
@@ -503,7 +503,7 @@ export function NtaMockRunner({
     <>
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
       {/* Left: Question Area */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 lg:col-span-8 dark:border-slate-800 dark:bg-[#0d152a]">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 lg:col-span-8 dark:border-slate-800 dark:bg-[#19221E]">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
           <span className="text-xs font-semibold text-teal-600 dark:text-teal-400">
             Question {currentIndex + 1} of {questions.length} ·{' '}
@@ -513,7 +513,7 @@ export function NtaMockRunner({
             <button
               type="button"
               onClick={() => setRoughOpen(true)}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-[#131d38] dark:text-slate-200"
+              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-[#222D27] dark:text-slate-200"
             >
               <PenTool className="h-3 w-3" aria-hidden="true" />
               <span>Rough Pad</span>
@@ -530,7 +530,7 @@ export function NtaMockRunner({
                   className={`cursor-pointer rounded-full px-2.5 py-1 text-xs font-semibold transition ${
                     isActive
                       ? 'bg-emerald-600 text-white'
-                      : 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-[#131d38] dark:text-slate-200'
+                      : 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-[#222D27] dark:text-slate-200'
                   }`}
                 >
                   {sec}
@@ -540,7 +540,7 @@ export function NtaMockRunner({
             <button
               type="button"
               onClick={() => setFormulaOpen(true)}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-[#131d38] dark:text-slate-200"
+              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-[#222D27] dark:text-slate-200"
             >
               <Sparkles className="h-3 w-3" aria-hidden="true" />
               <span>Formulas</span>
@@ -572,7 +572,7 @@ export function NtaMockRunner({
                 className={`flex w-full cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-left text-sm transition-colors ${
                   selected
                     ? 'border-violet-600 bg-violet-600/15 font-medium text-violet-900 dark:text-violet-200'
-                    : 'border-slate-200 bg-slate-50 hover:border-violet-400 dark:border-slate-700 dark:bg-[#131d38]'
+                    : 'border-slate-200 bg-slate-50 hover:border-violet-400 dark:border-slate-700 dark:bg-[#222D27]'
                 }`}
               >
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-current text-xs font-bold">
@@ -645,7 +645,7 @@ export function NtaMockRunner({
       </div>
 
       {/* Right: NTA OMR Question Palette */}
-      <aside className="rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-4 dark:border-slate-800 dark:bg-[#0d152a]">
+      <aside className="rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-4 dark:border-slate-800 dark:bg-[#19221E]">
         <h3 className="text-sm font-semibold">OMR Question Palette</h3>
         <div className="mt-3 grid grid-cols-6 gap-2">
           {questions.map((q, idx) => {

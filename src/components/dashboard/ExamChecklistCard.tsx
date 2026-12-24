@@ -14,7 +14,7 @@ export function ExamChecklistCard() {
   const [checked, setChecked] = useState<Record<number, boolean>>({})
 
   return (
-    <div className="mb-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-[#0d152a]">
+    <div className="mb-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-[#19221E]">
       <div className="flex items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-900 dark:text-white">
           <ClipboardList className="h-4 w-4 text-indigo-600" /> NEET Exam Day & Strategy Checklist

@@ -60,7 +60,7 @@ export function FeedbackModal({ onClose }: FeedbackModalProps) {
       aria-label="Send Feedback"
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs"
     >
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-[#0d152a]">
+      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-[#19221E]">
         <div className="flex items-center justify-between border-b border-slate-200 pb-3 dark:border-slate-800">
           <div className="flex items-center gap-2">
             <MessageSquarePlus className="h-5 w-5 text-teal-600 dark:text-teal-400" />
@@ -128,7 +128,7 @@ export function FeedbackModal({ onClose }: FeedbackModalProps) {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Your name (optional)"
-                className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#131d38] dark:text-slate-100"
+                className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#222D27] dark:text-slate-100"
               />
               <select
                 value={category}
@@ -136,7 +136,7 @@ export function FeedbackModal({ onClose }: FeedbackModalProps) {
                   setCategory(e.target.value as 'general' | 'bug' | 'feature' | 'content')
                 }
                 aria-label="Feedback category"
-                className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#131d38] dark:text-slate-100"
+                className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#222D27] dark:text-slate-100"
               >
                 <option value="general">General Feedback</option>
                 <option value="feature">Feature Request</option>
@@ -150,7 +150,7 @@ export function FeedbackModal({ onClose }: FeedbackModalProps) {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Email (optional, for reply)"
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#131d38] dark:text-slate-100"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#222D27] dark:text-slate-100"
             />
 
             <textarea
@@ -159,7 +159,7 @@ export function FeedbackModal({ onClose }: FeedbackModalProps) {
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="What do you like, or what should we improve?"
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#131d38] dark:text-slate-100"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#222D27] dark:text-slate-100"
             />
 
             {error && (

@@ -119,7 +119,7 @@ export function SpeedDrillCard() {
   if (!q) return null
 
   return (
-    <div className="mb-6 space-y-3 rounded-2xl border border-amber-300 bg-white p-4 shadow-sm dark:border-amber-800 dark:bg-[#0d152a]">
+    <div className="mb-6 space-y-3 rounded-2xl border border-amber-300 bg-white p-4 shadow-sm dark:border-amber-800 dark:bg-[#19221E]">
       <div className="flex items-center justify-between text-xs font-bold">
         <span className="text-amber-700 dark:text-amber-300">⚡ Score: {score}</span>
         <span className="rounded-lg bg-rose-500/10 px-2.5 py-1 text-rose-700 dark:text-rose-300">

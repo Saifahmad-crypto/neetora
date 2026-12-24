@@ -52,7 +52,7 @@ export function ScienceAndOmrTools() {
   return (
     <div className="space-y-4">
       {/* 2. Physics Unit Converter */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
         <div className="flex items-center gap-2">
           <ArrowRightLeft className="h-4 w-4 text-emerald-600" />
           <h3 className="text-sm font-bold">Physics Unit Converter</h3>
@@ -81,7 +81,7 @@ export function ScienceAndOmrTools() {
       </div>
 
       {/* 3. Organic Reaction Mechanism Step-Player */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <FlaskConical className="h-4 w-4 text-emerald-600" />
@@ -121,7 +121,7 @@ export function ScienceAndOmrTools() {
 
       {/* 4 & 5. NCERT Audio Podcast + Offline OMR Score Calculator */}
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
           <div className="flex items-center gap-2">
             <Headphones className="h-4 w-4 text-emerald-600" />
             <h3 className="text-sm font-bold">NCERT Audio Summary</h3>
@@ -154,7 +154,7 @@ export function ScienceAndOmrTools() {
           </button>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
           <div className="flex items-center gap-2">
             <Calculator className="h-4 w-4 text-emerald-600" />
             <h3 className="text-sm font-bold">Offline OMR Score Calculator</h3>

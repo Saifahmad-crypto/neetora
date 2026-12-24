@@ -189,6 +189,40 @@ export function StudyTrackerPage() {
             </div>
           </div>
 
+          <div className="mt-3 grid grid-cols-3 gap-3 text-xs">
+            {(['Physics', 'Chemistry', 'Biology'] as NeetSubject[]).map((sub) => {
+              const subChs = NEET_SYLLABUS.filter((c) => c.subject === sub)
+              let done = 0
+              for (const c of subChs) {
+                const r = tracker[c.chapter]
+                if (!r) continue
+                if (r.notes) done++
+                if (r.shortNotes) done++
+                if (r.ncert) done++
+                if (r.pyq) done++
+                if (r.jee) done++
+                if (r.revision) done++
+              }
+              const pct = subChs.length
+                ? Math.round((done / (subChs.length * 6)) * 100)
+                : 0
+              return (
+                <div key={sub} className="rounded-xl bg-slate-50 p-2.5 dark:bg-slate-900">
+                  <div className="flex justify-between font-semibold">
+                    <span>{sub}</span>
+                    <span className="text-emerald-700 dark:text-emerald-400">{pct}%</span>
+                  </div>
+                  <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+                    <div
+                      className="h-full rounded-full bg-emerald-500 transition-all"
+                      style={{ width: `${pct}%` }}
+                    />
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>

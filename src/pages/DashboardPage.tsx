@@ -377,9 +377,9 @@ export function DashboardPage() {
           <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6b7280] dark:text-slate-400">
             TARGET NEET {targetYear} · {daysToNeet} DAYS LEFT
           </p>
-          <h1 className="mt-1 text-3xl tracking-tight sm:text-[34px]">
-            <span className="font-bold">Welcome,</span>{' '}
-            <span className="font-light text-[#4b5563] dark:text-slate-300">
+          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-[#111315] sm:text-3xl dark:text-white">
+            <span>Welcome,</span>{' '}
+            <span className="font-normal text-[#475569] dark:text-slate-300">
               {firstName}
             </span>
           </h1>
@@ -388,22 +388,22 @@ export function DashboardPage() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          <LoFiFocusToggle />
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            to="/ncert-practice"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#144d2b] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#185432]"
+          >
+            <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Start Practice</span>
+          </Link>
           <Link
             to="/ncert-practice?mode=sprint"
-            className="inline-flex items-center gap-1.5 rounded-full bg-teal-600 px-4 py-2.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-teal-500"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50/80 px-3.5 py-2 text-xs font-semibold text-[#144d2b] transition-colors hover:bg-emerald-100/80 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300"
           >
             <Zap className="h-3.5 w-3.5" aria-hidden="true" />
             <span>5-Min Sprint</span>
           </Link>
-          <Link
-            to="/ncert-practice"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-5 py-2.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#27272a] dark:bg-violet-600 dark:hover:bg-violet-500"
-          >
-            <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Start Practicing</span>
-          </Link>
+          <LoFiFocusToggle />
         </div>
       </div>
 

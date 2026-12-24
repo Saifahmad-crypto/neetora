@@ -110,9 +110,9 @@
   user-select: none;
 }
 
-/* Light mode: soft slate-grey canvas + crisp readable muted text */
+/* Light mode: warm off-white editorial canvas + crisp readable muted text */
 html:not(.dark) body {
-  background-color: #f1f5f9;
+  background-color: #f8f9f7;
 }
 html:not(.dark) .text-slate-400,
 html:not(.dark) .text-gray-400,

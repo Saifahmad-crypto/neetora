@@ -294,7 +294,7 @@ export function RevisionCentrePage() {
           </div>
 
           {!activeCard ? (
-            <div className="rounded-3xl border border-dashed border-slate-200 bg-white p-10 text-center dark:border-slate-800 dark:bg-[#0d152a]">
+            <div className="rounded-xl border border-dashed border-slate-200 bg-white/95 p-10 text-center dark:border-slate-800 dark:bg-[#0d152a]">
               <p className="text-sm font-semibold">
                 Flashcards for this chapter are coming soon
               </p>
@@ -304,7 +304,7 @@ export function RevisionCentrePage() {
               <button
                 type="button"
                 onClick={() => setFlipped((f) => !f)}
-                className="flex min-h-[240px] w-full cursor-pointer flex-col justify-between rounded-3xl border border-slate-200 bg-white p-7 text-left shadow-sm transition-transform hover:scale-[1.01] dark:border-slate-800 dark:bg-[#0d152a]"
+                className="flex min-h-[240px] w-full cursor-pointer flex-col justify-between rounded-xl border border-slate-200/80 bg-white/95 p-7 text-left transition-colors hover:border-[#144d2b]/40 dark:border-slate-800 dark:bg-[#0d152a]"
               >
                 <div className="flex w-full items-center justify-between">
                   <span className="rounded-full bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-700 dark:text-teal-300">

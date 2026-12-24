@@ -436,7 +436,7 @@ export function AdminExamPage() {
       ) : tab === 'overview' ? (
         <div className="space-y-5">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-3xl border border-black/[0.06] bg-white/90 p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900/80">
+            <div className="rounded-xl border border-slate-200/80 bg-white/95 p-5 dark:border-slate-800 dark:bg-slate-900/80">
               <div className="flex items-center justify-between text-xs font-medium text-[#6b7280] dark:text-slate-400">
                 <span>Registered Students</span>
                 <Users className="h-4 w-4 text-teal-600" />
@@ -449,7 +449,7 @@ export function AdminExamPage() {
               </p>
             </div>
 
-            <div className="rounded-3xl border border-black/[0.06] bg-white/90 p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900/80">
+            <div className="rounded-xl border border-slate-200/80 bg-white/95 p-5 dark:border-slate-800 dark:bg-slate-900/80">
               <div className="flex items-center justify-between text-xs font-medium text-[#6b7280] dark:text-slate-400">
                 <span>Custom Exams</span>
                 <BarChart3 className="h-4 w-4 text-teal-600" />
@@ -463,7 +463,7 @@ export function AdminExamPage() {
               </p>
             </div>
 
-            <div className="rounded-3xl border border-black/[0.06] bg-white/90 p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900/80">
+            <div className="rounded-xl border border-slate-200/80 bg-white/95 p-5 dark:border-slate-800 dark:bg-slate-900/80">
               <div className="flex items-center justify-between text-xs font-medium text-[#6b7280] dark:text-slate-400">
                 <span>Custom PYQ Bank</span>
                 <BookOpen className="h-4 w-4 text-teal-600" />
@@ -476,7 +476,7 @@ export function AdminExamPage() {
               </p>
             </div>
 
-            <div className="rounded-3xl border border-black/[0.06] bg-white/90 p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900/80">
+            <div className="rounded-xl border border-slate-200/80 bg-white/95 p-5 dark:border-slate-800 dark:bg-slate-900/80">
               <div className="flex items-center justify-between text-xs font-medium text-[#6b7280] dark:text-slate-400">
                 <span>Open Reports</span>
                 <Flag className="h-4 w-4 text-amber-500" />
@@ -491,7 +491,7 @@ export function AdminExamPage() {
           </div>
 
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-            <div className="rounded-3xl border border-black/[0.06] bg-white/90 p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900/80">
+            <div className="rounded-xl border border-slate-200/80 bg-white/95 p-5 dark:border-slate-800 dark:bg-slate-900/80">
               <h2 className="text-sm font-bold text-[#111111] dark:text-slate-50">
                 Quick Admin Shortcuts
               </h2>
@@ -531,7 +531,7 @@ export function AdminExamPage() {
               </div>
             </div>
 
-            <div className="rounded-3xl border border-black/[0.06] bg-white/90 p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900/80">
+            <div className="rounded-xl border border-slate-200/80 bg-white/95 p-5 dark:border-slate-800 dark:bg-slate-900/80">
               <h2 className="text-sm font-bold text-[#111111] dark:text-slate-50">
                 Recent Audit Events
               </h2>

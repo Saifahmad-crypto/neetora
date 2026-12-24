@@ -483,9 +483,11 @@ export function MockTestsPage() {
           </div>
         )}
       </section>
-      <div className="mt-6">
-        {showTools && <ExamStrategyTools />}
-      </div>
+      {showTools && (
+        <div className="mt-2">
+          <ExamStrategyTools />
+        </div>
+      )}
     </AppShell>
   )
 }

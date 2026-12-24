@@ -612,6 +612,8 @@ export function AiTutorPage() {
               <img
                 src={attachedImage.previewUrl}
                 alt="Attached question"
+                loading="lazy"
+                decoding="async"
                 className="h-9 w-9 rounded-lg object-cover"
               />
               <span className="truncate font-medium text-teal-800 dark:text-teal-200">

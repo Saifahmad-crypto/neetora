@@ -1,9 +1,9 @@
+import argparse
 import base64
 import io
 import json
-import os
-import sys
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from pypdf import PdfReader, PdfWriter
 
@@ -12,7 +12,6 @@ ENV_FILE = ROOT / ".env.local"
 OUT_FILE = Path(
     r"C:\Users\saif4\.gemini\antigravity\brain\05416cd5-9074-4014-9ef9-b4961aadd731\scratch\biohack_extracted.json"
 )
-
 PDF1 = Path(
     r"C:\Users\saif4\.gemini\antigravity\brain\05416cd5-9074-4014-9ef9-b4961aadd731\scratch\biohack1.pdf"
 )
@@ -20,15 +19,7 @@ PDF2 = Path(
     r"C:\Users\saif4\.gemini\antigravity\brain\05416cd5-9074-4014-9ef9-b4961aadd731\scratch\biohack2.pdf"
 )
 
-
-def load_api_key() -> str:
-    for line in ENV_FILE.read_text(encoding="utf-8").splitlines():
-        if line.startswith("GEMINI_API_KEY="):
-            return line.split("=", 1)[1].strip().strip('"').strip("'")
-    raise RuntimeError("GEMINI_API_KEY not found in .env.local")
-
-
-PROMPT = """Extract all NCERT Biology active-recall questions (True/False and Fill-in-the-Blanks) from these PDF pages.
+PROMPT = """Extract all NCERT Biology active-recall questions (True/False and Fill-in-the-Blanks) from this PDF page.
 Return ONLY a valid JSON array of objects with this exact schema:
 [
   {
@@ -39,8 +30,15 @@ Return ONLY a valid JSON array of objects with this exact schema:
     "answer": "True" or "False" or "exact blank answer(s)"
   }
 ]
-If a page has no questions (e.g., cover/index/blank), return [].
+If the page has no questions (e.g., cover/index/blank/only answers), return [].
 Do not include markdown fences or extra text."""
+
+
+def load_api_key() -> str:
+    for line in ENV_FILE.read_text(encoding="utf-8").splitlines():
+        if line.startswith("GEMINI_API_KEY="):
+            return line.split("=", 1)[1].strip().strip('"').strip("'")
+    raise RuntimeError("GEMINI_API_KEY not found in .env.local")
 
 
 def call_gemini(api_key: str, pdf_bytes: bytes) -> list:
@@ -76,44 +74,74 @@ def call_gemini(api_key: str, pdf_bytes: bytes) -> list:
     return json.loads(text)
 
 
-def process_pdf(api_key: str, pdf_path: Path, class_hint: str, max_chunks: int = 0):
-    reader = PdfReader(str(pdf_path))
-    total = len(reader.pages)
-    chunk_size = 2
-    results = []
-    chunk_idx = 0
-    for start in range(0, total, chunk_size):
-        chunk_idx += 1
-        if max_chunks and chunk_idx > max_chunks:
-            break
-        end = min(start + chunk_size, total)
-        writer = PdfWriter()
-        for p in range(start, end):
-            writer.add_page(reader.pages[p])
-        buf = io.BytesIO()
-        writer.write(buf)
-        try:
-            items = call_gemini(api_key, buf.getvalue())
-            if isinstance(items, list):
-                for it in items:
-                    if isinstance(it, dict) and it.get("prompt") and it.get("answer"):
-                        it.setdefault("classLevel", class_hint)
-                        results.append(it)
-            print(f"[{pdf_path.name}] pages {start+1}-{end}/{total}: +{len(items)} items (total {len(results)})", flush=True)
-        except Exception as e:
-            print(f"[{pdf_path.name}] pages {start+1}-{end} ERROR: {e}", flush=True)
-    return results
+def extract_page(api_key: str, page_num: int, page_bytes: bytes, class_hint: str):
+    try:
+        items = call_gemini(api_key, page_bytes)
+        valid = []
+        if isinstance(items, list):
+            for it in items:
+                if isinstance(it, dict) and it.get("prompt") and it.get("answer"):
+                    it.setdefault("classLevel", class_hint)
+                    it["page"] = page_num
+                    valid.append(it)
+        return page_num, valid, None
+    except Exception as e:
+        return page_num, [], str(e)
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--pdf", type=int, choices=[1, 2], required=True)
+    parser.add_argument("--start", type=int, default=1)
+    parser.add_argument("--end", type=int, default=50)
+    parser.add_argument("--workers", type=int, default=5)
+    args = parser.parse_args()
+
     api_key = load_api_key()
-    max_chunks = int(sys.argv[1]) if len(sys.argv) > 1 else 0
-    all_items = []
-    all_items.extend(process_pdf(api_key, PDF1, "11", max_chunks=max_chunks))
-    if not max_chunks:
-        all_items.extend(process_pdf(api_key, PDF2, "12", max_chunks=0))
-    OUT_FILE.write_text(json.dumps(all_items, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"DONE. Total extracted: {len(all_items)} -> {OUT_FILE}", flush=True)
+    pdf_path = PDF1 if args.pdf == 1 else PDF2
+    class_hint = "11" if args.pdf == 1 else "12"
+    reader = PdfReader(str(pdf_path))
+    total = len(reader.pages)
+    start = max(1, args.start)
+    end = min(total, args.end)
+
+    tasks = []
+    for p in range(start, end + 1):
+        writer = PdfWriter()
+        writer.add_page(reader.pages[p - 1])
+        buf = io.BytesIO()
+        writer.write(buf)
+        tasks.append((p, buf.getvalue()))
+
+    existing = []
+    if OUT_FILE.exists():
+        try:
+            existing = json.loads(OUT_FILE.read_text(encoding="utf-8"))
+        except Exception:
+            existing = []
+
+    batch_items = []
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
+        futures = [
+            pool.submit(extract_page, api_key, p, b, class_hint)
+            for p, b in tasks
+        ]
+        for fut in as_completed(futures):
+            p, valid, err = fut.result()
+            if err:
+                print(f"[PDF{args.pdf} p.{p}] ERR: {err}", flush=True)
+            else:
+                batch_items.extend(valid)
+                print(f"[PDF{args.pdf} p.{p}] +{len(valid)} items", flush=True)
+
+    existing.extend(batch_items)
+    OUT_FILE.write_text(
+        json.dumps(existing, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    print(
+        f"BATCH DONE (PDF{args.pdf} p.{start}-{end}): +{len(batch_items)} items (total saved: {len(existing)})",
+        flush=True,
+    )
 
 
 if __name__ == "__main__":

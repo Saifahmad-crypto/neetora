@@ -177,6 +177,8 @@ export function AdminSecurityPanel({
                 <img
                   src={enrollData.qr_code}
                   alt="Scan 2FA QR code"
+                  loading="lazy"
+                  decoding="async"
                   className="h-40 w-40"
                 />
                 <p className="mt-2 break-all text-center font-mono text-[10px] text-[#52525b]">

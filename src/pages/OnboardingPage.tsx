@@ -184,6 +184,8 @@ export function OnboardingPage() {
                   <img
                     src={avatarPhoto}
                     alt="Profile"
+                    loading="lazy"
+                    decoding="async"
                     className="h-14 w-14 rounded-full object-cover"
                   />
                 ) : (

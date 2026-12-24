@@ -97,6 +97,8 @@ export function ProfileEnhancementsPanel() {
                 <img
                   src={avatarPhoto}
                   alt="Profile"
+                  loading="lazy"
+                  decoding="async"
                   className="h-14 w-14 rounded-full object-cover shadow-sm ring-2 ring-indigo-500/30"
                 />
               ) : (

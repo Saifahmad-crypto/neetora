@@ -857,24 +857,26 @@ export function DashboardPage() {
           </div>
         </section>
       )}
-      <div className="mt-6 grid gap-4 lg:grid-cols-3">
-        <QuickResumeCard />
-        <StudyBadgesWidget
-          questionsSolved={(() => {
-            try {
-              const raw = localStorage.getItem('neetora_biohack_progress_v1')
-              return raw ? Object.keys(JSON.parse(raw)).length : 0
-            } catch {
-              return 0
-            }
-          })()}
-          streakDays={1}
-          accuracyPct={85}
-        />
-        <ActivityHeatmap dailyCounts={{}} />
-      </div>
-      <div className="mt-4 grid items-start gap-4 lg:grid-cols-2">
-        <DailyNcertFact />
+      <div className="mt-6 grid items-stretch gap-4 lg:grid-cols-3">
+        <div className="flex flex-col gap-4">
+          <QuickResumeCard />
+          <DailyNcertFact />
+        </div>
+        <div className="flex flex-col gap-4">
+          <StudyBadgesWidget
+            questionsSolved={(() => {
+              try {
+                const raw = localStorage.getItem('neetora_biohack_progress_v1')
+                return raw ? Object.keys(JSON.parse(raw)).length : 0
+              } catch {
+                return 0
+              }
+            })()}
+            streakDays={1}
+            accuracyPct={85}
+          />
+          <ActivityHeatmap dailyCounts={{}} />
+        </div>
         <ForestFocusWidget />
       </div>
     </AppShell>

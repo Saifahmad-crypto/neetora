@@ -381,6 +381,7 @@ export function MockTestsPage() {
         </div>
       )}
 
+      {!showTools && (
       <section>
         <h2 className="text-lg font-semibold">Admin Custom Proctored Exams</h2>
         {loading ? (
@@ -443,6 +444,7 @@ export function MockTestsPage() {
           </div>
         )}
       </section>
+      )}
       {showTools && (
         <div className="mt-2">
           <ExamStrategyTools />

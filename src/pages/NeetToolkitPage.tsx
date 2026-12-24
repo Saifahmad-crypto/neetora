@@ -14,6 +14,7 @@ import { AppShell } from '../components/layout/AppShell'
 import { ExamStrategyTools } from '../components/exam/ExamStrategyTools'
 import { NcertMasteryTools } from '../components/toolkit/NcertMasteryTools'
 import { ScienceAndOmrTools } from '../components/toolkit/ScienceAndOmrTools'
+import { QuickReferencePack } from '../components/toolkit/QuickReferencePack'
 import { NeetRevisionHub } from '../components/toolkit/NeetRevisionHub'
 import { StudentPowerHub } from '../components/toolkit/StudentPowerHub'
 import { FunStudyZone } from '../components/toolkit/FunStudyZone'
@@ -273,6 +274,7 @@ export function NeetToolkitPage() {
               </p>
             </div>
             <ScienceAndOmrTools />
+            <QuickReferencePack />
           </div>
         )}
 

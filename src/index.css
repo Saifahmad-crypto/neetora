@@ -113,11 +113,19 @@
 html:not(.dark) body {
   background-color: #f1f5f9;
 }
-html:not(.dark) .text-slate-400 {
+html:not(.dark) .text-slate-400,
+html:not(.dark) .text-gray-400,
+html:not(.dark) .text-zinc-400 {
   color: #475569 !important;
 }
-html:not(.dark) .text-slate-500 {
+html:not(.dark) .text-slate-500,
+html:not(.dark) .text-gray-500,
+html:not(.dark) .text-zinc-500 {
   color: #334155 !important;
+}
+html.dark .text-slate-400,
+html.dark .text-slate-500 {
+  color: #cbd5e1 !important;
 }
 
 /* Dark mode: Neutral Charcoal (Linear/Vercel style, no AI navy) */

@@ -40,6 +40,12 @@
     outline: 2px solid #087F70;
     outline-offset: 3px;
   }
+
+  /* 0.1s Rule: Instant tactile tap feedback */
+  button:not(:disabled):active {
+    transform: scale(0.98);
+    transition: transform 75ms ease-out;
+  }
 }
 
 .font-kpi-display {

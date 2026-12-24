@@ -561,7 +561,7 @@ export function AiTutorPage() {
                     )}
                   </div>
                   {isUser && (
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-violet-500/15 text-violet-600 dark:text-violet-300">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#D9F0E8] text-[#087F70] dark:bg-emerald-950/60 dark:text-emerald-300">
                       <User className="h-4 w-4" aria-hidden="true" />
                     </span>
                   )}
@@ -570,9 +570,15 @@ export function AiTutorPage() {
             })
           )}
           {sending && (
-            <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-              <Loader2 className="h-4 w-4 animate-spin text-teal-500" aria-hidden="true" />
-              <span>AI Tutor is thinking...</span>
+            <div className="max-w-md space-y-2 rounded-xl border border-[#E3E9E5] bg-[#F8FAF8] p-3.5 dark:border-slate-800 dark:bg-slate-900/60">
+              <div className="flex items-center gap-2 text-xs font-medium text-[#087F70] dark:text-emerald-400">
+                <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                <span>Checking NCERT concepts &amp; PYQ references...</span>
+              </div>
+              <div className="space-y-1.5">
+                <div className="h-2.5 w-5/6 animate-pulse rounded bg-[#D9F0E8] dark:bg-slate-800" />
+                <div className="h-2.5 w-3/5 animate-pulse rounded bg-[#D9F0E8]/70 dark:bg-slate-800/70" />
+              </div>
             </div>
           )}
           <div ref={bottomRef} />

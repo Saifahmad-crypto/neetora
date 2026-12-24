@@ -500,7 +500,7 @@ export function AppShell({
                 <label className="relative flex w-full items-center">
                   <span className="sr-only">Search chapters or pages</span>
                   <Search
-                    className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#6b7280]"
+                    className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#626B67]"
                     aria-hidden="true"
                   />
                   <input
@@ -515,10 +515,10 @@ export function AppShell({
                       onSearchChange?.(val)
                       setSearchOpen(true)
                     }}
-                    placeholder="Search..."
-                    className="h-10 w-full rounded-full border border-white/90 bg-white/85 pr-4 pl-10 text-sm text-[#111111] shadow-[0_6px_20px_-10px_rgba(17,19,21,0.12)] backdrop-blur-md placeholder:text-[#6b7280] focus:border-[#111111]/25 focus:bg-white focus:outline-none sm:pr-12 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-100"
+                    placeholder="Search chapters or tools..."
+                    className="h-10 w-full rounded-full border border-[#E3E9E5] bg-white pr-4 pl-10 text-sm text-[#171B1A] shadow-2xs placeholder:text-[#626B67] focus:border-[#087F70] focus:outline-none sm:pr-12 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-100"
                   />
-                  <kbd className="pointer-events-none absolute right-3 hidden rounded-md bg-black/[0.05] px-1.5 py-0.5 font-sans text-[10px] font-medium text-[#6b7280] sm:inline-block dark:bg-slate-800 dark:text-slate-400">
+                  <kbd className="pointer-events-none absolute right-3 hidden rounded-md bg-[#F8FAF8] px-1.5 py-0.5 font-sans text-[10px] font-medium text-[#626B67] sm:inline-block dark:bg-slate-800 dark:text-slate-400">
                     ⌘K
                   </kbd>
                 </label>
@@ -526,11 +526,11 @@ export function AppShell({
                 {searchOpen &&
                   (quickResults.pages.length > 0 ||
                     quickResults.chapters.length > 0) && (
-                    <div className="absolute top-12 right-0 left-0 z-40 max-h-80 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-2 shadow-xl dark:border-slate-700 dark:bg-[#0d152a]">
+                    <div className="absolute top-12 right-0 left-0 z-40 max-h-80 overflow-y-auto rounded-xl border border-[#E3E9E5] bg-white p-2 shadow-xl dark:border-slate-700 dark:bg-[#0d152a]">
                       {quickResults.pages.length > 0 && (
                         <div className="mb-1">
-                          <p className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                            Pages
+                          <p className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#626B67] dark:text-slate-400">
+                            {activeQuery.trim() ? 'Pages' : 'Quick Jump'}
                           </p>
                           {quickResults.pages.map((p) => (
                             <button
@@ -541,10 +541,10 @@ export function AppShell({
                                 setSearchOpen(false)
                                 navigate(p.to)
                               }}
-                              className="flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-left text-xs font-medium text-slate-800 hover:bg-slate-100 dark:text-slate-100 dark:hover:bg-slate-800"
+                              className="flex w-full cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-left text-xs font-medium text-[#171B1A] hover:bg-[#D9F0E8]/60 dark:text-slate-100 dark:hover:bg-slate-800"
                             >
                               <span>{p.label}</span>
-                              <span className="text-[11px] text-teal-600 dark:text-teal-400">
+                              <span className="text-[11px] font-semibold text-[#087F70] dark:text-emerald-400">
                                 Open →
                               </span>
                             </button>

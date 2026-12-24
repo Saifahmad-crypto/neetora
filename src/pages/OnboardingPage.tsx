@@ -1,8 +1,9 @@
 import { useMemo, useState, type FormEvent } from 'react'
-import { AlertCircle, Camera, Check, Download, Sparkles, Trophy, X } from 'lucide-react'
+import { AlertCircle, Camera, Check, Sparkles, Trophy } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { useAuth } from '../context/AuthContext'
-import type { PreferredLanguage, PreparationMode } from '../types/database'
+import type { PreparationMode } from '../types/database'
 
 const ATTEMPT_YEARS = [2026, 2027, 2028]
 const PREP_MODES: { value: PreparationMode; label: string }[] = [
@@ -10,10 +11,7 @@ const PREP_MODES: { value: PreparationMode; label: string }[] = [
   { value: 'coaching', label: 'Coaching' },
   { value: 'both', label: 'Both' },
 ]
-const LANGUAGES: PreferredLanguage[] = ['English', 'Hindi', 'Hinglish']
-const STUDY_HOURS = [4, 6, 8, 10, 12]
-const DAILY_GOALS = ['15', '30', '50', '100']
-const AVATAR_COLORS = ['#10b981', '#14b8a6', '#6366f1', '#f59e0b', '#ec4899']
+const AVATAR_COLORS = ['#087F70', '#14b8a6', '#F28C28', '#0d9488', '#334155']
 
 function countKeys(key: string): number {
   try {
@@ -30,27 +28,20 @@ export function OnboardingPage() {
   const initialFullName = profile?.full_name ?? ''
   const initialYear = profile?.neet_attempt_year ?? 2027
   const initialMode: PreparationMode = profile?.preparation_mode ?? 'self-study'
-  const initialLang: PreferredLanguage = profile?.preferred_language ?? 'English'
-  const initialHours = profile?.daily_study_hours ?? 6
   const initialCollege = localStorage.getItem('neetora_dream_college') ?? 'AIIMS Delhi'
-  const initialGoal = localStorage.getItem('neetora_daily_goal') ?? '30'
 
   const [fullName, setFullName] = useState(initialFullName)
   const [attemptYear, setAttemptYear] = useState<number>(initialYear)
   const [prepMode, setPrepMode] = useState<PreparationMode>(initialMode)
-  const [language, setLanguage] = useState<PreferredLanguage>(initialLang)
-  const [studyHours, setStudyHours] = useState<number>(initialHours)
   const [dreamCollege, setDreamCollege] = useState(initialCollege)
-  const [dailyGoal, setDailyGoal] = useState(initialGoal)
 
   const [avatarColor, setAvatarColor] = useState(
-    () => localStorage.getItem('neetora_avatar_color') ?? '#10b981',
+    () => localStorage.getItem('neetora_avatar_color') ?? '#087F70',
   )
   const [avatarPhoto, setAvatarPhoto] = useState<string | null>(
     () => localStorage.getItem('neetora_avatar_photo'),
   )
   const [avatarMenuOpen, setAvatarMenuOpen] = useState(false)
-  const [confirmReset, setConfirmReset] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [toast, setToast] = useState(false)
@@ -69,10 +60,7 @@ export function OnboardingPage() {
     fullName.trim() !== initialFullName.trim() ||
     attemptYear !== initialYear ||
     prepMode !== initialMode ||
-    language !== initialLang ||
-    studyHours !== initialHours ||
-    dreamCollege.trim() !== initialCollege.trim() ||
-    dailyGoal !== initialGoal
+    dreamCollege.trim() !== initialCollege.trim()
 
   const initials = (fullName || profile?.full_name || user?.email || 'NT')
     .slice(0, 2)
@@ -102,10 +90,7 @@ export function OnboardingPage() {
     setFullName(initialFullName)
     setAttemptYear(initialYear)
     setPrepMode(initialMode)
-    setLanguage(initialLang)
-    setStudyHours(initialHours)
     setDreamCollege(initialCollege)
-    setDailyGoal(initialGoal)
     setError(null)
   }
 
@@ -119,13 +104,12 @@ export function OnboardingPage() {
     setSubmitting(true)
     try {
       localStorage.setItem('neetora_dream_college', dreamCollege.trim() || 'AIIMS Delhi')
-      localStorage.setItem('neetora_daily_goal', dailyGoal)
       await saveOnboardingProfile({
         full_name: fullName.trim(),
         neet_attempt_year: attemptYear,
         preparation_mode: prepMode,
-        preferred_language: language,
-        daily_study_hours: studyHours,
+        preferred_language: profile?.preferred_language ?? 'English',
+        daily_study_hours: profile?.daily_study_hours ?? 6,
       })
       setToast(true)
       setTimeout(() => setToast(false), 2500)
@@ -134,38 +118,6 @@ export function OnboardingPage() {
     } finally {
       setSubmitting(false)
     }
-  }
-
-  const handleExport = () => {
-    const payload = {
-      exportedAt: new Date().toISOString(),
-      dreamCollege,
-      dailyGoal,
-      phyhack: localStorage.getItem('neetora_phyhack_answers'),
-      chemhack: localStorage.getItem('neetora_chemhack_answers'),
-      jee: localStorage.getItem('neetora_jee_answers'),
-      sheets: localStorage.getItem('neetora_sheets_answers'),
-      speedBest: localStorage.getItem('neetora_speed_best'),
-    }
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = 'neetoraa-progress-backup.json'
-    a.click()
-    URL.revokeObjectURL(url)
-  }
-
-  const handleReset = () => {
-    ;[
-      'neetora_phyhack_answers',
-      'neetora_chemhack_answers',
-      'neetora_jee_answers',
-      'neetora_sheets_answers',
-      'neetora_speed_best',
-    ].forEach((k) => localStorage.removeItem(k))
-    setConfirmReset(false)
-    window.location.reload()
   }
 
   const chipClass = (active: boolean) =>
@@ -358,110 +310,27 @@ export function OnboardingPage() {
           </div>
         </section>
 
-        {/* 3. Study Plan Section */}
-        <section className="space-y-4 rounded-xl border border-[#E3E9E5] bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-[#0d152a]">
-          <h3 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#087F70] dark:text-emerald-400">
-            Study Plan
-          </h3>
-          <div>
-            <span className="mb-1.5 block text-xs font-medium text-[#171B1A] dark:text-slate-200">
-              Preferred language
-            </span>
-            <div className="grid grid-cols-3 gap-2">
-              {LANGUAGES.map((lang) => (
-                <button
-                  key={lang}
-                  type="button"
-                  onClick={() => setLanguage(lang)}
-                  className={chipClass(language === lang)}
-                >
-                  {lang}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <span className="mb-1.5 block text-xs font-medium text-[#171B1A] dark:text-slate-200">
-              Daily study hours
-            </span>
-            <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
-              {STUDY_HOURS.map((h) => (
-                <button
-                  key={h}
-                  type="button"
-                  onClick={() => setStudyHours(h)}
-                  className={chipClass(studyHours === h)}
-                >
-                  {h}h
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <span className="mb-1.5 block text-xs font-medium text-[#171B1A] dark:text-slate-200">
-              Daily question goal
-            </span>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-              {DAILY_GOALS.map((g) => (
-                <button
-                  key={g}
-                  type="button"
-                  onClick={() => setDailyGoal(g)}
-                  className={chipClass(dailyGoal === g)}
-                >
-                  {g} Qs
-                </button>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 4. Data & Backup */}
+        {/* 3. Account & Preferences Shortcut */}
         <section className="rounded-xl border border-[#E3E9E5] bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-[#0d152a]">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <div>
               <h3 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#087F70] dark:text-emerald-400">
-                Data &amp; Backup
+                App Preferences
               </h3>
               <p className="mt-0.5 text-xs text-[#626B67] dark:text-slate-400">
-                Download your solved answers, bookmarks, and speed-drill records as JSON.
+                Language, daily study hours, reminders, privacy &amp; data backup are in Settings.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={handleExport}
-              className="inline-flex min-h-[42px] shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#E3E9E5] bg-[#F8FAF8] px-4 py-2 text-xs font-semibold text-[#171B1A] transition-colors hover:border-[#087F70] hover:bg-[#D9F0E8]/60 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+            <Link
+              to="/settings"
+              className="inline-flex min-h-[40px] shrink-0 items-center justify-center rounded-xl border border-[#E3E9E5] bg-[#F8FAF8] px-4 py-2 text-xs font-semibold text-[#171B1A] transition-colors hover:border-[#087F70] hover:bg-[#D9F0E8]/60 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
             >
-              <Download className="h-4 w-4 text-[#087F70]" />
-              <span>Backup Progress (JSON)</span>
-            </button>
+              Open Settings →
+            </Link>
           </div>
         </section>
 
-        {/* 5. Separated Danger Zone */}
-        <section className="rounded-xl border border-rose-200 bg-rose-50/40 p-4 sm:p-5 dark:border-rose-900/50 dark:bg-rose-950/20">
-          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-            <div>
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-rose-700 dark:text-rose-400">
-                Danger Zone
-              </h3>
-              <p className="mt-0.5 text-xs text-[#626B67] dark:text-slate-400">
-                Permanently clear local practice answers and speed drill high scores.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setConfirmReset(true)}
-              className="inline-flex min-h-[40px] shrink-0 cursor-pointer items-center justify-center rounded-xl border border-rose-300 bg-white px-4 py-2 text-xs font-semibold text-rose-600 transition-colors hover:bg-rose-50 dark:border-rose-800 dark:bg-slate-900 dark:text-rose-400"
-            >
-              Reset Progress
-            </button>
-          </div>
-        </section>
-
-        {/* 6. Sticky Save / Cancel Bar (respects mobile safe-area & never overlaps nav/content) */}
+        {/* 4. Sticky Save / Cancel Bar (respects mobile safe-area & never overlaps nav/content) */}
         <div className="sticky bottom-16 z-20 rounded-xl border border-[#E3E9E5] bg-white/95 px-4 py-3 shadow-md backdrop-blur-md lg:bottom-2 dark:border-slate-800 dark:bg-[#0d152a]/95">
           <div className="flex flex-wrap items-center justify-between gap-3">
             {toast ? (
@@ -497,39 +366,6 @@ export function OnboardingPage() {
       </form>
 
       {/* Reset Confirmation Modal */}
-      {confirmReset && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="w-full max-w-sm rounded-2xl bg-white p-5 shadow-xl dark:bg-slate-900">
-            <div className="mb-2 flex items-center justify-between">
-              <h4 className="text-sm font-semibold text-slate-900 dark:text-white">
-                Reset all progress?
-              </h4>
-              <button type="button" onClick={() => setConfirmReset(false)} aria-label="Close modal">
-                <X className="h-4 w-4 text-slate-400" />
-              </button>
-            </div>
-            <p className="mb-4 text-xs text-slate-500 dark:text-slate-400">
-              This will clear your solved questions and 60s drill best score from this device.
-            </p>
-            <div className="flex justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => setConfirmReset(false)}
-                className="min-h-[40px] rounded-xl bg-slate-100 px-4 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-200"
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                onClick={handleReset}
-                className="min-h-[40px] rounded-xl bg-rose-600 px-4 text-xs font-medium text-white hover:bg-rose-700"
-              >
-                Yes, Reset
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </AppShell>
   )
 }

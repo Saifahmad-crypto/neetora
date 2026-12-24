@@ -22,6 +22,7 @@ import {
   Settings,
   ShieldCheck,
   Sun,
+  User,
   X,
 } from 'lucide-react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
@@ -399,12 +400,29 @@ export function AppShell({
         )}
 
         <Link
-          to="/onboarding"
+          to="/profile"
           onClick={() => setMobileOpen(false)}
-          className="flex items-center gap-3 rounded-full px-4 py-2 text-[13px] font-medium text-[#52525b] transition-colors hover:bg-black/[0.04] hover:text-[#111111] dark:text-slate-300 dark:hover:bg-slate-800/70"
+          className={`flex items-center gap-3 rounded-xl px-4 py-2 text-[13px] font-medium transition-colors ${
+            location.pathname === '/profile' || location.pathname === '/onboarding'
+              ? 'bg-[#087F70] text-white shadow-xs'
+              : 'text-[#171B1A] hover:bg-[#D9F0E8]/60 hover:text-[#087F70] dark:text-slate-200 dark:hover:bg-slate-800/70'
+          }`}
+        >
+          <User className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+          <span>My Profile</span>
+        </Link>
+
+        <Link
+          to="/settings"
+          onClick={() => setMobileOpen(false)}
+          className={`flex items-center gap-3 rounded-xl px-4 py-2 text-[13px] font-medium transition-colors ${
+            location.pathname === '/settings'
+              ? 'bg-[#087F70] text-white shadow-xs'
+              : 'text-[#171B1A] hover:bg-[#D9F0E8]/60 hover:text-[#087F70] dark:text-slate-200 dark:hover:bg-slate-800/70'
+          }`}
         >
           <Settings className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-          <span>Profile</span>
+          <span>Settings</span>
         </Link>
 
         <button
@@ -591,9 +609,9 @@ export function AppShell({
               {actions}
               {user ? (
                 <Link
-                  to="/onboarding"
+                  to="/profile"
                   className="flex items-center gap-2.5 rounded-full py-0.5 pl-2 pr-0.5 transition hover:bg-black/[0.04] dark:hover:bg-slate-800/60"
-                  title="Open Profile"
+                  title="Open My Profile"
                 >
                   <div className="hidden text-right sm:block">
                     <p className="text-[13px] font-semibold">

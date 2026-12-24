@@ -169,25 +169,17 @@ export function MockTestsPage() {
       title="NTA-Style Mock Tests"
       subtitle="Live countdown timer, OMR question palette, +4 / -1 marking & proctored exams"
       actions={
-        <div className="flex flex-wrap items-center gap-2">
-          <Link
-            to="/analytics"
-            className="rounded-xl border border-[#E3E9E5] bg-white px-3.5 py-2 text-xs font-semibold text-[#171B1A] transition-colors hover:border-[#087F70] hover:bg-[#D9F0E8]/50 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-200"
-          >
-            View Analytics
-          </Link>
-          <button
-            type="button"
-            onClick={() => {
-              setActiveSection('mocks')
-              setShowNtaMock((s) => !s)
-            }}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#087F70] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#06695C]"
-          >
-            <Play className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{showNtaMock ? 'Hide NTA Mock' : 'Start NTA Mock'}</span>
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => {
+            setActiveSection('mocks')
+            setShowNtaMock((s) => !s)
+          }}
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#087F70] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#06695C]"
+        >
+          <Play className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>{showNtaMock ? 'Hide NTA Mock' : 'Start NTA Mock'}</span>
+        </button>
       }
     >
       {/* Editorial Section Tabs */}

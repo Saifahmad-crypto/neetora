@@ -109,9 +109,15 @@
   user-select: none;
 }
 
-/* Light mode: soft slate-grey canvas so white cards pop */
+/* Light mode: soft slate-grey canvas + crisp readable muted text */
 html:not(.dark) body {
   background-color: #f1f5f9;
+}
+html:not(.dark) .text-slate-400 {
+  color: #475569 !important;
+}
+html:not(.dark) .text-slate-500 {
+  color: #334155 !important;
 }
 
 /* Dark mode: Neutral Charcoal (Linear/Vercel style, no AI navy) */

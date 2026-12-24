@@ -7,7 +7,6 @@ import {
   Play,
   SlidersHorizontal,
   Sparkles,
-  Trophy,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { NtaMockRunner } from '../components/dashboard/NtaMockRunner'
@@ -27,7 +26,6 @@ import {
   generatePyqMockSet,
 } from '../data/pyqs/lazyCatalog'
 import { fetchMyAttempts, fetchPublishedExams } from '../services/examService'
-import { estimateNeetRank } from '../services/neetRank'
 import type { Exam, ExamAttempt, NeetSubject } from '../types/database'
 
 export function MockTestsPage() {
@@ -78,7 +76,6 @@ export function MockTestsPage() {
     Array<{ subject: NeetSubject; chapter: string }>
   >([])
   const [customCount, setCustomCount] = useState<20 | 45 | 90>(45)
-  const [simScore, setSimScore] = useState(640)
   const [error, setError] = useState<string | null>(null)
 
   const toggleChapterSelection = (subject: NeetSubject, chapter: string) => {

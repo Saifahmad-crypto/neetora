@@ -377,7 +377,7 @@ export function AppShell({
       </div>
 
       {/* Bottom Utility Group */}
-      <div className="space-y-1 border-t border-black/[0.06] pt-4 dark:border-slate-800">
+      <div className="space-y-1 border-t border-slate-200 pt-4 dark:border-slate-800">
         {isAdmin && (
           <Link
             to="/admin"
@@ -660,7 +660,7 @@ export function AppShell({
           </main>
           <BackToTopButton />
 
-          <footer className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-black/[0.06] py-5 text-xs text-[#6b7280] dark:border-slate-800 dark:text-slate-400">
+          <footer className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 py-5 text-xs text-[#475569] dark:border-slate-800 dark:text-slate-300">
             <div className="flex flex-wrap items-center gap-3">
               <Link to="/" aria-label="NEETORA Home" className="inline-flex items-center">
                 <img

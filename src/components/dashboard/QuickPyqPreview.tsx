@@ -178,7 +178,7 @@ export function QuickPyqPreview() {
       </div>
 
       {isAnswered && (
-        <div className="mt-4 rounded-xl border border-black/[0.06] bg-[#f8f9fa] p-3.5 text-xs dark:border-slate-800 dark:bg-slate-900/60">
+        <div className="mt-4 rounded-xl border border-slate-200 bg-[#f8f9fa] p-3.5 text-xs dark:border-slate-800 dark:bg-slate-900/60">
           <div className="flex items-center justify-between gap-2">
             <span
               className={`inline-flex items-center gap-1.5 font-bold ${
@@ -218,7 +218,7 @@ export function QuickPyqPreview() {
         </div>
       )}
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.06] pt-3 dark:border-slate-800">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-3 dark:border-slate-800">
         <span className="text-[11px] text-[#6b7280] dark:text-slate-400">
           Sample PYQ {index + 1} of {SAMPLE_PYQS.length} · Instant NCERT check
         </span>

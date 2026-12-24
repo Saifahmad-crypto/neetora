@@ -158,7 +158,7 @@ export function SubjectFocusCard({ searchQuery }: SubjectFocusCardProps) {
                   </td>
                   <td className="py-3.5 text-right font-semibold tabular-nums text-[#111111]">
                     {row.questionsDone}
-                    <span className="font-normal text-[#9ca3af]">
+                    <span className="font-normal text-[#475569] dark:text-slate-400">
                       /{row.targetQuestions}
                     </span>
                   </td>

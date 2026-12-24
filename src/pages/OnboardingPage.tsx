@@ -5,7 +5,7 @@ import { AppShell } from '../components/layout/AppShell'
 import { useAuth } from '../context/AuthContext'
 import type { PreparationMode } from '../types/database'
 
-const ATTEMPT_YEARS = [2026, 2027, 2028]
+const ATTEMPT_YEARS = [2027, 2028, 2029]
 const PREP_MODES: { value: PreparationMode; label: string }[] = [
   { value: 'self-study', label: 'Self-study' },
   { value: 'coaching', label: 'Coaching' },

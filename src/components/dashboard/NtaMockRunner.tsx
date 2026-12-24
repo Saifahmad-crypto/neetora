@@ -94,6 +94,7 @@ export function NtaMockRunner({
   )
   const [questionTimes, setQuestionTimes] = useState<Record<string, number>>({})
   const [submitted, setSubmitted] = useState(false)
+  const [reviewFilter, setReviewFilter] = useState<'all' | 'wrong' | 'correct' | 'skipped'>('all')
   const [roughOpen, setRoughOpen] = useState(false)
   const [formulaOpen, setFormulaOpen] = useState(false)
 
@@ -231,22 +232,57 @@ export function NtaMockRunner({
   if (submitted) {
     const maxScore = questions.length * 4
     const attempted = correctCount + wrongCount
+    const skippedCount = questions.length - attempted
     const accuracyPct =
       attempted > 0 ? Math.round((correctCount / attempted) * 100) : 0
     const scaled720 = maxScore > 0 ? Math.round((score / maxScore) * 720) : 0
     const rankEst = estimateNeetRank(scaled720)
 
+    const subjectBreakdown = (['Biology', 'Physics', 'Chemistry'] as const)
+      .map((subj) => {
+        const subQs = questions.filter((q) => q.subject === subj)
+        if (subQs.length === 0) return null
+        let c = 0
+        let w = 0
+        for (const q of subQs) {
+          const pick = answers[q.id]
+          if (pick === undefined) continue
+          if (pick === q.correctIndex) c += 1
+          else w += 1
+        }
+        return {
+          subject: subj,
+          total: subQs.length,
+          correct: c,
+          wrong: w,
+          skipped: subQs.length - c - w,
+          score: c * 4 - w,
+        }
+      })
+      .filter((x): x is NonNullable<typeof x> => x !== null)
+
+    const filteredQuestions = questions
+      .map((q, idx) => ({ q, idx }))
+      .filter(({ q }) => {
+        const pick = answers[q.id]
+        if (reviewFilter === 'wrong') return pick !== undefined && pick !== q.correctIndex
+        if (reviewFilter === 'correct') return pick !== undefined && pick === q.correctIndex
+        if (reviewFilter === 'skipped') return pick === undefined
+        return true
+      })
+
     return (
-      <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#0d152a]">
-        <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="space-y-5 rounded-xl border border-[#E3E9E5] bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-[#0d152a]">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E3E9E5] pb-4 dark:border-slate-800">
           <div className="flex items-center gap-3">
-            <CheckCircle2 className="h-8 w-8 text-teal-500" aria-hidden="true" />
+            <CheckCircle2 className="h-8 w-8 text-[#087F70]" aria-hidden="true" />
             <div>
-              <h3 className="text-xl font-bold">{mockTitle} Completed</h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Score: <strong>{score}</strong> / {maxScore} ({accuracyPct}% acc) ·{' '}
-                {correctCount} Correct · {wrongCount} Wrong ·{' '}
-                {questions.length - correctCount - wrongCount} Unattempted
+              <h3 className="text-lg font-semibold text-[#171B1A] sm:text-xl dark:text-white">
+                {mockTitle} Completed
+              </h3>
+              <p className="text-xs text-[#626B67] dark:text-slate-400">
+                Score: <strong className="text-[#171B1A] dark:text-white">{score}</strong> / {maxScore} ({accuracyPct}% acc) ·{' '}
+                {correctCount} Correct · {wrongCount} Wrong · {skippedCount} Skipped
               </p>
             </div>
           </div>
@@ -264,7 +300,7 @@ export function NtaMockRunner({
                   streakDays: getStreakState().streakDays,
                 })
               }
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-teal-500/40 bg-teal-500/10 px-4 py-2 text-xs font-semibold text-teal-700 hover:bg-teal-500/20 dark:text-teal-300"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#E3E9E5] bg-[#F8FAF8] px-4 py-2 text-xs font-semibold text-[#087F70] hover:border-[#087F70] hover:bg-[#D9F0E8]/60 dark:border-slate-700 dark:bg-slate-800 dark:text-emerald-300"
             >
               <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Share Score Card</span>
@@ -272,7 +308,7 @@ export function NtaMockRunner({
             <button
               type="button"
               onClick={resetMock}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-violet-600 px-4 py-2 text-xs font-semibold text-white hover:bg-violet-500"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#087F70] px-4 py-2 text-xs font-semibold text-white hover:bg-[#06695C]"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Retake NTA Mock</span>
@@ -280,35 +316,184 @@ export function NtaMockRunner({
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-[#131d38]">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-teal-600 dark:text-teal-400">
-                Estimated NEET Rank (Projected {scaled720} / 720)
-              </p>
-              <p className="mt-0.5 text-base font-bold text-slate-900 dark:text-white">
-                {rankEst.rankBand} · {rankEst.percentile}
-              </p>
-              <p className="text-xs text-slate-600 dark:text-slate-300">
-                {rankEst.seatOutlook}
-              </p>
-              {(() => {
-                const slow = questions
-                  .map((q, idx) => ({ idx, sec: questionTimes[q.id] ?? 0 }))
-                  .filter((item) => item.sec > 60)
-                if (slow.length === 0) return null
-                return (
-                  <p className="mt-1 text-[11px] font-medium text-amber-700 dark:text-amber-300">
-                    Overtime Questions (&gt;60s):{' '}
-                    {slow
-                      .slice(0, 5)
-                      .map((s) => `Q${s.idx + 1} (${s.sec}s)`)
-                      .join(', ')}
+        {/* Estimated Rank + Subject Breakdown */}
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+          <div className="rounded-xl border border-[#E3E9E5] bg-[#F8FAF8] p-4 lg:col-span-5 dark:border-slate-700 dark:bg-slate-900/60">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#087F70] dark:text-emerald-400">
+              Estimated NEET Rank (Projected {scaled720} / 720)
+            </p>
+            <p className="mt-1 text-base font-bold text-[#171B1A] dark:text-white">
+              {rankEst.rankBand} · {rankEst.percentile}
+            </p>
+            <p className="mt-0.5 text-xs text-[#626B67] dark:text-slate-300">
+              {rankEst.seatOutlook}
+            </p>
+            {(() => {
+              const slow = questions
+                .map((q, idx) => ({ idx, sec: questionTimes[q.id] ?? 0 }))
+                .filter((item) => item.sec > 60)
+              if (slow.length === 0) return null
+              return (
+                <p className="mt-2 text-[11px] font-medium text-[#F28C28]">
+                  Overtime (&gt;60s):{' '}
+                  {slow
+                    .slice(0, 5)
+                    .map((s) => `Q${s.idx + 1} (${s.sec}s)`)
+                    .join(', ')}
+                </p>
+              )
+            })()}
+          </div>
+
+          {subjectBreakdown.length > 0 && (
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 lg:col-span-7">
+              {subjectBreakdown.map((sub) => (
+                <div
+                  key={sub.subject}
+                  className="rounded-xl border border-[#E3E9E5] bg-[#F8FAF8] p-3.5 dark:border-slate-800 dark:bg-slate-900/60"
+                >
+                  <p className="text-xs font-semibold text-[#171B1A] dark:text-white">
+                    {sub.subject}
                   </p>
-                )
-              })()}
+                  <p className="mt-1 text-base font-bold tabular-nums text-[#087F70] dark:text-emerald-400">
+                    {sub.score} <span className="text-xs font-normal text-[#626B67]">/ {sub.total * 4}</span>
+                  </p>
+                  <p className="mt-1 text-[11px] tabular-nums text-[#626B67] dark:text-slate-400">
+                    {sub.correct}✓ · {sub.wrong}✗ · {sub.skipped}–
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Question-by-Question Analysis */}
+        <div className="space-y-3 border-t border-[#E3E9E5] pt-4 dark:border-slate-800">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h4 className="text-sm font-semibold text-[#171B1A] dark:text-white">
+              Question-by-Question Analysis
+            </h4>
+            <div className="flex flex-wrap gap-1.5">
+              {(
+                [
+                  { id: 'all', label: `All (${questions.length})` },
+                  { id: 'wrong', label: `Wrong (${wrongCount})` },
+                  { id: 'correct', label: `Correct (${correctCount})` },
+                  { id: 'skipped', label: `Skipped (${skippedCount})` },
+                ] as const
+              ).map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  onClick={() => setReviewFilter(f.id)}
+                  className={`cursor-pointer rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors ${
+                    reviewFilter === f.id
+                      ? 'bg-[#087F70] text-white'
+                      : 'border border-[#E3E9E5] bg-[#F8FAF8] text-[#626B67] hover:text-[#171B1A] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                  }`}
+                >
+                  {f.label}
+                </button>
+              ))}
             </div>
           </div>
+
+          {filteredQuestions.length === 0 ? (
+            <p className="rounded-xl border border-dashed border-[#E3E9E5] p-6 text-center text-xs text-[#626B67] dark:border-slate-800 dark:text-slate-400">
+              No questions in this filter.
+            </p>
+          ) : (
+            <div className="space-y-3">
+              {filteredQuestions.map(({ q, idx }) => {
+                const pick = answers[q.id]
+                const isCorrect = pick !== undefined && pick === q.correctIndex
+                const isWrong = pick !== undefined && pick !== q.correctIndex
+                const sec = questionTimes[q.id] ?? 0
+                return (
+                  <article
+                    key={q.id}
+                    className="rounded-xl border border-[#E3E9E5] bg-[#F8FAF8]/60 p-4 dark:border-slate-800 dark:bg-slate-900/50"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-xs font-semibold text-[#087F70] dark:text-emerald-400">
+                        Q{idx + 1} · {q.subject} ({q.chapter})
+                      </span>
+                      <div className="flex items-center gap-2">
+                        {sec > 0 && (
+                          <span className="text-[11px] tabular-nums text-[#626B67] dark:text-slate-400">
+                            {sec}s
+                          </span>
+                        )}
+                        <span
+                          className={`rounded-md px-2 py-0.5 text-[11px] font-semibold ${
+                            isCorrect
+                              ? 'bg-[#D9F0E8] text-[#087F70]'
+                              : isWrong
+                                ? 'bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300'
+                                : 'bg-slate-200/80 text-[#626B67] dark:bg-slate-800 dark:text-slate-300'
+                          }`}
+                        >
+                          {isCorrect ? 'Correct (+4)' : isWrong ? 'Wrong (-1)' : 'Skipped (0)'}
+                        </span>
+                      </div>
+                    </div>
+
+                    <p className="mt-2 text-sm font-medium leading-relaxed text-[#171B1A] dark:text-slate-100">
+                      {q.question}
+                    </p>
+
+                    <div className="mt-3 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                      {q.options.map((opt, oIdx) => {
+                        const isAnswer = oIdx === q.correctIndex
+                        const isPicked = oIdx === pick
+                        return (
+                          <div
+                            key={oIdx}
+                            className={`rounded-lg border px-3 py-2 text-xs ${
+                              isAnswer
+                                ? 'border-[#087F70] bg-[#D9F0E8]/70 font-semibold text-[#171B1A] dark:bg-emerald-950/50 dark:text-emerald-200'
+                                : isPicked
+                                  ? 'border-rose-300 bg-rose-50 font-semibold text-rose-800 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-200'
+                                  : 'border-[#E3E9E5] bg-white text-[#626B67] dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300'
+                            }`}
+                          >
+                            <span className="mr-1.5 font-bold">
+                              {String.fromCharCode(65 + oIdx)}.
+                            </span>
+                            {opt}
+                          </div>
+                        )
+                      })}
+                    </div>
+
+                    <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#E3E9E5] pt-2.5 text-xs dark:border-slate-800">
+                      <p className="text-[#626B67] dark:text-slate-300">
+                        {q.explanation ? (
+                          <>
+                            <strong className="text-[#171B1A] dark:text-white">Explanation: </strong>
+                            {q.explanation}
+                          </>
+                        ) : (
+                          <>
+                            Correct Option:{' '}
+                            <strong className="text-[#087F70]">
+                              {q.correctIndex !== null ? String.fromCharCode(65 + q.correctIndex) : '—'}
+                            </strong>
+                          </>
+                        )}
+                      </p>
+                      <Link
+                        to={`/ai-tutor?q=${encodeURIComponent(`Explain this NEET ${q.subject} question: ${q.question}`)}`}
+                        className="shrink-0 font-semibold text-[#087F70] hover:underline dark:text-emerald-400"
+                      >
+                        Ask AI Tutor →
+                      </Link>
+                    </div>
+                  </article>
+                )
+              })}
+            </div>
+          )}
         </div>
       </div>
     )

@@ -333,6 +333,25 @@ export function NtaMockRunner({
               <PenTool className="h-3 w-3" aria-hidden="true" />
               <span>Rough Pad</span>
             </button>
+            {(['Physics', 'Chemistry', 'Biology'] as const).map((sec) => {
+              const firstIdx = questions.findIndex((q) => q.subject === sec)
+              if (firstIdx === -1) return null
+              const isActive = currentQ?.subject === sec
+              return (
+                <button
+                  key={sec}
+                  type="button"
+                  onClick={() => setCurrentIndex(firstIdx)}
+                  className={`cursor-pointer rounded-full px-2.5 py-1 text-xs font-semibold transition ${
+                    isActive
+                      ? 'bg-emerald-600 text-white'
+                      : 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-[#131d38] dark:text-slate-200'
+                  }`}
+                >
+                  {sec}
+                </button>
+              )
+            })}
             <button
               type="button"
               onClick={() => setFormulaOpen(true)}

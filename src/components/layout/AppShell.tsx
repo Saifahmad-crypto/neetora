@@ -79,6 +79,9 @@ const STUDENT_NAV = [
   { label: 'Revision Centre', to: '/revision-centre', icon: RotateCcw },
   { label: 'Notes & Formulas', to: '/notes-bank', icon: BookMarked },
   { label: 'Backlog Manager', to: '/backlog', icon: Archive },
+  { label: 'NEET Toolkit', to: '/neet-toolkit', icon: BookOpen },
+  { label: 'Leaderboard', to: '/leaderboard', icon: BarChart3 },
+  { label: 'Report Bug', to: '/report-bug', icon: Archive },
 ] as const
 
 export function AppShell({
@@ -325,9 +328,6 @@ export function AppShell({
                       <ul className="mt-1 space-y-1 pl-7">
                         {[
                           { label: 'Bio Hack', to: '/bio-hack' },
-                          { label: 'NEET Toolkit', to: '/neet-toolkit' },
-                          { label: 'Leaderboard', to: '/leaderboard' },
-                          { label: 'Report Bug', to: '/report-bug' },
                           { label: 'Phy Hack', to: '/phy-hack' },
                           { label: 'Chem Hack', to: '/chem-hack' },
                         ].map((sub) => {

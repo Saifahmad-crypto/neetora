@@ -217,7 +217,7 @@ export function AppShell({
     .toUpperCase()
 
   const sidebarBody = (
-    <div className="flex min-h-full flex-col justify-between py-6 pr-4 pl-5">
+    <div className="flex min-h-full flex-col gap-6 py-6 pr-4 pl-5">
       <div>
         {/* Busylamp Brand Lockup */}
         <div className="flex items-center justify-between">

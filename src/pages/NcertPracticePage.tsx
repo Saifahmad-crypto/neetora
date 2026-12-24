@@ -213,7 +213,7 @@ export function NcertPracticePage() {
             explanation: c.explanation || 'Added by NEETORA Academic Admin.',
             ncertExplanation:
               c.explanation || 'Added by NEETORA Academic Admin.',
-            ncertRef: `${c.subject} · ${c.chapter} (CMS)`,
+            ncertRef: `${c.subject} Â· ${c.chapter} (CMS)`,
           }))
           setLoadedPool([...mappedCustom, ...items])
           setActiveIndex(0)
@@ -659,7 +659,7 @@ export function NcertPracticePage() {
       >
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
           <span className="font-medium">
-            Q{index + 1} · NEET {q.year} · Class {q.classLevel} · {q.chapter}
+            Q{index + 1} Â· NEET {q.year} Â· Class {q.classLevel} Â· {q.chapter}
           </span>
           <div className="flex items-center gap-2">
             <span className="rounded-full bg-slate-100 px-2 py-0.5 font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
@@ -729,7 +729,7 @@ export function NcertPracticePage() {
                       key={preset}
                       type="button"
                       onClick={() => setReportText(preset)}
-                      className="cursor-pointer rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-[10px] font-semibold text-slate-600 hover:border-teal-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+                      className="cursor-pointer rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-[10px] font-semibold text-slate-600 hover:border-teal-500 dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-300"
                     >
                       {preset}
                     </button>
@@ -743,7 +743,7 @@ export function NcertPracticePage() {
                 value={reportText}
                 onChange={(e) => setReportText(e.target.value)}
                 placeholder="Describe the error (min 5 chars)..."
-                className="flex-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs outline-none focus:border-teal-500 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                className="flex-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs outline-none focus:border-teal-500 dark:border-slate-700 dark:bg-[#111815] dark:text-white"
               />
               <button
                 type="button"
@@ -803,7 +803,7 @@ export function NcertPracticePage() {
         )}
         {q.correctIndex === null && (
           <p className="mt-2 rounded-lg border border-slate-300 bg-slate-100 px-3 py-1.5 text-xs text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
-            Dropped or multiple-correct in official key — excluded from graded tests.
+            Dropped or multiple-correct in official key â€” excluded from graded tests.
           </p>
         )}
 
@@ -836,7 +836,7 @@ export function NcertPracticePage() {
                 className={`flex cursor-pointer items-center justify-between gap-2 rounded-xl border px-4 py-3 text-left text-sm transition-all disabled:cursor-default ${style}`}
               >
                 <span className="flex items-start gap-2.5">
-                  <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-white/80 text-[11px] font-bold text-slate-600 shadow-2xs dark:bg-slate-900/60 dark:text-slate-300">
+                  <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-white/80 text-[11px] font-bold text-slate-600 shadow-2xs dark:bg-[#19221E]/60 dark:text-slate-300">
                     {String.fromCharCode(65 + idx)}
                   </span>
                   <span>{opt}</span>
@@ -875,7 +875,7 @@ export function NcertPracticePage() {
   return (
     <AppShell
       title="Chapter-wise PYQs & NCERT Practice"
-      subtitle="Filter by subject, class, chapter & NEET year · +4 / -1 marking"
+      subtitle="Filter by subject, class, chapter & NEET year Â· +4 / -1 marking"
       hideMobileBottomNav={!showChapterDirectory}
     >
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
@@ -982,27 +982,27 @@ export function NcertPracticePage() {
             <div>
               <p className="font-semibold text-slate-900 dark:text-white">
                 Score: <span className="tabular-nums">{score}</span> /{' '}
-                {baseQuestions.length * 4} · {accuracyPct}% Accuracy
+                {baseQuestions.length * 4} Â· {accuracyPct}% Accuracy
               </p>
               <p className="text-xs text-slate-600 dark:text-slate-300">
-                {correctCount} correct, {wrongCount} wrong ·{' '}
+                {correctCount} correct, {wrongCount} wrong Â·{' '}
                 {attemptedCount > 0
                   ? `${Math.round(secondsSpent / attemptedCount)}s/Q`
                   : '0s'}
                 {mistakesSavedCount > 0
-                  ? ` · ${mistakesSavedCount} added to Mistake Bank`
+                  ? ` Â· ${mistakesSavedCount} added to Mistake Bank`
                   : ''}
                 {(() => {
                   const slow = baseQuestions
                     .map((q, idx) => ({ q, idx, sec: questionTimes[q.id] ?? 0 }))
                     .filter((item) => item.sec > 60)
                   if (slow.length === 0) return ''
-                  return ` · ${slow.length} Slow (>60s): ${slow
+                  return ` Â· ${slow.length} Slow (>60s): ${slow
                     .slice(0, 4)
                     .map((s) => `Q${s.idx + 1}(${s.sec}s)`)
                     .join(', ')}`
                 })()}
-                {savedBanner ? ' · Synced to cloud' : ' · Saved locally'}
+                {savedBanner ? ' Â· Synced to cloud' : ' Â· Saved locally'}
               </p>
             </div>
           </div>
@@ -1055,7 +1055,7 @@ export function NcertPracticePage() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-base font-semibold text-slate-900 dark:text-white">
-                {selectedSubject} · Chapter-wise PYQs
+                {selectedSubject} Â· Chapter-wise PYQs
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 Select any chapter to practice with Focus Mode, instant NCERT explanations & +4/-1 timer.
@@ -1078,7 +1078,7 @@ export function NcertPracticePage() {
                 />
               </div>
               <span className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-300">
-                {chapters.length} Chapters · {totalSubjectPyqs} PYQs
+                {chapters.length} Chapters Â· {totalSubjectPyqs} PYQs
               </span>
             </div>
           </div>
@@ -1110,7 +1110,7 @@ export function NcertPracticePage() {
                   <div>
                     <div className="flex items-start justify-between gap-2">
                       <span className="inline-flex rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-                        Class {ch.classLevel} · Ch {idx + 1}
+                        Class {ch.classLevel} Â· Ch {idx + 1}
                       </span>
                       <div className="flex items-center gap-1.5">
                         {prog && prog.attempted >= ch.count && (chAcc ?? 0) >= 80 ? (
@@ -1163,7 +1163,7 @@ export function NcertPracticePage() {
                         </>
                       ) : (
                         <span className="inline-block text-xs font-medium text-slate-500 group-hover:text-teal-600 dark:text-slate-400 dark:group-hover:text-teal-400">
-                          Practice Chapter →
+                          Practice Chapter â†’
                         </span>
                       )}
                     </div>
@@ -1406,7 +1406,7 @@ export function NcertPracticePage() {
               {showPalette && (
                 <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#19221E]">
                   <div className="mb-2 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-                    <span>Jump to Question (Keys: 1-4 / A-D, ← →, B)</span>
+                    <span>Jump to Question (Keys: 1-4 / A-D, â† â†’, B)</span>
                     <span>
                       {attemptedCount}/{baseQuestions.length} answered
                     </span>

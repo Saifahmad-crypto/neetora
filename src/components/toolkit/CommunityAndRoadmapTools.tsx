@@ -12,10 +12,10 @@ export function CommunityAndRoadmapTools() {
 
   const balanced =
     chemInput.toLowerCase().includes('h2') && chemInput.toLowerCase().includes('o2')
-      ? '2H₂ + O₂ → 2H₂O'
+      ? '2Hâ‚‚ + Oâ‚‚ â†’ 2Hâ‚‚O'
       : chemInput.toLowerCase().includes('n2')
-        ? 'N₂ + 3H₂ ⇌ 2NH₃'
-        : '2Fe + 3Cl₂ → 2FeCl₃ (Example)'
+        ? 'Nâ‚‚ + 3Hâ‚‚ â‡Œ 2NHâ‚ƒ'
+        : '2Fe + 3Clâ‚‚ â†’ 2FeClâ‚ƒ (Example)'
 
   return (
     <div className="space-y-4">
@@ -26,7 +26,7 @@ export function CommunityAndRoadmapTools() {
           <h3 className="text-sm font-bold">7-Day High-Weightage Crash Plan</h3>
         </div>
         <p className="mt-2 text-xs text-slate-600 dark:text-slate-300">
-          Day 1–2: Genetics &amp; Biotech · Day 3–4: Human Physiology · Day 5: Electrostatics &amp; Current · Day 6: GOC &amp; Coordination · Day 7: Full 180-Q Mock.
+          Day 1â€“2: Genetics &amp; Biotech Â· Day 3â€“4: Human Physiology Â· Day 5: Electrostatics &amp; Current Â· Day 6: GOC &amp; Coordination Â· Day 7: Full 180-Q Mock.
         </p>
       </div>
 
@@ -42,7 +42,7 @@ export function CommunityAndRoadmapTools() {
             value={newQ}
             onChange={(e) => setNewQ(e.target.value)}
             placeholder="Ask a doubt to peers..."
-            className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 outline-none dark:border-slate-700 dark:bg-slate-900"
+            className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 outline-none dark:border-slate-700 dark:bg-[#19221E]"
           />
           <button
             type="button"
@@ -61,7 +61,7 @@ export function CommunityAndRoadmapTools() {
           {doubts.map((d) => (
             <div
               key={d.id}
-              className="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-900"
+              className="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2 dark:bg-[#19221E]"
             >
               <span>{d.text}</span>
               <button
@@ -92,7 +92,7 @@ export function CommunityAndRoadmapTools() {
             type="text"
             value={chemInput}
             onChange={(e) => setChemInput(e.target.value)}
-            className="mt-2.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs outline-none dark:border-slate-700 dark:bg-slate-900"
+            className="mt-2.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs outline-none dark:border-slate-700 dark:bg-[#19221E]"
           />
           <p className="mt-2 font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400">
             Balanced: {balanced}
@@ -111,7 +111,7 @@ export function CommunityAndRoadmapTools() {
             type="button"
             onClick={() => {
               navigator.clipboard?.writeText(
-                '📚 NEETORA Daily Report: Completed today’s NCERT reading, BioHack cards & 50 Practice Questions!',
+                'ðŸ“š NEETORA Daily Report: Completed todayâ€™s NCERT reading, BioHack cards & 50 Practice Questions!',
               )
               showToast('Parent WhatsApp report copied!')
             }}

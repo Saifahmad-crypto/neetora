@@ -6,16 +6,16 @@ const REACTIONS = [
   {
     name: 'Aldol Condensation',
     steps: [
-      'Step 1: Dilute NaOH abstracts α-H to form an enolate ion.',
+      'Step 1: Dilute NaOH abstracts Î±-H to form an enolate ion.',
       'Step 2: Enolate attacks another aldehyde/ketone carbonyl carbon.',
-      'Product: β-hydroxy aldehyde (Aldol) → α,β-unsaturated carbonyl on heating.',
+      'Product: Î²-hydroxy aldehyde (Aldol) â†’ Î±,Î²-unsaturated carbonyl on heating.',
     ],
   },
   {
     name: 'Cannizzaro Reaction',
     steps: [
-      'Step 1: Conc. NaOH attacks aldehyde with NO α-hydrogen (e.g. HCHO, PhCHO).',
-      'Step 2: Hydride (H⁻) transfer occurs to second aldehyde molecule.',
+      'Step 1: Conc. NaOH attacks aldehyde with NO Î±-hydrogen (e.g. HCHO, PhCHO).',
+      'Step 2: Hydride (Hâ») transfer occurs to second aldehyde molecule.',
       'Product: One Alcohol + One Carboxylic Acid Salt (disproportionation).',
     ],
   },
@@ -62,17 +62,17 @@ export function ScienceAndOmrTools() {
             type="number"
             value={unitVal}
             onChange={(e) => setUnitVal(Number(e.target.value) || 0)}
-            className="w-24 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 dark:border-slate-700 dark:bg-slate-900"
+            className="w-24 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 dark:border-slate-700 dark:bg-[#19221E]"
           />
           <select
             value={unitType}
             onChange={(e) => setUnitType(e.target.value as 'eV' | 'atm' | 'cal' | 'cm')}
-            className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 dark:border-slate-700 dark:bg-slate-900"
+            className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 dark:border-slate-700 dark:bg-[#19221E]"
           >
-            <option value="eV">eV → Joule</option>
-            <option value="atm">atm → Pascal</option>
-            <option value="cal">cal → Joule</option>
-            <option value="cm">cm → meter</option>
+            <option value="eV">eV â†’ Joule</option>
+            <option value="atm">atm â†’ Pascal</option>
+            <option value="cal">cal â†’ Joule</option>
+            <option value="cm">cm â†’ meter</option>
           </select>
           <span className="font-mono font-bold text-emerald-700 dark:text-emerald-400">
             = {converted}
@@ -98,7 +98,7 @@ export function ScienceAndOmrTools() {
             Switch Reaction
           </button>
         </div>
-        <p className="mt-2.5 rounded-xl bg-slate-50 p-3 text-xs font-medium text-slate-800 dark:bg-slate-900 dark:text-slate-200">
+        <p className="mt-2.5 rounded-xl bg-slate-50 p-3 text-xs font-medium text-slate-800 dark:bg-[#19221E] dark:text-slate-200">
           {rxn.steps[stepIdx]}
         </p>
         <div className="mt-2.5 flex gap-2 text-xs">
@@ -168,7 +168,7 @@ export function ScienceAndOmrTools() {
                 max={180}
                 value={correct}
                 onChange={(e) => setCorrect(Number(e.target.value) || 0)}
-                className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1 dark:border-slate-700 dark:bg-slate-900"
+                className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1 dark:border-slate-700 dark:bg-[#19221E]"
               />
             </label>
             <label className="flex-1">
@@ -179,7 +179,7 @@ export function ScienceAndOmrTools() {
                 max={180}
                 value={wrong}
                 onChange={(e) => setWrong(Number(e.target.value) || 0)}
-                className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1 dark:border-slate-700 dark:bg-slate-900"
+                className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1 dark:border-slate-700 dark:bg-[#19221E]"
               />
             </label>
           </div>

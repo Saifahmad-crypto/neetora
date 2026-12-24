@@ -82,12 +82,12 @@ export function WeakChaptersCard() {
           <Link
             key={w.title}
             to={w.route}
-            className="flex items-center justify-between rounded-xl border border-rose-200/80 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 hover:border-rose-400 dark:border-rose-900/50 dark:bg-slate-900 dark:text-slate-100"
+            className="flex items-center justify-between rounded-xl border border-rose-200/80 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 hover:border-rose-400 dark:border-rose-900/50 dark:bg-[#19221E] dark:text-slate-100"
           >
             <div>
               <p className="line-clamp-1 text-xs font-bold">{w.title}</p>
               <p className="text-[11px] text-rose-600 dark:text-rose-400">
-                {w.accuracy}% accuracy · {w.wrong} wrong
+                {w.accuracy}% accuracy Â· {w.wrong} wrong
               </p>
             </div>
             <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400" />

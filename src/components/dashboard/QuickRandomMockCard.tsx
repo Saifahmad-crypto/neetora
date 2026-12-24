@@ -177,7 +177,7 @@ export function QuickRandomMockCard() {
                     if (isCorrect) cls = 'border-emerald-500 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200'
                     else if (isSelected) cls = 'border-rose-500 bg-rose-50 text-rose-800 dark:bg-rose-950/40 dark:text-rose-200'
                   } else if (isSelected) {
-                    cls = 'border-indigo-500 bg-indigo-50 text-indigo-800 dark:bg-indigo-950/40 dark:text-indigo-200'
+                    cls = 'border-[#087F70] bg-[#D9F0E8]/70 text-[#087F70] dark:border-[#20A889] dark:bg-[#173D33] dark:text-[#F1F5F2]'
                   }
                   return (
                     <button

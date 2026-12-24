@@ -50,7 +50,7 @@ export function AdminModerationPanel({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white/95 p-5 shadow-xs sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:bg-slate-900/80">
+      <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white/95 p-5 shadow-xs sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:bg-[#19221E]/80">
         <div className="flex items-center gap-2.5">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">
             <Flag className="h-4.5 w-4.5" />
@@ -71,7 +71,7 @@ export function AdminModerationPanel({
             setStatusFilter(e.target.value as 'all' | ContentReport['status'])
           }
           aria-label="Filter reports by status"
-          className="rounded-full border border-black/10 bg-[#f8f9fa] px-3 py-1.5 text-xs font-medium outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+          className="rounded-full border border-black/10 bg-[#f8f9fa] px-3 py-1.5 text-xs font-medium outline-none dark:border-slate-700 dark:bg-[#111815] dark:text-slate-100"
         >
           <option value="all">All Reports ({reports.length})</option>
           <option value="open">
@@ -90,7 +90,7 @@ export function AdminModerationPanel({
       </div>
 
       {filtered.length === 0 ? (
-        <div className="rounded-xl border border-slate-200 bg-white/95 p-8 text-center shadow-xs dark:border-slate-800 dark:bg-slate-900/80">
+        <div className="rounded-xl border border-slate-200 bg-white/95 p-8 text-center shadow-xs dark:border-slate-800 dark:bg-[#19221E]/80">
           <MessageSquareWarning className="mx-auto h-7 w-7 text-[#6b7280]" />
           <p className="mt-2 text-sm font-semibold text-[#111111] dark:text-slate-100">
             No reports in this queue
@@ -104,7 +104,7 @@ export function AdminModerationPanel({
           {filtered.map((r) => (
             <div
               key={r.id}
-              className="rounded-xl border border-slate-200 bg-white/95 p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900/80"
+              className="rounded-xl border border-slate-200 bg-white/95 p-5 shadow-xs dark:border-slate-800 dark:bg-[#19221E]/80"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
@@ -143,10 +143,10 @@ export function AdminModerationPanel({
                 )
                 if (!matchedQ) return null
                 return (
-                  <div className="mt-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs dark:border-slate-800 dark:bg-slate-950/60">
+                  <div className="mt-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs dark:border-slate-800 dark:bg-[#111815]/60">
                     <div className="flex items-center gap-2 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
                       <span>{matchedQ.subject}</span>
-                      <span>•</span>
+                      <span>â€¢</span>
                       <span>{matchedQ.chapter}</span>
                     </div>
                     <p className="mt-1 font-medium text-slate-800 dark:text-slate-200">
@@ -172,7 +172,7 @@ export function AdminModerationPanel({
                     setNotes((prev) => ({ ...prev, [r.id]: e.target.value }))
                   }
                   placeholder="Add admin resolution note..."
-                  className="flex-1 rounded-xl border border-black/10 bg-[#f8f9fa] px-3 py-2 text-xs outline-none focus:border-teal-600 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                  className="flex-1 rounded-xl border border-black/10 bg-[#f8f9fa] px-3 py-2 text-xs outline-none focus:border-teal-600 dark:border-slate-700 dark:bg-[#111815] dark:text-slate-100"
                 />
                 <div className="flex flex-wrap gap-1.5">
                   <button

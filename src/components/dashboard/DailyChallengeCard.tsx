@@ -7,8 +7,8 @@ import { JEE_PRACTICE_CHAPTERS } from '../../data/jee/jeePracticeData'
 export function DailyChallengeCard() {
   const questions = useMemo(() => {
     const pool = [
-      ...PHYHACK_CHAPTERS.flatMap((c) => c.items.map((i) => ({ ...i, tag: `Phy Hack · ${c.title}` }))),
-      ...JEE_PRACTICE_CHAPTERS.flatMap((c) => c.items.map((i) => ({ ...i, tag: `JEE Main · ${c.title}` }))),
+      ...PHYHACK_CHAPTERS.flatMap((c) => c.items.map((i) => ({ ...i, tag: `Phy Hack Â· ${c.title}` }))),
+      ...JEE_PRACTICE_CHAPTERS.flatMap((c) => c.items.map((i) => ({ ...i, tag: `JEE Main Â· ${c.title}` }))),
     ]
     const daySeed = Math.floor(Date.now() / 86400000)
     const picked: typeof pool = []
@@ -33,7 +33,7 @@ export function DailyChallengeCard() {
             <Flame className="h-3.5 w-3.5" /> Daily 5-Question Challenge
           </div>
           <h3 className="mt-1.5 text-base font-bold text-slate-900 dark:text-slate-100">
-            Today’s Mixed Sprint ({attempted}/5 solved · {correct} correct)
+            Todayâ€™s Mixed Sprint ({attempted}/5 solved Â· {correct} correct)
           </h3>
         </div>
         <button
@@ -65,7 +65,7 @@ export function DailyChallengeCard() {
             const chosen = answers[q.id]
             const hasChosen = chosen !== undefined
             return (
-              <div key={q.id} className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+              <div key={q.id} className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#19221E]">
                 <p className="mb-2 text-xs font-semibold text-amber-700 dark:text-amber-300">{q.tag}</p>
                 <p className="mb-3 text-base font-medium leading-relaxed text-slate-900 dark:text-slate-100">
                   Q{idx + 1}. {q.question}

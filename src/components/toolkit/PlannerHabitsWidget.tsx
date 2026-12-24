@@ -94,7 +94,7 @@ export function PlannerHabitsWidget() {
             {filteredBacklog.map((b) => (
               <li
                 key={b.chapter}
-                className="flex items-center justify-between rounded-lg bg-slate-50 px-2.5 py-1.5 dark:bg-slate-900"
+                className="flex items-center justify-between rounded-lg bg-slate-50 px-2.5 py-1.5 dark:bg-[#19221E]"
               >
                 <span>{b.chapter}</span>
                 <span className="font-semibold text-emerald-700 dark:text-emerald-400">
@@ -111,9 +111,9 @@ export function PlannerHabitsWidget() {
             <h3 className="text-sm font-bold">Last 7 Days Sleep &amp; Routine</h3>
           </div>
           <ul className="mt-2 space-y-1 text-xs text-slate-600 dark:text-slate-300">
-            <li>• Sleep: 10:30 PM – 6:00 AM (7.5 hrs fixed)</li>
-            <li>• 2:00 PM – 5:20 PM: Solve 1 Mock Test daily (exact NEET slot)</li>
-            <li>• Evening: BioHack + Formula Sheet light revision</li>
+            <li>â€¢ Sleep: 10:30 PM â€“ 6:00 AM (7.5 hrs fixed)</li>
+            <li>â€¢ 2:00 PM â€“ 5:20 PM: Solve 1 Mock Test daily (exact NEET slot)</li>
+            <li>â€¢ Evening: BioHack + Formula Sheet light revision</li>
           </ul>
         </div>
       </div>

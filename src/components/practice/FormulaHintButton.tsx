@@ -2,12 +2,12 @@ import { Lightbulb } from 'lucide-react'
 import { useState } from 'react'
 
 const QUICK_FORMULAS = [
-  { topic: 'Kinematics', eq: 'v = u + at · s = ut + ½at² · R = u²sin(2θ)/g' },
-  { topic: 'Laws of Motion & WEP', eq: 'F = ma · f_max = μN · W = ΔKE · P = F·v' },
-  { topic: 'Fluids & Solids', eq: 'P = P₀ + ρgh · A₁v₁ = A₂v₂ · v_efflux = √(2gh) · ΔP_soap = 4T/R' },
-  { topic: 'Electrostatics & Cap', eq: 'E = kq/r² · V = kq/r · C = ε₀A/d · U = ½CV²' },
-  { topic: 'Current Electricity', eq: 'V = IR · R = ρL/A · P = I²R = V²/R · V_term = E - Ir' },
-  { topic: 'Modern & Semi', eq: 'E = hν = hc/λ · KE_max = hν - φ · λ = h/mv · N = N₀(½)^(t/T)' },
+  { topic: 'Kinematics', eq: 'v = u + at Â· s = ut + Â½atÂ² Â· R = uÂ²sin(2Î¸)/g' },
+  { topic: 'Laws of Motion & WEP', eq: 'F = ma Â· f_max = Î¼N Â· W = Î”KE Â· P = FÂ·v' },
+  { topic: 'Fluids & Solids', eq: 'P = Pâ‚€ + Ïgh Â· Aâ‚vâ‚ = Aâ‚‚vâ‚‚ Â· v_efflux = âˆš(2gh) Â· Î”P_soap = 4T/R' },
+  { topic: 'Electrostatics & Cap', eq: 'E = kq/rÂ² Â· V = kq/r Â· C = Îµâ‚€A/d Â· U = Â½CVÂ²' },
+  { topic: 'Current Electricity', eq: 'V = IR Â· R = ÏL/A Â· P = IÂ²R = VÂ²/R Â· V_term = E - Ir' },
+  { topic: 'Modern & Semi', eq: 'E = hÎ½ = hc/Î» Â· KE_max = hÎ½ - Ï† Â· Î» = h/mv Â· N = Nâ‚€(Â½)^(t/T)' },
 ]
 
 export function FormulaHintButton() {
@@ -23,7 +23,7 @@ export function FormulaHintButton() {
         <Lightbulb className="h-3.5 w-3.5" /> Formulas
       </button>
       {open && (
-        <div className="mt-2 space-y-2 rounded-2xl border border-amber-200 bg-white p-3.5 shadow-lg dark:border-amber-900/60 dark:bg-slate-900">
+        <div className="mt-2 space-y-2 rounded-2xl border border-amber-200 bg-white p-3.5 shadow-lg dark:border-amber-900/60 dark:bg-[#19221E]">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-amber-700 dark:text-amber-300">Quick Physics Formula Sheet</span>
             <button type="button" onClick={() => setOpen(false)} className="text-xs font-semibold text-slate-500">Close</button>

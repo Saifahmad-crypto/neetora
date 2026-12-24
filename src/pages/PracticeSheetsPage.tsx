@@ -50,7 +50,7 @@ export default function PracticeSheetsPage() {
                     className={`rounded-xl px-3.5 py-1.5 text-xs font-bold transition ${
                       subjectFilter === subj
                         ? 'bg-[#087F70] text-white shadow-sm'
-                        : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+                        : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-200'
                     }`}
                   >
                     {subj} ({count})
@@ -72,12 +72,12 @@ export default function PracticeSheetsPage() {
                   setSelectedSlug(sheet.slug)
                   setListLimit(20)
                 }}
-                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:border-teal-400 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
+                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:border-teal-400 hover:shadow-md dark:border-slate-800 dark:bg-[#19221E]"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span className="rounded-md bg-teal-500/10 px-2 py-0.5 text-[11px] font-bold text-teal-700 dark:text-teal-300">
-                      {sheet.subject} · {sheet.source}
+                      {sheet.subject} Â· {sheet.source}
                     </span>
                     <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                       {solved}/{sheet.items.length} solved
@@ -97,7 +97,7 @@ export default function PracticeSheetsPage() {
           </div>
         ) : (
           <>
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm dark:border-slate-800 dark:bg-[#19221E]">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
@@ -158,7 +158,7 @@ export default function PracticeSheetsPage() {
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
                   <span>
-                    Question {cardIndex + 1} of {activeSheet.items.length} · Keys: 1–4 select, ←/→ navigate
+                    Question {cardIndex + 1} of {activeSheet.items.length} Â· Keys: 1â€“4 select, â†/â†’ navigate
                   </span>
                   <div className="flex items-center gap-1.5">
                     <button
@@ -199,7 +199,7 @@ export default function PracticeSheetsPage() {
                 return (
                   <div
                     key={item.id}
-                    className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+                    className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#19221E]"
                   >
                     <div className="mb-2 flex items-center justify-between gap-2">
                       <span className="rounded-lg bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">

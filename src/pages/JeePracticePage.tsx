@@ -43,12 +43,12 @@ export default function JeePracticePage() {
                 key={ch.slug}
                 type="button"
                 onClick={() => setSelectedSlug(ch.slug)}
-                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:border-amber-400 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
+                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:border-amber-400 hover:shadow-md dark:border-slate-800 dark:bg-[#19221E]"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span className="rounded-md bg-amber-500/10 px-2 py-0.5 text-[11px] font-bold text-amber-700 dark:text-amber-300">
-                      {ch.subject} · Class {ch.classLevel}
+                      {ch.subject} Â· Class {ch.classLevel}
                     </span>
                     <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                       {solved}/{ch.items.length} solved
@@ -67,7 +67,7 @@ export default function JeePracticePage() {
           </div>
         ) : (
           <>
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm dark:border-slate-800 dark:bg-[#19221E]">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
@@ -129,7 +129,7 @@ export default function JeePracticePage() {
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
                   <span>
-                    Question {cardIndex + 1} of {activeChapter.items.length} · Keys: 1–4 select, ←/→ navigate
+                    Question {cardIndex + 1} of {activeChapter.items.length} Â· Keys: 1â€“4 select, â†/â†’ navigate
                   </span>
                   <div className="flex items-center gap-1.5">
                     <button
@@ -170,7 +170,7 @@ export default function JeePracticePage() {
                 return (
                   <div
                     key={item.id}
-                    className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+                    className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#19221E]"
                   >
                     <div className="mb-2 flex items-center justify-between gap-2">
                       <span className="rounded-lg bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">

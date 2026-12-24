@@ -219,7 +219,7 @@ export default function BioHackPage() {
     return (
       <div
         key={item.id}
-        className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition dark:border-slate-800 dark:bg-slate-900"
+        className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition dark:border-slate-800 dark:bg-[#19221E]"
       >
         <div className="mb-3 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
@@ -398,14 +398,14 @@ export default function BioHackPage() {
 
   return (
     <AppShell
-      title="Bio Hack — NCERT Active Recall"
+      title="Bio Hack â€” NCERT Active Recall"
       subtitle="Line-by-line NCERT True/False & Fill-in-the-Blanks for 340+ Biology"
     >
       <div className="mx-auto max-w-4xl space-y-4">
         {!activeChapter ? (
           <>
             {/* Chapter Directory Header */}
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm dark:border-slate-800 dark:bg-[#19221E]">
               <div className="flex flex-wrap items-center gap-2">
                 {(['All', '11', '12'] as const).map((cls) => (
                   <button
@@ -438,7 +438,7 @@ export default function BioHackPage() {
                 className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs outline-none focus:border-emerald-600 sm:w-56 dark:border-slate-700 dark:bg-slate-800"
               />
               <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                {chapters.length} Chapters · Select a chapter to start
+                {chapters.length} Chapters Â· Select a chapter to start
               </span>
             </div>
 
@@ -457,7 +457,7 @@ export default function BioHackPage() {
                       setSelectedSlug(ch.slug)
                       setCardIndex(0)
                     }}
-                    className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:border-emerald-400 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-emerald-700"
+                    className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:border-emerald-400 hover:shadow-md dark:border-slate-800 dark:bg-[#19221E] dark:hover:border-emerald-700"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
@@ -494,7 +494,7 @@ export default function BioHackPage() {
         ) : (
           <>
             {/* Compact Single-Bar Controls */}
-            <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm dark:border-slate-800 dark:bg-[#19221E]">
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
@@ -572,7 +572,7 @@ export default function BioHackPage() {
 
         {/* Content Area */}
         {items.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">
+          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-400">
             No questions match this filter in {activeChapter?.title}.
           </div>
         ) : viewMode === 'focus' && currentItem ? (
@@ -650,13 +650,13 @@ export default function BioHackPage() {
                 type="button"
                 disabled={safeIndex === 0}
                 onClick={() => setCardIndex((i) => Math.max(0, i - 1))}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 disabled:opacity-40 dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-200"
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                 Previous
               </button>
               <span className="hidden text-[11px] text-slate-400 sm:inline">
-                Shortcuts: T / F · Space (Reveal) · ← / → (Navigate)
+                Shortcuts: T / F Â· Space (Reveal) Â· â† / â†’ (Navigate)
               </span>
               <button
                 type="button"

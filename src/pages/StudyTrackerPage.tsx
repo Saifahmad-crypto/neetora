@@ -185,7 +185,7 @@ export function StudyTrackerPage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search chapter..."
-                className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1 text-xs outline-none focus:border-emerald-600 dark:border-slate-700 dark:bg-slate-900"
+                className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1 text-xs outline-none focus:border-emerald-600 dark:border-slate-700 dark:bg-[#19221E]"
               />
             </div>
           </div>
@@ -208,7 +208,7 @@ export function StudyTrackerPage() {
                 ? Math.round((done / (subChs.length * 6)) * 100)
                 : 0
               return (
-                <div key={sub} className="rounded-xl bg-slate-50 p-2.5 dark:bg-slate-900">
+                <div key={sub} className="rounded-xl bg-slate-50 p-2.5 dark:bg-[#19221E]">
                   <div className="flex justify-between font-semibold">
                     <span>{sub}</span>
                     <span className="text-emerald-700 dark:text-emerald-400">{pct}%</span>
@@ -247,7 +247,7 @@ export function StudyTrackerPage() {
                           {c.chapter}
                         </p>
                         <p className="text-[10px] text-slate-400">
-                          {c.subject} · Class {c.classLevel}
+                          {c.subject} Â· Class {c.classLevel}
                         </p>
                       </td>
                       {(['notes', 'shortNotes', 'ncert', 'pyq', 'jee', 'revision'] as TrackCol[]).map((col) => (
@@ -280,7 +280,7 @@ export function StudyTrackerPage() {
               value={testName}
               onChange={(e) => setTestName(e.target.value)}
               placeholder="Test name (e.g. Allen Minor 4)"
-              className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 outline-none dark:border-slate-700 dark:bg-slate-900"
+              className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 outline-none dark:border-slate-700 dark:bg-[#19221E]"
             />
             <input
               type="number"
@@ -289,7 +289,7 @@ export function StudyTrackerPage() {
               value={testScore}
               onChange={(e) => setTestScore(e.target.value)}
               placeholder="Score / 720"
-              className="w-28 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 outline-none dark:border-slate-700 dark:bg-slate-900"
+              className="w-28 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 outline-none dark:border-slate-700 dark:bg-[#19221E]"
             />
             <button
               type="button"

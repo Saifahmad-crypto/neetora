@@ -18,29 +18,29 @@ const SAMPLE_PYQS: SamplePyq[] = [
   {
     id: 'phy-emw-1',
     year: 2023,
-    ncertRef: 'Class 12 Physics · Ch 8 (EM Waves)',
+    ncertRef: 'Class 12 Physics Â· Ch 8 (EM Waves)',
     chapter: 'Electromagnetic Waves',
     subject: 'Physics',
     question: 'In a plane electromagnetic wave, the average energy density of the electric field (u_E) and magnetic field (u_B) satisfy:',
-    options: ['u_E < u_B', 'u_E = ½ u_B', 'u_E = u_B', 'u_E > u_B'],
+    options: ['u_E < u_B', 'u_E = Â½ u_B', 'u_E = u_B', 'u_E > u_B'],
     correctIndex: 2,
     explanation: 'In an electromagnetic wave, energy is equally shared between the electric and magnetic fields: u_E = u_B.',
   },
   {
     id: 'chem-goc-1',
     year: 2022,
-    ncertRef: 'Class 11 Chemistry · Organic Chemistry',
+    ncertRef: 'Class 11 Chemistry Â· Organic Chemistry',
     chapter: 'GOC & Hydrocarbons',
     subject: 'Chemistry',
     question: 'Which of the following carbocations is the most stable?',
-    options: ['(CH₃)₃C⁺', '(CH₃)₂CH⁺', 'CH₃CH₂⁺', 'CH₃⁺'],
+    options: ['(CHâ‚ƒ)â‚ƒCâº', '(CHâ‚ƒ)â‚‚CHâº', 'CHâ‚ƒCHâ‚‚âº', 'CHâ‚ƒâº'],
     correctIndex: 0,
-    explanation: 'Tertiary butyl carbocation (CH₃)₃C⁺ has 9 α-hydrogens for hyperconjugation and +I effect from three methyl groups, making it the most stable.',
+    explanation: 'Tertiary butyl carbocation (CHâ‚ƒ)â‚ƒCâº has 9 Î±-hydrogens for hyperconjugation and +I effect from three methyl groups, making it the most stable.',
   },
   {
     id: 'bio-cell-1',
     year: 2024,
-    ncertRef: 'Class 11 Biology · Ch 8 (Cell)',
+    ncertRef: 'Class 11 Biology Â· Ch 8 (Cell)',
     chapter: 'Cell: The Unit of Life',
     subject: 'Biology',
     question: 'Which of the following organelles is NOT bound by a membrane?',
@@ -51,10 +51,10 @@ const SAMPLE_PYQS: SamplePyq[] = [
   {
     id: 'phy-ce-1',
     year: 2024,
-    ncertRef: 'Class 12 Physics · Ch 3 (Current Electricity)',
+    ncertRef: 'Class 12 Physics Â· Ch 3 (Current Electricity)',
     chapter: 'Current Electricity',
     subject: 'Physics',
-    question: 'A 10 V battery with internal resistance 1 Ω is connected across a 4 Ω external resistor. The terminal voltage of the battery is:',
+    question: 'A 10 V battery with internal resistance 1 Î© is connected across a 4 Î© external resistor. The terminal voltage of the battery is:',
     options: ['4 V', '6 V', '8 V', '10 V'],
     correctIndex: 2,
     explanation: 'I = E / (R + r) = 10 / (4 + 1) = 2 A. Terminal voltage V = E - Ir = 10 - 2(1) = 8 V.',
@@ -62,7 +62,7 @@ const SAMPLE_PYQS: SamplePyq[] = [
   {
     id: 'bio-lw-2',
     year: 2021,
-    ncertRef: 'Class 11 Biology · Ch 1 (Table 1.1)',
+    ncertRef: 'Class 11 Biology Â· Ch 1 (Table 1.1)',
     chapter: 'The Living World',
     subject: 'Biology',
     question: 'Which one of the following belongs to the family Muscidae?',
@@ -74,7 +74,7 @@ const SAMPLE_PYQS: SamplePyq[] = [
   {
     id: 'bio-lw-1',
     year: 2019,
-    ncertRef: 'Class 11 Biology · Ch 1 (Binomial Nomenclature)',
+    ncertRef: 'Class 11 Biology Â· Ch 1 (Binomial Nomenclature)',
     chapter: 'The Living World',
     subject: 'Biology',
     question:
@@ -92,20 +92,20 @@ const SAMPLE_PYQS: SamplePyq[] = [
   {
     id: 'bio-lw-3',
     year: 2022,
-    ncertRef: 'Class 11 Biology · Ch 1 (Taxonomic Hierarchy)',
+    ncertRef: 'Class 11 Biology Â· Ch 1 (Taxonomic Hierarchy)',
     chapter: 'The Living World',
     subject: 'Biology',
     question:
       'Which of the following is the correct ascending order of taxonomic categories?',
     options: [
-      'Species → Genus → Order → Family → Class → Phylum → Kingdom',
-      'Species → Genus → Family → Order → Class → Phylum → Kingdom',
-      'Genus → Species → Family → Order → Class → Phylum → Kingdom',
-      'Species → Family → Genus → Order → Class → Phylum → Kingdom',
+      'Species â†’ Genus â†’ Order â†’ Family â†’ Class â†’ Phylum â†’ Kingdom',
+      'Species â†’ Genus â†’ Family â†’ Order â†’ Class â†’ Phylum â†’ Kingdom',
+      'Genus â†’ Species â†’ Family â†’ Order â†’ Class â†’ Phylum â†’ Kingdom',
+      'Species â†’ Family â†’ Genus â†’ Order â†’ Class â†’ Phylum â†’ Kingdom',
     ],
     correctIndex: 1,
     explanation:
-      'The ascending NCERT taxonomic hierarchy is: Species → Genus → Family → Order → Class → Phylum (or Division) → Kingdom.',
+      'The ascending NCERT taxonomic hierarchy is: Species â†’ Genus â†’ Family â†’ Order â†’ Class â†’ Phylum (or Division) â†’ Kingdom.',
   },
 ]
 
@@ -149,7 +149,7 @@ export function QuickPyqPreview() {
           const picked = selected === idx
           const right = idx === q.correctIndex
           let btnClass =
-            'border-black/[0.08] bg-[#f8f9fa] text-[#111111] hover:border-slate-400 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-100'
+            'border-black/[0.08] bg-[#f8f9fa] text-[#111111] hover:border-slate-400 dark:border-slate-800 dark:bg-[#19221E]/60 dark:text-slate-100'
           if (isAnswered) {
             if (right) {
               btnClass =
@@ -178,7 +178,7 @@ export function QuickPyqPreview() {
       </div>
 
       {isAnswered && (
-        <div className="mt-4 rounded-xl border border-slate-200 bg-[#f8f9fa] p-3.5 text-xs dark:border-slate-800 dark:bg-slate-900/60">
+        <div className="mt-4 rounded-xl border border-slate-200 bg-[#f8f9fa] p-3.5 text-xs dark:border-slate-800 dark:bg-[#19221E]/60">
           <div className="flex items-center justify-between gap-2">
             <span
               className={`inline-flex items-center gap-1.5 font-bold ${
@@ -196,7 +196,7 @@ export function QuickPyqPreview() {
                 <>
                   <XCircle className="h-4 w-4" />
                   <span>
-                    Incorrect (-1 Mark) · Answer: Option{' '}
+                    Incorrect (-1 Mark) Â· Answer: Option{' '}
                     {String.fromCharCode(65 + q.correctIndex)}
                   </span>
                 </>
@@ -220,7 +220,7 @@ export function QuickPyqPreview() {
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-3 dark:border-slate-800">
         <span className="text-[11px] text-[#6b7280] dark:text-slate-400">
-          Sample PYQ {index + 1} of {SAMPLE_PYQS.length} · Instant NCERT check
+          Sample PYQ {index + 1} of {SAMPLE_PYQS.length} Â· Instant NCERT check
         </span>
         <Link
           to={`/ncert-practice?subject=${q.subject}&chapter=${encodeURIComponent(q.chapter)}`}

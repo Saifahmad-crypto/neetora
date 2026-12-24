@@ -26,7 +26,7 @@ export function StudyTimerPill() {
   const secs = String(seconds % 60).padStart(2, '0')
 
   return (
-    <div className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-bold text-slate-800 shadow-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+    <div className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-bold text-slate-800 shadow-sm dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-100">
       <Timer className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" aria-hidden="true" />
       <span className="tabular-nums">{mins}:{secs}</span>
       <button

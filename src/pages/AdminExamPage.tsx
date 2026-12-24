@@ -436,7 +436,7 @@ export function AdminExamPage() {
       ) : tab === 'overview' ? (
         <div className="space-y-5">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-xl border border-slate-200/80 bg-white/95 p-5 dark:border-slate-800 dark:bg-slate-900/80">
+            <div className="rounded-xl border border-slate-200/80 bg-white/95 p-5 dark:border-slate-800 dark:bg-[#19221E]/80">
               <div className="flex items-center justify-between text-xs font-medium text-[#6b7280] dark:text-slate-400">
                 <span>Registered Students</span>
                 <Users className="h-4 w-4 text-teal-600" />
@@ -449,7 +449,7 @@ export function AdminExamPage() {
               </p>
             </div>
 
-            <div className="rounded-xl border border-slate-200/80 bg-white/95 p-5 dark:border-slate-800 dark:bg-slate-900/80">
+            <div className="rounded-xl border border-slate-200/80 bg-white/95 p-5 dark:border-slate-800 dark:bg-[#19221E]/80">
               <div className="flex items-center justify-between text-xs font-medium text-[#6b7280] dark:text-slate-400">
                 <span>Custom Exams</span>
                 <BarChart3 className="h-4 w-4 text-teal-600" />
@@ -458,12 +458,12 @@ export function AdminExamPage() {
                 {exams.length}
               </p>
               <p className="mt-1 text-[11px] text-[#6b7280] dark:text-slate-400">
-                {exams.filter((e) => e.status === 'published').length} published ·{' '}
+                {exams.filter((e) => e.status === 'published').length} published Â·{' '}
                 {pendingVerificationCount} pending results
               </p>
             </div>
 
-            <div className="rounded-xl border border-slate-200/80 bg-white/95 p-5 dark:border-slate-800 dark:bg-slate-900/80">
+            <div className="rounded-xl border border-slate-200/80 bg-white/95 p-5 dark:border-slate-800 dark:bg-[#19221E]/80">
               <div className="flex items-center justify-between text-xs font-medium text-[#6b7280] dark:text-slate-400">
                 <span>Custom PYQ Bank</span>
                 <BookOpen className="h-4 w-4 text-teal-600" />
@@ -476,7 +476,7 @@ export function AdminExamPage() {
               </p>
             </div>
 
-            <div className="rounded-xl border border-slate-200/80 bg-white/95 p-5 dark:border-slate-800 dark:bg-slate-900/80">
+            <div className="rounded-xl border border-slate-200/80 bg-white/95 p-5 dark:border-slate-800 dark:bg-[#19221E]/80">
               <div className="flex items-center justify-between text-xs font-medium text-[#6b7280] dark:text-slate-400">
                 <span>Open Reports</span>
                 <Flag className="h-4 w-4 text-amber-500" />
@@ -491,7 +491,7 @@ export function AdminExamPage() {
           </div>
 
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-            <div className="rounded-xl border border-slate-200/80 bg-white/95 p-5 dark:border-slate-800 dark:bg-slate-900/80">
+            <div className="rounded-xl border border-slate-200/80 bg-white/95 p-5 dark:border-slate-800 dark:bg-[#19221E]/80">
               <h2 className="text-sm font-bold text-[#111111] dark:text-slate-50">
                 Quick Admin Shortcuts
               </h2>
@@ -499,7 +499,7 @@ export function AdminExamPage() {
                 <button
                   type="button"
                   onClick={() => setTab('users')}
-                  className="cursor-pointer rounded-2xl border border-black/[0.07] bg-[#f8f9fa] p-3 text-left text-xs font-semibold hover:bg-black/[0.04] dark:border-slate-800 dark:bg-slate-950/60"
+                  className="cursor-pointer rounded-2xl border border-black/[0.07] bg-[#f8f9fa] p-3 text-left text-xs font-semibold hover:bg-black/[0.04] dark:border-slate-800 dark:bg-[#111815]/60"
                 >
                   <Users className="mb-1.5 h-4 w-4 text-teal-600" />
                   Manage Users &amp; Roles
@@ -507,7 +507,7 @@ export function AdminExamPage() {
                 <button
                   type="button"
                   onClick={() => setTab('pyq')}
-                  className="cursor-pointer rounded-2xl border border-black/[0.07] bg-[#f8f9fa] p-3 text-left text-xs font-semibold hover:bg-black/[0.04] dark:border-slate-800 dark:bg-slate-950/60"
+                  className="cursor-pointer rounded-2xl border border-black/[0.07] bg-[#f8f9fa] p-3 text-left text-xs font-semibold hover:bg-black/[0.04] dark:border-slate-800 dark:bg-[#111815]/60"
                 >
                   <BookOpen className="mb-1.5 h-4 w-4 text-teal-600" />
                   Add PYQ Questions
@@ -515,7 +515,7 @@ export function AdminExamPage() {
                 <button
                   type="button"
                   onClick={() => setTab('moderation')}
-                  className="cursor-pointer rounded-2xl border border-black/[0.07] bg-[#f8f9fa] p-3 text-left text-xs font-semibold hover:bg-black/[0.04] dark:border-slate-800 dark:bg-slate-950/60"
+                  className="cursor-pointer rounded-2xl border border-black/[0.07] bg-[#f8f9fa] p-3 text-left text-xs font-semibold hover:bg-black/[0.04] dark:border-slate-800 dark:bg-[#111815]/60"
                 >
                   <Flag className="mb-1.5 h-4 w-4 text-amber-500" />
                   Review Reports ({openReportsCount})
@@ -523,7 +523,7 @@ export function AdminExamPage() {
                 <button
                   type="button"
                   onClick={() => setTab('security')}
-                  className="cursor-pointer rounded-2xl border border-black/[0.07] bg-[#f8f9fa] p-3 text-left text-xs font-semibold hover:bg-black/[0.04] dark:border-slate-800 dark:bg-slate-950/60"
+                  className="cursor-pointer rounded-2xl border border-black/[0.07] bg-[#f8f9fa] p-3 text-left text-xs font-semibold hover:bg-black/[0.04] dark:border-slate-800 dark:bg-[#111815]/60"
                 >
                   <ShieldCheck className="mb-1.5 h-4 w-4 text-teal-600" />
                   Setup 2FA &amp; Audit Logs
@@ -531,7 +531,7 @@ export function AdminExamPage() {
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-200/80 bg-white/95 p-5 dark:border-slate-800 dark:bg-slate-900/80">
+            <div className="rounded-xl border border-slate-200/80 bg-white/95 p-5 dark:border-slate-800 dark:bg-[#19221E]/80">
               <h2 className="text-sm font-bold text-[#111111] dark:text-slate-50">
                 Recent Audit Events
               </h2>
@@ -544,7 +544,7 @@ export function AdminExamPage() {
                   {auditLogs.slice(0, 5).map((log) => (
                     <li
                       key={log.id}
-                      className="flex items-center justify-between rounded-xl bg-[#f8f9fa] px-3 py-2 dark:bg-slate-950/60"
+                      className="flex items-center justify-between rounded-xl bg-[#f8f9fa] px-3 py-2 dark:bg-[#111815]/60"
                     >
                       <span className="font-mono text-[11px] font-semibold text-teal-700 dark:text-teal-300">
                         {log.action}
@@ -669,7 +669,7 @@ export function AdminExamPage() {
                     >
                       <p className="text-sm font-semibold">{exam.title}</p>
                       <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                        {exam.duration_minutes} min · {exam.total_marks} marks
+                        {exam.duration_minutes} min Â· {exam.total_marks} marks
                       </p>
                     </button>
                     <span
@@ -909,9 +909,9 @@ export function AdminExamPage() {
                       {attempt.exams?.title ?? 'Exam Attempt'}
                     </p>
                     <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                      Student ID: {attempt.user_id.slice(0, 8)}… · Raw Score:{' '}
-                      <strong>{attempt.raw_score ?? 0}</strong> · Tab Switches:{' '}
-                      <strong>{attempt.tab_switches}</strong> · Fullscreen Exits:{' '}
+                      Student ID: {attempt.user_id.slice(0, 8)}â€¦ Â· Raw Score:{' '}
+                      <strong>{attempt.raw_score ?? 0}</strong> Â· Tab Switches:{' '}
+                      <strong>{attempt.tab_switches}</strong> Â· Fullscreen Exits:{' '}
                       <strong>{attempt.fullscreen_exits}</strong>
                     </p>
                   </div>
@@ -1001,7 +1001,7 @@ export function AdminExamPage() {
                             <span className="font-mono font-semibold">
                               {log.event_type}
                             </span>{' '}
-                            — {new Date(log.created_at).toLocaleString()}
+                            â€” {new Date(log.created_at).toLocaleString()}
                           </li>
                         ))}
                       </ul>
@@ -1104,7 +1104,7 @@ export function AdminExamPage() {
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
                           <span>{q.subject}</span>
-                          <span>•</span>
+                          <span>â€¢</span>
                           <span>{q.chapter}</span>
                         </div>
                         <p className="mt-1 line-clamp-2 text-slate-800 dark:text-slate-200">

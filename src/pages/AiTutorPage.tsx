@@ -173,11 +173,11 @@ export function AiTutorPage() {
       const match = resolveOfflineNcertDoubt(queryText, subject)
       const now = new Date().toISOString()
       const offlineAnswer = currentImage
-        ? 'Snap & Solve photo analysis uses Gemini Vision — please sign in (100% free) to solve uploaded question images!'
+        ? 'Snap & Solve photo analysis uses Gemini Vision â€” please sign in (100% free) to solve uploaded question images!'
         : `${
             languageMode === 'Hinglish'
-              ? `[${match.ncertRef} · Offline NCERT Mode]\n\n${match.answer}`
-              : `[${match.ncertRef} · Offline NCERT Mode]\n\n${match.answer}`
+              ? `[${match.ncertRef} Â· Offline NCERT Mode]\n\n${match.answer}`
+              : `[${match.ncertRef} Â· Offline NCERT Mode]\n\n${match.answer}`
           }\n\nYou have used all ${GUEST_TRIAL_LIMIT} free live AI guest doubts. Sign in (100% free) for unlimited Gemini doubts & chat history!`
       setMessages((prev) => [
         ...prev,
@@ -439,11 +439,11 @@ export function AiTutorPage() {
     >
       <div className="flex min-h-[460px] flex-col overflow-hidden rounded-xl border border-[#E3E9E5] bg-white lg:h-[calc(100svh-11rem)] dark:border-slate-800 dark:bg-[#19221E]">
         {/* Top Bar: Subject Segmented Control + Secondary Study Tools */}
-        <div className="flex flex-col gap-2.5 border-b border-[#E3E9E5] bg-[#F8FAF8] px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-4 dark:border-slate-800 dark:bg-slate-900/60">
+        <div className="flex flex-col gap-2.5 border-b border-[#E3E9E5] bg-[#F8FAF8] px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-4 dark:border-slate-800 dark:bg-[#19221E]/60">
           <div
             role="group"
             aria-label="Subject focus"
-            className="inline-flex w-full overflow-x-auto rounded-lg border border-[#E3E9E5] bg-white p-0.5 sm:w-auto dark:border-slate-700 dark:bg-slate-900"
+            className="inline-flex w-full overflow-x-auto rounded-lg border border-[#E3E9E5] bg-white p-0.5 sm:w-auto dark:border-slate-700 dark:bg-[#19221E]"
           >
             {SUBJECTS.map((subj) => (
               <button
@@ -465,16 +465,16 @@ export function AiTutorPage() {
             {!user && (
               <Link
                 to="/login"
-                className="rounded-lg border border-[#E3E9E5] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#087F70] hover:bg-[#D9F0E8]/60 dark:border-slate-700 dark:bg-slate-900 dark:text-emerald-300"
+                className="rounded-lg border border-[#E3E9E5] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#087F70] hover:bg-[#D9F0E8]/60 dark:border-slate-700 dark:bg-[#19221E] dark:text-emerald-300"
               >
-                Guest: {Math.max(0, GUEST_TRIAL_LIMIT - guestUsed)}/{GUEST_TRIAL_LIMIT} left · Sign in
+                Guest: {Math.max(0, GUEST_TRIAL_LIMIT - guestUsed)}/{GUEST_TRIAL_LIMIT} left Â· Sign in
               </Link>
             )}
             <button
               type="button"
               disabled={generatingPack !== null}
               onClick={() => handleGeneratePack('quiz')}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#E3E9E5] bg-white px-2.5 py-1 text-xs font-semibold text-[#171B1A] hover:border-[#087F70] hover:bg-[#D9F0E8]/50 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+              className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#E3E9E5] bg-white px-2.5 py-1 text-xs font-semibold text-[#171B1A] hover:border-[#087F70] hover:bg-[#D9F0E8]/50 disabled:opacity-50 dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-200"
             >
               {generatingPack === 'quiz' ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin text-[#087F70]" aria-hidden="true" />
@@ -487,7 +487,7 @@ export function AiTutorPage() {
               type="button"
               disabled={generatingPack !== null}
               onClick={() => handleGeneratePack('flashcards')}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#E3E9E5] bg-white px-2.5 py-1 text-xs font-semibold text-[#171B1A] hover:border-[#087F70] hover:bg-[#D9F0E8]/50 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+              className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#E3E9E5] bg-white px-2.5 py-1 text-xs font-semibold text-[#171B1A] hover:border-[#087F70] hover:bg-[#D9F0E8]/50 disabled:opacity-50 dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-200"
             >
               {generatingPack === 'flashcards' ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin text-[#087F70]" aria-hidden="true" />
@@ -504,7 +504,7 @@ export function AiTutorPage() {
           {loadingHistory ? (
             <div className="space-y-3 py-4">
               <div className="h-3 w-48 animate-pulse rounded bg-[#D9F0E8] dark:bg-slate-800" />
-              <div className="h-16 w-3/4 animate-pulse rounded-xl bg-[#F8FAF8] dark:bg-slate-900" />
+              <div className="h-16 w-3/4 animate-pulse rounded-xl bg-[#F8FAF8] dark:bg-[#19221E]" />
             </div>
           ) : messages.length === 0 ? (
             <div className="mx-auto flex max-w-xl flex-col py-4 sm:py-8">
@@ -533,9 +533,9 @@ export function AiTutorPage() {
                     key={prompt}
                     type="button"
                     onClick={() => setInput(prompt)}
-                    className="cursor-pointer rounded-xl border border-[#E3E9E5] bg-[#F8FAF8] px-3.5 py-2.5 text-left text-xs font-medium text-[#171B1A] transition-colors hover:border-[#087F70] hover:bg-[#D9F0E8]/50 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-200"
+                    className="cursor-pointer rounded-xl border border-[#E3E9E5] bg-[#F8FAF8] px-3.5 py-2.5 text-left text-xs font-medium text-[#171B1A] transition-colors hover:border-[#087F70] hover:bg-[#D9F0E8]/50 dark:border-slate-800 dark:bg-[#19221E]/60 dark:text-slate-200"
                   >
-                    <span className="text-[#087F70] dark:text-emerald-400">↗ </span>
+                    <span className="text-[#087F70] dark:text-emerald-400">â†— </span>
                     {prompt}
                   </button>
                 ))}
@@ -558,7 +558,7 @@ export function AiTutorPage() {
                     className={`max-w-[85%] rounded-xl px-4 py-3 text-sm leading-relaxed ${
                       isUser
                         ? 'whitespace-pre-wrap bg-[#087F70] text-white'
-                        : 'border border-[#E3E9E5] bg-[#F8FAF8] text-[#171B1A] dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-100'
+                        : 'border border-[#E3E9E5] bg-[#F8FAF8] text-[#171B1A] dark:border-slate-800 dark:bg-[#19221E]/80 dark:text-slate-100'
                     }`}
                   >
                     {isUser ? msg.content : <MathMessage content={msg.content} />}
@@ -595,7 +595,7 @@ export function AiTutorPage() {
             })
           )}
           {sending && (
-            <div className="max-w-md space-y-2 rounded-xl border border-[#E3E9E5] bg-[#F8FAF8] p-3.5 dark:border-slate-800 dark:bg-slate-900/60">
+            <div className="max-w-md space-y-2 rounded-xl border border-[#E3E9E5] bg-[#F8FAF8] p-3.5 dark:border-slate-800 dark:bg-[#19221E]/60">
               <div className="flex items-center gap-2 text-xs font-medium text-[#087F70] dark:text-emerald-400">
                 <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
                 <span>Checking NCERT concepts &amp; PYQ references...</span>
@@ -663,7 +663,7 @@ export function AiTutorPage() {
         )}
         <form
           onSubmit={handleSend}
-          className="flex flex-col gap-2 border-t border-[#E3E9E5] bg-[#F8FAF8] p-3 sm:p-4 dark:border-slate-800 dark:bg-slate-900/60"
+          className="flex flex-col gap-2 border-t border-[#E3E9E5] bg-[#F8FAF8] p-3 sm:p-4 dark:border-slate-800 dark:bg-[#19221E]/60"
         >
           <input
             ref={fileInputRef}
@@ -678,7 +678,7 @@ export function AiTutorPage() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder={`Ask a ${subject} doubt (${languageMode})...`}
-              className="min-w-0 flex-1 rounded-xl border border-[#E3E9E5] bg-white px-3.5 py-2.5 text-sm text-[#171B1A] placeholder:text-[#626B67] focus:border-[#087F70] focus:ring-2 focus:ring-[#D9F0E8] focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400"
+              className="min-w-0 flex-1 rounded-xl border border-[#E3E9E5] bg-white px-3.5 py-2.5 text-sm text-[#171B1A] placeholder:text-[#626B67] focus:border-[#087F70] focus:ring-2 focus:ring-[#D9F0E8] focus:outline-none dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-100 dark:placeholder:text-slate-400"
             />
             <button
               type="submit"
@@ -695,7 +695,7 @@ export function AiTutorPage() {
               onClick={() => fileInputRef.current?.click()}
               title="Snap & Solve: Upload question photo"
               aria-label="Upload question photo"
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#E3E9E5] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#171B1A] hover:border-[#087F70] hover:bg-[#D9F0E8]/50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#E3E9E5] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#171B1A] hover:border-[#087F70] hover:bg-[#D9F0E8]/50 dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-200"
             >
               <ImagePlus className="h-3.5 w-3.5 text-[#087F70]" aria-hidden="true" />
               <span>Photo</span>
@@ -709,7 +709,7 @@ export function AiTutorPage() {
               className={`inline-flex cursor-pointer items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
                 languageMode === 'Hinglish'
                   ? 'border-[#F28C28] bg-[#F28C28]/15 text-[#171B1A] dark:text-amber-300'
-                  : 'border-[#E3E9E5] bg-white text-[#171B1A] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+                  : 'border-[#E3E9E5] bg-white text-[#171B1A] dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-200'
               }`}
             >
               <Languages className="h-3.5 w-3.5 text-[#087F70]" aria-hidden="true" />
@@ -723,7 +723,7 @@ export function AiTutorPage() {
               className={`inline-flex cursor-pointer items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
                 listening
                   ? 'border-red-500 bg-red-500/15 text-red-700 dark:text-red-300'
-                  : 'border-[#E3E9E5] bg-white text-[#171B1A] hover:border-[#087F70] hover:bg-[#D9F0E8]/50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+                  : 'border-[#E3E9E5] bg-white text-[#171B1A] hover:border-[#087F70] hover:bg-[#D9F0E8]/50 dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-200'
               }`}
             >
               {listening ? (

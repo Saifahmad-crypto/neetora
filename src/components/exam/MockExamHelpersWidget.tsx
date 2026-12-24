@@ -3,12 +3,12 @@ import { Calculator, ShieldCheck } from 'lucide-react'
 import { showToast } from '../ui/Toast'
 
 const LOG_VALUES = [
-  { k: 'log₁₀(2)', v: '0.3010' },
-  { k: 'log₁₀(3)', v: '0.4771' },
-  { k: 'log₁₀(5)', v: '0.6990' },
-  { k: 'log₁₀(7)', v: '0.8451' },
+  { k: 'logâ‚â‚€(2)', v: '0.3010' },
+  { k: 'logâ‚â‚€(3)', v: '0.4771' },
+  { k: 'logâ‚â‚€(5)', v: '0.6990' },
+  { k: 'logâ‚â‚€(7)', v: '0.8451' },
   { k: 'ln(2)', v: '0.693' },
-  { k: 'R (J/mol·K)', v: '8.314' },
+  { k: 'R (J/molÂ·K)', v: '8.314' },
 ]
 
 export function MockExamHelpersWidget() {
@@ -61,7 +61,7 @@ export function MockExamHelpersWidget() {
         </div>
 
         {showLog && (
-          <div className="mt-3 grid grid-cols-2 gap-2 rounded-xl bg-slate-50 p-3 text-xs sm:grid-cols-3 dark:bg-slate-900">
+          <div className="mt-3 grid grid-cols-2 gap-2 rounded-xl bg-slate-50 p-3 text-xs sm:grid-cols-3 dark:bg-[#19221E]">
             {LOG_VALUES.map((item) => (
               <div key={item.k} className="flex justify-between gap-2">
                 <span className="text-slate-500">{item.k}</span>
@@ -84,7 +84,7 @@ export function MockExamHelpersWidget() {
           ].map((s) => (
             <div
               key={s.sub}
-              className="rounded-xl bg-slate-50 p-3 text-center dark:bg-slate-900"
+              className="rounded-xl bg-slate-50 p-3 text-center dark:bg-[#19221E]"
             >
               <p className="text-slate-500">{s.sub}</p>
               <p className="mt-1 font-mono font-bold text-emerald-700 dark:text-emerald-400">

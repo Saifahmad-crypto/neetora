@@ -36,14 +36,14 @@ export function NeetRevisionHub() {
 
   return (
     <div className={compact ? 'space-y-2.5 text-xs' : 'space-y-4 text-xs'}>
-      {/* 1–5: Mnemonic Vault, Cheat Sheets, Comparator, Audio TTS, Rapid Fire */}
+      {/* 1â€“5: Mnemonic Vault, Cheat Sheets, Comparator, Audio TTS, Rapid Fire */}
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#19221E]">
           <h4 className="text-sm font-bold">1. Mnemonic Vault</h4>
           <ul className="mt-2 space-y-1 text-slate-600 dark:text-slate-300">
-            <li>• <strong>Taxonomic Hierarchy:</strong> Keep Pots Clean Or Family Gets Sick (Kingdom → Species)</li>
-            <li>• <strong>Essential Amino Acids:</strong> PVT TIM HALL</li>
-            <li>• <strong>Cranial Nerves:</strong> On Old Olympus Towering Top...</li>
+            <li>â€¢ <strong>Taxonomic Hierarchy:</strong> Keep Pots Clean Or Family Gets Sick (Kingdom â†’ Species)</li>
+            <li>â€¢ <strong>Essential Amino Acids:</strong> PVT TIM HALL</li>
+            <li>â€¢ <strong>Cranial Nerves:</strong> On Old Olympus Towering Top...</li>
           </ul>
         </div>
 
@@ -64,14 +64,14 @@ export function NeetRevisionHub() {
             </button>
           </div>
           <p className="mt-2 text-slate-600 dark:text-slate-300">
-            <strong>3. Comparator (C3 vs C4):</strong> C3 = RuBisCO, Photorespiration present · C4 = PEPcase + Kranz anatomy, no photorespiration.
+            <strong>3. Comparator (C3 vs C4):</strong> C3 = RuBisCO, Photorespiration present Â· C4 = PEPcase + Kranz anatomy, no photorespiration.
           </p>
         </div>
       </div>
 
-      {/* 6–10: Target Score Gap & Analytics */}
+      {/* 6â€“10: Target Score Gap & Analytics */}
       <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#19221E]">
-        <h4 className="text-sm font-bold">6–10. Target Score Gap &amp; Balance Meter</h4>
+        <h4 className="text-sm font-bold">6â€“10. Target Score Gap &amp; Balance Meter</h4>
         <div className="mt-3 grid gap-3 sm:grid-cols-3">
           <label className="block">
             <span className="text-slate-500">Current Mock Score</span>
@@ -79,7 +79,7 @@ export function NeetRevisionHub() {
               type="number"
               value={currentScore}
               onChange={(e) => setCurrentScore(Number(e.target.value) || 0)}
-              className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 dark:border-slate-700 dark:bg-slate-900"
+              className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 dark:border-slate-700 dark:bg-[#19221E]"
             />
           </label>
           <label className="block">
@@ -88,7 +88,7 @@ export function NeetRevisionHub() {
               type="number"
               value={targetScore}
               onChange={(e) => setTargetScore(Number(e.target.value) || 0)}
-              className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 dark:border-slate-700 dark:bg-slate-900"
+              className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 dark:border-slate-700 dark:bg-[#19221E]"
             />
           </label>
           <div className="flex flex-col justify-center rounded-xl bg-emerald-50 px-3 py-2 dark:bg-emerald-950/30">
@@ -100,7 +100,7 @@ export function NeetRevisionHub() {
         </div>
       </div>
 
-      {/* 11–15: Topper Tip, Partner Invite, Feedback */}
+      {/* 11â€“15: Topper Tip, Partner Invite, Feedback */}
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#19221E]">
           <div className="flex items-center gap-1.5 font-bold text-sm">
@@ -108,7 +108,7 @@ export function NeetRevisionHub() {
             <span>11 &amp; 12. Daily Tip &amp; Study Partner</span>
           </div>
           <p className="mt-2 italic text-slate-600 dark:text-slate-300">
-            &ldquo;Read every NCERT diagram caption &amp; summary box — 15+ NEET Bio Qs come directly from there.&rdquo;
+            &ldquo;Read every NCERT diagram caption &amp; summary box â€” 15+ NEET Bio Qs come directly from there.&rdquo;
           </p>
           <button
             type="button"
@@ -131,7 +131,7 @@ export function NeetRevisionHub() {
               value={feedback}
               onChange={(e) => setFeedback(e.target.value)}
               placeholder="Suggest a feature..."
-              className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 outline-none dark:border-slate-700 dark:bg-slate-900"
+              className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 outline-none dark:border-slate-700 dark:bg-[#19221E]"
             />
             <button
               type="button"
@@ -149,7 +149,7 @@ export function NeetRevisionHub() {
         </div>
       </div>
 
-      {/* 16–20: Technical & Experience Toggles */}
+      {/* 16â€“20: Technical & Experience Toggles */}
       <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#19221E]">
         <button
           type="button"

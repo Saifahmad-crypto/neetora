@@ -342,7 +342,7 @@ export function OnboardingPage() {
         <section className="overflow-hidden rounded-xl border border-[#E3E9E5] bg-white dark:border-slate-800 dark:bg-[#19221E]">
           <div className={`h-14 w-full px-4 sm:px-5 flex items-center justify-between ${activeBannerCls}`}>
             <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#087F70] dark:text-emerald-400">
-              NEET {attemptYear} · {educationStatus}
+              NEET {attemptYear} Â· {educationStatus}
             </span>
             <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#626B67] dark:text-slate-400">
               {profileVisibility === 'private' ? (
@@ -398,7 +398,7 @@ export function OnboardingPage() {
                   </span>
                 </div>
                 <p className="mt-0.5 truncate text-xs text-[#626B67] dark:text-slate-400">
-                  {user?.email ?? 'Guest Mode'} · {joinedLabel}
+                  {user?.email ?? 'Guest Mode'} Â· {joinedLabel}
                 </p>
                 {studentBio.trim() && (
                   <p className="mt-1.5 text-xs leading-relaxed text-[#171B1A] dark:text-slate-300">
@@ -464,46 +464,46 @@ export function OnboardingPage() {
               Personal Study Statistics
             </h3>
             <Link to="/analytics" className="text-xs font-semibold text-[#087F70] hover:underline">
-              Full Analytics →
+              Full Analytics â†’
             </Link>
           </div>
 
           <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
-            <div className="rounded-lg border border-[#E3E9E5] bg-[#F8FAF8] p-3 dark:border-slate-800 dark:bg-slate-900/60">
+            <div className="rounded-lg border border-[#E3E9E5] bg-[#F8FAF8] p-3 dark:border-slate-800 dark:bg-[#19221E]/60">
               <p className="text-[11px] font-medium text-[#626B67] dark:text-slate-400">Questions Solved</p>
               <p className="mt-1 text-lg font-semibold tabular-nums text-[#171B1A] dark:text-white">
                 {stats.totalSolved}
               </p>
             </div>
-            <div className="rounded-lg border border-[#E3E9E5] bg-[#F8FAF8] p-3 dark:border-slate-800 dark:bg-slate-900/60">
+            <div className="rounded-lg border border-[#E3E9E5] bg-[#F8FAF8] p-3 dark:border-slate-800 dark:bg-[#19221E]/60">
               <p className="text-[11px] font-medium text-[#626B67] dark:text-slate-400">Overall Accuracy</p>
               <p className="mt-1 text-lg font-semibold tabular-nums text-[#087F70] dark:text-emerald-400">
-                {stats.overallAccuracy !== null ? `${stats.overallAccuracy}%` : '—'}
+                {stats.overallAccuracy !== null ? `${stats.overallAccuracy}%` : 'â€”'}
               </p>
             </div>
-            <div className="rounded-lg border border-[#E3E9E5] bg-[#F8FAF8] p-3 dark:border-slate-800 dark:bg-slate-900/60">
+            <div className="rounded-lg border border-[#E3E9E5] bg-[#F8FAF8] p-3 dark:border-slate-800 dark:bg-[#19221E]/60">
               <p className="text-[11px] font-medium text-[#626B67] dark:text-slate-400">Mocks Completed</p>
               <p className="mt-1 text-lg font-semibold tabular-nums text-[#171B1A] dark:text-white">
                 {stats.completedMocks}
               </p>
             </div>
-            <div className="rounded-lg border border-[#E3E9E5] bg-[#F8FAF8] p-3 dark:border-slate-800 dark:bg-slate-900/60">
+            <div className="rounded-lg border border-[#E3E9E5] bg-[#F8FAF8] p-3 dark:border-slate-800 dark:bg-[#19221E]/60">
               <p className="text-[11px] font-medium text-[#626B67] dark:text-slate-400">Total Study Days</p>
               <p className="mt-1 text-lg font-semibold tabular-nums text-[#171B1A] dark:text-white">
                 {stats.totalStudyDays}
               </p>
             </div>
-            <div className="rounded-lg border border-[#E3E9E5] bg-[#F8FAF8] p-3 dark:border-slate-800 dark:bg-slate-900/60">
+            <div className="rounded-lg border border-[#E3E9E5] bg-[#F8FAF8] p-3 dark:border-slate-800 dark:bg-[#19221E]/60">
               <p className="text-[11px] font-medium text-[#626B67] dark:text-slate-400">Best Streak</p>
               <p className="mt-1 flex items-center gap-1 text-lg font-semibold tabular-nums text-[#F28C28]">
                 <Flame className="h-4 w-4" />
                 {stats.bestStreak}d
               </p>
             </div>
-            <div className="rounded-lg border border-[#E3E9E5] bg-[#F8FAF8] p-3 dark:border-slate-800 dark:bg-slate-900/60">
+            <div className="rounded-lg border border-[#E3E9E5] bg-[#F8FAF8] p-3 dark:border-slate-800 dark:bg-[#19221E]/60">
               <p className="text-[11px] font-medium text-[#626B67] dark:text-slate-400">Best Mock Score</p>
               <p className="mt-1 text-lg font-semibold tabular-nums text-[#171B1A] dark:text-white">
-                {stats.bestMockScore !== null ? stats.bestMockScore : '—'}
+                {stats.bestMockScore !== null ? stats.bestMockScore : 'â€”'}
               </p>
             </div>
           </div>
@@ -554,7 +554,7 @@ export function OnboardingPage() {
                   className={`flex items-start gap-2.5 rounded-lg border p-3 ${
                     ach.unlocked
                       ? 'border-[#087F70]/40 bg-[#D9F0E8]/50 dark:border-emerald-800 dark:bg-emerald-950/30'
-                      : 'border-[#E3E9E5] bg-[#F8FAF8] opacity-75 dark:border-slate-800 dark:bg-slate-900/50'
+                      : 'border-[#E3E9E5] bg-[#F8FAF8] opacity-75 dark:border-slate-800 dark:bg-[#19221E]/50'
                   }`}
                 >
                   <span
@@ -773,7 +773,7 @@ export function OnboardingPage() {
               to="/settings"
               className="inline-flex min-h-[40px] shrink-0 items-center justify-center rounded-xl border border-[#E3E9E5] bg-[#F8FAF8] px-4 py-2 text-xs font-semibold text-[#171B1A] transition-colors hover:border-[#087F70] hover:bg-[#D9F0E8]/60 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
             >
-              Open Settings →
+              Open Settings â†’
             </Link>
           </div>
         </section>

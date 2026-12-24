@@ -92,7 +92,7 @@ export function AdminGuard({ children }: AdminGuardProps) {
   if (loading || profileLoading || (isAdmin && mfaChecking)) {
     return (
       <AppShell title="Admin Portal" subtitle="Verifying access permissions...">
-        <div className="flex min-h-[260px] items-center justify-center rounded-3xl bg-white/80 p-8 shadow-xs dark:bg-slate-900/70">
+        <div className="flex min-h-[260px] items-center justify-center rounded-3xl bg-white/80 p-8 shadow-xs dark:bg-[#19221E]/70">
           <div className="flex items-center gap-3 text-sm font-medium text-[#52525b] dark:text-slate-300">
             <Loader2 className="h-5 w-5 animate-spin text-teal-600" />
             <span>Verifying server role & session security...</span>
@@ -110,10 +110,10 @@ export function AdminGuard({ children }: AdminGuardProps) {
   if (!isAdmin || profile?.role !== 'admin') {
     return (
       <AppShell
-        title="403 · Access Restricted"
+        title="403 Â· Access Restricted"
         subtitle="Server-verified administrator privileges are required."
       >
-        <div className="mx-auto max-w-lg rounded-3xl border border-rose-200/80 bg-white/95 p-7 text-center shadow-sm dark:border-rose-900/50 dark:bg-slate-900/85">
+        <div className="mx-auto max-w-lg rounded-3xl border border-rose-200/80 bg-white/95 p-7 text-center shadow-sm dark:border-rose-900/50 dark:bg-[#19221E]/85">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-50 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400">
             <ShieldAlert className="h-6 w-6" />
           </div>
@@ -128,7 +128,7 @@ export function AdminGuard({ children }: AdminGuardProps) {
             ). Client-side flags or direct URL navigation cannot bypass this check.
           </p>
           <p className="mt-3 rounded-xl bg-black/[0.04] px-3 py-2 text-xs text-[#3f3f46] dark:bg-slate-800/70 dark:text-slate-300">
-            Signed in as <strong>{user.email}</strong> ({user.id.slice(0, 8)}...) · Role:{' '}
+            Signed in as <strong>{user.email}</strong> ({user.id.slice(0, 8)}...) Â· Role:{' '}
             <code>{profile?.role ?? 'no profile row'}</code>
           </p>
           {profileError && (
@@ -170,7 +170,7 @@ export function AdminGuard({ children }: AdminGuardProps) {
         title="Admin 2FA Verification"
         subtitle="Enter the 6-digit code from your Authenticator app to unlock the Admin Portal."
       >
-        <div className="mx-auto max-w-md rounded-3xl border border-black/[0.07] bg-white/95 p-7 shadow-sm dark:border-slate-800 dark:bg-slate-900/90">
+        <div className="mx-auto max-w-md rounded-3xl border border-black/[0.07] bg-white/95 p-7 shadow-sm dark:border-slate-800 dark:bg-[#19221E]/90">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-teal-50 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300">
               <KeyRound className="h-5 w-5" />
@@ -199,7 +199,7 @@ export function AdminGuard({ children }: AdminGuardProps) {
                 value={mfaCode}
                 onChange={(e) => setMfaCode(e.target.value.replace(/\D/g, ''))}
                 placeholder="123456"
-                className="w-full rounded-2xl border border-black/10 bg-[#f8f9fa] px-4 py-3 text-center font-mono text-lg tracking-[0.35em] outline-none focus:border-teal-600 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                className="w-full rounded-2xl border border-black/10 bg-[#f8f9fa] px-4 py-3 text-center font-mono text-lg tracking-[0.35em] outline-none focus:border-teal-600 dark:border-slate-700 dark:bg-[#111815] dark:text-white"
               />
             </div>
 

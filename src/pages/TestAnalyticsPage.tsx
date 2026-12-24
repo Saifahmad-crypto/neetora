@@ -233,7 +233,7 @@ export function TestAnalyticsPage() {
               <div key={i} className="h-20 animate-pulse rounded-xl bg-[#D9F0E8]/50 dark:bg-slate-800" />
             ))}
           </div>
-          <div className="h-48 animate-pulse rounded-xl bg-white dark:bg-slate-900" />
+          <div className="h-48 animate-pulse rounded-xl bg-white dark:bg-[#19221E]" />
         </div>
       ) : (
         <div className="space-y-6">
@@ -260,7 +260,7 @@ export function TestAnalyticsPage() {
                 Overall Accuracy
               </p>
               <p className="mt-1 text-2xl font-bold tabular-nums text-[#087F70] dark:text-emerald-400">
-                {analytics.accuracy !== null ? `${analytics.accuracy}%` : '—'}
+                {analytics.accuracy !== null ? `${analytics.accuracy}%` : 'â€”'}
               </p>
             </div>
             <div className="rounded-xl border border-[#E3E9E5] bg-white p-4 dark:border-slate-800 dark:bg-[#19221E]">
@@ -268,7 +268,7 @@ export function TestAnalyticsPage() {
                 Avg Time / Question
               </p>
               <p className="mt-1 text-2xl font-bold tabular-nums text-[#F28C28]">
-                {analytics.avgTimePerQ !== null ? `${analytics.avgTimePerQ}s` : '—'}
+                {analytics.avgTimePerQ !== null ? `${analytics.avgTimePerQ}s` : 'â€”'}
               </p>
             </div>
           </section>
@@ -329,13 +329,13 @@ export function TestAnalyticsPage() {
                         key={item.id}
                         type="button"
                         onClick={() => setSelectedAttempt(item)}
-                        title={`${item.subject} · ${item.chapter}: ${val}${trendMetric === 'accuracy' ? '%' : ''}`}
+                        title={`${item.subject} Â· ${item.chapter}: ${val}${trendMetric === 'accuracy' ? '%' : ''}`}
                         className="group flex cursor-pointer flex-col items-center gap-1.5"
                       >
                         <span className="text-[10px] font-semibold tabular-nums text-[#626B67] group-hover:text-[#087F70]">
                           {val}{trendMetric === 'accuracy' ? '%' : ''}
                         </span>
-                        <div className="flex h-28 w-full items-end rounded-md bg-[#F8FAF8] p-0.5 dark:bg-slate-900">
+                        <div className="flex h-28 w-full items-end rounded-md bg-[#F8FAF8] p-0.5 dark:bg-[#19221E]">
                           <div
                             className="w-full rounded-sm bg-[#087F70] transition-all group-hover:bg-[#06695C]"
                             style={{ height: `${heightPct}%` }}
@@ -370,7 +370,7 @@ export function TestAnalyticsPage() {
                       </span>
                       <span className="tabular-nums text-[#626B67] dark:text-slate-400">
                         {sub.attempted > 0
-                          ? `${sub.accuracy}% acc · ${sub.correct}✓ ${sub.wrong}✗ (${sub.attempted} Qs)`
+                          ? `${sub.accuracy}% acc Â· ${sub.correct}âœ“ ${sub.wrong}âœ— (${sub.attempted} Qs)`
                           : 'No attempts yet'}
                       </span>
                     </div>
@@ -399,7 +399,7 @@ export function TestAnalyticsPage() {
                       {sub.subject}
                     </span>
                     <span className="rounded-md bg-[#F8FAF8] px-2.5 py-1 font-semibold tabular-nums text-[#171B1A] dark:bg-slate-800 dark:text-slate-200">
-                      {sub.avgTime !== null ? `${sub.avgTime}s / Q` : '—'}
+                      {sub.avgTime !== null ? `${sub.avgTime}s / Q` : 'â€”'}
                     </span>
                   </div>
                 ))}
@@ -455,7 +455,7 @@ export function TestAnalyticsPage() {
                           {wc.chapter}
                         </p>
                         <p className="text-[11px] text-[#626B67] dark:text-slate-400">
-                          {wc.subject} · {wc.total} Qs attempted
+                          {wc.subject} Â· {wc.total} Qs attempted
                         </p>
                       </div>
                       <div className="flex shrink-0 items-center gap-2.5">
@@ -466,7 +466,7 @@ export function TestAnalyticsPage() {
                           to="/ncert-practice"
                           className="font-semibold text-[#087F70] hover:underline"
                         >
-                          Practice →
+                          Practice â†’
                         </Link>
                       </div>
                     </div>
@@ -496,7 +496,7 @@ export function TestAnalyticsPage() {
                           {sc.chapter}
                         </p>
                         <p className="text-[11px] text-[#626B67] dark:text-slate-400">
-                          {sc.subject} · {sc.total} Qs attempted
+                          {sc.subject} Â· {sc.total} Qs attempted
                         </p>
                       </div>
                       <span className="shrink-0 rounded-md bg-[#D9F0E8] px-2 py-0.5 font-bold tabular-nums text-[#087F70]">
@@ -518,7 +518,7 @@ export function TestAnalyticsPage() {
               rows={analytics.source}
               getRowKey={(item) => item.id}
               onRowClick={(item) => setSelectedAttempt(item)}
-              searchPlaceholder="Search chapter or subject…"
+              searchPlaceholder="Search chapter or subjectâ€¦"
               getSearchText={(item) => `${item.subject} ${item.chapter}`}
               defaultSortKey="date"
               defaultSortDir="desc"
@@ -604,7 +604,7 @@ export function TestAnalyticsPage() {
       {/* Attempt Detail Modal */}
       {selectedAttempt && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="w-full max-w-md rounded-2xl border border-[#E3E9E5] bg-white p-5 shadow-xl dark:border-slate-800 dark:bg-slate-900">
+          <div className="w-full max-w-md rounded-2xl border border-[#E3E9E5] bg-white p-5 shadow-xl dark:border-slate-800 dark:bg-[#19221E]">
             <div className="flex items-start justify-between gap-2 border-b border-[#E3E9E5] pb-3 dark:border-slate-800">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-[#087F70]">
@@ -636,7 +636,7 @@ export function TestAnalyticsPage() {
               <div className="rounded-lg bg-[#F8FAF8] p-3 dark:bg-slate-800">
                 <p className="text-[#626B67] dark:text-slate-400">Correct / Wrong</p>
                 <p className="mt-0.5 text-sm font-semibold text-[#171B1A] dark:text-white">
-                  {selectedAttempt.correct}✓ / {selectedAttempt.wrong}✗
+                  {selectedAttempt.correct}âœ“ / {selectedAttempt.wrong}âœ—
                 </p>
               </div>
               <div className="rounded-lg bg-[#F8FAF8] p-3 dark:bg-slate-800">
@@ -662,7 +662,7 @@ export function TestAnalyticsPage() {
                 to={`/ai-tutor?q=${encodeURIComponent(`Help me improve in ${selectedAttempt.subject} - ${selectedAttempt.chapter}`)}`}
                 className="rounded-xl bg-[#087F70] px-4 py-2 text-xs font-semibold text-white hover:bg-[#06695C]"
               >
-                Ask AI Tutor →
+                Ask AI Tutor â†’
               </Link>
             </div>
           </div>

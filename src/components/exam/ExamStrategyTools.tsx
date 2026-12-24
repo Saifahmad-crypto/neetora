@@ -78,7 +78,7 @@ export function ExamStrategyTools() {
                 type="button"
                 onClick={() => {
                   setSubjectOrder('BCP')
-                  showToast('Order set: Bio → Chem → Phy')
+                  showToast('Order set: Bio â†’ Chem â†’ Phy')
                 }}
                 className={`rounded-xl px-3 py-1.5 font-semibold ${
                   subjectOrder === 'BCP'
@@ -86,13 +86,13 @@ export function ExamStrategyTools() {
                     : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200'
                 }`}
               >
-                Bio → Chem → Phy
+                Bio â†’ Chem â†’ Phy
               </button>
               <button
                 type="button"
                 onClick={() => {
                   setSubjectOrder('PCB')
-                  showToast('Order set: Phy → Chem → Bio')
+                  showToast('Order set: Phy â†’ Chem â†’ Bio')
                 }}
                 className={`rounded-xl px-3 py-1.5 font-semibold ${
                   subjectOrder === 'PCB'
@@ -100,7 +100,7 @@ export function ExamStrategyTools() {
                     : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200'
                 }`}
               >
-                Phy → Chem → Bio
+                Phy â†’ Chem â†’ Bio
               </button>
             </div>
           </div>
@@ -154,7 +154,7 @@ export function ExamStrategyTools() {
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value as Category)}
-              className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-700 dark:bg-slate-900"
+              className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-700 dark:bg-[#19221E]"
             >
               {(['General', 'OBC', 'EWS', 'SC', 'ST'] as Category[]).map((c) => (
                 <option key={c} value={c}>
@@ -171,7 +171,7 @@ export function ExamStrategyTools() {
               max={720}
               value={score}
               onChange={(e) => setScore(Number(e.target.value) || 0)}
-              className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-700 dark:bg-slate-900"
+              className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-700 dark:bg-[#19221E]"
             />
           </label>
         </div>

@@ -198,7 +198,7 @@ export function NeetToolkitPage() {
                           ? highlightColor === 'yellow'
                             ? 'border-amber-300 bg-amber-100 text-[#171B1A]'
                             : 'border-[#087F70]/40 bg-[#D9F0E8] text-[#171B1A]'
-                          : 'bg-[#F8FAF8] text-[#171B1A] hover:border-[#E3E9E5] dark:bg-slate-900/60 dark:text-slate-200'
+                          : 'bg-[#F8FAF8] text-[#171B1A] hover:border-[#E3E9E5] dark:bg-[#19221E]/60 dark:text-slate-200'
                       }`}
                     >
                       {line}
@@ -216,7 +216,7 @@ export function NeetToolkitPage() {
                       Diagram Labeling Sequence
                     </h3>
                     <p className="mt-1.5 text-xs leading-relaxed text-[#626B67] dark:text-slate-300">
-                      Nephron Flow: Bowman&apos;s Capsule → PCT → Loop of Henle → DCT → Collecting Duct
+                      Nephron Flow: Bowman&apos;s Capsule â†’ PCT â†’ Loop of Henle â†’ DCT â†’ Collecting Duct
                     </p>
                     <div className="mt-3 flex flex-wrap gap-1.5">
                       {['Glomerulus', 'PCT', 'Henle Loop', 'DCT'].map((part) => (
@@ -224,7 +224,7 @@ export function NeetToolkitPage() {
                           key={part}
                           className="rounded-md bg-[#D9F0E8] px-2.5 py-1 text-[11px] font-semibold text-[#087F70] dark:bg-emerald-950/50 dark:text-emerald-300"
                         >
-                          ✓ {part}
+                          âœ“ {part}
                         </span>
                       ))}
                     </div>
@@ -236,7 +236,7 @@ export function NeetToolkitPage() {
                     <div>
                       <div className="flex items-center justify-between gap-2">
                         <h3 className="text-sm font-semibold text-[#171B1A] dark:text-white">
-                          Assertion–Reason Mode
+                          Assertionâ€“Reason Mode
                         </h3>
                         <span className="rounded-md bg-[#D9F0E8] px-2 py-0.5 text-[10px] font-semibold text-[#087F70]">
                           Interactive
@@ -278,7 +278,7 @@ export function NeetToolkitPage() {
                   ].map((row) => (
                     <div
                       key={row.k}
-                      className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#E3E9E5] bg-[#F8FAF8] px-3 py-2 dark:border-slate-800 dark:bg-slate-900/60"
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#E3E9E5] bg-[#F8FAF8] px-3 py-2 dark:border-slate-800 dark:bg-[#19221E]/60"
                     >
                       <span className="font-semibold text-[#171B1A] dark:text-white">{row.k}</span>
                       <select
@@ -300,7 +300,7 @@ export function NeetToolkitPage() {
                             matchSelected[row.k] === row.v ? 'text-[#087F70]' : 'text-[#F28C28]'
                           }`}
                         >
-                          {matchSelected[row.k] === row.v ? '✓ Correct' : '✗ Try again'}
+                          {matchSelected[row.k] === row.v ? 'âœ“ Correct' : 'âœ— Try again'}
                         </span>
                       )}
                     </div>
@@ -333,9 +333,9 @@ export function NeetToolkitPage() {
                     <ChevronDown className="h-4 w-4 text-[#626B67] transition-transform group-open:rotate-180" />
                   </summary>
                   <ul className="mt-2.5 space-y-1 text-xs text-[#626B67] dark:text-slate-300">
-                    <li>• Force: [M¹ L¹ T⁻²] (Newton)</li>
-                    <li>• Energy / Work: [M¹ L² T⁻²] (Joule)</li>
-                    <li>• Planck&apos;s Constant (h): [M¹ L² T⁻¹]</li>
+                    <li>â€¢ Force: [MÂ¹ LÂ¹ Tâ»Â²] (Newton)</li>
+                    <li>â€¢ Energy / Work: [MÂ¹ LÂ² Tâ»Â²] (Joule)</li>
+                    <li>â€¢ Planck&apos;s Constant (h): [MÂ¹ LÂ² Tâ»Â¹]</li>
                   </ul>
                 </details>
               )}
@@ -347,9 +347,9 @@ export function NeetToolkitPage() {
                     <ChevronDown className="h-4 w-4 text-[#626B67] transition-transform group-open:rotate-180" />
                   </summary>
                   <ul className="mt-2.5 space-y-1 text-xs text-[#626B67] dark:text-slate-300">
-                    <li>• <strong className="text-[#171B1A] dark:text-white">Aldol:</strong> α-H aldehyde/ketone + dil. NaOH → β-hydroxy</li>
-                    <li>• <strong className="text-[#171B1A] dark:text-white">Cannizzaro:</strong> No α-H aldehyde + conc. NaOH → Alcohol + Salt</li>
-                    <li>• <strong className="text-[#171B1A] dark:text-white">Wurtz:</strong> R-X + 2Na (dry ether) → R-R</li>
+                    <li>â€¢ <strong className="text-[#171B1A] dark:text-white">Aldol:</strong> Î±-H aldehyde/ketone + dil. NaOH â†’ Î²-hydroxy</li>
+                    <li>â€¢ <strong className="text-[#171B1A] dark:text-white">Cannizzaro:</strong> No Î±-H aldehyde + conc. NaOH â†’ Alcohol + Salt</li>
+                    <li>â€¢ <strong className="text-[#171B1A] dark:text-white">Wurtz:</strong> R-X + 2Na (dry ether) â†’ R-R</li>
                   </ul>
                 </details>
               )}
@@ -361,7 +361,7 @@ export function NeetToolkitPage() {
                     <ChevronDown className="h-4 w-4 text-[#626B67] transition-transform group-open:rotate-180" />
                   </summary>
                   <p className="mt-2.5 text-xs text-[#626B67] dark:text-slate-300">
-                    IE₁: N &gt; O (half-filled 2p³), Be &gt; B (2s²). Electron Affinity: Cl &gt; F.
+                    IEâ‚: N &gt; O (half-filled 2pÂ³), Be &gt; B (2sÂ²). Electron Affinity: Cl &gt; F.
                   </p>
                 </details>
               )}
@@ -373,7 +373,7 @@ export function NeetToolkitPage() {
                     <ChevronDown className="h-4 w-4 text-[#626B67] transition-transform group-open:rotate-180" />
                   </summary>
                   <p className="mt-2.5 text-xs text-[#626B67] dark:text-slate-300">
-                    Always convert cm → m, g → kg first. Cr ([Ar] 3d⁵ 4s¹) &amp; Cu ([Ar] 3d¹⁰ 4s¹).
+                    Always convert cm â†’ m, g â†’ kg first. Cr ([Ar] 3dâµ 4sÂ¹) &amp; Cu ([Ar] 3dÂ¹â° 4sÂ¹).
                   </p>
                 </details>
               )}
@@ -395,13 +395,13 @@ export function NeetToolkitPage() {
           </p>
           <div className="mt-2.5 flex flex-wrap gap-2 text-xs">
             {[
-              { label: 'Cutoff & OMR Calculator → Analytics', to: '/analytics' },
-              { label: 'High-Weightage & Pattern → Mock Tests', to: '/mock-tests' },
-              { label: 'Checklist & Partner → Study Planner', to: '/study-planner' },
-              { label: 'Session Log → Study Tracker', to: '/tracker' },
-              { label: 'Mnemonics & Audio → Revision Centre', to: '/revision-centre' },
-              { label: 'Cheat Sheets & Print → Notes', to: '/notes-bank' },
-              { label: 'View & Battery Saver → Settings', to: '/settings' },
+              { label: 'Cutoff & OMR Calculator â†’ Analytics', to: '/analytics' },
+              { label: 'High-Weightage & Pattern â†’ Mock Tests', to: '/mock-tests' },
+              { label: 'Checklist & Partner â†’ Study Planner', to: '/study-planner' },
+              { label: 'Session Log â†’ Study Tracker', to: '/tracker' },
+              { label: 'Mnemonics & Audio â†’ Revision Centre', to: '/revision-centre' },
+              { label: 'Cheat Sheets & Print â†’ Notes', to: '/notes-bank' },
+              { label: 'View & Battery Saver â†’ Settings', to: '/settings' },
             ].map((item) => (
               <Link
                 key={item.to}

@@ -43,7 +43,7 @@ export default function PhyHackPage() {
 
   return (
     <AppShell
-      title="Phy Hack — NCERT Physics"
+      title="Phy Hack â€” NCERT Physics"
       subtitle="Official NCERT Solved Examples & Exercises in interactive MCQ format"
       hideMobileBottomNav={zenMode}
     >
@@ -61,11 +61,11 @@ export default function PhyHackPage() {
                   setSelectedSlug(ch.slug)
                   setQFilter('all')
                 }}
-                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:border-indigo-400 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
+                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:border-indigo-400 hover:shadow-md dark:border-slate-800 dark:bg-[#19221E]"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-md bg-indigo-500/10 px-2 py-0.5 text-[11px] font-bold text-indigo-700 dark:text-indigo-300">
+                    <span className="rounded-md bg-indigo-500/10 px-2 py-0.5 text-[11px] font-bold text-indigo-700 dark:text-[#20A889]">
                       Class {ch.classLevel}
                     </span>
                     <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
@@ -88,7 +88,7 @@ export default function PhyHackPage() {
           </div>
         ) : (
           <>
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm dark:border-slate-800 dark:bg-[#19221E]">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
@@ -187,7 +187,7 @@ export default function PhyHackPage() {
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
                   <span>
-                    Question {cardIndex + 1} of {filteredItems.length} · Keys: 1–4 select, ←/→ navigate
+                    Question {cardIndex + 1} of {filteredItems.length} Â· Keys: 1â€“4 select, â†/â†’ navigate
                   </span>
                   <div className="flex items-center gap-1.5">
                     <button
@@ -219,9 +219,9 @@ export default function PhyHackPage() {
 
             <div className="space-y-4">
               {filteredItems.length === 0 ? (
-                <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center text-sm font-semibold text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200">
+                <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center text-sm font-semibold text-slate-700 dark:border-slate-800 dark:bg-[#19221E] dark:text-slate-200">
                   {qFilter === 'wrong'
-                    ? '0 mistakes in this chapter! Great job 🎉'
+                    ? '0 mistakes in this chapter! Great job ðŸŽ‰'
                     : 'All questions attempted in this chapter!'}
                 </div>
               ) : (
@@ -235,14 +235,14 @@ export default function PhyHackPage() {
                 return (
                   <div
                     key={item.id}
-                    className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+                    className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#19221E]"
                   >
                     <div className="mb-2 flex items-center justify-between gap-2">
                       <span className="rounded-lg bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                         Q{displayNum}
                       </span>
                       {item.tag && (
-                        <span className="rounded-full bg-indigo-500/10 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700 dark:text-indigo-300">
+                        <span className="rounded-full bg-indigo-500/10 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700 dark:text-[#20A889]">
                           {item.tag}
                         </span>
                       )}
@@ -309,7 +309,7 @@ export default function PhyHackPage() {
                       <div className="mt-3 flex justify-end">
                         <Link
                           to={`/ai-tutor?subject=Physics&q=${encodeURIComponent(`Explain this NEET Physics question step-by-step:\n${item.question}\nCorrect answer: ${item.options[item.answerIndex]}`)}`}
-                          className="inline-flex items-center gap-1 rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700 hover:bg-indigo-100 dark:bg-indigo-950/50 dark:text-indigo-300"
+                          className="inline-flex items-center gap-1 rounded-lg bg-[#D9F0E8]/70 px-2.5 py-1 text-xs font-semibold text-[#087F70] hover:bg-[#D9F0E8] dark:bg-[#173D33] dark:text-[#20A889]"
                         >
                           <Sparkles className="h-3.5 w-3.5" /> Explain with AI
                         </Link>

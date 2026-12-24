@@ -26,7 +26,7 @@ export default function ChemHackPage() {
 
   return (
     <AppShell
-      title="Chem Hack — NCERT Chemistry"
+      title="Chem Hack â€” NCERT Chemistry"
       subtitle="High-yield NCERT Physical, Organic & Inorganic Chemistry in interactive MCQ format"
     >
       <div className="mx-auto max-w-4xl space-y-4">
@@ -40,7 +40,7 @@ export default function ChemHackPage() {
                   key={ch.slug}
                   type="button"
                   onClick={() => setSelectedSlug(ch.slug)}
-                  className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:border-amber-400 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
+                  className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:border-amber-400 hover:shadow-md dark:border-slate-800 dark:bg-[#19221E]"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
@@ -65,7 +65,7 @@ export default function ChemHackPage() {
           </div>
         ) : (
           <>
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm dark:border-slate-800 dark:bg-[#19221E]">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
@@ -100,7 +100,7 @@ export default function ChemHackPage() {
             {viewMode === 'focus' && (
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-                  <span>Question {cardIndex + 1} of {activeChapter.items.length} · Keys: 1–4 select, ←/→ navigate</span>
+                  <span>Question {cardIndex + 1} of {activeChapter.items.length} Â· Keys: 1â€“4 select, â†/â†’ navigate</span>
                   <div className="flex items-center gap-1.5">
                     <button type="button" disabled={cardIndex === 0} onClick={() => setCardIndex((i) => Math.max(0, i - 1))} className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 font-semibold text-slate-700 disabled:opacity-40 dark:border-slate-700 dark:text-slate-200"><ChevronLeft className="h-3.5 w-3.5" /> Prev</button>
                     <button type="button" disabled={cardIndex >= activeChapter.items.length - 1} onClick={() => setCardIndex((i) => Math.min(activeChapter.items.length - 1, i + 1))} className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 font-semibold text-slate-700 disabled:opacity-40 dark:border-slate-700 dark:text-slate-200">Next <ChevronRight className="h-3.5 w-3.5" /></button>
@@ -116,7 +116,7 @@ export default function ChemHackPage() {
                 const chosen = answers[item.id]
                 const hasChosen = chosen !== undefined
                 return (
-                  <div key={item.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                  <div key={item.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#19221E]">
                     <div className="mb-2 flex items-center justify-between gap-2">
                       <span className="rounded-lg bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">Q{displayNum}</span>
                       <span className="rounded-full bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-bold text-amber-700 dark:text-amber-300">{item.tag}</span>

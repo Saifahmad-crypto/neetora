@@ -125,7 +125,7 @@ export function AdminSecurityPanel({
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
       {/* Left: 2FA + Security Hardening Checklist */}
       <div className="space-y-5 lg:col-span-5">
-        <div className="rounded-xl border border-slate-200 bg-white/95 p-5 dark:border-slate-800 dark:bg-slate-900/80">
+        <div className="rounded-xl border border-slate-200 bg-white/95 p-5 dark:border-slate-800 dark:bg-[#19221E]/80">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <KeyRound className="h-4.5 w-4.5 text-teal-600" />
@@ -193,7 +193,7 @@ export function AdminSecurityPanel({
                 value={verifyCode}
                 onChange={(e) => setVerifyCode(e.target.value.replace(/\D/g, ''))}
                 placeholder="Enter 6-digit code"
-                className="w-full rounded-xl border border-black/10 bg-[#f8f9fa] px-3 py-2 text-center font-mono text-sm tracking-[0.3em] dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                className="w-full rounded-xl border border-black/10 bg-[#f8f9fa] px-3 py-2 text-center font-mono text-sm tracking-[0.3em] dark:border-slate-700 dark:bg-[#111815] dark:text-white"
               />
               <button
                 type="submit"
@@ -217,7 +217,7 @@ export function AdminSecurityPanel({
         </div>
 
         {/* Security Architecture Status */}
-        <div className="rounded-xl border border-slate-200 bg-white/95 p-5 dark:border-slate-800 dark:bg-slate-900/80">
+        <div className="rounded-xl border border-slate-200 bg-white/95 p-5 dark:border-slate-800 dark:bg-[#19221E]/80">
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-4.5 w-4.5 text-teal-600" />
             <h3 className="text-sm font-bold text-[#111111] dark:text-slate-50">
@@ -251,7 +251,7 @@ export function AdminSecurityPanel({
       </div>
 
       {/* Right: Audit Logs */}
-      <div className="rounded-3xl border border-black/[0.06] bg-white/90 p-5 shadow-xs lg:col-span-7 dark:border-slate-800 dark:bg-slate-900/80">
+      <div className="rounded-3xl border border-black/[0.06] bg-white/90 p-5 shadow-xs lg:col-span-7 dark:border-slate-800 dark:bg-[#19221E]/80">
         <div className="flex items-center gap-2">
           <History className="h-4.5 w-4.5 text-teal-600" />
           <h2 className="text-sm font-bold text-[#111111] dark:text-slate-50">
@@ -263,7 +263,7 @@ export function AdminSecurityPanel({
         </p>
 
         {auditLogs.length === 0 ? (
-          <p className="mt-4 rounded-2xl bg-[#f8f9fa] p-6 text-center text-xs text-[#6b7280] dark:bg-slate-950/60 dark:text-slate-400">
+          <p className="mt-4 rounded-2xl bg-[#f8f9fa] p-6 text-center text-xs text-[#6b7280] dark:bg-[#111815]/60 dark:text-slate-400">
             No audit events recorded yet. Run <code>supabase/admin_security.sql</code> in Supabase SQL Editor if you haven&apos;t yet.
           </p>
         ) : (
@@ -271,13 +271,13 @@ export function AdminSecurityPanel({
             {auditLogs.map((log) => (
               <div
                 key={log.id}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-black/[0.05] bg-[#f8f9fa] px-3.5 py-2.5 text-xs dark:border-slate-800 dark:bg-slate-950/60"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-black/[0.05] bg-[#f8f9fa] px-3.5 py-2.5 text-xs dark:border-slate-800 dark:bg-[#111815]/60"
               >
                 <div>
                   <span className="font-mono text-[11px] font-semibold text-teal-700 dark:text-teal-300">
                     {log.action}
                   </span>
-                  <span className="mx-1.5 text-[#475569] dark:text-slate-400">·</span>
+                  <span className="mx-1.5 text-[#475569] dark:text-slate-400">Â·</span>
                   <span className="text-[#52525b] dark:text-slate-300">
                     {log.target_type} {log.target_id ? `(${log.target_id.slice(0, 8)}...)` : ''}
                   </span>

@@ -4,9 +4,9 @@ import { showToast } from '../ui/Toast'
 import { FunChallengesPack } from './FunChallengesPack'
 
 const MOODS = [
-  { emoji: '🔥', label: 'Ready', tip: 'Full Josh! Aaj 50 PYQs + 1 BioHack chapter khatam karo!' },
-  { emoji: '😴', label: 'Tired', tip: 'Koi baat nahi — bas 10 min Audio TTS ya 15 BioHack cards kar lo.' },
-  { emoji: '😰', label: 'Stressed', tip: 'Deep breath! Sirf apna strongest subject 20 min revise karo, confidence wapas aayega.' },
+  { emoji: 'ðŸ”¥', label: 'Ready', tip: 'Full Josh! Aaj 50 PYQs + 1 BioHack chapter khatam karo!' },
+  { emoji: 'ðŸ˜´', label: 'Tired', tip: 'Koi baat nahi â€” bas 10 min Audio TTS ya 15 BioHack cards kar lo.' },
+  { emoji: 'ðŸ˜°', label: 'Stressed', tip: 'Deep breath! Sirf apna strongest subject 20 min revise karo, confidence wapas aayega.' },
 ] as const
 
 const WHEEL_REWARDS = ['+50 Bonus XP', '1 Streak Freeze', '5-Q Bio Sprint', '+100 XP Jackpot!']
@@ -18,7 +18,7 @@ const LUCKY_CHAPTERS = [
   'Chemical Bonding',
   'Plant Kingdom',
 ]
-const MEMORY_PAIRS = ['🧬', '🫀', '🧠', '🦠', '🧬', '🫀', '🧠', '🦠']
+const MEMORY_PAIRS = ['ðŸ§¬', 'ðŸ«€', 'ðŸ§ ', 'ðŸ¦ ', 'ðŸ§¬', 'ðŸ«€', 'ðŸ§ ', 'ðŸ¦ ']
 
 export function FunStudyZone() {
   const [moodIdx, setMoodIdx] = useState<number | null>(null)
@@ -99,7 +99,7 @@ export function FunStudyZone() {
             <h3 className="text-sm font-bold">Doctor Coat Rank</h3>
           </div>
           <p className="mt-2 text-xs text-slate-600 dark:text-slate-300">
-            Aspirant → <strong>Intern (100+ Qs)</strong> → Resident (500+ Qs) → AIIMS Surgeon (1000+ Qs)
+            Aspirant â†’ <strong>Intern (100+ Qs)</strong> â†’ Resident (500+ Qs) â†’ AIIMS Surgeon (1000+ Qs)
           </p>
         </div>
       </div>
@@ -136,7 +136,7 @@ export function FunStudyZone() {
             <h3 className="text-sm font-bold">Dream College Card</h3>
           </div>
           <p className="mt-2 text-xs font-semibold text-slate-800 dark:text-slate-200">
-            🏥 Target: AIIMS Delhi · Future Doctor 🩺
+            ðŸ¥ Target: AIIMS Delhi Â· Future Doctor ðŸ©º
           </p>
         </div>
       </div>
@@ -176,7 +176,7 @@ export function FunStudyZone() {
                     }
                   }
                 }}
-                className="flex h-12 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-lg font-bold dark:border-slate-700 dark:bg-slate-900"
+                className="flex h-12 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-lg font-bold dark:border-slate-700 dark:bg-[#19221E]"
               >
                 {isOpen ? emoji : '?'}
               </button>
@@ -193,13 +193,13 @@ export function FunStudyZone() {
               value={drName}
               onChange={(e) => setDrName(e.target.value)}
               placeholder="Your Name"
-              className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 outline-none dark:border-slate-700 dark:bg-slate-900"
+              className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 outline-none dark:border-slate-700 dark:bg-[#19221E]"
             />
             <button
               type="button"
               onClick={() => {
                 navigator.clipboard?.writeText(
-                  `🩺 Dr. ${drName || 'Aspirant'} · NEET 2026 Future Doctor`,
+                  `ðŸ©º Dr. ${drName || 'Aspirant'} Â· NEET 2026 Future Doctor`,
                 )
                 showToast('Future Doctor badge copied!')
               }}
@@ -209,7 +209,7 @@ export function FunStudyZone() {
             </button>
           </div>
           <p className="mt-2 text-xs font-bold text-emerald-700 dark:text-emerald-400">
-            🩺 Dr. {drName || 'Aspirant'} · NEET 2026
+            ðŸ©º Dr. {drName || 'Aspirant'} Â· NEET 2026
           </p>
         </div>
 

@@ -348,7 +348,7 @@ export function SettingsPage() {
               )}
               <Link
                 to="/privacy"
-                className="rounded-xl border border-[#E3E9E5] bg-white px-3.5 py-2 text-xs font-semibold text-[#626B67] hover:text-[#171B1A] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+                className="rounded-xl border border-[#E3E9E5] bg-white px-3.5 py-2 text-xs font-semibold text-[#626B67] hover:text-[#171B1A] dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-300"
               >
                 Privacy Policy
               </Link>
@@ -392,7 +392,7 @@ export function SettingsPage() {
             <button
               type="button"
               onClick={() => setConfirmReset(true)}
-              className="inline-flex min-h-[40px] shrink-0 cursor-pointer items-center justify-center rounded-xl border border-rose-300 bg-white px-4 py-2 text-xs font-semibold text-rose-600 transition-colors hover:bg-rose-50 dark:border-rose-800 dark:bg-slate-900 dark:text-rose-400"
+              className="inline-flex min-h-[40px] shrink-0 cursor-pointer items-center justify-center rounded-xl border border-rose-300 bg-white px-4 py-2 text-xs font-semibold text-rose-600 transition-colors hover:bg-rose-50 dark:border-rose-800 dark:bg-[#19221E] dark:text-rose-400"
             >
               Reset Progress
             </button>
@@ -436,7 +436,7 @@ export function SettingsPage() {
 
       {confirmReset && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="w-full max-w-sm rounded-2xl border border-[#E3E9E5] bg-white p-5 shadow-xl dark:border-slate-800 dark:bg-slate-900">
+          <div className="w-full max-w-sm rounded-2xl border border-[#E3E9E5] bg-white p-5 shadow-xl dark:border-slate-800 dark:bg-[#19221E]">
             <div className="mb-2 flex items-center justify-between">
               <h4 className="text-sm font-semibold text-[#171B1A] dark:text-white">
                 Reset all progress?

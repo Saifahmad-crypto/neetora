@@ -48,7 +48,7 @@ export function ScratchpadDrawer() {
         <PenTool className="h-3.5 w-3.5" /> Rough Pad
       </button>
       {open && (
-        <div className="mt-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-lg dark:border-slate-700 dark:bg-slate-900">
+        <div className="mt-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-lg dark:border-slate-700 dark:bg-[#19221E]">
           <div className="mb-2 flex items-center justify-between">
             <span className="text-xs font-bold text-slate-700 dark:text-slate-200">Rough Work Scratchpad</span>
             <div className="flex items-center gap-2">
@@ -68,7 +68,7 @@ export function ScratchpadDrawer() {
             onPointerMove={onMove}
             onPointerUp={() => { drawing.current = false }}
             onPointerLeave={() => { drawing.current = false }}
-            className="w-full touch-none rounded-xl border border-dashed border-slate-300 bg-slate-50 dark:border-slate-700 dark:bg-slate-950"
+            className="w-full touch-none rounded-xl border border-dashed border-slate-300 bg-slate-50 dark:border-slate-700 dark:bg-[#111815]"
           />
         </div>
       )}

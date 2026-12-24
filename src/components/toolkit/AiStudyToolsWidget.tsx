@@ -45,7 +45,7 @@ export function AiStudyToolsWidget() {
           value={keyword}
           onChange={(e) => setKeyword(e.target.value)}
           placeholder="Type keyword (e.g. RuBisCO, Gauss, Mitosis)..."
-          className="mt-3 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-emerald-600 dark:border-slate-700 dark:bg-slate-900"
+          className="mt-3 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-emerald-600 dark:border-slate-700 dark:bg-[#19221E]"
         />
         {lineMatches.length > 0 && (
           <div className="mt-3 space-y-1.5 text-xs">
@@ -78,7 +78,7 @@ export function AiStudyToolsWidget() {
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
             placeholder="Enter topic..."
-            className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 outline-none dark:border-slate-700 dark:bg-slate-900"
+            className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 outline-none dark:border-slate-700 dark:bg-[#19221E]"
           />
           <button
             type="button"
@@ -91,7 +91,7 @@ export function AiStudyToolsWidget() {
         {cards.length > 0 && (
           <ul className="mt-3 space-y-1 text-xs text-slate-700 dark:text-slate-200">
             {cards.map((c, i) => (
-              <li key={i} className="rounded-lg bg-slate-50 px-3 py-1.5 dark:bg-slate-900">
+              <li key={i} className="rounded-lg bg-slate-50 px-3 py-1.5 dark:bg-[#19221E]">
                 {c}
               </li>
             ))}

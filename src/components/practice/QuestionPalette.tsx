@@ -32,7 +32,7 @@ export function QuestionPalette({
         Palette ({Object.keys(answers).filter((k) => items.some((i) => i.id === k)).length}/{items.length})
       </button>
       {open && (
-        <div className="mt-2 grid grid-cols-8 gap-1.5 rounded-2xl border border-slate-200 bg-white p-3 shadow-lg sm:grid-cols-10 dark:border-slate-700 dark:bg-slate-900">
+        <div className="mt-2 grid grid-cols-8 gap-1.5 rounded-2xl border border-slate-200 bg-white p-3 shadow-lg sm:grid-cols-10 dark:border-slate-700 dark:bg-[#19221E]">
           {items.map((item, idx) => {
             const chosen = answers[item.id]
             const isCurrent = idx === currentIndex

@@ -17,10 +17,10 @@ interface CustomQ {
 function gatherPool(mode: 'all' | 'diagram' | 'statement'): CustomQ[] {
   const all: CustomQ[] = [
     ...PHYHACK_CHAPTERS.flatMap((c) =>
-      c.items.map((i) => ({ ...i, id: `c-ph-${i.id}`, source: `Phy Hack · ${c.title}` })),
+      c.items.map((i) => ({ ...i, id: `c-ph-${i.id}`, source: `Phy Hack Â· ${c.title}` })),
     ),
     ...JEE_PRACTICE_CHAPTERS.flatMap((c) =>
-      c.items.map((i) => ({ ...i, id: `c-jee-${i.id}`, source: `JEE · ${c.title}` })),
+      c.items.map((i) => ({ ...i, id: `c-jee-${i.id}`, source: `JEE Â· ${c.title}` })),
     ),
     ...PRACTICE_SHEETS.flatMap((s) =>
       s.items
@@ -162,12 +162,12 @@ export function CustomTestBuilderCard() {
           return (
             <div key={q.id} className="rounded-xl border border-slate-200 p-3.5 dark:border-slate-800">
               <p className="mb-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                Q{idx + 1} · {q.source}
+                Q{idx + 1} Â· {q.source}
               </p>
               <p className="mb-2 text-base font-medium leading-relaxed text-slate-900 dark:text-slate-100">{q.question}</p>
               {q.diagramSvg && (
                 <div
-                  className="my-2 flex justify-center rounded-xl border border-slate-200 bg-slate-50 p-2 dark:border-slate-800 dark:bg-slate-950/60"
+                  className="my-2 flex justify-center rounded-xl border border-slate-200 bg-slate-50 p-2 dark:border-slate-800 dark:bg-[#111815]/60"
                   dangerouslySetInnerHTML={{ __html: q.diagramSvg }}
                 />
               )}
@@ -180,7 +180,7 @@ export function CustomTestBuilderCard() {
                     if (isCorrect) cls = 'border-emerald-500 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200'
                     else if (isSelected) cls = 'border-rose-500 bg-rose-50 text-rose-800 dark:bg-rose-950/40 dark:text-rose-200'
                   } else if (isSelected) {
-                    cls = 'border-indigo-500 bg-indigo-50 text-indigo-800 dark:bg-indigo-950/40 dark:text-indigo-200'
+                    cls = 'border-[#087F70] bg-[#D9F0E8]/70 text-[#087F70] dark:border-[#20A889] dark:bg-[#173D33] dark:text-[#F1F5F2]'
                   }
                   return (
                     <button

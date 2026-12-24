@@ -62,7 +62,7 @@ export function StudentPowerHub() {
             value={newDoubt}
             onChange={(e) => setNewDoubt(e.target.value)}
             placeholder="Save a doubt or NCERT note..."
-            className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 outline-none dark:border-slate-700 dark:bg-slate-900"
+            className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 outline-none dark:border-slate-700 dark:bg-[#19221E]"
           />
           <button
             type="button"
@@ -82,7 +82,7 @@ export function StudentPowerHub() {
           {doubts.map((d, i) => (
             <li
               key={i}
-              className="flex items-center justify-between gap-2 rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-900"
+              className="flex items-center justify-between gap-2 rounded-xl bg-slate-50 px-3 py-2 dark:bg-[#19221E]"
             >
               <span>{d}</span>
               <button
@@ -138,14 +138,14 @@ export function StudentPowerHub() {
             value={centre.name}
             onChange={(e) => setCentre((c) => ({ ...c, name: e.target.value }))}
             placeholder="Exam Centre Name & City"
-            className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 outline-none dark:border-slate-700 dark:bg-slate-900"
+            className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 outline-none dark:border-slate-700 dark:bg-[#19221E]"
           />
           <input
             type="text"
             value={centre.time}
             onChange={(e) => setCentre((c) => ({ ...c, time: e.target.value }))}
             placeholder="Reporting Time (e.g. 01:30 PM)"
-            className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 outline-none dark:border-slate-700 dark:bg-slate-900"
+            className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 outline-none dark:border-slate-700 dark:bg-[#19221E]"
           />
         </div>
       </div>

@@ -51,12 +51,12 @@ export function InstallPwaBanner() {
 
   if (updateWaiting) {
     return (
-      <div className="mb-4 flex items-center justify-between gap-3 rounded-2xl border border-indigo-200 bg-indigo-50 px-4 py-2.5 text-xs font-semibold text-indigo-900 dark:border-indigo-800/60 dark:bg-indigo-950/40 dark:text-indigo-200">
+      <div className="mb-4 flex items-center justify-between gap-3 rounded-2xl border border-[#087F70]/30 bg-[#D9F0E8]/70 px-4 py-2.5 text-xs font-semibold text-[#171B1A] dark:border-[#344139] dark:bg-[#173D33] dark:text-[#F1F5F2]">
         <span>New Neetoraa update available!</span>
         <button
           type="button"
           onClick={handleUpdate}
-          className="inline-flex items-center gap-1 rounded-lg bg-indigo-600 px-3 py-1 text-xs font-bold text-white hover:bg-indigo-700"
+          className="inline-flex items-center gap-1 rounded-lg bg-[#087F70] px-3 py-1 text-xs font-bold text-white hover:bg-[#06695C]"
         >
           <RefreshCw className="h-3.5 w-3.5" /> Update Now
         </button>

@@ -113,7 +113,7 @@ export function AdminPyqCmsPanel({
       {/* Add Custom PYQ Form */}
       <form
         onSubmit={handleCreate}
-        className="space-y-3 rounded-3xl border border-black/[0.06] bg-white/90 p-5 shadow-xs lg:col-span-5 dark:border-slate-800 dark:bg-slate-900/80"
+        className="space-y-3 rounded-3xl border border-black/[0.06] bg-white/90 p-5 shadow-xs lg:col-span-5 dark:border-slate-800 dark:bg-[#19221E]/80"
       >
         <div className="flex items-center gap-2">
           <Plus className="h-4 w-4 text-teal-600" />
@@ -133,7 +133,7 @@ export function AdminPyqCmsPanel({
                 setSubject(e.target.value as NeetSubject)
                 setChapter('')
               }}
-              className="w-full rounded-xl border border-black/10 bg-[#f8f9fa] px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+              className="w-full rounded-xl border border-black/10 bg-[#f8f9fa] px-3 py-2 text-xs dark:border-slate-700 dark:bg-[#111815] dark:text-slate-100"
             >
               {SUBJECTS.map((s) => (
                 <option key={s} value={s}>
@@ -152,7 +152,7 @@ export function AdminPyqCmsPanel({
               max={2035}
               value={year}
               onChange={(e) => setYear(Number(e.target.value))}
-              className="w-full rounded-xl border border-black/10 bg-[#f8f9fa] px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+              className="w-full rounded-xl border border-black/10 bg-[#f8f9fa] px-3 py-2 text-xs dark:border-slate-700 dark:bg-[#111815] dark:text-slate-100"
             />
           </div>
         </div>
@@ -167,7 +167,7 @@ export function AdminPyqCmsPanel({
             value={chapter}
             onChange={(e) => setChapter(e.target.value)}
             placeholder="Select or type chapter name"
-            className="w-full rounded-xl border border-black/10 bg-[#f8f9fa] px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            className="w-full rounded-xl border border-black/10 bg-[#f8f9fa] px-3 py-2 text-xs dark:border-slate-700 dark:bg-[#111815] dark:text-slate-100"
           />
           <datalist id="admin-pyq-chapters">
             {chapterSuggestions.map((ch) => (
@@ -185,7 +185,7 @@ export function AdminPyqCmsPanel({
             value={questionText}
             onChange={(e) => setQuestionText(e.target.value)}
             placeholder="Enter NCERT-aligned NEET question..."
-            className="w-full rounded-xl border border-black/10 bg-[#f8f9fa] px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            className="w-full rounded-xl border border-black/10 bg-[#f8f9fa] px-3 py-2 text-xs dark:border-slate-700 dark:bg-[#111815] dark:text-slate-100"
           />
         </div>
 
@@ -199,7 +199,7 @@ export function AdminPyqCmsPanel({
                 value={val}
                 onChange={(e) => setters[idx](e.target.value)}
                 placeholder={`Option ${String.fromCharCode(65 + idx)}`}
-                className="rounded-xl border border-black/10 bg-[#f8f9fa] px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                className="rounded-xl border border-black/10 bg-[#f8f9fa] px-3 py-2 text-xs dark:border-slate-700 dark:bg-[#111815] dark:text-slate-100"
               />
             )
           })}
@@ -213,7 +213,7 @@ export function AdminPyqCmsPanel({
             <select
               value={correctOption}
               onChange={(e) => setCorrectOption(Number(e.target.value))}
-              className="w-full rounded-xl border border-black/10 bg-[#f8f9fa] px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+              className="w-full rounded-xl border border-black/10 bg-[#f8f9fa] px-3 py-2 text-xs dark:border-slate-700 dark:bg-[#111815] dark:text-slate-100"
             >
               <option value={0}>Option A</option>
               <option value={1}>Option B</option>
@@ -240,7 +240,7 @@ export function AdminPyqCmsPanel({
             value={explanation}
             onChange={(e) => setExplanation(e.target.value)}
             placeholder="Brief NCERT reference or solution..."
-            className="w-full rounded-xl border border-black/10 bg-[#f8f9fa] px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            className="w-full rounded-xl border border-black/10 bg-[#f8f9fa] px-3 py-2 text-xs dark:border-slate-700 dark:bg-[#111815] dark:text-slate-100"
           />
         </div>
 
@@ -255,7 +255,7 @@ export function AdminPyqCmsPanel({
       </form>
 
       {/* Custom PYQ List */}
-      <div className="space-y-3 rounded-3xl border border-black/[0.06] bg-white/90 p-5 shadow-xs lg:col-span-7 dark:border-slate-800 dark:bg-slate-900/80">
+      <div className="space-y-3 rounded-3xl border border-black/[0.06] bg-white/90 p-5 shadow-xs lg:col-span-7 dark:border-slate-800 dark:bg-[#19221E]/80">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <BookOpen className="h-4 w-4 text-teal-600" />
@@ -266,7 +266,7 @@ export function AdminPyqCmsPanel({
         </div>
 
         {pyqs.length === 0 ? (
-          <p className="rounded-2xl bg-[#f8f9fa] p-6 text-center text-xs text-[#6b7280] dark:bg-slate-950/60 dark:text-slate-400">
+          <p className="rounded-2xl bg-[#f8f9fa] p-6 text-center text-xs text-[#6b7280] dark:bg-[#111815]/60 dark:text-slate-400">
             No custom PYQs added yet. Use the form on the left to add new questions.
           </p>
         ) : (
@@ -274,11 +274,11 @@ export function AdminPyqCmsPanel({
             {pyqs.map((q) => (
               <div
                 key={q.id}
-                className="rounded-2xl border border-black/[0.06] bg-[#f8f9fa] p-4 dark:border-slate-800 dark:bg-slate-950/60"
+                className="rounded-2xl border border-black/[0.06] bg-[#f8f9fa] p-4 dark:border-slate-800 dark:bg-[#111815]/60"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-[11px] font-semibold text-teal-700 dark:text-teal-300">
-                    {q.subject} · {q.chapter} ({q.year})
+                    {q.subject} Â· {q.chapter} ({q.year})
                   </span>
                   <div className="flex items-center gap-2">
                     <button

@@ -64,7 +64,7 @@ function FounderSocialLinks() {
             href={item.href}
             target={item.href.startsWith('http') ? '_blank' : undefined}
             rel={item.href.startsWith('http') ? 'noreferrer' : undefined}
-            className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:text-[#111111] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+            className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:text-[#111111] dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-200"
           >
             <Icon className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{item.label}</span>
@@ -83,7 +83,7 @@ export function StaticInfoPage({ kind }: { kind: StaticPageKind }) {
     return (
       <AppShell
         title="About NEETORA"
-        subtitle="Built by Saif Ahmad · Free, NCERT-exact NEET UG practice"
+        subtitle="Built by Saif Ahmad Â· Free, NCERT-exact NEET UG practice"
       >
         <article className="max-w-3xl space-y-6 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800 dark:bg-[#19221E]">
           <div className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-[#f8f9fa] p-5 sm:flex-row sm:items-center dark:border-slate-800 dark:bg-[#222D27]">
@@ -107,7 +107,7 @@ export function StaticInfoPage({ kind }: { kind: StaticPageKind }) {
           <div className="space-y-3">
             <div className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
               <BookOpen className="h-3.5 w-3.5 text-teal-600" aria-hidden="true" />
-              <span>NTA NEET 2027 · Class 11 &amp; 12 NCERT</span>
+              <span>NTA NEET 2027 Â· Class 11 &amp; 12 NCERT</span>
             </div>
             <h3 className="text-xl font-bold text-[#111111] dark:text-white">
               Why I Built NEETORA
@@ -118,7 +118,7 @@ export function StaticInfoPage({ kind }: { kind: StaticPageKind }) {
               expensive subscriptions or buried under distracting ads. Now as an
               engineering student from Bihar, I built NEETORA so any aspirant can
               open a chapter, solve real NTA-pattern questions, review mistakes,
-              and track daily study hours — completely free, with instant guest
+              and track daily study hours â€” completely free, with instant guest
               mode to try right away and free sign-in to sync your progress
               across devices.
             </p>

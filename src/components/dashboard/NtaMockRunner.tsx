@@ -281,8 +281,8 @@ export function NtaMockRunner({
                 {mockTitle} Completed
               </h3>
               <p className="text-xs text-[#626B67] dark:text-slate-400">
-                Score: <strong className="text-[#171B1A] dark:text-white">{score}</strong> / {maxScore} ({accuracyPct}% acc) ·{' '}
-                {correctCount} Correct · {wrongCount} Wrong · {skippedCount} Skipped
+                Score: <strong className="text-[#171B1A] dark:text-white">{score}</strong> / {maxScore} ({accuracyPct}% acc) Â·{' '}
+                {correctCount} Correct Â· {wrongCount} Wrong Â· {skippedCount} Skipped
               </p>
             </div>
           </div>
@@ -318,12 +318,12 @@ export function NtaMockRunner({
 
         {/* Estimated Rank + Subject Breakdown */}
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-          <div className="rounded-xl border border-[#E3E9E5] bg-[#F8FAF8] p-4 lg:col-span-5 dark:border-slate-700 dark:bg-slate-900/60">
+          <div className="rounded-xl border border-[#E3E9E5] bg-[#F8FAF8] p-4 lg:col-span-5 dark:border-slate-700 dark:bg-[#19221E]/60">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-[#087F70] dark:text-emerald-400">
               Estimated NEET Rank (Projected {scaled720} / 720)
             </p>
             <p className="mt-1 text-base font-bold text-[#171B1A] dark:text-white">
-              {rankEst.rankBand} · {rankEst.percentile}
+              {rankEst.rankBand} Â· {rankEst.percentile}
             </p>
             <p className="mt-0.5 text-xs text-[#626B67] dark:text-slate-300">
               {rankEst.seatOutlook}
@@ -350,7 +350,7 @@ export function NtaMockRunner({
               {subjectBreakdown.map((sub) => (
                 <div
                   key={sub.subject}
-                  className="rounded-xl border border-[#E3E9E5] bg-[#F8FAF8] p-3.5 dark:border-slate-800 dark:bg-slate-900/60"
+                  className="rounded-xl border border-[#E3E9E5] bg-[#F8FAF8] p-3.5 dark:border-slate-800 dark:bg-[#19221E]/60"
                 >
                   <p className="text-xs font-semibold text-[#171B1A] dark:text-white">
                     {sub.subject}
@@ -359,7 +359,7 @@ export function NtaMockRunner({
                     {sub.score} <span className="text-xs font-normal text-[#626B67]">/ {sub.total * 4}</span>
                   </p>
                   <p className="mt-1 text-[11px] tabular-nums text-[#626B67] dark:text-slate-400">
-                    {sub.correct}✓ · {sub.wrong}✗ · {sub.skipped}–
+                    {sub.correct}âœ“ Â· {sub.wrong}âœ— Â· {sub.skipped}â€“
                   </p>
                 </div>
               ))}
@@ -412,11 +412,11 @@ export function NtaMockRunner({
                 return (
                   <article
                     key={q.id}
-                    className="rounded-xl border border-[#E3E9E5] bg-[#F8FAF8]/60 p-4 dark:border-slate-800 dark:bg-slate-900/50"
+                    className="rounded-xl border border-[#E3E9E5] bg-[#F8FAF8]/60 p-4 dark:border-slate-800 dark:bg-[#19221E]/50"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs font-semibold text-[#087F70] dark:text-emerald-400">
-                        Q{idx + 1} · {q.subject} ({q.chapter})
+                        Q{idx + 1} Â· {q.subject} ({q.chapter})
                       </span>
                       <div className="flex items-center gap-2">
                         {sec > 0 && (
@@ -454,7 +454,7 @@ export function NtaMockRunner({
                                 ? 'border-[#087F70] bg-[#D9F0E8]/70 font-semibold text-[#171B1A] dark:bg-emerald-950/50 dark:text-emerald-200'
                                 : isPicked
                                   ? 'border-rose-300 bg-rose-50 font-semibold text-rose-800 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-200'
-                                  : 'border-[#E3E9E5] bg-white text-[#626B67] dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300'
+                                  : 'border-[#E3E9E5] bg-white text-[#626B67] dark:border-slate-800 dark:bg-[#19221E] dark:text-slate-300'
                             }`}
                           >
                             <span className="mr-1.5 font-bold">
@@ -477,7 +477,7 @@ export function NtaMockRunner({
                           <>
                             Correct Option:{' '}
                             <strong className="text-[#087F70]">
-                              {q.correctIndex !== null ? String.fromCharCode(65 + q.correctIndex) : '—'}
+                              {q.correctIndex !== null ? String.fromCharCode(65 + q.correctIndex) : 'â€”'}
                             </strong>
                           </>
                         )}
@@ -486,7 +486,7 @@ export function NtaMockRunner({
                         to={`/ai-tutor?q=${encodeURIComponent(`Explain this NEET ${q.subject} question: ${q.question}`)}`}
                         className="shrink-0 font-semibold text-[#087F70] hover:underline dark:text-emerald-400"
                       >
-                        Ask AI Tutor →
+                        Ask AI Tutor â†’
                       </Link>
                     </div>
                   </article>
@@ -506,7 +506,7 @@ export function NtaMockRunner({
       <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 lg:col-span-8 dark:border-slate-800 dark:bg-[#19221E]">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
           <span className="text-xs font-semibold text-teal-600 dark:text-teal-400">
-            Question {currentIndex + 1} of {questions.length} ·{' '}
+            Question {currentIndex + 1} of {questions.length} Â·{' '}
             {currentQ.subject} ({currentQ.chapter})
           </span>
           <div className="flex flex-wrap items-center gap-2">

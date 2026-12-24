@@ -46,7 +46,7 @@ export function ForestFocusWidget() {
   const treeEmoji = pct >= 80 ? '🌳' : pct >= 35 ? '🌿' : '🌱'
 
   return (
-    <div className="rounded-3xl border border-emerald-200/80 bg-[#f2f8f4] p-6 text-center dark:border-emerald-900/50 dark:bg-[#0d1c16]">
+    <div className="rounded-2xl border border-emerald-200/80 bg-[#f2f8f4] p-4 text-center dark:border-emerald-900/50 dark:bg-[#0d1c16]">
       <div className="flex items-center justify-between">
         <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#144d2b] dark:text-emerald-300">
           <Sprout className="h-4 w-4" />
@@ -59,9 +59,9 @@ export function ForestFocusWidget() {
       </div>
 
       {/* Circular Ring + Growing Tree */}
-      <div className="mx-auto my-5 flex h-36 w-36 flex-col items-center justify-center rounded-full border-4 border-emerald-500/30 bg-white shadow-inner dark:bg-[#0a1510]">
-        <span className="text-4xl transition-transform">{treeEmoji}</span>
-        <span className="mt-1 font-mono text-xl font-bold text-[#144d2b] dark:text-emerald-200">
+      <div className="mx-auto my-3 flex h-24 w-24 flex-col items-center justify-center rounded-full border-4 border-emerald-500/30 bg-white shadow-inner dark:bg-[#0a1510]">
+        <span className="text-2xl transition-transform">{treeEmoji}</span>
+        <span className="mt-0.5 font-mono text-sm font-bold text-[#144d2b] dark:text-emerald-200">
           {mm}:{ss}
         </span>
       </div>

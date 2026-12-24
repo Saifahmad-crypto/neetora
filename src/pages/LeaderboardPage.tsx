@@ -1,8 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
 import { useMemo, useState } from 'react'
-import { Award, Flame, Medal, Trophy } from 'lucide-react'
+import { Award, Flame, Medal, Trophy, Users } from 'lucide-react'
 import { AppShell } from '../components/layout/AppShell'
 import { useAuth } from '../context/AuthContext'
+import { getSupabaseClient, isSupabaseConfigured } from '../lib/supabase'
 import { fetchMyAttempts } from '../services/examService'
 import { getStreakState } from '../services/localStore'
 import { fetchPracticeAttempts } from '../services/studyService'
@@ -10,14 +11,16 @@ import { ShareRankCard } from '../components/ui/ShareRankCard'
 
 type BoardTab = 'weekly' | 'all-time' | 'mocks'
 
-const BENCHMARK_COHORT = [
-  { id: 'b1', name: 'NEET Top 1% Benchmark', score: 685, qs: 1420, streak: 21, accuracy: 92 },
-  { id: 'b2', name: 'AIIMS Target Benchmark', score: 672, qs: 1310, streak: 18, accuracy: 90 },
-  { id: 'b3', name: 'Govt MBBS Safe Benchmark', score: 658, qs: 1190, streak: 14, accuracy: 88 },
-  { id: 'b4', name: 'State Quota Benchmark', score: 641, qs: 1050, streak: 12, accuracy: 86 },
-  { id: 'b5', name: 'Consistent Aspirant Benchmark', score: 625, qs: 980, streak: 9, accuracy: 85 },
-  { id: 'b6', name: 'Starter Milestone Benchmark', score: 610, qs: 890, streak: 7, accuracy: 83 },
-]
+interface LeaderboardRow {
+  id: string
+  name: string
+  targetYear: number | null
+  score: number | null
+  qs: number | null
+  streak: number | null
+  accuracy: number | null
+  isMe: boolean
+}
 
 function countLocalKeys(key: string): number {
   try {
@@ -47,6 +50,20 @@ export function LeaderboardPage() {
     staleTime: 60_000,
   })
 
+  const { data: realProfiles = [] } = useQuery({
+    queryKey: ['leaderboard-real-users'],
+    queryFn: async () => {
+      const { data, error } = await getSupabaseClient()
+        .from('student_profiles')
+        .select('id, full_name, neet_attempt_year')
+        .limit(50)
+      if (error || !data) return []
+      return data
+    },
+    enabled: isSupabaseConfigured,
+    staleTime: 60_000,
+  })
+
   const myStats = useMemo(() => {
     const localTotal =
       countLocalKeys('neetora_phyhack_answers') +
@@ -65,34 +82,50 @@ export function LeaderboardPage() {
     const bestScore = mockScores.length > 0 ? Math.max(...mockScores) : 0
     const streak = getStreakState().streakDays
 
-    const higherCount = BENCHMARK_COHORT.filter((b) => b.score > bestScore).length
-    const rank = qsSolved > 0 || bestScore > 0 ? higherCount + 1 : 0
-
-    return { qsSolved, accuracy, bestScore, streak, rank }
+    return { qsSolved, accuracy, bestScore, streak }
   }, [practiceAttempts, examAttempts])
 
-  const sortedRows = useMemo(() => {
-    const rows = [
-      ...BENCHMARK_COHORT.map((b) => ({ ...b, isMe: false })),
-      {
-        id: 'me',
-        name: `${myName} (You)`,
-        score: myStats.bestScore,
-        qs: myStats.qsSolved,
-        streak: myStats.streak,
-        accuracy: myStats.accuracy,
-        isMe: true,
-      },
-    ]
-    if (tab === 'mocks') return rows.sort((a, b) => b.score - a.score)
-    if (tab === 'all-time') return rows.sort((a, b) => b.qs - a.qs)
-    return rows.sort((a, b) => b.streak - a.streak)
-  }, [myName, myStats, tab])
+  const userRows = useMemo<LeaderboardRow[]>(() => {
+    const myRow: LeaderboardRow = {
+      id: user?.id ?? 'guest-me',
+      name: `${myName} (You)`,
+      targetYear: profile?.neet_attempt_year ?? 2027,
+      score: myStats.bestScore,
+      qs: myStats.qsSolved,
+      streak: myStats.streak,
+      accuracy: myStats.accuracy,
+      isMe: true,
+    }
+
+    const others: LeaderboardRow[] = realProfiles
+      .filter((p) => p.id !== user?.id)
+      .map((p, idx) => ({
+        id: p.id,
+        name: p.full_name || `NEET Aspirant ${idx + 1}`,
+        targetYear: p.neet_attempt_year ?? null,
+        score: null,
+        qs: null,
+        streak: null,
+        accuracy: null,
+        isMe: false,
+      }))
+
+    const combined = [myRow, ...others]
+    if (tab === 'mocks') {
+      return combined.sort((a, b) => (b.score ?? -1) - (a.score ?? -1))
+    }
+    if (tab === 'all-time') {
+      return combined.sort((a, b) => (b.qs ?? -1) - (a.qs ?? -1))
+    }
+    return combined.sort((a, b) => (b.streak ?? -1) - (a.streak ?? -1))
+  }, [user?.id, myName, profile?.neet_attempt_year, myStats, realProfiles, tab])
+
+  const myRank = userRows.findIndex((r) => r.isMe) + 1
 
   return (
     <AppShell
       title="Leaderboard"
-      subtitle="Compare your real progress against NEET target benchmarks"
+      subtitle="Real NEETORA aspirants and your verified study standing"
     >
       <div className="mx-auto max-w-4xl space-y-5">
         {/* Your Real Rank Summary */}
@@ -103,10 +136,10 @@ export function LeaderboardPage() {
             </div>
             <div>
               <p className="text-xs font-semibold text-[#087F70] dark:text-emerald-400">
-                Your Real Standing
+                Your Current Standing
               </p>
               <h2 className="text-base font-bold text-[#171B1A] dark:text-white">
-                {myName} · {myStats.rank > 0 ? `Benchmark Rank #${myStats.rank}` : 'Solve Qs to Rank'}
+                {myName} · Rank #{myRank} of {userRows.length}
               </h2>
             </div>
           </div>
@@ -134,7 +167,7 @@ export function LeaderboardPage() {
 
         <ShareRankCard
           name={myName}
-          rank={myStats.rank || 7}
+          rank={myRank}
           score={myStats.bestScore}
           accuracy={myStats.accuracy}
         />
@@ -163,15 +196,16 @@ export function LeaderboardPage() {
               </button>
             ))}
           </div>
-          <span className="text-[11px] font-medium text-[#626B67] dark:text-slate-400">
-            Your row uses live data · Others are NEET target benchmarks
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#626B67] dark:text-slate-400">
+            <Users className="h-3.5 w-3.5 text-[#087F70]" />
+            {userRows.length} {userRows.length === 1 ? 'user' : 'users'}
           </span>
         </div>
 
-        {/* Benchmark & Real User Standing List */}
+        {/* Real Users List */}
         <div className="overflow-hidden rounded-xl border border-[#E3E9E5] bg-white dark:border-slate-800 dark:bg-[#0d152a]">
           <div className="divide-y divide-[#E3E9E5] dark:divide-slate-800">
-            {sortedRows.map((c, idx) => (
+            {userRows.map((c, idx) => (
               <div
                 key={c.id}
                 className={`flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 text-xs ${
@@ -197,12 +231,20 @@ export function LeaderboardPage() {
                       {c.name}
                     </p>
                     <p className="flex items-center gap-2 text-[11px] text-[#626B67] dark:text-slate-400">
-                      <span className="inline-flex items-center gap-0.5">
-                        <Flame className="h-3 w-3 text-[#F28C28]" />
-                        {c.streak}d streak
-                      </span>
-                      <span>•</span>
-                      <span>{c.qs} Qs solved</span>
+                      {c.streak !== null ? (
+                        <>
+                          <span className="inline-flex items-center gap-0.5">
+                            <Flame className="h-3 w-3 text-[#F28C28]" />
+                            {c.streak}d streak
+                          </span>
+                          <span>•</span>
+                          <span>{c.qs ?? 0} Qs solved</span>
+                        </>
+                      ) : (
+                        <span>
+                          {c.targetYear ? `NEET ${c.targetYear} Aspirant` : 'Registered Aspirant'}
+                        </span>
+                      )}
                     </p>
                   </div>
                 </div>
@@ -210,10 +252,10 @@ export function LeaderboardPage() {
                 <div className="flex items-center gap-4">
                   <span className="inline-flex items-center gap-1 rounded-lg bg-[#D9F0E8] px-2.5 py-0.5 font-semibold text-[#087F70] dark:bg-emerald-950/40 dark:text-emerald-300">
                     <Award className="h-3 w-3" />
-                    {c.accuracy > 0 ? `${c.accuracy}%` : '—'}
+                    {c.accuracy !== null && c.accuracy > 0 ? `${c.accuracy}%` : '—'}
                   </span>
                   <span className="font-mono text-sm font-bold text-[#171B1A] dark:text-white">
-                    {c.score > 0 ? `${c.score}/720` : '—'}
+                    {c.score !== null && c.score > 0 ? `${c.score}/720` : '—'}
                   </span>
                 </div>
               </div>

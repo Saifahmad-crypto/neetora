@@ -186,8 +186,6 @@ export function FunStudyZone() {
         </div>
       </div>
 
-      {/* 5 & 6. Future Doctor Badge + Exam Hall Ambiance */}
-      <div className="grid gap-4 sm:grid-cols-2">
         <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
           <h3 className="text-sm font-bold">Future Doctor Badge</h3>
           <div className="mt-2.5 flex gap-2 text-xs">
@@ -214,27 +212,6 @@ export function FunStudyZone() {
           <p className="mt-2 text-xs font-bold text-emerald-700 dark:text-emerald-400">
             🩺 Dr. {drName || 'Aspirant'} · NEET 2026
           </p>
-        </div>
-
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
-          <h3 className="text-sm font-bold">Exam Hall Ambiance</h3>
-          <p className="mt-1 text-xs text-slate-500">
-            Simulate real exam-hall focus mode during practice.
-          </p>
-          <button
-            type="button"
-            onClick={() => {
-              setHallSound((s) => !s)
-              showToast(hallSound ? 'Exam Hall Mode Off' : 'Exam Hall Mode On')
-            }}
-            className={`mt-3 rounded-xl px-4 py-1.5 text-xs font-semibold ${
-              hallSound
-                ? 'bg-emerald-600 text-white'
-                : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200'
-            }`}
-          >
-            {hallSound ? 'Exam Hall Mode: ON' : 'Exam Hall Mode: OFF'}
-          </button>
         </div>
       </div>
 

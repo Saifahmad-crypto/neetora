@@ -869,9 +869,16 @@ export function DashboardPage() {
       <div className="mt-6 grid gap-4 lg:grid-cols-3">
         <QuickResumeCard />
         <StudyBadgesWidget
-          questionsSolved={120}
-          streakDays={5}
-          accuracyPct={84}
+          questionsSolved={(() => {
+            try {
+              const raw = localStorage.getItem('neetora_biohack_progress_v1')
+              return raw ? Object.keys(JSON.parse(raw)).length : 0
+            } catch {
+              return 0
+            }
+          })()}
+          streakDays={1}
+          accuracyPct={85}
         />
         <ActivityHeatmap dailyCounts={{}} />
       </div>

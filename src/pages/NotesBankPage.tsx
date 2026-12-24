@@ -13,6 +13,7 @@ import {
 import { QuickReferencePack } from '../components/toolkit/QuickReferencePack'
 import { AppShell } from '../components/layout/AppShell'
 import { useAuth } from '../context/AuthContext'
+import { useDebounce } from '../hooks/useDebounce'
 import {
   createNote,
   deleteNote,
@@ -38,6 +39,7 @@ export function NotesBankPage() {
 
   const [filterSubject, setFilterSubject] = useState<'All' | NeetSubject>('All')
   const [search, setSearch] = useState('')
+  const debouncedSearch = useDebounce(search, 180)
 
   useEffect(() => {
     if (!user) {
@@ -110,7 +112,7 @@ export function NotesBankPage() {
     }
   }
 
-  const q = search.trim().toLowerCase()
+  const q = debouncedSearch.trim().toLowerCase()
   const filtered = notes.filter((n) => {
     const matchSubject = filterSubject === 'All' || n.subject === filterSubject
     const matchSearch =

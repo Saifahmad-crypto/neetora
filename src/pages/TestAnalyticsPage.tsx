@@ -12,6 +12,7 @@ import {
 import { Link } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { NumberOdometer } from '../components/ui/NumberOdometer'
+import { DataTable } from '../components/ui/DataTable'
 import { ScienceAndOmrTools } from '../components/toolkit/ScienceAndOmrTools'
 import { StudentPowerHub } from '../components/toolkit/StudentPowerHub'
 import { useAuth } from '../context/AuthContext'
@@ -508,47 +509,85 @@ export function TestAnalyticsPage() {
             </section>
           </div>
 
-          {/* 6. Recent Test Attempts (Clickable) */}
+          {/* 6. Recent Test Attempts (Clickable + Reusable DataTable + Advanced Filtering) */}
           <section className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
-            <h2 className="text-sm font-semibold text-[#171B1A] dark:text-white">
+            <h2 className="mb-3 text-sm font-semibold text-[#171B1A] dark:text-white">
               Recent Test &amp; Practice Attempts
             </h2>
-            {analytics.source.length === 0 ? (
-              <p className="mt-2 text-xs text-[#626B67] dark:text-slate-400">
-                No attempts recorded yet. Start a PYQ set or NTA Mock Test to track your performance.
-              </p>
-            ) : (
-              <ul className="mt-3 divide-y divide-[#E3E9E5] text-sm dark:divide-slate-800">
-                {analytics.source.slice(0, 10).map((item) => (
-                  <li key={item.id}>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedAttempt(item)}
-                      className="flex w-full cursor-pointer items-center justify-between gap-3 py-3 text-left transition-colors hover:bg-[#F8FAF8] dark:hover:bg-slate-900/60"
+            <DataTable<NormalizedAttempt>
+              rows={analytics.source}
+              getRowKey={(item) => item.id}
+              onRowClick={(item) => setSelectedAttempt(item)}
+              searchPlaceholder="Search chapter or subject…"
+              getSearchText={(item) => `${item.subject} ${item.chapter}`}
+              defaultSortKey="date"
+              defaultSortDir="desc"
+              emptyMessage="No attempts recorded yet. Start a PYQ set or NTA Mock Test to track your performance."
+              filterChips={[
+                { id: 'bio', label: 'Biology', predicate: (r) => r.subject.toLowerCase().includes('bio') },
+                { id: 'phy', label: 'Physics', predicate: (r) => r.subject.toLowerCase().includes('phy') },
+                { id: 'chem', label: 'Chemistry', predicate: (r) => r.subject.toLowerCase().includes('chem') },
+                { id: 'weak', label: '< 75% Acc', predicate: (r) => r.accuracy < 75 },
+              ]}
+              columns={[
+                {
+                  key: 'chapter',
+                  header: 'Test / Chapter',
+                  sortValue: (r) => r.chapter,
+                  render: (r) => (
+                    <div className="min-w-0">
+                      <p className="truncate font-semibold text-[#171B1A] dark:text-white">
+                        {r.chapter}
+                      </p>
+                      <p className="text-[11px] text-[#626B67] dark:text-slate-400">
+                        {r.subject}
+                      </p>
+                    </div>
+                  ),
+                },
+                {
+                  key: 'date',
+                  header: 'Date',
+                  sortValue: (r) => new Date(r.createdAt).getTime(),
+                  render: (r) => (
+                    <span className="whitespace-nowrap text-[#626B67] dark:text-slate-400">
+                      {new Date(r.createdAt).toLocaleDateString('en-IN', {
+                        day: 'numeric',
+                        month: 'short',
+                      })}
+                    </span>
+                  ),
+                },
+                {
+                  key: 'accuracy',
+                  header: 'Accuracy',
+                  align: 'right',
+                  sortValue: (r) => r.accuracy,
+                  render: (r) => (
+                    <span
+                      className={`inline-block rounded-md px-2 py-0.5 font-semibold tabular-nums ${
+                        r.accuracy >= 75
+                          ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-emerald-950/60 dark:text-emerald-300'
+                          : 'bg-[#F28C28]/15 text-[#F28C28]'
+                      }`}
                     >
-                      <div className="min-w-0">
-                        <p className="truncate text-xs font-semibold text-[#171B1A] sm:text-sm dark:text-white">
-                          {item.subject} · {item.chapter}
-                        </p>
-                        <p className="mt-0.5 text-[11px] text-[#626B67] dark:text-slate-400">
-                          {new Date(item.createdAt).toLocaleDateString('en-IN', {
-                            day: 'numeric',
-                            month: 'short',
-                          })}{' '}
-                          · {item.correct}✓ {item.wrong}✗ · {item.accuracy}% acc
-                        </p>
-                      </div>
-                      <div className="flex shrink-0 items-center gap-3">
-                        <span className="font-semibold tabular-nums text-[#087F70] dark:text-emerald-400">
-                          {item.score} pts
-                        </span>
-                        <span className="text-xs font-semibold text-[#626B67]">→</span>
-                      </div>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
+                      {r.accuracy}%
+                    </span>
+                  ),
+                },
+                {
+                  key: 'score',
+                  header: 'Score',
+                  align: 'right',
+                  sortValue: (r) => r.score,
+                  render: (r) => (
+                    <span className="font-semibold tabular-nums text-[#087F70] dark:text-emerald-400">
+                      {r.score} pts
+                    </span>
+                  ),
+                },
+              ]}
+            />
           </section>
 
           {/* 7. Cutoff Predictor, Target Gap & Offline OMR Calculator */}

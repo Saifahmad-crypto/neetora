@@ -1,14 +1,18 @@
 import { ArrowUp } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { useThrottle } from '../../hooks/useThrottle'
 
 export function BackToTopButton() {
   const [visible, setVisible] = useState(false)
 
+  const checkScroll = useThrottle(() => {
+    setVisible(window.scrollY > 400)
+  }, 150)
+
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 400)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    window.addEventListener('scroll', checkScroll, { passive: true })
+    return () => window.removeEventListener('scroll', checkScroll)
+  }, [checkScroll])
 
   if (!visible) return null
 

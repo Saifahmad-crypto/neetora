@@ -61,6 +61,43 @@ export function StudyPlannerPage() {
   const [sessionSubject, setSessionSubject] = useState<NeetSubject>('Physics')
   const [loggingSession, setLoggingSession] = useState(false)
   const [sessionSuccess, setSessionSuccess] = useState(false)
+  const [selectedIds, setSelectedIds] = useState<Record<string, boolean>>({})
+
+  const selectedCount = Object.values(selectedIds).filter(Boolean).length
+
+  const toggleSelect = (id: string) => {
+    setSelectedIds((prev) => ({ ...prev, [id]: !prev[id] }))
+  }
+
+  const handleBulkComplete = async () => {
+    const ids = Object.keys(selectedIds).filter((id) => selectedIds[id])
+    if (ids.length === 0) return
+    setTasks((prev) =>
+      prev.map((t) => (ids.includes(t.id) ? { ...t, status: 'completed' } : t)),
+    )
+    setSelectedIds({})
+    for (const id of ids) {
+      if (user) {
+        updateStudyTaskStatus(id, 'completed').catch(() => {})
+      } else {
+        updateLocalStudyTaskStatus(id, 'completed')
+      }
+    }
+  }
+
+  const handleBulkDelete = async () => {
+    const ids = Object.keys(selectedIds).filter((id) => selectedIds[id])
+    if (ids.length === 0) return
+    setTasks((prev) => prev.filter((t) => !ids.includes(t.id)))
+    setSelectedIds({})
+    for (const id of ids) {
+      if (user) {
+        deleteStudyTask(id).catch(() => {})
+      } else {
+        deleteLocalStudyTask(id)
+      }
+    }
+  }
 
   useEffect(() => {
     if (!user) {
@@ -436,12 +473,64 @@ export function StudyPlannerPage() {
         {/* Right: Task List & Recent Sessions */}
         <div className="space-y-6 lg:col-span-7">
           <div className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-base font-semibold">Scheduled tasks</h2>
-              <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium dark:bg-slate-800">
-                {tasks.length} total
-              </span>
+              <div className="flex items-center gap-2">
+                {tasks.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (selectedCount === tasks.length) {
+                        setSelectedIds({})
+                      } else {
+                        const next: Record<string, boolean> = {}
+                        tasks.forEach((t) => {
+                          next[t.id] = true
+                        })
+                        setSelectedIds(next)
+                      }
+                    }}
+                    className="cursor-pointer rounded-lg border border-[#E3E9E5] px-2.5 py-1 text-[11px] font-semibold text-[#626B67] hover:text-[#171B1A] dark:border-slate-700 dark:text-slate-300"
+                  >
+                    {selectedCount === tasks.length && tasks.length > 0 ? 'Unselect all' : 'Select all'}
+                  </button>
+                )}
+                <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium dark:bg-slate-800">
+                  {tasks.length} total
+                </span>
+              </div>
             </div>
+
+            {selectedCount > 0 && (
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#087F70]/30 bg-[#D9F0E8]/60 px-3.5 py-2 text-xs dark:border-emerald-800 dark:bg-emerald-950/40">
+                <span className="font-semibold text-[#171B1A] dark:text-white">
+                  {selectedCount} selected
+                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleBulkComplete}
+                    className="cursor-pointer rounded-lg bg-[#087F70] px-2.5 py-1 font-semibold text-white hover:bg-[#06695C]"
+                  >
+                    Mark Done
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleBulkDelete}
+                    className="cursor-pointer rounded-lg bg-red-600 px-2.5 py-1 font-semibold text-white hover:bg-red-700"
+                  >
+                    Delete
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedIds({})}
+                    className="cursor-pointer px-2 py-1 font-medium text-[#626B67] hover:text-[#171B1A] dark:text-slate-300"
+                  >
+                    Clear
+                  </button>
+                </div>
+              </div>
+            )}
 
             {loading ? (
               <div className="flex items-center justify-center py-12 text-sm text-slate-500">
@@ -477,6 +566,13 @@ export function StudyPlannerPage() {
                         }}
                         className="flex items-center justify-between gap-3 py-3.5"
                       >
+                      <input
+                        type="checkbox"
+                        checked={Boolean(selectedIds[task.id])}
+                        onChange={() => toggleSelect(task.id)}
+                        aria-label={`Select ${task.title}`}
+                        className="h-4 w-4 shrink-0 cursor-pointer rounded border-slate-300 accent-[#087F70]"
+                      />
                       <button
                         type="button"
                         onClick={() => handleToggleStatus(task)}

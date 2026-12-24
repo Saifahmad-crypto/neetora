@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Atom, BookOpen, ChevronDown, Search, Sparkles } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
+import { useDebounce } from '../hooks/useDebounce'
 import { NcertMasteryTools } from '../components/toolkit/NcertMasteryTools'
 import { ScienceAndOmrTools } from '../components/toolkit/ScienceAndOmrTools'
 import { QuickReferencePack } from '../components/toolkit/QuickReferencePack'
@@ -11,12 +12,13 @@ type ToolkitTab = 'all' | 'bio' | 'phychem'
 export function NeetToolkitPage() {
   const [tab, setTab] = useState<ToolkitTab>('all')
   const [query, setQuery] = useState('')
+  const debouncedQuery = useDebounce(query, 180)
   const [highlightColor, setHighlightColor] = useState<'yellow' | 'green'>('yellow')
   const [highlightedLines, setHighlightedLines] = useState<Record<number, boolean>>({})
   const [arReveal, setArReveal] = useState(false)
   const [matchSelected, setMatchSelected] = useState<Record<string, string>>({})
 
-  const normalizedQuery = query.trim().toLowerCase()
+  const normalizedQuery = debouncedQuery.trim().toLowerCase()
   const matches = useMemo(() => {
     const q = normalizedQuery
     const check = (keywords: string) => !q || keywords.toLowerCase().includes(q)

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { OnboardingTourModal } from '../onboarding/OnboardingTourModal'
 import { ToastContainer } from '../ui/Toast'
+import { CommandPalette } from '../ui/CommandPalette'
 import { KeyboardShortcutsModal } from '../ui/KeyboardShortcutsModal'
 import { WhatsNewModal } from '../ui/WhatsNewModal'
 import { InstallAppBanner } from '../ui/InstallAppBanner'
@@ -105,6 +106,7 @@ export function AppShell({
   const [signingOut, setSigningOut] = useState(false)
   const [localQuery, setLocalQuery] = useState(searchQuery)
   const [searchOpen, setSearchOpen] = useState(false)
+  const [paletteOpen, setPaletteOpen] = useState(false)
   const [feedbackOpen, setFeedbackOpen] = useState(false)
   const searchInputRef = useRef<HTMLInputElement | null>(null)
 
@@ -124,10 +126,11 @@ export function AppShell({
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
-        searchInputRef.current?.focus()
-        setSearchOpen(true)
+        setPaletteOpen((prev) => !prev)
+        setSearchOpen(false)
       } else if (e.key === 'Escape') {
         setSearchOpen(false)
+        setPaletteOpen(false)
         setMobileOpen(false)
         searchInputRef.current?.blur()
       }
@@ -772,6 +775,7 @@ export function AppShell({
       <StatusBanners />
       <OnboardingTourModal />
       <ToastContainer />
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
       <KeyboardShortcutsModal />
       <WhatsNewModal />
       <InstallAppBanner />

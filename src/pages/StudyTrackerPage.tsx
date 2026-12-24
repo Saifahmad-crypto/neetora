@@ -8,7 +8,7 @@ import type { NeetSubject } from '../types/database'
 const TRACKER_KEY = 'neetora_chapter_tracker_v1'
 const SCORES_KEY = 'neetora_test_scores_v1'
 
-type TrackCol = 'notes' | 'ncert' | 'pyq' | 'jee'
+type TrackCol = 'notes' | 'shortNotes' | 'ncert' | 'pyq' | 'jee' | 'revision'
 type TrackerMap = Record<string, Partial<Record<TrackCol, boolean>>>
 
 interface ScoreEntry {
@@ -78,11 +78,13 @@ export function StudyTrackerPage() {
       const row = tracker[c.chapter]
       if (!row) continue
       if (row.notes) done++
+      if (row.shortNotes) done++
       if (row.ncert) done++
       if (row.pyq) done++
       if (row.jee) done++
+      if (row.revision) done++
     }
-    return { done, total: NEET_SYLLABUS.length * 4 }
+    return { done, total: NEET_SYLLABUS.length * 6 }
   }, [tracker])
 
   const addScore = () => {
@@ -151,9 +153,11 @@ export function StudyTrackerPage() {
                 <tr className="border-b border-slate-200 text-slate-500 dark:border-slate-800">
                   <th className="py-2 pr-3 font-semibold">Chapter Name</th>
                   <th className="px-3 py-2 text-center font-semibold">Notes</th>
+                  <th className="px-3 py-2 text-center font-semibold">Short Notes</th>
                   <th className="px-3 py-2 text-center font-semibold">NCERT</th>
                   <th className="px-3 py-2 text-center font-semibold">PYQ</th>
                   <th className="px-3 py-2 text-center font-semibold">JEE Main</th>
+                  <th className="px-3 py-2 text-center font-semibold">Revision</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800/70">
@@ -169,7 +173,7 @@ export function StudyTrackerPage() {
                           {c.subject} · Class {c.classLevel}
                         </p>
                       </td>
-                      {(['notes', 'ncert', 'pyq', 'jee'] as TrackCol[]).map((col) => (
+                      {(['notes', 'shortNotes', 'ncert', 'pyq', 'jee', 'revision'] as TrackCol[]).map((col) => (
                         <td key={col} className="px-3 py-2.5 text-center">
                           <input
                             type="checkbox"

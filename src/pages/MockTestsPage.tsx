@@ -172,7 +172,29 @@ export function MockTestsPage() {
       title="NTA-Style Mock Tests"
       subtitle="Live countdown timer, OMR question palette, +4 / -1 marking & proctored exams"
       actions={
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setShowTools(false)}
+            className={`rounded-full px-3.5 py-2 text-xs font-semibold transition ${
+              !showTools
+                ? 'bg-emerald-600 text-white'
+                : 'border border-slate-200 bg-white text-slate-700 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-200'
+            }`}
+          >
+            Tests
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowTools(true)}
+            className={`rounded-full px-3.5 py-2 text-xs font-semibold transition ${
+              showTools
+                ? 'bg-emerald-600 text-white'
+                : 'border border-slate-200 bg-white text-slate-700 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-200'
+            }`}
+          >
+            Strategy &amp; OMR
+          </button>
           <Link
             to="/analytics"
             className="rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-200"
@@ -462,18 +484,7 @@ export function MockTestsPage() {
         )}
       </section>
       <div className="mt-6">
-        <button
-          type="button"
-          onClick={() => setShowTools((s) => !s)}
-          className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-xs transition hover:bg-slate-50 dark:border-slate-800 dark:bg-[#0d152a] dark:text-slate-200"
-        >
-          {showTools ? 'Hide Exam Strategy & OMR Tools' : 'Show Exam Strategy & OMR Tools'}
-        </button>
-        {showTools && (
-          <div className="mt-4">
-            <ExamStrategyTools />
-          </div>
-        )}
+        {showTools && <ExamStrategyTools />}
       </div>
     </AppShell>
   )

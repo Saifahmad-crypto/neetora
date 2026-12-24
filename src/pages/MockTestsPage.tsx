@@ -370,44 +370,7 @@ export function MockTestsPage() {
       </div>
 
       {/* Interactive NEET Rank & College Predictor */}
-      <div className="mb-6 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="min-w-[240px] flex-1">
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-600 dark:text-amber-400">
-              <Trophy className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>NEET Score → Expected AIR Predictor</span>
-            </div>
-            <div className="mt-2 flex items-center gap-3">
-              <input
-                type="range"
-                min={300}
-                max={720}
-                step={5}
-                value={simScore}
-                onChange={(e) => setSimScore(Number(e.target.value))}
-                aria-label="Simulate NEET score out of 720"
-                className="w-full accent-teal-600"
-              />
-              <span className="w-20 shrink-0 text-right text-sm font-bold tabular-nums text-slate-900 dark:text-white">
-                {simScore}/720
-              </span>
-            </div>
-          </div>
-          {(() => {
-            const est = estimateNeetRank(simScore)
-            return (
-              <div className="rounded-xl bg-slate-50 px-4 py-2.5 text-xs dark:bg-[#131d38]">
-                <p className="font-bold text-teal-600 dark:text-teal-400">
-                  {est.rankBand} ({est.percentile})
-                </p>
-                <p className="mt-0.5 text-slate-600 dark:text-slate-300">
-                  {est.seatOutlook}
-                </p>
-              </div>
-            )
-          })()}
-        </div>
-      </div>
+
 
       {!showTools && showNtaMock && (
         <div className="mb-8">

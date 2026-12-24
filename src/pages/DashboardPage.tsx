@@ -13,7 +13,6 @@ import {
   Zap,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { QuickPyqPreview } from '../components/dashboard/QuickPyqPreview'
 import { DailyChallengeCard } from '../components/dashboard/DailyChallengeCard'
 import { WeakChaptersCard } from '../components/dashboard/WeakChaptersCard'
 import { MilestoneBadgesCard } from '../components/dashboard/MilestoneBadgesCard'
@@ -448,33 +447,6 @@ export function DashboardPage() {
         <div className="mt-6 space-y-6">
           {/* Core 3 Action Cards */}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            <Link
-              to={
-                lastChapter
-                  ? `/ncert-practice?subject=${encodeURIComponent(lastChapter.subject)}&chapter=${encodeURIComponent(lastChapter.chapter)}`
-                  : '/ncert-practice?subject=Biology&chapter=The%20Living%20World'
-              }
-              className="group flex flex-col justify-between rounded-[22px] border border-white/85 bg-white/90 p-6 text-[#111111] shadow-xs transition-all hover:border-teal-500/50 dark:border-slate-800 dark:bg-[#0d152a] dark:text-white"
-            >
-              <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-teal-600 dark:text-teal-400">
-                  <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{lastChapter ? 'Continue Chapter' : 'Quick Start'}</span>
-                </span>
-                <ArrowUpRight className="h-4 w-4 text-slate-400 group-hover:text-teal-600" aria-hidden="true" />
-              </div>
-              <div className="mt-4">
-                <p className="truncate text-base font-bold text-slate-900 dark:text-white">
-                  {lastChapter ? lastChapter.chapter : 'The Living World'}
-                </p>
-                <p className="mt-1 text-sm text-slate-700 dark:text-slate-300">
-                  {lastChapter
-                    ? `${lastChapter.subject} · ${lastChapter.attempted}/${lastChapter.totalQuestions} solved`
-                    : '50 NCERT PYQs · Instant check'}
-                </p>
-              </div>
-            </Link>
-
             <div className="flex flex-col justify-between rounded-[22px] border border-white/85 bg-white/90 p-6 shadow-xs dark:border-slate-800 dark:bg-[#0d152a]">
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">
@@ -529,29 +501,6 @@ export function DashboardPage() {
                 </div>
               </div>
             </div>
-
-            <Link
-              to="/revision-centre"
-              className="group flex flex-col justify-between rounded-[22px] border border-white/85 bg-white/90 p-6 text-[#111111] shadow-xs transition-all hover:border-amber-500/50 dark:border-slate-800 dark:bg-[#0d152a] dark:text-white"
-            >
-              <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
-                  <AlertTriangle className="h-3.5 w-3.5 text-amber-500" aria-hidden="true" />
-                  <span>Mistake Bank</span>
-                </span>
-                <ArrowUpRight className="h-4 w-4 text-slate-400 group-hover:text-amber-600" aria-hidden="true" />
-              </div>
-              <div className="mt-4">
-                <p className="text-base font-bold tabular-nums text-slate-900 dark:text-white">
-                  {mistakeCount > 0 ? `${mistakeCount} to Revise` : 'All Clear'}
-                </p>
-                <p className="mt-1 text-sm text-slate-700 dark:text-slate-300">
-                  {mistakeCount > 0
-                    ? 'Quiz your wrong PYQs'
-                    : 'Wrong answers save here'}
-                </p>
-              </div>
-            </Link>
           </div>
 
           {/* First-time User Welcome Guide OR Active Status Strip */}
@@ -631,7 +580,6 @@ export function DashboardPage() {
           <DailyChallengeCard />
           <WeakChaptersCard />
           <MilestoneBadgesCard />
-          <QuickPyqPreview />
 
           {/* Compact Needs Attention */}
           <section className="rounded-[22px] bg-white/95 p-6 shadow-xs dark:bg-[#0d152a]">

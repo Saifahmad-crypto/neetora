@@ -452,7 +452,7 @@ export function AppShell({
         className="pointer-events-none absolute -top-28 right-[-8%] h-[420px] w-[740px] rounded-full bg-[radial-gradient(circle,#fff6e8_0%,#f2d8b8_45%,transparent_72%)] opacity-45 blur-3xl dark:opacity-10"
       />
 
-      <div className="relative mx-auto flex min-h-svh max-w-[1440px]">
+      <div className="relative mx-auto flex min-h-svh max-w-[1440px] lg:h-dvh lg:overflow-hidden">
         {/* Desktop Fixed Rail */}
         <aside
           className="hidden w-[220px] shrink-0 lg:sticky lg:top-0 lg:block lg:h-dvh lg:overflow-y-auto lg:overscroll-contain"
@@ -480,7 +480,7 @@ export function AppShell({
 
         {/* Main Workspace */}
         <div
-          className={`flex min-w-0 flex-1 flex-col px-4 py-5 sm:px-6 lg:pr-8 lg:pl-4 ${
+          className={`flex min-w-0 flex-1 flex-col px-4 py-5 sm:px-6 lg:h-dvh lg:overflow-y-auto lg:overscroll-contain lg:pr-8 lg:pl-4 ${
             hideMobileBottomNav ? '' : 'pb-20 lg:pb-5'
           }`}
         >

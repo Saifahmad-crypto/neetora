@@ -12,7 +12,7 @@ type Theme = 'dark' | 'light'
 
 interface ThemeContextValue {
   theme: Theme
-  toggleTheme: () => void
+  toggleTheme: (e?: { clientX?: number; clientY?: number }) => void
   setTheme: (theme: Theme) => void
 }
 
@@ -38,13 +38,52 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     }
   }, [theme])
 
-  const toggleTheme = useCallback(() => {
-    setThemeState((prev) => {
-      const next = prev === 'dark' ? 'light' : 'dark'
+  const toggleTheme = useCallback((e?: { clientX?: number; clientY?: number }) => {
+    const next: Theme = theme === 'dark' ? 'light' : 'dark'
+    const reduceMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const doc = document as Document & {
+      startViewTransition?: (cb: () => void) => { ready: Promise<void> }
+    }
+
+    if (reduceMotion || !doc.startViewTransition) {
       window.localStorage.setItem(STORAGE_KEY, next)
-      return next
+      setThemeState(next)
+      return
+    }
+
+    const x = e?.clientX ?? window.innerWidth / 2
+    const y = e?.clientY ?? window.innerHeight / 2
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y),
+    )
+
+    const transition = doc.startViewTransition(() => {
+      window.localStorage.setItem(STORAGE_KEY, next)
+      document.documentElement.classList.toggle('dark', next === 'dark')
+      setThemeState(next)
     })
-  }, [])
+
+    transition.ready
+      .then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${endRadius}px at ${x}px ${y}px)`,
+            ],
+          },
+          {
+            duration: 420,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            pseudoElement: '::view-transition-new(root)',
+          },
+        )
+      })
+      .catch(() => {})
+  }, [theme])
 
   const setTheme = useCallback((next: Theme) => {
     window.localStorage.setItem(STORAGE_KEY, next)

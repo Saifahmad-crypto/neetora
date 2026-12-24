@@ -427,7 +427,7 @@ export function AppShell({
 
         <button
           type="button"
-          onClick={toggleTheme}
+          onClick={(e) => toggleTheme(e)}
           className="flex w-full cursor-pointer items-center gap-3 rounded-full px-4 py-2 text-[13px] font-medium text-[#52525b] transition-colors hover:bg-black/[0.04] hover:text-[#111111] dark:text-slate-300 dark:hover:bg-slate-800/70"
         >
           {theme === 'dark' ? (

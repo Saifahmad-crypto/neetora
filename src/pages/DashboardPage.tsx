@@ -13,6 +13,7 @@ import {
 import { Link } from 'react-router-dom'
 import { StatusStrip } from '../components/dashboard/StatusStrip'
 import { AppShell } from '../components/layout/AppShell'
+import { NumberOdometer } from '../components/ui/NumberOdometer'
 import { QuickResumeCard } from '../components/ui/QuickResumeCard'
 import { LoFiFocusToggle } from '../components/ui/LoFiFocusToggle'
 import { StudyBadgesWidget } from '../components/ui/StudyBadgesWidget'
@@ -390,7 +391,7 @@ export function DashboardPage() {
             </p>
             <div className="mt-1 flex items-center gap-2.5">
               <span className="text-2xl font-semibold tabular-nums tracking-tight text-[#171B1A] dark:text-white">
-                {todayPyqCount} <span className="text-base font-normal text-[#626B67]">/ {dailyPyqTarget} Qs</span>
+                <NumberOdometer value={todayPyqCount} /> <span className="text-base font-normal text-[#626B67]">/ <NumberOdometer value={dailyPyqTarget} /> Qs</span>
               </span>
               <div className="inline-flex items-center gap-1">
                 <button
@@ -425,7 +426,7 @@ export function DashboardPage() {
             </div>
           </div>
           <span className="text-sm font-semibold tabular-nums text-[#087F70] dark:text-emerald-400">
-            {dailyPyqPct}%
+            <NumberOdometer value={dailyPyqPct} suffix="%" />
           </span>
         </div>
 

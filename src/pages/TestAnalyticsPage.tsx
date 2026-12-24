@@ -11,6 +11,7 @@ import {
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
+import { NumberOdometer } from '../components/ui/NumberOdometer'
 import { ScienceAndOmrTools } from '../components/toolkit/ScienceAndOmrTools'
 import { StudentPowerHub } from '../components/toolkit/StudentPowerHub'
 import { useAuth } from '../context/AuthContext'
@@ -242,7 +243,7 @@ export function TestAnalyticsPage() {
                 Tests / Sets Completed
               </p>
               <p className="mt-1 text-2xl font-bold tabular-nums text-[#171B1A] dark:text-white">
-                {analytics.totalTests}
+                <NumberOdometer value={analytics.totalTests} />
               </p>
             </div>
             <div className="rounded-xl border border-[#E3E9E5] bg-white p-4 dark:border-slate-800 dark:bg-[#19221E]">
@@ -250,7 +251,7 @@ export function TestAnalyticsPage() {
                 Questions Attempted
               </p>
               <p className="mt-1 text-2xl font-bold tabular-nums text-[#171B1A] dark:text-white">
-                {analytics.attempted}
+                <NumberOdometer value={analytics.attempted} />
               </p>
             </div>
             <div className="rounded-xl border border-[#E3E9E5] bg-white p-4 dark:border-slate-800 dark:bg-[#19221E]">

@@ -174,3 +174,28 @@ html.dark textarea::placeholder {
 html.dark :focus-visible {
   outline-color: #20A889;
 }
+
+/* High-craft Dark Mode Circular Wipe (View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* High-craft Checkmark Draw animation */
+@keyframes checkDraw {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.animate-check-draw {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 0;
+  animation: checkDraw 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}

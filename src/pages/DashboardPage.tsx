@@ -352,7 +352,6 @@ export function DashboardPage() {
       }
     })
   }, [streakState.historyDates, streakState.freezeUsedDate])
-  const dailyPyqTarget = 50
   const dailyPyqPct = Math.min(
     100,
     Math.round((todayPyqCount / dailyPyqTarget) * 100),

@@ -11,7 +11,6 @@ import {
 import { Link } from 'react-router-dom'
 import { NtaMockRunner } from '../components/dashboard/NtaMockRunner'
 import { AppShell } from '../components/layout/AppShell'
-import { RankPredictorCard } from '../components/dashboard/RankPredictorCard'
 import { QuickRandomMockCard } from '../components/dashboard/QuickRandomMockCard'
 import { CustomTestBuilderCard } from '../components/dashboard/CustomTestBuilderCard'
 import { DigitalOmrCard } from '../components/dashboard/DigitalOmrCard'
@@ -209,7 +208,6 @@ export function MockTestsPage() {
         </div>
       }
     >
-      <RankPredictorCard />
       <QuickRandomMockCard />
       <CustomTestBuilderCard />
       <DigitalOmrCard />

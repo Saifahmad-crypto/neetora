@@ -804,7 +804,7 @@ export function DashboardPage() {
                   onClick={() => setSubjectFilter(tab)}
                   className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
                     subjectFilter === tab
-                      ? 'bg-[#111111] text-white dark:bg-violet-600'
+                      ? 'bg-emerald-600 text-white shadow-xs'
                       : 'bg-[#f4f5f6] text-[#52525b] hover:bg-[#e5e7eb] dark:bg-slate-800 dark:text-slate-300'
                   }`}
                 >

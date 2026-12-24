@@ -18,6 +18,7 @@ const CUTOFFS: Record<Category, { gov: number; aiims: number }> = {
 
 export function ExamStrategyTools() {
   const navigate = useNavigate()
+  const [section, setSection] = useState<'strategy' | 'omr' | 'analytics'>('strategy')
   const [subjectOrder, setSubjectOrder] = useState<'BCP' | 'PCB'>('BCP')
   const [sectionLimit, setSectionLimit] = useState<45 | 60>(45)
   const [category, setCategory] = useState<Category>('General')
@@ -33,7 +34,32 @@ export function ExamStrategyTools() {
 
   return (
     <div className="space-y-4">
-      {/* Subject Order, Section Timer & Marathon Mode */}
+      <div className="flex flex-wrap gap-2">
+        {(
+          [
+            { id: 'strategy', label: 'Strategy & Cutoffs' },
+            { id: 'omr', label: 'OMR & Log Table' },
+            { id: 'analytics', label: 'Score & Rank' },
+          ] as const
+        ).map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            onClick={() => setSection(t.id)}
+            className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
+              section === t.id
+                ? 'bg-emerald-600 text-white'
+                : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200'
+            }`}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      {section === 'strategy' && (
+        <>
+          {/* Subject Order, Section Timer & Marathon Mode */}
       <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
         <div className="flex items-center gap-2">
           <Layers className="h-4 w-4 text-emerald-600" />
@@ -153,10 +179,16 @@ export function ExamStrategyTools() {
           {status}
         </p>
       </div>
+        </>
+      )}
 
-      <OmrAndAnalyticsWidget />
-      <SubjectAccuracyAndRankWidget />
-      <MockExamHelpersWidget />
+      {section === 'omr' && <OmrAndAnalyticsWidget />}
+      {section === 'analytics' && (
+        <>
+          <SubjectAccuracyAndRankWidget />
+          <MockExamHelpersWidget />
+        </>
+      )}
     </div>
   )
 }

@@ -13,6 +13,7 @@ import {
 import { AppShell } from '../components/layout/AppShell'
 import { ExamStrategyTools } from '../components/exam/ExamStrategyTools'
 import { NcertMasteryTools } from '../components/toolkit/NcertMasteryTools'
+import { ScienceAndOmrTools } from '../components/toolkit/ScienceAndOmrTools'
 import { NeetRevisionHub } from '../components/toolkit/NeetRevisionHub'
 import { StudentPowerHub } from '../components/toolkit/StudentPowerHub'
 import { FunStudyZone } from '../components/toolkit/FunStudyZone'
@@ -270,6 +271,7 @@ export function NeetToolkitPage() {
                 Always convert cm → m, g → kg first. Cr ([Ar] 3d⁵ 4s¹) &amp; Cu ([Ar] 3d¹⁰ 4s¹).
               </p>
             </div>
+            <ScienceAndOmrTools />
           </div>
         )}
 

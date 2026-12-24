@@ -21,7 +21,7 @@ import { FunStudyZone } from '../components/toolkit/FunStudyZone'
 import { CommunityAndRoadmapTools } from '../components/toolkit/CommunityAndRoadmapTools'
 import { showToast } from '../components/ui/Toast'
 
-type ToolkitTab = 'bio' | 'phychem' | 'exam' | 'prod'
+type ToolkitTab = 'bio' | 'phychem' | 'exam' | 'prod' | 'revision'
 
 const CHECKLIST_KEY = 'neetora_exam_day_checklist_v1'
 const DEFAULT_CHECKLIST = [
@@ -99,6 +99,7 @@ export function NeetToolkitPage() {
               { id: 'phychem', label: 'Phy & Chem (6–10)', icon: Atom },
               { id: 'exam', label: 'Exam & Analytics (11–15)', icon: Layers },
               { id: 'prod', label: 'Productivity & Pad (16–20)', icon: Sparkles },
+              { id: 'revision', label: 'Revision & AI', icon: BookOpen },
             ] as const
           ).map((t) => {
             const Icon = t.icon
@@ -421,12 +422,11 @@ export function NeetToolkitPage() {
           </div>
         )}
 
-        <div className="pt-2">
-          <h2 className="mb-3 text-base font-bold">
-            Smart Revision, Analytics &amp; Study Hub
-          </h2>
-          <NeetRevisionHub />
-        </div>
+        {tab === 'revision' && (
+          <div className="pt-2">
+            <NeetRevisionHub />
+          </div>
+        )}
       </div>
     </AppShell>
   )

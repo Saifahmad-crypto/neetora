@@ -280,7 +280,7 @@ export function AppShell({
             },
           ].map((group) => (
             <div key={group.heading}>
-              <p className="mb-1.5 px-4 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#9ca3af] dark:text-slate-500">
+              <p className="mb-1.5 px-4 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#475569] dark:text-slate-400">
                 {group.heading}
               </p>
               <ul className="space-y-1">
@@ -297,10 +297,10 @@ export function AppShell({
                         onMouseEnter={() => prefetchRoute(item.to)}
                         onFocus={() => prefetchRoute(item.to)}
                         onClick={() => setMobileOpen(false)}
-                        className={`flex w-full items-center justify-between rounded-full px-4 py-2 text-[13px] font-medium transition-colors ${
+                        className={`flex w-full items-center justify-between rounded-xl px-4 py-2 text-[13px] font-medium transition-colors ${
                           active
-                            ? 'bg-[#111111] text-white shadow-xs dark:bg-violet-600'
-                            : 'text-[#52525b] hover:bg-black/[0.04] hover:text-[#111111] dark:text-slate-300 dark:hover:bg-slate-800/70'
+                            ? 'bg-[#144d2b] text-white shadow-xs dark:bg-emerald-600'
+                            : 'text-[#1e293b] hover:bg-black/[0.05] hover:text-[#111315] dark:text-slate-200 dark:hover:bg-slate-800/70'
                         }`}
                       >
                         <span className="flex items-center gap-3">
@@ -329,7 +329,7 @@ export function AppShell({
                       )}
                       className="group"
                     >
-                      <summary className="flex w-full cursor-pointer list-none items-center justify-between rounded-full px-4 py-2 text-[13px] font-medium text-[#52525b] transition-colors hover:bg-black/[0.04] hover:text-[#111111] dark:text-slate-300 dark:hover:bg-slate-800/70">
+                      <summary className="flex w-full cursor-pointer list-none items-center justify-between rounded-xl px-4 py-2 text-[13px] font-medium text-[#1e293b] transition-colors hover:bg-black/[0.05] hover:text-[#111315] dark:text-slate-200 dark:hover:bg-slate-800/70">
                         <span className="flex items-center gap-3">
                           <BookOpen
                             className="h-4 w-4 shrink-0"

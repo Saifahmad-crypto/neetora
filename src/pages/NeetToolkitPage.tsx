@@ -17,6 +17,7 @@ import { ScienceAndOmrTools } from '../components/toolkit/ScienceAndOmrTools'
 import { NeetRevisionHub } from '../components/toolkit/NeetRevisionHub'
 import { StudentPowerHub } from '../components/toolkit/StudentPowerHub'
 import { FunStudyZone } from '../components/toolkit/FunStudyZone'
+import { CommunityAndRoadmapTools } from '../components/toolkit/CommunityAndRoadmapTools'
 import { showToast } from '../components/ui/Toast'
 
 type ToolkitTab = 'bio' | 'phychem' | 'exam' | 'prod'
@@ -414,6 +415,7 @@ export function NeetToolkitPage() {
             </div>
             <StudentPowerHub />
             <FunStudyZone />
+            <CommunityAndRoadmapTools />
           </div>
         )}
 

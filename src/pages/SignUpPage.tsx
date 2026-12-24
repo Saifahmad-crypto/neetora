@@ -14,6 +14,7 @@ import {
 } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import { AuthLayout } from '../components/auth/AuthLayout'
+import { OtpCodeInput } from '../components/auth/OtpCodeInput'
 import { Button } from '../components/common/Button'
 import { useAuth } from '../context/AuthContext'
 
@@ -139,14 +140,13 @@ export function SignUpPage() {
     }, prefersReducedMotion ? 100 : 520)
   }
 
-  const handleVerifyOtp = async (e: FormEvent) => {
-    e.preventDefault()
+  const submitOtp = async (code: string) => {
     setError(null)
     setOtpMessage(null)
 
-    const cleanOtp = otp.replace(/\D/g, '')
+    const cleanOtp = code.replace(/\D/g, '')
     if (cleanOtp.length < 6 || cleanOtp.length > 8) {
-      setError('Please enter the 6 to 8-digit OTP sent to your email.')
+      setError('Please enter the 6-digit OTP sent to your email.')
       return
     }
 
@@ -163,6 +163,11 @@ export function SignUpPage() {
     window.setTimeout(() => {
       navigate('/onboarding', { replace: true })
     }, prefersReducedMotion ? 100 : 520)
+  }
+
+  const handleVerifyOtp = async (e: FormEvent) => {
+    e.preventDefault()
+    await submitOtp(otp)
   }
 
   const handleResendOtp = async () => {
@@ -188,11 +193,11 @@ export function SignUpPage() {
         mode="signup"
         ringProgress={ringProgress}
         completed={completed}
-        title={completed ? "You're in" : 'Verify your email'}
+        title={completed ? 'Verified' : 'Enter the code'}
         subtitle={
           completed
             ? 'Email verified. Setting up your study profile…'
-            : `We sent a verification code to ${email}`
+            : `Sent to ${email}`
         }
       >
         <form onSubmit={handleVerifyOtp} className="space-y-4" noValidate>
@@ -222,49 +227,41 @@ export function SignUpPage() {
             </div>
           )}
 
-          <div>
-            <label
-              htmlFor="signup-otp"
-              className="block text-xs font-semibold text-[#171B1A] dark:text-[#F1F5F2]"
-            >
-              Email Verification Code
-            </label>
-            <input
-              id="signup-otp"
-              type="text"
-              inputMode="numeric"
-              autoComplete="one-time-code"
-              maxLength={8}
-              required
-              value={otp}
-              onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 8))}
-              placeholder="000000"
-              className="mt-1.5 block w-full rounded-2xl border border-[#E3E9E5] bg-[#F8FAF8] px-4 py-3 text-center font-mono text-xl font-bold tracking-[0.45em] text-[#171B1A] placeholder:text-[#626B67] focus:border-[#087F70] focus:bg-white focus:ring-2 focus:ring-[#D9F0E8] focus:outline-none dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2] dark:placeholder:text-[#849188]"
-            />
-            <p className="mt-1.5 text-xs text-[#626B67] dark:text-[#AAB7AE]">
-              Check your inbox/spam for the 6–8 digit OTP.
-            </p>
-          </div>
+          <OtpCodeInput
+            value={otp}
+            onChange={(val) => {
+              if (error) setError(null)
+              setOtp(val)
+            }}
+            onComplete={(code) => {
+              void submitOtp(code)
+            }}
+            verifying={verifyingOtp}
+            hasError={Boolean(error)}
+            completed={completed}
+          />
 
-          <Button
-            type="submit"
-            variant="primary"
-            size="lg"
-            disabled={verifyingOtp || otp.length < 6 || completed}
-            className="w-full"
-          >
-            {verifyingOtp ? (
-              <>
-                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                <span>Verifying OTP...</span>
-              </>
-            ) : (
-              <>
-                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                <span>Verify OTP</span>
-              </>
-            )}
-          </Button>
+          {!completed && (
+            <Button
+              type="submit"
+              variant="primary"
+              size="lg"
+              disabled={verifyingOtp || otp.length < 6}
+              className="w-full"
+            >
+              {verifyingOtp ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                  <span>Checking…</span>
+                </>
+              ) : (
+                <>
+                  <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                  <span>Verify Code</span>
+                </>
+              )}
+            </Button>
+          )}
         </form>
 
         <div className="mt-5 flex items-center justify-between text-xs text-[#626B67] dark:text-[#AAB7AE]">

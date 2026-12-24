@@ -81,6 +81,7 @@ const STUDENT_NAV = [
   { label: 'Backlog Manager', to: '/backlog', icon: Archive },
   { label: 'NEET Toolkit', to: '/neet-toolkit', icon: BookOpen },
   { label: 'Leaderboard', to: '/leaderboard', icon: BarChart3 },
+  { label: 'Study Tracker', to: '/tracker', icon: BarChart3 },
   { label: 'Report Bug', to: '/report-bug', icon: Archive },
 ] as const
 
@@ -260,6 +261,7 @@ export function AppShell({
                   '/analytics',
                   '/neet-toolkit',
                   '/leaderboard',
+                  '/tracker',
                   '/report-bug',
                 ].includes(i.to),
               ),

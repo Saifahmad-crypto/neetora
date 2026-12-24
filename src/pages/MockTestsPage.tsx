@@ -32,7 +32,7 @@ export function MockTestsPage() {
   const { user } = useAuth()
   const [exams, setExams] = useState<Exam[]>([])
   const [examAttempts, setExamAttempts] = useState<ExamAttempt[]>([])
-  const [showNtaMock, setShowNtaMock] = useState(true)
+  const [showNtaMock, setShowNtaMock] = useState(false)
   const [completedBanner, setCompletedBanner] = useState(false)
   const [loading, setLoading] = useState(true)
   const [showTools, setShowTools] = useState(false)

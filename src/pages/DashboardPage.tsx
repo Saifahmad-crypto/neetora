@@ -367,30 +367,30 @@ export function DashboardPage() {
       onSearchChange={setSearchQuery}
     >
       {/* Concept 1 + 3: Compact Editorial Header */}
-      <header className="border-b border-slate-200/80 pb-5 dark:border-slate-800">
+      <header className="border-b border-[#E3E9E5] pb-5 dark:border-slate-800">
         <div className="flex items-center justify-between gap-2">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#144d2b] dark:text-emerald-400">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#087F70] dark:text-emerald-400">
             NEET {targetYear} · {daysToNeet}d left
           </p>
-          <span className="text-[11px] text-[#6b7280] dark:text-slate-400">
+          <span className="text-[11px] text-[#626B67] dark:text-slate-400">
             No login needed
           </span>
         </div>
-        <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-[#111315] sm:text-3xl dark:text-white">
-          Welcome, <span className="font-normal text-[#475569] dark:text-slate-300">{firstName}</span>
+        <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-[#171B1A] sm:text-3xl dark:text-white">
+          Welcome, <span className="font-normal text-[#626B67] dark:text-slate-300">{firstName}</span>
         </h1>
       </header>
 
       {/* Concept 3: Command-First Daily Target & Primary Actions (Open Editorial Section) */}
-      <section className="border-b border-slate-200/80 py-5 dark:border-slate-800">
+      <section className="border-b border-[#E3E9E5] py-5 dark:border-slate-800">
         <div className="flex items-baseline justify-between gap-3">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#6b7280] dark:text-slate-400">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#626B67] dark:text-slate-400">
               Today&apos;s Study Target
             </p>
             <div className="mt-1 flex items-center gap-2.5">
-              <span className="text-2xl font-semibold tabular-nums tracking-tight text-[#111315] dark:text-white">
-                {todayPyqCount} <span className="text-base font-normal text-[#6b7280]">/ {dailyPyqTarget} Qs</span>
+              <span className="text-2xl font-semibold tabular-nums tracking-tight text-[#171B1A] dark:text-white">
+                {todayPyqCount} <span className="text-base font-normal text-[#626B67]">/ {dailyPyqTarget} Qs</span>
               </span>
               <div className="inline-flex items-center gap-1">
                 <button
@@ -424,14 +424,14 @@ export function DashboardPage() {
               </div>
             </div>
           </div>
-          <span className="text-sm font-semibold tabular-nums text-[#144d2b] dark:text-emerald-400">
+          <span className="text-sm font-semibold tabular-nums text-[#087F70] dark:text-emerald-400">
             {dailyPyqPct}%
           </span>
         </div>
 
-        <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-200/80 dark:bg-slate-800">
+        <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#D9F0E8] dark:bg-slate-800">
           <div
-            className="h-full rounded-full bg-[#144d2b] transition-all dark:bg-emerald-500"
+            className="h-full rounded-full bg-[#087F70] transition-all dark:bg-emerald-500"
             style={{ width: `${dailyPyqPct}%` }}
           />
         </div>
@@ -439,16 +439,16 @@ export function DashboardPage() {
         <div className="mt-4 flex flex-wrap items-center gap-2.5">
           <Link
             to="/ncert-practice"
-            className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#144d2b] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#185432] sm:flex-initial"
+            className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#087F70] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#06695C] sm:flex-initial"
           >
             <Plus className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Start Practice</span>
           </Link>
           <Link
             to="/ncert-practice?mode=sprint"
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-200 bg-transparent px-3.5 py-2 text-xs font-semibold text-[#144d2b] transition-colors hover:bg-emerald-50/60 dark:border-slate-700 dark:text-emerald-300 dark:hover:bg-emerald-950/30"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#E3E9E5] bg-[#FFFFFF] px-3.5 py-2 text-xs font-semibold text-[#087F70] transition-colors hover:bg-[#D9F0E8]/60 dark:border-slate-700 dark:bg-transparent dark:text-emerald-300 dark:hover:bg-emerald-950/30"
           >
-            <Zap className="h-3.5 w-3.5 text-amber-500" aria-hidden="true" />
+            <Zap className="h-3.5 w-3.5 text-[#F28C28]" aria-hidden="true" />
             <span>5-Min Sprint</span>
           </Link>
           <LoFiFocusToggle />
@@ -477,8 +477,8 @@ export function DashboardPage() {
               onClick={() => setDashTab(t.id)}
               className={`cursor-pointer border-b-2 pb-2.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                 dashTab === t.id
-                  ? 'border-[#144d2b] text-[#144d2b] dark:border-emerald-400 dark:text-emerald-400'
-                  : 'border-transparent text-[#52525b] hover:text-[#111315] dark:text-slate-300'
+                  ? 'border-[#087F70] text-[#087F70] dark:border-emerald-400 dark:text-emerald-400'
+                  : 'border-transparent text-[#626B67] hover:text-[#171B1A] dark:text-slate-300'
               }`}
             >
               {t.label}

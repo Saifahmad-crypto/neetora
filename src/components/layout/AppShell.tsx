@@ -280,7 +280,7 @@ export function AppShell({
             },
           ].map((group) => (
             <div key={group.heading}>
-              <p className="mb-1.5 px-4 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#475569] dark:text-slate-400">
+              <p className="mb-1.5 px-4 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#626B67] dark:text-slate-400">
                 {group.heading}
               </p>
               <ul className="space-y-1">
@@ -299,8 +299,8 @@ export function AppShell({
                         onClick={() => setMobileOpen(false)}
                         className={`flex w-full items-center justify-between rounded-xl px-4 py-2 text-[13px] font-medium transition-colors ${
                           active
-                            ? 'bg-[#144d2b] text-white shadow-xs dark:bg-emerald-600'
-                            : 'text-[#1e293b] hover:bg-black/[0.05] hover:text-[#111315] dark:text-slate-200 dark:hover:bg-slate-800/70'
+                            ? 'bg-[#087F70] text-white shadow-xs dark:bg-[#087F70]'
+                            : 'text-[#171B1A] hover:bg-[#D9F0E8]/60 hover:text-[#087F70] dark:text-slate-200 dark:hover:bg-slate-800/70'
                         }`}
                       >
                         <span className="flex items-center gap-3">
@@ -329,7 +329,7 @@ export function AppShell({
                       )}
                       className="group"
                     >
-                      <summary className="flex w-full cursor-pointer list-none items-center justify-between rounded-xl px-4 py-2 text-[13px] font-medium text-[#1e293b] transition-colors hover:bg-black/[0.05] hover:text-[#111315] dark:text-slate-200 dark:hover:bg-slate-800/70">
+                      <summary className="flex w-full cursor-pointer list-none items-center justify-between rounded-xl px-4 py-2 text-[13px] font-medium text-[#171B1A] transition-colors hover:bg-[#D9F0E8]/60 hover:text-[#087F70] dark:text-slate-200 dark:hover:bg-slate-800/70">
                         <span className="flex items-center gap-3">
                           <BookOpen
                             className="h-4 w-4 shrink-0"
@@ -377,7 +377,7 @@ export function AppShell({
       </div>
 
       {/* Bottom Utility Group */}
-      <div className="space-y-1 border-t border-slate-200 pt-4 dark:border-slate-800">
+      <div className="space-y-1 border-t border-[#E3E9E5] pt-4 dark:border-slate-800">
         {isAdmin && (
           <Link
             to="/admin"
@@ -660,7 +660,7 @@ export function AppShell({
           </main>
           <BackToTopButton />
 
-          <footer className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 py-5 text-xs text-[#475569] dark:border-slate-800 dark:text-slate-300">
+          <footer className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[#E3E9E5] py-5 text-xs text-[#626B67] dark:border-slate-800 dark:text-slate-300">
             <div className="flex flex-wrap items-center gap-3">
               <Link to="/" aria-label="NEETORA Home" className="inline-flex items-center">
                 <img

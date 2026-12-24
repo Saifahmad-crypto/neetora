@@ -1,28 +1,28 @@
 :root {
   color-scheme: light;
 
-  /* Warm Editorial Light Surfaces */
-  --bg-canvas: #fafaf8;
-  --bg-surface: #f4f5f3;
-  --bg-surface-muted: #eaece9;
-  --bg-glass: rgba(250, 250, 248, 0.86);
+  /* NEETORA Official Colour & Design System */
+  --bg-canvas: #F8FAF8;
+  --bg-surface: #FFFFFF;
+  --bg-surface-muted: #D9F0E8;
+  --bg-glass: rgba(248, 250, 248, 0.9);
 
   /* Borders & Dividers */
-  --border-subtle: rgba(17, 19, 21, 0.1);
-  --border-strong: rgba(17, 19, 21, 0.2);
+  --border-subtle: #E3E9E5;
+  --border-strong: #C9D5CE;
 
   /* Ink & Neutrals */
-  --text-primary: #111315;
-  --text-secondary: #2b3035;
-  --text-muted: #525860;
+  --text-primary: #171B1A;
+  --text-secondary: #626B67;
+  --text-muted: #626B67;
 
-  /* Brand Accents: Deep Teal/Green, Soft Mint, Subtle Orange */
-  --accent-forest: #144d2b;
-  --accent-forest-mid: #185432;
-  --accent-forest-light: #247345;
-  --accent-mint: #eef6f1;
-  --accent-orange: #ea580c;
-  --accent-lemon: #f6ee62;
+  /* Brand Accents: Primary Teal, Soft Mint, Warm Orange */
+  --accent-forest: #087F70;
+  --accent-forest-mid: #06695C;
+  --accent-forest-light: #0B9A88;
+  --accent-mint: #D9F0E8;
+  --accent-orange: #F28C28;
+  --accent-lemon: #D9F0E8;
 
   /* Fonts */
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;

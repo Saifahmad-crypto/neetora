@@ -24,6 +24,7 @@ import { LoFiFocusToggle } from '../components/ui/LoFiFocusToggle'
 import { StudyBadgesWidget } from '../components/ui/StudyBadgesWidget'
 import { ActivityHeatmap } from '../components/ui/ActivityHeatmap'
 import { DailyNcertFact } from '../components/ui/DailyNcertFact'
+import { ForestFocusWidget } from '../components/forest/ForestFocusWidget'
 import { useAuth } from '../context/AuthContext'
 import { TIME_RANGES, type TimeRangeKey } from '../data/dashboardContent'
 import { fetchPublishedExams } from '../services/examService'
@@ -872,8 +873,9 @@ export function DashboardPage() {
         />
         <ActivityHeatmap dailyCounts={{}} />
       </div>
-      <div className="mt-4">
+      <div className="mt-4 grid gap-4 lg:grid-cols-2">
         <DailyNcertFact />
+        <ForestFocusWidget />
       </div>
     </AppShell>
   )

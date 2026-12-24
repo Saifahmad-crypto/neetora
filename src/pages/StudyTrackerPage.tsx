@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { CheckSquare, Plus, Trash2, TrendingUp } from 'lucide-react'
+import { CheckSquare, Download, Plus, Printer, Trash2, TrendingUp } from 'lucide-react'
 import { AppShell } from '../components/layout/AppShell'
 import { showToast } from '../components/ui/Toast'
 import { NEET_SYLLABUS } from '../data/neetSyllabus'
@@ -123,6 +123,48 @@ export function StudyTrackerPage() {
               </h2>
             </div>
             <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  const header = 'Subject,Class,Chapter,Notes,Short Notes,NCERT,PYQ,JEE Main,Revision'
+                  const rows = chapters.map((c) => {
+                    const r = tracker[c.chapter] ?? {}
+                    return [
+                      c.subject,
+                      c.classLevel,
+                      `"${c.chapter.replace(/"/g, '""')}"`,
+                      r.notes ? 'Yes' : 'No',
+                      r.shortNotes ? 'Yes' : 'No',
+                      r.ncert ? 'Yes' : 'No',
+                      r.pyq ? 'Yes' : 'No',
+                      r.jee ? 'Yes' : 'No',
+                      r.revision ? 'Yes' : 'No',
+                    ].join(',')
+                  })
+                  const blob = new Blob([[header, ...rows].join('\n')], {
+                    type: 'text/csv;charset=utf-8;',
+                  })
+                  const url = URL.createObjectURL(blob)
+                  const a = document.createElement('a')
+                  a.href = url
+                  a.download = 'neetora-syllabus-tracker.csv'
+                  a.click()
+                  URL.revokeObjectURL(url)
+                  showToast('Tracker CSV downloaded!')
+                }}
+                className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span>CSV</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200"
+              >
+                <Printer className="h-3.5 w-3.5" />
+                <span>PDF</span>
+              </button>
               {(['All', 'Physics', 'Chemistry', 'Biology'] as const).map((s) => (
                 <button
                   key={s}

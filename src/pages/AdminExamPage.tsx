@@ -398,7 +398,7 @@ export function AdminExamPage() {
             onClick={() => setTab(t.id)}
             className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition ${
               tab === t.id
-                ? 'bg-[#111111] text-white shadow-xs dark:bg-[#087F70]'
+                ? 'bg-[#087F70] text-white shadow-xs dark:bg-[#087F70]'
                 : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#0d152a] dark:text-slate-300'
             }`}
           >

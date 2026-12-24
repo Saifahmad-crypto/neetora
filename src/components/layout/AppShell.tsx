@@ -632,7 +632,7 @@ export function AppShell({
                   </Link>
                   <Link
                     to="/signup"
-                    className="hidden rounded-full bg-[#111111] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#27272a] sm:inline-flex dark:bg-violet-600 dark:hover:bg-violet-500"
+                    className="hidden rounded-full bg-[#087F70] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#06695C] sm:inline-flex"
                   >
                     Sign up
                   </Link>
@@ -642,12 +642,12 @@ export function AppShell({
           </header>
 
           {!hideDefaultHeader && title && (
-            <div className="mt-6">
-              <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+            <div className="mt-6 border-b border-[#E3E9E5] pb-4 dark:border-slate-800">
+              <h1 className="text-2xl font-semibold tracking-tight text-[#171B1A] sm:text-3xl dark:text-white">
                 {title}
               </h1>
               {subtitle && (
-                <p className="mt-1 text-xs text-[#6b7280] dark:text-slate-400">
+                <p className="mt-1 text-xs text-[#626B67] dark:text-slate-300">
                   {subtitle}
                 </p>
               )}
@@ -718,7 +718,7 @@ export function AppShell({
       {!hideMobileBottomNav && (
         <nav
           aria-label="Mobile quick navigation"
-          className="fixed right-0 bottom-0 left-0 z-30 flex items-center justify-around border-t border-slate-200 bg-white/95 px-2 py-2 backdrop-blur-md lg:hidden dark:border-slate-800 dark:bg-[#0d152a]/95"
+          className="fixed right-0 bottom-0 left-0 z-30 flex items-center justify-around border-t border-[#E3E9E5] bg-white/95 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden dark:border-slate-800 dark:bg-[#0d152a]/95"
         >
           {(
             [
@@ -738,10 +738,10 @@ export function AppShell({
                 to={item.to}
                 onMouseEnter={() => prefetchRoute(item.to)}
                 onFocus={() => prefetchRoute(item.to)}
-                className={`flex flex-col items-center gap-0.5 rounded-xl px-3 py-1 text-[11px] font-semibold transition-colors ${
+                className={`flex min-w-[64px] flex-col items-center gap-0.5 rounded-xl px-3 py-1.5 text-[11px] font-semibold transition-colors ${
                   active
-                    ? 'text-teal-700 dark:text-teal-400'
-                    : 'text-slate-600 dark:text-slate-400'
+                    ? 'bg-[#D9F0E8]/70 text-[#087F70] dark:bg-emerald-950/60 dark:text-emerald-400'
+                    : 'text-[#626B67] hover:text-[#171B1A] dark:text-slate-300'
                 }`}
               >
                 <Icon className="h-4.5 w-4.5" aria-hidden="true" />

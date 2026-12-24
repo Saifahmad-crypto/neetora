@@ -244,7 +244,7 @@ export function RevisionCentrePage() {
                 }}
                 className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium ${
                   cardSubject === subj
-                    ? 'bg-[#111111] text-white dark:bg-[#087F70]'
+                    ? 'bg-[#087F70] text-white dark:bg-[#087F70]'
                     : 'bg-white text-slate-600 dark:bg-[#0d152a] dark:text-slate-300'
                 }`}
               >
@@ -364,7 +364,7 @@ export function RevisionCentrePage() {
                 onClick={() => setSheetFilter(subj)}
                 className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium ${
                   sheetFilter === subj
-                    ? 'bg-[#111111] text-white dark:bg-[#087F70]'
+                    ? 'bg-[#087F70] text-white dark:bg-[#087F70]'
                     : 'bg-white text-slate-600 dark:bg-[#0d152a] dark:text-slate-300'
                 }`}
               >
@@ -483,7 +483,7 @@ export function RevisionCentrePage() {
                   }}
                   className={`cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
                     mistakeQuizMode
-                      ? 'bg-[#111111] text-white dark:bg-[#087F70]'
+                      ? 'bg-[#087F70] text-white dark:bg-[#087F70]'
                       : 'bg-[#087F70] text-white hover:bg-[#06695C]'
                   }`}
                 >

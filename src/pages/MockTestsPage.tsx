@@ -258,7 +258,7 @@ export function MockTestsPage() {
               type="button"
               disabled={generatingMock}
               onClick={() => handleGenerateMock('full')}
-              className="cursor-pointer rounded-full bg-[#111111] px-4 py-2 text-xs font-semibold text-white hover:bg-[#27272a] disabled:opacity-50 dark:bg-[#087F70] dark:hover:bg-[#06695C]"
+              className="cursor-pointer rounded-full bg-[#087F70] px-4 py-2 text-xs font-semibold text-white hover:bg-[#06695C] disabled:opacity-50 dark:bg-[#087F70] dark:hover:bg-[#06695C]"
             >
               {generatingMock ? 'Building...' : 'Full NEET 180 Qs (720 Marks)'}
             </button>
@@ -295,7 +295,7 @@ export function MockTestsPage() {
                     onClick={() => setBuilderSubject(s)}
                     className={`cursor-pointer rounded-full px-3 py-1 text-xs font-semibold ${
                       builderSubject === s
-                        ? 'bg-[#111111] text-white dark:bg-[#087F70]'
+                        ? 'bg-[#087F70] text-white dark:bg-[#087F70]'
                         : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
                     }`}
                   >

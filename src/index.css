@@ -110,19 +110,19 @@
   user-select: none;
 }
 
-/* Light mode: warm off-white editorial canvas + crisp readable muted text */
+/* Light mode: official NEETORA #F8FAF8 canvas + crisp #626B67 secondary text */
 html:not(.dark) body {
-  background-color: #f8f9f7;
+  background-color: #F8FAF8;
 }
 html:not(.dark) .text-slate-400,
 html:not(.dark) .text-gray-400,
 html:not(.dark) .text-zinc-400 {
-  color: #475569 !important;
+  color: #626B67 !important;
 }
 html:not(.dark) .text-slate-500,
 html:not(.dark) .text-gray-500,
 html:not(.dark) .text-zinc-500 {
-  color: #334155 !important;
+  color: #626B67 !important;
 }
 html.dark .text-slate-400,
 html.dark .text-slate-500 {

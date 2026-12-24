@@ -22,7 +22,7 @@ export function InstallAppBanner() {
   if (!deferred || dismissed) return null
 
   return (
-    <div className="fixed bottom-20 left-4 right-4 z-40 mx-auto flex max-w-md items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-white p-3.5 shadow-xl sm:bottom-6 dark:border-emerald-800 dark:bg-[#0d152a]">
+    <div className="fixed top-16 right-4 left-4 z-40 ml-auto flex max-w-sm items-center justify-between gap-3 rounded-xl border border-[#E3E9E5] bg-white p-3.5 shadow-lg sm:left-auto dark:border-slate-800 dark:bg-[#0d152a]">
       <div>
         <p className="text-xs font-bold text-slate-900 dark:text-white">
           Install NEETORA App

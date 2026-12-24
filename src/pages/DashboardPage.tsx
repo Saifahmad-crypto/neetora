@@ -575,7 +575,7 @@ export function DashboardPage() {
                     </div>
                     <Link
                       to={item.to}
-                      className="shrink-0 rounded-full bg-[#111111] px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-[#27272a] dark:bg-[#087F70]"
+                      className="shrink-0 rounded-full bg-[#087F70] px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-[#06695C] dark:bg-[#087F70]"
                     >
                       {item.cta}
                     </Link>
@@ -673,7 +673,7 @@ export function DashboardPage() {
                       onClick={() => setTimeRange(range.key)}
                       className={`cursor-pointer rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                         isActive
-                          ? 'bg-[#111111] text-white dark:bg-[#087F70]'
+                          ? 'bg-[#087F70] text-white dark:bg-[#087F70]'
                           : 'text-[#52525b] hover:text-[#111111] dark:text-slate-300'
                       }`}
                     >
@@ -791,7 +791,7 @@ export function DashboardPage() {
                     <td className="py-3.5 text-right">
                       <Link
                         to="/ncert-practice"
-                        className="inline-flex items-center gap-1 rounded-full bg-[#111111] px-3 py-1 text-xs font-medium text-white hover:bg-[#27272a] dark:bg-[#087F70]"
+                        className="inline-flex items-center gap-1 rounded-full bg-[#087F70] px-3 py-1 text-xs font-medium text-white hover:bg-[#06695C] dark:bg-[#087F70]"
                       >
                         <span>Practice</span>
                         <ArrowUpRight className="h-3 w-3" aria-hidden="true" />

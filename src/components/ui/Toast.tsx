@@ -37,20 +37,23 @@ export function ToastContainer() {
       {toasts.map((t) => (
         <div
           key={t.id}
-          className="pointer-events-auto flex items-center gap-2 rounded-full bg-slate-900 px-4 py-2 text-xs font-semibold text-white shadow-lg dark:bg-emerald-600"
+          role="status"
+          aria-live="polite"
+          className="pointer-events-auto flex items-center gap-2 rounded-xl border border-[#087F70]/40 bg-[#171B1A] px-4 py-2.5 text-xs font-semibold text-white shadow-lg dark:bg-[#087F70]"
         >
           {t.type === 'info' ? (
-            <Info className="h-3.5 w-3.5 text-sky-300" />
+            <Info className="h-3.5 w-3.5 text-[#F28C28]" aria-hidden="true" />
           ) : (
-            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 dark:text-white" />
+            <CheckCircle2 className="h-3.5 w-3.5 text-[#D9F0E8] dark:text-white" aria-hidden="true" />
           )}
           <span>{t.message}</span>
           <button
             type="button"
+            aria-label="Dismiss notification"
             onClick={() =>
               setToasts((prev) => prev.filter((x) => x.id !== t.id))
             }
-            className="ml-1 opacity-70 hover:opacity-100"
+            className="ml-1 rounded p-0.5 opacity-80 hover:opacity-100"
           >
             <X className="h-3 w-3" />
           </button>

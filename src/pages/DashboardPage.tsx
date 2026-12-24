@@ -394,38 +394,6 @@ export function DashboardPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold dark:border-slate-700 dark:bg-slate-900">
-            <span className="text-slate-500">Today&apos;s Target:</span>
-            <button
-              type="button"
-              onClick={() => {
-                const next = Math.max(1, dailyGoalHours - 1)
-                setCustomGoalHours(next)
-                try {
-                  localStorage.setItem('neetora_daily_goal_hours', String(next))
-                } catch {}
-              }}
-              className="rounded px-1.5 hover:bg-slate-100 dark:hover:bg-slate-800"
-            >
-              −
-            </button>
-            <span className="font-mono font-bold text-emerald-700 dark:text-emerald-400">
-              {dailyGoalHours}h
-            </span>
-            <button
-              type="button"
-              onClick={() => {
-                const next = Math.min(16, dailyGoalHours + 1)
-                setCustomGoalHours(next)
-                try {
-                  localStorage.setItem('neetora_daily_goal_hours', String(next))
-                } catch {}
-              }}
-              className="rounded px-1.5 hover:bg-slate-100 dark:hover:bg-slate-800"
-            >
-              +
-            </button>
-          </div>
           <LoFiFocusToggle />
           <Link
             to="/ncert-practice?mode=sprint"

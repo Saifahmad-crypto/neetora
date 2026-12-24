@@ -41,6 +41,7 @@ export function ExamRunnerPage() {
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [sectionFilter, setSectionFilter] = useState<'All' | 'Physics' | 'Chemistry' | 'Biology'>('All')
 
   const answersRef = useRef(answers)
   const timeRef = useRef(timeRemaining)
@@ -280,7 +281,26 @@ export function ExamRunnerPage() {
           </span>
         </div>
 
-        {questions.map((q, idx) => (
+        <div className="flex flex-wrap gap-2">
+          {(['All', 'Physics', 'Chemistry', 'Biology'] as const).map((sec) => (
+            <button
+              key={sec}
+              type="button"
+              onClick={() => setSectionFilter(sec)}
+              className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
+                sectionFilter === sec
+                  ? 'bg-emerald-600 text-white'
+                  : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:bg-[#0d152a] dark:text-slate-200'
+              }`}
+            >
+              {sec === 'All' ? 'All Sections' : sec}
+            </button>
+          ))}
+        </div>
+
+        {questions
+          .filter((q) => sectionFilter === 'All' || q.subject === sectionFilter)
+          .map((q, idx) => (
           <article
             key={q.id}
             className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-[#0d152a]"

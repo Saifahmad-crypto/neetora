@@ -107,7 +107,7 @@ export function DashboardPage() {
 
   const [todayStr] = useState(() => new Date().toISOString().slice(0, 10))
   const [nowMs] = useState(() => Date.now())
-  const [customGoalHours, setCustomGoalHours] = useState<number>(() => {
+  const [customGoalHours] = useState<number>(() => {
     try {
       const saved = localStorage.getItem('neetora_daily_goal_hours')
       return saved ? Number(saved) : (profile?.daily_study_hours ?? 6)

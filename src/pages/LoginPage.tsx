@@ -68,7 +68,7 @@ export function LoginPage() {
         <div>
           <label
             htmlFor="login-email"
-            className="block text-sm font-medium text-[#111315]"
+            className="block text-sm font-medium text-[#171B1A]"
           >
             Email address
           </label>
@@ -80,7 +80,7 @@ export function LoginPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="mt-1.5 block w-full rounded-xl border border-[#111315]/15 bg-[#f6f7f8] px-3.5 py-2.5 text-sm text-[#111315] placeholder:text-[#5f666d]/60 focus:border-[#087F70] focus:bg-white focus:outline-none"
+            className="mt-1.5 block w-full rounded-xl border border-[#E3E9E5] bg-[#F8FAF8] px-3.5 py-2.5 text-sm text-[#171B1A] placeholder:text-[#626B67] focus:border-[#087F70] focus:bg-white focus:ring-2 focus:ring-[#D9F0E8] focus:outline-none"
           />
         </div>
 
@@ -88,7 +88,7 @@ export function LoginPage() {
           <div className="flex items-center justify-between">
             <label
               htmlFor="login-password"
-              className="block text-sm font-medium text-[#111315]"
+              className="block text-sm font-medium text-[#171B1A]"
             >
               Password
             </label>
@@ -108,13 +108,13 @@ export function LoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter your password"
-              className="block w-full rounded-xl border border-[#111315]/15 bg-[#f6f7f8] py-2.5 pr-11 pl-3.5 text-sm text-[#111315] placeholder:text-[#5f666d]/60 focus:border-[#087F70] focus:bg-white focus:outline-none"
+              className="block w-full rounded-xl border border-[#E3E9E5] bg-[#F8FAF8] py-2.5 pr-11 pl-3.5 text-sm text-[#171B1A] placeholder:text-[#626B67] focus:border-[#087F70] focus:bg-white focus:ring-2 focus:ring-[#D9F0E8] focus:outline-none"
             />
             <button
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
               aria-label={showPassword ? 'Hide password' : 'Show password'}
-              className="absolute inset-y-0 right-1 flex w-9 items-center justify-center rounded-lg text-[#5f666d] hover:text-[#111315]"
+              className="absolute inset-y-0 right-1 flex w-9 items-center justify-center rounded-lg text-[#626B67] hover:text-[#171B1A]"
             >
               {showPassword ? (
                 <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -143,7 +143,7 @@ export function LoginPage() {
         </Button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-[#5f666d]">
+      <p className="mt-6 text-center text-sm text-[#626B67]">
         New to NEETORA?{' '}
         <Link
           to="/signup"

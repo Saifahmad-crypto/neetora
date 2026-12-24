@@ -11,11 +11,11 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-[#111315] text-white hover:bg-[#24282c] active:bg-black border border-[#111315] shadow-xs',
+    'bg-[#087F70] text-white hover:bg-[#06695C] active:bg-[#05574C] border border-[#087F70] shadow-xs',
   secondary:
-    'bg-white text-[#111315] border border-[#111315]/20 hover:border-[#111315]/45 hover:bg-[#f6f7f8]',
+    'bg-[#FFFFFF] text-[#171B1A] border border-[#E3E9E5] hover:border-[#087F70] hover:bg-[#D9F0E8]/40',
   ghost:
-    'bg-transparent text-[#3f444a] border border-transparent hover:text-[#111315] hover:bg-[#f6f7f8]',
+    'bg-transparent text-[#626B67] border border-transparent hover:text-[#171B1A] hover:bg-[#D9F0E8]/50',
 }
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
@@ -35,7 +35,7 @@ export function Button({
   return (
     <button
       type={type}
-      className={`inline-flex cursor-pointer items-center justify-center gap-2 rounded-full font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#144d2b] disabled:cursor-not-allowed disabled:opacity-50 ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
+      className={`inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087F70] disabled:cursor-not-allowed disabled:opacity-50 ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
       {...props}
     >
       {children}

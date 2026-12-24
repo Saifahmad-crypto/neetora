@@ -166,7 +166,7 @@ export function SignUpPage() {
           <div>
             <label
               htmlFor="signup-otp"
-              className="block text-sm font-medium text-[#111315]"
+              className="block text-sm font-medium text-[#171B1A]"
             >
               Email Verification Code
             </label>
@@ -180,9 +180,9 @@ export function SignUpPage() {
               value={otp}
               onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 8))}
               placeholder="000000"
-              className="mt-1.5 block w-full rounded-xl border border-[#111315]/15 bg-[#f6f7f8] px-4 py-3 text-center font-mono text-xl font-bold tracking-[0.45em] text-[#111315] placeholder:text-[#5f666d]/40 focus:border-[#087F70] focus:bg-white focus:outline-none"
+              className="mt-1.5 block w-full rounded-xl border border-[#E3E9E5] bg-[#F8FAF8] px-4 py-3 text-center font-mono text-xl font-bold tracking-[0.45em] text-[#171B1A] placeholder:text-[#626B67] focus:border-[#087F70] focus:bg-white focus:ring-2 focus:ring-[#D9F0E8] focus:outline-none"
             />
-            <p className="mt-1.5 text-xs text-[#5f666d]">
+            <p className="mt-1.5 text-xs text-[#626B67]">
               Check your inbox/spam for the 6–8 digit OTP (or click the confirmation link if shown).
             </p>
           </div>
@@ -208,7 +208,7 @@ export function SignUpPage() {
           </Button>
         </form>
 
-        <div className="mt-5 flex items-center justify-between text-xs text-[#5f666d]">
+        <div className="mt-5 flex items-center justify-between text-xs text-[#626B67]">
           <button
             type="button"
             disabled={resendCooldown > 0 || resending}
@@ -253,7 +253,7 @@ export function SignUpPage() {
           <div className="sm:col-span-2">
             <label
               htmlFor="signup-email"
-              className="block text-sm font-medium text-[#111315]"
+              className="block text-sm font-medium text-[#171B1A]"
             >
               Email address
             </label>
@@ -265,14 +265,14 @@ export function SignUpPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="mt-1.5 block w-full rounded-xl border border-[#111315]/15 bg-[#f6f7f8] px-3.5 py-2.5 text-sm text-[#111315] placeholder:text-[#5f666d]/60 focus:border-[#087F70] focus:bg-white focus:outline-none"
+              className="mt-1.5 block w-full rounded-xl border border-[#E3E9E5] bg-[#F8FAF8] px-3.5 py-2.5 text-sm text-[#171B1A] placeholder:text-[#626B67] focus:border-[#087F70] focus:bg-white focus:ring-2 focus:ring-[#D9F0E8] focus:outline-none"
             />
           </div>
 
           <div>
             <label
               htmlFor="signup-age"
-              className="block text-sm font-medium text-[#111315]"
+              className="block text-sm font-medium text-[#171B1A]"
             >
               Age
             </label>
@@ -285,7 +285,7 @@ export function SignUpPage() {
               value={age}
               onChange={(e) => setAge(e.target.value)}
               placeholder="18"
-              className="mt-1.5 block w-full rounded-xl border border-[#111315]/15 bg-[#f6f7f8] px-3.5 py-2.5 text-sm text-[#111315] placeholder:text-[#5f666d]/60 focus:border-[#087F70] focus:bg-white focus:outline-none"
+              className="mt-1.5 block w-full rounded-xl border border-[#E3E9E5] bg-[#F8FAF8] px-3.5 py-2.5 text-sm text-[#171B1A] placeholder:text-[#626B67] focus:border-[#087F70] focus:bg-white focus:ring-2 focus:ring-[#D9F0E8] focus:outline-none"
             />
           </div>
         </div>
@@ -293,11 +293,11 @@ export function SignUpPage() {
         <div>
           <label
             htmlFor="signup-password"
-            className="block text-sm font-medium text-[#111315]"
+            className="block text-sm font-medium text-[#171B1A]"
           >
             Password
           </label>
-          <p id="signup-password-hint" className="mt-0.5 text-xs text-[#5f666d]">
+          <p id="signup-password-hint" className="mt-0.5 text-xs text-[#626B67]">
             Must be at least 8 characters.
           </p>
           <div className="relative mt-1.5">
@@ -310,13 +310,13 @@ export function SignUpPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Create a password"
-              className="block w-full rounded-xl border border-[#111315]/15 bg-[#f6f7f8] py-2.5 pr-11 pl-3.5 text-sm text-[#111315] placeholder:text-[#5f666d]/60 focus:border-[#087F70] focus:bg-white focus:outline-none"
+              className="block w-full rounded-xl border border-[#E3E9E5] bg-[#F8FAF8] py-2.5 pr-11 pl-3.5 text-sm text-[#171B1A] placeholder:text-[#626B67] focus:border-[#087F70] focus:bg-white focus:ring-2 focus:ring-[#D9F0E8] focus:outline-none"
             />
             <button
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
               aria-label={showPassword ? 'Hide password' : 'Show password'}
-              className="absolute inset-y-0 right-1 flex w-9 items-center justify-center rounded-lg text-[#5f666d] hover:text-[#111315]"
+              className="absolute inset-y-0 right-1 flex w-9 items-center justify-center rounded-lg text-[#626B67] hover:text-[#171B1A]"
             >
               {showPassword ? (
                 <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -330,7 +330,7 @@ export function SignUpPage() {
         <div>
           <label
             htmlFor="signup-confirm-password"
-            className="block text-sm font-medium text-[#111315]"
+            className="block text-sm font-medium text-[#171B1A]"
           >
             Confirm password
           </label>
@@ -342,7 +342,7 @@ export function SignUpPage() {
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
             placeholder="Re-enter your password"
-            className="mt-1.5 block w-full rounded-xl border border-[#111315]/15 bg-[#f6f7f8] px-3.5 py-2.5 text-sm text-[#111315] placeholder:text-[#5f666d]/60 focus:border-[#087F70] focus:bg-white focus:outline-none"
+            className="mt-1.5 block w-full rounded-xl border border-[#E3E9E5] bg-[#F8FAF8] px-3.5 py-2.5 text-sm text-[#171B1A] placeholder:text-[#626B67] focus:border-[#087F70] focus:bg-white focus:ring-2 focus:ring-[#D9F0E8] focus:outline-none"
           />
         </div>
 
@@ -364,7 +364,7 @@ export function SignUpPage() {
         </Button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-[#5f666d]">
+      <p className="mt-6 text-center text-sm text-[#626B67]">
         Already have an account?{' '}
         <Link
           to="/login"

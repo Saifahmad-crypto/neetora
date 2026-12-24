@@ -115,6 +115,14 @@ export function DashboardPage() {
       return profile?.daily_study_hours ?? 6
     }
   })
+  const [dailyPyqTarget, setDailyPyqTarget] = useState<number>(() => {
+    try {
+      const saved = localStorage.getItem('neetora_daily_q_target')
+      return saved ? Number(saved) : 50
+    } catch {
+      return 50
+    }
+  })
   const dailyGoalHours = customGoalHours
 
   const todayMinutes = useMemo(
@@ -512,7 +520,39 @@ export function DashboardPage() {
               </div>
               <div className="mt-4">
                 <p className="text-base font-bold tabular-nums text-slate-900 dark:text-white">
-                  {todayPyqCount} / {dailyPyqTarget} PYQs
+                  {todayPyqCount} / {dailyPyqTarget} Questions
+                  <span className="ml-2 inline-flex items-center gap-1 text-xs font-semibold">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault()
+                        e.stopPropagation()
+                        const next = Math.max(10, dailyPyqTarget - 10)
+                        setDailyPyqTarget(next)
+                        try {
+                          localStorage.setItem('neetora_daily_q_target', String(next))
+                        } catch {}
+                      }}
+                      className="rounded bg-slate-100 px-1.5 py-0.5 hover:bg-slate-200 dark:bg-slate-800"
+                    >
+                      −
+                    </button>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault()
+                        e.stopPropagation()
+                        const next = Math.min(200, dailyPyqTarget + 10)
+                        setDailyPyqTarget(next)
+                        try {
+                          localStorage.setItem('neetora_daily_q_target', String(next))
+                        } catch {}
+                      }}
+                      className="rounded bg-slate-100 px-1.5 py-0.5 hover:bg-slate-200 dark:bg-slate-800"
+                    >
+                      +
+                    </button>
+                  </span>
                 </p>
                 <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
                   <div
@@ -705,7 +745,7 @@ export function DashboardPage() {
                   </span>
                 </div>
                 <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
-                  Hit 50 PYQs/day to earn an extra Streak Freeze
+                  Hit {dailyPyqTarget} Questions/day to earn an extra Streak Freeze
                 </p>
               </div>
               <div className="flex items-center gap-1.5" aria-label="7-day streak calendar">

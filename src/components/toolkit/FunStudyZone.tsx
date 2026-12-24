@@ -28,7 +28,6 @@ export function FunStudyZone() {
   const [flipped, setFlipped] = useState<number[]>([])
   const [matched, setMatched] = useState<number[]>([])
   const [drName, setDrName] = useState('Saif')
-  const [hallSound, setHallSound] = useState(false)
 
   const spinWheel = () => {
     setSpinning(true)
@@ -213,7 +212,6 @@ export function FunStudyZone() {
             🩺 Dr. {drName || 'Aspirant'} · NEET 2026
           </p>
         </div>
-      </div>
 
       <FunChallengesPack />
     </div>

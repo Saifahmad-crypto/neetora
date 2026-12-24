@@ -136,7 +136,7 @@ export function NotesBankPage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <form
           onSubmit={handleCreate}
-          className="h-fit space-y-3.5 rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-5 dark:border-slate-800 dark:bg-[#0d152a]"
+          className="h-fit space-y-3.5 rounded-xl border border-[#E3E9E5] bg-white p-5 lg:col-span-5 dark:border-slate-800 dark:bg-[#0d152a]"
         >
           <h2 className="text-base font-semibold">Add note or formula</h2>
           <div className="grid grid-cols-2 gap-3">
@@ -186,7 +186,7 @@ export function NotesBankPage() {
           <button
             type="submit"
             disabled={saving || title.trim().length < 2 || !content.trim()}
-            className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-violet-500 disabled:opacity-50"
+            className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#087F70] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#06695C] disabled:opacity-50"
           >
             {saving ? (
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -207,7 +207,7 @@ export function NotesBankPage() {
                   onClick={() => setFilterSubject(tab)}
                   className={`cursor-pointer rounded-full px-3 py-1 text-xs font-medium ${
                     filterSubject === tab
-                      ? 'bg-violet-600 text-white'
+                      ? 'bg-[#087F70] text-white'
                       : 'bg-white text-slate-600 dark:bg-[#0d152a] dark:text-slate-300'
                   }`}
                 >
@@ -237,9 +237,9 @@ export function NotesBankPage() {
               Loading notes...
             </div>
           ) : filtered.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-10 text-center dark:border-slate-800 dark:bg-[#0d152a]">
+            <div className="rounded-xl border border-dashed border-[#E3E9E5] bg-white p-10 text-center dark:border-slate-800 dark:bg-[#0d152a]">
               <BookMarked
-                className="mx-auto h-7 w-7 text-violet-500"
+                className="mx-auto h-7 w-7 text-[#087F70]"
                 aria-hidden="true"
               />
               <p className="mt-3 text-sm font-semibold">No notes saved yet</p>
@@ -253,7 +253,7 @@ export function NotesBankPage() {
               {filtered.map((note) => (
                 <article
                   key={note.id}
-                  className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]"
+                  className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
@@ -302,7 +302,7 @@ export function NotesBankPage() {
                   </div>
 
                   {note.formula_text && (
-                    <div className="mt-3 rounded-xl bg-slate-100 px-3.5 py-2 font-mono text-xs text-violet-700 dark:bg-[#131d38] dark:text-teal-300">
+                    <div className="mt-3 rounded-xl bg-slate-100 px-3.5 py-2 font-mono text-xs text-[#087F70] dark:bg-[#131d38] dark:text-teal-300">
                       {note.formula_text}
                     </div>
                   )}

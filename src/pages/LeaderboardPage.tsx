@@ -53,9 +53,9 @@ export function LeaderboardPage() {
     >
       <div className="mx-auto max-w-4xl space-y-5">
         {/* Your Rank Summary */}
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 dark:border-emerald-900/50 dark:bg-emerald-950/30">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#E3E9E5] bg-[#D9F0E8]/60 p-5 dark:border-emerald-900/50 dark:bg-emerald-950/30">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-600 text-white">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#087F70] text-white">
               <Trophy className="h-5 w-5" />
             </div>
             <div>
@@ -100,7 +100,7 @@ export function LeaderboardPage() {
               onClick={() => setTab(t.id)}
               className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
                 tab === t.id
-                  ? 'bg-emerald-600 text-white'
+                  ? 'bg-[#087F70] text-white'
                   : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:bg-[#0d152a] dark:text-slate-300'
               }`}
             >
@@ -110,7 +110,7 @@ export function LeaderboardPage() {
         </div>
 
         {/* Competitors List */}
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-[#0d152a]">
+        <div className="overflow-hidden rounded-xl border border-[#E3E9E5] bg-white dark:border-slate-800 dark:bg-[#0d152a]">
           <div className="divide-y divide-slate-100 dark:divide-slate-800">
             {competitors.map((c, idx) => (
               <div

@@ -143,7 +143,7 @@ export function BacklogManagerPage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <form
           onSubmit={handleAdd}
-          className="h-fit space-y-3.5 rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-5 dark:border-slate-800 dark:bg-[#0d152a]"
+          className="h-fit space-y-3.5 rounded-xl border border-[#E3E9E5] bg-white p-5 lg:col-span-5 dark:border-slate-800 dark:bg-[#0d152a]"
         >
           <h2 className="text-base font-semibold">Add backlog chapter</h2>
           <div className="grid grid-cols-2 gap-3">
@@ -208,7 +208,7 @@ export function BacklogManagerPage() {
           <button
             type="submit"
             disabled={saving || chapter.trim().length < 2}
-            className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-violet-500 disabled:opacity-50"
+            className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#087F70] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#06695C] disabled:opacity-50"
           >
             {saving ? (
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -226,7 +226,7 @@ export function BacklogManagerPage() {
               Loading backlog...
             </div>
           ) : items.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-10 text-center dark:border-slate-800 dark:bg-[#0d152a]">
+            <div className="rounded-xl border border-dashed border-[#E3E9E5] bg-white p-10 text-center dark:border-slate-800 dark:bg-[#0d152a]">
               <Archive
                 className="mx-auto h-7 w-7 text-teal-500"
                 aria-hidden="true"
@@ -241,12 +241,12 @@ export function BacklogManagerPage() {
             items.map((item) => (
               <article
                 key={item.id}
-                className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]"
+                className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="rounded-full bg-violet-500/15 px-2.5 py-0.5 text-xs font-medium text-violet-700 dark:text-violet-300">
+                      <span className="rounded-full bg-[#D9F0E8] px-2.5 py-0.5 text-xs font-medium text-[#087F70] dark:text-violet-300">
                         {item.subject}
                       </span>
                       <span className="text-xs capitalize text-slate-500 dark:text-slate-400">
@@ -268,7 +268,7 @@ export function BacklogManagerPage() {
                       item.status === 'cleared'
                         ? 'bg-teal-500/15 text-teal-700 dark:text-teal-300'
                         : item.status === 'scheduled'
-                          ? 'bg-violet-500/15 text-violet-700 dark:text-violet-300'
+                          ? 'bg-[#D9F0E8] text-[#087F70] dark:text-violet-300'
                           : 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
                     }`}
                   >
@@ -281,7 +281,7 @@ export function BacklogManagerPage() {
                     <button
                       type="button"
                       onClick={() => handleScheduleToPlanner(item)}
-                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-violet-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-violet-500"
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#087F70] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#06695C]"
                     >
                       <CalendarPlus className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Schedule to Planner</span>

@@ -109,7 +109,7 @@ export function TestAnalyticsPage() {
       actions={
         <Link
           to="/mock-tests"
-          className="inline-flex items-center gap-1.5 rounded-full bg-violet-600 px-4 py-2 text-xs font-semibold text-white hover:bg-violet-500"
+          className="inline-flex items-center gap-1.5 rounded-full bg-[#087F70] px-4 py-2 text-xs font-semibold text-white hover:bg-[#06695C]"
         >
           <Play className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Take a Mock Test</span>
@@ -135,7 +135,7 @@ export function TestAnalyticsPage() {
         <div className="space-y-8">
           {/* Analytics Summary */}
           <section className="grid grid-cols-1 gap-4 sm:grid-cols-4">
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+            <div className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 Tests / Sets Taken
               </p>
@@ -143,7 +143,7 @@ export function TestAnalyticsPage() {
                 {combinedStats.source.length}
               </p>
             </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+            <div className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 Questions Attempted
               </p>
@@ -151,7 +151,7 @@ export function TestAnalyticsPage() {
                 {combinedStats.attempted}
               </p>
             </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+            <div className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 Overall Accuracy
               </p>
@@ -161,11 +161,11 @@ export function TestAnalyticsPage() {
                   : '—'}
               </p>
             </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+            <div className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 Avg Time / Question
               </p>
-              <p className="mt-2 text-3xl font-bold text-violet-600 dark:text-violet-400">
+              <p className="mt-2 text-3xl font-bold text-[#087F70] dark:text-violet-400">
                 {combinedStats.avgTimePerQ !== null
                   ? `${combinedStats.avgTimePerQ}s`
                   : '—'}
@@ -174,7 +174,7 @@ export function TestAnalyticsPage() {
           </section>
 
           {/* Weak Chapters */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+          <section className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
             <h2 className="flex items-center gap-2 text-base font-semibold">
               <AlertTriangle
                 className="h-4 w-4 text-amber-500"
@@ -211,7 +211,7 @@ export function TestAnalyticsPage() {
           </section>
 
           {/* Recent Attempt History */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+          <section className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
             <h2 className="text-base font-semibold">Recent Attempts</h2>
             {combinedStats.source.length === 0 ? (
               <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">

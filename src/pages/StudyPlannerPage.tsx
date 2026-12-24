@@ -1,3 +1,4 @@
+import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useState, type FormEvent } from 'react'
 import {
   AlertCircle,
@@ -456,13 +457,26 @@ export function StudyPlannerPage() {
               </div>
             ) : (
               <ul className="mt-4 divide-y divide-slate-100 dark:divide-slate-800">
-                {tasks.map((task) => {
-                  const done = task.status === 'completed'
-                  return (
-                    <li
-                      key={task.id}
-                      className="flex items-center justify-between gap-3 py-3.5"
-                    >
+                <AnimatePresence initial={false}>
+                  {tasks.map((task) => {
+                    const done = task.status === 'completed'
+                    return (
+                      <motion.li
+                        key={task.id}
+                        layout
+                        initial={{ opacity: 0, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, height: 0, paddingTop: 0, paddingBottom: 0, overflow: 'hidden' }}
+                        transition={{ duration: 0.2 }}
+                        drag="x"
+                        dragConstraints={{ left: -90, right: 0 }}
+                        dragElastic={0.2}
+                        whileDrag={{ scale: 1.015 }}
+                        onDragEnd={(_, info) => {
+                          if (info.offset.x < -75) handleDelete(task.id)
+                        }}
+                        className="flex items-center justify-between gap-3 py-3.5"
+                      >
                       <button
                         type="button"
                         onClick={() => handleToggleStatus(task)}
@@ -499,9 +513,10 @@ export function StudyPlannerPage() {
                       >
                         <Trash2 className="h-4 w-4" aria-hidden="true" />
                       </button>
-                    </li>
-                  )
-                })}
+                      </motion.li>
+                    )
+                  })}
+                </AnimatePresence>
               </ul>
             )}
           </div>

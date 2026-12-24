@@ -1,3 +1,4 @@
+import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useState, type FormEvent } from 'react'
 import {
   AlertCircle,
@@ -238,11 +239,17 @@ export function BacklogManagerPage() {
               </p>
             </div>
           ) : (
-            items.map((item) => (
-              <article
-                key={item.id}
-                className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]"
-              >
+            <AnimatePresence initial={false}>
+              {items.map((item) => (
+                <motion.article
+                  key={item.id}
+                  layout
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, height: 0, marginBottom: 0, paddingTop: 0, paddingBottom: 0, overflow: 'hidden' }}
+                  transition={{ duration: 0.22 }}
+                  className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]"
+                >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2">
@@ -306,8 +313,9 @@ export function BacklogManagerPage() {
                     <Trash2 className="h-4 w-4" aria-hidden="true" />
                   </button>
                 </div>
-              </article>
-            ))
+              </motion.article>
+              ))}
+            </AnimatePresence>
           )}
         </div>
       </div>

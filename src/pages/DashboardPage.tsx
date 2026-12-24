@@ -14,6 +14,7 @@ import { Link } from 'react-router-dom'
 import { StatusStrip } from '../components/dashboard/StatusStrip'
 import { AppShell } from '../components/layout/AppShell'
 import { NumberOdometer } from '../components/ui/NumberOdometer'
+import { TextDecode } from '../components/ui/TextDecode'
 import { QuickResumeCard } from '../components/ui/QuickResumeCard'
 import { LoFiFocusToggle } from '../components/ui/LoFiFocusToggle'
 import { StudyBadgesWidget } from '../components/ui/StudyBadgesWidget'
@@ -371,7 +372,7 @@ export function DashboardPage() {
       <header className="border-b border-[#E3E9E5] pb-5 dark:border-slate-800">
         <div className="flex items-center justify-between gap-2">
           <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#087F70] dark:text-emerald-400">
-            NEET {targetYear} · {daysToNeet}d left
+            <TextDecode text={`NEET ${targetYear} · ${daysToNeet}d left`} />
           </p>
           <span className="text-[11px] text-[#626B67] dark:text-slate-400">
             No login needed

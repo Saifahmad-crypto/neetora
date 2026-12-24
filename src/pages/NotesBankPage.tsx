@@ -1,3 +1,4 @@
+import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useState, type FormEvent } from 'react'
 import {
   AlertCircle,
@@ -262,11 +263,17 @@ export function NotesBankPage() {
             </div>
           ) : (
             <div className="space-y-3">
-              {filtered.map((note) => (
-                <article
-                  key={note.id}
-                  className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]"
-                >
+              <AnimatePresence initial={false}>
+                {filtered.map((note) => (
+                  <motion.article
+                    key={note.id}
+                    layout
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, height: 0, marginBottom: 0, paddingTop: 0, paddingBottom: 0, overflow: 'hidden' }}
+                    transition={{ duration: 0.22 }}
+                    className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]"
+                  >
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <div className="flex items-center gap-2">
@@ -322,8 +329,9 @@ export function NotesBankPage() {
                   <p className="mt-3 text-sm leading-relaxed whitespace-pre-wrap text-slate-600 dark:text-slate-300">
                     {note.content}
                   </p>
-                </article>
-              ))}
+                </motion.article>
+                ))}
+              </AnimatePresence>
             </div>
           )}
         </div>

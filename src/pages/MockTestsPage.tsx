@@ -19,6 +19,7 @@ import { DigitalOmrCard } from '../components/dashboard/DigitalOmrCard'
 import { SpeedDrillCard } from '../components/dashboard/SpeedDrillCard'
 import { ExamChecklistCard } from '../components/dashboard/ExamChecklistCard'
 import { useAuth } from '../context/AuthContext'
+import { ExamStrategyTools } from '../components/exam/ExamStrategyTools'
 import type { NcertMcq } from '../data/ncertQuestions'
 import {
   CHAPTER_META_INDEX,
@@ -459,6 +460,9 @@ export function MockTestsPage() {
           </div>
         )}
       </section>
+      <div className="mt-6">
+        <ExamStrategyTools />
+      </div>
     </AppShell>
   )
 }

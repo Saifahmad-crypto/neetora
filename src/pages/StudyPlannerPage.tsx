@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import { StudyForestSection } from '../components/forest/StudyForestSection'
 import { AppShell } from '../components/layout/AppShell'
+import { PlannerHabitsWidget } from '../components/toolkit/PlannerHabitsWidget'
 import { useAuth } from '../context/AuthContext'
 import { NCERT_QUESTION_BANK } from '../data/ncertQuestions'
 import { NEET_SYLLABUS } from '../data/neetSyllabus'
@@ -539,6 +540,9 @@ export function StudyPlannerPage() {
             )}
           </div>
         </div>
+      </div>
+      <div className="mt-6">
+        <PlannerHabitsWidget />
       </div>
     </AppShell>
   )

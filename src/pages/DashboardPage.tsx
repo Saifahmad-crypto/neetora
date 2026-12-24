@@ -28,11 +28,9 @@ import { useAuth } from '../context/AuthContext'
 import { TIME_RANGES, type TimeRangeKey } from '../data/dashboardContent'
 import { fetchPublishedExams } from '../services/examService'
 import {
-  getLastPracticedChapter,
   getLeagueInfo,
   getLocalStudySessions,
   getLocalStudyTasks,
-  getMistakeBank,
   getStreakState,
   getTodayQuestionsCount,
   getXpState,

@@ -503,8 +503,8 @@ export function AppShell({
           }`}
         >
           {/* Busylamp Topbar */}
-          <header className="flex items-center justify-between gap-4">
-            <div className="flex flex-1 items-center gap-3">
+          <header className="relative z-40 flex items-center justify-between gap-2 sm:gap-4">
+            <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
               <button
                 type="button"
                 onClick={() => setMobileOpen(true)}
@@ -514,7 +514,7 @@ export function AppShell({
                 <Menu className="h-4.5 w-4.5" aria-hidden="true" />
               </button>
 
-              <div className="relative w-full max-w-sm">
+              <div className="relative min-w-[130px] flex-1 max-w-sm">
                 <label className="relative flex w-full items-center">
                   <span className="sr-only">Search chapters or pages</span>
                   <Search
@@ -544,7 +544,7 @@ export function AppShell({
                 {searchOpen &&
                   (quickResults.pages.length > 0 ||
                     quickResults.chapters.length > 0) && (
-                    <div className="absolute top-12 right-0 left-0 z-40 max-h-80 overflow-y-auto rounded-xl border border-[#E3E9E5] bg-white p-2 shadow-xl dark:border-slate-700 dark:bg-[#0d152a]">
+                    <div className="absolute top-12 left-0 z-50 max-h-80 w-[min(22rem,calc(100vw-2rem))] overflow-y-auto rounded-xl border border-[#E3E9E5] bg-white p-2 shadow-xl sm:right-0 sm:w-full dark:border-slate-700 dark:bg-[#0d152a]">
                       {quickResults.pages.length > 0 && (
                         <div className="mb-1">
                           <p className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#626B67] dark:text-slate-400">

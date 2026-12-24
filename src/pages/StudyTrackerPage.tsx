@@ -1,17 +1,15 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { CheckSquare, Plus, Trash2, TrendingUp } from 'lucide-react'
 import { AppShell } from '../components/layout/AppShell'
 import { showToast } from '../components/ui/Toast'
+import { NEET_SYLLABUS } from '../data/neetSyllabus'
+import type { NeetSubject } from '../types/database'
 
-const HABITS_KEY = 'neetora_daily_habits_v1'
+const TRACKER_KEY = 'neetora_chapter_tracker_v1'
 const SCORES_KEY = 'neetora_test_scores_v1'
 
-const DEFAULT_HABITS = [
-  'NCERT Biology Reading (30 min)',
-  'BioHack Active Recall (25 cards)',
-  '50 Practice Questions / PYQs',
-  'Physics & Chemistry Formula Revision',
-]
+type TrackCol = 'notes' | 'ncert' | 'pyq' | 'jee'
+type TrackerMap = Record<string, Partial<Record<TrackCol, boolean>>>
 
 interface ScoreEntry {
   id: number
@@ -21,9 +19,11 @@ interface ScoreEntry {
 }
 
 export function StudyTrackerPage() {
-  const [habits, setHabits] = useState<Record<number, boolean>>(() => {
+  const [subject, setSubject] = useState<'All' | NeetSubject>('Physics')
+  const [search, setSearch] = useState('')
+  const [tracker, setTracker] = useState<TrackerMap>(() => {
     try {
-      const raw = localStorage.getItem(HABITS_KEY)
+      const raw = localStorage.getItem(TRACKER_KEY)
       return raw ? JSON.parse(raw) : {}
     } catch {
       return {}
@@ -43,15 +43,47 @@ export function StudyTrackerPage() {
 
   useEffect(() => {
     try {
-      localStorage.setItem(HABITS_KEY, JSON.stringify(habits))
+      localStorage.setItem(TRACKER_KEY, JSON.stringify(tracker))
     } catch {}
-  }, [habits])
+  }, [tracker])
 
   useEffect(() => {
     try {
       localStorage.setItem(SCORES_KEY, JSON.stringify(scores))
     } catch {}
   }, [scores])
+
+  const chapters = useMemo(() => {
+    const q = search.trim().toLowerCase()
+    return NEET_SYLLABUS.filter((c) => {
+      if (subject !== 'All' && c.subject !== subject) return false
+      if (!q) return true
+      return c.chapter.toLowerCase().includes(q)
+    })
+  }, [subject, search])
+
+  const toggleCell = (chapterKey: string, col: TrackCol) => {
+    setTracker((prev) => ({
+      ...prev,
+      [chapterKey]: {
+        ...prev[chapterKey],
+        [col]: !prev[chapterKey]?.[col],
+      },
+    }))
+  }
+
+  const totalTicks = useMemo(() => {
+    let done = 0
+    for (const c of NEET_SYLLABUS) {
+      const row = tracker[c.chapter]
+      if (!row) continue
+      if (row.notes) done++
+      if (row.ncert) done++
+      if (row.pyq) done++
+      if (row.jee) done++
+    }
+    return { done, total: NEET_SYLLABUS.length * 4 }
+  }, [tracker])
 
   const addScore = () => {
     const num = Number(testScore)
@@ -73,50 +105,85 @@ export function StudyTrackerPage() {
     showToast('Test score logged!')
   }
 
-  const doneCount = DEFAULT_HABITS.filter((_, i) => habits[i]).length
-
   return (
     <AppShell
       title="Study Tracker"
-      subtitle="Track your daily study habits & mock test scores"
+      subtitle="Chapter-wise Notes, NCERT, PYQ & JEE Main checklist"
     >
-      <div className="mx-auto max-w-4xl space-y-5">
-        {/* Daily Habits */}
+      <div className="mx-auto max-w-5xl space-y-5">
+        {/* Chapter-wise Syllabus Chart */}
         <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <CheckSquare className="h-4 w-4 text-emerald-600" />
               <h2 className="text-sm font-bold">
-                Daily Study Habits ({doneCount}/{DEFAULT_HABITS.length})
+                Syllabus Chapter Tracker ({totalTicks.done}/{totalTicks.total} ticks)
               </h2>
             </div>
-            <button
-              type="button"
-              onClick={() => setHabits({})}
-              className="text-xs font-semibold text-slate-500 hover:text-slate-700"
-            >
-              Reset Today
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              {(['All', 'Physics', 'Chemistry', 'Biology'] as const).map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  onClick={() => setSubject(s)}
+                  className={`rounded-xl px-3 py-1 text-xs font-semibold transition ${
+                    subject === s
+                      ? 'bg-emerald-600 text-white'
+                      : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200'
+                  }`}
+                >
+                  {s}
+                </button>
+              ))}
+              <input
+                type="search"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search chapter..."
+                className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1 text-xs outline-none focus:border-emerald-600 dark:border-slate-700 dark:bg-slate-900"
+              />
+            </div>
           </div>
-          <div className="mt-3 space-y-2 text-xs">
-            {DEFAULT_HABITS.map((h, i) => (
-              <label
-                key={i}
-                className="flex cursor-pointer items-center gap-2.5 rounded-xl bg-slate-50 px-3 py-2.5 dark:bg-slate-900"
-              >
-                <input
-                  type="checkbox"
-                  checked={Boolean(habits[i])}
-                  onChange={(e) =>
-                    setHabits((p) => ({ ...p, [i]: e.target.checked }))
-                  }
-                  className="h-4 w-4 accent-emerald-600"
-                />
-                <span className={habits[i] ? 'line-through text-slate-400' : 'font-medium'}>
-                  {h}
-                </span>
-              </label>
-            ))}
+
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead>
+                <tr className="border-b border-slate-200 text-slate-500 dark:border-slate-800">
+                  <th className="py-2 pr-3 font-semibold">Chapter Name</th>
+                  <th className="px-3 py-2 text-center font-semibold">Notes</th>
+                  <th className="px-3 py-2 text-center font-semibold">NCERT</th>
+                  <th className="px-3 py-2 text-center font-semibold">PYQ</th>
+                  <th className="px-3 py-2 text-center font-semibold">JEE Main</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800/70">
+                {chapters.map((c) => {
+                  const row = tracker[c.chapter] ?? {}
+                  return (
+                    <tr key={`${c.subject}-${c.chapter}`} className="hover:bg-slate-50/70 dark:hover:bg-slate-900/40">
+                      <td className="py-2.5 pr-3">
+                        <p className="font-semibold text-slate-900 dark:text-slate-100">
+                          {c.chapter}
+                        </p>
+                        <p className="text-[10px] text-slate-400">
+                          {c.subject} · Class {c.classLevel}
+                        </p>
+                      </td>
+                      {(['notes', 'ncert', 'pyq', 'jee'] as TrackCol[]).map((col) => (
+                        <td key={col} className="px-3 py-2.5 text-center">
+                          <input
+                            type="checkbox"
+                            checked={Boolean(row[col])}
+                            onChange={() => toggleCell(c.chapter, col)}
+                            className="h-4 w-4 cursor-pointer accent-emerald-600"
+                          />
+                        </td>
+                      ))}
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
           </div>
         </div>
 

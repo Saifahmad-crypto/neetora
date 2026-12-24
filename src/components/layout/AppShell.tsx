@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { OnboardingTourModal } from '../onboarding/OnboardingTourModal'
 import { ToastContainer } from '../ui/Toast'
 import { CommandPalette } from '../ui/CommandPalette'
+import { QuickStudyFab } from '../ui/QuickStudyFab'
 import { KeyboardShortcutsModal } from '../ui/KeyboardShortcutsModal'
 import { WhatsNewModal } from '../ui/WhatsNewModal'
 import { InstallAppBanner } from '../ui/InstallAppBanner'
@@ -779,6 +780,7 @@ export function AppShell({
       <KeyboardShortcutsModal />
       <WhatsNewModal />
       <InstallAppBanner />
+      <QuickStudyFab />
       <BackToTopButton />
     </div>
   )

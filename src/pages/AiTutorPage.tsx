@@ -78,7 +78,7 @@ export function AiTutorPage() {
   } | null>(null)
   const [messages, setMessages] = useState<AiChatMessage[]>([])
   const [input, setInput] = useState(() => searchParams.get('q') ?? '')
-  const [loadingHistory, setLoadingHistory] = useState(true)
+  const [loadingHistory, setLoadingHistory] = useState(() => Boolean(user))
   const [sending, setSending] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [listening, setListening] = useState(false)
@@ -101,8 +101,10 @@ export function AiTutorPage() {
 
   useEffect(() => {
     if (!user) {
+      setLoadingHistory(false)
       return
     }
+    setLoadingHistory(true)
     let active = true
     fetchAiMessages(user.id)
       .then((rows) => {
@@ -435,47 +437,49 @@ export function AiTutorPage() {
         ) : undefined
       }
     >
-      <div className="flex h-[calc(100svh-14.5rem)] min-h-[420px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white sm:h-[calc(100svh-12.5rem)] lg:h-[calc(100svh-11rem)] dark:border-slate-800 dark:bg-[#0d152a]">
-        {/* Subject Selector & AI Study Tools */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-4 py-3 dark:border-slate-800">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-              Focus:
-            </span>
+      <div className="flex min-h-[460px] flex-col overflow-hidden rounded-xl border border-[#E3E9E5] bg-white lg:h-[calc(100svh-11rem)] dark:border-slate-800 dark:bg-[#0d152a]">
+        {/* Top Bar: Subject Segmented Control + Secondary Study Tools */}
+        <div className="flex flex-col gap-2.5 border-b border-[#E3E9E5] bg-[#F8FAF8] px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-4 dark:border-slate-800 dark:bg-slate-900/60">
+          <div
+            role="group"
+            aria-label="Subject focus"
+            className="inline-flex w-full overflow-x-auto rounded-lg border border-[#E3E9E5] bg-white p-0.5 sm:w-auto dark:border-slate-700 dark:bg-slate-900"
+          >
             {SUBJECTS.map((subj) => (
               <button
                 key={subj}
                 type="button"
                 onClick={() => setSubject(subj)}
-                className={`cursor-pointer rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+                className={`flex-1 cursor-pointer rounded-md px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors sm:flex-initial ${
                   subject === subj
-                    ? 'bg-violet-600 text-white'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
+                    ? 'bg-[#087F70] text-white'
+                    : 'text-[#626B67] hover:text-[#171B1A] dark:text-slate-300 dark:hover:text-white'
                 }`}
               >
                 {subj}
               </button>
             ))}
           </div>
+
           <div className="flex flex-wrap items-center gap-2">
             {!user && (
               <Link
                 to="/login"
-                className="rounded-full border border-teal-500/30 bg-teal-500/10 px-2.5 py-1 text-[11px] font-medium text-teal-700 hover:bg-[#06695C]/20 dark:text-teal-300"
+                className="rounded-lg border border-[#E3E9E5] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#087F70] hover:bg-[#D9F0E8]/60 dark:border-slate-700 dark:bg-slate-900 dark:text-emerald-300"
               >
-                Guest Trial: {Math.max(0, GUEST_TRIAL_LIMIT - guestUsed)}/{GUEST_TRIAL_LIMIT} left · Sign in free
+                Guest: {Math.max(0, GUEST_TRIAL_LIMIT - guestUsed)}/{GUEST_TRIAL_LIMIT} left · Sign in
               </Link>
             )}
             <button
               type="button"
               disabled={generatingPack !== null}
               onClick={() => handleGeneratePack('quiz')}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1 text-xs font-medium text-violet-700 hover:bg-violet-500/20 disabled:opacity-50 dark:text-violet-300"
+              className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#E3E9E5] bg-white px-2.5 py-1 text-xs font-semibold text-[#171B1A] hover:border-[#087F70] hover:bg-[#D9F0E8]/50 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
             >
               {generatingPack === 'quiz' ? (
-                <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                <Loader2 className="h-3.5 w-3.5 animate-spin text-[#087F70]" aria-hidden="true" />
               ) : (
-                <ListChecks className="h-3.5 w-3.5" aria-hidden="true" />
+                <ListChecks className="h-3.5 w-3.5 text-[#087F70]" aria-hidden="true" />
               )}
               <span>5 Quick MCQs</span>
             </button>
@@ -483,12 +487,12 @@ export function AiTutorPage() {
               type="button"
               disabled={generatingPack !== null}
               onClick={() => handleGeneratePack('flashcards')}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-teal-500/30 bg-teal-500/10 px-3 py-1 text-xs font-medium text-teal-700 hover:bg-[#06695C]/20 disabled:opacity-50 dark:text-teal-300"
+              className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#E3E9E5] bg-white px-2.5 py-1 text-xs font-semibold text-[#171B1A] hover:border-[#087F70] hover:bg-[#D9F0E8]/50 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
             >
               {generatingPack === 'flashcards' ? (
-                <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                <Loader2 className="h-3.5 w-3.5 animate-spin text-[#087F70]" aria-hidden="true" />
               ) : (
-                <Layers className="h-3.5 w-3.5" aria-hidden="true" />
+                <Layers className="h-3.5 w-3.5 text-[#F28C28]" aria-hidden="true" />
               )}
               <span>Flashcards</span>
             </button>
@@ -498,23 +502,44 @@ export function AiTutorPage() {
         {/* Messages */}
         <div className="flex-1 space-y-4 overflow-y-auto p-4 sm:p-6">
           {loadingHistory ? (
-            <div className="flex h-full items-center justify-center text-sm text-slate-500">
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
-              Loading conversation...
+            <div className="space-y-3 py-4">
+              <div className="h-3 w-48 animate-pulse rounded bg-[#D9F0E8] dark:bg-slate-800" />
+              <div className="h-16 w-3/4 animate-pulse rounded-xl bg-[#F8FAF8] dark:bg-slate-900" />
             </div>
           ) : messages.length === 0 ? (
-            <div className="flex h-full flex-col items-center justify-center text-center">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-100 text-violet-700 dark:bg-violet-950/60 dark:text-violet-300">
-                <Bot className="h-6 w-6" aria-hidden="true" />
+            <div className="mx-auto flex max-w-xl flex-col py-4 sm:py-8">
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#D9F0E8] text-[#087F70] dark:bg-emerald-950/60 dark:text-emerald-300">
+                  <Bot className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <h2 className="text-base font-semibold text-[#171B1A] dark:text-white">
+                    Ask any NEET Physics, Chemistry, or Biology doubt
+                  </h2>
+                  <p className="text-xs text-[#626B67] dark:text-slate-300">
+                    NCERT-aligned explanations, formulas, and quick PYQ drills.
+                  </p>
+                </div>
               </div>
-              <h2 className="mt-4 text-base font-semibold">
-                Ask any NEET Physics, Chemistry, or Biology doubt
-              </h2>
-              <p className="mt-1 max-w-md text-xs text-slate-500 dark:text-slate-400">
-                Try asking: &ldquo;Explain Bohr&apos;s postulates and energy
-                formula&rdquo; or &ldquo;Compare Mitosis and Meiosis I
-                prophase&rdquo;.
-              </p>
+
+              <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {[
+                  "Explain Bohr's postulates and energy formula",
+                  'Compare Mitosis and Meiosis I prophase',
+                  'Why is SN1 faster in polar protic solvents?',
+                  'High-yield NCERT points from Human Physiology',
+                ].map((prompt) => (
+                  <button
+                    key={prompt}
+                    type="button"
+                    onClick={() => setInput(prompt)}
+                    className="cursor-pointer rounded-xl border border-[#E3E9E5] bg-[#F8FAF8] px-3.5 py-2.5 text-left text-xs font-medium text-[#171B1A] transition-colors hover:border-[#087F70] hover:bg-[#D9F0E8]/50 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-200"
+                  >
+                    <span className="text-[#087F70] dark:text-emerald-400">↗ </span>
+                    {prompt}
+                  </button>
+                ))}
+              </div>
             </div>
           ) : (
             messages.map((msg) => {
@@ -525,25 +550,25 @@ export function AiTutorPage() {
                   className={`flex gap-3 ${isUser ? 'justify-end' : 'justify-start'}`}
                 >
                   {!isUser && (
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-teal-500/15 text-teal-600 dark:text-teal-300">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#D9F0E8] text-[#087F70] dark:bg-emerald-950/60 dark:text-emerald-300">
                       <Bot className="h-4 w-4" aria-hidden="true" />
                     </span>
                   )}
                   <div
-                    className={`max-w-[82%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
+                    className={`max-w-[85%] rounded-xl px-4 py-3 text-sm leading-relaxed ${
                       isUser
-                        ? 'whitespace-pre-wrap bg-violet-600 text-white'
-                        : 'border border-slate-200 bg-slate-50 text-slate-800 dark:border-slate-800 dark:bg-[#131d38] dark:text-slate-100'
+                        ? 'whitespace-pre-wrap bg-[#087F70] text-white'
+                        : 'border border-[#E3E9E5] bg-[#F8FAF8] text-[#171B1A] dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-100'
                     }`}
                   >
                     {isUser ? msg.content : <MathMessage content={msg.content} />}
                     {!isUser && msg.content && (
-                      <div className="mt-2 flex items-center justify-between gap-3 border-t border-slate-200/70 pt-1.5 text-[11px] text-slate-500 dark:border-slate-700/70 dark:text-slate-400">
-                        <span>AI can make mistakes. Verify with NCERT.</span>
+                      <div className="mt-2 flex items-center justify-between gap-3 border-t border-[#E3E9E5] pt-1.5 text-[11px] text-[#626B67] dark:border-slate-700/70 dark:text-slate-400">
+                        <span>Verify key facts with NCERT.</span>
                         <button
                           type="button"
                           onClick={() => handleSpeak(msg.id, msg.content)}
-                          className="inline-flex cursor-pointer items-center gap-1 font-medium text-teal-600 hover:text-teal-500 dark:text-teal-400"
+                          className="inline-flex cursor-pointer items-center gap-1 font-semibold text-[#087F70] hover:text-[#06695C] dark:text-emerald-400"
                         >
                           {speakingId === msg.id ? (
                             <>
@@ -638,7 +663,7 @@ export function AiTutorPage() {
         )}
         <form
           onSubmit={handleSend}
-          className="flex flex-wrap items-center gap-2 border-t border-slate-200 p-3 sm:p-4 dark:border-slate-800"
+          className="flex flex-col gap-2 border-t border-[#E3E9E5] bg-[#F8FAF8] p-3 sm:p-4 dark:border-slate-800 dark:bg-slate-900/60"
         >
           <input
             ref={fileInputRef}
@@ -647,64 +672,68 @@ export function AiTutorPage() {
             onChange={handleImagePick}
             className="hidden"
           />
-          <button
-            type="button"
-            onClick={() => fileInputRef.current?.click()}
-            title="Snap & Solve: Upload question photo"
-            aria-label="Upload question photo"
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-[#131d38] dark:text-slate-200"
-          >
-            <ImagePlus className="h-4 w-4 text-teal-600 dark:text-teal-400" aria-hidden="true" />
-            <span className="hidden sm:inline">Photo</span>
-          </button>
-          <button
-            type="button"
-            onClick={() =>
-              setLanguageMode((m) => (m === 'English' ? 'Hinglish' : 'English'))
-            }
-            title="Toggle English / Hinglish explanation"
-            className={`inline-flex cursor-pointer items-center gap-1 rounded-xl border px-3 py-2.5 text-xs font-semibold transition-colors ${
-              languageMode === 'Hinglish'
-                ? 'border-amber-500 bg-amber-500/15 text-amber-800 dark:text-amber-300'
-                : 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-[#131d38] dark:text-slate-200'
-            }`}
-          >
-            <Languages className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{languageMode}</span>
-          </button>
-          <button
-            type="button"
-            onClick={handleVoiceToggle}
-            title={listening ? 'Stop voice input' : 'Speak your doubt'}
-            aria-label={listening ? 'Stop voice input' : 'Speak your doubt'}
-            className={`inline-flex cursor-pointer items-center gap-1 rounded-xl border px-3 py-2.5 text-xs font-semibold transition-colors ${
-              listening
-                ? 'border-red-500 bg-red-500/15 text-red-700 dark:text-red-300'
-                : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-[#131d38] dark:text-slate-200'
-            }`}
-          >
-            {listening ? (
-              <MicOff className="h-4 w-4 animate-pulse" aria-hidden="true" />
-            ) : (
-              <Mic className="h-4 w-4 text-violet-600 dark:text-violet-400" aria-hidden="true" />
-            )}
-            <span className="hidden sm:inline">{listening ? 'Listening' : 'Voice'}</span>
-          </button>
-          <input
-            type="text"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder={`Ask a ${subject} doubt (${languageMode})...`}
-            className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-500 focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#131d38] dark:text-slate-100 dark:placeholder:text-slate-400"
-          />
-          <button
-            type="submit"
-            disabled={sending || (!input.trim() && !attachedImage)}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            <Send className="h-4 w-4" aria-hidden="true" />
-            <span className="hidden sm:inline">Ask</span>
-          </button>
+          <div className="flex items-center gap-2">
+            <input
+              type="text"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder={`Ask a ${subject} doubt (${languageMode})...`}
+              className="min-w-0 flex-1 rounded-xl border border-[#E3E9E5] bg-white px-3.5 py-2.5 text-sm text-[#171B1A] placeholder:text-[#626B67] focus:border-[#087F70] focus:ring-2 focus:ring-[#D9F0E8] focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400"
+            />
+            <button
+              type="submit"
+              disabled={sending || (!input.trim() && !attachedImage)}
+              className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-xl bg-[#087F70] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#06695C] disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <Send className="h-4 w-4" aria-hidden="true" />
+              <span>Ask</span>
+            </button>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              title="Snap & Solve: Upload question photo"
+              aria-label="Upload question photo"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#E3E9E5] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#171B1A] hover:border-[#087F70] hover:bg-[#D9F0E8]/50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+            >
+              <ImagePlus className="h-3.5 w-3.5 text-[#087F70]" aria-hidden="true" />
+              <span>Photo</span>
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                setLanguageMode((m) => (m === 'English' ? 'Hinglish' : 'English'))
+              }
+              title="Toggle English / Hinglish explanation"
+              className={`inline-flex cursor-pointer items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+                languageMode === 'Hinglish'
+                  ? 'border-[#F28C28] bg-[#F28C28]/15 text-[#171B1A] dark:text-amber-300'
+                  : 'border-[#E3E9E5] bg-white text-[#171B1A] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+              }`}
+            >
+              <Languages className="h-3.5 w-3.5 text-[#087F70]" aria-hidden="true" />
+              <span>{languageMode}</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleVoiceToggle}
+              title={listening ? 'Stop voice input' : 'Speak your doubt'}
+              aria-label={listening ? 'Stop voice input' : 'Speak your doubt'}
+              className={`inline-flex cursor-pointer items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+                listening
+                  ? 'border-red-500 bg-red-500/15 text-red-700 dark:text-red-300'
+                  : 'border-[#E3E9E5] bg-white text-[#171B1A] hover:border-[#087F70] hover:bg-[#D9F0E8]/50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+              }`}
+            >
+              {listening ? (
+                <MicOff className="h-3.5 w-3.5 animate-pulse" aria-hidden="true" />
+              ) : (
+                <Mic className="h-3.5 w-3.5 text-[#087F70]" aria-hidden="true" />
+              )}
+              <span>{listening ? 'Listening' : 'Voice'}</span>
+            </button>
+          </div>
         </form>
       </div>
       {quickPack && (

@@ -1,3 +1,4 @@
+import { motion, useReducedMotion } from 'framer-motion'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { OnboardingTourModal } from '../onboarding/OnboardingTourModal'
 import { ToastContainer } from '../ui/Toast'
@@ -102,6 +103,7 @@ export function AppShell({
   const { theme, toggleTheme } = useTheme()
   const location = useLocation()
   const navigate = useNavigate()
+  const prefersReducedMotion = useReducedMotion()
 
   const [mobileOpen, setMobileOpen] = useState(false)
   const [signingOut, setSigningOut] = useState(false)
@@ -740,7 +742,7 @@ export function AppShell({
       {!hideMobileBottomNav && (
         <nav
           aria-label="Mobile quick navigation"
-          className="fixed right-0 bottom-0 left-0 z-30 flex items-center justify-around border-t border-[#E3E9E5] bg-white/95 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden dark:border-slate-800 dark:bg-[#19221E]/95"
+          className="fixed right-0 bottom-0 left-0 z-30 flex items-center justify-around border-t border-[#E3E9E5] bg-white/90 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden dark:border-[#344139] dark:bg-[#19221E]/90"
         >
           {(
             [
@@ -760,14 +762,38 @@ export function AppShell({
                 to={item.to}
                 onMouseEnter={() => prefetchRoute(item.to)}
                 onFocus={() => prefetchRoute(item.to)}
-                className={`flex min-w-[64px] flex-col items-center gap-0.5 rounded-xl px-3 py-1.5 text-[11px] font-semibold transition-colors ${
+                className={`relative flex min-w-[64px] flex-col items-center gap-0.5 rounded-xl px-3 py-1.5 text-[11px] font-semibold transition-colors ${
                   active
-                    ? 'bg-[#D9F0E8]/70 text-[#087F70] dark:bg-emerald-950/60 dark:text-emerald-400'
-                    : 'text-[#626B67] hover:text-[#171B1A] dark:text-slate-300'
+                    ? 'text-[#087F70] dark:text-[#20A889]'
+                    : 'text-[#626B67] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
                 }`}
               >
-                <Icon className="h-4.5 w-4.5" aria-hidden="true" />
-                <span>{item.label}</span>
+                {active && (
+                  <motion.span
+                    layoutId="mobile-nav-light-glow"
+                    aria-hidden="true"
+                    transition={
+                      prefersReducedMotion
+                        ? { duration: 0 }
+                        : { type: 'spring', stiffness: 420, damping: 32 }
+                    }
+                    className="pointer-events-none absolute inset-x-1 bottom-0 top-1 rounded-xl bg-gradient-to-t from-[#087F70]/14 via-[#087F70]/5 to-transparent dark:from-[#20A889]/20 dark:via-[#20A889]/6 dark:to-transparent"
+                  />
+                )}
+                <Icon className="relative z-10 h-4.5 w-4.5" aria-hidden="true" />
+                <span className="relative z-10">{item.label}</span>
+                {active && (
+                  <motion.span
+                    layoutId="mobile-nav-light-track"
+                    aria-hidden="true"
+                    transition={
+                      prefersReducedMotion
+                        ? { duration: 0 }
+                        : { type: 'spring', stiffness: 420, damping: 32 }
+                    }
+                    className="absolute -bottom-0.5 h-[3px] w-7 rounded-full bg-[#087F70] shadow-[0_0_10px_rgba(8,127,112,0.75)] dark:bg-[#20A889] dark:shadow-[0_0_12px_rgba(32,168,137,0.85)]"
+                  />
+                )}
               </Link>
             )
           })}

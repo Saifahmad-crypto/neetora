@@ -98,6 +98,17 @@ export function OnboardingPage() {
     reader.readAsDataURL(file)
   }
 
+  const handleCancel = () => {
+    setFullName(initialFullName)
+    setAttemptYear(initialYear)
+    setPrepMode(initialMode)
+    setLanguage(initialLang)
+    setStudyHours(initialHours)
+    setDreamCollege(initialCollege)
+    setDailyGoal(initialGoal)
+    setError(null)
+  }
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
     setError(null)
@@ -158,10 +169,10 @@ export function OnboardingPage() {
   }
 
   const chipClass = (active: boolean) =>
-    `min-h-[44px] rounded-2xl px-3.5 py-2 text-xs font-medium transition-all duration-150 ${
+    `min-h-[42px] cursor-pointer rounded-xl border px-3 py-2 text-xs font-semibold transition-colors ${
       active
-        ? 'bg-emerald-600 text-white shadow-sm'
-        : 'bg-slate-100 text-slate-700 hover:bg-slate-200/80 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
+        ? 'border-[#087F70] bg-[#087F70] text-white'
+        : 'border-[#E3E9E5] bg-[#F8FAF8] text-[#171B1A] hover:border-[#087F70] hover:bg-[#D9F0E8]/50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
     }`
 
   return (
@@ -169,16 +180,16 @@ export function OnboardingPage() {
       title="My Profile & Preferences"
       subtitle="Manage your NEET target, study plan & progress"
     >
-      <form onSubmit={handleSubmit} className="mx-auto max-w-xl space-y-5 pb-28">
-        {/* 1. Compact Header Card */}
-        <section className="rounded-2xl bg-white p-5 shadow-sm dark:bg-[#0d152a]">
+      <form onSubmit={handleSubmit} className="mx-auto max-w-2xl space-y-6 pb-6">
+        {/* 1. Editorial Profile Header */}
+        <section className="rounded-xl border border-[#E3E9E5] bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-[#0d152a]">
           <div className="flex items-center gap-4">
             <div className="relative shrink-0">
               <button
                 type="button"
                 onClick={() => setAvatarMenuOpen((o) => !o)}
                 aria-label="Edit profile photo or color"
-                className="relative flex h-14 w-14 items-center justify-center rounded-full focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="relative flex h-14 w-14 cursor-pointer items-center justify-center rounded-full focus:outline-none focus:ring-2 focus:ring-[#087F70]"
               >
                 {avatarPhoto ? (
                   <img
@@ -196,7 +207,7 @@ export function OnboardingPage() {
                     {initials}
                   </span>
                 )}
-                <span className="absolute -right-0.5 -bottom-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-600 text-white shadow">
+                <span className="absolute -right-0.5 -bottom-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#087F70] text-white shadow">
                   <Camera className="h-3 w-3" />
                 </span>
               </button>
@@ -204,30 +215,30 @@ export function OnboardingPage() {
 
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="truncate text-base font-semibold text-slate-900 dark:text-white">
+                <h2 className="truncate text-base font-semibold text-[#171B1A] dark:text-white">
                   {fullName || 'NEET Aspirant'}
                 </h2>
-                <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
+                <span className="rounded-md bg-[#D9F0E8] px-2 py-0.5 text-[11px] font-semibold text-[#087F70] dark:bg-emerald-950/60 dark:text-emerald-300">
                   NEET {attemptYear}
                 </span>
               </div>
-              <p className="truncate text-xs text-slate-500 dark:text-slate-400">
-                {user?.email ?? 'Guest Mode'}
+              <p className="truncate text-xs text-[#626B67] dark:text-slate-400">
+                {user?.email ?? 'Guest Mode · Local Progress'}
               </p>
               <div className="mt-2 flex flex-wrap gap-2">
-                <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-                  <Trophy className="h-3 w-3 text-emerald-600" /> {stats.total} Qs Solved
+                <span className="inline-flex items-center gap-1 rounded-lg border border-[#E3E9E5] bg-[#F8FAF8] px-2.5 py-0.5 text-[11px] font-semibold text-[#171B1A] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                  <Trophy className="h-3 w-3 text-[#087F70]" /> {stats.total} Qs Solved
                 </span>
-                <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-                  <Sparkles className="h-3 w-3 text-emerald-600" /> 60s Best: {stats.speedBest}
+                <span className="inline-flex items-center gap-1 rounded-lg border border-[#E3E9E5] bg-[#F8FAF8] px-2.5 py-0.5 text-[11px] font-semibold text-[#171B1A] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                  <Sparkles className="h-3 w-3 text-[#F28C28]" /> 60s Best: {stats.speedBest}
                 </span>
               </div>
             </div>
           </div>
 
           {avatarMenuOpen && (
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3 dark:border-slate-800">
-              <div className="flex items-center gap-2">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#E3E9E5] pt-3 dark:border-slate-800">
+              <div className="flex flex-wrap items-center gap-2">
                 {AVATAR_COLORS.map((c) => (
                   <button
                     key={c}
@@ -238,13 +249,13 @@ export function OnboardingPage() {
                       localStorage.setItem('neetora_avatar_color', c)
                       window.dispatchEvent(new Event('neetora-avatar-updated'))
                     }}
-                    className={`h-6 w-6 rounded-full transition ${avatarColor === c ? 'ring-2 ring-emerald-600 ring-offset-2 dark:ring-offset-slate-900' : ''}`}
+                    className={`h-6 w-6 cursor-pointer rounded-full transition ${avatarColor === c ? 'ring-2 ring-[#087F70] ring-offset-2 dark:ring-offset-slate-900' : ''}`}
                     style={{ backgroundColor: c }}
                   />
                 ))}
               </div>
               <div className="flex items-center gap-2">
-                <label className="cursor-pointer rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200">
+                <label className="cursor-pointer rounded-lg border border-[#E3E9E5] bg-[#F8FAF8] px-3 py-1.5 text-xs font-semibold text-[#171B1A] hover:border-[#087F70] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
                   Upload Photo
                   <input type="file" accept="image/*" onChange={handlePhotoUpload} className="hidden" />
                 </label>
@@ -256,7 +267,7 @@ export function OnboardingPage() {
                       localStorage.removeItem('neetora_avatar_photo')
                       window.dispatchEvent(new Event('neetora-avatar-updated'))
                     }}
-                    className="rounded-xl px-2.5 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50 dark:text-rose-400"
+                    className="cursor-pointer rounded-lg px-2.5 py-1.5 text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:text-rose-400"
                   >
                     Remove
                   </button>
@@ -267,88 +278,93 @@ export function OnboardingPage() {
         </section>
 
         {error && (
-          <div className="flex items-center gap-2 rounded-2xl bg-rose-50 px-4 py-3 text-xs font-medium text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">
+          <div role="alert" className="flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300">
             <AlertCircle className="h-4 w-4 shrink-0" />
             <span>{error}</span>
           </div>
         )}
 
-        {/* 2. Target Card */}
-        <section className="space-y-4 rounded-2xl bg-white p-5 shadow-sm dark:bg-[#0d152a]">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-            Target
+        {/* 2. Target Section */}
+        <section className="space-y-4 rounded-xl border border-[#E3E9E5] bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+          <h3 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#087F70] dark:text-emerald-400">
+            Target &amp; Exam Goal
           </h3>
-          <div>
-            <label htmlFor="profile-name" className="mb-1.5 block text-xs text-slate-500 dark:text-slate-400">
-              Full name
-            </label>
-            <input
-              id="profile-name"
-              type="text"
-              value={fullName}
-              onChange={(e) => setFullName(e.target.value)}
-              placeholder="e.g. Aarav Sharma"
-              className="min-h-[44px] w-full rounded-2xl bg-slate-100 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:bg-slate-800 dark:text-slate-100"
-            />
-          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label htmlFor="profile-name" className="mb-1.5 block text-xs font-medium text-[#171B1A] dark:text-slate-200">
+                Full name
+              </label>
+              <input
+                id="profile-name"
+                type="text"
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                placeholder="e.g. Aarav Sharma"
+                className="min-h-[42px] w-full rounded-xl border border-[#E3E9E5] bg-[#F8FAF8] px-3.5 py-2 text-sm text-[#171B1A] placeholder:text-[#626B67] focus:border-[#087F70] focus:bg-white focus:ring-2 focus:ring-[#D9F0E8] focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+              />
+            </div>
 
-          <div>
-            <span className="mb-1.5 block text-xs text-slate-500 dark:text-slate-400">
-              NEET attempt year
-            </span>
-            <div className="grid grid-cols-3 gap-2">
-              {ATTEMPT_YEARS.map((y) => (
-                <button
-                  key={y}
-                  type="button"
-                  onClick={() => setAttemptYear(y)}
-                  className={chipClass(attemptYear === y)}
-                >
-                  {y}
-                </button>
-              ))}
+            <div>
+              <label htmlFor="dream-college" className="mb-1.5 block text-xs font-medium text-[#171B1A] dark:text-slate-200">
+                Dream medical college
+              </label>
+              <input
+                id="dream-college"
+                type="text"
+                value={dreamCollege}
+                onChange={(e) => setDreamCollege(e.target.value)}
+                placeholder="e.g. AIIMS Delhi"
+                className="min-h-[42px] w-full rounded-xl border border-[#E3E9E5] bg-[#F8FAF8] px-3.5 py-2 text-sm text-[#171B1A] placeholder:text-[#626B67] focus:border-[#087F70] focus:bg-white focus:ring-2 focus:ring-[#D9F0E8] focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+              />
             </div>
           </div>
 
-          <div>
-            <label htmlFor="dream-college" className="mb-1.5 block text-xs text-slate-500 dark:text-slate-400">
-              Dream medical college
-            </label>
-            <input
-              id="dream-college"
-              type="text"
-              value={dreamCollege}
-              onChange={(e) => setDreamCollege(e.target.value)}
-              className="min-h-[44px] w-full rounded-2xl bg-slate-100 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:bg-slate-800 dark:text-slate-100"
-            />
-          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <span className="mb-1.5 block text-xs font-medium text-[#171B1A] dark:text-slate-200">
+                NEET attempt year
+              </span>
+              <div className="grid grid-cols-3 gap-2">
+                {ATTEMPT_YEARS.map((y) => (
+                  <button
+                    key={y}
+                    type="button"
+                    onClick={() => setAttemptYear(y)}
+                    className={chipClass(attemptYear === y)}
+                  >
+                    {y}
+                  </button>
+                ))}
+              </div>
+            </div>
 
-          <div>
-            <span className="mb-1.5 block text-xs text-slate-500 dark:text-slate-400">
-              Preparation mode
-            </span>
-            <div className="grid grid-cols-3 gap-2">
-              {PREP_MODES.map((m) => (
-                <button
-                  key={m.value}
-                  type="button"
-                  onClick={() => setPrepMode(m.value)}
-                  className={chipClass(prepMode === m.value)}
-                >
-                  {m.label}
-                </button>
-              ))}
+            <div>
+              <span className="mb-1.5 block text-xs font-medium text-[#171B1A] dark:text-slate-200">
+                Preparation mode
+              </span>
+              <div className="grid grid-cols-3 gap-2">
+                {PREP_MODES.map((m) => (
+                  <button
+                    key={m.value}
+                    type="button"
+                    onClick={() => setPrepMode(m.value)}
+                    className={chipClass(prepMode === m.value)}
+                  >
+                    {m.label}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </section>
 
-        {/* 3. Study Plan Card */}
-        <section className="space-y-4 rounded-2xl bg-white p-5 shadow-sm dark:bg-[#0d152a]">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-            Study plan
+        {/* 3. Study Plan Section */}
+        <section className="space-y-4 rounded-xl border border-[#E3E9E5] bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+          <h3 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#087F70] dark:text-emerald-400">
+            Study Plan
           </h3>
           <div>
-            <span className="mb-1.5 block text-xs text-slate-500 dark:text-slate-400">
+            <span className="mb-1.5 block text-xs font-medium text-[#171B1A] dark:text-slate-200">
               Preferred language
             </span>
             <div className="grid grid-cols-3 gap-2">
@@ -366,10 +382,10 @@ export function OnboardingPage() {
           </div>
 
           <div>
-            <span className="mb-1.5 block text-xs text-slate-500 dark:text-slate-400">
+            <span className="mb-1.5 block text-xs font-medium text-[#171B1A] dark:text-slate-200">
               Daily study hours
             </span>
-            <div className="grid grid-cols-5 gap-2">
+            <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
               {STUDY_HOURS.map((h) => (
                 <button
                   key={h}
@@ -384,10 +400,10 @@ export function OnboardingPage() {
           </div>
 
           <div>
-            <span className="mb-1.5 block text-xs text-slate-500 dark:text-slate-400">
+            <span className="mb-1.5 block text-xs font-medium text-[#171B1A] dark:text-slate-200">
               Daily question goal
             </span>
-            <div className="grid grid-cols-4 gap-2">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {DAILY_GOALS.map((g) => (
                 <button
                   key={g}
@@ -402,51 +418,80 @@ export function OnboardingPage() {
           </div>
         </section>
 
-        {/* 4. Data Card */}
-        <section className="rounded-2xl bg-white p-5 shadow-sm dark:bg-[#0d152a]">
-          <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
-            Data
-          </h3>
-          <button
-            type="button"
-            onClick={handleExport}
-            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-2xl bg-slate-100 px-4 py-2.5 text-sm font-medium text-slate-800 transition hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
-          >
-            <Download className="h-4 w-4 text-emerald-600" />
-            Backup Progress (JSON)
-          </button>
+        {/* 4. Data & Backup */}
+        <section className="rounded-xl border border-[#E3E9E5] bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+            <div>
+              <h3 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#087F70] dark:text-emerald-400">
+                Data &amp; Backup
+              </h3>
+              <p className="mt-0.5 text-xs text-[#626B67] dark:text-slate-400">
+                Download your solved answers, bookmarks, and speed-drill records as JSON.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={handleExport}
+              className="inline-flex min-h-[42px] shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#E3E9E5] bg-[#F8FAF8] px-4 py-2 text-xs font-semibold text-[#171B1A] transition-colors hover:border-[#087F70] hover:bg-[#D9F0E8]/60 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+            >
+              <Download className="h-4 w-4 text-[#087F70]" />
+              <span>Backup Progress (JSON)</span>
+            </button>
+          </div>
         </section>
 
-        {/* 5. Danger Zone */}
-        <div className="pt-2 text-center">
-          <button
-            type="button"
-            onClick={() => setConfirmReset(true)}
-            className="text-xs font-medium text-rose-600 hover:underline dark:text-rose-400"
-          >
-            Reset Progress
-          </button>
-        </div>
+        {/* 5. Separated Danger Zone */}
+        <section className="rounded-xl border border-rose-200 bg-rose-50/40 p-4 sm:p-5 dark:border-rose-900/50 dark:bg-rose-950/20">
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+            <div>
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-rose-700 dark:text-rose-400">
+                Danger Zone
+              </h3>
+              <p className="mt-0.5 text-xs text-[#626B67] dark:text-slate-400">
+                Permanently clear local practice answers and speed drill high scores.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setConfirmReset(true)}
+              className="inline-flex min-h-[40px] shrink-0 cursor-pointer items-center justify-center rounded-xl border border-rose-300 bg-white px-4 py-2 text-xs font-semibold text-rose-600 transition-colors hover:bg-rose-50 dark:border-rose-800 dark:bg-slate-900 dark:text-rose-400"
+            >
+              Reset Progress
+            </button>
+          </div>
+        </section>
 
-        {/* 6. Sticky Bottom Save Bar */}
-        <div className="fixed right-0 bottom-16 left-0 z-30 border-t border-slate-200/80 bg-white/95 px-4 py-3 backdrop-blur-md lg:bottom-0 lg:left-64 dark:border-slate-800 dark:bg-[#0b1120]/95">
-          <div className="mx-auto flex max-w-xl items-center justify-between gap-3">
+        {/* 6. Sticky Save / Cancel Bar (respects mobile safe-area & never overlaps nav/content) */}
+        <div className="sticky bottom-16 z-20 rounded-xl border border-[#E3E9E5] bg-white/95 px-4 py-3 shadow-md backdrop-blur-md lg:bottom-2 dark:border-slate-800 dark:bg-[#0d152a]/95">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             {toast ? (
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#087F70] dark:text-emerald-400">
                 <Check className="h-4 w-4" /> Profile updated
               </span>
             ) : (
-              <span className="text-xs text-slate-500 dark:text-slate-400">
+              <span className={`text-xs font-medium ${isDirty ? 'text-[#F28C28]' : 'text-[#626B67] dark:text-slate-400'}`}>
                 {isDirty ? 'You have unsaved changes' : 'All changes saved'}
               </span>
             )}
-            <button
-              type="submit"
-              disabled={!isDirty || submitting}
-              className="min-h-[44px] rounded-2xl bg-emerald-600 px-6 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              {submitting ? 'Saving...' : 'Save Changes'}
-            </button>
+            <div className="flex items-center gap-2">
+              {isDirty && (
+                <button
+                  type="button"
+                  onClick={handleCancel}
+                  disabled={submitting}
+                  className="min-h-[40px] cursor-pointer rounded-xl border border-[#E3E9E5] bg-white px-4 py-2 text-xs font-semibold text-[#171B1A] hover:bg-[#F8FAF8] disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                >
+                  Cancel
+                </button>
+              )}
+              <button
+                type="submit"
+                disabled={!isDirty || submitting}
+                className="min-h-[40px] cursor-pointer rounded-xl bg-[#087F70] px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#06695C] disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                {submitting ? 'Saving...' : 'Save Changes'}
+              </button>
+            </div>
           </div>
         </div>
       </form>

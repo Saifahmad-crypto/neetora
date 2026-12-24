@@ -253,6 +253,7 @@ export function App() {
                   {/* Static Info Pages */}
                   <Route path="/about" element={<StaticInfoPage kind="about" />} />
                   <Route path="/privacy" element={<StaticInfoPage kind="privacy" />} />
+                  <Route path="/terms" element={<StaticInfoPage kind="terms" />} />
                   <Route path="/contact" element={<StaticInfoPage kind="contact" />} />
 
                   {/* Optional Auth Routes */}
@@ -264,7 +265,6 @@ export function App() {
                   <Route path="/profile" element={<OnboardingPage />} />
                   <Route path="/settings" element={<SettingsPage />} />
 
-                  <Route path="*" element={<Navigate to="/" replace />} />
                   <Route path="*" element={<NotFoundPage />} />
                 </Routes>
               </Suspense>

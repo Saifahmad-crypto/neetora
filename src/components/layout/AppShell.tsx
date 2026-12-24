@@ -714,6 +714,9 @@ export function AppShell({
               <Link to="/privacy" className="hover:text-[#111111] dark:hover:text-white">
                 Privacy Policy
               </Link>
+              <Link to="/terms" className="hover:text-[#111111] dark:hover:text-white">
+                Terms
+              </Link>
               <Link to="/contact" className="hover:text-[#111111] dark:hover:text-white">
                 Contact
               </Link>

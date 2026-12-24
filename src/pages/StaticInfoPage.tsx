@@ -4,7 +4,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { FOUNDER_PROFILE } from '../data/founderProfile'
 
-export type StaticPageKind = 'about' | 'privacy' | 'contact'
+export type StaticPageKind = 'about' | 'privacy' | 'terms' | 'contact'
 
 function FounderAvatar() {
   const [imgFailed, setImgFailed] = useState(false)
@@ -206,8 +206,101 @@ export function StaticInfoPage({ kind }: { kind: StaticPageKind }) {
             (RLS) so only you can access your personal records. We never sell
             student data or expose API secrets in client code.
           </p>
+          <section className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs leading-relaxed text-slate-700 dark:border-slate-700 dark:bg-[#222D27] dark:text-slate-200">
+            <h3 className="text-sm font-bold text-[#171B1A] dark:text-white">
+              Cookies &amp; Local Storage
+            </h3>
+            <p className="mt-1">
+              NEETORA uses essential browser storage (<code>localStorage</code>)
+              for theme preferences, guest study progress, and Supabase session
+              tokens when signed in. We do not use third-party advertising
+              cookies or cross-site trackers.
+            </p>
+          </section>
+          <section className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs leading-relaxed text-slate-700 dark:border-slate-700 dark:bg-[#222D27] dark:text-slate-200">
+            <h3 className="text-sm font-bold text-[#171B1A] dark:text-white">
+              Data Deletion Request
+            </h3>
+            <p className="mt-1">
+              You can clear local browser data anytime from{' '}
+              <Link
+                to="/settings"
+                className="font-semibold text-[#087F70] hover:underline dark:text-[#20A889]"
+              >
+                Settings
+              </Link>
+              . To permanently delete a signed-in account and its cloud records,
+              email{' '}
+              <a
+                href={`mailto:${FOUNDER_PROFILE.email}?subject=${encodeURIComponent('NEETORA Account & Data Deletion Request')}`}
+                className="font-semibold text-[#087F70] hover:underline dark:text-[#20A889]"
+              >
+                {FOUNDER_PROFILE.email}
+              </a>
+              .
+            </p>
+          </section>
           <p className="text-xs text-slate-500 dark:text-slate-400">
             Last updated: December 2026
+          </p>
+        </article>
+      </AppShell>
+    )
+  }
+
+  if (kind === 'terms') {
+    return (
+      <AppShell
+        title="Terms & Conditions"
+        subtitle="Usage terms and educational disclaimer for NEETORA"
+      >
+        <article className="max-w-3xl space-y-5 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800 dark:bg-[#19221E]">
+          <div className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+            <ShieldCheck className="h-3.5 w-3.5 text-teal-600" aria-hidden="true" />
+            <span>Terms of Use</span>
+          </div>
+          <h2 className="text-xl font-bold text-[#171B1A] dark:text-white">
+            Using NEETORA Responsibly
+          </h2>
+          <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            NEETORA is a free educational practice platform built for NEET UG
+            aspirants. By using this site, you agree to use its practice sets,
+            mock tests, and AI study tools for personal learning only.
+          </p>
+          <div className="space-y-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            <p>
+              <strong className="text-[#171B1A] dark:text-white">
+                1. Educational Disclaimer:
+              </strong>{' '}
+              NEETORA is an independent study platform and is not affiliated with,
+              endorsed by, or officially connected to NTA (National Testing
+              Agency) or NCERT. Rank predictions and cutoff estimates are
+              indicative only.
+            </p>
+            <p>
+              <strong className="text-[#171B1A] dark:text-white">
+                2. AI Tutor Responses:
+              </strong>{' '}
+              AI explanations are generated to assist revision. Always verify
+              critical concepts and formulas against official NCERT textbooks.
+            </p>
+            <p>
+              <strong className="text-[#171B1A] dark:text-white">
+                3. Fair Use &amp; Account Integrity:
+              </strong>{' '}
+              Do not attempt to disrupt proctored tests, abuse API endpoints, or
+              scrape bulk platform data.
+            </p>
+          </div>
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            Questions? Reach us via{' '}
+            <Link
+              to="/contact"
+              className="font-semibold text-[#087F70] hover:underline dark:text-[#20A889]"
+            >
+              /contact
+            </Link>
+            . Last updated: December 2026
           </p>
         </article>
       </AppShell>

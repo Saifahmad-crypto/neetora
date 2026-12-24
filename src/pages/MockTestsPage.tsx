@@ -454,6 +454,16 @@ export function MockTestsPage() {
 
       {activeSection === 'strategy' && (
         <div className="space-y-4">
+          <div className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+            <h2 className="text-sm font-semibold text-[#171B1A] dark:text-white">
+              Last 10 Years High-Weightage Chapters
+            </h2>
+            <p className="mt-1.5 text-xs leading-relaxed text-[#626B67] dark:text-slate-300">
+              <strong className="text-[#087F70]">Biology:</strong> Genetics &amp; Biotech (~18 Qs), Human Physiology (~16 Qs) ·{' '}
+              <strong className="text-[#087F70]">Physics:</strong> Current Electricity &amp; Optics ·{' '}
+              <strong className="text-[#087F70]">Chemistry:</strong> GOC &amp; Coordination Compounds.
+            </p>
+          </div>
           <DigitalOmrCard />
           <ExamChecklistCard />
           <ExamStrategyTools />

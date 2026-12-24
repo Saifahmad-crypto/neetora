@@ -43,12 +43,28 @@ export function SettingsPage() {
       return false
     }
   })()
+  const initialCompactView = (() => {
+    try {
+      return localStorage.getItem('neetora_view_density') === 'compact'
+    } catch {
+      return false
+    }
+  })()
+  const initialBatterySaver = (() => {
+    try {
+      return localStorage.getItem('neetora_battery_saver') === 'true'
+    } catch {
+      return false
+    }
+  })()
 
   const [language, setLanguage] = useState(initialLang)
   const [studyHours, setStudyHours] = useState<number>(initialHours)
   const [dailyGoal, setDailyGoal] = useState<string>(initialGoal)
   const [remindersEnabled, setRemindersEnabled] = useState<boolean>(initialReminders)
   const [autoAdvance, setAutoAdvance] = useState<boolean>(initialAutoAdvance)
+  const [compactView, setCompactView] = useState<boolean>(initialCompactView)
+  const [batterySaver, setBatterySaver] = useState<boolean>(initialBatterySaver)
 
   const [confirmReset, setConfirmReset] = useState(false)
   const [submitting, setSubmitting] = useState(false)
@@ -60,7 +76,9 @@ export function SettingsPage() {
     studyHours !== initialHours ||
     dailyGoal !== initialGoal ||
     remindersEnabled !== initialReminders ||
-    autoAdvance !== initialAutoAdvance
+    autoAdvance !== initialAutoAdvance ||
+    compactView !== initialCompactView ||
+    batterySaver !== initialBatterySaver
 
   const handleCancel = () => {
     setLanguage(initialLang)
@@ -68,6 +86,8 @@ export function SettingsPage() {
     setDailyGoal(initialGoal)
     setRemindersEnabled(initialReminders)
     setAutoAdvance(initialAutoAdvance)
+    setCompactView(initialCompactView)
+    setBatterySaver(initialBatterySaver)
     setError(null)
   }
 
@@ -80,6 +100,8 @@ export function SettingsPage() {
       localStorage.setItem('neetora_daily_q_target', dailyGoal)
       localStorage.setItem('neetora_study_reminders', String(remindersEnabled))
       localStorage.setItem('neetora_auto_advance', String(autoAdvance))
+      localStorage.setItem('neetora_view_density', compactView ? 'compact' : 'comfortable')
+      localStorage.setItem('neetora_battery_saver', String(batterySaver))
       await saveOnboardingProfile({
         full_name: profile?.full_name ?? 'NEET Aspirant',
         neet_attempt_year: profile?.neet_attempt_year ?? 2027,
@@ -239,7 +261,7 @@ export function SettingsPage() {
             />
           </label>
 
-          <label className="flex cursor-pointer items-center justify-between gap-4">
+          <label className="flex cursor-pointer items-center justify-between gap-4 border-b border-[#E3E9E5] pb-3.5 dark:border-slate-800">
             <div>
               <p className="text-sm font-medium text-[#171B1A] dark:text-white">
                 Auto-advance after answering MCQs
@@ -252,6 +274,40 @@ export function SettingsPage() {
               type="checkbox"
               checked={autoAdvance}
               onChange={(e) => setAutoAdvance(e.target.checked)}
+              className="h-4 w-4 accent-[#087F70]"
+            />
+          </label>
+
+          <label className="flex cursor-pointer items-center justify-between gap-4 border-b border-[#E3E9E5] pb-3.5 dark:border-slate-800">
+            <div>
+              <p className="text-sm font-medium text-[#171B1A] dark:text-white">
+                View Density: {compactView ? 'Compact' : 'Comfortable'}
+              </p>
+              <p className="text-xs text-[#626B67] dark:text-slate-400">
+                Switch between spacious comfortable reading or compact high-density lists.
+              </p>
+            </div>
+            <input
+              type="checkbox"
+              checked={compactView}
+              onChange={(e) => setCompactView(e.target.checked)}
+              className="h-4 w-4 accent-[#087F70]"
+            />
+          </label>
+
+          <label className="flex cursor-pointer items-center justify-between gap-4">
+            <div>
+              <p className="text-sm font-medium text-[#171B1A] dark:text-white">
+                Battery Saver Mode
+              </p>
+              <p className="text-xs text-[#626B67] dark:text-slate-400">
+                Reduce background animations and visual effects to save battery.
+              </p>
+            </div>
+            <input
+              type="checkbox"
+              checked={batterySaver}
+              onChange={(e) => setBatterySaver(e.target.checked)}
               className="h-4 w-4 accent-[#087F70]"
             />
           </label>

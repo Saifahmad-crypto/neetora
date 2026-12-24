@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { CheckSquare, Download, Plus, Printer, Trash2, TrendingUp } from 'lucide-react'
 import { AppShell } from '../components/layout/AppShell'
+import { PlannerHabitsWidget } from '../components/toolkit/PlannerHabitsWidget'
 import { showToast } from '../components/ui/Toast'
 import { NEET_SYLLABUS } from '../data/neetSyllabus'
 import type { NeetSubject } from '../types/database'
@@ -332,6 +333,10 @@ export function StudyTrackerPage() {
             )}
           </div>
         </div>
+      </div>
+
+      <div className="mt-6">
+        <PlannerHabitsWidget />
       </div>
     </AppShell>
   )

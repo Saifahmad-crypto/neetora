@@ -10,7 +10,6 @@ import {
 } from 'lucide-react'
 import { StudyForestSection } from '../components/forest/StudyForestSection'
 import { AppShell } from '../components/layout/AppShell'
-import { PlannerHabitsWidget } from '../components/toolkit/PlannerHabitsWidget'
 import { useAuth } from '../context/AuthContext'
 import { NCERT_QUESTION_BANK } from '../data/ncertQuestions'
 import { NEET_SYLLABUS } from '../data/neetSyllabus'
@@ -541,8 +540,37 @@ export function StudyPlannerPage() {
           </div>
         </div>
       </div>
-      <div className="mt-6">
-        <PlannerHabitsWidget />
+      <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+          <h3 className="text-sm font-semibold text-[#171B1A] dark:text-white">
+            Daily Revision Reminder &amp; Study Partner
+          </h3>
+          <p className="mt-1.5 text-xs text-[#626B67] dark:text-slate-300">
+            Read every NCERT diagram caption &amp; summary box — 15+ NEET Bio Qs come directly from there.
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              navigator.clipboard?.writeText(
+                'Join me for a 45-min NEET Biology PYQ sprint on NEETORA!',
+              )
+            }}
+            className="mt-3 inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#087F70] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#06695C]"
+          >
+            Invite Study Partner (Copy Link)
+          </button>
+        </div>
+
+        <div className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+          <h3 className="text-sm font-semibold text-[#171B1A] dark:text-white">
+            Exam-Day Readiness Checklist
+          </h3>
+          <ul className="mt-2 space-y-1.5 text-xs text-[#626B67] dark:text-slate-300">
+            <li>• NTA Admit Card + 2 Passport Photos</li>
+            <li>• Original Govt Photo ID (Aadhaar / PAN)</li>
+            <li>• Transparent Water Bottle &amp; Light Dress Code</li>
+          </ul>
+        </div>
       </div>
     </AppShell>
   )

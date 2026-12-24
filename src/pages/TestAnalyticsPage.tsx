@@ -11,6 +11,8 @@ import {
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
+import { ScienceAndOmrTools } from '../components/toolkit/ScienceAndOmrTools'
+import { StudentPowerHub } from '../components/toolkit/StudentPowerHub'
 import { useAuth } from '../context/AuthContext'
 import { fetchMyAttempts } from '../services/examService'
 import {
@@ -546,6 +548,15 @@ export function TestAnalyticsPage() {
                 ))}
               </ul>
             )}
+          </section>
+
+          {/* 7. Cutoff Predictor, Target Gap & Offline OMR Calculator */}
+          <section className="space-y-4 border-t border-[#E3E9E5] pt-6 dark:border-slate-800">
+            <h2 className="text-sm font-semibold text-[#171B1A] dark:text-white">
+              Cutoff Predictor, Target Score Gap &amp; Offline OMR Calculator
+            </h2>
+            <StudentPowerHub />
+            <ScienceAndOmrTools />
           </section>
         </div>
       )}

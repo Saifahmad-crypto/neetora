@@ -13,6 +13,9 @@ import {
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
+import { AiStudyToolsWidget } from '../components/toolkit/AiStudyToolsWidget'
+import { NeetRevisionHub } from '../components/toolkit/NeetRevisionHub'
+import { PlannerHabitsWidget } from '../components/toolkit/PlannerHabitsWidget'
 import { useAuth } from '../context/AuthContext'
 import { NCERT_QUESTION_BANK, type NcertMcq } from '../data/ncertQuestions'
 import { loadQuestionsByIds } from '../data/pyqs/lazyCatalog'
@@ -734,6 +737,16 @@ export function RevisionCentrePage() {
           </div>
         </div>
       )}
+
+      {/* Relocated Revision Vault, Quick Flashcard Generator, Audio & Warmup */}
+      <section className="mt-8 space-y-5 border-t border-[#E3E9E5] pt-6 dark:border-slate-800">
+        <h2 className="text-sm font-semibold text-[#171B1A] dark:text-white">
+          Mnemonic Vault, Flashcard Generator, Audio Summary &amp; Warmup
+        </h2>
+        <NeetRevisionHub />
+        <AiStudyToolsWidget />
+        <PlannerHabitsWidget />
+      </section>
     </AppShell>
   )
 }

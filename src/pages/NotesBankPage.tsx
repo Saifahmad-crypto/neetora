@@ -5,9 +5,11 @@ import {
   BookMarked,
   Loader2,
   Plus,
+  Printer,
   Search,
   Trash2,
 } from 'lucide-react'
+import { QuickReferencePack } from '../components/toolkit/QuickReferencePack'
 import { AppShell } from '../components/layout/AppShell'
 import { useAuth } from '../context/AuthContext'
 import {
@@ -122,6 +124,16 @@ export function NotesBankPage() {
     <AppShell
       title="Notes & Formula Bank"
       subtitle="Save key NCERT takeaways, derivations, and high-yield formulas"
+      actions={
+        <button
+          type="button"
+          onClick={() => window.print()}
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#E3E9E5] bg-white px-3.5 py-2 text-xs font-semibold text-[#171B1A] hover:border-[#087F70] hover:bg-[#D9F0E8]/50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+        >
+          <Printer className="h-3.5 w-3.5 text-[#087F70]" aria-hidden="true" />
+          <span>Print Notes (A4)</span>
+        </button>
+      }
     >
       {error && (
         <div
@@ -315,6 +327,21 @@ export function NotesBankPage() {
             </div>
           )}
         </div>
+      </div>
+
+      {/* Physical Constants & 1-Page Cheat Sheet */}
+      <div className="mt-8 space-y-4 border-t border-[#E3E9E5] pt-6 dark:border-slate-800">
+        <div className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#0d152a]">
+          <h2 className="text-sm font-semibold text-[#171B1A] dark:text-white">
+            1-Page High-Yield Cheat Sheet
+          </h2>
+          <p className="mt-1.5 text-xs leading-relaxed text-[#626B67] dark:text-slate-300">
+            <strong>Physics:</strong> v = u + at · F = ma · W = ΔK · P = I²R · E = hν · λ = h/p ·{' '}
+            <strong>Chemistry:</strong> PV = nRT · ΔG = ΔH − TΔS · pH = −log[H⁺] · E°cell = E°cathode − E°anode ·{' '}
+            <strong>Biology:</strong> Mitosis = equational (2n→2n), Meiosis = reductional (2n→n) · 1 turn Calvin cycle = 3 ATP + 2 NADPH.
+          </p>
+        </div>
+        <QuickReferencePack />
       </div>
     </AppShell>
   )

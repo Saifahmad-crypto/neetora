@@ -37,6 +37,7 @@ export function MockTestsPage() {
   const [showNtaMock, setShowNtaMock] = useState(true)
   const [completedBanner, setCompletedBanner] = useState(false)
   const [loading, setLoading] = useState(true)
+  const [showTools, setShowTools] = useState(false)
   const [generatingMock, setGeneratingMock] = useState(false)
   const [generatedSet, setGeneratedSet] = useState<{
     title: string
@@ -461,7 +462,18 @@ export function MockTestsPage() {
         )}
       </section>
       <div className="mt-6">
-        <ExamStrategyTools />
+        <button
+          type="button"
+          onClick={() => setShowTools((s) => !s)}
+          className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-xs transition hover:bg-slate-50 dark:border-slate-800 dark:bg-[#0d152a] dark:text-slate-200"
+        >
+          {showTools ? 'Hide Exam Strategy & OMR Tools' : 'Show Exam Strategy & OMR Tools'}
+        </button>
+        {showTools && (
+          <div className="mt-4">
+            <ExamStrategyTools />
+          </div>
+        )}
       </div>
     </AppShell>
   )

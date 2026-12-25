@@ -1,18 +1,27 @@
 import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
-import type { Vec3, VseprEntry } from '../../data/chemistry/vseprData'
+import {
+  ELEMENT_COLORS,
+  type Vec3,
+  type VseprEntry,
+} from '../../data/chemistry/vseprData'
 
 interface VseprCanvasProps {
   entry: VseprEntry
   isDark: boolean
   resetTrigger: number
   showLonePairs: boolean
+  showBondAngles: boolean
 }
 
-const BOND_LENGTH = 2.05
+const BOND_LENGTH = 2.0
+const OUTER_RADIUS = 0.36
+const CENTER_RADIUS = 0.56
 const LONE_PAIR_DIST = 1.62
-const DEFAULT_CAM_POS = new THREE.Vector3(3.4, 2.3, 4.9)
+const LONE_PAIR_EXTENT = 0.68
+const ANGLE_ARC_RADIUS = 1.05
+const DEFAULT_CAM_DIR = new THREE.Vector3(0.58, 0.4, 0.71).normalize()
 
 function detectWebGL(): boolean {
   if (typeof window === 'undefined') return true
@@ -25,6 +34,69 @@ function detectWebGL(): boolean {
   } catch {
     return false
   }
+}
+
+function makeTextTexture(
+  text: string,
+  fg: string,
+  bg?: string,
+  border?: string,
+): THREE.CanvasTexture {
+  const canvas = document.createElement('canvas')
+  canvas.width = 160
+  canvas.height = 80
+  const ctx = canvas.getContext('2d')!
+  ctx.clearRect(0, 0, canvas.width, canvas.height)
+
+  if (bg) {
+    const r = 18
+    const x = 14
+    const y = 14
+    const w = canvas.width - 28
+    const h = canvas.height - 28
+    ctx.beginPath()
+    ctx.roundRect(x, y, w, h, r)
+    ctx.fillStyle = bg
+    ctx.fill()
+    if (border) {
+      ctx.strokeStyle = border
+      ctx.lineWidth = 3
+      ctx.stroke()
+    }
+  }
+
+  ctx.font = '700 34px Inter, system-ui, sans-serif'
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'middle'
+  ctx.fillStyle = fg
+  ctx.fillText(text, canvas.width / 2, canvas.height / 2 + 1)
+
+  const tex = new THREE.CanvasTexture(canvas)
+  tex.needsUpdate = true
+  return tex
+}
+
+function createSymbolSprite(symbol: string): THREE.Sprite {
+  const palette = ELEMENT_COLORS[symbol] ?? { fill: '#4A524F', text: '#F1F5F2' }
+  const tex = makeTextTexture(symbol, palette.text)
+  const mat = new THREE.SpriteMaterial({
+    map: tex,
+    transparent: true,
+    depthTest: false,
+    depthWrite: false,
+  })
+  const sprite = new THREE.Sprite(mat)
+  sprite.scale.set(0.76, 0.38, 1)
+  sprite.renderOrder = 10
+  return sprite
+}
+
+function updateSymbolSprite(sprite: THREE.Sprite, symbol: string): void {
+  const palette = ELEMENT_COLORS[symbol] ?? { fill: '#4A524F', text: '#F1F5F2' }
+  const mat = sprite.material as THREE.SpriteMaterial
+  mat.map?.dispose()
+  mat.map = makeTextTexture(symbol, palette.text)
+  mat.needsUpdate = true
 }
 
 function createBondMesh(
@@ -45,14 +117,13 @@ function createLonePairGroup(
   electronMaterial: THREE.Material,
 ): THREE.Group {
   const group = new THREE.Group()
-  const lobeGeo = new THREE.SphereGeometry(0.46, 22, 18)
-  lobeGeo.scale(0.92, 1.32, 0.92)
+  const lobeGeo = new THREE.SphereGeometry(0.44, 22, 18)
+  lobeGeo.scale(0.92, 1.3, 0.92)
   const lobe = new THREE.Mesh(lobeGeo, lobeMaterial)
   lobe.position.set(0, 0.12, 0)
   group.add(lobe)
 
-  // Subtle paired electron dots inside the lobe for NCERT clarity
-  const dotGeo = new THREE.SphereGeometry(0.085, 14, 12)
+  const dotGeo = new THREE.SphereGeometry(0.08, 14, 12)
   const d1 = new THREE.Mesh(dotGeo, electronMaterial)
   const d2 = new THREE.Mesh(dotGeo, electronMaterial)
   d1.position.set(-0.14, 0.36, 0)
@@ -62,10 +133,109 @@ function createLonePairGroup(
   return group
 }
 
+function computeFitDistance(
+  entry: VseprEntry,
+  showLonePairs: boolean,
+  fovDeg: number,
+  aspect: number,
+): number {
+  const box = new THREE.Box3()
+  const expandSphere = (center: THREE.Vector3, radius: number) => {
+    box.expandByPoint(new THREE.Vector3(center.x - radius, center.y - radius, center.z - radius))
+    box.expandByPoint(new THREE.Vector3(center.x + radius, center.y + radius, center.z + radius))
+  }
+
+  expandSphere(new THREE.Vector3(0, 0, 0), CENTER_RADIUS)
+  for (const v of entry.bondVectors) {
+    const p = new THREE.Vector3(v[0], v[1], v[2]).normalize().multiplyScalar(BOND_LENGTH)
+    expandSphere(p, OUTER_RADIUS + 0.18)
+  }
+  if (showLonePairs) {
+    for (const v of entry.lonePairVectors) {
+      const p = new THREE.Vector3(v[0], v[1], v[2]).normalize().multiplyScalar(LONE_PAIR_DIST)
+      expandSphere(p, LONE_PAIR_EXTENT)
+    }
+  }
+
+  const size = new THREE.Vector3()
+  box.getSize(size)
+  const radius = Math.max(size.length() * 0.5, 1.8)
+
+  const vFov = THREE.MathUtils.degToRad(fovDeg)
+  const hFov = 2 * Math.atan(Math.tan(vFov / 2) * Math.max(aspect, 0.55))
+  const limitingHalfFov = Math.min(vFov, hFov) / 2
+  const dist = (radius / Math.sin(limitingHalfFov)) * 1.28
+  return THREE.MathUtils.clamp(dist, 4.4, 13.5)
+}
+
+function buildArcGroup(
+  entry: VseprEntry,
+  isDark: boolean,
+): THREE.Group {
+  const group = new THREE.Group()
+  const arcColor = isDark ? 0x2bc29f : 0x087f70
+  const labelBg = isDark ? '#19221E' : '#FFFFFF'
+  const labelFg = isDark ? '#2BC29F' : '#087F70'
+  const labelBorder = isDark ? '#344139' : '#D5DFD9'
+
+  for (const arc of entry.angleArcs) {
+    const rawA = entry.bondVectors[arc.pair[0]]
+    const rawB = entry.bondVectors[arc.pair[1]]
+    if (!rawA || !rawB) continue
+    const a = new THREE.Vector3(rawA[0], rawA[1], rawA[2]).normalize()
+    const b = new THREE.Vector3(rawB[0], rawB[1], rawB[2]).normalize()
+
+    const dot = THREE.MathUtils.clamp(a.dot(b), -1, 1)
+    let axis = new THREE.Vector3().crossVectors(a, b)
+    if (axis.lengthSq() < 1e-4) {
+      // Opposite vectors (180°): pick a clean perpendicular axis
+      axis = Math.abs(a.y) < 0.9
+        ? new THREE.Vector3(0, 1, 0).cross(a).normalize()
+        : new THREE.Vector3(0, 0, 1).cross(a).normalize()
+    } else {
+      axis.normalize()
+    }
+
+    const angle = dot <= -0.999 ? Math.PI : Math.acos(dot)
+    const segments = 28
+    const pts: THREE.Vector3[] = []
+    for (let i = 0; i <= segments; i++) {
+      const t = (i / segments) * angle
+      const p = a.clone().applyAxisAngle(axis, t).multiplyScalar(ANGLE_ARC_RADIUS)
+      pts.push(p)
+    }
+    const geo = new THREE.BufferGeometry().setFromPoints(pts)
+    const mat = new THREE.LineBasicMaterial({ color: arcColor })
+    const line = new THREE.Line(geo, mat)
+    group.add(line)
+
+    const midDir = a
+      .clone()
+      .applyAxisAngle(axis, angle / 2)
+      .normalize()
+      .multiplyScalar(ANGLE_ARC_RADIUS + 0.32)
+    const tex = makeTextTexture(arc.label, labelFg, labelBg, labelBorder)
+    const sMat = new THREE.SpriteMaterial({
+      map: tex,
+      transparent: true,
+      depthTest: false,
+      depthWrite: false,
+    })
+    const sprite = new THREE.Sprite(sMat)
+    sprite.position.copy(midDir)
+    sprite.scale.set(0.95, 0.475, 1)
+    sprite.renderOrder = 12
+    group.add(sprite)
+  }
+
+  return group
+}
+
 interface AnimatedSlot {
   type: 'bond' | 'lone'
   atom?: THREE.Mesh
   bond?: THREE.Mesh
+  label?: THREE.Sprite
   lobeGroup?: THREE.Group
   currentDir: THREE.Vector3
   targetDir: THREE.Vector3
@@ -78,9 +248,12 @@ export function VseprCanvas({
   isDark,
   resetTrigger,
   showLonePairs,
+  showBondAngles,
 }: VseprCanvasProps) {
   const containerRef = useRef<HTMLDivElement | null>(null)
   const [webglOk, setWebglOk] = useState<boolean>(() => detectWebGL())
+  const latestRef = useRef({ entry, showLonePairs, isDark })
+  latestRef.current = { entry, showLonePairs, isDark }
 
   const stateRef = useRef<{
     scene?: THREE.Scene
@@ -88,6 +261,8 @@ export function VseprCanvas({
     renderer?: THREE.WebGLRenderer
     controls?: OrbitControls
     root?: THREE.Group
+    centerLabel?: THREE.Sprite
+    angleGroup?: THREE.Group
     bondSlots: AnimatedSlot[]
     loneSlots: AnimatedSlot[]
     atomMat?: THREE.MeshStandardMaterial
@@ -97,9 +272,27 @@ export function VseprCanvas({
     electronMat?: THREE.MeshStandardMaterial
     hemiLight?: THREE.HemisphereLight
     keyLight?: THREE.DirectionalLight
-    fillLight?: THREE.DirectionalLight
     targetCamPos?: THREE.Vector3
   }>({ bondSlots: [], loneSlots: [] })
+
+  const fitCamera = (instant = false) => {
+    const st = stateRef.current
+    const container = containerRef.current
+    if (!st.camera || !st.controls || !container) return
+    const { entry: curEntry, showLonePairs: curLp } = latestRef.current
+    const w = container.clientWidth || 320
+    const h = Math.max(container.clientHeight || 360, 1)
+    const dist = computeFitDistance(curEntry, curLp, st.camera.fov, w / h)
+    const nextPos = DEFAULT_CAM_DIR.clone().multiplyScalar(dist)
+    if (instant) {
+      st.camera.position.copy(nextPos)
+      st.controls.target.set(0, 0, 0)
+      st.targetCamPos = undefined
+      st.controls.update()
+    } else {
+      st.targetCamPos = nextPos
+    }
+  }
 
   // Initialize Three.js scene once
   useEffect(() => {
@@ -118,8 +311,10 @@ export function VseprCanvas({
       return
     }
 
+    const w0 = container.clientWidth || 320
+    const h0 = Math.max(container.clientHeight || 360, 1)
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75))
-    renderer.setSize(container.clientWidth || 320, container.clientHeight || 360)
+    renderer.setSize(w0, h0)
     renderer.toneMapping = THREE.NoToneMapping
     container.innerHTML = ''
     container.appendChild(renderer.domElement)
@@ -129,26 +324,19 @@ export function VseprCanvas({
     renderer.domElement.style.touchAction = 'none'
 
     const scene = new THREE.Scene()
-    const camera = new THREE.PerspectiveCamera(
-      38,
-      (container.clientWidth || 320) / Math.max(container.clientHeight || 360, 1),
-      0.1,
-      50,
-    )
-    camera.position.copy(DEFAULT_CAM_POS)
+    const camera = new THREE.PerspectiveCamera(38, w0 / h0, 0.1, 60)
 
     const controls = new OrbitControls(camera, renderer.domElement)
     controls.enableDamping = true
     controls.dampingFactor = 0.08
     controls.enablePan = false
     controls.minDistance = 3.2
-    controls.maxDistance = 10
+    controls.maxDistance = 16
     controls.rotateSpeed = 0.75
     controls.zoomSpeed = 0.85
 
-    // Soft matte studio lighting
     const hemiLight = new THREE.HemisphereLight(0xffffff, 0x9aa6a0, 1.15)
-    const keyLight = new THREE.DirectionalLight(0xffffff, 0.95)
+    const keyLight = new THREE.DirectionalLight(0xffffff, 0.92)
     keyLight.position.set(5, 7, 6)
     const fillLight = new THREE.DirectionalLight(0xeef5f2, 0.45)
     fillLight.position.set(-5, -2, -4)
@@ -157,15 +345,14 @@ export function VseprCanvas({
     const root = new THREE.Group()
     scene.add(root)
 
-    // Matte materials (no glow, no harsh specular)
     const centerMat = new THREE.MeshStandardMaterial({
-      color: 0x262e2b,
+      color: 0x4a524f,
       roughness: 0.78,
       metalness: 0.04,
     })
     const atomMat = new THREE.MeshStandardMaterial({
       color: 0xdce5e0,
-      roughness: 0.82,
+      roughness: 0.8,
       metalness: 0.02,
     })
     const bondMat = new THREE.MeshStandardMaterial({
@@ -187,24 +374,29 @@ export function VseprCanvas({
       metalness: 0.0,
     })
 
-    // Central atom
-    const centerGeo = new THREE.SphereGeometry(0.56, 30, 24)
+    const centerGeo = new THREE.SphereGeometry(CENTER_RADIUS, 30, 24)
     const centerMesh = new THREE.Mesh(centerGeo, centerMat)
     root.add(centerMesh)
 
-    // Pre-allocate 6 bond slots & 3 lone-pair slots for smooth transitions (max steric 6)
-    const outerAtomGeo = new THREE.SphereGeometry(0.36, 26, 20)
+    const centerLabel = createSymbolSprite(latestRef.current.entry.centralAtom)
+    centerLabel.scale.set(0.95, 0.475, 1)
+    root.add(centerLabel)
+
+    const outerAtomGeo = new THREE.SphereGeometry(OUTER_RADIUS, 26, 20)
     const bondSlots: AnimatedSlot[] = Array.from({ length: 6 }, () => {
       const atom = new THREE.Mesh(outerAtomGeo, atomMat)
       const initDir = new THREE.Vector3(0, 1, 0)
       const bond = createBondMesh(initDir, 0.095, bondMat)
+      const label = createSymbolSprite(latestRef.current.entry.outerAtom)
       atom.visible = false
       bond.visible = false
-      root.add(bond, atom)
+      label.visible = false
+      root.add(bond, atom, label)
       return {
         type: 'bond',
         atom,
         bond,
+        label,
         currentDir: initDir.clone(),
         targetDir: initDir.clone(),
         currentScale: 0,
@@ -233,6 +425,7 @@ export function VseprCanvas({
       renderer,
       controls,
       root,
+      centerLabel,
       bondSlots,
       loneSlots,
       atomMat,
@@ -242,8 +435,9 @@ export function VseprCanvas({
       electronMat,
       hemiLight,
       keyLight,
-      fillLight,
     }
+
+    fitCamera(true)
 
     const up = new THREE.Vector3(0, 1, 0)
     let rafId = 0
@@ -254,40 +448,40 @@ export function VseprCanvas({
     const animate = () => {
       rafId = window.requestAnimationFrame(animate)
       const lerpAlpha = reduceMotion ? 1 : 0.14
-
-      // Smoothly lerp camera back on reset
       const st = stateRef.current
+
       if (st.targetCamPos) {
         camera.position.lerp(st.targetCamPos, lerpAlpha)
         controls.target.lerp(new THREE.Vector3(0, 0, 0), lerpAlpha)
-        if (camera.position.distanceTo(st.targetCamPos) < 0.02) {
+        if (camera.position.distanceTo(st.targetCamPos) < 0.025) {
           camera.position.copy(st.targetCamPos)
           controls.target.set(0, 0, 0)
           st.targetCamPos = undefined
         }
       }
 
-      // Smooth bond pair transitions
       for (const slot of st.bondSlots) {
         slot.currentScale += (slot.targetScale - slot.currentScale) * lerpAlpha
         slot.currentDir.lerp(slot.targetDir, lerpAlpha).normalize()
 
         const active = slot.currentScale > 0.02
-        if (slot.atom && slot.bond) {
+        if (slot.atom && slot.bond && slot.label) {
           slot.atom.visible = active
           slot.bond.visible = active
+          slot.label.visible = active
           if (active) {
             const dist = BOND_LENGTH * slot.currentScale
-            slot.atom.position.copy(slot.currentDir).multiplyScalar(dist)
+            const atomPos = slot.currentDir.clone().multiplyScalar(dist)
+            slot.atom.position.copy(atomPos)
             slot.atom.scale.setScalar(slot.currentScale)
-            slot.bond.position.copy(slot.currentDir).multiplyScalar(dist / 2)
+            slot.label.position.copy(atomPos)
+            slot.bond.position.copy(atomPos.multiplyScalar(0.5))
             slot.bond.scale.set(1, slot.currentScale, 1)
             slot.bond.quaternion.setFromUnitVectors(up, slot.currentDir)
           }
         }
       }
 
-      // Smooth lone pair transitions
       for (const slot of st.loneSlots) {
         slot.currentScale += (slot.targetScale - slot.currentScale) * lerpAlpha
         slot.currentDir.lerp(slot.targetDir, lerpAlpha).normalize()
@@ -309,7 +503,6 @@ export function VseprCanvas({
     }
     animate()
 
-    // Stop camera reset lerp if user drags manually
     const onControlStart = () => {
       stateRef.current.targetCamPos = undefined
     }
@@ -322,6 +515,7 @@ export function VseprCanvas({
       camera.aspect = w / h
       camera.updateProjectionMatrix()
       renderer.setSize(w, h)
+      fitCamera(true)
     })
     resizeObserver.observe(container)
 
@@ -333,8 +527,14 @@ export function VseprCanvas({
       centerGeo.dispose()
       outerAtomGeo.dispose()
       scene.traverse((obj) => {
-        if (obj instanceof THREE.Mesh) {
+        if (obj instanceof THREE.Mesh) obj.geometry?.dispose()
+        if (obj instanceof THREE.Line) {
           obj.geometry?.dispose()
+          if (obj.material instanceof THREE.Material) obj.material.dispose()
+        }
+        if (obj instanceof THREE.Sprite) {
+          obj.material.map?.dispose()
+          obj.material.dispose()
         }
       })
       centerMat.dispose()
@@ -346,27 +546,39 @@ export function VseprCanvas({
     }
   }, [webglOk])
 
-  // Update theme colors smoothly
+  // Theme colours
   useEffect(() => {
     const st = stateRef.current
-    if (!st.scene || !st.atomMat || !st.centerMat || !st.bondMat || !st.lobeMat || !st.electronMat) return
+    if (!st.scene || !st.bondMat || !st.lobeMat || !st.electronMat) return
     st.scene.background = new THREE.Color(isDark ? '#141C18' : '#F3F7F4')
-    st.centerMat.color.set(isDark ? '#384640' : '#262E2B')
-    st.atomMat.color.set(isDark ? '#D9E3DE' : '#FFFFFF')
     st.bondMat.color.set(isDark ? '#697871' : '#8A9690')
     st.lobeMat.color.set(isDark ? '#20A889' : '#087F70')
     st.lobeMat.opacity = isDark ? 0.34 : 0.25
     st.electronMat.color.set(isDark ? '#2BC29F' : '#087F70')
-    if (st.hemiLight) st.hemiLight.intensity = isDark ? 1.2 : 1.15
+    if (st.hemiLight) st.hemiLight.intensity = isDark ? 1.25 : 1.15
     if (st.keyLight) st.keyLight.intensity = isDark ? 1.0 : 0.9
   }, [isDark, webglOk])
 
-  // Update bond & lone pair targets whenever selection changes
+  // Update atoms, labels, muted element colours, lone pairs, and auto-fit camera
   useEffect(() => {
     const st = stateRef.current
+    if (st.centerMat) {
+      const cPal = ELEMENT_COLORS[entry.centralAtom] ?? { fill: '#4A524F', text: '#F1F5F2' }
+      st.centerMat.color.set(cPal.fill)
+    }
+    if (st.atomMat) {
+      const oPal = ELEMENT_COLORS[entry.outerAtom] ?? { fill: '#DCE5E0', text: '#171B1A' }
+      st.atomMat.color.set(oPal.fill)
+    }
+    if (st.centerLabel) {
+      updateSymbolSprite(st.centerLabel, entry.centralAtom)
+    }
     const applyTargets = (slots: AnimatedSlot[], vecs: Vec3[], visible: boolean) => {
       slots.forEach((slot, idx) => {
         const v = vecs[idx]
+        if (slot.label) {
+          updateSymbolSprite(slot.label, entry.outerAtom)
+        }
         if (v && visible) {
           const nextDir = new THREE.Vector3(v[0], v[1], v[2]).normalize()
           if (slot.currentScale < 0.05) {
@@ -381,12 +593,38 @@ export function VseprCanvas({
     }
     applyTargets(st.bondSlots, entry.bondVectors, true)
     applyTargets(st.loneSlots, entry.lonePairVectors, showLonePairs)
+    fitCamera(false)
   }, [entry, showLonePairs, webglOk])
 
-  // Reset camera view on demand
+  // Bond angle arcs overlay
+  useEffect(() => {
+    const st = stateRef.current
+    if (!st.root) return
+    if (st.angleGroup) {
+      st.angleGroup.traverse((obj) => {
+        if (obj instanceof THREE.Line) {
+          obj.geometry?.dispose()
+          if (obj.material instanceof THREE.Material) obj.material.dispose()
+        }
+        if (obj instanceof THREE.Sprite) {
+          obj.material.map?.dispose()
+          obj.material.dispose()
+        }
+      })
+      st.root.remove(st.angleGroup)
+      st.angleGroup = undefined
+    }
+    if (showBondAngles) {
+      const group = buildArcGroup(entry, isDark)
+      st.root.add(group)
+      st.angleGroup = group
+    }
+  }, [entry, showBondAngles, isDark, webglOk])
+
+  // Reset view auto-fits cleanly
   useEffect(() => {
     if (resetTrigger === 0) return
-    stateRef.current.targetCamPos = DEFAULT_CAM_POS.clone()
+    fitCamera(false)
   }, [resetTrigger])
 
   if (!webglOk) {

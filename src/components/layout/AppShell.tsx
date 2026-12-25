@@ -47,6 +47,7 @@ interface AppShellProps {
   onSearchChange?: (val: string) => void
   hideDefaultHeader?: boolean
   hideMobileBottomNav?: boolean
+  hideFloatingFab?: boolean
   children: ReactNode
 }
 
@@ -104,6 +105,7 @@ export function AppShell({
   onSearchChange,
   hideDefaultHeader = false,
   hideMobileBottomNav = false,
+  hideFloatingFab = false,
   children,
 }: AppShellProps) {
   const { user, profile, isAdmin, signOut } = useAuth()
@@ -880,7 +882,7 @@ export function AppShell({
       <KeyboardShortcutsModal />
       <WhatsNewModal />
       <InstallAppBanner />
-      <QuickStudyFab />
+      {!hideFloatingFab && <QuickStudyFab />}
       <BackToTopButton />
     </div>
   )

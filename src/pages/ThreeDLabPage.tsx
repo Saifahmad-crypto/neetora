@@ -1,5 +1,11 @@
-import { ChevronDown, ChevronUp, Maximize2, Minimize2, RotateCcw } from 'lucide-react'
-import { useEffect, useRef, lazy, Suspense, useMemo, useState } from 'react'
+import {
+  ChevronDown,
+  ChevronUp,
+  Maximize2,
+  Minimize2,
+  RotateCcw,
+} from 'lucide-react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { useTheme } from '../context/ThemeContext'
@@ -31,6 +37,7 @@ export function ThreeDLabPage() {
   const [bondPairs, setBondPairs] = useState<number>(() => preselected?.bondPairs ?? 4)
   const [lonePairs, setLonePairs] = useState<number>(() => preselected?.lonePairs ?? 0)
   const [showLonePairs, setShowLonePairs] = useState<boolean>(true)
+  const [showBondAngles, setShowBondAngles] = useState<boolean>(false)
   const [resetTrigger, setResetTrigger] = useState<number>(0)
   const [mobileSheetOpen, setMobileSheetOpen] = useState<boolean>(false)
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false)
@@ -38,9 +45,7 @@ export function ThreeDLabPage() {
 
   useEffect(() => {
     const onFsChange = () => {
-      if (!document.fullscreenElement) {
-        setIsFullscreen(false)
-      }
+      if (!document.fullscreenElement) setIsFullscreen(false)
     }
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isFullscreen) {
@@ -69,9 +74,7 @@ export function ThreeDLabPage() {
     setIsFullscreen(true)
     const el = canvasCardRef.current
     if (el && typeof el.requestFullscreen === 'function') {
-      await el.requestFullscreen().catch(() => {
-        // Fallback to CSS fixed-viewport fullscreen (e.g., iOS Safari)
-      })
+      await el.requestFullscreen().catch(() => {})
     }
   }
 
@@ -96,7 +99,7 @@ export function ThreeDLabPage() {
   }
 
   const controlsBody = (
-    <div className="space-y-4">
+    <div className="space-y-3">
       {/* Bond Pairs */}
       <div>
         <div className="flex items-center justify-between text-xs font-medium text-[#434D48] dark:text-[#AAB7AE]">
@@ -105,7 +108,7 @@ export function ThreeDLabPage() {
             {bondPairs}
           </span>
         </div>
-        <div className="mt-2 grid grid-cols-5 gap-1.5" role="group" aria-label="Bond pairs">
+        <div className="mt-1.5 grid grid-cols-5 gap-1.5" role="group" aria-label="Bond pairs">
           {VALID_BOND_PAIRS.map((bp) => {
             const active = bp === bondPairs
             return (
@@ -113,7 +116,7 @@ export function ThreeDLabPage() {
                 key={bp}
                 type="button"
                 onClick={() => handleSelectBondPairs(bp)}
-                className={`cursor-pointer rounded-lg border py-2 text-sm font-semibold transition-colors ${
+                className={`cursor-pointer rounded-lg border py-1.5 text-sm font-semibold transition-colors ${
                   active
                     ? 'border-[#087F70] bg-[#087F70] text-white dark:border-[#20A889] dark:bg-[#20A889] dark:text-[#111815]'
                     : 'border-[#D5DFD9] bg-[#F8FAF8] text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2] dark:hover:bg-[#222D27]'
@@ -126,7 +129,7 @@ export function ThreeDLabPage() {
         </div>
       </div>
 
-      {/* Lone Pairs (strictly filtered to valid NCERT combinations) */}
+      {/* Lone Pairs */}
       <div>
         <div className="flex items-center justify-between text-xs font-medium text-[#434D48] dark:text-[#AAB7AE]">
           <span>Lone pairs</span>
@@ -134,7 +137,7 @@ export function ThreeDLabPage() {
             {lonePairs}
           </span>
         </div>
-        <div className="mt-2 grid grid-cols-4 gap-1.5" role="group" aria-label="Lone pairs">
+        <div className="mt-1.5 grid grid-cols-4 gap-1.5" role="group" aria-label="Lone pairs">
           {[0, 1, 2, 3].map((lp) => {
             const allowed = validLonePairs.includes(lp)
             const active = lp === lonePairs && allowed
@@ -144,7 +147,7 @@ export function ThreeDLabPage() {
                 type="button"
                 disabled={!allowed}
                 onClick={() => setLonePairs(lp)}
-                className={`rounded-lg border py-2 text-sm font-semibold transition-colors ${
+                className={`rounded-lg border py-1.5 text-sm font-semibold transition-colors ${
                   active
                     ? 'cursor-pointer border-[#087F70] bg-[#087F70] text-white dark:border-[#20A889] dark:bg-[#20A889] dark:text-[#111815]'
                     : allowed
@@ -157,51 +160,62 @@ export function ThreeDLabPage() {
             )
           })}
         </div>
-        <p className="mt-1.5 text-[11px] text-[#4A544F] dark:text-[#849188]">
+        <p className="mt-1 text-[11px] text-[#4A544F] dark:text-[#849188]">
           Only valid NCERT combinations are enabled.
         </p>
       </div>
 
-      {/* Show lone pairs toggle */}
-      {activeEntry.lonePairs > 0 && (
-        <label className="flex cursor-pointer items-center justify-between rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] px-3 py-2 text-xs font-medium text-[#171B1A] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2]">
-          <span>Show lone pairs</span>
+      {/* Display toggles */}
+      <div className="space-y-1.5">
+        <label className="flex cursor-pointer items-center justify-between rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] px-3 py-1.5 text-xs font-medium text-[#171B1A] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2]">
+          <span>Show bond angles</span>
           <input
             type="checkbox"
-            checked={showLonePairs}
-            onChange={(e) => setShowLonePairs(e.target.checked)}
+            checked={showBondAngles}
+            onChange={(e) => setShowBondAngles(e.target.checked)}
             className="h-4 w-4 accent-[#087F70] dark:accent-[#20A889]"
           />
         </label>
-      )}
+        {activeEntry.lonePairs > 0 && (
+          <label className="flex cursor-pointer items-center justify-between rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] px-3 py-1.5 text-xs font-medium text-[#171B1A] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2]">
+            <span>Show lone pairs</span>
+            <input
+              type="checkbox"
+              checked={showLonePairs}
+              onChange={(e) => setShowLonePairs(e.target.checked)}
+              className="h-4 w-4 accent-[#087F70] dark:accent-[#20A889]"
+            />
+          </label>
+        )}
+      </div>
 
       {/* NCERT Details */}
       <dl className="divide-y divide-[#D5DFD9] rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] text-xs dark:divide-[#344139] dark:border-[#344139] dark:bg-[#111815]">
-        <div className="flex items-center justify-between gap-3 px-3 py-2.5">
+        <div className="flex items-center justify-between gap-3 px-3 py-2">
           <dt className="text-[#434D48] dark:text-[#AAB7AE]">Molecular shape</dt>
           <dd className="text-right font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
             {activeEntry.shapeName}
           </dd>
         </div>
-        <div className="flex items-center justify-between gap-3 px-3 py-2.5">
+        <div className="flex items-center justify-between gap-3 px-3 py-2">
           <dt className="text-[#434D48] dark:text-[#AAB7AE]">Electron geometry</dt>
           <dd className="text-right font-medium text-[#171B1A] dark:text-[#F1F5F2]">
             {activeEntry.electronGeometry}
           </dd>
         </div>
-        <div className="flex items-center justify-between gap-3 px-3 py-2.5">
+        <div className="flex items-center justify-between gap-3 px-3 py-2">
           <dt className="text-[#434D48] dark:text-[#AAB7AE]">Hybridisation</dt>
           <dd className="text-right font-semibold text-[#087F70] dark:text-[#20A889]">
             {activeEntry.hybridisation}
           </dd>
         </div>
-        <div className="flex items-center justify-between gap-3 px-3 py-2.5">
+        <div className="flex items-center justify-between gap-3 px-3 py-2">
           <dt className="text-[#434D48] dark:text-[#AAB7AE]">Bond angle</dt>
           <dd className="text-right font-medium text-[#171B1A] dark:text-[#F1F5F2]">
             {activeEntry.bondAngle}
           </dd>
         </div>
-        <div className="flex items-center justify-between gap-3 px-3 py-2.5">
+        <div className="flex items-center justify-between gap-3 px-3 py-2">
           <dt className="text-[#434D48] dark:text-[#AAB7AE]">NCERT example</dt>
           <dd className="text-right font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
             {activeEntry.example}
@@ -209,7 +223,7 @@ export function ThreeDLabPage() {
         </div>
       </dl>
 
-      <p className="text-xs leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
+      <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
         {activeEntry.note}
       </p>
     </div>
@@ -218,32 +232,44 @@ export function ThreeDLabPage() {
   return (
     <AppShell
       title="3D Lab"
-      subtitle="Interactive NCERT models you can rotate and inspect"
+      hideDefaultHeader
+      hideFloatingFab
     >
-      <div className="space-y-4">
-        {/* Subject Filters */}
-        <div
-          role="group"
-          aria-label="Filter 3D Lab by subject"
-          className="inline-flex rounded-xl border border-[#D5DFD9] bg-white p-1 dark:border-[#344139] dark:bg-[#19221E]"
-        >
-          {(['Chemistry', 'Physics', 'Biology'] as LabSubject[]).map((subj) => {
-            const active = subject === subj
-            return (
-              <button
-                key={subj}
-                type="button"
-                onClick={() => setSubject(subj)}
-                className={`cursor-pointer rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors ${
-                  active
-                    ? 'bg-[#087F70] text-white dark:bg-[#20A889] dark:text-[#111815]'
-                    : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
-                }`}
-              >
-                {subj}
-              </button>
-            )
-          })}
+      <div className="mt-3 space-y-3">
+        {/* Compact single-row header + Subject Filters */}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D5DFD9] pb-2.5 dark:border-[#344139]">
+          <div className="flex items-baseline gap-2.5">
+            <h1 className="text-lg font-bold tracking-tight text-[#171B1A] dark:text-[#F1F5F2]">
+              3D Lab
+            </h1>
+            <span className="hidden text-xs text-[#434D48] sm:inline dark:text-[#AAB7AE]">
+              Molecule Shapes (VSEPR)
+            </span>
+          </div>
+
+          <div
+            role="group"
+            aria-label="Filter 3D Lab by subject"
+            className="inline-flex rounded-lg border border-[#D5DFD9] bg-white p-0.5 dark:border-[#344139] dark:bg-[#19221E]"
+          >
+            {(['Chemistry', 'Physics', 'Biology'] as LabSubject[]).map((subj) => {
+              const active = subject === subj
+              return (
+                <button
+                  key={subj}
+                  type="button"
+                  onClick={() => setSubject(subj)}
+                  className={`cursor-pointer rounded-md px-3 py-1 text-xs font-semibold transition-colors ${
+                    active
+                      ? 'bg-[#087F70] text-white dark:bg-[#20A889] dark:text-[#111815]'
+                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+                  }`}
+                >
+                  {subj}
+                </button>
+              )
+            })}
+          </div>
         </div>
 
         {subject !== 'Chemistry' ? (
@@ -256,46 +282,43 @@ export function ThreeDLabPage() {
             </p>
           </div>
         ) : (
-          <div className="space-y-4">
-            {/* Single Molecule Shapes Card */}
-            <button
-              type="button"
-              onClick={() => setSimulatorOpen(true)}
-              aria-expanded={simulatorOpen}
-              className={`flex w-full cursor-pointer items-center justify-between gap-4 rounded-xl border px-4 py-3 text-left transition-colors ${
-                simulatorOpen
-                  ? 'border-[#087F70] bg-white dark:border-[#20A889] dark:bg-[#19221E]'
-                  : 'border-[#D5DFD9] bg-white hover:border-[#087F70] dark:border-[#344139] dark:bg-[#19221E]'
-              }`}
-            >
-              <div>
-                <h2 className="text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
-                  Molecule Shapes (VSEPR)
-                </h2>
-                <p className="mt-0.5 text-xs text-[#434D48] dark:text-[#AAB7AE]">
-                  Chemistry · 13 NCERT geometries · Drag to rotate, pinch to zoom
-                </p>
-              </div>
-              <span className="shrink-0 rounded-lg bg-[#D9F0E8] px-2.5 py-1 text-[11px] font-semibold text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]">
-                {activeEntry.example}
-              </span>
-            </button>
+          <div className="space-y-3">
+            {/* Compact Molecule Shapes card */}
+            {!simulatorOpen && (
+              <button
+                type="button"
+                onClick={() => setSimulatorOpen(true)}
+                className="flex w-full cursor-pointer items-center justify-between gap-4 rounded-xl border border-[#D5DFD9] bg-white px-4 py-3 text-left transition-colors hover:border-[#087F70] dark:border-[#344139] dark:bg-[#19221E]"
+              >
+                <div>
+                  <h2 className="text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                    Molecule Shapes (VSEPR)
+                  </h2>
+                  <p className="mt-0.5 text-xs text-[#434D48] dark:text-[#AAB7AE]">
+                    Chemistry · 13 NCERT geometries
+                  </p>
+                </div>
+                <span className="shrink-0 rounded-lg bg-[#D9F0E8] px-2.5 py-1 text-[11px] font-semibold text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]">
+                  {activeEntry.example}
+                </span>
+              </button>
+            )}
 
             {simulatorOpen && (
-              <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+              <div className="grid grid-cols-1 gap-3 lg:h-[calc(100svh-8.5rem)] lg:min-h-[460px] lg:max-h-[680px] lg:grid-cols-12">
                 {/* Large 3D Canvas */}
                 <div
                   ref={canvasCardRef}
                   className={
                     isFullscreen
                       ? 'fixed inset-0 z-50 flex flex-col overflow-hidden bg-[#F3F7F4] dark:bg-[#141C18]'
-                      : 'relative overflow-hidden rounded-xl border border-[#D5DFD9] bg-[#F3F7F4] lg:col-span-8 dark:border-[#344139] dark:bg-[#141C18]'
+                      : 'flex min-h-0 flex-col overflow-hidden rounded-xl border border-[#D5DFD9] bg-[#F3F7F4] lg:col-span-8 dark:border-[#344139] dark:bg-[#141C18]'
                   }
                 >
-                  <div className="flex items-center justify-between gap-2 border-b border-[#D5DFD9] bg-white px-4 py-2.5 dark:border-[#344139] dark:bg-[#19221E]">
+                  <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#D5DFD9] bg-white px-3.5 py-2 dark:border-[#344139] dark:bg-[#19221E]">
                     <div className="min-w-0">
                       <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
-                        {activeEntry.shapeName}
+                        {activeEntry.example} · {activeEntry.shapeName}
                       </p>
                       <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
                         {activeEntry.bondPairs} bond · {activeEntry.lonePairs} lone ·{' '}
@@ -306,7 +329,7 @@ export function ThreeDLabPage() {
                       <button
                         type="button"
                         onClick={() => setResetTrigger((n) => n + 1)}
-                        className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] px-2.5 py-1.5 text-xs font-medium text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2] dark:hover:bg-[#222D27]"
+                        className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] px-2.5 py-1 text-xs font-medium text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2] dark:hover:bg-[#222D27]"
                       >
                         <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                         <span className="hidden sm:inline">Reset view</span>
@@ -316,7 +339,7 @@ export function ThreeDLabPage() {
                         onClick={() => void handleToggleFullscreen()}
                         aria-label={isFullscreen ? 'Exit fullscreen' : 'Open fullscreen'}
                         title={isFullscreen ? 'Exit fullscreen (Esc)' : 'Fullscreen'}
-                        className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] px-2.5 py-1.5 text-xs font-medium text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2] dark:hover:bg-[#222D27]"
+                        className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] px-2.5 py-1 text-xs font-medium text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2] dark:hover:bg-[#222D27]"
                       >
                         {isFullscreen ? (
                           <Minimize2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -334,7 +357,7 @@ export function ThreeDLabPage() {
                     className={
                       isFullscreen
                         ? 'min-h-0 flex-1 w-full'
-                        : 'h-[380px] w-full sm:h-[460px] lg:h-[520px]'
+                        : 'h-[380px] w-full sm:h-[440px] lg:h-auto lg:min-h-0 lg:flex-1'
                     }
                   >
                     <Suspense
@@ -349,24 +372,27 @@ export function ThreeDLabPage() {
                         isDark={isDark}
                         resetTrigger={resetTrigger}
                         showLonePairs={showLonePairs}
+                        showBondAngles={showBondAngles}
                       />
                     </Suspense>
                   </div>
 
-                  <div className="flex items-center justify-between border-t border-[#D5DFD9] bg-white px-4 py-2 text-[11px] text-[#4A544F] dark:border-[#344139] dark:bg-[#19221E] dark:text-[#849188]">
+                  <div className="flex shrink-0 items-center justify-between border-t border-[#D5DFD9] bg-white px-3.5 py-1.5 text-[11px] text-[#4A544F] dark:border-[#344139] dark:bg-[#19221E] dark:text-[#849188]">
                     <span>Drag to rotate · Pinch or scroll to zoom</span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <span
-                        className="h-2.5 w-2.5 rounded-full bg-[#087F70]/40 dark:bg-[#20A889]/50"
-                        aria-hidden="true"
-                      />
-                      <span>Lone pair</span>
-                    </span>
+                    {activeEntry.lonePairs > 0 && showLonePairs && (
+                      <span className="inline-flex items-center gap-1.5">
+                        <span
+                          className="h-2.5 w-2.5 rounded-full bg-[#087F70]/45 dark:bg-[#20A889]/55"
+                          aria-hidden="true"
+                        />
+                        <span>Lone pair</span>
+                      </span>
+                    )}
                   </div>
                 </div>
 
                 {/* Desktop Side Panel */}
-                <aside className="hidden rounded-xl border border-[#D5DFD9] bg-white p-4 lg:col-span-4 lg:block dark:border-[#344139] dark:bg-[#19221E]">
+                <aside className="hidden min-h-0 overflow-y-auto rounded-xl border border-[#D5DFD9] bg-white p-3.5 lg:col-span-4 lg:block dark:border-[#344139] dark:bg-[#19221E]">
                   {controlsBody}
                 </aside>
 

@@ -50,7 +50,7 @@ export default function PracticeSheetsPage() {
                     className={`rounded-xl px-3.5 py-1.5 text-xs font-bold transition ${
                       subjectFilter === subj
                         ? 'bg-[#087F70] text-white shadow-sm'
-                        : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-200'
+                        : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-[#344139] dark:bg-[#19221E] dark:text-[#E2EAE4] dark:hover:bg-[#222D27]'
                     }`}
                   >
                     {subj} ({count})
@@ -221,7 +221,7 @@ export default function PracticeSheetsPage() {
                         const isSelected = chosen === optIdx
                         const isCorrect = item.answerIndex === optIdx
                         let style =
-                          'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+                          'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-[#344139] dark:bg-[#111815] dark:text-[#E2EAE4] dark:hover:bg-[#222D27] dark:hover:border-[#20A889]/50'
                         if (hasChosen) {
                           if (isCorrect) {
                             style =

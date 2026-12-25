@@ -14,6 +14,7 @@ import { Link } from 'react-router-dom'
 import { StatusStrip } from '../components/dashboard/StatusStrip'
 import { AppShell } from '../components/layout/AppShell'
 import { NumberOdometer } from '../components/ui/NumberOdometer'
+import { TactileStepper } from '../components/ui/TactileStepper'
 import { TextDecode } from '../components/ui/TextDecode'
 import { DepthCarousel } from '../components/ui/DepthCarousel'
 import { QuickResumeCard } from '../components/ui/QuickResumeCard'
@@ -391,40 +392,25 @@ export function DashboardPage() {
             <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#626B67] dark:text-slate-400">
               Today&apos;s Study Target
             </p>
-            <div className="mt-1 flex items-center gap-2.5">
+            <div className="mt-1 flex flex-wrap items-center gap-2.5">
               <span className="text-2xl font-semibold tabular-nums tracking-tight text-[#171B1A] dark:text-white">
-                <NumberOdometer value={todayPyqCount} /> <span className="text-base font-normal text-[#626B67]">/ <NumberOdometer value={dailyPyqTarget} /> Qs</span>
+                <NumberOdometer value={todayPyqCount} /> <span className="text-base font-normal text-[#626B67]">/ {dailyPyqTarget} Qs</span>
               </span>
-              <div className="inline-flex items-center gap-1">
-                <button
-                  type="button"
-                  aria-label="Decrease daily question target"
-                  onClick={() => {
-                    const next = Math.max(10, dailyPyqTarget - 10)
-                    setDailyPyqTarget(next)
-                    try {
-                      localStorage.setItem('neetora_daily_q_target', String(next))
-                    } catch {}
-                  }}
-                  className="inline-flex h-6 w-6 items-center justify-center rounded border border-slate-200 text-xs font-semibold text-[#475569] hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
-                >
-                  −
-                </button>
-                <button
-                  type="button"
-                  aria-label="Increase daily question target"
-                  onClick={() => {
-                    const next = Math.min(200, dailyPyqTarget + 10)
-                    setDailyPyqTarget(next)
-                    try {
-                      localStorage.setItem('neetora_daily_q_target', String(next))
-                    } catch {}
-                  }}
-                  className="inline-flex h-6 w-6 items-center justify-center rounded border border-slate-200 text-xs font-semibold text-[#475569] hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
-                >
-                  +
-                </button>
-              </div>
+              <TactileStepper
+                compact
+                value={dailyPyqTarget}
+                min={10}
+                max={200}
+                step={10}
+                decreaseLabel="Decrease daily question target"
+                increaseLabel="Increase daily question target"
+                onChange={(next) => {
+                  setDailyPyqTarget(next)
+                  try {
+                    localStorage.setItem('neetora_daily_q_target', String(next))
+                  } catch {}
+                }}
+              />
             </div>
           </div>
           <span className="text-sm font-semibold tabular-nums text-[#087F70] dark:text-emerald-400">

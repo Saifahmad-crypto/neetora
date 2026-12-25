@@ -11,6 +11,7 @@ import {
 } from 'lucide-react'
 import { StudyForestSection } from '../components/forest/StudyForestSection'
 import { AppShell } from '../components/layout/AppShell'
+import { TactileStepper } from '../components/ui/TactileStepper'
 import { useAuth } from '../context/AuthContext'
 import { NCERT_QUESTION_BANK } from '../data/ncertQuestions'
 import { NEET_SYLLABUS } from '../data/neetSyllabus'
@@ -377,21 +378,21 @@ export function StudyPlannerPage() {
                   />
                 </div>
                 <div>
-                  <label
-                    htmlFor="task-duration"
-                    className="block text-xs font-medium text-slate-600 dark:text-slate-300"
-                  >
-                    Minutes
-                  </label>
-                  <input
-                    id="task-duration"
-                    type="number"
-                    min={10}
-                    max={300}
-                    value={durationMinutes}
-                    onChange={(e) => setDurationMinutes(Number(e.target.value))}
-                    className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-[#222D27]"
-                  />
+                  <span className="block text-xs font-medium text-slate-600 dark:text-slate-300">
+                    Duration
+                  </span>
+                  <div className="mt-1">
+                    <TactileStepper
+                      value={durationMinutes}
+                      onChange={setDurationMinutes}
+                      min={15}
+                      max={240}
+                      step={15}
+                      suffix="m"
+                      decreaseLabel="Decrease task duration"
+                      increaseLabel="Increase task duration"
+                    />
+                  </div>
                 </div>
               </div>
 

@@ -88,7 +88,17 @@ export function LoginPage() {
           : 'Sign in to your NEETORA study space'
       }
     >
-      <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+      <motion.form
+        onSubmit={handleSubmit}
+        animate={
+          error && !prefersReducedMotion
+            ? { x: [0, -6, 6, -4, 4, 0] }
+            : { x: 0 }
+        }
+        transition={{ duration: 0.32 }}
+        className="space-y-4"
+        noValidate
+      >
         {error && (
           <div
             role="alert"
@@ -238,7 +248,7 @@ export function LoginPage() {
             )}
           </button>
         </div>
-      </form>
+      </motion.form>
 
       <p className="mt-5 text-center text-xs text-[#626B67] dark:text-[#AAB7AE]">
         New to NEETORA?{' '}

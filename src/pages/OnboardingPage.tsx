@@ -30,10 +30,30 @@ type EducationStatus = (typeof EDUCATION_STATUSES)[number]
 
 const AVATAR_COLORS = ['#087F70', '#14b8a6', '#F28C28', '#0d9488', '#334155']
 const BANNER_THEMES = [
-  { id: 'minimal', label: 'Minimal', cls: 'bg-[#F8FAF8] border-b border-[#E3E9E5]' },
-  { id: 'mint', label: 'Mint Canopy', cls: 'bg-[#D9F0E8]/70 border-b border-[#087F70]/20' },
-  { id: 'teal', label: 'Deep Teal', cls: 'bg-[#087F70]/10 border-b border-[#087F70]/25' },
-  { id: 'amber', label: 'Warm Highlight', cls: 'bg-[#F28C28]/10 border-b border-[#F28C28]/25' },
+  {
+    id: 'minimal',
+    label: 'Minimal',
+    swatch: 'bg-[#F8FAF8] border-[#D1DBD6] dark:bg-[#222D27] dark:border-[#344139]',
+    cls: 'bg-[#F8FAF8] border-b border-[#E3E9E5] dark:bg-[#222D27] dark:border-[#344139]',
+  },
+  {
+    id: 'mint',
+    label: 'Mint Canopy',
+    swatch: 'bg-[#D9F0E8] border-[#087F70]/40 dark:bg-[#173D33] dark:border-[#20A889]/50',
+    cls: 'bg-[#D9F0E8] border-b border-[#087F70]/25 dark:bg-[#173D33] dark:border-[#20A889]/35',
+  },
+  {
+    id: 'teal',
+    label: 'Deep Teal',
+    swatch: 'bg-[#087F70]/20 border-[#087F70]/50 dark:bg-[#20A889]/25 dark:border-[#20A889]/60',
+    cls: 'bg-[#087F70]/15 border-b border-[#087F70]/30 dark:bg-[#20A889]/20 dark:border-[#20A889]/40',
+  },
+  {
+    id: 'amber',
+    label: 'Warm Highlight',
+    swatch: 'bg-[#F28C28]/25 border-[#F28C28]/50 dark:bg-[#F0A34A]/25 dark:border-[#F0A34A]/60',
+    cls: 'bg-[#F28C28]/15 border-b border-[#F28C28]/35 dark:bg-[#F0A34A]/20 dark:border-[#F0A34A]/40',
+  },
 ] as const
 type BannerThemeId = (typeof BANNER_THEMES)[number]['id']
 
@@ -713,9 +733,13 @@ export function OnboardingPage() {
                   key={b.id}
                   type="button"
                   onClick={() => setBannerTheme(b.id)}
-                  className={chipClass(bannerTheme === b.id)}
+                  className={`${chipClass(bannerTheme === b.id)} inline-flex items-center justify-center gap-2`}
                 >
-                  {b.label}
+                  <span
+                    aria-hidden="true"
+                    className={`h-3 w-3 shrink-0 rounded-full border ${b.swatch}`}
+                  />
+                  <span>{b.label}</span>
                 </button>
               ))}
             </div>

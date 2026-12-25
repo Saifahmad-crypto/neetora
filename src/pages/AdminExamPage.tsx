@@ -1,4 +1,5 @@
-import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
+import { useEffect, useMemo, useState, type ChangeEvent, type FormEvent } from 'react'
 import {
   AlertCircle,
   BarChart3,
@@ -15,8 +16,12 @@ import {
   Users,
 } from 'lucide-react'
 import { AdminActivityPanel } from '../components/admin/AdminActivityPanel'
+import { AdminAiControlPanel } from '../components/admin/AdminAiControlPanel'
+import { AdminAnalyticsPanel } from '../components/admin/AdminAnalyticsPanel'
 import { AdminInsightsPanel } from '../components/admin/AdminInsightsPanel'
+import { AdminMaterialsPanel } from '../components/admin/AdminMaterialsPanel'
 import { AdminModerationPanel } from '../components/admin/AdminModerationPanel'
+import { AdminPlannerPanel } from '../components/admin/AdminPlannerPanel'
 import { AdminPyqCmsPanel } from '../components/admin/AdminPyqCmsPanel'
 import { AdminSecurityPanel } from '../components/admin/AdminSecurityPanel'
 import { AdminUsersPanel } from '../components/admin/AdminUsersPanel'
@@ -63,11 +68,16 @@ type AdminTab =
   | 'exams'
   | 'results'
   | 'pyq'
+  | 'materials'
+  | 'planner'
+  | 'analytics'
+  | 'ai'
   | 'moderation'
   | 'insights'
   | 'security'
 
 export function AdminExamPage() {
+  const prefersReducedMotion = useReducedMotion()
   const { user } = useAuth()
   const [tab, setTab] = useState<AdminTab>('overview')
   const [exams, setExams] = useState<Exam[]>([])
@@ -373,42 +383,71 @@ export function AdminExamPage() {
     (a) => a.status === 'submitted',
   ).length
 
+  const newUsers7d = useMemo(() => {
+    const cutoff = Date.now() - 7 * 86400000
+    return users.filter((u) => new Date(u.created_at).getTime() >= cutoff).length
+  }, [users])
+
+  const avgAttemptScore = useMemo(() => {
+    const scored = attempts
+      .map((a) => a.verified_score ?? a.raw_score)
+      .filter((s): s is number => typeof s === 'number')
+    if (scored.length === 0) return null
+    return Math.round(scored.reduce((sum, x) => sum + x, 0) / scored.length)
+  }, [attempts])
+
   const tabs: Array<{ id: AdminTab; label: string; badge?: number }> = [
     { id: 'overview', label: 'Overview' },
     { id: 'activity', label: 'Activity & Feedback' },
-    { id: 'users', label: 'Users & Roles', badge: users.length },
-    { id: 'exams', label: 'Exams & Questions', badge: exams.length },
+    { id: 'users', label: 'Students & Roles', badge: users.length },
+    { id: 'exams', label: 'Tests & Questions', badge: exams.length },
     { id: 'results', label: 'Result Verification', badge: attempts.length },
-    { id: 'pyq', label: 'PYQ CMS', badge: customPyqs.length },
+    { id: 'pyq', label: 'Question Bank', badge: customPyqs.length },
+    { id: 'materials', label: 'Study Materials' },
+    { id: 'planner', label: 'Academic Planner' },
+    { id: 'analytics', label: 'Analytics & Reports' },
+    { id: 'ai', label: 'AI Tutor Control' },
     { id: 'moderation', label: 'Moderation', badge: openReportsCount },
-    { id: 'insights', label: 'Insights & Tools' },
-    { id: 'security', label: 'Security & 2FA' },
+    { id: 'insights', label: 'Announcements' },
+    { id: 'security', label: 'Security & Logs' },
   ]
 
   return (
     <AppShell
-      title="NEETORA Admin Portal"
-      subtitle="Server-verified control center for users, exams, PYQ CMS, moderation & 2FA security"
+      title="NEETORA Academic Control Center"
+      subtitle="Manage students, tests, question bank, materials, planner, AI Tutor, analytics & security"
     >
-      <div className="mb-6 flex gap-2 overflow-x-auto pb-1">
+      <div className="mb-6 flex gap-1.5 overflow-x-auto pb-1">
         {tabs.map((t) => (
           <button
             key={t.id}
             type="button"
             onClick={() => setTab(t.id)}
-            className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition ${
+            className={`relative inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-colors ${
               tab === t.id
-                ? 'bg-[#087F70] text-white shadow-xs dark:bg-[#087F70]'
-                : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-300'
+                ? 'text-white'
+                : 'border border-[#D5DFD9] bg-white text-[#434D48] hover:border-[#087F70] hover:text-[#171B1A] dark:border-[#344139] dark:bg-[#19221E] dark:text-[#AAB7AE]'
             }`}
           >
-            <span>{t.label}</span>
+            {tab === t.id && (
+              <motion.span
+                layoutId="admin-tab-pill"
+                aria-hidden="true"
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : { type: 'spring', stiffness: 420, damping: 32 }
+                }
+                className="absolute inset-0 rounded-full bg-[#087F70] dark:bg-[#20A889]"
+              />
+            )}
+            <span className="relative z-10">{t.label}</span>
             {typeof t.badge === 'number' && (
               <span
-                className={`rounded-full px-1.5 py-0.5 text-[10px] ${
+                className={`relative z-10 rounded-full px-1.5 py-0.5 text-[10px] ${
                   tab === t.id
                     ? 'bg-white/20 text-white'
-                    : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                    : 'bg-[#F1F5F2] text-[#171B1A] dark:bg-[#222D27] dark:text-[#F1F5F2]'
                 }`}
               >
                 {t.badge}
@@ -444,8 +483,8 @@ export function AdminExamPage() {
               <p className="mt-2 text-2xl font-bold text-[#111111] dark:text-slate-50">
                 {users.length}
               </p>
-              <p className="mt-1 text-[11px] text-[#6b7280] dark:text-slate-400">
-                {users.filter((u) => u.role === 'admin').length} admin(s) verified
+              <p className="mt-1 text-[11px] text-[#434D48] dark:text-slate-400">
+                +{newUsers7d} in last 7d · {users.filter((u) => u.role === 'admin').length} admin(s)
               </p>
             </div>
 
@@ -457,9 +496,9 @@ export function AdminExamPage() {
               <p className="mt-2 text-2xl font-bold text-[#111111] dark:text-slate-50">
                 {exams.length}
               </p>
-              <p className="mt-1 text-[11px] text-[#6b7280] dark:text-slate-400">
+              <p className="mt-1 text-[11px] text-[#434D48] dark:text-slate-400">
                 {exams.filter((e) => e.status === 'published').length} published ·{' '}
-                {pendingVerificationCount} pending results
+                {pendingVerificationCount} pending · {avgAttemptScore !== null ? `Avg ${avgAttemptScore}` : 'No scores'}
               </p>
             </div>
 
@@ -578,6 +617,14 @@ export function AdminExamPage() {
           onPyqsChange={setCustomPyqs}
           onError={setError}
         />
+      ) : tab === 'materials' ? (
+        <AdminMaterialsPanel />
+      ) : tab === 'planner' ? (
+        <AdminPlannerPanel />
+      ) : tab === 'analytics' ? (
+        <AdminAnalyticsPanel users={users} exams={exams} attempts={attempts} />
+      ) : tab === 'ai' ? (
+        <AdminAiControlPanel />
       ) : tab === 'moderation' && user ? (
         <AdminModerationPanel
           currentUserId={user.id}

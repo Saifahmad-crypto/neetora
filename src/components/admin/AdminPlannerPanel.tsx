@@ -5,9 +5,11 @@ import {
   createAcademicTargetAdmin,
   deleteAcademicTargetAdmin,
   fetchAcademicTargetsAdmin,
+  fetchBatchesAdmin,
   toggleAcademicTargetAdmin,
   type AcademicTargetCadence,
   type AcademicTargetRow,
+  type StudyBatchRow,
 } from '../../services/adminService'
 import type { NeetSubject } from '../../types/database'
 import { showToast } from '../ui/Toast'
@@ -15,6 +17,8 @@ import { showToast } from '../ui/Toast'
 export function AdminPlannerPanel() {
   const { user } = useAuth()
   const [targets, setTargets] = useState<AcademicTargetRow[]>([])
+  const [batches, setBatches] = useState<StudyBatchRow[]>([])
+  const [selectedBatchId, setSelectedBatchId] = useState<string>('global')
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [title, setTitle] = useState('')
@@ -37,6 +41,13 @@ export function AdminPlannerPanel() {
       .finally(() => {
         if (active) setLoading(false)
       })
+    fetchBatchesAdmin()
+      .then((rows) => {
+        if (active) setBatches(rows)
+      })
+      .catch(() => {
+        // Non-blocking
+      })
     return () => {
       active = false
     }
@@ -47,15 +58,34 @@ export function AdminPlannerPanel() {
     if (title.trim().length < 3) return
     setSaving(true)
     try {
-      const created = await createAcademicTargetAdmin(user?.id ?? null, {
-        title,
-        cadence,
-        subject,
-        deadline,
-      })
-      setTargets((prev) => [created, ...prev])
+      const batch = selectedBatchId !== 'global'
+        ? batches.find((b) => b.id === selectedBatchId)
+        : undefined
+      if (batch && batch.member_ids.length > 0) {
+        const createdRows: AcademicTargetRow[] = []
+        for (const uid of batch.member_ids) {
+          const row = await createAcademicTargetAdmin(user?.id ?? null, {
+            title,
+            cadence,
+            subject,
+            deadline,
+            student_id: uid,
+          })
+          createdRows.push(row)
+        }
+        setTargets((prev) => [...createdRows, ...prev])
+        showToast(`Assigned to ${createdRows.length} student(s) in ${batch.name}`)
+      } else {
+        const created = await createAcademicTargetAdmin(user?.id ?? null, {
+          title,
+          cadence,
+          subject,
+          deadline,
+        })
+        setTargets((prev) => [created, ...prev])
+        showToast('Academic target saved to Supabase')
+      }
       setTitle('')
-      showToast('Academic target saved to Supabase')
     } catch (err) {
       showToast(err instanceof Error ? err.message : 'Could not save target', 'error')
     } finally {
@@ -155,6 +185,21 @@ export function AdminPlannerPanel() {
             <option value="Physics">Physics</option>
             <option value="Chemistry">Chemistry</option>
           </select>
+          {batches.length > 0 && (
+            <select
+              value={selectedBatchId}
+              onChange={(e) => setSelectedBatchId(e.target.value)}
+              aria-label="Assign to batch"
+              className="rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] px-3 py-2 text-xs text-[#171B1A] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2]"
+            >
+              <option value="global">Global (All Students)</option>
+              {batches.map((b) => (
+                <option key={b.id} value={b.id}>
+                  Batch: {b.name} ({b.member_ids.length})
+                </option>
+              ))}
+            </select>
+          )}
           <div className="flex gap-2">
             <input
               type="date"

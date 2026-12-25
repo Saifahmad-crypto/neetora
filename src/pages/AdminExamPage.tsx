@@ -5,15 +5,18 @@ import {
   ArrowUp,
   BookOpen,
   CheckCircle2,
+  Copy,
   Download,
   Eye,
   ImagePlus,
   Loader2,
   Pencil,
   Plus,
+  Printer,
   ShieldAlert,
   Trash2,
 } from 'lucide-react'
+import { printExamDocument } from '../utils/printExamPaper'
 import { AdminBulkImportModal } from '../components/admin/AdminBulkImportModal'
 import { AdminExamAnalyticsCard } from '../components/admin/AdminExamAnalyticsCard'
 import { AdminExamSettingsModal } from '../components/admin/AdminExamSettingsModal'
@@ -343,6 +346,72 @@ export function AdminExamPage() {
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Status update failed.')
+    }
+  }
+
+  const handleCloneExam = async (exam: Exam) => {
+    if (!user) return
+    setError(null)
+    try {
+      const cloned = await createExam(user.id, {
+        title: `${exam.title} (Copy)`,
+        description: exam.description,
+        duration_minutes: exam.duration_minutes,
+        total_marks: exam.total_marks,
+        negative_marking: exam.negative_marking,
+        status: 'draft',
+      })
+      const sourceQs = await fetchExamQuestions(exam.id)
+      for (let i = 0; i < sourceQs.length; i++) {
+        const q = sourceQs[i]
+        await createExamQuestion({
+          exam_id: cloned.id,
+          subject: q.subject,
+          question_text: q.question_text,
+          image_url: q.image_url,
+          options: q.options,
+          correct_option: q.correct_option,
+          marks: q.marks,
+          negative_marks: q.negative_marks,
+          explanation: q.explanation,
+          order_index: i + 1,
+        })
+      }
+      setExams((prev) => [cloned, ...prev])
+      await handleSelectExam(cloned)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not clone exam.')
+    }
+  }
+
+  const handleBulkReleasePending = async () => {
+    const pending = attempts.filter((a) => a.status === 'submitted')
+    if (pending.length === 0) return
+    if (!window.confirm(`Release results for all ${pending.length} pending attempt(s)?`)) {
+      return
+    }
+    setError(null)
+    try {
+      for (const a of pending) {
+        const score = scoreInputs[a.id] ?? a.verified_score ?? a.raw_score ?? 0
+        const notes = noteInputs[a.id] ?? a.admin_notes ?? ''
+        await verifyAndReleaseAttempt(a.id, score, notes)
+      }
+      const pendingIds = new Set(pending.map((p) => p.id))
+      setAttempts((prev) =>
+        prev.map((a) =>
+          pendingIds.has(a.id)
+            ? {
+                ...a,
+                status: 'released',
+                verified_score: scoreInputs[a.id] ?? a.verified_score ?? a.raw_score ?? 0,
+                admin_notes: noteInputs[a.id] ?? a.admin_notes ?? '',
+              }
+            : a,
+        ),
+      )
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Bulk release failed.')
     }
   }
 
@@ -742,6 +811,15 @@ export function AdminExamPage() {
                     </button>
                     <button
                       type="button"
+                      onClick={() => void handleCloneExam(exam)}
+                      title="Clone exam & questions as draft"
+                      className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#D5DFD9] px-2 py-1 text-xs font-medium text-[#171B1A] hover:bg-[#F1F5F2] dark:border-[#344139] dark:text-[#F1F5F2] dark:hover:bg-[#222D27]"
+                    >
+                      <Copy className="h-3 w-3" />
+                      <span>Clone</span>
+                    </button>
+                    <button
+                      type="button"
                       onClick={() => handleToggleExamStatus(exam)}
                       className="cursor-pointer rounded-lg bg-[#087F70] px-2.5 py-1 text-xs font-medium text-white hover:bg-[#06695C] dark:bg-[#20A889] dark:text-[#111815]"
                     >
@@ -779,7 +857,23 @@ export function AdminExamPage() {
                     <h3 className="text-base font-semibold">
                       Add question to {selectedExam.title}
                     </h3>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => printExamDocument(selectedExam, questions, 'paper')}
+                        className="inline-flex cursor-pointer items-center gap-1 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] px-2.5 py-1.5 text-xs font-semibold text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2]"
+                      >
+                        <Printer className="h-3.5 w-3.5 text-[#087F70] dark:text-[#20A889]" />
+                        <span>Paper</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => printExamDocument(selectedExam, questions, 'key')}
+                        className="inline-flex cursor-pointer items-center gap-1 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] px-2.5 py-1.5 text-xs font-semibold text-[#171B1A] hover:border-[#F28C28] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2]"
+                      >
+                        <Printer className="h-3.5 w-3.5 text-[#F28C28]" />
+                        <span>Answer Key</span>
+                      </button>
                       <button
                         type="button"
                         onClick={() => setBulkImportOpen(true)}
@@ -1068,7 +1162,17 @@ export function AdminExamPage() {
         /* Tab 2: Result Verification & Anti-Cheat Inspection */
         <div className="space-y-4">
           {attempts.length > 0 && (
-            <div className="flex justify-end">
+            <div className="flex flex-wrap justify-end gap-2">
+              {pendingVerificationCount > 0 && (
+                <button
+                  type="button"
+                  onClick={() => void handleBulkReleasePending()}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#F28C28] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#d97706]"
+                >
+                  <CheckCircle2 className="h-3.5 w-3.5" />
+                  <span>Release All Pending ({pendingVerificationCount})</span>
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => {

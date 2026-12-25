@@ -24,6 +24,7 @@ import { StudyBadgesWidget } from '../components/ui/StudyBadgesWidget'
 import { ActivityHeatmap } from '../components/ui/ActivityHeatmap'
 import { DailyNcertFact } from '../components/ui/DailyNcertFact'
 import { AnnouncementsBanner } from '../components/student/AnnouncementsBanner'
+import { StudentBatchBadge } from '../components/student/StudentBatchBadge'
 import { StudyReminderBanner } from '../components/student/StudyReminderBanner'
 import { WeeklyReportCard } from '../components/student/WeeklyReportCard'
 import { ForestFocusWidget } from '../components/forest/ForestFocusWidget'
@@ -428,6 +429,7 @@ export function DashboardPage() {
       onSearchChange={setSearchQuery}
     >
       <AnnouncementsBanner />
+      <StudentBatchBadge userId={user?.id} />
       <StudyReminderBanner
         exams={exams}
         todayMinutes={todayMinutes}

@@ -13,7 +13,8 @@
     ],
     "correctIndex": 1,
     "ncertExplanation": "NH₃ has 3 bond pairs and 1 lone pair on nitrogen (sp³ hybridised), resulting in a trigonal pyramidal geometry.",
-    "ncertRef": "Class 11 Chemistry · Ch 4 (VSEPR Theory)"
+    "ncertRef": "Class 11 Chemistry · Ch 4 (VSEPR Theory)",
+    "molecule3dId": "3-1"
   },
   {
     "id": "chem-cb-2",
@@ -45,7 +46,8 @@
     ],
     "correctIndex": 1,
     "ncertExplanation": "Sulphur in SF₆ forms 6 σ-bonds with no lone pairs, corresponding to sp³d² hybridisation and an octahedral geometry.",
-    "ncertRef": "Class 11 Chemistry · Ch 4 (Hybridisation)"
+    "ncertRef": "Class 11 Chemistry · Ch 4 (Hybridisation)",
+    "molecule3dId": "6-0"
   },
   {
     "id": "chem-cb-4",
@@ -61,7 +63,8 @@
     ],
     "correctIndex": 2,
     "ncertExplanation": "BF₃ has a symmetrical trigonal planar geometry where the three B–F bond dipoles cancel each other out, giving a net dipole moment of zero.",
-    "ncertRef": "Class 11 Chemistry · Ch 4 (Dipole Moment)"
+    "ncertRef": "Class 11 Chemistry · Ch 4 (Dipole Moment)",
+    "molecule3dId": "3-0"
   },
   {
     "id": "chem-cb-5",
@@ -109,7 +112,8 @@
     ],
     "correctIndex": 2,
     "ncertExplanation": "ClF₃ has 3 bond pairs and 2 lone pairs on Cl (steric number 5, sp³d hybridised), which occupy equatorial positions to give a T-shaped geometry.",
-    "ncertRef": "Class 11 Chemistry · Ch 4 (VSEPR Theory)"
+    "ncertRef": "Class 11 Chemistry · Ch 4 (VSEPR Theory)",
+    "molecule3dId": "3-2"
   },
   {
     "id": "chem-cb-8",
@@ -199,7 +203,8 @@
       "2026-11": 76
     },
     "ncertExplanation": "",
-    "ncertRef": ""
+    "ncertRef": "",
+    "molecule3dId": "3-2"
   },
   {
     "id": "che-chemical-2026-82",

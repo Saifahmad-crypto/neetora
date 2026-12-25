@@ -15,6 +15,7 @@ export interface NcertMcq {
   imageUrl?: string
   chapterVerified?: boolean
   setNumbers?: Record<string, number>
+  molecule3dId?: string
 }
 
 export const NCERT_QUESTION_BANK: NcertMcq[] = [

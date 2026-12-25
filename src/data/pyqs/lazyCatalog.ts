@@ -15,6 +15,7 @@ interface RawPyqJson {
   imageUrl?: string
   chapterVerified?: boolean
   setNumbers?: Record<string, number>
+  molecule3dId?: string
 }
 
 export interface ChapterMeta {
@@ -136,6 +137,7 @@ function mapRawToMcq(subject: NeetSubject, items: RawPyqJson[]): NcertMcq[] {
     imageUrl: item.imageUrl,
     chapterVerified: item.chapterVerified,
     setNumbers: item.setNumbers,
+    molecule3dId: item.molecule3dId,
   }))
 }
 

@@ -1,9 +1,11 @@
 import { ChevronDown, ChevronUp, Maximize2, Minimize2, RotateCcw } from 'lucide-react'
 import { useEffect, useRef, lazy, Suspense, useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { useTheme } from '../context/ThemeContext'
 import {
   VALID_BOND_PAIRS,
+  VSEPR_ENTRIES,
   getValidLonePairsForBondPairs,
   getVseprEntry,
 } from '../data/chemistry/vseprData'
@@ -17,11 +19,17 @@ type LabSubject = 'Chemistry' | 'Physics' | 'Biology'
 export function ThreeDLabPage() {
   const { theme } = useTheme()
   const isDark = theme === 'dark'
+  const [searchParams] = useSearchParams()
+  const molParam = searchParams.get('mol')
+  const preselected = useMemo(
+    () => (molParam ? VSEPR_ENTRIES.find((e) => e.id === molParam) : undefined),
+    [molParam],
+  )
 
   const [subject, setSubject] = useState<LabSubject>('Chemistry')
   const [simulatorOpen, setSimulatorOpen] = useState(true)
-  const [bondPairs, setBondPairs] = useState<number>(4)
-  const [lonePairs, setLonePairs] = useState<number>(0)
+  const [bondPairs, setBondPairs] = useState<number>(() => preselected?.bondPairs ?? 4)
+  const [lonePairs, setLonePairs] = useState<number>(() => preselected?.lonePairs ?? 0)
   const [showLonePairs, setShowLonePairs] = useState<boolean>(true)
   const [resetTrigger, setResetTrigger] = useState<number>(0)
   const [mobileSheetOpen, setMobileSheetOpen] = useState<boolean>(false)

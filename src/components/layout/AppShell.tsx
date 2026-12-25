@@ -485,22 +485,30 @@ export function AppShell({
           {sidebarBody}
         </aside>
 
-        {/* Mobile Slide-Over Drawer */}
-        {mobileOpen && (
-          <div className="fixed inset-0 z-50 flex lg:hidden">
-            <div
-              className="fixed inset-0 bg-black/35 backdrop-blur-xs"
-              onClick={() => setMobileOpen(false)}
-              aria-hidden="true"
-            />
-            <aside
-              className="relative z-10 h-dvh max-h-dvh w-64 touch-pan-y overflow-y-auto overscroll-contain bg-[#f4f5f6] shadow-2xl dark:bg-[#19221E]"
-              style={{ WebkitOverflowScrolling: 'touch' }}
-            >
-              {sidebarBody}
-            </aside>
-          </div>
-        )}
+        {/* Mobile Slide-Over Drawer (ease-out open, quicker ease-in close) */}
+        <AnimatePresence>
+          {mobileOpen && (
+            <div className="fixed inset-0 z-50 flex lg:hidden">
+              <motion.div
+                initial={prefersReducedMotion ? false : { opacity: 0 }}
+                animate={{ opacity: 1, transition: { duration: 0.2, ease: 'easeOut' } }}
+                exit={prefersReducedMotion ? undefined : { opacity: 0, transition: { duration: 0.14, ease: 'easeIn' } }}
+                className="fixed inset-0 bg-black/35 backdrop-blur-xs"
+                onClick={() => setMobileOpen(false)}
+                aria-hidden="true"
+              />
+              <motion.aside
+                initial={prefersReducedMotion ? false : { x: '-100%' }}
+                animate={{ x: 0, transition: { duration: 0.24, ease: [0.16, 1, 0.3, 1] } }}
+                exit={prefersReducedMotion ? undefined : { x: '-100%', transition: { duration: 0.16, ease: [0.4, 0, 1, 1] } }}
+                className="relative z-10 h-dvh max-h-dvh w-64 touch-pan-y overflow-y-auto overscroll-contain bg-[#f4f5f6] shadow-2xl dark:bg-[#19221E]"
+                style={{ WebkitOverflowScrolling: 'touch' }}
+              >
+                {sidebarBody}
+              </motion.aside>
+            </div>
+          )}
+        </AnimatePresence>
 
         {/* Main Workspace */}
         <div
@@ -521,7 +529,7 @@ export function AppShell({
               </button>
 
               <div
-                className={`relative min-w-0 flex-1 transition-[max-width] duration-200 ease-out ${
+                className={`relative min-w-0 flex-1 transition-[max-width] duration-200 ease-in-out ${
                   searchOpen ? 'max-w-full sm:max-w-md' : 'max-w-[200px] sm:max-w-[270px]'
                 }`}
               >
@@ -557,9 +565,22 @@ export function AppShell({
                       quickResults.chapters.length > 0) && (
                       <motion.div
                         initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.94, y: -4 }}
-                        animate={{ opacity: 1, scale: 1, y: 0 }}
-                        exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.94, y: -4 }}
-                        transition={{ duration: 0.16, ease: 'easeOut' }}
+                        animate={{
+                          opacity: 1,
+                          scale: 1,
+                          y: 0,
+                          transition: { duration: 0.18, ease: [0.16, 1, 0.3, 1] },
+                        }}
+                        exit={
+                          prefersReducedMotion
+                            ? undefined
+                            : {
+                                opacity: 0,
+                                scale: 0.94,
+                                y: -4,
+                                transition: { duration: 0.11, ease: [0.4, 0, 1, 1] },
+                              }
+                        }
                         style={{ transformOrigin: 'top center' }}
                         className="absolute top-12 left-0 z-50 max-h-80 w-[min(22rem,calc(100vw-2rem))] overflow-y-auto rounded-xl border border-[#E3E9E5] bg-white p-2 shadow-xl sm:right-0 sm:w-full dark:border-slate-700 dark:bg-[#19221E]"
                       >

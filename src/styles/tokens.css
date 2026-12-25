@@ -8,13 +8,13 @@
   --bg-glass: rgba(248, 250, 248, 0.9);
 
   /* Borders & Dividers */
-  --border-subtle: #E3E9E5;
-  --border-strong: #C9D5CE;
+  --border-subtle: #D5DFD9;
+  --border-strong: #B8C8BF;
 
   /* Ink & Neutrals */
   --text-primary: #171B1A;
-  --text-secondary: #626B67;
-  --text-muted: #626B67;
+  --text-secondary: #434D48;
+  --text-muted: #4A544F;
 
   /* Brand Accents: Primary Teal, Soft Mint, Warm Orange */
   --accent-forest: #087F70;

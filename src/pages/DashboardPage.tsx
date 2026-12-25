@@ -390,20 +390,20 @@ export function DashboardPage() {
           </span>
         </div>
         <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-[#171B1A] sm:text-3xl dark:text-white">
-          Welcome, <span className="font-normal text-[#626B67] dark:text-slate-300">{firstName}</span>
+          Welcome, <span className="font-medium text-[#434D48] dark:text-slate-300">{firstName}</span>
         </h1>
       </header>
 
       {/* Concept 3: Command-First Daily Target & Primary Actions (Open Editorial Section) */}
-      <section className="border-b border-[#E3E9E5] py-5 dark:border-slate-800">
+      <section className="border-b border-[#D5DFD9] py-5 dark:border-slate-800">
         <div className="flex items-baseline justify-between gap-3">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#626B67] dark:text-slate-400">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#434D48] dark:text-slate-400">
               Today&apos;s Study Target
             </p>
             <div className="mt-1 flex flex-wrap items-center gap-2.5">
               <span className="text-2xl font-semibold tabular-nums tracking-tight text-[#171B1A] dark:text-white">
-                <NumberOdometer value={todayPyqCount} /> <span className="text-base font-normal text-[#626B67]">/ {dailyPyqTarget} Qs</span>
+                <NumberOdometer value={todayPyqCount} /> <span className="text-base font-medium text-[#434D48] dark:text-slate-300">/ {dailyPyqTarget} Qs</span>
               </span>
               <TactileStepper
                 compact
@@ -427,7 +427,7 @@ export function DashboardPage() {
           </span>
         </div>
 
-        <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#D9F0E8] dark:bg-slate-800">
+        <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#D5E2DC] dark:bg-slate-800">
           <div
             className="h-full rounded-full bg-[#087F70] transition-all dark:bg-emerald-500"
             style={{ width: `${dailyPyqPct}%` }}
@@ -444,7 +444,7 @@ export function DashboardPage() {
           </Link>
           <Link
             to="/ncert-practice?mode=sprint"
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#E3E9E5] bg-[#FFFFFF] px-3.5 py-2 text-xs font-semibold text-[#087F70] transition-colors hover:bg-[#D9F0E8]/60 dark:border-slate-700 dark:bg-transparent dark:text-emerald-300 dark:hover:bg-emerald-950/30"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#CBD6D0] bg-[#FFFFFF] px-3.5 py-2 text-xs font-semibold text-[#087F70] transition-colors hover:bg-[#D9F0E8]/60 dark:border-slate-700 dark:bg-transparent dark:text-emerald-300 dark:hover:bg-emerald-950/30"
           >
             <Zap className="h-3.5 w-3.5 text-[#F28C28]" aria-hidden="true" />
             <span>5-Min Sprint</span>
@@ -454,7 +454,7 @@ export function DashboardPage() {
       </section>
 
       {/* Clean View Switcher (Editorial Underline Tabs) */}
-      <div className="mt-4 border-b border-slate-200 dark:border-slate-800">
+      <div className="mt-4 border-b border-[#D5DFD9] dark:border-slate-800">
         <div
           role="tablist"
           aria-label="Dashboard sections"
@@ -476,7 +476,7 @@ export function DashboardPage() {
               className={`cursor-pointer border-b-2 pb-2.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                 dashTab === t.id
                   ? 'border-[#087F70] text-[#087F70] dark:border-emerald-400 dark:text-emerald-400'
-                  : 'border-transparent text-[#626B67] hover:text-[#171B1A] dark:text-slate-300'
+                  : 'border-transparent text-[#434D48] hover:text-[#171B1A] dark:text-slate-300'
               }`}
             >
               {t.label}
@@ -502,7 +502,7 @@ export function DashboardPage() {
                 <h2 className="text-sm font-semibold text-[#111315] dark:text-white">
                   Get Started
                 </h2>
-                <p className="mt-0.5 text-xs text-[#6b7280] dark:text-slate-400">
+                <p className="mt-0.5 text-xs text-[#434D48] dark:text-slate-400">
                   Solve your first set to unlock progress analytics.
                 </p>
               </div>
@@ -512,7 +512,7 @@ export function DashboardPage() {
               >
                 <div>
                   <span className="font-semibold text-[#111315] dark:text-white">1. Pick an NCERT Chapter</span>
-                  <p className="mt-0.5 text-[#6b7280] dark:text-slate-400">80 chapters across Bio, Chem &amp; Physics</p>
+                  <p className="mt-0.5 text-[#434D48] dark:text-slate-400">80 chapters across Bio, Chem &amp; Physics</p>
                 </div>
                 <span className="font-semibold text-[#087F70] dark:text-emerald-400">Open →</span>
               </Link>
@@ -522,7 +522,7 @@ export function DashboardPage() {
               >
                 <div>
                   <span className="font-semibold text-[#111315] dark:text-white">2. Try 5-Min Sprint</span>
-                  <p className="mt-0.5 text-[#6b7280] dark:text-slate-400">10 mixed PYQs to start your streak</p>
+                  <p className="mt-0.5 text-[#434D48] dark:text-slate-400">10 mixed PYQs to start your streak</p>
                 </div>
                 <span className="font-semibold text-[#087F70] dark:text-emerald-400">Start →</span>
               </Link>
@@ -532,7 +532,7 @@ export function DashboardPage() {
               >
                 <div>
                   <span className="font-semibold text-[#111315] dark:text-white">3. Take a Mini Mock</span>
-                  <p className="mt-0.5 text-[#6b7280] dark:text-slate-400">NTA-pattern timer with instant score</p>
+                  <p className="mt-0.5 text-[#434D48] dark:text-slate-400">NTA-pattern timer with instant score</p>
                 </div>
                 <span className="font-semibold text-[#087F70] dark:text-emerald-400">Go →</span>
               </Link>

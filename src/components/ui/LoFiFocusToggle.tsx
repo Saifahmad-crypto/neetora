@@ -57,7 +57,7 @@ export function LoFiFocusToggle() {
       className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
         playing
           ? 'border-emerald-500 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
-          : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-300'
+          : 'border-[#CBD6D0] bg-white text-[#434D48] hover:bg-[#F8FAF8] dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-300'
       }`}
     >
       {playing ? (

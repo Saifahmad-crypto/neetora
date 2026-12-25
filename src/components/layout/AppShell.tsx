@@ -285,7 +285,7 @@ export function AppShell({
             },
           ].map((group) => (
             <div key={group.heading}>
-              <p className="mb-1.5 px-4 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#626B67] dark:text-slate-400">
+              <p className="mb-1.5 px-4 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#434D48] dark:text-slate-400">
                 {group.heading}
               </p>
               <ul className="space-y-1">
@@ -471,13 +471,13 @@ export function AppShell({
       {/* Subtle Warm Top-Right Radial Accent */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-28 right-[-8%] h-[420px] w-[740px] rounded-full bg-[radial-gradient(circle,#fff6e8_0%,#f2d8b8_45%,transparent_72%)] opacity-45 blur-3xl dark:opacity-10"
+        className="pointer-events-none absolute -top-28 right-[-8%] h-[420px] w-[740px] rounded-full bg-[radial-gradient(circle,#D9F0E8_0%,transparent_70%)] opacity-45 blur-3xl dark:opacity-10"
       />
 
       <div className="relative mx-auto flex min-h-svh max-w-[1440px] lg:h-dvh lg:overflow-hidden">
         {/* Desktop Fixed Rail */}
         <aside
-          className="hidden w-[220px] shrink-0 lg:sticky lg:top-0 lg:block lg:h-dvh lg:overflow-y-auto lg:overscroll-contain"
+          className="hidden w-[220px] shrink-0 border-r border-[#D5DFD9] bg-[#F1F5F2] lg:sticky lg:top-0 lg:block lg:h-dvh lg:overflow-y-auto lg:overscroll-contain dark:border-[#344139] dark:bg-[#151D19]"
           style={{ WebkitOverflowScrolling: 'touch' }}
         >
           {sidebarBody}
@@ -550,7 +550,7 @@ export function AppShell({
                       setSearchOpen(true)
                     }}
                     placeholder="Search chapters or tools..."
-                    className="h-10 w-full rounded-full border border-[#E3E9E5] bg-white pr-4 pl-10 text-sm text-[#171B1A] shadow-2xs placeholder:text-[#626B67] focus:border-[#087F70] focus:outline-none sm:pr-12 dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-100"
+                    className="h-10 w-full rounded-full border border-[#CBD6D0] bg-white pr-4 pl-10 text-sm text-[#171B1A] shadow-2xs placeholder:text-[#4A544F] focus:border-[#087F70] focus:outline-none sm:pr-12 dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-100 dark:placeholder:text-[#849188]"
                   />
                   <kbd className="pointer-events-none absolute right-3 hidden rounded-md bg-[#F8FAF8] px-1.5 py-0.5 font-sans text-[10px] font-medium text-[#626B67] sm:inline-block dark:bg-slate-800 dark:text-slate-400">
                     ⌘K

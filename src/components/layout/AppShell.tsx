@@ -29,7 +29,6 @@ import {
   X,
 } from 'lucide-react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { StudyTimerPill } from '../dashboard/StudyTimerPill'
 import { BackToTopButton } from './BackToTopButton'
 import { useAuth } from '../../context/AuthContext'
 import { useTheme } from '../../context/ThemeContext'
@@ -646,7 +645,6 @@ export function AppShell({
               <div className={searchOpen ? 'hidden sm:block' : 'shrink-0'}>
                 <PomodoroWidget />
               </div>
-              <StudyTimerPill />
               {actions && <div className="hidden sm:inline-flex">{actions}</div>}
               {user ? (
                 <Link

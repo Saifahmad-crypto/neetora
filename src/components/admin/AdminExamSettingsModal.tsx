@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Loader2, Save, Users, X } from 'lucide-react'
+import { fetchBatchesAdmin, type StudyBatchRow } from '../../services/adminService'
 import {
   fetchExamAssignments,
   saveExamAssignments,
@@ -43,6 +44,7 @@ export function AdminExamSettingsModal({
     exam.target_mode === 'selected' ? 'selected' : 'all',
   )
   const [selectedIds, setSelectedIds] = useState<string[]>([])
+  const [batches, setBatches] = useState<StudyBatchRow[]>([])
   const [loadingAssign, setLoadingAssign] = useState(false)
   const [saving, setSaving] = useState(false)
   const [search, setSearch] = useState('')
@@ -59,6 +61,14 @@ export function AdminExamSettingsModal({
       })
       .finally(() => {
         if (active) setLoadingAssign(false)
+      })
+
+    fetchBatchesAdmin()
+      .then((rows) => {
+        if (active) setBatches(rows)
+      })
+      .catch(() => {
+        // Non-blocking
       })
     return () => {
       active = false
@@ -274,6 +284,28 @@ export function AdminExamSettingsModal({
 
             {targetMode === 'selected' && (
               <div className="mt-3 space-y-2">
+                {batches.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1.5 pb-1">
+                    <span className="text-[10px] font-semibold uppercase tracking-wide text-[#626B67] dark:text-[#849188]">
+                      Quick Batch:
+                    </span>
+                    {batches.map((b) => (
+                      <button
+                        key={b.id}
+                        type="button"
+                        onClick={() => {
+                          setSelectedIds((prev) =>
+                            Array.from(new Set([...prev, ...b.member_ids])),
+                          )
+                          showToast(`Added ${b.member_ids.length} student(s) from ${b.name}`)
+                        }}
+                        className="cursor-pointer rounded-full bg-[#D9F0E8] px-2.5 py-0.5 text-[10px] font-semibold text-[#087F70] hover:bg-[#087F70] hover:text-white dark:bg-[#173D33] dark:text-[#20A889]"
+                      >
+                        + {b.name} ({b.member_ids.length})
+                      </button>
+                    ))}
+                  </div>
+                )}
                 <input
                   type="search"
                   value={search}

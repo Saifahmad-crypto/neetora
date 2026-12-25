@@ -521,8 +521,8 @@ export function AppShell({
               </button>
 
               <div
-                className={`relative min-w-[130px] flex-1 transition-[max-width] duration-200 ease-out ${
-                  searchOpen ? 'max-w-md' : 'max-w-[210px] sm:max-w-[270px]'
+                className={`relative min-w-0 flex-1 transition-[max-width] duration-200 ease-out ${
+                  searchOpen ? 'max-w-full sm:max-w-md' : 'max-w-[200px] sm:max-w-[270px]'
                 }`}
               >
                 <label className="relative flex w-full items-center">
@@ -622,10 +622,12 @@ export function AppShell({
               </div>
             </div>
 
-            <div className="flex items-center gap-2.5 sm:gap-3">
-              <PomodoroWidget />
+            <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+              <div className={searchOpen ? 'hidden sm:block' : 'shrink-0'}>
+                <PomodoroWidget />
+              </div>
               <StudyTimerPill />
-              {actions}
+              {actions && <div className="hidden sm:inline-flex">{actions}</div>}
               {user ? (
                 <Link
                   to="/profile"
@@ -679,15 +681,18 @@ export function AppShell({
           </header>
 
           {!hideDefaultHeader && title && (
-            <div className="mt-6 border-b border-[#E3E9E5] pb-4 dark:border-slate-800">
-              <h1 className="text-2xl font-semibold tracking-tight text-[#171B1A] sm:text-3xl dark:text-white">
-                {title}
-              </h1>
-              {subtitle && (
-                <p className="mt-1 text-xs text-[#626B67] dark:text-slate-300">
-                  {subtitle}
-                </p>
-              )}
+            <div className="mt-6 flex flex-col gap-3 border-b border-[#E3E9E5] pb-4 sm:flex-row sm:items-end sm:justify-between dark:border-slate-800">
+              <div>
+                <h1 className="text-2xl font-semibold tracking-tight text-[#171B1A] sm:text-3xl dark:text-white">
+                  {title}
+                </h1>
+                {subtitle && (
+                  <p className="mt-1 text-xs text-[#626B67] dark:text-slate-300">
+                    {subtitle}
+                  </p>
+                )}
+              </div>
+              {actions && <div className="sm:hidden">{actions}</div>}
             </div>
           )}
 

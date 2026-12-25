@@ -247,7 +247,7 @@ export function StudyTrackerPage() {
                           {c.chapter}
                         </p>
                         <p className="text-[10px] text-slate-400">
-                          {c.subject} Â· Class {c.classLevel}
+                          {c.subject} · Class {c.classLevel}
                         </p>
                       </td>
                       {(['notes', 'shortNotes', 'ncert', 'pyq', 'jee', 'revision'] as TrackCol[]).map((col) => (

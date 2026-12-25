@@ -458,7 +458,7 @@ export function AdminExamPage() {
                 {exams.length}
               </p>
               <p className="mt-1 text-[11px] text-[#6b7280] dark:text-slate-400">
-                {exams.filter((e) => e.status === 'published').length} published Â·{' '}
+                {exams.filter((e) => e.status === 'published').length} published ·{' '}
                 {pendingVerificationCount} pending results
               </p>
             </div>
@@ -669,7 +669,7 @@ export function AdminExamPage() {
                     >
                       <p className="text-sm font-semibold">{exam.title}</p>
                       <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                        {exam.duration_minutes} min Â· {exam.total_marks} marks
+                        {exam.duration_minutes} min · {exam.total_marks} marks
                       </p>
                     </button>
                     <span
@@ -911,9 +911,9 @@ export function AdminExamPage() {
                       {attempt.exams?.title ?? 'Exam Attempt'}
                     </p>
                     <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                      Student ID: {attempt.user_id.slice(0, 8)}â€¦ Â· Raw Score:{' '}
-                      <strong>{attempt.raw_score ?? 0}</strong> Â· Tab Switches:{' '}
-                      <strong>{attempt.tab_switches}</strong> Â· Fullscreen Exits:{' '}
+                      Student ID: {attempt.user_id.slice(0, 8)}… · Raw Score:{' '}
+                      <strong>{attempt.raw_score ?? 0}</strong> · Tab Switches:{' '}
+                      <strong>{attempt.tab_switches}</strong> · Fullscreen Exits:{' '}
                       <strong>{attempt.fullscreen_exits}</strong>
                     </p>
                   </div>
@@ -1003,7 +1003,7 @@ export function AdminExamPage() {
                             <span className="font-mono font-semibold">
                               {log.event_type}
                             </span>{' '}
-                            â€” {new Date(log.created_at).toLocaleString()}
+                            — {new Date(log.created_at).toLocaleString()}
                           </li>
                         ))}
                       </ul>
@@ -1106,7 +1106,7 @@ export function AdminExamPage() {
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
                           <span>{q.subject}</span>
-                          <span>â€¢</span>
+                          <span>•</span>
                           <span>{q.chapter}</span>
                         </div>
                         <p className="mt-1 line-clamp-2 text-slate-800 dark:text-slate-200">

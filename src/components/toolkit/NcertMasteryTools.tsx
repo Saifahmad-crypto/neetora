@@ -24,7 +24,7 @@ export function NcertMasteryTools() {
           <h3 className="text-sm font-bold">NCERT Summary Boxes (Quick View)</h3>
         </div>
         <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-          <strong>Cell Cycle:</strong> Interphase (Gâ‚ â†’ S â†’ Gâ‚‚) takes &gt;95% of cycle duration. DNA replicates in S-phase; centriole duplicates in cytoplasm. M-phase starts with karyokinesis and ends with cytokinesis.
+          <strong>Cell Cycle:</strong> Interphase (Gâ‚ → S → Gâ‚‚) takes &gt;95% of cycle duration. DNA replicates in S-phase; centriole duplicates in cytoplasm. M-phase starts with karyokinesis and ends with cytokinesis.
         </p>
       </div>
 
@@ -45,7 +45,7 @@ export function NcertMasteryTools() {
             }}
             className="text-xs font-semibold text-emerald-600 hover:underline"
           >
-            Next â†’
+            Next →
           </button>
         </div>
         <p className="mt-2 text-xs font-semibold text-slate-800 dark:text-slate-200">
@@ -95,18 +95,18 @@ export function NcertMasteryTools() {
             </button>
           </div>
           <ul className="mt-2 space-y-1 text-xs text-slate-600 dark:text-slate-300">
-            <li>â€¢ Ideal Gas: PV = nRT</li>
-            <li>â€¢ First Law: Î”U = q + w</li>
-            <li>â€¢ Nernst Eq: E = EÂ° âˆ’ (0.0591/n) log Q</li>
+            <li>• Ideal Gas: PV = nRT</li>
+            <li>• First Law: Î”U = q + w</li>
+            <li>• Nernst Eq: E = E° âˆ’ (0.0591/n) log Q</li>
           </ul>
         </div>
 
         <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
           <h3 className="text-sm font-bold">Physics Derivations Quick View</h3>
           <ul className="mt-2 space-y-1 text-xs text-slate-600 dark:text-slate-300">
-            <li>â€¢ Escape Velocity: vâ‚‘ = âˆš(2gR) = 11.2 km/s</li>
-            <li>â€¢ Lens Maker: 1/f = (Î¼ âˆ’ 1)(1/Râ‚ âˆ’ 1/Râ‚‚)</li>
-            <li>â€¢ de Broglie: Î» = h / mv</li>
+            <li>• Escape Velocity: vâ‚‘ = √(2gR) = 11.2 km/s</li>
+            <li>• Lens Maker: 1/f = (Î¼ âˆ’ 1)(1/Râ‚ âˆ’ 1/Râ‚‚)</li>
+            <li>• de Broglie: Î» = h / mv</li>
           </ul>
         </div>
       </div>
@@ -140,7 +140,7 @@ export function NcertMasteryTools() {
             className="inline-block transition-transform"
             style={{ transform: `scale(${zoom})`, transformOrigin: 'center' }}
           >
-            ðŸ§¬ DNA Double Helix (3.4 nm/turn Â· 10 bp/turn Â· 0.34 nm pitch)
+            🧬 DNA Double Helix (3.4 nm/turn · 10 bp/turn · 0.34 nm pitch)
           </div>
         </div>
       </div>

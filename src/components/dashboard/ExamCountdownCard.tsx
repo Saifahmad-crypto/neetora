@@ -39,7 +39,7 @@ export function ExamCountdownCard() {
         className="inline-flex items-center gap-1.5 rounded-xl border border-teal-200 bg-white px-3 py-1.5 text-xs font-bold text-teal-700 hover:bg-teal-50 dark:border-teal-800 dark:bg-[#19221E] dark:text-teal-300"
       >
         <Bell className="h-3.5 w-3.5" />
-        {reminded ? 'Reminder Active âœ“' : 'Enable Study Reminder'}
+        {reminded ? 'Reminder Active ✓' : 'Enable Study Reminder'}
       </button>
     </div>
   )

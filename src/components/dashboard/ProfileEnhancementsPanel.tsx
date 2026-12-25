@@ -136,7 +136,7 @@ export function ProfileEnhancementsPanel() {
                 {profile?.full_name ?? 'NEET Aspirant'}
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                {user?.email ?? 'Guest Mode'} Â· NEET {profile?.neet_attempt_year ?? 2027}
+                {user?.email ?? 'Guest Mode'} · NEET {profile?.neet_attempt_year ?? 2027}
               </p>
               <div className="mt-1.5 flex items-center gap-1.5">
                 {AVATAR_COLORS.map((c) => (

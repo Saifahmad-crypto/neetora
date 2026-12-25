@@ -87,7 +87,7 @@ export function WeakChaptersCard() {
             <div>
               <p className="line-clamp-1 text-xs font-bold">{w.title}</p>
               <p className="text-[11px] text-rose-600 dark:text-rose-400">
-                {w.accuracy}% accuracy Â· {w.wrong} wrong
+                {w.accuracy}% accuracy · {w.wrong} wrong
               </p>
             </div>
             <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400" />

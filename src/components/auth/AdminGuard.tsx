@@ -110,7 +110,7 @@ export function AdminGuard({ children }: AdminGuardProps) {
   if (!isAdmin || profile?.role !== 'admin') {
     return (
       <AppShell
-        title="403 Â· Access Restricted"
+        title="403 · Access Restricted"
         subtitle="Server-verified administrator privileges are required."
       >
         <div className="mx-auto max-w-lg rounded-3xl border border-rose-200/80 bg-white/95 p-7 text-center shadow-sm dark:border-rose-900/50 dark:bg-[#19221E]/85">
@@ -128,7 +128,7 @@ export function AdminGuard({ children }: AdminGuardProps) {
             ). Client-side flags or direct URL navigation cannot bypass this check.
           </p>
           <p className="mt-3 rounded-xl bg-black/[0.04] px-3 py-2 text-xs text-[#3f3f46] dark:bg-slate-800/70 dark:text-slate-300">
-            Signed in as <strong>{user.email}</strong> ({user.id.slice(0, 8)}...) Â· Role:{' '}
+            Signed in as <strong>{user.email}</strong> ({user.id.slice(0, 8)}...) · Role:{' '}
             <code>{profile?.role ?? 'no profile row'}</code>
           </p>
           {profileError && (

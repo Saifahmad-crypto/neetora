@@ -146,7 +146,7 @@ export function AdminModerationPanel({
                   <div className="mt-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs dark:border-slate-800 dark:bg-[#111815]/60">
                     <div className="flex items-center gap-2 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
                       <span>{matchedQ.subject}</span>
-                      <span>â€¢</span>
+                      <span>•</span>
                       <span>{matchedQ.chapter}</span>
                     </div>
                     <p className="mt-1 font-medium text-slate-800 dark:text-slate-200">

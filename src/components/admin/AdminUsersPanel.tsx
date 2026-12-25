@@ -208,7 +208,7 @@ export function AdminUsersPanel({
                         {u.neet_attempt_year}
                       </td>
                       <td className="px-4 py-3 text-[#52525b] dark:text-slate-300">
-                        {u.preparation_mode} Â· {u.preferred_language}
+                        {u.preparation_mode} · {u.preferred_language}
                       </td>
                       <td className="px-4 py-3 text-[#52525b] dark:text-slate-300">
                         {u.daily_study_hours}h/day
@@ -237,7 +237,7 @@ export function AdminUsersPanel({
                             className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 transition hover:bg-emerald-100 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300"
                           >
                             <Eye className="h-3 w-3" />
-                            <span>360Â°</span>
+                            <span>360°</span>
                           </button>
                           <button
                             type="button"
@@ -309,10 +309,10 @@ export function AdminUsersPanel({
               <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-3 dark:border-slate-800">
                 <div>
                   <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                    {inspectUser.full_name} â€” User 360Â°
+                    {inspectUser.full_name} — User 360°
                   </h3>
                   <p className="font-mono text-[11px] text-slate-500">
-                    ID: {inspectUser.id} â€¢ Role: {inspectUser.role}
+                    ID: {inspectUser.id} • Role: {inspectUser.role}
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
@@ -361,7 +361,7 @@ export function AdminUsersPanel({
                   <div>
                     <span className="text-slate-500">Attempts / Reports</span>
                     <p className="font-semibold">
-                      {userAttempts.length} tests â€¢ {userReports.length} reports
+                      {userAttempts.length} tests • {userReports.length} reports
                     </p>
                   </div>
                   <div>
@@ -373,7 +373,7 @@ export function AdminUsersPanel({
                   <div>
                     <span className="text-slate-500">Study Stats (Synced)</span>
                     <p className="font-semibold">
-                      {Number((inspectUser as unknown as Record<string, unknown>).questions_solved ?? 0)} Qs Â· Drill{' '}
+                      {Number((inspectUser as unknown as Record<string, unknown>).questions_solved ?? 0)} Qs · Drill{' '}
                       {Number((inspectUser as unknown as Record<string, unknown>).drill_best ?? 0)}
                     </p>
                   </div>
@@ -397,7 +397,7 @@ export function AdminUsersPanel({
                               {a.exams?.title ?? `Exam ${a.exam_id.slice(0, 6)}`}
                             </p>
                             <p className="text-[11px] text-slate-500">
-                              {new Date(a.started_at).toLocaleString()} â€¢ {a.status}
+                              {new Date(a.started_at).toLocaleString()} • {a.status}
                             </p>
                           </div>
                           <span className="font-mono font-bold text-emerald-700 dark:text-emerald-400">
@@ -424,7 +424,7 @@ export function AdminUsersPanel({
                         >
                           <p className="font-semibold">{r.description}</p>
                           <p className="text-[11px] text-slate-500">
-                            Status: {r.status} â€¢ {new Date(r.created_at).toLocaleString()}
+                            Status: {r.status} • {new Date(r.created_at).toLocaleString()}
                           </p>
                         </div>
                       ))}

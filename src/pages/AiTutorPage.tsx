@@ -173,11 +173,11 @@ export function AiTutorPage() {
       const match = resolveOfflineNcertDoubt(queryText, subject)
       const now = new Date().toISOString()
       const offlineAnswer = currentImage
-        ? 'Snap & Solve photo analysis uses Gemini Vision â€” please sign in (100% free) to solve uploaded question images!'
+        ? 'Snap & Solve photo analysis uses Gemini Vision — please sign in (100% free) to solve uploaded question images!'
         : `${
             languageMode === 'Hinglish'
-              ? `[${match.ncertRef} Â· Offline NCERT Mode]\n\n${match.answer}`
-              : `[${match.ncertRef} Â· Offline NCERT Mode]\n\n${match.answer}`
+              ? `[${match.ncertRef} · Offline NCERT Mode]\n\n${match.answer}`
+              : `[${match.ncertRef} · Offline NCERT Mode]\n\n${match.answer}`
           }\n\nYou have used all ${GUEST_TRIAL_LIMIT} free live AI guest doubts. Sign in (100% free) for unlimited Gemini doubts & chat history!`
       setMessages((prev) => [
         ...prev,
@@ -467,7 +467,7 @@ export function AiTutorPage() {
                 to="/login"
                 className="rounded-lg border border-[#E3E9E5] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#087F70] hover:bg-[#D9F0E8]/60 dark:border-slate-700 dark:bg-[#19221E] dark:text-emerald-300"
               >
-                Guest: {Math.max(0, GUEST_TRIAL_LIMIT - guestUsed)}/{GUEST_TRIAL_LIMIT} left Â· Sign in
+                Guest: {Math.max(0, GUEST_TRIAL_LIMIT - guestUsed)}/{GUEST_TRIAL_LIMIT} left · Sign in
               </Link>
             )}
             <button
@@ -535,7 +535,7 @@ export function AiTutorPage() {
                     onClick={() => setInput(prompt)}
                     className="cursor-pointer rounded-xl border border-[#E3E9E5] bg-[#F8FAF8] px-3.5 py-2.5 text-left text-xs font-medium text-[#171B1A] transition-colors hover:border-[#087F70] hover:bg-[#D9F0E8]/50 dark:border-slate-800 dark:bg-[#19221E]/60 dark:text-slate-200"
                   >
-                    <span className="text-[#087F70] dark:text-emerald-400">â†— </span>
+                    <span className="text-[#087F70] dark:text-emerald-400">↗ </span>
                     {prompt}
                   </button>
                 ))}

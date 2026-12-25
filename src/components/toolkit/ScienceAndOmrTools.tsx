@@ -8,7 +8,7 @@ const REACTIONS = [
     steps: [
       'Step 1: Dilute NaOH abstracts Î±-H to form an enolate ion.',
       'Step 2: Enolate attacks another aldehyde/ketone carbonyl carbon.',
-      'Product: Î²-hydroxy aldehyde (Aldol) â†’ Î±,Î²-unsaturated carbonyl on heating.',
+      'Product: Î²-hydroxy aldehyde (Aldol) → Î±,Î²-unsaturated carbonyl on heating.',
     ],
   },
   {
@@ -69,10 +69,10 @@ export function ScienceAndOmrTools() {
             onChange={(e) => setUnitType(e.target.value as 'eV' | 'atm' | 'cal' | 'cm')}
             className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 dark:border-slate-700 dark:bg-[#19221E]"
           >
-            <option value="eV">eV â†’ Joule</option>
-            <option value="atm">atm â†’ Pascal</option>
-            <option value="cal">cal â†’ Joule</option>
-            <option value="cm">cm â†’ meter</option>
+            <option value="eV">eV → Joule</option>
+            <option value="atm">atm → Pascal</option>
+            <option value="cal">cal → Joule</option>
+            <option value="cm">cm → meter</option>
           </select>
           <span className="font-mono font-bold text-emerald-700 dark:text-emerald-400">
             = {converted}

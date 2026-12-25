@@ -8,7 +8,7 @@ const LOG_VALUES = [
   { k: 'logâ‚â‚€(5)', v: '0.6990' },
   { k: 'logâ‚â‚€(7)', v: '0.8451' },
   { k: 'ln(2)', v: '0.693' },
-  { k: 'R (J/molÂ·K)', v: '8.314' },
+  { k: 'R (J/mol·K)', v: '8.314' },
 ]
 
 export function MockExamHelpersWidget() {

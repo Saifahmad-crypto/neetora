@@ -78,7 +78,7 @@ export function ExamStrategyTools() {
                 type="button"
                 onClick={() => {
                   setSubjectOrder('BCP')
-                  showToast('Order set: Bio â†’ Chem â†’ Phy')
+                  showToast('Order set: Bio → Chem → Phy')
                 }}
                 className={`rounded-xl px-3 py-1.5 font-semibold ${
                   subjectOrder === 'BCP'
@@ -86,13 +86,13 @@ export function ExamStrategyTools() {
                     : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200'
                 }`}
               >
-                Bio â†’ Chem â†’ Phy
+                Bio → Chem → Phy
               </button>
               <button
                 type="button"
                 onClick={() => {
                   setSubjectOrder('PCB')
-                  showToast('Order set: Phy â†’ Chem â†’ Bio')
+                  showToast('Order set: Phy → Chem → Bio')
                 }}
                 className={`rounded-xl px-3 py-1.5 font-semibold ${
                   subjectOrder === 'PCB'
@@ -100,7 +100,7 @@ export function ExamStrategyTools() {
                     : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200'
                 }`}
               >
-                Phy â†’ Chem â†’ Bio
+                Phy → Chem → Bio
               </button>
             </div>
           </div>

@@ -17,10 +17,10 @@ interface CustomQ {
 function gatherPool(mode: 'all' | 'diagram' | 'statement'): CustomQ[] {
   const all: CustomQ[] = [
     ...PHYHACK_CHAPTERS.flatMap((c) =>
-      c.items.map((i) => ({ ...i, id: `c-ph-${i.id}`, source: `Phy Hack Â· ${c.title}` })),
+      c.items.map((i) => ({ ...i, id: `c-ph-${i.id}`, source: `Phy Hack · ${c.title}` })),
     ),
     ...JEE_PRACTICE_CHAPTERS.flatMap((c) =>
-      c.items.map((i) => ({ ...i, id: `c-jee-${i.id}`, source: `JEE Â· ${c.title}` })),
+      c.items.map((i) => ({ ...i, id: `c-jee-${i.id}`, source: `JEE · ${c.title}` })),
     ),
     ...PRACTICE_SHEETS.flatMap((s) =>
       s.items
@@ -162,7 +162,7 @@ export function CustomTestBuilderCard() {
           return (
             <div key={q.id} className="rounded-xl border border-slate-200 p-3.5 dark:border-slate-800">
               <p className="mb-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                Q{idx + 1} Â· {q.source}
+                Q{idx + 1} · {q.source}
               </p>
               <p className="mb-2 text-base font-medium leading-relaxed text-slate-900 dark:text-slate-100">{q.question}</p>
               {q.diagramSvg && (

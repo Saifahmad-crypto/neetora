@@ -77,7 +77,7 @@ export default function PracticeSheetsPage() {
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span className="rounded-md bg-teal-500/10 px-2 py-0.5 text-[11px] font-bold text-teal-700 dark:text-teal-300">
-                      {sheet.subject} Â· {sheet.source}
+                      {sheet.subject} · {sheet.source}
                     </span>
                     <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                       {solved}/{sheet.items.length} solved
@@ -158,7 +158,7 @@ export default function PracticeSheetsPage() {
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
                   <span>
-                    Question {cardIndex + 1} of {activeSheet.items.length} Â· Keys: 1â€“4 select, â†/â†’ navigate
+                    Question {cardIndex + 1} of {activeSheet.items.length} · Keys: 1–4 select, ←/→ navigate
                   </span>
                   <div className="flex items-center gap-1.5">
                     <button

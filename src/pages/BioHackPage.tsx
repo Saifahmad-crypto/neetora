@@ -398,7 +398,7 @@ export default function BioHackPage() {
 
   return (
     <AppShell
-      title="Bio Hack â€” NCERT Active Recall"
+      title="Bio Hack — NCERT Active Recall"
       subtitle="Line-by-line NCERT True/False & Fill-in-the-Blanks for 340+ Biology"
     >
       <div className="mx-auto max-w-4xl space-y-4">
@@ -438,7 +438,7 @@ export default function BioHackPage() {
                 className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs outline-none focus:border-emerald-600 sm:w-56 dark:border-slate-700 dark:bg-slate-800"
               />
               <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                {chapters.length} Chapters Â· Select a chapter to start
+                {chapters.length} Chapters · Select a chapter to start
               </span>
             </div>
 
@@ -656,7 +656,7 @@ export default function BioHackPage() {
                 Previous
               </button>
               <span className="hidden text-[11px] text-slate-400 sm:inline">
-                Shortcuts: T / F Â· Space (Reveal) Â· â† / â†’ (Navigate)
+                Shortcuts: T / F · Space (Reveal) · ← / → (Navigate)
               </span>
               <button
                 type="button"

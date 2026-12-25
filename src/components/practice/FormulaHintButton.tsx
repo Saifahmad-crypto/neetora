@@ -2,12 +2,12 @@ import { Lightbulb } from 'lucide-react'
 import { useState } from 'react'
 
 const QUICK_FORMULAS = [
-  { topic: 'Kinematics', eq: 'v = u + at Â· s = ut + Â½atÂ² Â· R = uÂ²sin(2Î¸)/g' },
-  { topic: 'Laws of Motion & WEP', eq: 'F = ma Â· f_max = Î¼N Â· W = Î”KE Â· P = FÂ·v' },
-  { topic: 'Fluids & Solids', eq: 'P = Pâ‚€ + Ïgh Â· Aâ‚vâ‚ = Aâ‚‚vâ‚‚ Â· v_efflux = âˆš(2gh) Â· Î”P_soap = 4T/R' },
-  { topic: 'Electrostatics & Cap', eq: 'E = kq/rÂ² Â· V = kq/r Â· C = Îµâ‚€A/d Â· U = Â½CVÂ²' },
-  { topic: 'Current Electricity', eq: 'V = IR Â· R = ÏL/A Â· P = IÂ²R = VÂ²/R Â· V_term = E - Ir' },
-  { topic: 'Modern & Semi', eq: 'E = hÎ½ = hc/Î» Â· KE_max = hÎ½ - Ï† Â· Î» = h/mv Â· N = Nâ‚€(Â½)^(t/T)' },
+  { topic: 'Kinematics', eq: 'v = u + at · s = ut + ½at² · R = u²sin(2Î¸)/g' },
+  { topic: 'Laws of Motion & WEP', eq: 'F = ma · f_max = Î¼N · W = Î”KE · P = F·v' },
+  { topic: 'Fluids & Solids', eq: 'P = Pâ‚€ + Ïgh · Aâ‚vâ‚ = Aâ‚‚vâ‚‚ · v_efflux = √(2gh) · Î”P_soap = 4T/R' },
+  { topic: 'Electrostatics & Cap', eq: 'E = kq/r² · V = kq/r · C = Îµâ‚€A/d · U = ½CV²' },
+  { topic: 'Current Electricity', eq: 'V = IR · R = ÏL/A · P = I²R = V²/R · V_term = E - Ir' },
+  { topic: 'Modern & Semi', eq: 'E = hÎ½ = hc/Î» · KE_max = hÎ½ - Ï† · Î» = h/mv · N = Nâ‚€(½)^(t/T)' },
 ]
 
 export function FormulaHintButton() {

@@ -14,7 +14,7 @@ export function RankPredictorCard() {
             <Trophy className="h-3.5 w-3.5" /> NEET Rank Predictor (720 Marks)
           </div>
           <p className="text-sm font-bold text-slate-900 dark:text-white">
-            {estimate.rankBand} Â· <span className="text-emerald-600 dark:text-emerald-400">{estimate.percentile}</span>
+            {estimate.rankBand} · <span className="text-emerald-600 dark:text-emerald-400">{estimate.percentile}</span>
           </p>
           <p className="text-xs text-slate-600 dark:text-slate-300">{estimate.seatOutlook}</p>
           <p className="text-[11px] font-semibold text-indigo-700 dark:text-[#20A889]">

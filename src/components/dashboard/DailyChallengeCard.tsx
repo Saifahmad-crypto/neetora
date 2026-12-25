@@ -7,8 +7,8 @@ import { JEE_PRACTICE_CHAPTERS } from '../../data/jee/jeePracticeData'
 export function DailyChallengeCard() {
   const questions = useMemo(() => {
     const pool = [
-      ...PHYHACK_CHAPTERS.flatMap((c) => c.items.map((i) => ({ ...i, tag: `Phy Hack Â· ${c.title}` }))),
-      ...JEE_PRACTICE_CHAPTERS.flatMap((c) => c.items.map((i) => ({ ...i, tag: `JEE Main Â· ${c.title}` }))),
+      ...PHYHACK_CHAPTERS.flatMap((c) => c.items.map((i) => ({ ...i, tag: `Phy Hack · ${c.title}` }))),
+      ...JEE_PRACTICE_CHAPTERS.flatMap((c) => c.items.map((i) => ({ ...i, tag: `JEE Main · ${c.title}` }))),
     ]
     const daySeed = Math.floor(Date.now() / 86400000)
     const picked: typeof pool = []
@@ -33,7 +33,7 @@ export function DailyChallengeCard() {
             <Flame className="h-3.5 w-3.5" /> Daily 5-Question Challenge
           </div>
           <h3 className="mt-1.5 text-base font-bold text-slate-900 dark:text-slate-100">
-            Todayâ€™s Mixed Sprint ({attempted}/5 solved Â· {correct} correct)
+            Today’s Mixed Sprint ({attempted}/5 solved · {correct} correct)
           </h3>
         </div>
         <button

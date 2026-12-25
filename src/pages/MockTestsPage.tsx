@@ -98,7 +98,7 @@ export function MockTestsPage() {
         return
       }
       setGeneratedSet({
-        title: `Custom Test (${selectedChapters.length} ch Â· ${qs.length} Qs)`,
+        title: `Custom Test (${selectedChapters.length} ch · ${qs.length} Qs)`,
         durationMinutes: qs.length,
         questions: qs,
         key: Date.now(),
@@ -121,8 +121,8 @@ export function MockTestsPage() {
       setGeneratedSet({
         title:
           mode === 'full'
-            ? `Full NEET PYQ Mock (${qs.length} Qs Â· ${qs.length * 4} Marks)`
-            : `${mode} PYQ Mock (${qs.length} Qs Â· ${qs.length * 4} Marks)`,
+            ? `Full NEET PYQ Mock (${qs.length} Qs · ${qs.length * 4} Marks)`
+            : `${mode} PYQ Mock (${qs.length} Qs · ${qs.length * 4} Marks)`,
         durationMinutes: mode === 'full' ? 200 : 45,
         questions: qs,
         key: Date.now(),
@@ -339,7 +339,7 @@ export function MockTestsPage() {
                             : 'border-[#E3E9E5] bg-[#F8FAF8] text-[#171B1A] hover:border-[#087F70]/50 dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-300'
                         }`}
                       >
-                        {checked ? 'âœ“ ' : ''}
+                        {checked ? '✓ ' : ''}
                         {m.chapter} ({m.count})
                       </button>
                     )
@@ -394,7 +394,7 @@ export function MockTestsPage() {
                   No Admin custom exams published yet
                 </p>
                 <p className="mt-1 text-xs text-[#626B67] dark:text-slate-400">
-                  Take the built-in NTA OMR Mock Test above anytime â€” 100% free, no
+                  Take the built-in NTA OMR Mock Test above anytime — 100% free, no
                   login needed.
                 </p>
               </div>
@@ -412,7 +412,7 @@ export function MockTestsPage() {
                           {exam.title}
                         </h3>
                         <p className="mt-1 text-xs font-medium text-[#087F70] dark:text-emerald-400">
-                          {exam.duration_minutes} mins Â· {exam.total_marks} marks
+                          {exam.duration_minutes} mins · {exam.total_marks} marks
                         </p>
                       </div>
                       <div className="mt-4">
@@ -431,7 +431,7 @@ export function MockTestsPage() {
                           </span>
                         ) : (
                           <span className="rounded-lg bg-[#F28C28]/15 px-3 py-1.5 text-xs font-semibold text-[#171B1A] dark:text-amber-300">
-                            Submitted Â· Pending Verification
+                            Submitted · Pending Verification
                           </span>
                         )}
                       </div>
@@ -459,8 +459,8 @@ export function MockTestsPage() {
               Last 10 Years High-Weightage Chapters
             </h2>
             <p className="mt-1.5 text-xs leading-relaxed text-[#626B67] dark:text-slate-300">
-              <strong className="text-[#087F70]">Biology:</strong> Genetics &amp; Biotech (~18 Qs), Human Physiology (~16 Qs) Â·{' '}
-              <strong className="text-[#087F70]">Physics:</strong> Current Electricity &amp; Optics Â·{' '}
+              <strong className="text-[#087F70]">Biology:</strong> Genetics &amp; Biotech (~18 Qs), Human Physiology (~16 Qs) ·{' '}
+              <strong className="text-[#087F70]">Physics:</strong> Current Electricity &amp; Optics ·{' '}
               <strong className="text-[#087F70]">Chemistry:</strong> GOC &amp; Coordination Compounds.
             </p>
           </div>

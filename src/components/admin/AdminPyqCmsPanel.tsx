@@ -278,7 +278,7 @@ export function AdminPyqCmsPanel({
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-[11px] font-semibold text-teal-700 dark:text-teal-300">
-                    {q.subject} Â· {q.chapter} ({q.year})
+                    {q.subject} · {q.chapter} ({q.year})
                   </span>
                   <div className="flex items-center gap-2">
                     <button

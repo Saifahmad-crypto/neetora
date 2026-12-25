@@ -26,7 +26,7 @@ export default function ChemHackPage() {
 
   return (
     <AppShell
-      title="Chem Hack â€” NCERT Chemistry"
+      title="Chem Hack — NCERT Chemistry"
       subtitle="High-yield NCERT Physical, Organic & Inorganic Chemistry in interactive MCQ format"
     >
       <div className="mx-auto max-w-4xl space-y-4">
@@ -100,7 +100,7 @@ export default function ChemHackPage() {
             {viewMode === 'focus' && (
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-                  <span>Question {cardIndex + 1} of {activeChapter.items.length} Â· Keys: 1â€“4 select, â†/â†’ navigate</span>
+                  <span>Question {cardIndex + 1} of {activeChapter.items.length} · Keys: 1–4 select, ←/→ navigate</span>
                   <div className="flex items-center gap-1.5">
                     <button type="button" disabled={cardIndex === 0} onClick={() => setCardIndex((i) => Math.max(0, i - 1))} className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 font-semibold text-slate-700 disabled:opacity-40 dark:border-slate-700 dark:text-slate-200"><ChevronLeft className="h-3.5 w-3.5" /> Prev</button>
                     <button type="button" disabled={cardIndex >= activeChapter.items.length - 1} onClick={() => setCardIndex((i) => Math.min(activeChapter.items.length - 1, i + 1))} className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 font-semibold text-slate-700 disabled:opacity-40 dark:border-slate-700 dark:text-slate-200">Next <ChevronRight className="h-3.5 w-3.5" /></button>

@@ -111,9 +111,9 @@ export function PlannerHabitsWidget() {
             <h3 className="text-sm font-bold">Last 7 Days Sleep &amp; Routine</h3>
           </div>
           <ul className="mt-2 space-y-1 text-xs text-slate-600 dark:text-slate-300">
-            <li>â€¢ Sleep: 10:30 PM â€“ 6:00 AM (7.5 hrs fixed)</li>
-            <li>â€¢ 2:00 PM â€“ 5:20 PM: Solve 1 Mock Test daily (exact NEET slot)</li>
-            <li>â€¢ Evening: BioHack + Formula Sheet light revision</li>
+            <li>• Sleep: 10:30 PM – 6:00 AM (7.5 hrs fixed)</li>
+            <li>• 2:00 PM – 5:20 PM: Solve 1 Mock Test daily (exact NEET slot)</li>
+            <li>• Evening: BioHack + Formula Sheet light revision</li>
           </ul>
         </div>
       </div>

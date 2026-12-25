@@ -2,12 +2,12 @@ import { Atom, BookOpen, Shuffle } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 
 const CONSTANTS = [
-  { name: 'Planck (h)', val: '6.626 Ã— 10â»Â³â´ JÂ·s' },
-  { name: 'Speed of Light (c)', val: '3.0 Ã— 10â¸ m/s' },
-  { name: 'Avogadro (Nâ‚)', val: '6.022 Ã— 10Â²Â³ molâ»Â¹' },
-  { name: 'Gas Constant (R)', val: '8.314 J/molÂ·K' },
-  { name: 'Boltzmann (k_B)', val: '1.38 Ã— 10â»Â²Â³ J/K' },
-  { name: 'Permittivity (Îµâ‚€)', val: '8.854 Ã— 10â»Â¹Â² F/m' },
+  { name: 'Planck (h)', val: '6.626 × 10â»³â´ J·s' },
+  { name: 'Speed of Light (c)', val: '3.0 × 10â¸ m/s' },
+  { name: 'Avogadro (Nâ‚)', val: '6.022 × 10²³ molâ»¹' },
+  { name: 'Gas Constant (R)', val: '8.314 J/mol·K' },
+  { name: 'Boltzmann (k_B)', val: '1.38 × 10â»²³ J/K' },
+  { name: 'Permittivity (Îµâ‚€)', val: '8.854 × 10â»¹² F/m' },
 ]
 
 const TERMS = [

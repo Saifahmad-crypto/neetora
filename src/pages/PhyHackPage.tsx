@@ -43,7 +43,7 @@ export default function PhyHackPage() {
 
   return (
     <AppShell
-      title="Phy Hack â€” NCERT Physics"
+      title="Phy Hack — NCERT Physics"
       subtitle="Official NCERT Solved Examples & Exercises in interactive MCQ format"
       hideMobileBottomNav={zenMode}
     >
@@ -187,7 +187,7 @@ export default function PhyHackPage() {
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
                   <span>
-                    Question {cardIndex + 1} of {filteredItems.length} Â· Keys: 1â€“4 select, â†/â†’ navigate
+                    Question {cardIndex + 1} of {filteredItems.length} · Keys: 1–4 select, ←/→ navigate
                   </span>
                   <div className="flex items-center gap-1.5">
                     <button
@@ -221,7 +221,7 @@ export default function PhyHackPage() {
               {filteredItems.length === 0 ? (
                 <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center text-sm font-semibold text-slate-700 dark:border-slate-800 dark:bg-[#19221E] dark:text-slate-200">
                   {qFilter === 'wrong'
-                    ? '0 mistakes in this chapter! Great job ðŸŽ‰'
+                    ? '0 mistakes in this chapter! Great job 🎉'
                     : 'All questions attempted in this chapter!'}
                 </div>
               ) : (

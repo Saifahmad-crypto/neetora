@@ -49,7 +49,7 @@ export function MilestoneBadgesCard() {
                   : 'bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-500'
               }`}
             >
-              {unlocked ? 'ðŸ… ' : 'ðŸ”’ '}
+              {unlocked ? '🏅 ' : '🔒 '}
               {b.label}
             </span>
           )

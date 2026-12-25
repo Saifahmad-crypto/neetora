@@ -277,7 +277,7 @@ export function AdminSecurityPanel({
                   <span className="font-mono text-[11px] font-semibold text-teal-700 dark:text-teal-300">
                     {log.action}
                   </span>
-                  <span className="mx-1.5 text-[#475569] dark:text-slate-400">Â·</span>
+                  <span className="mx-1.5 text-[#475569] dark:text-slate-400">·</span>
                   <span className="text-[#52525b] dark:text-slate-300">
                     {log.target_type} {log.target_id ? `(${log.target_id.slice(0, 8)}...)` : ''}
                   </span>

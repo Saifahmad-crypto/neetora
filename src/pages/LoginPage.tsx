@@ -4,6 +4,7 @@ import { AlertCircle, ArrowRight, Eye, EyeOff, Loader2, Lock, Mail } from 'lucid
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { AuthLayout } from '../components/auth/AuthLayout'
 import { GoogleSignInButton } from '../components/auth/GoogleSignInButton'
+import { DisabledHint } from '../components/ui/UiStates'
 import { useAuth } from '../context/AuthContext'
 
 export function LoginPage() {
@@ -264,7 +265,7 @@ export function LoginPage() {
         </div>
 
         {/* Circular Action Button */}
-        <div className="flex justify-center pt-1">
+        <div className="flex flex-col items-center gap-1 pt-1">
           <button
             type="submit"
             disabled={submitting || completed}
@@ -277,6 +278,12 @@ export function LoginPage() {
               <ArrowRight className="h-5 w-5" aria-hidden="true" />
             )}
           </button>
+          {!submitting && !completed && step === 1 && !email.trim() && (
+            <DisabledHint message="Enter your email to continue." />
+          )}
+          {!submitting && !completed && step === 2 && !password && (
+            <DisabledHint message="Enter your password to sign in." />
+          )}
         </div>
       </motion.form>
 

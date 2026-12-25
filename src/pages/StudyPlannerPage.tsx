@@ -15,6 +15,7 @@ import { AppShell } from '../components/layout/AppShell'
 import { TactileStepper } from '../components/ui/TactileStepper'
 import { CopyButton } from '../components/ui/CopyButton'
 import { showToast } from '../components/ui/Toast'
+import { DisabledHint, EmptyStateCard, SkeletonList, SuccessInlineNotice } from '../components/ui/UiStates'
 import { useAuth } from '../context/AuthContext'
 import { NCERT_QUESTION_BANK } from '../data/ncertQuestions'
 import { NEET_SYLLABUS } from '../data/neetSyllabus'
@@ -48,6 +49,7 @@ export function StudyPlannerPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
+  const [taskAddedSuccess, setTaskAddedSuccess] = useState(false)
 
   // New task form
   const [title, setTitle] = useState('')
@@ -154,6 +156,8 @@ export function StudyPlannerPage() {
       setTasks((prev) => [created, ...prev])
       setTitle('')
       setChapter('')
+      setTaskAddedSuccess(true)
+      window.setTimeout(() => setTaskAddedSuccess(false), 3000)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to create task.')
     } finally {
@@ -435,10 +439,16 @@ export function StudyPlannerPage() {
                 </div>
               </div>
 
+              {taskAddedSuccess && (
+                <SuccessInlineNotice
+                  title="Task added to your planner!"
+                  detail="Your scheduled list is updated."
+                />
+              )}
               <button
                 type="submit"
                 disabled={saving || title.trim().length < 2}
-                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#087F70] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#06695C] disabled:opacity-50"
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#087F70] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#06695C] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {saving ? (
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -447,6 +457,9 @@ export function StudyPlannerPage() {
                 )}
                 <span>Add to Planner</span>
               </button>
+              {!saving && title.trim().length < 2 && (
+                <DisabledHint message="Enter a task title (at least 2 letters) to add." />
+              )}
             </div>
           </form>
 
@@ -495,17 +508,21 @@ export function StudyPlannerPage() {
                 />
               </div>
               {sessionSuccess && (
-                <p className="text-xs font-medium text-teal-600 dark:text-teal-400">
-                  Session logged! Your dashboard progress has been updated.
-                </p>
+                <SuccessInlineNotice
+                  title="Session logged!"
+                  detail="Your dashboard progress has been updated."
+                />
               )}
               <button
                 type="submit"
                 disabled={loggingSession || !sessionTopic.trim()}
-                className="inline-flex w-full cursor-pointer items-center justify-center rounded-xl bg-[#087F70] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#06695C] disabled:opacity-50"
+                className="inline-flex w-full cursor-pointer items-center justify-center rounded-xl bg-[#087F70] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#06695C] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {loggingSession ? 'Logging...' : 'Log Study Time'}
               </button>
+              {!loggingSession && !sessionTopic.trim() && (
+                <DisabledHint message="Enter the topic you studied to log your time." />
+              )}
             </div>
           </form>
         </div>
@@ -573,16 +590,16 @@ export function StudyPlannerPage() {
             )}
 
             {loading ? (
-              <div className="flex items-center justify-center py-12 text-sm text-slate-500">
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
-                Loading tasks...
+              <div className="mt-4">
+                <SkeletonList rows={3} />
               </div>
             ) : tasks.length === 0 ? (
-              <div className="mt-4 rounded-xl border border-dashed border-slate-200 p-8 text-center dark:border-slate-700">
-                <p className="text-sm font-medium">No tasks scheduled yet</p>
-                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                  Create your first NEET study block using the form on the left.
-                </p>
+              <div className="mt-4">
+                <EmptyStateCard
+                  icon={Plus}
+                  title="No tasks scheduled yet"
+                  description="Create your first NEET study block using the form on the left."
+                />
               </div>
             ) : (
               <ul className="mt-4 divide-y divide-slate-100 dark:divide-slate-800">

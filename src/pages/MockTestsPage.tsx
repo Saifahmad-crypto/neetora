@@ -15,6 +15,7 @@ import { CustomTestBuilderCard } from '../components/dashboard/CustomTestBuilder
 import { DigitalOmrCard } from '../components/dashboard/DigitalOmrCard'
 import { SpeedDrillCard } from '../components/dashboard/SpeedDrillCard'
 import { ExamChecklistCard } from '../components/dashboard/ExamChecklistCard'
+import { DisabledHint, EmptyStateCard, SkeletonList } from '../components/ui/UiStates'
 import { QuickReportButton } from '../components/student/QuickReportButton'
 import { useAuth } from '../context/AuthContext'
 import { ExamStrategyTools } from '../components/exam/ExamStrategyTools'
@@ -350,18 +351,23 @@ export function MockTestsPage() {
                   })}
                 </div>
 
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs text-[#626B67] dark:text-slate-400">
-                    {selectedChapters.length} chapter{selectedChapters.length === 1 ? '' : 's'} selected
-                  </span>
-                  <button
-                    type="button"
-                    disabled={selectedChapters.length === 0 || generatingMock}
-                    onClick={handleLaunchCustomTest}
-                    className="cursor-pointer rounded-xl bg-[#087F70] px-4 py-2 text-xs font-semibold text-white hover:bg-[#06695C] disabled:opacity-50"
-                  >
-                    {generatingMock ? 'Building...' : `Launch ${customCount}-Q Custom Test`}
-                  </button>
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs text-[#626B67] dark:text-slate-400">
+                      {selectedChapters.length} chapter{selectedChapters.length === 1 ? '' : 's'} selected
+                    </span>
+                    <button
+                      type="button"
+                      disabled={selectedChapters.length === 0 || generatingMock}
+                      onClick={handleLaunchCustomTest}
+                      className="cursor-pointer rounded-xl bg-[#087F70] px-4 py-2 text-xs font-semibold text-white hover:bg-[#06695C] disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      {generatingMock ? 'Building...' : `Launch ${customCount}-Q Custom Test`}
+                    </button>
+                  </div>
+                  {selectedChapters.length === 0 && !generatingMock && (
+                    <DisabledHint message="Select at least 1 chapter above to launch your custom test." />
+                  )}
                 </div>
               </div>
             )}
@@ -384,23 +390,21 @@ export function MockTestsPage() {
               Admin Custom Proctored Exams
             </h2>
             {loading ? (
-              <div className="mt-3 space-y-2 rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
-                <div className="h-3 w-48 animate-pulse rounded bg-[#D9F0E8] dark:bg-slate-800" />
-                <div className="h-3 w-72 animate-pulse rounded bg-[#F8FAF8] dark:bg-[#19221E]" />
+              <div className="mt-3">
+                <SkeletonList rows={2} columns={2} />
               </div>
             ) : exams.length === 0 ? (
-              <div className="mt-3 rounded-xl border border-dashed border-[#E3E9E5] bg-white p-6 text-center dark:border-slate-800 dark:bg-[#19221E]">
-                <Clock
-                  className="mx-auto h-6 w-6 text-[#087F70]"
-                  aria-hidden="true"
+              <div className="mt-3">
+                <EmptyStateCard
+                  icon={Clock}
+                  title="No Admin custom exams published yet"
+                  description="Take the built-in NTA OMR Mock Test above anytime — 100% free, no login needed."
+                  actionLabel="Start NTA Mock Above"
+                  onAction={() => {
+                    setShowNtaMock(true)
+                    window.scrollTo({ top: 0, behavior: 'smooth' })
+                  }}
                 />
-                <p className="mt-2 text-sm font-semibold text-[#171B1A] dark:text-white">
-                  No Admin custom exams published yet
-                </p>
-                <p className="mt-1 text-xs text-[#626B67] dark:text-slate-400">
-                  Take the built-in NTA OMR Mock Test above anytime — 100% free, no
-                  login needed.
-                </p>
               </div>
             ) : (
               <div className="mt-3 grid grid-cols-1 gap-4 md:grid-cols-2">

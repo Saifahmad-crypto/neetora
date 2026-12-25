@@ -18,6 +18,7 @@ import { AdminAiControlPanel } from '../components/admin/AdminAiControlPanel'
 import { AdminAnalyticsPanel } from '../components/admin/AdminAnalyticsPanel'
 import { AdminExamAnalyticsCard } from '../components/admin/AdminExamAnalyticsCard'
 import { AdminInsightsPanel } from '../components/admin/AdminInsightsPanel'
+import { AdminIntelligencePanel } from '../components/admin/AdminIntelligencePanel'
 import { AdminMaterialsPanel } from '../components/admin/AdminMaterialsPanel'
 import { AdminModerationPanel } from '../components/admin/AdminModerationPanel'
 import { AdminNav, type AdminTab } from '../components/admin/AdminNav'
@@ -478,6 +479,15 @@ export function AdminExamPage() {
               reports={reports}
               auditLogs={auditLogs}
               onNavigate={setTab}
+            />
+          ) : tab === 'intelligence' && user ? (
+            <AdminIntelligencePanel
+              currentUserId={user.id}
+              users={users}
+              exams={exams}
+              attempts={attempts}
+              reports={reports}
+              onOpenUsers={() => setTab('users')}
             />
           ) : tab === 'activity' ? (
         <AdminActivityPanel />

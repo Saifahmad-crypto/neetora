@@ -772,3 +772,57 @@ export async function fetchStudent360ExtraAdmin(
     revisionItems: (revRes.data ?? []) as Student360ExtraData['revisionItems'],
   }
 }
+
+/* -------------------------------------------------------------------------- */
+/* Student Intelligence Center (aggregate real admin-only analytics)          */
+/* -------------------------------------------------------------------------- */
+
+export interface IntelligenceData {
+  practiceAttempts: Array<{
+    user_id: string
+    subject: NeetSubject
+    chapter: string
+    total_questions: number
+    correct_count: number
+    created_at: string
+  }>
+  backlogItems: Array<{
+    user_id: string
+    subject: NeetSubject
+    chapter: string
+    status: 'open' | 'scheduled' | 'cleared'
+  }>
+  studySessions: Array<{
+    user_id: string
+    subject: NeetSubject
+    duration_minutes: number
+    session_date: string
+    created_at: string
+  }>
+}
+
+export async function fetchIntelligenceDataAdmin(): Promise<IntelligenceData> {
+  const supabase = getSupabaseClient()
+  const [practiceRes, backlogRes, sessionsRes] = await Promise.all([
+    supabase
+      .from('practice_attempts')
+      .select('user_id, subject, chapter, total_questions, correct_count, created_at')
+      .order('created_at', { ascending: false })
+      .limit(500),
+    supabase
+      .from('backlog_items')
+      .select('user_id, subject, chapter, status')
+      .limit(500),
+    supabase
+      .from('study_sessions')
+      .select('user_id, subject, duration_minutes, session_date, created_at')
+      .order('created_at', { ascending: false })
+      .limit(500),
+  ])
+
+  return {
+    practiceAttempts: (practiceRes.data ?? []) as IntelligenceData['practiceAttempts'],
+    backlogItems: (backlogRes.data ?? []) as IntelligenceData['backlogItems'],
+    studySessions: (sessionsRes.data ?? []) as IntelligenceData['studySessions'],
+  }
+}

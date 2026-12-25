@@ -5,6 +5,7 @@ import {
   BarChart3,
   BookOpen,
   Bot,
+  Brain,
   CalendarDays,
   ChevronDown,
   ClipboardCheck,
@@ -20,6 +21,7 @@ import type { ComponentType } from 'react'
 
 export type AdminTab =
   | 'overview'
+  | 'intelligence'
   | 'activity'
   | 'users'
   | 'exams'
@@ -70,6 +72,7 @@ export function AdminNav({ activeTab, onSelect, counts }: AdminNavProps) {
       title: 'Overview & Insights',
       items: [
         { id: 'overview', label: 'Overview', icon: LayoutDashboard },
+        { id: 'intelligence', label: 'Student Intelligence', icon: Brain },
         { id: 'analytics', label: 'Analytics & Reports', icon: BarChart3 },
         { id: 'activity', label: 'Activity & Feedback', icon: Activity },
       ],

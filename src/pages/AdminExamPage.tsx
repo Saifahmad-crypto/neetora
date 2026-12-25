@@ -16,6 +16,7 @@ import {
 import { AdminActivityPanel } from '../components/admin/AdminActivityPanel'
 import { AdminAiControlPanel } from '../components/admin/AdminAiControlPanel'
 import { AdminAnalyticsPanel } from '../components/admin/AdminAnalyticsPanel'
+import { AdminBulkImportModal } from '../components/admin/AdminBulkImportModal'
 import { AdminExamAnalyticsCard } from '../components/admin/AdminExamAnalyticsCard'
 import { AdminExamSettingsModal } from '../components/admin/AdminExamSettingsModal'
 import { AdminInsightsPanel } from '../components/admin/AdminInsightsPanel'
@@ -107,6 +108,7 @@ export function AdminExamPage() {
 
   // Import from existing web question bank
   const [bankOpen, setBankOpen] = useState(false)
+  const [bulkImportOpen, setBulkImportOpen] = useState(false)
   const [bankSubject, setBankSubject] = useState<NeetSubject | 'All'>('All')
   const [bankSearch, setBankSearch] = useState('')
   const [bankSelectedIds, setBankSelectedIds] = useState<string[]>([])
@@ -679,6 +681,14 @@ export function AdminExamPage() {
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
+                        onClick={() => setBulkImportOpen(true)}
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] px-3 py-1.5 text-xs font-semibold text-[#171B1A] transition hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2]"
+                      >
+                        <Plus className="h-3.5 w-3.5 text-[#087F70] dark:text-[#20A889]" />
+                        <span>Bulk Import</span>
+                      </button>
+                      <button
+                        type="button"
                         onClick={() => setBankOpen(true)}
                         className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-100 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300"
                       >
@@ -1077,6 +1087,16 @@ export function AdminExamPage() {
             ))
           )}
         </div>
+      )}
+
+      {bulkImportOpen && selectedExam && (
+        <AdminBulkImportModal
+          exam={selectedExam}
+          existingQuestions={questions}
+          onClose={() => setBulkImportOpen(false)}
+          onError={setError}
+          onImported={(created) => setQuestions((prev) => [...prev, ...created])}
+        />
       )}
 
       {editingExam && (

@@ -1,19 +1,14 @@
-import { motion, useReducedMotion } from 'framer-motion'
-import { useEffect, useMemo, useState, type ChangeEvent, type FormEvent } from 'react'
+import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react'
 import {
   AlertCircle,
-  BarChart3,
   BookOpen,
   CheckCircle2,
   Eye,
-  Flag,
   ImagePlus,
   Loader2,
   Plus,
   ShieldAlert,
-  ShieldCheck,
   Trash2,
-  Users,
 } from 'lucide-react'
 import { AdminActivityPanel } from '../components/admin/AdminActivityPanel'
 import { AdminAiControlPanel } from '../components/admin/AdminAiControlPanel'
@@ -21,6 +16,8 @@ import { AdminAnalyticsPanel } from '../components/admin/AdminAnalyticsPanel'
 import { AdminInsightsPanel } from '../components/admin/AdminInsightsPanel'
 import { AdminMaterialsPanel } from '../components/admin/AdminMaterialsPanel'
 import { AdminModerationPanel } from '../components/admin/AdminModerationPanel'
+import { AdminNav, type AdminTab } from '../components/admin/AdminNav'
+import { AdminOverviewDashboard } from '../components/admin/AdminOverviewDashboard'
 import { AdminPlannerPanel } from '../components/admin/AdminPlannerPanel'
 import { AdminPyqCmsPanel } from '../components/admin/AdminPyqCmsPanel'
 import { AdminSecurityPanel } from '../components/admin/AdminSecurityPanel'
@@ -61,23 +58,7 @@ import type {
 
 const SUBJECTS: NeetSubject[] = ['Physics', 'Chemistry', 'Biology']
 
-type AdminTab =
-  | 'overview'
-  | 'activity'
-  | 'users'
-  | 'exams'
-  | 'results'
-  | 'pyq'
-  | 'materials'
-  | 'planner'
-  | 'analytics'
-  | 'ai'
-  | 'moderation'
-  | 'insights'
-  | 'security'
-
 export function AdminExamPage() {
-  const prefersReducedMotion = useReducedMotion()
   const { user } = useAuth()
   const [tab, setTab] = useState<AdminTab>('overview')
   const [exams, setExams] = useState<Exam[]>([])
@@ -383,222 +364,52 @@ export function AdminExamPage() {
     (a) => a.status === 'submitted',
   ).length
 
-  const newUsers7d = useMemo(() => {
-    const cutoff = Date.now() - 7 * 86400000
-    return users.filter((u) => new Date(u.created_at).getTime() >= cutoff).length
-  }, [users])
-
-  const avgAttemptScore = useMemo(() => {
-    const scored = attempts
-      .map((a) => a.verified_score ?? a.raw_score)
-      .filter((s): s is number => typeof s === 'number')
-    if (scored.length === 0) return null
-    return Math.round(scored.reduce((sum, x) => sum + x, 0) / scored.length)
-  }, [attempts])
-
-  const tabs: Array<{ id: AdminTab; label: string; badge?: number }> = [
-    { id: 'overview', label: 'Overview' },
-    { id: 'activity', label: 'Activity & Feedback' },
-    { id: 'users', label: 'Students & Roles', badge: users.length },
-    { id: 'exams', label: 'Tests & Questions', badge: exams.length },
-    { id: 'results', label: 'Result Verification', badge: attempts.length },
-    { id: 'pyq', label: 'Question Bank', badge: customPyqs.length },
-    { id: 'materials', label: 'Study Materials' },
-    { id: 'planner', label: 'Academic Planner' },
-    { id: 'analytics', label: 'Analytics & Reports' },
-    { id: 'ai', label: 'AI Tutor Control' },
-    { id: 'moderation', label: 'Moderation', badge: openReportsCount },
-    { id: 'insights', label: 'Announcements' },
-    { id: 'security', label: 'Security & Logs' },
-  ]
-
   return (
     <AppShell
       title="NEETORA Academic Control Center"
       subtitle="Manage students, tests, question bank, materials, planner, AI Tutor, analytics & security"
     >
-      <div className="mb-6 flex gap-1.5 overflow-x-auto pb-1">
-        {tabs.map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            onClick={() => setTab(t.id)}
-            className={`relative inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-colors ${
-              tab === t.id
-                ? 'text-white'
-                : 'border border-[#D5DFD9] bg-white text-[#434D48] hover:border-[#087F70] hover:text-[#171B1A] dark:border-[#344139] dark:bg-[#19221E] dark:text-[#AAB7AE]'
-            }`}
-          >
-            {tab === t.id && (
-              <motion.span
-                layoutId="admin-tab-pill"
-                aria-hidden="true"
-                transition={
-                  prefersReducedMotion
-                    ? { duration: 0 }
-                    : { type: 'spring', stiffness: 420, damping: 32 }
-                }
-                className="absolute inset-0 rounded-full bg-[#087F70] dark:bg-[#20A889]"
-              />
-            )}
-            <span className="relative z-10">{t.label}</span>
-            {typeof t.badge === 'number' && (
-              <span
-                className={`relative z-10 rounded-full px-1.5 py-0.5 text-[10px] ${
-                  tab === t.id
-                    ? 'bg-white/20 text-white'
-                    : 'bg-[#F1F5F2] text-[#171B1A] dark:bg-[#222D27] dark:text-[#F1F5F2]'
-                }`}
-              >
-                {t.badge}
-              </span>
-            )}
-          </button>
-        ))}
-      </div>
+      <div className="flex flex-col lg:flex-row lg:items-start lg:gap-6">
+        <AdminNav
+          activeTab={tab}
+          onSelect={setTab}
+          counts={{
+            users: users.length,
+            exams: exams.length,
+            attempts: attempts.length,
+            pendingVerification: pendingVerificationCount,
+            pyqs: customPyqs.length,
+            openReports: openReportsCount,
+          }}
+        />
 
-      {error && (
-        <div
-          role="alert"
-          className="mb-5 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-200"
-        >
-          <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>{error}</span>
-        </div>
-      )}
-
-      {loading ? (
-        <div className="flex items-center justify-center py-12 text-sm text-slate-500">
-          <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
-          Loading admin console...
-        </div>
-      ) : tab === 'overview' ? (
-        <div className="space-y-5">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-xl border border-slate-200/80 bg-white/95 p-5 dark:border-slate-800 dark:bg-[#19221E]/80">
-              <div className="flex items-center justify-between text-xs font-medium text-[#6b7280] dark:text-slate-400">
-                <span>Registered Students</span>
-                <Users className="h-4 w-4 text-teal-600" />
-              </div>
-              <p className="mt-2 text-2xl font-bold text-[#111111] dark:text-slate-50">
-                {users.length}
-              </p>
-              <p className="mt-1 text-[11px] text-[#434D48] dark:text-slate-400">
-                +{newUsers7d} in last 7d · {users.filter((u) => u.role === 'admin').length} admin(s)
-              </p>
+        <div className="min-w-0 flex-1">
+          {error && (
+            <div
+              role="alert"
+              className="mb-5 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-200"
+            >
+              <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{error}</span>
             </div>
+          )}
 
-            <div className="rounded-xl border border-slate-200/80 bg-white/95 p-5 dark:border-slate-800 dark:bg-[#19221E]/80">
-              <div className="flex items-center justify-between text-xs font-medium text-[#6b7280] dark:text-slate-400">
-                <span>Custom Exams</span>
-                <BarChart3 className="h-4 w-4 text-teal-600" />
-              </div>
-              <p className="mt-2 text-2xl font-bold text-[#111111] dark:text-slate-50">
-                {exams.length}
-              </p>
-              <p className="mt-1 text-[11px] text-[#434D48] dark:text-slate-400">
-                {exams.filter((e) => e.status === 'published').length} published ·{' '}
-                {pendingVerificationCount} pending · {avgAttemptScore !== null ? `Avg ${avgAttemptScore}` : 'No scores'}
-              </p>
+          {loading ? (
+            <div className="flex items-center justify-center rounded-2xl border border-[#D5DFD9] bg-white py-16 text-sm text-[#626B67] dark:border-[#344139] dark:bg-[#19221E] dark:text-[#AAB7AE]">
+              <Loader2 className="mr-2 h-4 w-4 animate-spin text-[#087F70] dark:text-[#20A889]" aria-hidden="true" />
+              Loading admin console...
             </div>
-
-            <div className="rounded-xl border border-slate-200/80 bg-white/95 p-5 dark:border-slate-800 dark:bg-[#19221E]/80">
-              <div className="flex items-center justify-between text-xs font-medium text-[#6b7280] dark:text-slate-400">
-                <span>Custom PYQ Bank</span>
-                <BookOpen className="h-4 w-4 text-teal-600" />
-              </div>
-              <p className="mt-2 text-2xl font-bold text-[#111111] dark:text-slate-50">
-                {customPyqs.length}
-              </p>
-              <p className="mt-1 text-[11px] text-[#6b7280] dark:text-slate-400">
-                + 80 built-in NCERT chapters
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-slate-200/80 bg-white/95 p-5 dark:border-slate-800 dark:bg-[#19221E]/80">
-              <div className="flex items-center justify-between text-xs font-medium text-[#6b7280] dark:text-slate-400">
-                <span>Open Reports</span>
-                <Flag className="h-4 w-4 text-amber-500" />
-              </div>
-              <p className="mt-2 text-2xl font-bold text-[#111111] dark:text-slate-50">
-                {openReportsCount}
-              </p>
-              <p className="mt-1 text-[11px] text-[#6b7280] dark:text-slate-400">
-                {reports.length} total flagged items
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-            <div className="rounded-xl border border-slate-200/80 bg-white/95 p-5 dark:border-slate-800 dark:bg-[#19221E]/80">
-              <h2 className="text-sm font-bold text-[#111111] dark:text-slate-50">
-                Quick Admin Shortcuts
-              </h2>
-              <div className="mt-3 grid grid-cols-2 gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setTab('users')}
-                  className="cursor-pointer rounded-2xl border border-black/[0.07] bg-[#f8f9fa] p-3 text-left text-xs font-semibold hover:bg-black/[0.04] dark:border-slate-800 dark:bg-[#111815]/60"
-                >
-                  <Users className="mb-1.5 h-4 w-4 text-teal-600" />
-                  Manage Users &amp; Roles
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setTab('pyq')}
-                  className="cursor-pointer rounded-2xl border border-black/[0.07] bg-[#f8f9fa] p-3 text-left text-xs font-semibold hover:bg-black/[0.04] dark:border-slate-800 dark:bg-[#111815]/60"
-                >
-                  <BookOpen className="mb-1.5 h-4 w-4 text-teal-600" />
-                  Add PYQ Questions
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setTab('moderation')}
-                  className="cursor-pointer rounded-2xl border border-black/[0.07] bg-[#f8f9fa] p-3 text-left text-xs font-semibold hover:bg-black/[0.04] dark:border-slate-800 dark:bg-[#111815]/60"
-                >
-                  <Flag className="mb-1.5 h-4 w-4 text-amber-500" />
-                  Review Reports ({openReportsCount})
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setTab('security')}
-                  className="cursor-pointer rounded-2xl border border-black/[0.07] bg-[#f8f9fa] p-3 text-left text-xs font-semibold hover:bg-black/[0.04] dark:border-slate-800 dark:bg-[#111815]/60"
-                >
-                  <ShieldCheck className="mb-1.5 h-4 w-4 text-teal-600" />
-                  Setup 2FA &amp; Audit Logs
-                </button>
-              </div>
-            </div>
-
-            <div className="rounded-xl border border-slate-200/80 bg-white/95 p-5 dark:border-slate-800 dark:bg-[#19221E]/80">
-              <h2 className="text-sm font-bold text-[#111111] dark:text-slate-50">
-                Recent Audit Events
-              </h2>
-              {auditLogs.length === 0 ? (
-                <p className="mt-3 text-xs text-[#6b7280] dark:text-slate-400">
-                  No audit events yet. Run <code>supabase/admin_security.sql</code> in Supabase SQL Editor to enable full audit logging.
-                </p>
-              ) : (
-                <ul className="mt-3 space-y-2 text-xs">
-                  {auditLogs.slice(0, 5).map((log) => (
-                    <li
-                      key={log.id}
-                      className="flex items-center justify-between rounded-xl bg-[#f8f9fa] px-3 py-2 dark:bg-[#111815]/60"
-                    >
-                      <span className="font-mono text-[11px] font-semibold text-teal-700 dark:text-teal-300">
-                        {log.action}
-                      </span>
-                      <span className="text-[10px] text-[#6b7280] dark:text-slate-400">
-                        {new Date(log.created_at).toLocaleDateString()}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </div>
-        </div>
-      ) : tab === 'activity' ? (
+          ) : tab === 'overview' ? (
+            <AdminOverviewDashboard
+              users={users}
+              exams={exams}
+              attempts={attempts}
+              customPyqs={customPyqs}
+              reports={reports}
+              auditLogs={auditLogs}
+              onNavigate={setTab}
+            />
+          ) : tab === 'activity' ? (
         <AdminActivityPanel />
       ) : tab === 'users' && user ? (
         <AdminUsersPanel
@@ -1191,6 +1002,8 @@ export function AdminExamPage() {
           </div>
         </div>
       )}
+        </div>
+      </div>
     </AppShell>
   )
 }

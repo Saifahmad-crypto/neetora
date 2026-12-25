@@ -13,6 +13,12 @@ import { useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { useTheme } from '../context/ThemeContext'
 import {
+  ATOMIC_ORBITALS,
+  BOUNDARY_SURFACE_NOTE,
+  getOrbitalSpec,
+  type OrbitalId,
+} from '../data/chemistry/orbitalsData'
+import {
   COORD_GEOMETRIES,
   COORD_ISOMERS,
   getCoordGeometry,
@@ -62,8 +68,19 @@ const CoordinationCanvas = lazy(() =>
   })),
 )
 
+const OrbitalsCanvas = lazy(() =>
+  import('../components/lab/OrbitalsCanvas').then((m) => ({
+    default: m.OrbitalsCanvas,
+  })),
+)
+
 type LabSubject = 'Chemistry' | 'Physics' | 'Biology'
-type SimulatorId = 'vsepr' | 'hybridisation' | 'isomerism' | 'coordination'
+type SimulatorId =
+  | 'vsepr'
+  | 'hybridisation'
+  | 'isomerism'
+  | 'coordination'
+  | 'orbitals'
 
 export function ThreeDLabPage() {
   const { theme } = useTheme()
@@ -91,7 +108,9 @@ export function ThreeDLabPage() {
         ? 'isomerism'
         : simParam === 'coordination'
           ? 'coordination'
-          : 'vsepr',
+          : simParam === 'orbitals'
+            ? 'orbitals'
+            : 'vsepr',
   )
 
   // VSEPR state
@@ -126,6 +145,13 @@ export function ThreeDLabPage() {
   const [coordIsoId, setCoordIsoId] = useState<CoordIsomerId>('pt_cis_trans')
   const coordGeo = useMemo(() => getCoordGeometry(coordGeoId), [coordGeoId])
   const coordIso = useMemo(() => getCoordIsomer(coordIsoId), [coordIsoId])
+
+  // Atomic Orbitals state
+  const [orbitalId, setOrbitalId] = useState<OrbitalId>('2pz')
+  const [showNodalPlanes, setShowNodalPlanes] = useState<boolean>(true)
+  const [showRadialNodes, setShowRadialNodes] = useState<boolean>(true)
+  const [cutaway, setCutaway] = useState<boolean>(true)
+  const orbitalSpec = useMemo(() => getOrbitalSpec(orbitalId), [orbitalId])
 
   // Shared UI state
   const [resetTrigger, setResetTrigger] = useState<number>(0)
@@ -791,11 +817,116 @@ export function ThreeDLabPage() {
             </div>
           </dl>
 
-          <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
-            {coordIso.note}
-          </p>
-        </>
-      )}
+      <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
+        {coordIso.note}
+      </p>
+    </>
+  )}
+</div>
+  )
+
+  const orbitalControls = (
+    <div className="space-y-3">
+      {/* Orbital selector grouped by subshell */}
+      {(['s', '2p', '3d'] as const).map((grp) => (
+        <div key={grp}>
+          <span className="text-[11px] font-medium text-[#434D48] dark:text-[#AAB7AE]">
+            {grp} orbitals
+          </span>
+          <div className="mt-1 flex flex-wrap gap-1.5">
+            {ATOMIC_ORBITALS.filter((o) => o.group === grp).map((o) => {
+              const active = o.id === orbitalId
+              return (
+                <button
+                  key={o.id}
+                  type="button"
+                  onClick={() => setOrbitalId(o.id)}
+                  className={`cursor-pointer rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+                    active
+                      ? 'border-[#087F70] bg-[#087F70] text-white dark:border-[#20A889] dark:bg-[#20A889] dark:text-[#111815]'
+                      : 'border-[#D5DFD9] bg-[#F8FAF8] text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2] dark:hover:bg-[#222D27]'
+                  }`}
+                >
+                  {o.label}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      ))}
+
+      {/* Toggles */}
+      <div className="space-y-1.5">
+        <label className="flex cursor-pointer items-center justify-between rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] px-3 py-1.5 text-xs font-medium text-[#171B1A] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2]">
+          <span>Nodal planes</span>
+          <input
+            type="checkbox"
+            checked={showNodalPlanes}
+            onChange={(e) => setShowNodalPlanes(e.target.checked)}
+            className="h-4 w-4 accent-[#087F70] dark:accent-[#20A889]"
+          />
+        </label>
+        <label className="flex cursor-pointer items-center justify-between rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] px-3 py-1.5 text-xs font-medium text-[#171B1A] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2]">
+          <span>Radial nodes</span>
+          <input
+            type="checkbox"
+            checked={showRadialNodes}
+            onChange={(e) => setShowRadialNodes(e.target.checked)}
+            className="h-4 w-4 accent-[#087F70] dark:accent-[#20A889]"
+          />
+        </label>
+        {orbitalSpec.supportsCutaway && (
+          <label className="flex cursor-pointer items-center justify-between rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] px-3 py-1.5 text-xs font-medium text-[#171B1A] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2]">
+            <span>Cutaway view (inside 2s)</span>
+            <input
+              type="checkbox"
+              checked={cutaway}
+              onChange={(e) => setCutaway(e.target.checked)}
+              className="h-4 w-4 accent-[#087F70] dark:accent-[#20A889]"
+            />
+          </label>
+        )}
+      </div>
+
+      {/* Quantum numbers & nodes */}
+      <dl className="divide-y divide-[#D5DFD9] rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] text-xs dark:divide-[#344139] dark:border-[#344139] dark:bg-[#111815]">
+        <div className="flex items-center justify-between px-3 py-2">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Principal (n) / Azimuthal (l)</dt>
+          <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+            n = {orbitalSpec.n}, l = {orbitalSpec.l}
+          </dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-2">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Possible m values</dt>
+          <dd className="font-medium text-[#087F70] dark:text-[#20A889]">{orbitalSpec.possibleM}</dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-2">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Angular nodes (l)</dt>
+          <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{orbitalSpec.angularNodes}</dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-2">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Radial nodes (n − l − 1)</dt>
+          <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{orbitalSpec.radialNodes}</dd>
+        </div>
+      </dl>
+
+      <div className="flex items-center gap-3 text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#087F70] dark:bg-[#20A889]" />
+          <span>+ phase</span>
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#B86F52] dark:bg-[#C98367]" />
+          <span>− phase</span>
+        </span>
+      </div>
+
+      <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
+        {orbitalSpec.nodalSummary}
+      </p>
+      <p className="rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] px-2.5 py-2 text-[11px] text-[#434D48] dark:border-[#344139] dark:bg-[#111815] dark:text-[#AAB7AE]">
+        {BOUNDARY_SURFACE_NOTE}
+      </p>
     </div>
   )
 
@@ -870,6 +1001,21 @@ export function ThreeDLabPage() {
                   }`}
                 >
                   Coordination
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveSim('orbitals')
+                    setPlaying(false)
+                    setIsoPlaying(false)
+                  }}
+                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                    activeSim === 'orbitals'
+                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+                  }`}
+                >
+                  Orbitals
                 </button>
               </div>
             )}
@@ -954,7 +1100,7 @@ export function ThreeDLabPage() {
                           : 'Non-superimposable mirror images · chiral C*'}
                       </p>
                     </>
-                  ) : (
+                  ) : activeSim === 'coordination' ? (
                     <>
                       <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
                         {coordTab === 'geometries'
@@ -965,6 +1111,15 @@ export function ThreeDLabPage() {
                         {coordTab === 'geometries'
                           ? `${coordGeo.hybridisation} · CN ${coordGeo.coordinationNumber} · ${coordGeo.metal} (${coordGeo.oxidationState})`
                           : `CN ${coordIso.coordinationNumber} · ${coordIso.metal} (${coordIso.oxidationState})`}
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                        {orbitalSpec.label} Atomic Orbital
+                      </p>
+                      <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                        n = {orbitalSpec.n} · l = {orbitalSpec.l} · Angular: {orbitalSpec.angularNodes} · Radial: {orbitalSpec.radialNodes}
                       </p>
                     </>
                   )}
@@ -1059,11 +1214,21 @@ export function ThreeDLabPage() {
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
                     />
-                  ) : (
+                  ) : activeSim === 'coordination' ? (
                     <CoordinationCanvas
                       tab={coordTab}
                       geometrySpec={coordGeo}
                       isomerSpec={coordIso}
+                      isDark={isDark}
+                      resetTrigger={resetTrigger}
+                      autoRotate={autoRotate}
+                    />
+                  ) : (
+                    <OrbitalsCanvas
+                      orbital={orbitalSpec}
+                      showNodalPlanes={showNodalPlanes}
+                      showRadialNodes={showRadialNodes}
+                      cutaway={cutaway}
                       isDark={isDark}
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
@@ -1111,7 +1276,9 @@ export function ThreeDLabPage() {
                   ? hybridControls
                   : activeSim === 'isomerism'
                     ? isomerismControls
-                    : coordinationControls}
+                    : activeSim === 'coordination'
+                      ? coordinationControls
+                      : orbitalControls}
             </aside>
 
             {/* Mobile Clean Bottom Sheet */}
@@ -1135,9 +1302,11 @@ export function ThreeDLabPage() {
                           ? isoTab === 'geometrical'
                             ? `Geometrical · cis/trans but-2-ene`
                             : `Optical · butan-2-ol ${overlay ? '(overlay)' : '(mirror)'}`
-                          : coordTab === 'geometries'
-                            ? `${coordGeo.formula} · ${coordGeo.hybridisation}`
-                            : `${coordIso.formula}`}
+                          : activeSim === 'coordination'
+                            ? coordTab === 'geometries'
+                              ? `${coordGeo.formula} · ${coordGeo.hybridisation}`
+                              : `${coordIso.formula}`
+                            : `${orbitalSpec.label} · n=${orbitalSpec.n}, l=${orbitalSpec.l}`}
                   </p>
                 </div>
                 {mobileSheetOpen ? (
@@ -1154,7 +1323,9 @@ export function ThreeDLabPage() {
                       ? hybridControls
                       : activeSim === 'isomerism'
                         ? isomerismControls
-                        : coordinationControls}
+                        : activeSim === 'coordination'
+                          ? coordinationControls
+                          : orbitalControls}
                 </div>
               )}
             </div>

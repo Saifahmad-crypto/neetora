@@ -141,17 +141,25 @@ export function getStreakState(): StreakState {
       streakDays: 0,
       lastCheckInDate: null,
       historyDates: [],
-      freezes: 1,
+      freezes: 2,
       freezeUsedDate: null,
     }
   }
 }
 
+function toLocalDateStr(d: Date): string {
+  const y = d.getFullYear()
+  const m = String(d.getMonth() + 1).padStart(2, '0')
+  const day = String(d.getDate()).padStart(2, '0')
+  return `${y}-${m}-${day}`
+}
+
 export function checkInDailyStreak(): StreakState {
-  const today = new Date().toISOString().slice(0, 10)
+  const now = new Date()
+  const today = toLocalDateStr(now)
   const current = getStreakState()
   const history = current.historyDates ?? []
-  let freezes = current.freezes ?? 1
+  let freezes = current.freezes ?? 2
   let freezeUsedDate = current.freezeUsedDate ?? null
 
   if (current.lastCheckInDate === today) {
@@ -164,13 +172,13 @@ export function checkInDailyStreak(): StreakState {
     return current
   }
 
-  const yesterday = new Date()
+  const yesterday = new Date(now)
   yesterday.setDate(yesterday.getDate() - 1)
-  const yesterdayStr = yesterday.toISOString().slice(0, 10)
+  const yesterdayStr = toLocalDateStr(yesterday)
 
-  const twoDaysAgo = new Date()
+  const twoDaysAgo = new Date(now)
   twoDaysAgo.setDate(twoDaysAgo.getDate() - 2)
-  const twoDaysAgoStr = twoDaysAgo.toISOString().slice(0, 10)
+  const twoDaysAgoStr = toLocalDateStr(twoDaysAgo)
 
   let nextDays = 1
   if (current.lastCheckInDate === yesterdayStr) {
@@ -181,10 +189,12 @@ export function checkInDailyStreak(): StreakState {
     nextDays = current.streakDays + 1
   }
 
-  const nextHistory = Array.from(new Set([...history, today])).slice(-14)
-  if (getTodayQuestionsCount() >= 50 && freezes < 2) {
-    freezes += 1
+  // Duolingo rule: earn +1 Streak Freeze on every 7-day milestone (or 50+ Qs/day), max 2 equipped
+  if ((nextDays > 0 && nextDays % 7 === 0) || getTodayQuestionsCount() >= 50) {
+    if (freezes < 2) freezes += 1
   }
+
+  const nextHistory = Array.from(new Set([...history, today])).slice(-30)
 
   const next: StreakState = {
     streakDays: nextDays,
@@ -235,20 +245,20 @@ export function awardXp(amount: number): XpState {
 }
 
 export function getRankTitle(totalXp: number): string {
-  if (totalXp >= 2500) return 'AIR Contender'
-  if (totalXp >= 1200) return 'NCERT Master'
-  if (totalXp >= 500) return 'NEET Strategist'
-  if (totalXp >= 150) return 'Concept Builder'
+  if (totalXp >= 8000) return 'AIR Contender'
+  if (totalXp >= 4000) return 'NCERT Master'
+  if (totalXp >= 1500) return 'NEET Strategist'
+  if (totalXp >= 500) return 'Concept Builder'
   return 'NCERT Starter'
 }
 
 export function getLeagueInfo(weeklyXp: number, totalXp: number): LeagueInfo {
   const rankTitle = getRankTitle(totalXp)
-  if (weeklyXp >= 1500) return { tier: 'Diamond', nextTierXp: 2500, rankTitle }
-  if (weeklyXp >= 800) return { tier: 'Emerald', nextTierXp: 1500, rankTitle }
-  if (weeklyXp >= 400) return { tier: 'Gold', nextTierXp: 800, rankTitle }
-  if (weeklyXp >= 150) return { tier: 'Silver', nextTierXp: 400, rankTitle }
-  return { tier: 'Bronze', nextTierXp: 150, rankTitle }
+  if (weeklyXp >= 6000) return { tier: 'Diamond', nextTierXp: 10000, rankTitle }
+  if (weeklyXp >= 3000) return { tier: 'Emerald', nextTierXp: 6000, rankTitle }
+  if (weeklyXp >= 1500) return { tier: 'Gold', nextTierXp: 3000, rankTitle }
+  if (weeklyXp >= 500) return { tier: 'Silver', nextTierXp: 1500, rankTitle }
+  return { tier: 'Bronze', nextTierXp: 500, rankTitle }
 }
 
 export function getMistakeBank(): MistakeItem[] {

@@ -1,10 +1,11 @@
-import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react'
+import { lazy, Suspense, useEffect, useState, type ChangeEvent, type FormEvent } from 'react'
 import {
   AlertCircle,
   ArrowDown,
   ArrowUp,
   BookOpen,
   CheckCircle2,
+  Download,
   Eye,
   ImagePlus,
   Loader2,
@@ -13,23 +14,50 @@ import {
   ShieldAlert,
   Trash2,
 } from 'lucide-react'
-import { AdminActivityPanel } from '../components/admin/AdminActivityPanel'
-import { AdminAiControlPanel } from '../components/admin/AdminAiControlPanel'
-import { AdminAnalyticsPanel } from '../components/admin/AdminAnalyticsPanel'
-import { AdminBatchesPanel } from '../components/admin/AdminBatchesPanel'
 import { AdminBulkImportModal } from '../components/admin/AdminBulkImportModal'
 import { AdminExamAnalyticsCard } from '../components/admin/AdminExamAnalyticsCard'
 import { AdminExamSettingsModal } from '../components/admin/AdminExamSettingsModal'
-import { AdminInsightsPanel } from '../components/admin/AdminInsightsPanel'
-import { AdminIntelligencePanel } from '../components/admin/AdminIntelligencePanel'
-import { AdminMaterialsPanel } from '../components/admin/AdminMaterialsPanel'
-import { AdminModerationPanel } from '../components/admin/AdminModerationPanel'
 import { AdminNav, type AdminTab } from '../components/admin/AdminNav'
 import { AdminOverviewDashboard } from '../components/admin/AdminOverviewDashboard'
-import { AdminPlannerPanel } from '../components/admin/AdminPlannerPanel'
-import { AdminPyqCmsPanel } from '../components/admin/AdminPyqCmsPanel'
-import { AdminSecurityPanel } from '../components/admin/AdminSecurityPanel'
-import { AdminUsersPanel } from '../components/admin/AdminUsersPanel'
+
+const AdminActivityPanel = lazy(() =>
+  import('../components/admin/AdminActivityPanel').then((m) => ({ default: m.AdminActivityPanel })),
+)
+const AdminAiControlPanel = lazy(() =>
+  import('../components/admin/AdminAiControlPanel').then((m) => ({ default: m.AdminAiControlPanel })),
+)
+const AdminAnalyticsPanel = lazy(() =>
+  import('../components/admin/AdminAnalyticsPanel').then((m) => ({ default: m.AdminAnalyticsPanel })),
+)
+const AdminBatchesPanel = lazy(() =>
+  import('../components/admin/AdminBatchesPanel').then((m) => ({ default: m.AdminBatchesPanel })),
+)
+const AdminInsightsPanel = lazy(() =>
+  import('../components/admin/AdminInsightsPanel').then((m) => ({ default: m.AdminInsightsPanel })),
+)
+const AdminIntelligencePanel = lazy(() =>
+  import('../components/admin/AdminIntelligencePanel').then((m) => ({ default: m.AdminIntelligencePanel })),
+)
+const AdminMaterialsPanel = lazy(() =>
+  import('../components/admin/AdminMaterialsPanel').then((m) => ({ default: m.AdminMaterialsPanel })),
+)
+const AdminModerationPanel = lazy(() =>
+  import('../components/admin/AdminModerationPanel').then((m) => ({ default: m.AdminModerationPanel })),
+)
+const AdminPlannerPanel = lazy(() =>
+  import('../components/admin/AdminPlannerPanel').then((m) => ({ default: m.AdminPlannerPanel })),
+)
+const AdminPyqCmsPanel = lazy(() =>
+  import('../components/admin/AdminPyqCmsPanel').then((m) => ({ default: m.AdminPyqCmsPanel })),
+)
+const AdminSecurityPanel = lazy(() =>
+  import('../components/admin/AdminSecurityPanel').then((m) => ({ default: m.AdminSecurityPanel })),
+)
+const AdminUsersPanel = lazy(() =>
+  import('../components/admin/AdminUsersPanel').then((m) => ({ default: m.AdminUsersPanel })),
+)
+
+const QUESTION_DRAFT_KEY = 'neetora_admin_q_draft_v1'
 import { AppShell } from '../components/layout/AppShell'
 import { useAuth } from '../context/AuthContext'
 import { NCERT_QUESTION_BANK } from '../data/ncertQuestions'
@@ -106,6 +134,58 @@ export function AdminExamPage() {
   const [editingQuestionId, setEditingQuestionId] = useState<string | null>(null)
   const [previewOpen, setPreviewOpen] = useState(false)
   const [addingQ, setAddingQ] = useState(false)
+
+  // Restore saved question draft (new questions only)
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(QUESTION_DRAFT_KEY)
+      if (!raw) return
+      const d = JSON.parse(raw) as Record<string, unknown>
+      if (typeof d.qText === 'string') setQText(d.qText)
+      if (typeof d.opt0 === 'string') setOpt0(d.opt0)
+      if (typeof d.opt1 === 'string') setOpt1(d.opt1)
+      if (typeof d.opt2 === 'string') setOpt2(d.opt2)
+      if (typeof d.opt3 === 'string') setOpt3(d.opt3)
+      if (typeof d.qExplanation === 'string') setQExplanation(d.qExplanation)
+      if (typeof d.qMarks === 'number') setQMarks(d.qMarks)
+      if (typeof d.qNegative === 'number') setQNegative(d.qNegative)
+      if (typeof d.correctOpt === 'number') setCorrectOpt(d.correctOpt)
+      if (d.qSubject === 'Physics' || d.qSubject === 'Chemistry' || d.qSubject === 'Biology') {
+        setQSubject(d.qSubject)
+      }
+    } catch {
+      // ignore invalid draft
+    }
+  }, [])
+
+  // Auto-save question draft while typing a new question
+  useEffect(() => {
+    if (editingQuestionId) return
+    const hasContent = Boolean(qText || opt0 || opt1 || opt2 || opt3 || qExplanation)
+    try {
+      if (!hasContent) {
+        localStorage.removeItem(QUESTION_DRAFT_KEY)
+        return
+      }
+      localStorage.setItem(
+        QUESTION_DRAFT_KEY,
+        JSON.stringify({
+          qSubject,
+          qText,
+          opt0,
+          opt1,
+          opt2,
+          opt3,
+          correctOpt,
+          qMarks,
+          qNegative,
+          qExplanation,
+        }),
+      )
+    } catch {
+      // ignore quota
+    }
+  }, [editingQuestionId, qSubject, qText, opt0, opt1, opt2, opt3, correctOpt, qMarks, qNegative, qExplanation])
 
   // Import from existing web question bank
   const [bankOpen, setBankOpen] = useState(false)
@@ -313,6 +393,11 @@ export function AdminExamPage() {
     setQNegative(1)
     setQExplanation('')
     setPreviewOpen(false)
+    try {
+      localStorage.removeItem(QUESTION_DRAFT_KEY)
+    } catch {
+      // ignore
+    }
   }
 
   const handleEditQuestion = (q: ExamQuestion) => {
@@ -485,7 +570,16 @@ export function AdminExamPage() {
               auditLogs={auditLogs}
               onNavigate={setTab}
             />
-          ) : tab === 'intelligence' && user ? (
+          ) : (
+            <Suspense
+              fallback={
+                <div className="flex items-center justify-center rounded-2xl border border-[#D5DFD9] bg-white py-14 text-xs text-[#626B67] dark:border-[#344139] dark:bg-[#19221E] dark:text-[#AAB7AE]">
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin text-[#087F70] dark:text-[#20A889]" />
+                  Loading panel…
+                </div>
+              }
+            >
+              {tab === 'intelligence' && user ? (
             <AdminIntelligencePanel
               currentUserId={user.id}
               users={users}
@@ -973,6 +1067,40 @@ export function AdminExamPage() {
       ) : (
         /* Tab 2: Result Verification & Anti-Cheat Inspection */
         <div className="space-y-4">
+          {attempts.length > 0 && (
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={() => {
+                  const csvEsc = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`
+                  const header = ['Exam', 'Student ID', 'Status', 'Raw Score', 'Verified Score', 'Tab Switches', 'Fullscreen Exits', 'Submitted At'].join(',')
+                  const rows = attempts.map((a) =>
+                    [
+                      csvEsc(a.exams?.title ?? a.exam_id),
+                      csvEsc(a.user_id),
+                      csvEsc(a.status),
+                      a.raw_score ?? '',
+                      a.verified_score ?? '',
+                      a.tab_switches ?? 0,
+                      a.fullscreen_exits ?? 0,
+                      csvEsc(a.submitted_at ?? ''),
+                    ].join(','),
+                  )
+                  const blob = new Blob([[header, ...rows].join('\n')], { type: 'text/csv;charset=utf-8' })
+                  const url = URL.createObjectURL(blob)
+                  const link = document.createElement('a')
+                  link.href = url
+                  link.download = `neetora-exam-results-${new Date().toISOString().slice(0, 10)}.csv`
+                  link.click()
+                  URL.revokeObjectURL(url)
+                }}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#087F70] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#06695C] dark:bg-[#20A889] dark:text-[#111815]"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span>Export Results CSV</span>
+              </button>
+            </div>
+          )}
           {attempts.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-10 text-center dark:border-slate-800 dark:bg-[#19221E]">
               <p className="text-sm font-semibold">
@@ -1095,6 +1223,8 @@ export function AdminExamPage() {
           )}
         </div>
       )}
+            </Suspense>
+          )}
 
       {bulkImportOpen && selectedExam && (
         <AdminBulkImportModal

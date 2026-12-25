@@ -1,3 +1,4 @@
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useQuery } from '@tanstack/react-query'
 import { useMemo, useState } from 'react'
 import {
@@ -54,8 +55,16 @@ import type {
 const SUBJECTS: NeetSubject[] = ['Physics', 'Chemistry', 'Biology']
 
 export function DashboardPage() {
+  const prefersReducedMotion = useReducedMotion()
   const { user, profile } = useAuth()
   const [dashTab, setDashTab] = useState<'today' | 'progress' | 'subjects'>('today')
+  const [tabDirection, setTabDirection] = useState<1 | -1>(1)
+
+  const handleTabChange = (next: 'today' | 'progress' | 'subjects') => {
+    const order = { today: 0, progress: 1, subjects: 2 } as const
+    setTabDirection(order[next] >= order[dashTab] ? 1 : -1)
+    setDashTab(next)
+  }
   const [timeRange, setTimeRange] = useState<TimeRangeKey>('7d')
   const [subjectFilter, setSubjectFilter] = useState<'All' | NeetSubject>('All')
   const [searchQuery, setSearchQuery] = useState('')
@@ -463,7 +472,7 @@ export function DashboardPage() {
               type="button"
               role="tab"
               aria-selected={dashTab === t.id}
-              onClick={() => setDashTab(t.id)}
+              onClick={() => handleTabChange(t.id)}
               className={`cursor-pointer border-b-2 pb-2.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                 dashTab === t.id
                   ? 'border-[#087F70] text-[#087F70] dark:border-emerald-400 dark:text-emerald-400'
@@ -476,8 +485,16 @@ export function DashboardPage() {
         </div>
       </div>
 
+      <AnimatePresence mode="wait" initial={false}>
       {dashTab === 'today' && (
-        <div className="mt-5 space-y-5">
+        <motion.div
+          key="dash-today"
+          initial={prefersReducedMotion ? false : { opacity: 0, x: tabDirection * 16 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={prefersReducedMotion ? undefined : { opacity: 0, x: -tabDirection * 12 }}
+          transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-5 space-y-5"
+        >
           {/* First-time User Editorial Onboarding OR Active Status Strip */}
           {isFirstTimeUser ? (
             <section className="divide-y divide-slate-200/80 border-b border-slate-200/80 dark:divide-slate-800 dark:border-slate-800">
@@ -534,10 +551,20 @@ export function DashboardPage() {
                 {attentionFeed.length}
               </span>
             </div>
-            {attentionFeed.slice(0, 3).map((item) => {
+            {attentionFeed.slice(0, 3).map((item, idx) => {
               const isHigh = item.priority === 'high'
               return (
-                <div key={item.id} className="flex items-start justify-between gap-3 py-3">
+                <motion.div
+                  key={item.id}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={
+                    prefersReducedMotion
+                      ? { duration: 0 }
+                      : { duration: 0.2, delay: idx * 0.045, ease: [0.16, 1, 0.3, 1] }
+                  }
+                  className="flex items-start justify-between gap-3 py-3"
+                >
                   <div className="flex items-start gap-2.5">
                     <span
                       aria-hidden="true"
@@ -568,15 +595,22 @@ export function DashboardPage() {
                     >
                       {item.cta}
                     </Link>
-                  </div>
+                  </motion.div>
                 )
               })}
           </section>
-        </div>
+        </motion.div>
       )}
 
       {dashTab === 'progress' && (
-        <div className="mt-6 space-y-6">
+        <motion.div
+          key="dash-progress"
+          initial={prefersReducedMotion ? false : { opacity: 0, x: tabDirection * 16 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={prefersReducedMotion ? undefined : { opacity: 0, x: -tabDirection * 12 }}
+          transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-6 space-y-6"
+        >
           {/* Streak + XP League */}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-[22px] border border-white/85 bg-white/90 p-5 shadow-xs dark:border-slate-800 dark:bg-[#19221E]">
@@ -757,11 +791,18 @@ export function DashboardPage() {
               </>
             )}
           </section>
-        </div>
+        </motion.div>
       )}
 
       {dashTab === 'subjects' && (
-        <section className="mt-6 rounded-[22px] bg-white p-6 shadow-xs dark:bg-[#19221E]">
+        <motion.section
+          key="dash-subjects"
+          initial={prefersReducedMotion ? false : { opacity: 0, x: tabDirection * 16 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={prefersReducedMotion ? undefined : { opacity: 0, x: -tabDirection * 12 }}
+          transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-6 rounded-[22px] bg-white p-6 shadow-xs dark:bg-[#19221E]"
+        >
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h2 className="text-lg font-bold tracking-tight">
@@ -829,8 +870,9 @@ export function DashboardPage() {
               </tbody>
             </table>
           </div>
-        </section>
+        </motion.section>
       )}
+      </AnimatePresence>
       <div className="mt-6 border-t border-slate-200 pt-5 dark:border-slate-800">
         <button
           type="button"

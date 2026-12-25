@@ -12,6 +12,8 @@ import {
 import { StudyForestSection } from '../components/forest/StudyForestSection'
 import { AppShell } from '../components/layout/AppShell'
 import { TactileStepper } from '../components/ui/TactileStepper'
+import { CopyButton } from '../components/ui/CopyButton'
+import { showToast } from '../components/ui/Toast'
 import { useAuth } from '../context/AuthContext'
 import { NCERT_QUESTION_BANK } from '../data/ncertQuestions'
 import { NEET_SYLLABUS } from '../data/neetSyllabus'
@@ -181,6 +183,7 @@ export function StudyPlannerPage() {
   }
 
   const handleDelete = async (id: string) => {
+    const deletedTask = tasks.find((t) => t.id === id)
     const previous = tasks
     setTasks((prev) => prev.filter((t) => t.id !== id))
     try {
@@ -188,6 +191,40 @@ export function StudyPlannerPage() {
         await deleteStudyTask(id)
       } else {
         deleteLocalStudyTask(id)
+      }
+      if (deletedTask) {
+        showToast('Task removed', 'info', {
+          durationMs: 4500,
+          action: {
+            label: 'Undo',
+            onClick: () => {
+              if (user && !deletedTask.id.startsWith('local-task-')) {
+                void createStudyTask(user.id, {
+                  title: deletedTask.title,
+                  subject: deletedTask.subject,
+                  chapter: deletedTask.chapter,
+                  scheduled_date: deletedTask.scheduled_date,
+                  duration_minutes: deletedTask.duration_minutes,
+                  priority: deletedTask.priority,
+                  status: deletedTask.status,
+                }).then((restored) => {
+                  setTasks((prev) => [restored, ...prev])
+                })
+              } else {
+                const restored = saveLocalStudyTask({
+                  title: deletedTask.title,
+                  subject: deletedTask.subject,
+                  chapter: deletedTask.chapter,
+                  scheduled_date: deletedTask.scheduled_date,
+                  duration_minutes: deletedTask.duration_minutes,
+                  priority: deletedTask.priority,
+                  status: deletedTask.status,
+                })
+                setTasks((prev) => [restored, ...prev])
+              }
+            },
+          },
+        })
       }
     } catch (err) {
       setTasks(previous)
@@ -660,17 +697,12 @@ export function StudyPlannerPage() {
           <p className="mt-1.5 text-xs text-[#626B67] dark:text-slate-300">
             Read every NCERT diagram caption &amp; summary box — 15+ NEET Bio Qs come directly from there.
           </p>
-          <button
-            type="button"
-            onClick={() => {
-              navigator.clipboard?.writeText(
-                'Join me for a 45-min NEET Biology PYQ sprint on NEETORA!',
-              )
-            }}
-            className="mt-3 inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#087F70] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#06695C]"
-          >
-            Invite Study Partner (Copy Link)
-          </button>
+          <CopyButton
+            text="Join me for a 45-min NEET Biology PYQ sprint on NEETORA!"
+            label="Invite Study Partner (Copy Link)"
+            copiedLabel="Invite Copied"
+            className="mt-3"
+          />
         </div>
 
         <div className="rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">

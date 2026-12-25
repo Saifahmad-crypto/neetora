@@ -72,6 +72,7 @@ export function SettingsPage() {
   const [batterySaver, setBatterySaver] = useState<boolean>(initialBatterySaver)
 
   const [confirmReset, setConfirmReset] = useState(false)
+  const [downloaded, setDownloaded] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [toast, setToast] = useState(false)
@@ -142,6 +143,8 @@ export function SettingsPage() {
     a.download = 'neetoraa-progress-backup.json'
     a.click()
     URL.revokeObjectURL(url)
+    setDownloaded(true)
+    window.setTimeout(() => setDownloaded(false), 2200)
   }
 
   const handleReset = () => {
@@ -373,8 +376,17 @@ export function SettingsPage() {
               onClick={handleExport}
               className="inline-flex min-h-[42px] shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#E3E9E5] bg-[#F8FAF8] px-4 py-2 text-xs font-semibold text-[#171B1A] transition-colors hover:border-[#087F70] hover:bg-[#D9F0E8]/60 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
             >
-              <Download className="h-4 w-4 text-[#087F70]" />
-              <span>Backup Progress (JSON)</span>
+              {downloaded ? (
+                <>
+                  <Check className="h-4 w-4 text-[#087F70] dark:text-[#20A889]" />
+                  <span className="text-[#087F70] dark:text-[#20A889]">Downloaded</span>
+                </>
+              ) : (
+                <>
+                  <Download className="h-4 w-4 text-[#087F70]" />
+                  <span>Backup Progress (JSON)</span>
+                </>
+              )}
             </button>
           </div>
         </section>

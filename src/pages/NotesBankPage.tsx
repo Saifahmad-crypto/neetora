@@ -113,15 +113,17 @@ export function NotesBankPage() {
   }
 
   const q = debouncedSearch.trim().toLowerCase()
-  const filtered = notes.filter((n) => {
-    const matchSubject = filterSubject === 'All' || n.subject === filterSubject
-    const matchSearch =
-      !q ||
-      n.title.toLowerCase().includes(q) ||
-      n.content.toLowerCase().includes(q) ||
-      n.chapter.toLowerCase().includes(q)
-    return matchSubject && matchSearch
-  })
+  const filtered = notes
+    .filter((n) => {
+      const matchSubject = filterSubject === 'All' || n.subject === filterSubject
+      const matchSearch =
+        !q ||
+        n.title.toLowerCase().includes(q) ||
+        n.content.toLowerCase().includes(q) ||
+        n.chapter.toLowerCase().includes(q)
+      return matchSubject && matchSearch
+    })
+    .sort((a, b) => Number(b.is_bookmarked) - Number(a.is_bookmarked))
 
   return (
     <AppShell
@@ -294,10 +296,17 @@ export function NotesBankPage() {
                     </div>
 
                     <div className="flex items-center gap-1">
-                      <button
+                      <motion.button
                         type="button"
                         onClick={() => handleBookmark(note)}
-                        aria-label="Toggle bookmark"
+                        aria-label={note.is_bookmarked ? 'Unpin bookmark' : 'Pin & bookmark note'}
+                        whileTap={{ scale: 0.82 }}
+                        animate={
+                          note.is_bookmarked
+                            ? { scale: [1, 1.24, 1], rotate: [0, -8, 0] }
+                            : { scale: 1, rotate: 0 }
+                        }
+                        transition={{ type: 'spring', stiffness: 420, damping: 20 }}
                         className={`cursor-pointer rounded-lg p-1.5 ${
                           note.is_bookmarked
                             ? 'text-amber-500'
@@ -310,7 +319,7 @@ export function NotesBankPage() {
                           }`}
                           aria-hidden="true"
                         />
-                      </button>
+                      </motion.button>
                       <button
                         type="button"
                         onClick={() => handleDelete(note.id)}

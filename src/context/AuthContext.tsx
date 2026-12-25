@@ -29,6 +29,7 @@ interface AuthContextValue {
   profileError: string | null
   isConfigured: boolean
   signIn: (email: string, password: string) => Promise<{ error: AuthError | null }>
+  signInWithGoogle: (redirectPath?: string) => Promise<{ error: AuthError | null }>
   signUp: (
     email: string,
     password: string,
@@ -185,6 +186,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return { error }
   }, [])
 
+  const signInWithGoogle = useCallback(async (redirectPath = '/dashboard') => {
+    const supabase = getSupabaseClient()
+    const safePath = redirectPath.startsWith('/') ? redirectPath : '/dashboard'
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: `${window.location.origin}${safePath}`,
+      },
+    })
+    return { error }
+  }, [])
+
   const updatePassword = useCallback(async (newPassword: string) => {
     const supabase = getSupabaseClient()
     const { error } = await supabase.auth.updateUser({ password: newPassword })
@@ -228,6 +241,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       profileError,
       isConfigured: isSupabaseConfigured,
       signIn,
+      signInWithGoogle,
       signUp,
       verifySignUpOtp,
       resendSignUpOtp,
@@ -245,6 +259,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       profileLoading,
       profileError,
       signIn,
+      signInWithGoogle,
       signUp,
       verifySignUpOtp,
       resendSignUpOtp,

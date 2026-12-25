@@ -14,12 +14,13 @@ import {
 } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import { AuthLayout } from '../components/auth/AuthLayout'
+import { GoogleSignInButton } from '../components/auth/GoogleSignInButton'
 import { OtpCodeInput } from '../components/auth/OtpCodeInput'
 import { Button } from '../components/common/Button'
 import { useAuth } from '../context/AuthContext'
 
 export function SignUpPage() {
-  const { signUp, verifySignUpOtp, resendSignUpOtp, isConfigured } = useAuth()
+  const { signUp, signInWithGoogle, verifySignUpOtp, resendSignUpOtp, isConfigured } = useAuth()
   const navigate = useNavigate()
   const prefersReducedMotion = useReducedMotion()
 
@@ -32,7 +33,22 @@ export function SignUpPage() {
   const [error, setError] = useState<string | null>(null)
   const [confirmationSent, setConfirmationSent] = useState(false)
   const [submitting, setSubmitting] = useState(false)
+  const [googleLoading, setGoogleLoading] = useState(false)
   const [completed, setCompleted] = useState(false)
+
+  const handleGoogleSignUp = async () => {
+    setError(null)
+    if (!isConfigured) {
+      setError('Supabase credentials are missing. Please configure .env.local.')
+      return
+    }
+    setGoogleLoading(true)
+    const { error: oauthErr } = await signInWithGoogle('/onboarding')
+    if (oauthErr) {
+      setGoogleLoading(false)
+      setError(oauthErr.message)
+    }
+  }
 
   const [otp, setOtp] = useState('')
   const [verifyingOtp, setVerifyingOtp] = useState(false)
@@ -298,6 +314,20 @@ export function SignUpPage() {
           : 'It takes ten seconds to get started'
       }
     >
+      <div className="mb-4">
+        <GoogleSignInButton
+          onClick={handleGoogleSignUp}
+          loading={googleLoading}
+          disabled={submitting || completed}
+          label="Sign up with Google (No OTP)"
+        />
+        <div className="my-4 flex items-center gap-3 text-[11px] font-medium text-[#626B67] dark:text-[#849188]">
+          <span className="h-px flex-1 bg-[#E3E9E5] dark:bg-[#344139]" />
+          <span>or with email &amp; OTP</span>
+          <span className="h-px flex-1 bg-[#E3E9E5] dark:bg-[#344139]" />
+        </div>
+      </div>
+
       <motion.form
         onSubmit={handleSubmit}
         animate={

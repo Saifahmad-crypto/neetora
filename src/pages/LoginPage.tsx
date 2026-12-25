@@ -3,10 +3,11 @@ import { useState, type FormEvent } from 'react'
 import { AlertCircle, ArrowRight, Eye, EyeOff, Loader2, Lock, Mail } from 'lucide-react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { AuthLayout } from '../components/auth/AuthLayout'
+import { GoogleSignInButton } from '../components/auth/GoogleSignInButton'
 import { useAuth } from '../context/AuthContext'
 
 export function LoginPage() {
-  const { signIn, isConfigured } = useAuth()
+  const { signIn, signInWithGoogle, isConfigured } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
   const prefersReducedMotion = useReducedMotion()
@@ -20,7 +21,22 @@ export function LoginPage() {
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
+  const [googleLoading, setGoogleLoading] = useState(false)
   const [completed, setCompleted] = useState(false)
+
+  const handleGoogleLogin = async () => {
+    setError(null)
+    if (!isConfigured) {
+      setError('Supabase credentials are missing. Please configure .env.local.')
+      return
+    }
+    setGoogleLoading(true)
+    const { error: oauthErr } = await signInWithGoogle(redirectTo)
+    if (oauthErr) {
+      setGoogleLoading(false)
+      setError(oauthErr.message)
+    }
+  }
 
   const ringProgress = completed
     ? 1
@@ -88,6 +104,20 @@ export function LoginPage() {
           : 'Sign in to your NEETORA study space'
       }
     >
+      <div className="mb-4">
+        <GoogleSignInButton
+          onClick={handleGoogleLogin}
+          loading={googleLoading}
+          disabled={submitting || completed}
+          label="Continue with Google"
+        />
+        <div className="my-4 flex items-center gap-3 text-[11px] font-medium text-[#626B67] dark:text-[#849188]">
+          <span className="h-px flex-1 bg-[#E3E9E5] dark:bg-[#344139]" />
+          <span>or with email</span>
+          <span className="h-px flex-1 bg-[#E3E9E5] dark:bg-[#344139]" />
+        </div>
+      </div>
+
       <motion.form
         onSubmit={handleSubmit}
         animate={

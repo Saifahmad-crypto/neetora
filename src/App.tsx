@@ -73,6 +73,12 @@ const NotFoundPage = lazy(() =>
 )
 const PhyHackPage = lazy(() => import('./pages/PhyHackPage'))
 const ChemHackPage = lazy(() => import('./pages/ChemHackPage'))
+const ChallengePage = lazy(() =>
+  import('./pages/ChallengePage').then((m) => ({ default: m.ChallengePage })),
+)
+const DiagramQuizPage = lazy(() =>
+  import('./pages/DiagramQuizPage').then((m) => ({ default: m.DiagramQuizPage })),
+)
 const JeePracticePage = lazy(() => import('./pages/JeePracticePage'))
 const PracticeSheetsPage = lazy(() => import('./pages/PracticeSheetsPage'))
 const StaticInfoPage = lazy(() =>
@@ -231,6 +237,8 @@ export function App() {
                   />
                   <Route path="/revision-centre" element={<RevisionCentrePage />} />
                   <Route path="/bio-hack" element={<BioHackPage />} />
+                  <Route path="/diagram-quiz" element={<DiagramQuizPage />} />
+                  <Route path="/challenge" element={<ChallengePage />} />
                   <Route path="/neet-toolkit" element={<NeetToolkitPage />} />
                   <Route path="/leaderboard" element={<LeaderboardPage />} />
                   <Route path="/tracker" element={<StudyTrackerPage />} />

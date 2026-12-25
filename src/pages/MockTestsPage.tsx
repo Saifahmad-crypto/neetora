@@ -18,6 +18,7 @@ import { ExamChecklistCard } from '../components/dashboard/ExamChecklistCard'
 import { DisabledHint, EmptyStateCard, SkeletonList } from '../components/ui/UiStates'
 import { QuickReportButton } from '../components/student/QuickReportButton'
 import { useAuth } from '../context/AuthContext'
+import { SectionPaceCoachCard } from '../components/exam/SectionPaceCoachCard'
 import { ExamStrategyTools } from '../components/exam/ExamStrategyTools'
 import type { NcertMcq } from '../data/ncertQuestions'
 import {
@@ -242,6 +243,8 @@ export function MockTestsPage() {
 
       {activeSection === 'mocks' && (
         <>
+          <SectionPaceCoachCard />
+
           {/* Instant PYQ Mock Test Generator */}
           <div className="mb-6 rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
             <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">

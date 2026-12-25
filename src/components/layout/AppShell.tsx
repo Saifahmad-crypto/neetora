@@ -25,6 +25,7 @@ import {
   Settings,
   ShieldCheck,
   Sun,
+  Swords,
   User,
   X,
 } from 'lucide-react'
@@ -78,6 +79,8 @@ const STUDENT_NAV = [
   { label: 'JEE Main Practice', to: '/jee-practice', icon: BookOpen },
   { label: 'Practice Sheets', to: '/practice-sheets', icon: BookOpen },
   { label: 'Mock Tests', to: '/mock-tests', icon: BarChart3 },
+  { label: 'Friend Battle', to: '/challenge', icon: Swords },
+  { label: 'Biology Diagrams', to: '/diagram-quiz', icon: BookOpen },
   { label: 'Analytics', to: '/analytics', icon: BarChart3 },
   { label: 'Revision Centre', to: '/revision-centre', icon: RotateCcw },
   { label: 'Notes & Formulas', to: '/notes-bank', icon: BookMarked },

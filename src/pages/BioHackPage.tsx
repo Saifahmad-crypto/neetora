@@ -13,6 +13,7 @@ import {
   RotateCcw,
   XCircle,
 } from 'lucide-react'
+import { AudioRevisionBar } from '../components/student/AudioRevisionBar'
 import { AppShell } from '../components/layout/AppShell'
 import {
   BIOHACK_CHAPTERS,
@@ -592,6 +593,17 @@ export default function BioHackPage() {
               else if (dx > 50) setCardIndex((i: number) => Math.max(0, i - 1))
             }}
           >
+            {/* Hands-Free Audio Revision Mode */}
+            <AudioRevisionBar
+              cards={items.map((it) => ({
+                id: it.id,
+                prompt: it.prompt,
+                answer: it.answer,
+              }))}
+              currentIndex={safeIndex}
+              onJumpToIndex={(idx) => setCardIndex(idx)}
+            />
+
             {/* Progress bar + Font Size + Copy */}
             <div className="flex flex-wrap items-center gap-2">
               <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">

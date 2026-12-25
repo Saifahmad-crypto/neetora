@@ -1,6 +1,12 @@
-import { useMemo, useState } from 'react'
-import { Download, Eye, Search, Shield, ShieldCheck, UserCheck, Users, X } from 'lucide-react'
-import { updateUserRoleAdmin } from '../../services/adminService'
+import { useEffect, useMemo, useState } from 'react'
+import { Download, Eye, Search, Shield, ShieldCheck, StickyNote, Trash2, UserCheck, Users, X } from 'lucide-react'
+import {
+  createStudentNoteAdmin,
+  deleteStudentNoteAdmin,
+  fetchStudentNotesAdmin,
+  updateUserRoleAdmin,
+  type AdminStudentNoteRow,
+} from '../../services/adminService'
 import type { AdminAttemptRow } from '../../services/examService'
 import type { AdminAuditLog, ContentReport, StudentProfile, UserRole } from '../../types/database'
 
@@ -27,6 +33,59 @@ export function AdminUsersPanel({
   const [roleFilter, setRoleFilter] = useState<'all' | UserRole>('all')
   const [updatingId, setUpdatingId] = useState<string | null>(null)
   const [inspectUser, setInspectUser] = useState<StudentProfile | null>(null)
+  const [studentNotes, setStudentNotes] = useState<AdminStudentNoteRow[]>([])
+  const [newNote, setNewNote] = useState('')
+  const [notesLoading, setNotesLoading] = useState(false)
+  const [savingNote, setSavingNote] = useState(false)
+
+  useEffect(() => {
+    if (!inspectUser) {
+      setStudentNotes([])
+      setNewNote('')
+      return
+    }
+    let active = true
+    setNotesLoading(true)
+    fetchStudentNotesAdmin(inspectUser.id)
+      .then((rows) => {
+        if (active) setStudentNotes(rows)
+      })
+      .catch((err) => {
+        if (active) onError(err instanceof Error ? err.message : 'Failed to load private admin notes.')
+      })
+      .finally(() => {
+        if (active) setNotesLoading(false)
+      })
+    return () => {
+      active = false
+    }
+  }, [inspectUser, onError])
+
+  const handleAddNote = async () => {
+    if (!inspectUser || newNote.trim().length < 2) return
+    setSavingNote(true)
+    onError(null)
+    try {
+      const created = await createStudentNoteAdmin(currentUserId, inspectUser.id, newNote)
+      setStudentNotes((prev) => [created, ...prev])
+      setNewNote('')
+    } catch (err) {
+      onError(err instanceof Error ? err.message : 'Could not save admin note.')
+    } finally {
+      setSavingNote(false)
+    }
+  }
+
+  const handleDeleteNote = async (noteId: string) => {
+    const prev = studentNotes
+    setStudentNotes((curr) => curr.filter((n) => n.id !== noteId))
+    try {
+      await deleteStudentNoteAdmin(noteId)
+    } catch (err) {
+      setStudentNotes(prev)
+      onError(err instanceof Error ? err.message : 'Could not delete admin note.')
+    }
+  }
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -431,6 +490,65 @@ export function AdminUsersPanel({
                     </div>
                   )}
                 </div>
+                <div>
+                  <h4 className="mb-2 flex items-center gap-1.5 font-semibold text-slate-800 dark:text-slate-200">
+                    <StickyNote className="h-3.5 w-3.5 text-[#087F70] dark:text-[#20A889]" />
+                    <span>Private Admin Notes ({studentNotes.length})</span>
+                  </h4>
+                  <div className="mb-2.5 flex gap-2">
+                    <input
+                      type="text"
+                      value={newNote}
+                      onChange={(e) => setNewNote(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          e.preventDefault()
+                          void handleAddNote()
+                        }
+                      }}
+                      placeholder="Add private note (visible only to admins)…"
+                      className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-slate-900 focus:border-[#087F70] focus:outline-none dark:border-slate-700 dark:bg-[#111815] dark:text-slate-100"
+                    />
+                    <button
+                      type="button"
+                      disabled={savingNote || newNote.trim().length < 2}
+                      onClick={() => void handleAddNote()}
+                      className="cursor-pointer rounded-xl bg-[#087F70] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#06695C] disabled:opacity-50 dark:bg-[#20A889] dark:text-[#111815]"
+                    >
+                      {savingNote ? 'Saving…' : 'Add'}
+                    </button>
+                  </div>
+                  {notesLoading ? (
+                    <p className="text-slate-500">Loading notes…</p>
+                  ) : studentNotes.length === 0 ? (
+                    <p className="text-slate-500">No private admin notes yet.</p>
+                  ) : (
+                    <div className="space-y-1.5">
+                      {studentNotes.map((n) => (
+                        <div
+                          key={n.id}
+                          className="flex items-start justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 dark:border-slate-800 dark:bg-[#222D27]/60"
+                        >
+                          <div>
+                            <p className="text-slate-800 dark:text-slate-100">{n.note}</p>
+                            <p className="mt-0.5 text-[10px] text-slate-500">
+                              {new Date(n.created_at).toLocaleString()}
+                            </p>
+                          </div>
+                          <button
+                            type="button"
+                            aria-label="Delete note"
+                            onClick={() => void handleDeleteNote(n.id)}
+                            className="cursor-pointer rounded p-1 text-slate-400 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/40"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
                 <div>
                   <h4 className="mb-2 font-semibold text-slate-800 dark:text-slate-200">
                     Activity & Audit Timeline ({userLogs.length})

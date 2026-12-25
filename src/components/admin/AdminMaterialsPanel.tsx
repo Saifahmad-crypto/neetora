@@ -4,52 +4,42 @@ import {
   ExternalLink,
   FileText,
   FolderPlus,
+  Loader2,
   Search,
   Trash2,
 } from 'lucide-react'
+import { useAuth } from '../../context/AuthContext'
+import {
+  createStudyMaterialAdmin,
+  deleteStudyMaterialAdmin,
+  fetchStudyMaterialsAdmin,
+  updateStudyMaterialStatusAdmin,
+  type StudyMaterialCategory,
+  type StudyMaterialRow,
+  type StudyMaterialStatus,
+} from '../../services/adminService'
 import type { NeetSubject } from '../../types/database'
 import { showToast } from '../ui/Toast'
 
-export interface StudyMaterialItem {
-  id: string
-  title: string
-  subject: NeetSubject
-  chapter: string
-  category: 'Notes PDF' | 'Formula Sheet' | 'Revision Deck' | 'Practice Sheet'
-  url: string
-  status: 'published' | 'draft' | 'scheduled'
-  releaseDate: string
-  createdAt: string
-}
-
-const STORAGE_KEY = 'neetora_admin_study_materials_v1'
 const SUBJECTS: NeetSubject[] = ['Physics', 'Chemistry', 'Biology']
-const CATEGORIES: StudyMaterialItem['category'][] = [
+const CATEGORIES: StudyMaterialCategory[] = [
   'Notes PDF',
   'Formula Sheet',
   'Revision Deck',
   'Practice Sheet',
 ]
 
-function loadMaterials(): StudyMaterialItem[] {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY)
-    if (!raw) return []
-    const parsed = JSON.parse(raw)
-    return Array.isArray(parsed) ? (parsed as StudyMaterialItem[]) : []
-  } catch {
-    return []
-  }
-}
-
 export function AdminMaterialsPanel() {
-  const [items, setItems] = useState<StudyMaterialItem[]>(loadMaterials)
+  const { user } = useAuth()
+  const [items, setItems] = useState<StudyMaterialRow[]>([])
+  const [loading, setLoading] = useState(true)
+  const [saving, setSaving] = useState(false)
   const [title, setTitle] = useState('')
   const [subject, setSubject] = useState<NeetSubject>('Biology')
   const [chapter, setChapter] = useState('')
-  const [category, setCategory] = useState<StudyMaterialItem['category']>('Notes PDF')
+  const [category, setCategory] = useState<StudyMaterialCategory>('Notes PDF')
   const [url, setUrl] = useState('')
-  const [status, setStatus] = useState<StudyMaterialItem['status']>('published')
+  const [status, setStatus] = useState<StudyMaterialStatus>('published')
   const [releaseDate, setReleaseDate] = useState(() =>
     new Date().toISOString().slice(0, 10),
   )
@@ -58,14 +48,26 @@ export function AdminMaterialsPanel() {
   const [formError, setFormError] = useState<string | null>(null)
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(items))
-    } catch {
-      // ignore storage quota errors
+    let active = true
+    setLoading(true)
+    fetchStudyMaterialsAdmin()
+      .then((rows) => {
+        if (active) setItems(rows)
+      })
+      .catch((err) => {
+        if (active) {
+          setFormError(err instanceof Error ? err.message : 'Failed to load study materials.')
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+    return () => {
+      active = false
     }
-  }, [items])
+  }, [])
 
-  const handleAdd = (e: FormEvent) => {
+  const handleAdd = async (e: FormEvent) => {
     e.preventDefault()
     setFormError(null)
     if (title.trim().length < 3) {
@@ -81,39 +83,52 @@ export function AdminMaterialsPanel() {
       return
     }
 
-    const next: StudyMaterialItem = {
-      id: `mat-${Date.now()}`,
-      title: title.trim(),
-      subject,
-      chapter: chapter.trim(),
-      category,
-      url: url.trim(),
-      status,
-      releaseDate,
-      createdAt: new Date().toISOString(),
+    setSaving(true)
+    try {
+      const created = await createStudyMaterialAdmin(user?.id ?? null, {
+        title,
+        subject,
+        chapter,
+        category,
+        url: url.trim() || null,
+        status,
+        release_date: releaseDate,
+      })
+      setItems((prev) => [created, ...prev])
+      setTitle('')
+      setChapter('')
+      setUrl('')
+      showToast('Study material saved to Supabase')
+    } catch (err) {
+      setFormError(err instanceof Error ? err.message : 'Could not save study material.')
+    } finally {
+      setSaving(false)
     }
-    setItems((prev) => [next, ...prev])
-    setTitle('')
-    setChapter('')
-    setUrl('')
-    showToast('Study material saved')
   }
 
-  const togglePublish = (id: string) => {
-    setItems((prev) =>
-      prev.map((m) =>
-        m.id === id
-          ? { ...m, status: m.status === 'published' ? 'draft' : 'published' }
-          : m,
-      ),
-    )
-    showToast('Publication status updated')
+  const togglePublish = async (id: string, current: StudyMaterialStatus) => {
+    const next: StudyMaterialStatus = current === 'published' ? 'draft' : 'published'
+    setItems((prev) => prev.map((m) => (m.id === id ? { ...m, status: next } : m)))
+    try {
+      await updateStudyMaterialStatusAdmin(user?.id ?? null, id, next)
+      showToast('Publication status updated')
+    } catch (err) {
+      setItems((prev) => prev.map((m) => (m.id === id ? { ...m, status: current } : m)))
+      showToast(err instanceof Error ? err.message : 'Update failed', 'error')
+    }
   }
 
-  const handleDelete = (id: string, itemTitle: string) => {
+  const handleDelete = async (id: string, itemTitle: string) => {
     if (!window.confirm(`Delete "${itemTitle}"?`)) return
+    const prevItems = items
     setItems((prev) => prev.filter((m) => m.id !== id))
-    showToast('Material removed', 'info')
+    try {
+      await deleteStudyMaterialAdmin(user?.id ?? null, id)
+      showToast('Material removed', 'info')
+    } catch (err) {
+      setItems(prevItems)
+      showToast(err instanceof Error ? err.message : 'Delete failed', 'error')
+    }
   }
 
   const filtered = useMemo(() => {
@@ -175,7 +190,7 @@ export function AdminMaterialsPanel() {
           </select>
           <select
             value={category}
-            onChange={(e) => setCategory(e.target.value as StudyMaterialItem['category'])}
+            onChange={(e) => setCategory(e.target.value as StudyMaterialCategory)}
             aria-label="Material category"
             className="rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] px-3 py-2 text-xs text-[#171B1A] focus:border-[#087F70] focus:outline-none dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2]"
           >
@@ -193,7 +208,7 @@ export function AdminMaterialsPanel() {
           <div className="flex gap-2">
             <select
               value={status}
-              onChange={(e) => setStatus(e.target.value as StudyMaterialItem['status'])}
+              onChange={(e) => setStatus(e.target.value as StudyMaterialStatus)}
               aria-label="Release status"
               className="flex-1 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] px-2.5 py-2 text-xs text-[#171B1A] focus:border-[#087F70] focus:outline-none dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2]"
             >
@@ -213,13 +228,15 @@ export function AdminMaterialsPanel() {
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
           <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
-            Stored locally now; run <code>supabase/admin_portal_upgrade.sql</code> when ready to sync across admins.
+            Synced directly with Supabase (<code>public.study_materials</code>).
           </p>
           <button
             type="submit"
-            className="cursor-pointer rounded-xl bg-[#087F70] px-4 py-2 text-xs font-semibold text-white hover:bg-[#06695C] dark:bg-[#20A889] dark:text-[#111815]"
+            disabled={saving}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#087F70] px-4 py-2 text-xs font-semibold text-white hover:bg-[#06695C] disabled:opacity-60 dark:bg-[#20A889] dark:text-[#111815]"
           >
-            Save Material
+            {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+            <span>{saving ? 'Saving…' : 'Save Material'}</span>
           </button>
         </div>
       </form>
@@ -255,7 +272,12 @@ export function AdminMaterialsPanel() {
           </div>
         </div>
 
-        {filtered.length === 0 ? (
+        {loading ? (
+          <div className="mt-4 flex items-center justify-center gap-2 rounded-xl border border-dashed border-[#D5DFD9] p-6 text-xs text-[#434D48] dark:border-[#344139] dark:text-[#AAB7AE]">
+            <Loader2 className="h-4 w-4 animate-spin" />
+            <span>Loading study materials…</span>
+          </div>
+        ) : filtered.length === 0 ? (
           <p className="mt-4 rounded-xl border border-dashed border-[#D5DFD9] p-6 text-center text-xs text-[#434D48] dark:border-[#344139] dark:text-[#AAB7AE]">
             No study materials added yet. Add your first PDF, formula sheet, or revision deck above.
           </p>
@@ -279,7 +301,7 @@ export function AdminMaterialsPanel() {
                     <span>{m.chapter}</span>
                     <span>·</span>
                     <Calendar className="h-3 w-3" />
-                    <span>Release: {m.releaseDate}</span>
+                    <span>Release: {m.release_date}</span>
                   </p>
                 </div>
 
@@ -296,7 +318,7 @@ export function AdminMaterialsPanel() {
                   )}
                   <button
                     type="button"
-                    onClick={() => togglePublish(m.id)}
+                    onClick={() => togglePublish(m.id, m.status)}
                     className={`cursor-pointer rounded-lg px-2.5 py-1 font-semibold capitalize ${
                       m.status === 'published'
                         ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'

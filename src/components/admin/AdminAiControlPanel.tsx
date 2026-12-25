@@ -1,5 +1,10 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { Bot, Check, RotateCcw } from 'lucide-react'
+import { Bot, Check, Loader2, RotateCcw } from 'lucide-react'
+import { useAuth } from '../../context/AuthContext'
+import {
+  fetchAiTutorSettingsAdmin,
+  saveAiTutorSettingsAdmin,
+} from '../../services/adminService'
 import type { NeetSubject } from '../../types/database'
 import { SquashToggle } from '../ui/MotionPrimitives'
 import { showToast } from '../ui/Toast'
@@ -25,7 +30,7 @@ const DEFAULT_CONFIG: AiControlConfig = {
   },
 }
 
-function loadConfig(): AiControlConfig {
+function loadLocalConfig(): AiControlConfig {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (!raw) return DEFAULT_CONFIG
@@ -44,8 +49,44 @@ function loadConfig(): AiControlConfig {
 }
 
 export function AdminAiControlPanel() {
-  const [config, setConfig] = useState<AiControlConfig>(loadConfig)
+  const { user } = useAuth()
+  const [config, setConfig] = useState<AiControlConfig>(loadLocalConfig)
+  const [loading, setLoading] = useState(true)
+  const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState(false)
+
+  useEffect(() => {
+    let active = true
+    setLoading(true)
+    fetchAiTutorSettingsAdmin()
+      .then((row) => {
+        if (!active || !row) return
+        const next: AiControlConfig = {
+          enabled: row.enabled,
+          guestDailyLimit: row.guest_daily_limit,
+          studentDailyLimit: row.student_daily_limit,
+          instructions: {
+            ...DEFAULT_CONFIG.instructions,
+            ...(row.instructions ?? {}),
+          },
+        }
+        setConfig(next)
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(next))
+        } catch {
+          // ignore
+        }
+      })
+      .catch((err) => {
+        if (active) showToast(err instanceof Error ? err.message : 'Could not load AI settings', 'error')
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+    return () => {
+      active = false
+    }
+  }, [])
 
   useEffect(() => {
     if (!saved) return
@@ -53,15 +94,28 @@ export function AdminAiControlPanel() {
     return () => window.clearTimeout(t)
   }, [saved])
 
-  const handleSave = (e: FormEvent) => {
+  const handleSave = async (e: FormEvent) => {
     e.preventDefault()
+    setSaving(true)
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(config))
-      window.dispatchEvent(new Event('neetora-ai-config-updated'))
+      await saveAiTutorSettingsAdmin(user?.id ?? null, {
+        enabled: config.enabled,
+        guest_daily_limit: config.guestDailyLimit,
+        student_daily_limit: config.studentDailyLimit,
+        instructions: config.instructions,
+      })
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(config))
+        window.dispatchEvent(new Event('neetora-ai-config-updated'))
+      } catch {
+        // ignore
+      }
       setSaved(true)
-      showToast('AI Tutor controls updated')
-    } catch {
-      showToast('Could not save AI config', 'error')
+      showToast('AI Tutor settings synced to Supabase')
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Could not save AI config', 'error')
+    } finally {
+      setSaving(false)
     }
   }
 
@@ -170,10 +224,15 @@ export function AdminAiControlPanel() {
           </button>
           <button
             type="submit"
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#087F70] px-4 py-2 text-xs font-semibold text-white hover:bg-[#06695C] dark:bg-[#20A889] dark:text-[#111815]"
+            disabled={saving || loading}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#087F70] px-4 py-2 text-xs font-semibold text-white hover:bg-[#06695C] disabled:opacity-60 dark:bg-[#20A889] dark:text-[#111815]"
           >
-            {saved && <Check className="h-3.5 w-3.5" />}
-            <span>{saved ? 'Saved' : 'Save AI Settings'}</span>
+            {saving ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            ) : saved ? (
+              <Check className="h-3.5 w-3.5" />
+            ) : null}
+            <span>{saving ? 'Saving…' : saved ? 'Synced' : 'Save AI Settings'}</span>
           </button>
         </div>
       </section>

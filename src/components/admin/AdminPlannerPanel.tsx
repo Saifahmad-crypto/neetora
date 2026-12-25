@@ -1,63 +1,88 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { CalendarDays, CheckCircle2, Plus, Trash2 } from 'lucide-react'
+import { CalendarDays, CheckCircle2, Loader2, Plus, Trash2 } from 'lucide-react'
+import { useAuth } from '../../context/AuthContext'
+import {
+  createAcademicTargetAdmin,
+  deleteAcademicTargetAdmin,
+  fetchAcademicTargetsAdmin,
+  toggleAcademicTargetAdmin,
+  type AcademicTargetCadence,
+  type AcademicTargetRow,
+} from '../../services/adminService'
 import type { NeetSubject } from '../../types/database'
 import { showToast } from '../ui/Toast'
 
-interface AcademicTargetItem {
-  id: string
-  title: string
-  cadence: 'daily' | 'weekly' | 'monthly'
-  subject: NeetSubject | 'All'
-  deadline: string
-  done: boolean
-}
-
-const STORAGE_KEY = 'neetora_admin_academic_targets_v1'
-
-function loadTargets(): AcademicTargetItem[] {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY)
-    if (!raw) return []
-    const parsed = JSON.parse(raw)
-    return Array.isArray(parsed) ? (parsed as AcademicTargetItem[]) : []
-  } catch {
-    return []
-  }
-}
-
 export function AdminPlannerPanel() {
-  const [targets, setTargets] = useState<AcademicTargetItem[]>(loadTargets)
+  const { user } = useAuth()
+  const [targets, setTargets] = useState<AcademicTargetRow[]>([])
+  const [loading, setLoading] = useState(true)
+  const [saving, setSaving] = useState(false)
   const [title, setTitle] = useState('')
-  const [cadence, setCadence] = useState<AcademicTargetItem['cadence']>('weekly')
+  const [cadence, setCadence] = useState<AcademicTargetCadence>('weekly')
   const [subject, setSubject] = useState<NeetSubject | 'All'>('Biology')
   const [deadline, setDeadline] = useState(() =>
     new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10),
   )
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(targets))
-    } catch {
-      // ignore
+    let active = true
+    setLoading(true)
+    fetchAcademicTargetsAdmin()
+      .then((rows) => {
+        if (active) setTargets(rows)
+      })
+      .catch((err) => {
+        if (active) showToast(err instanceof Error ? err.message : 'Failed to load targets', 'error')
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+    return () => {
+      active = false
     }
-  }, [targets])
+  }, [])
 
-  const handleAdd = (e: FormEvent) => {
+  const handleAdd = async (e: FormEvent) => {
     e.preventDefault()
     if (title.trim().length < 3) return
-    setTargets((prev) => [
-      {
-        id: `tgt-${Date.now()}`,
-        title: title.trim(),
+    setSaving(true)
+    try {
+      const created = await createAcademicTargetAdmin(user?.id ?? null, {
+        title,
         cadence,
         subject,
         deadline,
-        done: false,
-      },
-      ...prev,
-    ])
-    setTitle('')
-    showToast('Academic target scheduled')
+      })
+      setTargets((prev) => [created, ...prev])
+      setTitle('')
+      showToast('Academic target saved to Supabase')
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Could not save target', 'error')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  const handleToggle = async (t: AcademicTargetRow) => {
+    const next = !t.done
+    setTargets((prev) => prev.map((x) => (x.id === t.id ? { ...x, done: next } : x)))
+    try {
+      await toggleAcademicTargetAdmin(t.id, next)
+    } catch (err) {
+      setTargets((prev) => prev.map((x) => (x.id === t.id ? { ...x, done: t.done } : x)))
+      showToast(err instanceof Error ? err.message : 'Update failed', 'error')
+    }
+  }
+
+  const handleDelete = async (id: string) => {
+    const prev = targets
+    setTargets((curr) => curr.filter((x) => x.id !== id))
+    try {
+      await deleteAcademicTargetAdmin(id)
+    } catch (err) {
+      setTargets(prev)
+      showToast(err instanceof Error ? err.message : 'Delete failed', 'error')
+    }
   }
 
   const completed = targets.filter((t) => t.done).length
@@ -111,7 +136,7 @@ export function AdminPlannerPanel() {
           />
           <select
             value={cadence}
-            onChange={(e) => setCadence(e.target.value as AcademicTargetItem['cadence'])}
+            onChange={(e) => setCadence(e.target.value as AcademicTargetCadence)}
             aria-label="Target cadence"
             className="rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] px-3 py-2 text-xs text-[#171B1A] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2]"
           >
@@ -140,9 +165,10 @@ export function AdminPlannerPanel() {
             />
             <button
               type="submit"
-              className="inline-flex cursor-pointer items-center gap-1 rounded-xl bg-[#087F70] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#06695C] dark:bg-[#20A889] dark:text-[#111815]"
+              disabled={saving}
+              className="inline-flex cursor-pointer items-center gap-1 rounded-xl bg-[#087F70] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#06695C] disabled:opacity-60 dark:bg-[#20A889] dark:text-[#111815]"
             >
-              <Plus className="h-3.5 w-3.5" /> Add
+              {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Plus className="h-3.5 w-3.5" />} Add
             </button>
           </div>
         </div>
@@ -152,7 +178,12 @@ export function AdminPlannerPanel() {
         <h3 className="text-sm font-bold text-[#171B1A] dark:text-[#F1F5F2]">
           Scheduled Targets &amp; Deadlines
         </h3>
-        {targets.length === 0 ? (
+        {loading ? (
+          <div className="mt-3 flex items-center justify-center gap-2 rounded-xl border border-dashed border-[#D5DFD9] p-6 text-xs text-[#434D48] dark:border-[#344139] dark:text-[#AAB7AE]">
+            <Loader2 className="h-4 w-4 animate-spin" />
+            <span>Loading academic targets…</span>
+          </div>
+        ) : targets.length === 0 ? (
           <p className="mt-3 rounded-xl border border-dashed border-[#D5DFD9] p-6 text-center text-xs text-[#434D48] dark:border-[#344139] dark:text-[#AAB7AE]">
             No academic milestones scheduled yet.
           </p>
@@ -162,11 +193,7 @@ export function AdminPlannerPanel() {
               <li key={t.id} className="flex items-center justify-between gap-3 py-3 text-xs">
                 <button
                   type="button"
-                  onClick={() =>
-                    setTargets((prev) =>
-                      prev.map((x) => (x.id === t.id ? { ...x, done: !x.done } : x)),
-                    )
-                  }
+                  onClick={() => handleToggle(t)}
                   className="flex flex-1 cursor-pointer items-center gap-2.5 text-left"
                 >
                   <CheckCircle2
@@ -186,7 +213,7 @@ export function AdminPlannerPanel() {
                 <button
                   type="button"
                   aria-label={`Delete ${t.title}`}
-                  onClick={() => setTargets((prev) => prev.filter((x) => x.id !== t.id))}
+                  onClick={() => handleDelete(t.id)}
                   className="cursor-pointer rounded-lg p-1.5 text-[#434D48] hover:bg-red-50 hover:text-red-600 dark:text-[#AAB7AE]"
                 >
                   <Trash2 className="h-4 w-4" />

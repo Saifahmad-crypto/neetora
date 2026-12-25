@@ -413,3 +413,282 @@ export async function updateFeedbackStatus(
     .eq('id', id)
   if (error) throw new Error(error.message)
 }
+
+/* -------------------------------------------------------------------------- */
+/* Study Materials (public.study_materials)                                   */
+/* -------------------------------------------------------------------------- */
+
+export type StudyMaterialCategory =
+  | 'Notes PDF'
+  | 'Formula Sheet'
+  | 'Revision Deck'
+  | 'Practice Sheet'
+
+export type StudyMaterialStatus = 'published' | 'draft' | 'scheduled'
+
+export interface StudyMaterialRow {
+  id: string
+  title: string
+  subject: NeetSubject
+  chapter: string
+  category: StudyMaterialCategory
+  url: string | null
+  status: StudyMaterialStatus
+  release_date: string
+  created_by: string | null
+  created_at: string
+}
+
+export async function fetchStudyMaterialsAdmin(): Promise<StudyMaterialRow[]> {
+  const supabase = getSupabaseClient()
+  const { data, error } = await supabase
+    .from('study_materials')
+    .select('*')
+    .order('created_at', { ascending: false })
+  if (error) throw new Error(error.message)
+  return (data ?? []) as StudyMaterialRow[]
+}
+
+export async function createStudyMaterialAdmin(
+  actorId: string | null,
+  input: {
+    title: string
+    subject: NeetSubject
+    chapter: string
+    category: StudyMaterialCategory
+    url: string | null
+    status: StudyMaterialStatus
+    release_date: string
+  },
+): Promise<StudyMaterialRow> {
+  const supabase = getSupabaseClient()
+  const { data, error } = await supabase
+    .from('study_materials')
+    .insert({
+      title: input.title.trim(),
+      subject: input.subject,
+      chapter: input.chapter.trim(),
+      category: input.category,
+      url: input.url?.trim() || null,
+      status: input.status,
+      release_date: input.release_date,
+      created_by: actorId,
+    })
+    .select('*')
+    .single()
+  if (error) throw new Error(error.message)
+  if (actorId) {
+    await logAdminAction(actorId, 'material.created', 'study_material', data.id, {
+      subject: input.subject,
+      status: input.status,
+    })
+  }
+  return data as StudyMaterialRow
+}
+
+export async function updateStudyMaterialStatusAdmin(
+  actorId: string | null,
+  id: string,
+  status: StudyMaterialStatus,
+): Promise<void> {
+  const supabase = getSupabaseClient()
+  const { error } = await supabase
+    .from('study_materials')
+    .update({ status })
+    .eq('id', id)
+  if (error) throw new Error(error.message)
+  if (actorId) {
+    await logAdminAction(actorId, 'material.status.updated', 'study_material', id, { status })
+  }
+}
+
+export async function deleteStudyMaterialAdmin(
+  actorId: string | null,
+  id: string,
+): Promise<void> {
+  const supabase = getSupabaseClient()
+  const { error } = await supabase.from('study_materials').delete().eq('id', id)
+  if (error) throw new Error(error.message)
+  if (actorId) {
+    await logAdminAction(actorId, 'material.deleted', 'study_material', id)
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Academic Targets (public.academic_targets)                                 */
+/* -------------------------------------------------------------------------- */
+
+export type AcademicTargetCadence = 'daily' | 'weekly' | 'monthly'
+
+export interface AcademicTargetRow {
+  id: string
+  title: string
+  cadence: AcademicTargetCadence
+  subject: NeetSubject | 'All'
+  deadline: string
+  done: boolean
+  created_by: string | null
+  created_at: string
+}
+
+export async function fetchAcademicTargetsAdmin(): Promise<AcademicTargetRow[]> {
+  const supabase = getSupabaseClient()
+  const { data, error } = await supabase
+    .from('academic_targets')
+    .select('*')
+    .order('created_at', { ascending: false })
+  if (error) throw new Error(error.message)
+  return (data ?? []) as AcademicTargetRow[]
+}
+
+export async function createAcademicTargetAdmin(
+  actorId: string | null,
+  input: {
+    title: string
+    cadence: AcademicTargetCadence
+    subject: NeetSubject | 'All'
+    deadline: string
+  },
+): Promise<AcademicTargetRow> {
+  const supabase = getSupabaseClient()
+  const { data, error } = await supabase
+    .from('academic_targets')
+    .insert({
+      title: input.title.trim(),
+      cadence: input.cadence,
+      subject: input.subject,
+      deadline: input.deadline,
+      done: false,
+      created_by: actorId,
+    })
+    .select('*')
+    .single()
+  if (error) throw new Error(error.message)
+  return data as AcademicTargetRow
+}
+
+export async function toggleAcademicTargetAdmin(
+  id: string,
+  done: boolean,
+): Promise<void> {
+  const supabase = getSupabaseClient()
+  const { error } = await supabase
+    .from('academic_targets')
+    .update({ done })
+    .eq('id', id)
+  if (error) throw new Error(error.message)
+}
+
+export async function deleteAcademicTargetAdmin(id: string): Promise<void> {
+  const supabase = getSupabaseClient()
+  const { error } = await supabase.from('academic_targets').delete().eq('id', id)
+  if (error) throw new Error(error.message)
+}
+
+/* -------------------------------------------------------------------------- */
+/* AI Tutor Settings (public.ai_tutor_settings)                               */
+/* -------------------------------------------------------------------------- */
+
+export interface AiTutorSettingsRow {
+  id: number
+  enabled: boolean
+  guest_daily_limit: number
+  student_daily_limit: number
+  instructions: Record<NeetSubject | 'General', string>
+  updated_at: string
+}
+
+export async function fetchAiTutorSettingsAdmin(): Promise<AiTutorSettingsRow | null> {
+  const supabase = getSupabaseClient()
+  const { data, error } = await supabase
+    .from('ai_tutor_settings')
+    .select('*')
+    .eq('id', 1)
+    .maybeSingle()
+  if (error) throw new Error(error.message)
+  return (data as AiTutorSettingsRow | null) ?? null
+}
+
+export async function saveAiTutorSettingsAdmin(
+  actorId: string | null,
+  input: {
+    enabled: boolean
+    guest_daily_limit: number
+    student_daily_limit: number
+    instructions: Record<NeetSubject | 'General', string>
+  },
+): Promise<AiTutorSettingsRow> {
+  const supabase = getSupabaseClient()
+  const { data, error } = await supabase
+    .from('ai_tutor_settings')
+    .upsert({
+      id: 1,
+      enabled: input.enabled,
+      guest_daily_limit: input.guest_daily_limit,
+      student_daily_limit: input.student_daily_limit,
+      instructions: input.instructions,
+      updated_at: new Date().toISOString(),
+    })
+    .select('*')
+    .single()
+  if (error) throw new Error(error.message)
+  if (actorId) {
+    await logAdminAction(actorId, 'ai_tutor.settings.updated', 'ai_tutor_settings', '1', {
+      enabled: input.enabled,
+      guest_daily_limit: input.guest_daily_limit,
+      student_daily_limit: input.student_daily_limit,
+    })
+  }
+  return data as AiTutorSettingsRow
+}
+
+/* -------------------------------------------------------------------------- */
+/* Private Admin Student Notes (public.admin_student_notes)                   */
+/* -------------------------------------------------------------------------- */
+
+export interface AdminStudentNoteRow {
+  id: string
+  student_id: string
+  author_id: string | null
+  note: string
+  created_at: string
+}
+
+export async function fetchStudentNotesAdmin(
+  studentId: string,
+): Promise<AdminStudentNoteRow[]> {
+  const supabase = getSupabaseClient()
+  const { data, error } = await supabase
+    .from('admin_student_notes')
+    .select('*')
+    .eq('student_id', studentId)
+    .order('created_at', { ascending: false })
+  if (error) throw new Error(error.message)
+  return (data ?? []) as AdminStudentNoteRow[]
+}
+
+export async function createStudentNoteAdmin(
+  authorId: string,
+  studentId: string,
+  note: string,
+): Promise<AdminStudentNoteRow> {
+  const supabase = getSupabaseClient()
+  const { data, error } = await supabase
+    .from('admin_student_notes')
+    .insert({
+      student_id: studentId,
+      author_id: authorId,
+      note: note.trim(),
+    })
+    .select('*')
+    .single()
+  if (error) throw new Error(error.message)
+  await logAdminAction(authorId, 'student.note.added', 'student_profile', studentId)
+  return data as AdminStudentNoteRow
+}
+
+export async function deleteStudentNoteAdmin(id: string): Promise<void> {
+  const supabase = getSupabaseClient()
+  const { error } = await supabase.from('admin_student_notes').delete().eq('id', id)
+  if (error) throw new Error(error.message)
+}

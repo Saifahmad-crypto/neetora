@@ -30,7 +30,6 @@ import {
 } from 'lucide-react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { StudyTimerPill } from '../dashboard/StudyTimerPill'
-import { InstallPwaBanner } from '../dashboard/InstallPwaBanner'
 import { BackToTopButton } from './BackToTopButton'
 import { useAuth } from '../../context/AuthContext'
 import { useTheme } from '../../context/ThemeContext'
@@ -718,7 +717,6 @@ export function AppShell({
           )}
 
           <main className="mt-6 flex-1">
-            <InstallPwaBanner />
             {children}
           </main>
           <BackToTopButton />

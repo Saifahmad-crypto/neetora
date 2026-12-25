@@ -473,10 +473,10 @@ export function DashboardPage() {
               role="tab"
               aria-selected={dashTab === t.id}
               onClick={() => handleTabChange(t.id)}
-              className={`cursor-pointer border-b-2 pb-2.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+              className={`cursor-pointer border-b-2 pb-2.5 text-sm font-semibold transition-colors whitespace-nowrap ${
                 dashTab === t.id
                   ? 'border-[#087F70] text-[#087F70] dark:border-emerald-400 dark:text-emerald-400'
-                  : 'border-transparent text-[#434D48] hover:text-[#171B1A] dark:text-slate-300'
+                  : 'border-transparent text-[#2E3732] hover:text-[#171B1A] dark:text-slate-300'
               }`}
             >
               {t.label}
@@ -497,44 +497,44 @@ export function DashboardPage() {
         >
           {/* First-time User Editorial Onboarding OR Active Status Strip */}
           {isFirstTimeUser ? (
-            <section className="divide-y divide-slate-200/80 border-b border-slate-200/80 dark:divide-slate-800 dark:border-slate-800">
-              <div className="pb-3">
-                <h2 className="text-sm font-semibold text-[#111315] dark:text-white">
+            <section className="divide-y divide-[#D5DFD9] border-b border-[#D5DFD9] dark:divide-slate-800 dark:border-slate-800">
+              <div className="pb-3.5">
+                <h2 className="text-base font-bold text-[#171B1A] dark:text-white">
                   Get Started
                 </h2>
-                <p className="mt-0.5 text-xs text-[#434D48] dark:text-slate-400">
+                <p className="mt-1 text-sm text-[#2E3732] dark:text-slate-300">
                   Solve your first set to unlock progress analytics.
                 </p>
               </div>
               <Link
                 to="/ncert-practice"
-                className="flex items-center justify-between py-3 text-xs transition-colors hover:text-[#087F70] dark:hover:text-emerald-400"
+                className="flex items-center justify-between py-3.5 text-sm transition-colors hover:text-[#087F70] dark:hover:text-emerald-400"
               >
                 <div>
-                  <span className="font-semibold text-[#111315] dark:text-white">1. Pick an NCERT Chapter</span>
-                  <p className="mt-0.5 text-[#434D48] dark:text-slate-400">80 chapters across Bio, Chem &amp; Physics</p>
+                  <span className="font-semibold text-[#171B1A] dark:text-white">1. Pick an NCERT Chapter</span>
+                  <p className="mt-0.5 text-[13px] text-[#2E3732] dark:text-slate-300">80 chapters across Bio, Chem &amp; Physics</p>
                 </div>
-                <span className="font-semibold text-[#087F70] dark:text-emerald-400">Open →</span>
+                <span className="shrink-0 font-semibold text-[#087F70] dark:text-emerald-400">Open →</span>
               </Link>
               <Link
                 to="/ncert-practice?mode=sprint"
-                className="flex items-center justify-between py-3 text-xs transition-colors hover:text-[#087F70] dark:hover:text-emerald-400"
+                className="flex items-center justify-between py-3.5 text-sm transition-colors hover:text-[#087F70] dark:hover:text-emerald-400"
               >
                 <div>
-                  <span className="font-semibold text-[#111315] dark:text-white">2. Try 5-Min Sprint</span>
-                  <p className="mt-0.5 text-[#434D48] dark:text-slate-400">10 mixed PYQs to start your streak</p>
+                  <span className="font-semibold text-[#171B1A] dark:text-white">2. Try 5-Min Sprint</span>
+                  <p className="mt-0.5 text-[13px] text-[#2E3732] dark:text-slate-300">10 mixed PYQs to start your streak</p>
                 </div>
-                <span className="font-semibold text-[#087F70] dark:text-emerald-400">Start →</span>
+                <span className="shrink-0 font-semibold text-[#087F70] dark:text-emerald-400">Start →</span>
               </Link>
               <Link
                 to="/mock-tests"
-                className="flex items-center justify-between py-3 text-xs transition-colors hover:text-[#087F70] dark:hover:text-emerald-400"
+                className="flex items-center justify-between py-3.5 text-sm transition-colors hover:text-[#087F70] dark:hover:text-emerald-400"
               >
                 <div>
-                  <span className="font-semibold text-[#111315] dark:text-white">3. Take a Mini Mock</span>
-                  <p className="mt-0.5 text-[#434D48] dark:text-slate-400">NTA-pattern timer with instant score</p>
+                  <span className="font-semibold text-[#171B1A] dark:text-white">3. Take a Mini Mock</span>
+                  <p className="mt-0.5 text-[13px] text-[#2E3732] dark:text-slate-300">NTA-pattern timer with instant score</p>
                 </div>
-                <span className="font-semibold text-[#087F70] dark:text-emerald-400">Go →</span>
+                <span className="shrink-0 font-semibold text-[#087F70] dark:text-emerald-400">Go →</span>
               </Link>
             </section>
           ) : (
@@ -542,9 +542,9 @@ export function DashboardPage() {
           )}
 
           {/* Compact Editorial Recommended Next List */}
-          <section className="divide-y divide-slate-200/80 border-b border-slate-200/80 dark:divide-slate-800 dark:border-slate-800">
+          <section className="divide-y divide-[#D5DFD9] border-b border-[#D5DFD9] dark:divide-slate-800 dark:border-slate-800">
             <div className="flex items-center justify-between pb-2.5">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.08em] text-[#6b7280] dark:text-slate-400">
+              <h2 className="text-xs font-bold uppercase tracking-[0.08em] text-[#2E3732] dark:text-slate-300">
                 Recommended Next
               </h2>
               <span className="text-xs font-semibold tabular-nums text-[#087F70] dark:text-emerald-400">
@@ -581,10 +581,10 @@ export function DashboardPage() {
                         )}
                       </span>
                       <div>
-                        <h3 className="text-[13px] font-semibold text-[#111111] dark:text-white">
+                        <h3 className="text-sm font-semibold text-[#171B1A] dark:text-white">
                           {item.title}
                         </h3>
-                        <p className="mt-0.5 text-[11px] text-[#6b7280] dark:text-slate-400">
+                        <p className="mt-0.5 text-[13px] text-[#2E3732] dark:text-slate-300">
                           {item.description}
                         </p>
                       </div>

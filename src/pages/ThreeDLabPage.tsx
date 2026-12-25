@@ -1,5 +1,5 @@
-import { lazy, Suspense, useMemo, useState } from 'react'
-import { ChevronDown, ChevronUp, RotateCcw } from 'lucide-react'
+import { ChevronDown, ChevronUp, Maximize2, Minimize2, RotateCcw } from 'lucide-react'
+import { useEffect, useRef, lazy, Suspense, useMemo, useState } from 'react'
 import { AppShell } from '../components/layout/AppShell'
 import { useTheme } from '../context/ThemeContext'
 import {
@@ -25,6 +25,47 @@ export function ThreeDLabPage() {
   const [showLonePairs, setShowLonePairs] = useState<boolean>(true)
   const [resetTrigger, setResetTrigger] = useState<number>(0)
   const [mobileSheetOpen, setMobileSheetOpen] = useState<boolean>(false)
+  const [isFullscreen, setIsFullscreen] = useState<boolean>(false)
+  const canvasCardRef = useRef<HTMLDivElement | null>(null)
+
+  useEffect(() => {
+    const onFsChange = () => {
+      if (!document.fullscreenElement) {
+        setIsFullscreen(false)
+      }
+    }
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isFullscreen) {
+        setIsFullscreen(false)
+        if (document.fullscreenElement) {
+          document.exitFullscreen().catch(() => {})
+        }
+      }
+    }
+    document.addEventListener('fullscreenchange', onFsChange)
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('fullscreenchange', onFsChange)
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [isFullscreen])
+
+  const handleToggleFullscreen = async () => {
+    if (isFullscreen) {
+      setIsFullscreen(false)
+      if (document.fullscreenElement) {
+        await document.exitFullscreen().catch(() => {})
+      }
+      return
+    }
+    setIsFullscreen(true)
+    const el = canvasCardRef.current
+    if (el && typeof el.requestFullscreen === 'function') {
+      await el.requestFullscreen().catch(() => {
+        // Fallback to CSS fixed-viewport fullscreen (e.g., iOS Safari)
+      })
+    }
+  }
 
   const validLonePairs = useMemo(
     () => getValidLonePairsForBondPairs(bondPairs),
@@ -235,8 +276,15 @@ export function ThreeDLabPage() {
             {simulatorOpen && (
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
                 {/* Large 3D Canvas */}
-                <div className="relative overflow-hidden rounded-xl border border-[#D5DFD9] bg-[#F3F7F4] lg:col-span-8 dark:border-[#344139] dark:bg-[#141C18]">
-                  <div className="flex items-center justify-between border-b border-[#D5DFD9] bg-white px-4 py-2.5 dark:border-[#344139] dark:bg-[#19221E]">
+                <div
+                  ref={canvasCardRef}
+                  className={
+                    isFullscreen
+                      ? 'fixed inset-0 z-50 flex flex-col overflow-hidden bg-[#F3F7F4] dark:bg-[#141C18]'
+                      : 'relative overflow-hidden rounded-xl border border-[#D5DFD9] bg-[#F3F7F4] lg:col-span-8 dark:border-[#344139] dark:bg-[#141C18]'
+                  }
+                >
+                  <div className="flex items-center justify-between gap-2 border-b border-[#D5DFD9] bg-white px-4 py-2.5 dark:border-[#344139] dark:bg-[#19221E]">
                     <div className="min-w-0">
                       <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
                         {activeEntry.shapeName}
@@ -246,17 +294,41 @@ export function ThreeDLabPage() {
                         {activeEntry.hybridisation} · {activeEntry.bondAngle}
                       </p>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => setResetTrigger((n) => n + 1)}
-                      className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] px-2.5 py-1.5 text-xs font-medium text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2] dark:hover:bg-[#222D27]"
-                    >
-                      <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Reset view</span>
-                    </button>
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setResetTrigger((n) => n + 1)}
+                        className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] px-2.5 py-1.5 text-xs font-medium text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2] dark:hover:bg-[#222D27]"
+                      >
+                        <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span className="hidden sm:inline">Reset view</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => void handleToggleFullscreen()}
+                        aria-label={isFullscreen ? 'Exit fullscreen' : 'Open fullscreen'}
+                        title={isFullscreen ? 'Exit fullscreen (Esc)' : 'Fullscreen'}
+                        className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] px-2.5 py-1.5 text-xs font-medium text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2] dark:hover:bg-[#222D27]"
+                      >
+                        {isFullscreen ? (
+                          <Minimize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        ) : (
+                          <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        )}
+                        <span className="hidden sm:inline">
+                          {isFullscreen ? 'Exit' : 'Fullscreen'}
+                        </span>
+                      </button>
+                    </div>
                   </div>
 
-                  <div className="h-[380px] w-full sm:h-[460px] lg:h-[520px]">
+                  <div
+                    className={
+                      isFullscreen
+                        ? 'min-h-0 flex-1 w-full'
+                        : 'h-[380px] w-full sm:h-[460px] lg:h-[520px]'
+                    }
+                  >
                     <Suspense
                       fallback={
                         <div className="flex h-full w-full items-center justify-center text-xs text-[#434D48] dark:text-[#AAB7AE]">

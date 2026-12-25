@@ -36,7 +36,16 @@ export interface XpState {
 }
 
 export interface LeagueInfo {
-  tier: 'Bronze' | 'Silver' | 'Gold' | 'Emerald' | 'Diamond'
+  tier:
+    | 'Bronze'
+    | 'Silver'
+    | 'Gold'
+    | 'Emerald'
+    | 'Diamond'
+    | 'Ruby'
+    | 'Obsidian'
+    | 'Master'
+    | 'Champion'
   nextTierXp: number
   rankTitle: string
 }
@@ -245,19 +254,29 @@ export function awardXp(amount: number): XpState {
 }
 
 export function getRankTitle(totalXp: number): string {
-  if (totalXp >= 8000) return 'AIR Contender'
-  if (totalXp >= 4000) return 'NCERT Master'
-  if (totalXp >= 1500) return 'NEET Strategist'
+  if (totalXp >= 1_000_000) return 'AIR 1 Titan'
+  if (totalXp >= 500_000) return 'NEET Legend'
+  if (totalXp >= 250_000) return 'Future Doctor'
+  if (totalXp >= 100_000) return 'AIIMS Dreamer'
+  if (totalXp >= 50_000) return 'Top 100 Aspirant'
+  if (totalXp >= 20_000) return 'Top 1000 Challenger'
+  if (totalXp >= 8_000) return 'AIR Contender'
+  if (totalXp >= 4_000) return 'NCERT Master'
+  if (totalXp >= 1_500) return 'NEET Strategist'
   if (totalXp >= 500) return 'Concept Builder'
   return 'NCERT Starter'
 }
 
 export function getLeagueInfo(weeklyXp: number, totalXp: number): LeagueInfo {
   const rankTitle = getRankTitle(totalXp)
-  if (weeklyXp >= 6000) return { tier: 'Diamond', nextTierXp: 10000, rankTitle }
-  if (weeklyXp >= 3000) return { tier: 'Emerald', nextTierXp: 6000, rankTitle }
-  if (weeklyXp >= 1500) return { tier: 'Gold', nextTierXp: 3000, rankTitle }
-  if (weeklyXp >= 500) return { tier: 'Silver', nextTierXp: 1500, rankTitle }
+  if (weeklyXp >= 100_000) return { tier: 'Champion', nextTierXp: 100_000, rankTitle }
+  if (weeklyXp >= 50_000) return { tier: 'Master', nextTierXp: 100_000, rankTitle }
+  if (weeklyXp >= 25_000) return { tier: 'Obsidian', nextTierXp: 50_000, rankTitle }
+  if (weeklyXp >= 12_000) return { tier: 'Ruby', nextTierXp: 25_000, rankTitle }
+  if (weeklyXp >= 6_000) return { tier: 'Diamond', nextTierXp: 12_000, rankTitle }
+  if (weeklyXp >= 3_000) return { tier: 'Emerald', nextTierXp: 6_000, rankTitle }
+  if (weeklyXp >= 1_500) return { tier: 'Gold', nextTierXp: 3_000, rankTitle }
+  if (weeklyXp >= 500) return { tier: 'Silver', nextTierXp: 1_500, rankTitle }
   return { tier: 'Bronze', nextTierXp: 500, rankTitle }
 }
 

@@ -13,6 +13,12 @@ import { useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { useTheme } from '../context/ThemeContext'
 import {
+  GEOMETRICAL_INFO,
+  OPTICAL_GROUPS,
+  OPTICAL_INFO,
+  type IsomerTab,
+} from '../data/chemistry/isomerismData'
+import {
   HYBRIDISATION_MOLECULES,
   HYBRIDISATION_STEPS,
   getHybridMolecule,
@@ -35,8 +41,14 @@ const HybridisationCanvas = lazy(() =>
   })),
 )
 
+const IsomerismCanvas = lazy(() =>
+  import('../components/lab/IsomerismCanvas').then((m) => ({
+    default: m.IsomerismCanvas,
+  })),
+)
+
 type LabSubject = 'Chemistry' | 'Physics' | 'Biology'
-type SimulatorId = 'vsepr' | 'hybridisation'
+type SimulatorId = 'vsepr' | 'hybridisation' | 'isomerism'
 
 export function ThreeDLabPage() {
   const { theme } = useTheme()
@@ -58,7 +70,11 @@ export function ThreeDLabPage() {
 
   const [subject, setSubject] = useState<LabSubject>('Chemistry')
   const [activeSim, setActiveSim] = useState<SimulatorId>(() =>
-    simParam === 'hybridisation' ? 'hybridisation' : 'vsepr',
+    simParam === 'hybridisation'
+      ? 'hybridisation'
+      : simParam === 'isomerism'
+        ? 'isomerism'
+        : 'vsepr',
   )
 
   // VSEPR state
@@ -80,6 +96,13 @@ export function ThreeDLabPage() {
   const [showSigma, setShowSigma] = useState<boolean>(true)
   const [showPi, setShowPi] = useState<boolean>(true)
 
+  // Isomerism state
+  const [isoTab, setIsoTab] = useState<IsomerTab>('geometrical')
+  const [twistDeg, setTwistDeg] = useState<number>(0)
+  const [isoPlaying, setIsoPlaying] = useState<boolean>(false)
+  const [isoSpeed, setIsoSpeed] = useState<0.5 | 1 | 1.5>(1)
+  const [overlay, setOverlay] = useState<boolean>(false)
+
   // Shared UI state
   const [resetTrigger, setResetTrigger] = useState<number>(0)
   const [mobileSheetOpen, setMobileSheetOpen] = useState<boolean>(false)
@@ -97,6 +120,27 @@ export function ThreeDLabPage() {
     }, delayMs)
     return () => window.clearInterval(id)
   }, [playing, speed, activeSim])
+
+  // Auto-oscillate C=C twist attempt when Playing in Isomerism Geometrical tab
+  useEffect(() => {
+    if (!isoPlaying || activeSim !== 'isomerism' || isoTab !== 'geometrical') return
+    let dir = 1
+    const id = window.setInterval(() => {
+      setTwistDeg((deg) => {
+        const next = deg + dir * 3 * isoSpeed
+        if (next >= 85) {
+          dir = -1
+          return 85
+        }
+        if (next <= 0) {
+          dir = 1
+          return 0
+        }
+        return next
+      })
+    }, 45)
+    return () => window.clearInterval(id)
+  }, [isoPlaying, activeSim, isoTab, isoSpeed])
 
   useEffect(() => {
     const onFsChange = () => {
@@ -428,6 +472,179 @@ export function ThreeDLabPage() {
     </div>
   )
 
+  const isomerismControls = (
+    <div className="space-y-3">
+      {/* Two Tabs: Geometrical / Optical */}
+      <div
+        role="group"
+        aria-label="Isomerism type"
+        className="grid grid-cols-2 gap-1.5 rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] p-1 dark:border-[#344139] dark:bg-[#111815]"
+      >
+        {(['geometrical', 'optical'] as const).map((t) => {
+          const active = isoTab === t
+          return (
+            <button
+              key={t}
+              type="button"
+              onClick={() => {
+                setIsoTab(t)
+                setIsoPlaying(false)
+                setTwistDeg(0)
+                setOverlay(false)
+              }}
+              className={`cursor-pointer rounded-md py-1.5 text-xs font-semibold capitalize transition-colors ${
+                active
+                  ? 'bg-[#087F70] text-white dark:bg-[#20A889] dark:text-[#111815]'
+                  : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+              }`}
+            >
+              {t}
+            </button>
+          )
+        })}
+      </div>
+
+      {isoTab === 'geometrical' ? (
+        <>
+          <div className="rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-2.5 dark:border-[#344139] dark:bg-[#111815]">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-medium text-[#434D48] dark:text-[#AAB7AE]">
+                Try rotating C=C
+              </span>
+              <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                {Math.round(twistDeg)}°
+              </span>
+            </div>
+            <input
+              type="range"
+              min={0}
+              max={85}
+              step={1}
+              value={twistDeg}
+              onChange={(e) => {
+                setIsoPlaying(false)
+                setTwistDeg(Number(e.target.value))
+              }}
+              aria-label="Attempt to rotate C=C double bond"
+              className="mt-2 w-full accent-[#087F70] dark:accent-[#20A889]"
+            />
+            <div className="mt-2 flex items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={() => setIsoPlaying((p) => !p)}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#087F70] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#06695C] dark:bg-[#20A889] dark:text-[#111815]"
+              >
+                {isoPlaying ? (
+                  <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+                ) : (
+                  <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+                <span>{isoPlaying ? 'Pause' : 'Play'}</span>
+              </button>
+              <div className="inline-flex rounded-lg border border-[#D5DFD9] bg-white p-0.5 dark:border-[#344139] dark:bg-[#19221E]">
+                {([0.5, 1, 1.5] as const).map((sp) => (
+                  <button
+                    key={sp}
+                    type="button"
+                    onClick={() => setIsoSpeed(sp)}
+                    className={`cursor-pointer rounded-md px-2 py-0.5 text-[11px] font-semibold transition-colors ${
+                      isoSpeed === sp
+                        ? 'bg-[#087F70] text-white dark:bg-[#20A889] dark:text-[#111815]'
+                        : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+                    }`}
+                  >
+                    {sp}×
+                  </button>
+                ))}
+              </div>
+            </div>
+            {twistDeg >= 25 && (
+              <p className="mt-2 text-[11px] font-medium text-[#C04A42] dark:text-[#EF7777]">
+                Restricted: π overlap breaks when rotating C=C.
+              </p>
+            )}
+          </div>
+
+          <dl className="divide-y divide-[#D5DFD9] rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] text-xs dark:divide-[#344139] dark:border-[#344139] dark:bg-[#111815]">
+            <div className="px-3 py-2">
+              <dt className="font-semibold text-[#087F70] dark:text-[#20A889]">
+                {GEOMETRICAL_INFO.cis.name}
+              </dt>
+              <dd className="mt-0.5 text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                {GEOMETRICAL_INFO.cis.groups} · {GEOMETRICAL_INFO.cis.polarity}
+              </dd>
+            </div>
+            <div className="px-3 py-2">
+              <dt className="font-semibold text-[#087F70] dark:text-[#20A889]">
+                {GEOMETRICAL_INFO.trans.name}
+              </dt>
+              <dd className="mt-0.5 text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                {GEOMETRICAL_INFO.trans.groups} · {GEOMETRICAL_INFO.trans.polarity}
+              </dd>
+            </div>
+          </dl>
+
+          <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
+            {GEOMETRICAL_INFO.rotationNote}
+          </p>
+        </>
+      ) : (
+        <>
+          <button
+            type="button"
+            onClick={() => setOverlay((o) => !o)}
+            className="w-full cursor-pointer rounded-lg bg-[#087F70] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#06695C] dark:bg-[#20A889] dark:text-[#111815]"
+          >
+            {overlay ? 'Separate mirror image' : 'Overlay mirror image'}
+          </button>
+
+          {overlay && (
+            <p className="rounded-lg border border-[#C04A42]/35 bg-[#C04A42]/10 px-3 py-2 text-[11px] font-medium text-[#A33B34] dark:border-[#EF7777]/40 dark:bg-[#EF7777]/10 dark:text-[#EF7777]">
+              Mismatch: –CH₃ and –C₂H₅ swap sides. Non-superimposable enantiomers.
+            </p>
+          )}
+
+          <dl className="divide-y divide-[#D5DFD9] rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] text-xs dark:divide-[#344139] dark:border-[#344139] dark:bg-[#111815]">
+            <div className="flex items-center justify-between gap-2 px-3 py-2">
+              <dt className="text-[#434D48] dark:text-[#AAB7AE]">Molecule</dt>
+              <dd className="text-right font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                butan-2-ol
+              </dd>
+            </div>
+            <div className="flex items-center justify-between gap-2 px-3 py-2">
+              <dt className="text-[#434D48] dark:text-[#AAB7AE]">Chiral centre</dt>
+              <dd className="inline-flex items-center gap-1.5 font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#C48A5A] dark:bg-[#D49A6A]" />
+                <span>C*</span>
+              </dd>
+            </div>
+            <div className="px-3 py-2">
+              <dt className="text-[#434D48] dark:text-[#AAB7AE]">Four groups on C*</dt>
+              <dd className="mt-1.5 flex flex-wrap gap-1.5">
+                {OPTICAL_GROUPS.map((g) => (
+                  <span
+                    key={g.id}
+                    className="inline-flex items-center gap-1 rounded-md border border-[#D5DFD9] bg-white px-2 py-0.5 text-[11px] font-semibold text-[#171B1A] dark:border-[#344139] dark:bg-[#19221E] dark:text-[#F1F5F2]"
+                  >
+                    <span
+                      className="h-2 w-2 rounded-full border border-black/15"
+                      style={{ backgroundColor: isDark ? g.colorDark : g.colorLight }}
+                    />
+                    <span>{g.label}</span>
+                  </span>
+                ))}
+              </dd>
+            </div>
+          </dl>
+
+          <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
+            {OPTICAL_INFO.note}
+          </p>
+        </>
+      )}
+    </div>
+  )
+
   return (
     <AppShell title="3D Lab" hideDefaultHeader hideFloatingFab>
       <div className="mt-3 space-y-3">
@@ -459,7 +676,10 @@ export function ThreeDLabPage() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setActiveSim('hybridisation')}
+                  onClick={() => {
+                    setActiveSim('hybridisation')
+                    setIsoPlaying(false)
+                  }}
                   className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                     activeSim === 'hybridisation'
                       ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
@@ -467,6 +687,20 @@ export function ThreeDLabPage() {
                   }`}
                 >
                   Hybridisation
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveSim('isomerism')
+                    setPlaying(false)
+                  }}
+                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                    activeSim === 'isomerism'
+                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+                  }`}
+                >
+                  Isomerism
                 </button>
               </div>
             )}
@@ -529,13 +763,26 @@ export function ThreeDLabPage() {
                         {activeEntry.hybridisation} · {activeEntry.bondAngle}
                       </p>
                     </>
-                  ) : (
+                  ) : activeSim === 'hybridisation' ? (
                     <>
                       <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
                         {hybridMol.formula} · {hybridMol.hybridisation} Hybridisation
                       </p>
                       <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
                         {hybridMol.geometry} · {hybridMol.bondAngle} · {hybridMol.sigmaCount} σ · {hybridMol.piCount} π
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                        {isoTab === 'geometrical'
+                          ? 'cis & trans but-2-ene'
+                          : 'butan-2-ol enantiomers'}
+                      </p>
+                      <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                        {isoTab === 'geometrical'
+                          ? 'Restricted rotation around C=C double bond'
+                          : 'Non-superimposable mirror images · chiral C*'}
                       </p>
                     </>
                   )}
@@ -609,7 +856,7 @@ export function ThreeDLabPage() {
                       showLonePairs={showLonePairs}
                       showBondAngles={showBondAngles}
                     />
-                  ) : (
+                  ) : activeSim === 'hybridisation' ? (
                     <HybridisationCanvas
                       molecule={hybridMol}
                       step={step}
@@ -620,6 +867,15 @@ export function ThreeDLabPage() {
                       showPOrbitals={showPOrbitals}
                       showSigma={showSigma}
                       showPi={showPi}
+                    />
+                  ) : (
+                    <IsomerismCanvas
+                      tab={isoTab}
+                      twistDeg={twistDeg}
+                      overlay={overlay}
+                      isDark={isDark}
+                      resetTrigger={resetTrigger}
+                      autoRotate={autoRotate}
                     />
                   )}
                 </Suspense>
@@ -658,7 +914,11 @@ export function ThreeDLabPage() {
 
             {/* Desktop Side Panel */}
             <aside className="hidden min-h-0 overflow-y-auto rounded-xl border border-[#D5DFD9] bg-white p-3.5 lg:col-span-4 lg:block dark:border-[#344139] dark:bg-[#19221E]">
-              {activeSim === 'vsepr' ? vseprControls : hybridControls}
+              {activeSim === 'vsepr'
+                ? vseprControls
+                : activeSim === 'hybridisation'
+                  ? hybridControls
+                  : isomerismControls}
             </aside>
 
             {/* Mobile Clean Bottom Sheet */}
@@ -676,7 +936,11 @@ export function ThreeDLabPage() {
                   <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
                     {activeSim === 'vsepr'
                       ? `${activeEntry.example} · ${activeEntry.bondPairs} BP, ${activeEntry.lonePairs} LP · ${activeEntry.hybridisation}`
-                      : `${hybridMol.formula} · ${hybridMol.hybridisation} · Step ${step + 1}/4`}
+                      : activeSim === 'hybridisation'
+                        ? `${hybridMol.formula} · ${hybridMol.hybridisation} · Step ${step + 1}/4`
+                        : isoTab === 'geometrical'
+                          ? `Geometrical · cis/trans but-2-ene`
+                          : `Optical · butan-2-ol ${overlay ? '(overlay)' : '(mirror)'}`}
                   </p>
                 </div>
                 {mobileSheetOpen ? (
@@ -687,7 +951,11 @@ export function ThreeDLabPage() {
               </button>
               {mobileSheetOpen && (
                 <div className="border-t border-[#D5DFD9] p-4 dark:border-[#344139]">
-                  {activeSim === 'vsepr' ? vseprControls : hybridControls}
+                  {activeSim === 'vsepr'
+                    ? vseprControls
+                    : activeSim === 'hybridisation'
+                      ? hybridControls
+                      : isomerismControls}
                 </div>
               )}
             </div>

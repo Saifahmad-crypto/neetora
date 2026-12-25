@@ -9,6 +9,7 @@ interface HybridisationCanvasProps {
   step: number
   isDark: boolean
   resetTrigger: number
+  autoRotate: boolean
   showHybrids: boolean
   showPOrbitals: boolean
   showSigma: boolean
@@ -35,6 +36,7 @@ function makeTextTexture(
   fg: string,
   bg?: string,
   border?: string,
+  fontSize = 32,
 ): THREE.CanvasTexture {
   const canvas = document.createElement('canvas')
   canvas.width = 128
@@ -54,7 +56,7 @@ function makeTextTexture(
     }
   }
 
-  ctx.font = '700 32px Inter, system-ui, sans-serif'
+  ctx.font = `700 ${fontSize}px Inter, system-ui, sans-serif`
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
   ctx.fillStyle = fg
@@ -71,8 +73,9 @@ function createLabelSprite(
   scale = 0.65,
   bg?: string,
   border?: string,
+  fontSize = 32,
 ): THREE.Sprite {
-  const tex = makeTextTexture(text, fg, bg, border)
+  const tex = makeTextTexture(text, fg, bg, border, fontSize)
   const mat = new THREE.SpriteMaterial({
     map: tex,
     transparent: true,
@@ -90,6 +93,8 @@ function createDumbbell(
   material: THREE.Material,
   lobeDist = 0.88,
   lobeScale: [number, number, number] = [0.7, 1.38, 0.7],
+  showPhaseLabels = false,
+  phaseFg = '#9B5439',
 ): THREE.Group {
   const group = new THREE.Group()
   const geo = new THREE.SphereGeometry(0.42, 20, 16)
@@ -100,6 +105,14 @@ function createDumbbell(
   const bot = new THREE.Mesh(geo, material)
   bot.position.set(0, -lobeDist, 0)
   group.add(top, bot)
+
+  if (showPhaseLabels) {
+    const plus = createLabelSprite('+', phaseFg, 0.34, undefined, undefined, 42)
+    plus.position.set(0, lobeDist + 0.08, 0)
+    const minus = createLabelSprite('−', phaseFg, 0.34, undefined, undefined, 42)
+    minus.position.set(0, -lobeDist - 0.08, 0)
+    group.add(plus, minus)
+  }
 
   const up = new THREE.Vector3(0, 1, 0)
   group.quaternion.setFromUnitVectors(up, axis.clone().normalize())
@@ -138,6 +151,25 @@ function createBondCylinder(
   return mesh
 }
 
+function createCurvedPiBridge(
+  a: THREE.Vector3,
+  b: THREE.Vector3,
+  axis: THREE.Vector3,
+  offsetSign: 1 | -1,
+  material: THREE.Material,
+): THREE.Mesh {
+  const start = a.clone().addScaledVector(axis, offsetSign * 0.96)
+  const end = b.clone().addScaledVector(axis, offsetSign * 0.96)
+  const mid = a
+    .clone()
+    .add(b)
+    .multiplyScalar(0.5)
+    .addScaledVector(axis, offsetSign * 1.24)
+  const curve = new THREE.QuadraticBezierCurve3(start, mid, end)
+  const geo = new THREE.TubeGeometry(curve, 24, 0.19, 14, false)
+  return new THREE.Mesh(geo, material)
+}
+
 function computeFitDistance(
   molecule: HybridMolecule,
   fovDeg: number,
@@ -156,8 +188,8 @@ function computeFitDistance(
       const base = molecule.atoms[p.atomIndex]?.position ?? [0, 0, 0]
       const ax = new THREE.Vector3(p.axis[0], p.axis[1], p.axis[2]).normalize()
       const b = new THREE.Vector3(base[0], base[1], base[2])
-      expand(b.clone().addScaledVector(ax, 1.45), 0.35)
-      expand(b.clone().addScaledVector(ax, -1.45), 0.35)
+      expand(b.clone().addScaledVector(ax, 1.48), 0.35)
+      expand(b.clone().addScaledVector(ax, -1.48), 0.35)
     }
   }
   const size = new THREE.Vector3()
@@ -171,9 +203,7 @@ function computeFitDistance(
 
 function disposeGroup(group: THREE.Group) {
   group.traverse((obj) => {
-    if (obj instanceof THREE.Mesh) {
-      obj.geometry?.dispose()
-    }
+    if (obj instanceof THREE.Mesh) obj.geometry?.dispose()
     if (obj instanceof THREE.Sprite) {
       obj.material.map?.dispose()
       obj.material.dispose()
@@ -186,6 +216,7 @@ export function HybridisationCanvas({
   step,
   isDark,
   resetTrigger,
+  autoRotate,
   showHybrids,
   showPOrbitals,
   showSigma,
@@ -195,6 +226,15 @@ export function HybridisationCanvas({
   const [webglOk, setWebglOk] = useState<boolean>(() => detectWebGL())
   const latestRef = useRef({ molecule, step, isDark })
   latestRef.current = { molecule, step, isDark }
+
+  const targetsRef = useRef({
+    atomic: 0,
+    hybrid: 1,
+    pOrb: 1,
+    hAtoms: 1,
+    sigma: 1,
+    pi: 1,
+  })
 
   const stateRef = useRef<{
     scene?: THREE.Scene
@@ -212,6 +252,7 @@ export function HybridisationCanvas({
     materials?: {
       cMat: THREE.MeshStandardMaterial
       hMat: THREE.MeshStandardMaterial
+      hShellMat: THREE.MeshStandardMaterial
       atomicSMat: THREE.MeshStandardMaterial
       atomicPMat: THREE.MeshStandardMaterial
       hybridMat: THREE.MeshStandardMaterial
@@ -219,7 +260,40 @@ export function HybridisationCanvas({
       sigmaMat: THREE.MeshStandardMaterial
       piMat: THREE.MeshStandardMaterial
     }
-  }>({})
+    baseOpacity: {
+      atomicS: number
+      atomicP: number
+      hybrid: number
+      pOrb: number
+      hShell: number
+      pi: number
+    }
+    currentMix: {
+      atomic: number
+      hybrid: number
+      pOrb: number
+      hAtoms: number
+      sigma: number
+      pi: number
+    }
+  }>({
+    baseOpacity: {
+      atomicS: 0.22,
+      atomicP: 0.2,
+      hybrid: 0.28,
+      pOrb: 0.3,
+      hShell: 0.2,
+      pi: 0.56,
+    },
+    currentMix: {
+      atomic: 0,
+      hybrid: 1,
+      pOrb: 1,
+      hAtoms: 1,
+      sigma: 1,
+      pi: 1,
+    },
+  })
 
   const fitCamera = (instant = false) => {
     const st = stateRef.current
@@ -274,6 +348,8 @@ export function HybridisationCanvas({
     controls.enableDamping = true
     controls.dampingFactor = 0.08
     controls.enablePan = false
+    controls.autoRotate = false
+    controls.autoRotateSpeed = 1.15
     controls.minDistance = 3.5
     controls.maxDistance = 18
     controls.rotateSpeed = 0.75
@@ -289,32 +365,85 @@ export function HybridisationCanvas({
     const materials = {
       cMat: new THREE.MeshStandardMaterial({ color: 0x087f70, roughness: 0.78, metalness: 0.04 }),
       hMat: new THREE.MeshStandardMaterial({ color: 0xf8faf8, roughness: 0.82, metalness: 0.02 }),
+      hShellMat: new THREE.MeshStandardMaterial({ color: 0x8ea39a, roughness: 0.76, metalness: 0, transparent: true, opacity: 0.2, depthWrite: false }),
       atomicSMat: new THREE.MeshStandardMaterial({ color: 0x6c7c76, roughness: 0.72, metalness: 0, transparent: true, opacity: 0.22, depthWrite: false }),
       atomicPMat: new THREE.MeshStandardMaterial({ color: 0xb86f52, roughness: 0.72, metalness: 0, transparent: true, opacity: 0.2, depthWrite: false }),
       hybridMat: new THREE.MeshStandardMaterial({ color: 0x087f70, roughness: 0.75, metalness: 0, transparent: true, opacity: 0.28, depthWrite: false }),
       pOrbMat: new THREE.MeshStandardMaterial({ color: 0xb86f52, roughness: 0.75, metalness: 0, transparent: true, opacity: 0.3, depthWrite: false }),
-      sigmaMat: new THREE.MeshStandardMaterial({ color: 0x4e6e66, roughness: 0.84, metalness: 0.02 }),
-      piMat: new THREE.MeshStandardMaterial({ color: 0xb86f52, roughness: 0.78, metalness: 0.02, transparent: true, opacity: 0.58, depthWrite: false }),
+      sigmaMat: new THREE.MeshStandardMaterial({ color: 0x4e6e66, roughness: 0.84, metalness: 0.02, transparent: true, opacity: 1 }),
+      piMat: new THREE.MeshStandardMaterial({ color: 0xb86f52, roughness: 0.78, metalness: 0.02, transparent: true, opacity: 0.56, depthWrite: false }),
     }
 
     const contentGroup = new THREE.Group()
     scene.add(contentGroup)
 
-    stateRef.current = { scene, camera, renderer, controls, contentGroup, materials }
+    stateRef.current.scene = scene
+    stateRef.current.camera = camera
+    stateRef.current.renderer = renderer
+    stateRef.current.controls = controls
+    stateRef.current.contentGroup = contentGroup
+    stateRef.current.materials = materials
+
+    const reduceMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     let rafId = 0
     const animate = () => {
       rafId = window.requestAnimationFrame(animate)
       const st = stateRef.current
+      const alpha = reduceMotion ? 1 : 0.12
+
       if (st.targetCamPos) {
-        camera.position.lerp(st.targetCamPos, 0.14)
-        controls.target.lerp(new THREE.Vector3(0, 0, 0), 0.14)
+        camera.position.lerp(st.targetCamPos, alpha)
+        controls.target.lerp(new THREE.Vector3(0, 0, 0), alpha)
         if (camera.position.distanceTo(st.targetCamPos) < 0.025) {
           camera.position.copy(st.targetCamPos)
           controls.target.set(0, 0, 0)
           st.targetCamPos = undefined
         }
       }
+
+      // Smooth fade + scale morphing between steps
+      const t = targetsRef.current
+      const c = st.currentMix
+      const m = st.materials
+      const b = st.baseOpacity
+
+      c.atomic += (t.atomic - c.atomic) * alpha
+      c.hybrid += (t.hybrid - c.hybrid) * alpha
+      c.pOrb += (t.pOrb - c.pOrb) * alpha
+      c.hAtoms += (t.hAtoms - c.hAtoms) * alpha
+      c.sigma += (t.sigma - c.sigma) * alpha
+      c.pi += (t.pi - c.pi) * alpha
+
+      if (st.atomicGroup && m) {
+        st.atomicGroup.visible = c.atomic > 0.02
+        m.atomicSMat.opacity = b.atomicS * c.atomic
+        m.atomicPMat.opacity = b.atomicP * c.atomic
+      }
+      if (st.hybridGroup && m) {
+        st.hybridGroup.visible = c.hybrid > 0.02
+        m.hybridMat.opacity = b.hybrid * c.hybrid
+      }
+      if (st.pGroup && m) {
+        st.pGroup.visible = c.pOrb > 0.02
+        m.pOrbMat.opacity = b.pOrb * c.pOrb
+      }
+      if (st.hAtomsGroup && m) {
+        st.hAtomsGroup.visible = c.hAtoms > 0.02
+        m.hShellMat.opacity = b.hShell * c.hAtoms
+        st.hAtomsGroup.scale.setScalar(0.88 + 0.12 * c.hAtoms)
+      }
+      if (st.sigmaGroup && m) {
+        st.sigmaGroup.visible = c.sigma > 0.02
+        m.sigmaMat.opacity = c.sigma
+      }
+      if (st.piGroup && m) {
+        st.piGroup.visible = c.pi > 0.02
+        m.piMat.opacity = b.pi * c.pi
+      }
+
       controls.update()
       renderer.render(scene, camera)
     }
@@ -322,6 +451,7 @@ export function HybridisationCanvas({
 
     const onControlStart = () => {
       stateRef.current.targetCamPos = undefined
+      controls.autoRotate = false
     }
     controls.addEventListener('start', onControlStart)
 
@@ -347,6 +477,12 @@ export function HybridisationCanvas({
     }
   }, [webglOk])
 
+  // Sync auto-rotate toggle
+  useEffect(() => {
+    const st = stateRef.current
+    if (st.controls) st.controls.autoRotate = autoRotate
+  }, [autoRotate, webglOk])
+
   // Rebuild molecule geometry cleanly when molecule or theme changes
   useEffect(() => {
     const st = stateRef.current
@@ -357,17 +493,17 @@ export function HybridisationCanvas({
     mats.cMat.color.set(isDark ? '#20A889' : '#087F70')
     mats.hMat.color.set(isDark ? '#E8EEEC' : '#F8FAF8')
     mats.hybridMat.color.set(isDark ? '#20A889' : '#087F70')
-    mats.hybridMat.opacity = isDark ? 0.34 : 0.25
+    st.baseOpacity.hybrid = isDark ? 0.34 : 0.25
     mats.sigmaMat.color.set(isDark ? '#709188' : '#4E6E66')
     mats.piMat.color.set(isDark ? '#C98367' : '#B86F52')
     mats.pOrbMat.color.set(isDark ? '#C98367' : '#B86F52')
 
-    // Clear previous groups
     disposeGroup(st.contentGroup)
     st.contentGroup.clear()
 
     const cGeo = new THREE.SphereGeometry(0.46, 26, 20)
     const hGeo = new THREE.SphereGeometry(0.3, 22, 16)
+    const hShellGeo = new THREE.SphereGeometry(0.56, 20, 16)
     const atomicGroup = new THREE.Group()
     const hybridGroup = new THREE.Group()
     const pGroup = new THREE.Group()
@@ -376,10 +512,10 @@ export function HybridisationCanvas({
     const hAtomsGroup = new THREE.Group()
 
     const cText = isDark ? '#111815' : '#FFFFFF'
+    const phaseFg = isDark ? '#E3A48A' : '#8F4D34'
     const labelBg = isDark ? '#19221E' : '#FFFFFF'
     const labelBorder = isDark ? '#344139' : '#D5DFD9'
 
-    // Carbon atoms (always visible) + Hydrogen atoms (visible from step 2)
     molecule.atoms.forEach((a) => {
       const pos = new THREE.Vector3(a.position[0], a.position[1], a.position[2])
       if (a.element === 'C') {
@@ -395,7 +531,12 @@ export function HybridisationCanvas({
         sMesh.position.copy(pos)
         atomicGroup.add(sMesh)
         ;([[1, 0, 0], [0, 1, 0], [0, 0, 1]] as const).forEach((ax) => {
-          const d = createDumbbell(new THREE.Vector3(ax[0], ax[1], ax[2]), mats.atomicPMat, 0.72, [0.55, 1.15, 0.55])
+          const d = createDumbbell(
+            new THREE.Vector3(ax[0], ax[1], ax[2]),
+            mats.atomicPMat,
+            0.72,
+            [0.55, 1.15, 0.55],
+          )
           d.position.copy(pos)
           atomicGroup.add(d)
         })
@@ -403,13 +544,18 @@ export function HybridisationCanvas({
         const mesh = new THREE.Mesh(hGeo, mats.hMat)
         mesh.position.copy(pos)
         hAtomsGroup.add(mesh)
+
+        // Subtle translucent H 1s orbital shell for clear head-on overlap
+        const shell = new THREE.Mesh(hShellGeo, mats.hShellMat)
+        shell.position.copy(pos)
+        hAtomsGroup.add(shell)
+
         const lbl = createLabelSprite('H', '#171B1A', 0.42)
         lbl.position.copy(pos)
         hAtomsGroup.add(lbl)
       }
     })
 
-    // Hybrid orbitals
     molecule.hybridOrbitals.forEach((orb) => {
       const atom = molecule.atoms[orb.atomIndex]
       const lobe = createHybridLobe(
@@ -420,7 +566,6 @@ export function HybridisationCanvas({
       hybridGroup.add(lobe)
     })
 
-    // Unhybridised p orbitals
     molecule.unhybridisedP.forEach((pOrb) => {
       const atom = molecule.atoms[pOrb.atomIndex]
       const d = createDumbbell(
@@ -428,12 +573,13 @@ export function HybridisationCanvas({
         mats.pOrbMat,
         0.92,
         [0.62, 1.32, 0.62],
+        true,
+        phaseFg,
       )
       d.position.set(atom.position[0], atom.position[1], atom.position[2])
       pGroup.add(d)
     })
 
-    // Sigma bonds
     molecule.sigmaBonds.forEach((bond, idx) => {
       const pa = molecule.atoms[bond.a].position
       const pb = molecule.atoms[bond.b].position
@@ -454,30 +600,20 @@ export function HybridisationCanvas({
       }
     })
 
-    // Pi sideways overlap ribbons (above/below or front/back of C–C bond)
+    // Curved sideways π overlap cloud bridges
     molecule.piBonds.forEach((pb) => {
       const pa = molecule.atoms[pb.a].position
       const pbb = molecule.atoms[pb.b].position
       const a = new THREE.Vector3(pa[0], pa[1], pa[2])
       const b = new THREE.Vector3(pbb[0], pbb[1], pbb[2])
       const ax = new THREE.Vector3(pb.axis[0], pb.axis[1], pb.axis[2]).normalize()
-      const offset = 1.02
 
-      const tubeA = createBondCylinder(
-        a.clone().addScaledVector(ax, offset),
-        b.clone().addScaledVector(ax, offset),
-        0.16,
-        mats.piMat,
+      piGroup.add(
+        createCurvedPiBridge(a, b, ax, 1, mats.piMat),
+        createCurvedPiBridge(a, b, ax, -1, mats.piMat),
       )
-      const tubeB = createBondCylinder(
-        a.clone().addScaledVector(ax, -offset),
-        b.clone().addScaledVector(ax, -offset),
-        0.16,
-        mats.piMat,
-      )
-      piGroup.add(tubeA, tubeB)
 
-      const midTop = a.clone().add(b).multiplyScalar(0.5).addScaledVector(ax, offset + 0.36)
+      const midTop = a.clone().add(b).multiplyScalar(0.5).addScaledVector(ax, 1.56)
       const lbl = createLabelSprite(
         pb.label,
         isDark ? '#E3A48A' : '#9B5439',
@@ -500,16 +636,17 @@ export function HybridisationCanvas({
     fitCamera(false)
   }, [molecule, isDark, webglOk])
 
-  // Apply step + visibility toggles cleanly
+  // Update morph targets on step or toggle change
   useEffect(() => {
-    const st = stateRef.current
-    if (st.atomicGroup) st.atomicGroup.visible = step === 0
-    if (st.hybridGroup) st.hybridGroup.visible = step >= 1 && showHybrids
-    if (st.pGroup) st.pGroup.visible = step >= 1 && showPOrbitals
-    if (st.hAtomsGroup) st.hAtomsGroup.visible = step >= 2
-    if (st.sigmaGroup) st.sigmaGroup.visible = step >= 2 && showSigma
-    if (st.piGroup) st.piGroup.visible = step >= 3 && showPi
-  }, [step, showHybrids, showPOrbitals, showSigma, showPi, molecule, isDark, webglOk])
+    targetsRef.current = {
+      atomic: step === 0 ? 1 : 0,
+      hybrid: step >= 1 && showHybrids ? 1 : 0,
+      pOrb: step >= 1 && showPOrbitals ? 1 : 0,
+      hAtoms: step >= 2 ? 1 : 0,
+      sigma: step >= 2 && showSigma ? 1 : 0,
+      pi: step >= 3 && showPi ? 1 : 0,
+    }
+  }, [step, showHybrids, showPOrbitals, showSigma, showPi])
 
   useEffect(() => {
     if (resetTrigger === 0) return

@@ -145,7 +145,8 @@
     ],
     "correctIndex": 1,
     "ncertExplanation": "Ethyne (H–C≡C–H) has 3 single σ bonds (two C–H and one C–C) and 2 π bonds in the carbon–carbon triple bond.",
-    "ncertRef": "Class 11 Chemistry · Ch 4 (Valence Bond Theory)"
+    "ncertRef": "Class 11 Chemistry · Ch 4 (Valence Bond Theory)",
+    "molecule3dId": "hybrid:c2h2"
   },
   {
     "id": "chem-cb-10",
@@ -182,7 +183,8 @@
       "2026-11": 59
     },
     "ncertExplanation": "",
-    "ncertRef": ""
+    "ncertRef": "",
+    "molecule3dId": "hybrid:c2h4"
   },
   {
     "id": "che-chemical-2026-76",

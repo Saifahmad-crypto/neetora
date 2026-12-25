@@ -7,6 +7,7 @@ interface VseprCanvasProps {
   entry: VseprEntry
   isDark: boolean
   resetTrigger: number
+  autoRotate?: boolean
   showLonePairs: boolean
   showBondAngles: boolean
 }
@@ -245,6 +246,7 @@ export function VseprCanvas({
   entry,
   isDark,
   resetTrigger,
+  autoRotate = false,
   showLonePairs,
   showBondAngles,
 }: VseprCanvasProps) {
@@ -328,6 +330,8 @@ export function VseprCanvas({
     controls.enableDamping = true
     controls.dampingFactor = 0.08
     controls.enablePan = false
+    controls.autoRotate = false
+    controls.autoRotateSpeed = 1.15
     controls.minDistance = 3.2
     controls.maxDistance = 16
     controls.rotateSpeed = 0.75
@@ -509,6 +513,7 @@ export function VseprCanvas({
 
     const onControlStart = () => {
       stateRef.current.targetCamPos = undefined
+      controls.autoRotate = false
     }
     controls.addEventListener('start', onControlStart)
 
@@ -627,6 +632,12 @@ export function VseprCanvas({
     if (resetTrigger === 0) return
     fitCamera(false)
   }, [resetTrigger])
+
+  // Sync calm auto-rotate toggle
+  useEffect(() => {
+    const st = stateRef.current
+    if (st.controls) st.controls.autoRotate = autoRotate
+  }, [autoRotate, webglOk])
 
   if (!webglOk) {
     return (

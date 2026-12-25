@@ -5,6 +5,7 @@ import {
   Minimize2,
   Pause,
   Play,
+  RefreshCw,
   RotateCcw,
 } from 'lucide-react'
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
@@ -41,14 +42,24 @@ export function ThreeDLabPage() {
   const { theme } = useTheme()
   const isDark = theme === 'dark'
   const [searchParams] = useSearchParams()
+  const simParam = searchParams.get('sim')
   const molParam = searchParams.get('mol')
   const preselected = useMemo(
     () => (molParam ? VSEPR_ENTRIES.find((e) => e.id === molParam) : undefined),
     [molParam],
   )
+  const preselectedHybrid = useMemo(
+    () =>
+      molParam
+        ? HYBRIDISATION_MOLECULES.find((m) => m.id === molParam)
+        : undefined,
+    [molParam],
+  )
 
   const [subject, setSubject] = useState<LabSubject>('Chemistry')
-  const [activeSim, setActiveSim] = useState<SimulatorId>('vsepr')
+  const [activeSim, setActiveSim] = useState<SimulatorId>(() =>
+    simParam === 'hybridisation' ? 'hybridisation' : 'vsepr',
+  )
 
   // VSEPR state
   const [bondPairs, setBondPairs] = useState<number>(() => preselected?.bondPairs ?? 4)
@@ -57,10 +68,13 @@ export function ThreeDLabPage() {
   const [showBondAngles, setShowBondAngles] = useState<boolean>(false)
 
   // Hybridisation state
-  const [hybridId, setHybridId] = useState<HybridMoleculeId>('c2h4')
+  const [hybridId, setHybridId] = useState<HybridMoleculeId>(
+    () => preselectedHybrid?.id ?? 'c2h4',
+  )
   const [step, setStep] = useState<number>(3)
   const [playing, setPlaying] = useState<boolean>(false)
   const [speed, setSpeed] = useState<0.5 | 1 | 1.5>(1)
+  const [autoRotate, setAutoRotate] = useState<boolean>(false)
   const [showHybrids, setShowHybrids] = useState<boolean>(true)
   const [showPOrbitals, setShowPOrbitals] = useState<boolean>(true)
   const [showSigma, setShowSigma] = useState<boolean>(true)
@@ -529,6 +543,24 @@ export function ThreeDLabPage() {
                 <div className="flex shrink-0 items-center gap-1.5">
                   <button
                     type="button"
+                    onClick={() => setAutoRotate((r) => !r)}
+                    aria-pressed={autoRotate}
+                    title="Toggle gentle auto-rotation"
+                    className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors ${
+                      autoRotate
+                        ? 'border-[#087F70] bg-[#D9F0E8] text-[#087F70] dark:border-[#20A889] dark:bg-[#173D33] dark:text-[#20A889]'
+                        : 'border-[#D5DFD9] bg-[#F8FAF8] text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2] dark:hover:bg-[#222D27]'
+                    }`}
+                  >
+                    <RefreshCw
+                      className={`h-3.5 w-3.5 ${autoRotate ? 'animate-spin' : ''}`}
+                      style={autoRotate ? { animationDuration: '6s' } : undefined}
+                      aria-hidden="true"
+                    />
+                    <span className="hidden sm:inline">Rotate</span>
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => setResetTrigger((n) => n + 1)}
                     className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] px-2.5 py-1 text-xs font-medium text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2] dark:hover:bg-[#222D27]"
                   >
@@ -573,6 +605,7 @@ export function ThreeDLabPage() {
                       entry={activeEntry}
                       isDark={isDark}
                       resetTrigger={resetTrigger}
+                      autoRotate={autoRotate}
                       showLonePairs={showLonePairs}
                       showBondAngles={showBondAngles}
                     />
@@ -582,6 +615,7 @@ export function ThreeDLabPage() {
                       step={step}
                       isDark={isDark}
                       resetTrigger={resetTrigger}
+                      autoRotate={autoRotate}
                       showHybrids={showHybrids}
                       showPOrbitals={showPOrbitals}
                       showSigma={showSigma}

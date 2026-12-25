@@ -25,6 +25,7 @@ import {
   Zap,
 } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { HYBRIDISATION_MOLECULES } from '../data/chemistry/hybridisationData'
 import { VSEPR_ENTRIES } from '../data/chemistry/vseprData'
 import { AppShell } from '../components/layout/AppShell'
 import { FormulaDrawer } from '../components/practice/FormulaDrawer'
@@ -879,9 +880,24 @@ export function NcertPracticePage() {
               <strong>Explanation:</strong> {q.explanation}
             </p>
             {(() => {
-              const mol = q.molecule3dId
-                ? VSEPR_ENTRIES.find((e) => e.id === q.molecule3dId)
-                : undefined
+              if (!q.molecule3dId) return null
+              if (q.molecule3dId.startsWith('hybrid:')) {
+                const hId = q.molecule3dId.replace('hybrid:', '')
+                const hMol = HYBRIDISATION_MOLECULES.find((m) => m.id === hId)
+                if (!hMol) return null
+                return (
+                  <div className="pt-1">
+                    <Link
+                      to={`/3d-lab?sim=hybridisation&mol=${hMol.id}`}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#087F70]/35 bg-[#D9F0E8]/70 px-2.5 py-1.5 text-[11px] font-semibold text-[#087F70] transition-colors hover:bg-[#D9F0E8] dark:border-[#20A889]/40 dark:bg-[#173D33] dark:text-[#20A889] dark:hover:bg-[#1d4c40]"
+                    >
+                      <Box className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>View {hMol.formula} in 3D</span>
+                    </Link>
+                  </div>
+                )
+              }
+              const mol = VSEPR_ENTRIES.find((e) => e.id === q.molecule3dId)
               if (!mol) return null
               return (
                 <div className="pt-1">

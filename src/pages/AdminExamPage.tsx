@@ -1,11 +1,14 @@
 import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react'
 import {
   AlertCircle,
+  ArrowDown,
+  ArrowUp,
   BookOpen,
   CheckCircle2,
   Eye,
   ImagePlus,
   Loader2,
+  Pencil,
   Plus,
   ShieldAlert,
   Trash2,
@@ -13,6 +16,7 @@ import {
 import { AdminActivityPanel } from '../components/admin/AdminActivityPanel'
 import { AdminAiControlPanel } from '../components/admin/AdminAiControlPanel'
 import { AdminAnalyticsPanel } from '../components/admin/AdminAnalyticsPanel'
+import { AdminExamAnalyticsCard } from '../components/admin/AdminExamAnalyticsCard'
 import { AdminInsightsPanel } from '../components/admin/AdminInsightsPanel'
 import { AdminMaterialsPanel } from '../components/admin/AdminMaterialsPanel'
 import { AdminModerationPanel } from '../components/admin/AdminModerationPanel'
@@ -40,6 +44,8 @@ import {
   fetchAllExamsAdmin,
   fetchAttemptAntiCheatLogs,
   fetchExamQuestions,
+  reorderExamQuestions,
+  updateExamQuestion,
   updateExamStatus,
   uploadQuestionImage,
   verifyAndReleaseAttempt,
@@ -89,7 +95,11 @@ export function AdminExamPage() {
   const [opt2, setOpt2] = useState('')
   const [opt3, setOpt3] = useState('')
   const [correctOpt, setCorrectOpt] = useState(0)
+  const [qMarks, setQMarks] = useState(4)
+  const [qNegative, setQNegative] = useState(1)
   const [qExplanation, setQExplanation] = useState('')
+  const [editingQuestionId, setEditingQuestionId] = useState<string | null>(null)
+  const [previewOpen, setPreviewOpen] = useState(false)
   const [addingQ, setAddingQ] = useState(false)
 
   // Import from existing web question bank
@@ -251,6 +261,10 @@ export function AdminExamPage() {
   }
 
   const handleDeleteExam = async (examId: string) => {
+    const target = exams.find((e) => e.id === examId)
+    if (!window.confirm(`Delete exam "${target?.title ?? 'this exam'}" and all its questions?`)) {
+      return
+    }
     try {
       await deleteExam(examId)
       setExams((prev) => prev.filter((e) => e.id !== examId))
@@ -280,6 +294,51 @@ export function AdminExamPage() {
     }
   }
 
+  const resetQuestionForm = () => {
+    setEditingQuestionId(null)
+    setQText('')
+    setQImageUrl('')
+    setOpt0('')
+    setOpt1('')
+    setOpt2('')
+    setOpt3('')
+    setCorrectOpt(0)
+    setQMarks(4)
+    setQNegative(1)
+    setQExplanation('')
+    setPreviewOpen(false)
+  }
+
+  const handleEditQuestion = (q: ExamQuestion) => {
+    setEditingQuestionId(q.id)
+    setQSubject(q.subject)
+    setQText(q.question_text)
+    setQImageUrl(q.image_url ?? '')
+    setOpt0(q.options[0] ?? '')
+    setOpt1(q.options[1] ?? '')
+    setOpt2(q.options[2] ?? '')
+    setOpt3(q.options[3] ?? '')
+    setCorrectOpt(q.correct_option)
+    setQMarks(q.marks)
+    setQNegative(q.negative_marks)
+    setQExplanation(q.explanation ?? '')
+    setPreviewOpen(false)
+  }
+
+  const handleMoveQuestion = async (index: number, dir: -1 | 1) => {
+    const nextIdx = index + dir
+    if (nextIdx < 0 || nextIdx >= questions.length) return
+    const copy = [...questions]
+    const [item] = copy.splice(index, 1)
+    copy.splice(nextIdx, 0, item)
+    setQuestions(copy.map((q, i) => ({ ...q, order_index: i + 1 })))
+    try {
+      await reorderExamQuestions(copy.map((q) => q.id))
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not reorder questions.')
+    }
+  }
+
   const handleAddQuestion = async (e: FormEvent) => {
     e.preventDefault()
     if (!selectedExam || !qText.trim() || !opt0 || !opt1 || !opt2 || !opt3) {
@@ -288,29 +347,40 @@ export function AdminExamPage() {
     setError(null)
     setAddingQ(true)
     try {
-      const created = await createExamQuestion({
-        exam_id: selectedExam.id,
-        subject: qSubject,
-        question_text: qText.trim(),
-        image_url: qImageUrl.trim() || null,
-        options: [opt0.trim(), opt1.trim(), opt2.trim(), opt3.trim()],
-        correct_option: correctOpt,
-        marks: 4,
-        negative_marks: 1,
-        explanation: qExplanation.trim() || null,
-        order_index: questions.length + 1,
-      })
-      setQuestions((prev) => [...prev, created])
-      setQText('')
-      setQImageUrl('')
-      setOpt0('')
-      setOpt1('')
-      setOpt2('')
-      setOpt3('')
-      setQExplanation('')
+      if (editingQuestionId) {
+        const updated = await updateExamQuestion(editingQuestionId, {
+          subject: qSubject,
+          question_text: qText.trim(),
+          image_url: qImageUrl.trim() || null,
+          options: [opt0.trim(), opt1.trim(), opt2.trim(), opt3.trim()],
+          correct_option: correctOpt,
+          marks: Math.max(1, qMarks),
+          negative_marks: Math.max(0, qNegative),
+          explanation: qExplanation.trim() || null,
+        })
+        setQuestions((prev) =>
+          prev.map((q) => (q.id === editingQuestionId ? updated : q)),
+        )
+        resetQuestionForm()
+      } else {
+        const created = await createExamQuestion({
+          exam_id: selectedExam.id,
+          subject: qSubject,
+          question_text: qText.trim(),
+          image_url: qImageUrl.trim() || null,
+          options: [opt0.trim(), opt1.trim(), opt2.trim(), opt3.trim()],
+          correct_option: correctOpt,
+          marks: Math.max(1, qMarks),
+          negative_marks: Math.max(0, qNegative),
+          explanation: qExplanation.trim() || null,
+          order_index: questions.length + 1,
+        })
+        setQuestions((prev) => [...prev, created])
+        resetQuestionForm()
+      }
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : 'Could not add question.',
+        err instanceof Error ? err.message : 'Could not save question.',
       )
     } finally {
       setAddingQ(false)
@@ -551,7 +621,7 @@ export function AdminExamPage() {
                     <button
                       type="button"
                       onClick={() => handleToggleExamStatus(exam)}
-                      className="cursor-pointer rounded-lg bg-violet-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-violet-500"
+                      className="cursor-pointer rounded-lg bg-[#087F70] px-2.5 py-1 text-xs font-medium text-white hover:bg-[#06695C] dark:bg-[#20A889] dark:text-[#111815]"
                     >
                       {exam.status === 'published' ? 'Unpublish' : 'Publish'}
                     </button>
@@ -678,37 +748,118 @@ export function AdminExamPage() {
                     />
                   </div>
 
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
                     <select
                       value={correctOpt}
                       onChange={(e) => setCorrectOpt(Number(e.target.value))}
-                      className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-[#222D27]"
+                      className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-[#222D27] sm:col-span-2"
                     >
                       <option value={0}>Correct: Option A</option>
                       <option value={1}>Correct: Option B</option>
                       <option value={2}>Correct: Option C</option>
                       <option value={3}>Correct: Option D</option>
                     </select>
-                    <input
-                      type="text"
-                      value={qExplanation}
-                      onChange={(e) => setQExplanation(e.target.value)}
-                      placeholder="Explanation (optional)"
-                      className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-[#222D27]"
-                    />
+                    <label className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs dark:border-slate-700 dark:bg-[#222D27]">
+                      <span className="text-slate-500">+Marks</span>
+                      <input
+                        type="number"
+                        min={1}
+                        max={20}
+                        value={qMarks}
+                        onChange={(e) => setQMarks(Number(e.target.value) || 4)}
+                        className="w-12 bg-transparent font-semibold focus:outline-none"
+                      />
+                    </label>
+                    <label className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs dark:border-slate-700 dark:bg-[#222D27]">
+                      <span className="text-slate-500">-Neg</span>
+                      <input
+                        type="number"
+                        min={0}
+                        max={10}
+                        value={qNegative}
+                        onChange={(e) => setQNegative(Number(e.target.value) || 0)}
+                        className="w-12 bg-transparent font-semibold focus:outline-none"
+                      />
+                    </label>
                   </div>
 
-                  <button
-                    type="submit"
-                    disabled={addingQ}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-violet-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-violet-500 disabled:opacity-50"
-                  >
-                    <Plus className="h-4 w-4" aria-hidden="true" />
-                    <span>{addingQ ? 'Saving...' : 'Add Question'}</span>
-                  </button>
+                  <input
+                    type="text"
+                    value={qExplanation}
+                    onChange={(e) => setQExplanation(e.target.value)}
+                    placeholder="Detailed explanation (optional)"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-[#222D27]"
+                  />
+
+                  {previewOpen && (
+                    <div className="rounded-xl border border-[#087F70]/30 bg-[#D9F0E8]/30 p-3.5 text-xs dark:border-[#20A889]/30 dark:bg-[#173D33]/40">
+                      <p className="font-bold text-[#087F70] dark:text-[#20A889]">Student Preview ({qSubject} · +{qMarks}/-{qNegative})</p>
+                      <p className="mt-1.5 font-medium text-[#171B1A] dark:text-[#F1F5F2]">{qText || 'Question text preview...'}</p>
+                      <div className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                        {[opt0, opt1, opt2, opt3].map((opt, idx) => (
+                          <div
+                            key={idx}
+                            className={`rounded-lg border px-2.5 py-1.5 ${
+                              idx === correctOpt
+                                ? 'border-[#087F70] bg-[#D9F0E8] font-semibold dark:border-[#20A889] dark:bg-[#173D33]'
+                                : 'border-[#D5DFD9] bg-white dark:border-[#344139] dark:bg-[#19221E]'
+                            }`}
+                          >
+                            {String.fromCharCode(65 + idx)}. {opt || '—'}
+                          </div>
+                        ))}
+                      </div>
+                      {qExplanation && (
+                        <p className="mt-2 text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                          <strong>Explanation:</strong> {qExplanation}
+                        </p>
+                      )}
+                    </div>
+                  )}
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="submit"
+                      disabled={addingQ}
+                      className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#087F70] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#06695C] disabled:opacity-50 dark:bg-[#20A889] dark:text-[#111815]"
+                    >
+                      <Plus className="h-4 w-4" aria-hidden="true" />
+                      <span>
+                        {addingQ
+                          ? 'Saving...'
+                          : editingQuestionId
+                            ? 'Update Question'
+                            : 'Add Question'}
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPreviewOpen((p) => !p)}
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#D5DFD9] px-3.5 py-2.5 text-xs font-semibold text-[#171B1A] hover:bg-[#F1F5F2] dark:border-[#344139] dark:text-[#F1F5F2] dark:hover:bg-[#222D27]"
+                    >
+                      <Eye className="h-3.5 w-3.5" />
+                      <span>{previewOpen ? 'Hide Preview' : 'Preview'}</span>
+                    </button>
+                    {editingQuestionId && (
+                      <button
+                        type="button"
+                        onClick={resetQuestionForm}
+                        className="cursor-pointer rounded-xl px-3 py-2 text-xs font-semibold text-[#626B67] hover:text-[#171B1A] dark:text-[#AAB7AE]"
+                      >
+                        Cancel Edit
+                      </button>
+                    )}
+                  </div>
                 </form>
 
-                {/* Question List */}
+                {/* Selected Exam Analytics */}
+                <AdminExamAnalyticsCard
+                  exam={selectedExam}
+                  questions={questions}
+                  attempts={attempts}
+                />
+
+                {/* Question List with Reorder, Edit & Confirm Delete */}
                 <div className="space-y-3">
                   {questions.map((q, i) => (
                     <div
@@ -716,21 +867,56 @@ export function AdminExamPage() {
                       className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#19221E]"
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <p className="text-sm font-medium">
-                          Q{i + 1} ({q.subject}): {q.question_text}
-                        </p>
-                        <button
-                          type="button"
-                          onClick={async () => {
-                            await deleteExamQuestion(q.id)
-                            setQuestions((prev) =>
-                              prev.filter((item) => item.id !== q.id),
-                            )
-                          }}
-                          className="cursor-pointer p-1 text-slate-400 hover:text-red-500"
-                        >
-                          <Trash2 className="h-4 w-4" aria-hidden="true" />
-                        </button>
+                        <div className="min-w-0">
+                          <p className="text-sm font-medium">
+                            Q{i + 1} ({q.subject} · +{q.marks}/-{q.negative_marks}): {q.question_text}
+                          </p>
+                          <p className="mt-0.5 text-[11px] text-slate-500">
+                            Correct: Option {String.fromCharCode(65 + q.correct_option)}
+                          </p>
+                        </div>
+                        <div className="flex shrink-0 items-center gap-1">
+                          <button
+                            type="button"
+                            disabled={i === 0}
+                            onClick={() => void handleMoveQuestion(i, -1)}
+                            aria-label={`Move question ${i + 1} up`}
+                            className="cursor-pointer rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-30 dark:hover:bg-slate-800"
+                          >
+                            <ArrowUp className="h-3.5 w-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            disabled={i === questions.length - 1}
+                            onClick={() => void handleMoveQuestion(i, 1)}
+                            aria-label={`Move question ${i + 1} down`}
+                            className="cursor-pointer rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-30 dark:hover:bg-slate-800"
+                          >
+                            <ArrowDown className="h-3.5 w-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleEditQuestion(q)}
+                            aria-label={`Edit question ${i + 1}`}
+                            className="cursor-pointer rounded p-1 text-slate-400 hover:bg-[#D9F0E8] hover:text-[#087F70] dark:hover:bg-[#173D33] dark:hover:text-[#20A889]"
+                          >
+                            <Pencil className="h-3.5 w-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={async () => {
+                              if (!window.confirm(`Delete Question ${i + 1}?`)) return
+                              await deleteExamQuestion(q.id)
+                              setQuestions((prev) =>
+                                prev.filter((item) => item.id !== q.id),
+                              )
+                            }}
+                            aria-label={`Delete question ${i + 1}`}
+                            className="cursor-pointer rounded p-1 text-slate-400 hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-950/40"
+                          >
+                            <Trash2 className="h-4 w-4" aria-hidden="true" />
+                          </button>
+                        </div>
                       </div>
                       {q.image_url && (
                         <img

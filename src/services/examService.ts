@@ -99,6 +99,36 @@ export async function deleteExamQuestion(questionId: string): Promise<void> {
   if (error) throw new Error(error.message)
 }
 
+export async function updateExamQuestion(
+  questionId: string,
+  patch: Partial<Omit<ExamQuestion, 'id' | 'exam_id'>>,
+): Promise<ExamQuestion> {
+  const supabase = getSupabaseClient()
+  const { data, error } = await supabase
+    .from('exam_questions')
+    .update(patch)
+    .eq('id', questionId)
+    .select()
+    .single()
+
+  if (error) throw new Error(error.message)
+  return data as ExamQuestion
+}
+
+export async function reorderExamQuestions(
+  orderedIds: string[],
+): Promise<void> {
+  const supabase = getSupabaseClient()
+  await Promise.all(
+    orderedIds.map((id, idx) =>
+      supabase
+        .from('exam_questions')
+        .update({ order_index: idx + 1 })
+        .eq('id', id),
+    ),
+  )
+}
+
 export async function uploadQuestionImage(file: File): Promise<string> {
   const supabase = getSupabaseClient()
   const ext = file.name.split('.').pop() || 'png'

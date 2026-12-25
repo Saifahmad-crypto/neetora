@@ -692,3 +692,80 @@ export async function deleteStudentNoteAdmin(id: string): Promise<void> {
   const { error } = await supabase.from('admin_student_notes').delete().eq('id', id)
   if (error) throw new Error(error.message)
 }
+
+/* -------------------------------------------------------------------------- */
+/* Student 360° Extended Data (RLS-safe best-effort queries)                  */
+/* -------------------------------------------------------------------------- */
+
+export interface Student360ExtraData {
+  practiceAttempts: Array<{
+    id: string
+    subject: NeetSubject
+    chapter: string
+    total_questions: number
+    correct_count: number
+    wrong_count: number
+    score: number
+    created_at: string
+  }>
+  studyTasks: Array<{
+    id: string
+    title: string
+    subject: NeetSubject
+    chapter: string
+    scheduled_date: string
+    status: 'pending' | 'in_progress' | 'completed'
+  }>
+  backlogItems: Array<{
+    id: string
+    subject: NeetSubject
+    chapter: string
+    priority: 'high' | 'medium' | 'low'
+    status: 'open' | 'scheduled' | 'cleared'
+  }>
+  revisionItems: Array<{
+    id: string
+    subject: NeetSubject
+    topic: string
+    mastery_level: number
+    review_count: number
+    last_reviewed_at: string | null
+  }>
+}
+
+export async function fetchStudent360ExtraAdmin(
+  studentId: string,
+): Promise<Student360ExtraData> {
+  const supabase = getSupabaseClient()
+  const [practiceRes, tasksRes, backlogRes, revRes] = await Promise.all([
+    supabase
+      .from('practice_attempts')
+      .select('id, subject, chapter, total_questions, correct_count, wrong_count, score, created_at')
+      .eq('user_id', studentId)
+      .order('created_at', { ascending: false })
+      .limit(100),
+    supabase
+      .from('study_tasks')
+      .select('id, title, subject, chapter, scheduled_date, status')
+      .eq('user_id', studentId)
+      .order('scheduled_date', { ascending: false })
+      .limit(50),
+    supabase
+      .from('backlog_items')
+      .select('id, subject, chapter, priority, status')
+      .eq('user_id', studentId)
+      .limit(50),
+    supabase
+      .from('revision_items')
+      .select('id, subject, topic, mastery_level, review_count, last_reviewed_at')
+      .eq('user_id', studentId)
+      .limit(50),
+  ])
+
+  return {
+    practiceAttempts: (practiceRes.data ?? []) as Student360ExtraData['practiceAttempts'],
+    studyTasks: (tasksRes.data ?? []) as Student360ExtraData['studyTasks'],
+    backlogItems: (backlogRes.data ?? []) as Student360ExtraData['backlogItems'],
+    revisionItems: (revRes.data ?? []) as Student360ExtraData['revisionItems'],
+  }
+}

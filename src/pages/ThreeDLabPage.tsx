@@ -13,6 +13,11 @@ import { useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { useTheme } from '../context/ThemeContext'
 import {
+  computeCurrentFieldT,
+  type CurrentFieldParams,
+  type CurrentTab,
+} from '../data/physics/currentFieldData'
+import {
   MAGNETIC_CHARGE_NOTE,
   computeMagneticReadout,
   type MagneticParams,
@@ -94,6 +99,12 @@ const EthaneCanvas = lazy(() =>
 const MagneticChargeCanvas = lazy(() =>
   import('../components/lab/MagneticChargeCanvas').then((m) => ({
     default: m.MagneticChargeCanvas,
+  })),
+)
+
+const CurrentFieldCanvas = lazy(() =>
+  import('../components/lab/CurrentFieldCanvas').then((m) => ({
+    default: m.CurrentFieldCanvas,
   })),
 )
 
@@ -197,6 +208,20 @@ export function ThreeDLabPage() {
   const [magPlaying, setMagPlaying] = useState<boolean>(true)
   const [magSpeed, setMagSpeed] = useState<0.5 | 1 | 1.5>(1)
   const magReadout = useMemo(() => computeMagneticReadout(magParams), [magParams])
+
+  // Physics simulator switcher & Field of Current state
+  const [physicsSim, setPhysicsSim] = useState<'charge' | 'current'>('charge')
+  const [curParams, setCurParams] = useState<CurrentFieldParams>({
+    tab: 'straight',
+    currentA: 5,
+    reversed: false,
+    probeRCm: 4,
+    loopRCm: 5,
+    turnsPerM: 400,
+    solenoidProbeZ: 0,
+  })
+  const [curPlaying, setCurPlaying] = useState<boolean>(true)
+  const curReadout = useMemo(() => computeCurrentFieldT(curParams), [curParams])
 
   // Shared UI state
   const [resetTrigger, setResetTrigger] = useState<number>(0)
@@ -1278,6 +1303,174 @@ export function ThreeDLabPage() {
     </div>
   )
 
+  const currentFieldControls = (
+    <div className="space-y-3">
+      {/* Tabs: Straight wire / Circular loop / Solenoid */}
+      <div className="grid grid-cols-3 gap-1 rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] p-1 dark:border-[#344139] dark:bg-[#111815]">
+        {(
+          [
+            { id: 'straight', label: 'Wire' },
+            { id: 'loop', label: 'Loop' },
+            { id: 'solenoid', label: 'Solenoid' },
+          ] as Array<{ id: CurrentTab; label: string }>
+        ).map((t) => {
+          const active = curParams.tab === t.id
+          return (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => setCurParams((p) => ({ ...p, tab: t.id }))}
+              className={`cursor-pointer rounded-md py-1.5 text-xs font-semibold transition-colors ${
+                active
+                  ? 'bg-[#087F70] text-white dark:bg-[#20A889] dark:text-[#111815]'
+                  : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+              }`}
+            >
+              {t.label}
+            </button>
+          )
+        })}
+      </div>
+
+      {/* Play / Pause + Reverse Current */}
+      <div className="grid grid-cols-2 gap-1.5">
+        <button
+          type="button"
+          onClick={() => setCurPlaying((p) => !p)}
+          className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-[#087F70] px-2.5 py-2 text-xs font-semibold text-white hover:bg-[#06695C] dark:bg-[#20A889] dark:text-[#111815]"
+        >
+          {curPlaying ? (
+            <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+          ) : (
+            <Play className="h-3.5 w-3.5" aria-hidden="true" />
+          )}
+          <span>{curPlaying ? 'Pause' : 'Play'}</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setCurParams((p) => ({ ...p, reversed: !p.reversed }))}
+          className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] px-2.5 py-2 text-xs font-semibold text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2] dark:hover:bg-[#222D27]"
+        >
+          <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Reverse I</span>
+        </button>
+      </div>
+
+      {/* Sliders */}
+      <div className="space-y-2.5 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-3 text-xs dark:border-[#344139] dark:bg-[#111815]">
+        <div>
+          <div className="flex justify-between">
+            <span className="text-[#434D48] dark:text-[#AAB7AE]">Current (I)</span>
+            <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+              {curParams.currentA} A {curParams.reversed ? '(reversed)' : ''}
+            </span>
+          </div>
+          <input
+            type="range"
+            min={1}
+            max={12}
+            step={1}
+            value={curParams.currentA}
+            onChange={(e) => setCurParams((p) => ({ ...p, currentA: Number(e.target.value) }))}
+            aria-label="Current I"
+            className="mt-1 w-full accent-[#087F70] dark:accent-[#20A889]"
+          />
+        </div>
+
+        {curParams.tab === 'straight' && (
+          <div>
+            <div className="flex justify-between">
+              <span className="text-[#434D48] dark:text-[#AAB7AE]">Probe distance (r)</span>
+              <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{curParams.probeRCm} cm</span>
+            </div>
+            <input
+              type="range"
+              min={2}
+              max={10}
+              step={1}
+              value={curParams.probeRCm}
+              onChange={(e) => setCurParams((p) => ({ ...p, probeRCm: Number(e.target.value) }))}
+              aria-label="Probe distance r"
+              className="mt-1 w-full accent-[#087F70] dark:accent-[#20A889]"
+            />
+          </div>
+        )}
+
+        {curParams.tab === 'loop' && (
+          <div>
+            <div className="flex justify-between">
+              <span className="text-[#434D48] dark:text-[#AAB7AE]">Loop radius (R)</span>
+              <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{curParams.loopRCm} cm</span>
+            </div>
+            <input
+              type="range"
+              min={2}
+              max={10}
+              step={1}
+              value={curParams.loopRCm}
+              onChange={(e) => setCurParams((p) => ({ ...p, loopRCm: Number(e.target.value) }))}
+              aria-label="Loop radius R"
+              className="mt-1 w-full accent-[#087F70] dark:accent-[#20A889]"
+            />
+          </div>
+        )}
+
+        {curParams.tab === 'solenoid' && (
+          <>
+            <div>
+              <div className="flex justify-between">
+                <span className="text-[#434D48] dark:text-[#AAB7AE]">Turns per metre (n)</span>
+                <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{curParams.turnsPerM} m⁻¹</span>
+              </div>
+              <input
+                type="range"
+                min={100}
+                max={1000}
+                step={50}
+                value={curParams.turnsPerM}
+                onChange={(e) => setCurParams((p) => ({ ...p, turnsPerM: Number(e.target.value) }))}
+                aria-label="Turns per metre n"
+                className="mt-1 w-full accent-[#087F70] dark:accent-[#20A889]"
+              />
+            </div>
+            <div>
+              <div className="flex justify-between">
+                <span className="text-[#434D48] dark:text-[#AAB7AE]">Probe position</span>
+                <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">Inside axis</span>
+              </div>
+              <input
+                type="range"
+                min={-1}
+                max={1}
+                step={0.1}
+                value={curParams.solenoidProbeZ}
+                onChange={(e) => setCurParams((p) => ({ ...p, solenoidProbeZ: Number(e.target.value) }))}
+                aria-label="Solenoid probe position"
+                className="mt-1 w-full accent-[#087F70] dark:accent-[#20A889]"
+              />
+            </div>
+          </>
+        )}
+      </div>
+
+      {/* Live B readout */}
+      <dl className="divide-y divide-[#D5DFD9] rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] text-xs dark:divide-[#344139] dark:border-[#344139] dark:bg-[#111815]">
+        <div className="flex items-center justify-between px-3 py-2">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Formula</dt>
+          <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{curReadout.formula}</dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-2">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Magnetic field (B at probe)</dt>
+          <dd className="font-semibold text-[#087F70] dark:text-[#20A889]">{curReadout.formatted}</dd>
+        </div>
+      </dl>
+
+      <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
+        {curReadout.ruleNote}
+      </p>
+    </div>
+  )
+
   return (
     <AppShell title="3D Lab" hideDefaultHeader hideFloatingFab>
       <div className="mt-3 space-y-3">
@@ -1287,6 +1480,36 @@ export function ThreeDLabPage() {
             <h1 className="text-lg font-bold tracking-tight text-[#171B1A] dark:text-[#F1F5F2]">
               3D Lab
             </h1>
+            {subject === 'Physics' && (
+              <div
+                role="group"
+                aria-label="Physics simulators"
+                className="inline-flex rounded-lg border border-[#D5DFD9] bg-white p-0.5 dark:border-[#344139] dark:bg-[#19221E]"
+              >
+                <button
+                  type="button"
+                  onClick={() => setPhysicsSim('charge')}
+                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                    physicsSim === 'charge'
+                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+                  }`}
+                >
+                  Charge in B-Field
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPhysicsSim('current')}
+                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                    physicsSim === 'current'
+                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+                  }`}
+                >
+                  Field of Current
+                </button>
+              </div>
+            )}
             {subject === 'Chemistry' && (
               <div
                 role="group"
@@ -1431,12 +1654,25 @@ export function ThreeDLabPage() {
             >
               <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#D5DFD9] bg-white px-3.5 py-2 dark:border-[#344139] dark:bg-[#19221E]">
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
-                    Charge in Magnetic Field · {magReadout.pathType}
-                  </p>
-                  <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
-                    q = {magParams.q > 0 ? `+${magParams.q}` : magParams.q} · θ = {magParams.thetaDeg}° · r = {magReadout.radius.toFixed(2)} · T = {magReadout.period.toFixed(2)}
-                  </p>
+                  {physicsSim === 'charge' ? (
+                    <>
+                      <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                        Charge in Magnetic Field · {magReadout.pathType}
+                      </p>
+                      <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                        q = {magParams.q > 0 ? `+${magParams.q}` : magParams.q} · θ = {magParams.thetaDeg}° · r = {magReadout.radius.toFixed(2)} · T = {magReadout.period.toFixed(2)}
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                        Magnetic Field of Current · {curParams.tab === 'straight' ? 'Straight wire' : curParams.tab === 'loop' ? 'Circular loop' : 'Solenoid'}
+                      </p>
+                      <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                        {curReadout.formula} · B = {curReadout.formatted}
+                      </p>
+                    </>
+                  )}
                 </div>
                 <div className="flex shrink-0 items-center gap-1.5">
                   <button
@@ -1496,14 +1732,24 @@ export function ThreeDLabPage() {
                     </div>
                   }
                 >
-                  <MagneticChargeCanvas
-                    params={magParams}
-                    playing={magPlaying}
-                    speed={magSpeed}
-                    isDark={isDark}
-                    resetTrigger={resetTrigger}
-                    autoRotate={autoRotate}
-                  />
+                  {physicsSim === 'charge' ? (
+                    <MagneticChargeCanvas
+                      params={magParams}
+                      playing={magPlaying}
+                      speed={magSpeed}
+                      isDark={isDark}
+                      resetTrigger={resetTrigger}
+                      autoRotate={autoRotate}
+                    />
+                  ) : (
+                    <CurrentFieldCanvas
+                      params={curParams}
+                      playing={curPlaying}
+                      isDark={isDark}
+                      resetTrigger={resetTrigger}
+                      autoRotate={autoRotate}
+                    />
+                  )}
                 </Suspense>
               </div>
 
@@ -1514,7 +1760,7 @@ export function ThreeDLabPage() {
             </div>
 
             <aside className="hidden min-h-0 overflow-y-auto rounded-xl border border-[#D5DFD9] bg-white p-3.5 lg:col-span-4 lg:block dark:border-[#344139] dark:bg-[#19221E]">
-              {magneticControls}
+              {physicsSim === 'charge' ? magneticControls : currentFieldControls}
             </aside>
 
             <div className="rounded-xl border border-[#D5DFD9] bg-white lg:hidden dark:border-[#344139] dark:bg-[#19221E]">
@@ -1529,7 +1775,9 @@ export function ThreeDLabPage() {
                     Controls &amp; readouts
                   </p>
                   <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
-                    {magReadout.pathType} · r = {magReadout.radius.toFixed(2)} · pitch = {magReadout.pitch.toFixed(2)}
+                    {physicsSim === 'charge'
+                      ? `${magReadout.pathType} · r = ${magReadout.radius.toFixed(2)} · pitch = ${magReadout.pitch.toFixed(2)}`
+                      : `${curReadout.formula} · B = ${curReadout.formatted}`}
                   </p>
                 </div>
                 {mobileSheetOpen ? (
@@ -1540,7 +1788,7 @@ export function ThreeDLabPage() {
               </button>
               {mobileSheetOpen && (
                 <div className="border-t border-[#D5DFD9] p-4 dark:border-[#344139]">
-                  {magneticControls}
+                  {physicsSim === 'charge' ? magneticControls : currentFieldControls}
                 </div>
               )}
             </div>

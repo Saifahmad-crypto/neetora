@@ -87,3 +87,114 @@ export function playCompleteSound(): void {
   playTone(783.99, 0.16, 0.14, 'sine', 0.07)
   playTone(1046.5, 0.24, 0.26, 'sine', 0.08)
 }
+
+function connectWithPan(
+  ctx: AudioContext,
+  node: AudioNode,
+  pan: number,
+): void {
+  if (typeof ctx.createStereoPanner === 'function') {
+    const panner = ctx.createStereoPanner()
+    panner.pan.setValueAtTime(Math.max(-1, Math.min(1, pan)), ctx.currentTime)
+    node.connect(panner)
+    panner.connect(ctx.destination)
+    return
+  }
+  node.connect(ctx.destination)
+}
+
+let lastReceiveSoundAt = 0
+
+/**
+ * Studio-style send sound:
+ * - Upward pitch glide (matches bubble flying up)
+ * - Size-aware weight (short text = light, long text/image = warmer & deeper)
+ * - Slight random pitch jitter (±5%) so consecutive sends stay natural
+ * - Right-biased stereo pan (+0.35) matching outgoing message side
+ * - Soft volume so it feels tactile and never harsh
+ */
+export function playMessageSendSound(options?: {
+  hasImage?: boolean
+  textLength?: number
+}): void {
+  if (!isSoundEnabled()) return
+  try {
+    const ctx = getContext()
+    if (!ctx) return
+    const now = ctx.currentTime
+    const jitter = 0.95 + Math.random() * 0.1
+    const hasImage = Boolean(options?.hasImage)
+    const isLong = (options?.textLength ?? 0) > 120
+
+    const startFreq = (hasImage ? 270 : isLong ? 420 : 520) * jitter
+    const endFreq = (hasImage ? 510 : isLong ? 700 : 880) * jitter
+    const duration = hasImage ? 0.155 : isLong ? 0.12 : 0.095
+    const peakGain = hasImage ? 0.06 : isLong ? 0.048 : 0.04
+
+    const osc = ctx.createOscillator()
+    const filter = ctx.createBiquadFilter()
+    const gain = ctx.createGain()
+
+    osc.type = hasImage ? 'triangle' : 'sine'
+    osc.frequency.setValueAtTime(startFreq, now)
+    osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration * 0.78)
+
+    filter.type = 'lowpass'
+    filter.frequency.setValueAtTime(hasImage ? 1400 : 2200, now)
+
+    gain.gain.setValueAtTime(0.001, now)
+    gain.gain.exponentialRampToValueAtTime(peakGain, now + 0.012)
+    gain.gain.exponentialRampToValueAtTime(0.001, now + duration)
+
+    osc.connect(filter)
+    filter.connect(gain)
+    connectWithPan(ctx, gain, 0.35)
+
+    osc.start(now)
+    osc.stop(now + duration + 0.02)
+  } catch {
+    // ignore audio errors
+  }
+}
+
+/**
+ * Studio-style receive sound:
+ * - Left-biased stereo pan (-0.35) matching incoming AI bubble side
+ * - Gentle upward glide with slight pitch variation & cooldown
+ */
+export function playMessageReceiveSound(): void {
+  if (!isSoundEnabled()) return
+  const ts = Date.now()
+  if (ts - lastReceiveSoundAt < 180) return
+  lastReceiveSoundAt = ts
+  try {
+    const ctx = getContext()
+    if (!ctx) return
+    const now = ctx.currentTime
+    const jitter = 0.96 + Math.random() * 0.08
+
+    const osc = ctx.createOscillator()
+    const filter = ctx.createBiquadFilter()
+    const gain = ctx.createGain()
+
+    osc.type = 'sine'
+    osc.frequency.setValueAtTime(390 * jitter, now)
+    osc.frequency.exponentialRampToValueAtTime(560 * jitter, now + 0.11)
+
+    filter.type = 'lowpass'
+    filter.frequency.setValueAtTime(1800, now)
+
+    gain.gain.setValueAtTime(0.001, now)
+    gain.gain.exponentialRampToValueAtTime(0.036, now + 0.018)
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14)
+
+    osc.connect(filter)
+    filter.connect(gain)
+    connectWithPan(ctx, gain, -0.35)
+
+    osc.start(now)
+    osc.stop(now + 0.16)
+  } catch {
+    // ignore audio errors
+  }
+}

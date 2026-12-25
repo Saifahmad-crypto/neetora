@@ -1,5 +1,11 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import {
+  isSoundEnabled,
+  playMessageReceiveSound,
+  playMessageSendSound,
+  setSoundEnabled,
+} from '../services/soundFx'
+import {
   AlertCircle,
   Bot,
   ImagePlus,
@@ -85,6 +91,8 @@ export function AiTutorPage() {
   const [speakingId, setSpeakingId] = useState<string | null>(null)
   const [guestUsed, setGuestUsed] = useState(() => getGuestTrialCount())
   const [generatingPack, setGeneratingPack] = useState<'quiz' | 'flashcards' | null>(null)
+  const [soundOn, setSoundOn] = useState<boolean>(() => isSoundEnabled())
+  const animatedIdsRef = useRef<Set<string>>(new Set())
   const [quickPack, setQuickPack] = useState<{
     mode: 'quiz' | 'flashcards'
     subject: string
@@ -169,9 +177,17 @@ export function AiTutorPage() {
 
     // Guest users get 3 free live Gemini text doubts; photo doubts or post-trial fall back cleanly
     if (!isAuthenticated && (currentImage || guestUsed >= GUEST_TRIAL_LIMIT)) {
+      playMessageSendSound({
+        hasImage: Boolean(currentImage),
+        textLength: text.length,
+      })
       const queryText = text || 'Uploaded question photo'
       const match = resolveOfflineNcertDoubt(queryText, subject)
       const now = new Date().toISOString()
+      const userId = `u-${Date.now()}`
+      const aiId = `a-${Date.now() + 1}`
+      animatedIdsRef.current.add(userId)
+      animatedIdsRef.current.add(aiId)
       const offlineAnswer = currentImage
         ? 'Snap & Solve photo analysis uses Gemini Vision — please sign in (100% free) to solve uploaded question images!'
         : `${
@@ -182,7 +198,7 @@ export function AiTutorPage() {
       setMessages((prev) => [
         ...prev,
         {
-          id: `u-${Date.now()}`,
+          id: userId,
           user_id: 'guest',
           role: 'user',
           subject,
@@ -190,7 +206,7 @@ export function AiTutorPage() {
           created_at: now,
         },
         {
-          id: `a-${Date.now() + 1}`,
+          id: aiId,
           user_id: 'guest',
           role: 'assistant',
           subject,
@@ -198,12 +214,19 @@ export function AiTutorPage() {
           created_at: now,
         },
       ])
+      window.setTimeout(() => playMessageReceiveSound(), 140)
       return
     }
 
+    playMessageSendSound({
+      hasImage: Boolean(currentImage),
+      textLength: text.length,
+    })
     setSending(true)
 
     const tempAiId = `streaming-${Date.now()}`
+    animatedIdsRef.current.add(tempAiId)
+    let playedReceive = false
     const promptForHistory = currentImage
       ? `[Image: ${currentImage.name}] ${text || 'Solve this NEET question from the image.'}`
       : text
@@ -226,6 +249,7 @@ export function AiTutorPage() {
         }
       }
 
+      animatedIdsRef.current.add(userMsg.id)
       setMessages((prev) => [
         ...prev,
         userMsg,
@@ -250,6 +274,10 @@ export function AiTutorPage() {
         subject,
         historyPayload,
         (delta) => {
+          if (!playedReceive && delta.trim()) {
+            playedReceive = true
+            playMessageReceiveSound()
+          }
           setMessages((prev) =>
             prev.map((m) =>
               m.id === tempAiId ? { ...m, content: m.content + delta } : m,
@@ -425,16 +453,37 @@ export function AiTutorPage() {
       title="AI NEET Tutor"
       subtitle="NCERT-first doubt resolution powered securely by Gemini"
       actions={
-        messages.length > 0 ? (
+        <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={handleClear}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+            onClick={() => {
+              const next = !soundOn
+              setSoundOn(next)
+              setSoundEnabled(next)
+              if (next) playMessageSendSound({ textLength: 20 })
+            }}
+            title={soundOn ? 'Mute chat sound effects' : 'Enable chat sound effects'}
+            aria-label={soundOn ? 'Mute chat sound effects' : 'Enable chat sound effects'}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-[#222D27] dark:hover:text-[#F1F5F2]"
           >
-            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Clear</span>
+            {soundOn ? (
+              <Volume2 className="h-3.5 w-3.5 text-[#087F70] dark:text-emerald-400" aria-hidden="true" />
+            ) : (
+              <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
+            )}
+            <span className="hidden sm:inline">{soundOn ? 'SFX On' : 'SFX Off'}</span>
           </button>
-        ) : undefined
+          {messages.length > 0 && (
+            <button
+              type="button"
+              onClick={handleClear}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-[#222D27] dark:hover:text-[#F1F5F2]"
+            >
+              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Clear</span>
+            </button>
+          )}
+        </div>
       }
     >
       <div className="flex min-h-[460px] flex-col overflow-hidden rounded-xl border border-[#E3E9E5] bg-white lg:h-[calc(100svh-11rem)] dark:border-slate-800 dark:bg-[#19221E]">
@@ -544,10 +593,17 @@ export function AiTutorPage() {
           ) : (
             messages.map((msg) => {
               const isUser = msg.role === 'user'
+              const shouldAnimate = animatedIdsRef.current.has(msg.id)
               return (
                 <div
                   key={msg.id}
-                  className={`flex gap-3 ${isUser ? 'justify-end' : 'justify-start'}`}
+                  className={`flex gap-3 ${isUser ? 'justify-end' : 'justify-start'} ${
+                    shouldAnimate
+                      ? isUser
+                        ? 'chat-bubble-in-user'
+                        : 'chat-bubble-in-ai'
+                      : ''
+                  }`}
                 >
                   {!isUser && (
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#D9F0E8] text-[#087F70] dark:bg-emerald-950/60 dark:text-emerald-300">
@@ -595,9 +651,13 @@ export function AiTutorPage() {
             })
           )}
           {sending && (
-            <div className="max-w-md space-y-2 rounded-xl border border-[#E3E9E5] bg-[#F8FAF8] p-3.5 dark:border-slate-800 dark:bg-[#19221E]/60">
-              <div className="flex items-center gap-2 text-xs font-medium text-[#087F70] dark:text-emerald-400">
-                <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+            <div className="chat-bubble-in-ai max-w-md space-y-2 rounded-xl border border-[#E3E9E5] bg-[#F8FAF8] p-3.5 dark:border-slate-800 dark:bg-[#19221E]/60">
+              <div className="flex items-center gap-2.5 text-xs font-medium text-[#087F70] dark:text-emerald-400">
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#D9F0E8] px-2 py-1 dark:bg-emerald-950/70">
+                  <span className="typing-dot h-1.5 w-1.5 rounded-full bg-[#087F70] dark:bg-emerald-300" style={{ animationDelay: '0ms' }} />
+                  <span className="typing-dot h-1.5 w-1.5 rounded-full bg-[#087F70] dark:bg-emerald-300" style={{ animationDelay: '160ms' }} />
+                  <span className="typing-dot h-1.5 w-1.5 rounded-full bg-[#087F70] dark:bg-emerald-300" style={{ animationDelay: '320ms' }} />
+                </span>
                 <span>Checking NCERT concepts &amp; PYQ references...</span>
               </div>
               <div className="space-y-1.5">

@@ -299,7 +299,7 @@ export function TestAnalyticsPage() {
                     className={`relative cursor-pointer rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors ${
                       trendMetric === m.id
                         ? 'text-white'
-                        : 'text-[#626B67] hover:text-[#171B1A] dark:text-slate-300'
+                        : 'text-[#626B67] hover:text-[#171B1A] dark:hover:text-[#F1F5F2] dark:text-slate-300'
                     }`}
                   >
                     {trendMetric === m.id && (

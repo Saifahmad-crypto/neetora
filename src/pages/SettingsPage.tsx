@@ -352,7 +352,7 @@ export function SettingsPage() {
               )}
               <Link
                 to="/privacy"
-                className="rounded-xl border border-[#E3E9E5] bg-white px-3.5 py-2 text-xs font-semibold text-[#626B67] hover:text-[#171B1A] dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-300"
+                className="rounded-xl border border-[#E3E9E5] bg-white px-3.5 py-2 text-xs font-semibold text-[#626B67] hover:text-[#171B1A] dark:hover:text-[#F1F5F2] dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-300"
               >
                 Privacy Policy
               </Link>

@@ -530,7 +530,7 @@ export function StudyPlannerPage() {
                         setSelectedIds(next)
                       }
                     }}
-                    className="cursor-pointer rounded-lg border border-[#E3E9E5] px-2.5 py-1 text-[11px] font-semibold text-[#626B67] hover:text-[#171B1A] dark:border-slate-700 dark:text-slate-300"
+                    className="cursor-pointer rounded-lg border border-[#E3E9E5] px-2.5 py-1 text-[11px] font-semibold text-[#626B67] hover:text-[#171B1A] dark:hover:text-[#F1F5F2] dark:border-slate-700 dark:text-slate-300"
                   >
                     {selectedCount === tasks.length && tasks.length > 0 ? 'Unselect all' : 'Select all'}
                   </button>
@@ -564,7 +564,7 @@ export function StudyPlannerPage() {
                   <button
                     type="button"
                     onClick={() => setSelectedIds({})}
-                    className="cursor-pointer px-2 py-1 font-medium text-[#626B67] hover:text-[#171B1A] dark:text-slate-300"
+                    className="cursor-pointer px-2 py-1 font-medium text-[#626B67] hover:text-[#171B1A] dark:hover:text-[#F1F5F2] dark:text-slate-300"
                   >
                     Clear
                   </button>

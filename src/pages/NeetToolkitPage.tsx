@@ -97,7 +97,7 @@ export function NeetToolkitPage() {
                   className={`relative inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors sm:flex-initial ${
                     tab === t.id
                       ? 'text-white'
-                      : 'text-[#626B67] hover:text-[#171B1A] dark:text-slate-300'
+                      : 'text-[#626B67] hover:text-[#171B1A] dark:hover:text-[#F1F5F2] dark:text-slate-300'
                   }`}
                 >
                   {tab === t.id && (

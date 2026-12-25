@@ -532,7 +532,7 @@ export function DashboardPage() {
               className={`cursor-pointer border-b-2 pb-2.5 text-sm font-semibold transition-colors whitespace-nowrap ${
                 dashTab === t.id
                   ? 'border-[#087F70] text-[#087F70] dark:border-emerald-400 dark:text-emerald-400'
-                  : 'border-transparent text-[#2E3732] hover:text-[#171B1A] dark:text-slate-300'
+                  : 'border-transparent text-[#2E3732] hover:text-[#171B1A] dark:hover:text-[#F1F5F2] dark:text-slate-300'
               }`}
             >
               {t.label}

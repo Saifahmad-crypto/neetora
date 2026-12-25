@@ -1068,7 +1068,7 @@ export function AdminExamPage() {
                       <button
                         type="button"
                         onClick={resetQuestionForm}
-                        className="cursor-pointer rounded-xl px-3 py-2 text-xs font-semibold text-[#626B67] hover:text-[#171B1A] dark:text-[#AAB7AE]"
+                        className="cursor-pointer rounded-xl px-3 py-2 text-xs font-semibold text-[#626B67] hover:text-[#171B1A] dark:hover:text-[#F1F5F2] dark:text-[#AAB7AE]"
                       >
                         Cancel Edit
                       </button>

@@ -205,7 +205,7 @@ export function MockTestsPage() {
               className={`cursor-pointer border-b-2 pb-2.5 text-xs font-semibold whitespace-nowrap transition-colors ${
                 activeSection === tab.id
                   ? 'border-[#087F70] text-[#087F70] dark:border-emerald-400 dark:text-emerald-400'
-                  : 'border-transparent text-[#626B67] hover:text-[#171B1A] dark:text-slate-300'
+                  : 'border-transparent text-[#626B67] hover:text-[#171B1A] dark:hover:text-[#F1F5F2] dark:text-slate-300'
               }`}
             >
               {tab.label}
@@ -299,7 +299,7 @@ export function MockTestsPage() {
                         className={`cursor-pointer rounded-lg px-3 py-1 text-xs font-semibold ${
                           builderSubject === s
                             ? 'bg-[#087F70] text-white'
-                            : 'bg-[#F8FAF8] text-[#626B67] hover:text-[#171B1A] dark:bg-slate-800 dark:text-slate-300'
+                            : 'bg-[#F8FAF8] text-[#626B67] hover:text-[#171B1A] dark:hover:text-[#F1F5F2] dark:bg-slate-800 dark:text-slate-300'
                         }`}
                       >
                         {s}
@@ -316,7 +316,7 @@ export function MockTestsPage() {
                         className={`cursor-pointer rounded-lg px-2.5 py-1 font-semibold ${
                           customCount === cnt
                             ? 'bg-[#087F70] text-white'
-                            : 'bg-[#F8FAF8] text-[#626B67] hover:text-[#171B1A] dark:bg-slate-800 dark:text-slate-300'
+                            : 'bg-[#F8FAF8] text-[#626B67] hover:text-[#171B1A] dark:hover:text-[#F1F5F2] dark:bg-slate-800 dark:text-slate-300'
                         }`}
                       >
                         {cnt}

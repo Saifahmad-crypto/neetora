@@ -12,6 +12,11 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { useTheme } from '../context/ThemeContext'
+import {
+  MAGNETIC_CHARGE_NOTE,
+  computeMagneticReadout,
+  type MagneticParams,
+} from '../data/physics/magneticChargeData'
 import { EthaneEnergyGraph } from '../components/lab/EthaneEnergyGraph'
 import {
   ETHANE_INFO,
@@ -83,6 +88,12 @@ const OrbitalsCanvas = lazy(() =>
 const EthaneCanvas = lazy(() =>
   import('../components/lab/EthaneCanvas').then((m) => ({
     default: m.EthaneCanvas,
+  })),
+)
+
+const MagneticChargeCanvas = lazy(() =>
+  import('../components/lab/MagneticChargeCanvas').then((m) => ({
+    default: m.MagneticChargeCanvas,
   })),
 )
 
@@ -174,6 +185,18 @@ export function ThreeDLabPage() {
   const [ethaneViewTrigger, setEthaneViewTrigger] = useState<number>(0)
   const [ethanePlaying, setEthanePlaying] = useState<boolean>(false)
   const [ethaneSpeed, setEthaneSpeed] = useState<0.5 | 1 | 1.5>(1)
+
+  // Physics: Charge in Magnetic Field state
+  const [magParams, setMagParams] = useState<MagneticParams>({
+    q: 1,
+    m: 1.5,
+    v: 3.0,
+    B: 1.2,
+    thetaDeg: 60,
+  })
+  const [magPlaying, setMagPlaying] = useState<boolean>(true)
+  const [magSpeed, setMagSpeed] = useState<0.5 | 1 | 1.5>(1)
+  const magReadout = useMemo(() => computeMagneticReadout(magParams), [magParams])
 
   // Shared UI state
   const [resetTrigger, setResetTrigger] = useState<number>(0)
@@ -1090,6 +1113,171 @@ export function ThreeDLabPage() {
     </div>
   )
 
+  const magneticControls = (
+    <div className="space-y-3">
+      {/* Play / Pause / Speed */}
+      <div className="flex items-center justify-between gap-2 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-2.5 dark:border-[#344139] dark:bg-[#111815]">
+        <button
+          type="button"
+          onClick={() => setMagPlaying((p) => !p)}
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#087F70] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#06695C] dark:bg-[#20A889] dark:text-[#111815]"
+        >
+          {magPlaying ? (
+            <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+          ) : (
+            <Play className="h-3.5 w-3.5" aria-hidden="true" />
+          )}
+          <span>{magPlaying ? 'Pause' : 'Play'}</span>
+        </button>
+        <div className="inline-flex rounded-lg border border-[#D5DFD9] bg-white p-0.5 dark:border-[#344139] dark:bg-[#19221E]">
+          {([0.5, 1, 1.5] as const).map((sp) => (
+            <button
+              key={sp}
+              type="button"
+              onClick={() => setMagSpeed(sp)}
+              className={`cursor-pointer rounded-md px-2 py-0.5 text-[11px] font-semibold transition-colors ${
+                magSpeed === sp
+                  ? 'bg-[#087F70] text-white dark:bg-[#20A889] dark:text-[#111815]'
+                  : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+              }`}
+            >
+              {sp}×
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Sliders: q, m, v, B, theta */}
+      <div className="space-y-2.5 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-3 text-xs dark:border-[#344139] dark:bg-[#111815]">
+        <div>
+          <div className="flex justify-between">
+            <span className="text-[#434D48] dark:text-[#AAB7AE]">Charge (q)</span>
+            <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+              {magParams.q > 0 ? `+${magParams.q}` : magParams.q}
+            </span>
+          </div>
+          <input
+            type="range"
+            min={-3}
+            max={3}
+            step={1}
+            value={magParams.q}
+            onChange={(e) => {
+              const raw = Number(e.target.value)
+              const safe = raw === 0 ? (magParams.q > 0 ? -1 : 1) : raw
+              setMagParams((p) => ({ ...p, q: safe }))
+            }}
+            aria-label="Charge q"
+            className="mt-1 w-full accent-[#087F70] dark:accent-[#20A889]"
+          />
+        </div>
+        <div>
+          <div className="flex justify-between">
+            <span className="text-[#434D48] dark:text-[#AAB7AE]">Mass (m)</span>
+            <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{magParams.m.toFixed(1)}</span>
+          </div>
+          <input
+            type="range"
+            min={0.5}
+            max={4}
+            step={0.5}
+            value={magParams.m}
+            onChange={(e) => setMagParams((p) => ({ ...p, m: Number(e.target.value) }))}
+            aria-label="Mass m"
+            className="mt-1 w-full accent-[#087F70] dark:accent-[#20A889]"
+          />
+        </div>
+        <div>
+          <div className="flex justify-between">
+            <span className="text-[#434D48] dark:text-[#AAB7AE]">Speed (v)</span>
+            <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{magParams.v.toFixed(1)}</span>
+          </div>
+          <input
+            type="range"
+            min={1}
+            max={5}
+            step={0.5}
+            value={magParams.v}
+            onChange={(e) => setMagParams((p) => ({ ...p, v: Number(e.target.value) }))}
+            aria-label="Speed v"
+            className="mt-1 w-full accent-[#087F70] dark:accent-[#20A889]"
+          />
+        </div>
+        <div>
+          <div className="flex justify-between">
+            <span className="text-[#434D48] dark:text-[#AAB7AE]">Magnetic field (B)</span>
+            <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{magParams.B.toFixed(1)}</span>
+          </div>
+          <input
+            type="range"
+            min={0.5}
+            max={3}
+            step={0.1}
+            value={magParams.B}
+            onChange={(e) => setMagParams((p) => ({ ...p, B: Number(e.target.value) }))}
+            aria-label="Magnetic field B"
+            className="mt-1 w-full accent-[#087F70] dark:accent-[#20A889]"
+          />
+        </div>
+        <div>
+          <div className="flex justify-between">
+            <span className="text-[#434D48] dark:text-[#AAB7AE]">Angle θ (between v &amp; B)</span>
+            <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{magParams.thetaDeg}°</span>
+          </div>
+          <input
+            type="range"
+            min={0}
+            max={180}
+            step={5}
+            value={magParams.thetaDeg}
+            onChange={(e) => setMagParams((p) => ({ ...p, thetaDeg: Number(e.target.value) }))}
+            aria-label="Angle between v and B"
+            className="mt-1 w-full accent-[#087F70] dark:accent-[#20A889]"
+          />
+        </div>
+      </div>
+
+      {/* Live Readouts */}
+      <dl className="divide-y divide-[#D5DFD9] rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] text-xs dark:divide-[#344139] dark:border-[#344139] dark:bg-[#111815]">
+        <div className="flex items-center justify-between px-3 py-2">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Path</dt>
+          <dd className="font-semibold text-[#087F70] dark:text-[#20A889]">{magReadout.pathType}</dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-2">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">r = mv sinθ / (|q|B)</dt>
+          <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{magReadout.radius.toFixed(2)}</dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-2">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">T = 2πm / (|q|B)</dt>
+          <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{magReadout.period.toFixed(2)}</dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-2">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">pitch = v cosθ · T</dt>
+          <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{magReadout.pitch.toFixed(2)}</dd>
+        </div>
+      </dl>
+
+      <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+        <span className="inline-flex items-center gap-1">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#087F70] dark:bg-[#20A889]" />
+          <span>v</span>
+        </span>
+        <span className="inline-flex items-center gap-1">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#5C6B64]" />
+          <span>B</span>
+        </span>
+        <span className="inline-flex items-center gap-1">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#B86F52] dark:bg-[#C98367]" />
+          <span>F (Lorentz)</span>
+        </span>
+      </div>
+
+      <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
+        {MAGNETIC_CHARGE_NOTE}
+      </p>
+    </div>
+  )
+
   return (
     <AppShell title="3D Lab" hideDefaultHeader hideFloatingFab>
       <div className="mt-3 space-y-3">
@@ -1222,14 +1410,140 @@ export function ThreeDLabPage() {
           </div>
         </div>
 
-        {subject !== 'Chemistry' ? (
+        {subject === 'Biology' ? (
           <div className="rounded-xl border border-[#D5DFD9] bg-white p-8 text-center dark:border-[#344139] dark:bg-[#19221E]">
             <p className="text-sm font-medium text-[#171B1A] dark:text-[#F1F5F2]">
-              No {subject} models added yet.
+              No Biology models added yet.
             </p>
             <p className="mt-1 text-xs text-[#434D48] dark:text-[#AAB7AE]">
-              Switch to Chemistry to open Molecule Shapes or Hybridisation.
+              Switch to Chemistry or Physics to explore 3D simulators.
             </p>
+          </div>
+        ) : subject === 'Physics' ? (
+          <div className="grid grid-cols-1 gap-3 lg:h-[calc(100svh-8.5rem)] lg:min-h-[460px] lg:max-h-[680px] lg:grid-cols-12">
+            <div
+              ref={canvasCardRef}
+              className={
+                isFullscreen
+                  ? 'fixed inset-0 z-50 flex flex-col overflow-hidden bg-[#F3F7F4] dark:bg-[#141C18]'
+                  : 'flex min-h-0 flex-col overflow-hidden rounded-xl border border-[#D5DFD9] bg-[#F3F7F4] lg:col-span-8 dark:border-[#344139] dark:bg-[#141C18]'
+              }
+            >
+              <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#D5DFD9] bg-white px-3.5 py-2 dark:border-[#344139] dark:bg-[#19221E]">
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                    Charge in Magnetic Field · {magReadout.pathType}
+                  </p>
+                  <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                    q = {magParams.q > 0 ? `+${magParams.q}` : magParams.q} · θ = {magParams.thetaDeg}° · r = {magReadout.radius.toFixed(2)} · T = {magReadout.period.toFixed(2)}
+                  </p>
+                </div>
+                <div className="flex shrink-0 items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setAutoRotate((r) => !r)}
+                    aria-pressed={autoRotate}
+                    className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors ${
+                      autoRotate
+                        ? 'border-[#087F70] bg-[#D9F0E8] text-[#087F70] dark:border-[#20A889] dark:bg-[#173D33] dark:text-[#20A889]'
+                        : 'border-[#D5DFD9] bg-[#F8FAF8] text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2] dark:hover:bg-[#222D27]'
+                    }`}
+                  >
+                    <RefreshCw
+                      className={`h-3.5 w-3.5 ${autoRotate ? 'animate-spin' : ''}`}
+                      style={autoRotate ? { animationDuration: '6s' } : undefined}
+                      aria-hidden="true"
+                    />
+                    <span className="hidden sm:inline">Rotate</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setResetTrigger((n) => n + 1)}
+                    className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] px-2.5 py-1 text-xs font-medium text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2] dark:hover:bg-[#222D27]"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span className="hidden sm:inline">Reset view</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => void handleToggleFullscreen()}
+                    aria-label={isFullscreen ? 'Exit fullscreen' : 'Open fullscreen'}
+                    className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] px-2.5 py-1 text-xs font-medium text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2] dark:hover:bg-[#222D27]"
+                  >
+                    {isFullscreen ? (
+                      <Minimize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    ) : (
+                      <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    )}
+                    <span className="hidden sm:inline">
+                      {isFullscreen ? 'Exit' : 'Fullscreen'}
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <div
+                className={
+                  isFullscreen
+                    ? 'min-h-0 flex-1 w-full'
+                    : 'h-[380px] w-full sm:h-[440px] lg:h-auto lg:min-h-0 lg:flex-1'
+                }
+              >
+                <Suspense
+                  fallback={
+                    <div className="flex h-full w-full items-center justify-center text-xs text-[#434D48] dark:text-[#AAB7AE]">
+                      Loading 3D canvas...
+                    </div>
+                  }
+                >
+                  <MagneticChargeCanvas
+                    params={magParams}
+                    playing={magPlaying}
+                    speed={magSpeed}
+                    isDark={isDark}
+                    resetTrigger={resetTrigger}
+                    autoRotate={autoRotate}
+                  />
+                </Suspense>
+              </div>
+
+              <div className="flex shrink-0 items-center justify-between border-t border-[#D5DFD9] bg-white px-3.5 py-1.5 text-[11px] text-[#4A544F] dark:border-[#344139] dark:bg-[#19221E] dark:text-[#849188]">
+                <span>Drag to rotate · Pinch or scroll to zoom</span>
+                <span>B field points along +y</span>
+              </div>
+            </div>
+
+            <aside className="hidden min-h-0 overflow-y-auto rounded-xl border border-[#D5DFD9] bg-white p-3.5 lg:col-span-4 lg:block dark:border-[#344139] dark:bg-[#19221E]">
+              {magneticControls}
+            </aside>
+
+            <div className="rounded-xl border border-[#D5DFD9] bg-white lg:hidden dark:border-[#344139] dark:bg-[#19221E]">
+              <button
+                type="button"
+                onClick={() => setMobileSheetOpen((open) => !open)}
+                aria-expanded={mobileSheetOpen}
+                className="flex w-full cursor-pointer items-center justify-between px-4 py-3 text-left"
+              >
+                <div>
+                  <p className="text-xs font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                    Controls &amp; readouts
+                  </p>
+                  <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                    {magReadout.pathType} · r = {magReadout.radius.toFixed(2)} · pitch = {magReadout.pitch.toFixed(2)}
+                  </p>
+                </div>
+                {mobileSheetOpen ? (
+                  <ChevronDown className="h-4 w-4 text-[#434D48] dark:text-[#AAB7AE]" />
+                ) : (
+                  <ChevronUp className="h-4 w-4 text-[#434D48] dark:text-[#AAB7AE]" />
+                )}
+              </button>
+              {mobileSheetOpen && (
+                <div className="border-t border-[#D5DFD9] p-4 dark:border-[#344139]">
+                  {magneticControls}
+                </div>
+              )}
+            </div>
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-3 lg:h-[calc(100svh-8.5rem)] lg:min-h-[460px] lg:max-h-[680px] lg:grid-cols-12">

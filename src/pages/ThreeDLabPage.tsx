@@ -12,6 +12,12 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { useTheme } from '../context/ThemeContext'
+import { EthaneEnergyGraph } from '../components/lab/EthaneEnergyGraph'
+import {
+  ETHANE_INFO,
+  classifyEthaneConformation,
+  type EthaneView,
+} from '../data/chemistry/ethaneData'
 import {
   ATOMIC_ORBITALS,
   BOUNDARY_SURFACE_NOTE,
@@ -74,6 +80,12 @@ const OrbitalsCanvas = lazy(() =>
   })),
 )
 
+const EthaneCanvas = lazy(() =>
+  import('../components/lab/EthaneCanvas').then((m) => ({
+    default: m.EthaneCanvas,
+  })),
+)
+
 type LabSubject = 'Chemistry' | 'Physics' | 'Biology'
 type SimulatorId =
   | 'vsepr'
@@ -81,6 +93,7 @@ type SimulatorId =
   | 'isomerism'
   | 'coordination'
   | 'orbitals'
+  | 'ethane'
 
 export function ThreeDLabPage() {
   const { theme } = useTheme()
@@ -110,7 +123,9 @@ export function ThreeDLabPage() {
           ? 'coordination'
           : simParam === 'orbitals'
             ? 'orbitals'
-            : 'vsepr',
+            : simParam === 'ethane'
+              ? 'ethane'
+              : 'vsepr',
   )
 
   // VSEPR state
@@ -153,6 +168,13 @@ export function ThreeDLabPage() {
   const [cutaway, setCutaway] = useState<boolean>(true)
   const orbitalSpec = useMemo(() => getOrbitalSpec(orbitalId), [orbitalId])
 
+  // Ethane conformations state
+  const [dihedralDeg, setDihedralDeg] = useState<number>(60)
+  const [ethaneView, setEthaneView] = useState<EthaneView>('sawhorse')
+  const [ethaneViewTrigger, setEthaneViewTrigger] = useState<number>(0)
+  const [ethanePlaying, setEthanePlaying] = useState<boolean>(false)
+  const [ethaneSpeed, setEthaneSpeed] = useState<0.5 | 1 | 1.5>(1)
+
   // Shared UI state
   const [resetTrigger, setResetTrigger] = useState<number>(0)
   const [mobileSheetOpen, setMobileSheetOpen] = useState<boolean>(false)
@@ -191,6 +213,15 @@ export function ThreeDLabPage() {
     }, 45)
     return () => window.clearInterval(id)
   }, [isoPlaying, activeSim, isoTab, isoSpeed])
+
+  // Auto-rotate rear CH3 when playing Ethane conformations
+  useEffect(() => {
+    if (!ethanePlaying || activeSim !== 'ethane') return
+    const id = window.setInterval(() => {
+      setDihedralDeg((deg) => (deg + 2 * ethaneSpeed) % 360)
+    }, 45)
+    return () => window.clearInterval(id)
+  }, [ethanePlaying, activeSim, ethaneSpeed])
 
   useEffect(() => {
     const onFsChange = () => {
@@ -930,6 +961,135 @@ export function ThreeDLabPage() {
     </div>
   )
 
+  const ethaneControls = (
+    <div className="space-y-3">
+      {/* Dihedral angle slider + Play/Pause + Speed */}
+      <div className="rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-2.5 dark:border-[#344139] dark:bg-[#111815]">
+        <div className="flex items-center justify-between text-xs">
+          <span className="font-medium text-[#434D48] dark:text-[#AAB7AE]">
+            Dihedral angle
+          </span>
+          <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+            {Math.round(dihedralDeg)}° · {classifyEthaneConformation(dihedralDeg)}
+          </span>
+        </div>
+        <input
+          type="range"
+          min={0}
+          max={360}
+          step={1}
+          value={dihedralDeg}
+          onChange={(e) => {
+            setEthanePlaying(false)
+            setDihedralDeg(Number(e.target.value))
+          }}
+          aria-label="Dihedral angle"
+          className="mt-2 w-full accent-[#087F70] dark:accent-[#20A889]"
+        />
+        <div className="mt-2 flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={() => setEthanePlaying((p) => !p)}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#087F70] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#06695C] dark:bg-[#20A889] dark:text-[#111815]"
+          >
+            {ethanePlaying ? (
+              <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+            ) : (
+              <Play className="h-3.5 w-3.5" aria-hidden="true" />
+            )}
+            <span>{ethanePlaying ? 'Pause' : 'Play'}</span>
+          </button>
+          <div className="inline-flex rounded-lg border border-[#D5DFD9] bg-white p-0.5 dark:border-[#344139] dark:bg-[#19221E]">
+            {([0.5, 1, 1.5] as const).map((sp) => (
+              <button
+                key={sp}
+                type="button"
+                onClick={() => setEthaneSpeed(sp)}
+                className={`cursor-pointer rounded-md px-2 py-0.5 text-[11px] font-semibold transition-colors ${
+                  ethaneSpeed === sp
+                    ? 'bg-[#087F70] text-white dark:bg-[#20A889] dark:text-[#111815]'
+                    : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+                }`}
+              >
+                {sp}×
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Quick conformation & view buttons */}
+      <div className="grid grid-cols-2 gap-1.5">
+        <button
+          type="button"
+          onClick={() => {
+            setEthanePlaying(false)
+            setDihedralDeg(0)
+          }}
+          className="cursor-pointer rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] py-1.5 text-xs font-semibold text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2] dark:hover:bg-[#222D27]"
+        >
+          Eclipsed (0°)
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            setEthanePlaying(false)
+            setDihedralDeg(60)
+          }}
+          className="cursor-pointer rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] py-1.5 text-xs font-semibold text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2] dark:hover:bg-[#222D27]"
+        >
+          Staggered (60°)
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            setEthaneView('newman')
+            setEthaneViewTrigger((n) => n + 1)
+          }}
+          className={`cursor-pointer rounded-lg border py-1.5 text-xs font-semibold transition-colors ${
+            ethaneView === 'newman'
+              ? 'border-[#087F70] bg-[#087F70] text-white dark:border-[#20A889] dark:bg-[#20A889] dark:text-[#111815]'
+              : 'border-[#D5DFD9] bg-[#F8FAF8] text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2] dark:hover:bg-[#222D27]'
+          }`}
+        >
+          Newman view
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            setEthaneView('sawhorse')
+            setEthaneViewTrigger((n) => n + 1)
+          }}
+          className={`cursor-pointer rounded-lg border py-1.5 text-xs font-semibold transition-colors ${
+            ethaneView === 'sawhorse'
+              ? 'border-[#087F70] bg-[#087F70] text-white dark:border-[#20A889] dark:bg-[#20A889] dark:text-[#111815]'
+              : 'border-[#D5DFD9] bg-[#F8FAF8] text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2] dark:hover:bg-[#222D27]'
+          }`}
+        >
+          Sawhorse view
+        </button>
+      </div>
+
+      {/* Live Energy Graph */}
+      <EthaneEnergyGraph dihedralDeg={dihedralDeg} isDark={isDark} />
+
+      <div className="flex items-center gap-3 text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#4E6E66] dark:bg-[#709188]" />
+          <span>Front CH₃</span>
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#B86F52] dark:bg-[#C98367]" />
+          <span>Rear CH₃</span>
+        </span>
+      </div>
+
+      <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
+        {ETHANE_INFO.note}
+      </p>
+    </div>
+  )
+
   return (
     <AppShell title="3D Lab" hideDefaultHeader hideFloatingFab>
       <div className="mt-3 space-y-3">
@@ -1008,6 +1168,7 @@ export function ThreeDLabPage() {
                     setActiveSim('orbitals')
                     setPlaying(false)
                     setIsoPlaying(false)
+                    setEthanePlaying(false)
                   }}
                   className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                     activeSim === 'orbitals'
@@ -1016,6 +1177,21 @@ export function ThreeDLabPage() {
                   }`}
                 >
                   Orbitals
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveSim('ethane')
+                    setPlaying(false)
+                    setIsoPlaying(false)
+                  }}
+                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                    activeSim === 'ethane'
+                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+                  }`}
+                >
+                  Ethane
                 </button>
               </div>
             )}
@@ -1113,13 +1289,22 @@ export function ThreeDLabPage() {
                           : `CN ${coordIso.coordinationNumber} · ${coordIso.metal} (${coordIso.oxidationState})`}
                       </p>
                     </>
-                  ) : (
+                  ) : activeSim === 'orbitals' ? (
                     <>
                       <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
                         {orbitalSpec.label} Atomic Orbital
                       </p>
                       <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
                         n = {orbitalSpec.n} · l = {orbitalSpec.l} · Angular: {orbitalSpec.angularNodes} · Radial: {orbitalSpec.radialNodes}
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                        {ETHANE_INFO.formula} · {classifyEthaneConformation(dihedralDeg)}
+                      </p>
+                      <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                        Dihedral: {Math.round(dihedralDeg)}° · {ethaneView === 'newman' ? 'Newman projection' : 'Sawhorse view'} · ΔE = {ETHANE_INFO.barrier}
                       </p>
                     </>
                   )}
@@ -1223,12 +1408,21 @@ export function ThreeDLabPage() {
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
                     />
-                  ) : (
+                  ) : activeSim === 'orbitals' ? (
                     <OrbitalsCanvas
                       orbital={orbitalSpec}
                       showNodalPlanes={showNodalPlanes}
                       showRadialNodes={showRadialNodes}
                       cutaway={cutaway}
+                      isDark={isDark}
+                      resetTrigger={resetTrigger}
+                      autoRotate={autoRotate}
+                    />
+                  ) : (
+                    <EthaneCanvas
+                      dihedralDeg={dihedralDeg}
+                      viewPreset={ethaneView}
+                      viewTrigger={ethaneViewTrigger}
                       isDark={isDark}
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
@@ -1278,7 +1472,9 @@ export function ThreeDLabPage() {
                     ? isomerismControls
                     : activeSim === 'coordination'
                       ? coordinationControls
-                      : orbitalControls}
+                      : activeSim === 'orbitals'
+                        ? orbitalControls
+                        : ethaneControls}
             </aside>
 
             {/* Mobile Clean Bottom Sheet */}
@@ -1306,7 +1502,9 @@ export function ThreeDLabPage() {
                             ? coordTab === 'geometries'
                               ? `${coordGeo.formula} · ${coordGeo.hybridisation}`
                               : `${coordIso.formula}`
-                            : `${orbitalSpec.label} · n=${orbitalSpec.n}, l=${orbitalSpec.l}`}
+                            : activeSim === 'orbitals'
+                              ? `${orbitalSpec.label} · n=${orbitalSpec.n}, l=${orbitalSpec.l}`
+                              : `Ethane · ${Math.round(dihedralDeg)}° (${classifyEthaneConformation(dihedralDeg)})`}
                   </p>
                 </div>
                 {mobileSheetOpen ? (
@@ -1325,7 +1523,9 @@ export function ThreeDLabPage() {
                         ? isomerismControls
                         : activeSim === 'coordination'
                           ? coordinationControls
-                          : orbitalControls}
+                          : activeSim === 'orbitals'
+                            ? orbitalControls
+                            : ethaneControls}
                 </div>
               )}
             </div>

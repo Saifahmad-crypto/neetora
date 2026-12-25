@@ -1,6 +1,6 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useQuery } from '@tanstack/react-query'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
   AlertTriangle,
   ArrowUpRight,
@@ -24,6 +24,7 @@ import { StudyBadgesWidget } from '../components/ui/StudyBadgesWidget'
 import { ActivityHeatmap } from '../components/ui/ActivityHeatmap'
 import { DailyNcertFact } from '../components/ui/DailyNcertFact'
 import { ForestFocusWidget } from '../components/forest/ForestFocusWidget'
+import { getDailyActivityLog } from '../services/dailyActivityLog'
 import { useAuth } from '../context/AuthContext'
 import { TIME_RANGES, type TimeRangeKey } from '../data/dashboardContent'
 import { fetchPublishedExams } from '../services/examService'
@@ -130,8 +131,16 @@ export function DashboardPage() {
   const [showSecondary, setShowSecondary] = useState(false)
   const dailyGoalHours = customGoalHours
 
+  const [localDailyLog, setLocalDailyLog] = useState<Record<string, number>>(() => getDailyActivityLog())
+
+  useEffect(() => {
+    const sync = () => setLocalDailyLog(getDailyActivityLog())
+    window.addEventListener('neetora-daily-activity-updated', sync)
+    return () => window.removeEventListener('neetora-daily-activity-updated', sync)
+  }, [])
+
   const dailyActivityCounts = useMemo(() => {
-    const map: Record<string, number> = {}
+    const map: Record<string, number> = { ...localDailyLog }
     const add = (rawDate: string | null | undefined, amount: number) => {
       const key = (rawDate || '').slice(0, 10)
       if (!key || amount <= 0) return
@@ -164,7 +173,7 @@ export function DashboardPage() {
       }
     }
     return map
-  }, [sessions, practices, tasks, revisions, backlog])
+  }, [localDailyLog, sessions, practices, tasks, revisions, backlog])
 
   const todayMinutes = useMemo(
     () =>

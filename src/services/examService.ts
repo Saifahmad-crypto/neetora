@@ -56,6 +56,62 @@ export async function updateExamStatus(
   if (error) throw new Error(error.message)
 }
 
+export async function updateExamMetadata(
+  examId: string,
+  patch: Partial<
+    Pick<
+      Exam,
+      | 'title'
+      | 'description'
+      | 'duration_minutes'
+      | 'total_marks'
+      | 'negative_marking'
+      | 'starts_at'
+      | 'ends_at'
+      | 'is_surprise'
+      | 'target_mode'
+    >
+  >,
+): Promise<Exam> {
+  const supabase = getSupabaseClient()
+  const { data, error } = await supabase
+    .from('exams')
+    .update(patch)
+    .eq('id', examId)
+    .select()
+    .single()
+  if (error) throw new Error(error.message)
+  return data as Exam
+}
+
+export async function fetchExamAssignments(examId: string): Promise<string[]> {
+  const supabase = getSupabaseClient()
+  const { data, error } = await supabase
+    .from('exam_assignments')
+    .select('user_id')
+    .eq('exam_id', examId)
+  if (error) throw new Error(error.message)
+  return ((data ?? []) as Array<{ user_id: string }>).map((r) => r.user_id)
+}
+
+export async function saveExamAssignments(
+  examId: string,
+  userIds: string[],
+): Promise<void> {
+  const supabase = getSupabaseClient()
+  const { error: delErr } = await supabase
+    .from('exam_assignments')
+    .delete()
+    .eq('exam_id', examId)
+  if (delErr) throw new Error(delErr.message)
+
+  if (userIds.length === 0) return
+  const { error: insErr } = await supabase
+    .from('exam_assignments')
+    .insert(userIds.map((uid) => ({ exam_id: examId, user_id: uid })))
+  if (insErr) throw new Error(insErr.message)
+}
+
 export async function deleteExam(examId: string): Promise<void> {
   const supabase = getSupabaseClient()
   const { error } = await supabase.from('exams').delete().eq('id', examId)

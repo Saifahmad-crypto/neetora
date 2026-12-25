@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useAuth } from '../context/AuthContext'
+import { recordDailyActivity } from '../services/dailyActivityLog'
 import { syncStudyStatsToSupabase } from '../services/studySyncService'
 import { showToast } from '../components/ui/Toast'
 import {
@@ -143,6 +144,7 @@ export default function BioHackPage() {
         const next = { ...prev, [id]: status }
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(next))
+          recordDailyActivity(1)
         } catch {
           // ignore storage quota errors
         }
@@ -203,6 +205,7 @@ export default function BioHackPage() {
       for (const id of ids) delete next[id]
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(next))
+        recordDailyActivity(1)
       } catch {
         // ignore
       }

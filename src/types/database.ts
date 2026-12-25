@@ -113,6 +113,10 @@ export interface Exam {
   total_marks: number
   negative_marking: number
   status: 'draft' | 'published' | 'archived'
+  starts_at?: string | null
+  ends_at?: string | null
+  is_surprise?: boolean
+  target_mode?: 'all' | 'selected'
   created_by: string
   created_at: string
 }

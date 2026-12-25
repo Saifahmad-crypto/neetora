@@ -17,6 +17,7 @@ import { AdminActivityPanel } from '../components/admin/AdminActivityPanel'
 import { AdminAiControlPanel } from '../components/admin/AdminAiControlPanel'
 import { AdminAnalyticsPanel } from '../components/admin/AdminAnalyticsPanel'
 import { AdminExamAnalyticsCard } from '../components/admin/AdminExamAnalyticsCard'
+import { AdminExamSettingsModal } from '../components/admin/AdminExamSettingsModal'
 import { AdminInsightsPanel } from '../components/admin/AdminInsightsPanel'
 import { AdminIntelligencePanel } from '../components/admin/AdminIntelligencePanel'
 import { AdminMaterialsPanel } from '../components/admin/AdminMaterialsPanel'
@@ -85,6 +86,7 @@ export function AdminExamPage() {
   const [duration, setDuration] = useState(60)
   const [totalMarks, setTotalMarks] = useState(180)
   const [creatingExam, setCreatingExam] = useState(false)
+  const [editingExam, setEditingExam] = useState<Exam | null>(null)
 
   // New question form
   const [qSubject, setQSubject] = useState<NeetSubject>('Physics')
@@ -630,6 +632,13 @@ export function AdminExamPage() {
                     </button>
                     <button
                       type="button"
+                      onClick={() => setEditingExam(exam)}
+                      className="cursor-pointer rounded-lg border border-[#D5DFD9] px-2.5 py-1 text-xs font-medium text-[#171B1A] hover:bg-[#F1F5F2] dark:border-[#344139] dark:text-[#F1F5F2] dark:hover:bg-[#222D27]"
+                    >
+                      Edit
+                    </button>
+                    <button
+                      type="button"
                       onClick={() => handleToggleExamStatus(exam)}
                       className="cursor-pointer rounded-lg bg-[#087F70] px-2.5 py-1 text-xs font-medium text-white hover:bg-[#06695C] dark:bg-[#20A889] dark:text-[#111815]"
                     >
@@ -1068,6 +1077,19 @@ export function AdminExamPage() {
             ))
           )}
         </div>
+      )}
+
+      {editingExam && (
+        <AdminExamSettingsModal
+          exam={editingExam}
+          students={users}
+          onClose={() => setEditingExam(null)}
+          onError={setError}
+          onSaved={(updated) => {
+            setExams((prev) => prev.map((e) => (e.id === updated.id ? updated : e)))
+            if (selectedExam?.id === updated.id) setSelectedExam(updated)
+          }}
+        />
       )}
 
       {bankOpen && selectedExam && (

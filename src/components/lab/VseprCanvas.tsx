@@ -1,11 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
-import {
-  ELEMENT_COLORS,
-  type Vec3,
-  type VseprEntry,
-} from '../../data/chemistry/vseprData'
+import { type Vec3, type VseprEntry } from '../../data/chemistry/vseprData'
 
 interface VseprCanvasProps {
   entry: VseprEntry
@@ -76,9 +72,8 @@ function makeTextTexture(
   return tex
 }
 
-function createSymbolSprite(symbol: string): THREE.Sprite {
-  const palette = ELEMENT_COLORS[symbol] ?? { fill: '#4A524F', text: '#F1F5F2' }
-  const tex = makeTextTexture(symbol, palette.text)
+function createSymbolSprite(symbol: string, textColor: string): THREE.Sprite {
+  const tex = makeTextTexture(symbol, textColor)
   const mat = new THREE.SpriteMaterial({
     map: tex,
     transparent: true,
@@ -91,11 +86,14 @@ function createSymbolSprite(symbol: string): THREE.Sprite {
   return sprite
 }
 
-function updateSymbolSprite(sprite: THREE.Sprite, symbol: string): void {
-  const palette = ELEMENT_COLORS[symbol] ?? { fill: '#4A524F', text: '#F1F5F2' }
+function updateSymbolSprite(
+  sprite: THREE.Sprite,
+  symbol: string,
+  textColor: string,
+): void {
   const mat = sprite.material as THREE.SpriteMaterial
   mat.map?.dispose()
-  mat.map = makeTextTexture(symbol, palette.text)
+  mat.map = makeTextTexture(symbol, textColor)
   mat.needsUpdate = true
 }
 
@@ -378,7 +376,10 @@ export function VseprCanvas({
     const centerMesh = new THREE.Mesh(centerGeo, centerMat)
     root.add(centerMesh)
 
-    const centerLabel = createSymbolSprite(latestRef.current.entry.centralAtom)
+    const centerLabel = createSymbolSprite(
+      latestRef.current.entry.centralAtom,
+      latestRef.current.isDark ? '#111815' : '#FFFFFF',
+    )
     centerLabel.scale.set(0.95, 0.475, 1)
     root.add(centerLabel)
 
@@ -387,7 +388,10 @@ export function VseprCanvas({
       const atom = new THREE.Mesh(outerAtomGeo, atomMat)
       const initDir = new THREE.Vector3(0, 1, 0)
       const bond = createBondMesh(initDir, 0.095, bondMat)
-      const label = createSymbolSprite(latestRef.current.entry.outerAtom)
+      const label = createSymbolSprite(
+        latestRef.current.entry.outerAtom,
+        '#171B1A',
+      )
       atom.visible = false
       bond.visible = false
       label.visible = false
@@ -546,38 +550,35 @@ export function VseprCanvas({
     }
   }, [webglOk])
 
-  // Theme colours
+  // Theme colours (consistent matte brand palette: theme green centre, white outer atoms)
   useEffect(() => {
     const st = stateRef.current
-    if (!st.scene || !st.bondMat || !st.lobeMat || !st.electronMat) return
+    if (!st.scene || !st.centerMat || !st.atomMat || !st.bondMat || !st.lobeMat || !st.electronMat) return
     st.scene.background = new THREE.Color(isDark ? '#141C18' : '#F3F7F4')
+    st.centerMat.color.set(isDark ? '#20A889' : '#087F70')
+    st.atomMat.color.set(isDark ? '#E8EEEC' : '#F8FAF8')
     st.bondMat.color.set(isDark ? '#697871' : '#8A9690')
     st.lobeMat.color.set(isDark ? '#20A889' : '#087F70')
     st.lobeMat.opacity = isDark ? 0.34 : 0.25
     st.electronMat.color.set(isDark ? '#2BC29F' : '#087F70')
     if (st.hemiLight) st.hemiLight.intensity = isDark ? 1.25 : 1.15
     if (st.keyLight) st.keyLight.intensity = isDark ? 1.0 : 0.9
-  }, [isDark, webglOk])
+    if (st.centerLabel) {
+      updateSymbolSprite(st.centerLabel, entry.centralAtom, isDark ? '#111815' : '#FFFFFF')
+    }
+  }, [isDark, entry.centralAtom, webglOk])
 
-  // Update atoms, labels, muted element colours, lone pairs, and auto-fit camera
+  // Update atoms, labels, lone pairs, and auto-fit camera
   useEffect(() => {
     const st = stateRef.current
-    if (st.centerMat) {
-      const cPal = ELEMENT_COLORS[entry.centralAtom] ?? { fill: '#4A524F', text: '#F1F5F2' }
-      st.centerMat.color.set(cPal.fill)
-    }
-    if (st.atomMat) {
-      const oPal = ELEMENT_COLORS[entry.outerAtom] ?? { fill: '#DCE5E0', text: '#171B1A' }
-      st.atomMat.color.set(oPal.fill)
-    }
     if (st.centerLabel) {
-      updateSymbolSprite(st.centerLabel, entry.centralAtom)
+      updateSymbolSprite(st.centerLabel, entry.centralAtom, isDark ? '#111815' : '#FFFFFF')
     }
     const applyTargets = (slots: AnimatedSlot[], vecs: Vec3[], visible: boolean) => {
       slots.forEach((slot, idx) => {
         const v = vecs[idx]
         if (slot.label) {
-          updateSymbolSprite(slot.label, entry.outerAtom)
+          updateSymbolSprite(slot.label, entry.outerAtom, '#171B1A')
         }
         if (v && visible) {
           const nextDir = new THREE.Vector3(v[0], v[1], v[2]).normalize()
@@ -594,7 +595,7 @@ export function VseprCanvas({
     applyTargets(st.bondSlots, entry.bondVectors, true)
     applyTargets(st.loneSlots, entry.lonePairVectors, showLonePairs)
     fitCamera(false)
-  }, [entry, showLonePairs, webglOk])
+  }, [entry, showLonePairs, isDark, webglOk])
 
   // Bond angle arcs overlay
   useEffect(() => {

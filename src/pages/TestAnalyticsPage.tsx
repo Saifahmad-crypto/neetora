@@ -1,3 +1,4 @@
+import { motion, useReducedMotion } from 'framer-motion'
 import { useEffect, useMemo, useState } from 'react'
 import {
   AlertCircle,
@@ -41,6 +42,7 @@ interface NormalizedAttempt {
 }
 
 export function TestAnalyticsPage() {
+  const prefersReducedMotion = useReducedMotion()
   const { user } = useAuth()
   const [practiceAttempts, setPracticeAttempts] = useState<PracticeAttempt[]>([])
   const [examAttempts, setExamAttempts] = useState<ExamAttempt[]>([])
@@ -282,7 +284,7 @@ export function TestAnalyticsPage() {
                   Performance Trends (Last {analytics.chronological.length} Sessions)
                 </h2>
               </div>
-              <div className="flex gap-1.5">
+              <div className="inline-flex gap-1 rounded-xl border border-[#E3E9E5] bg-[#F8FAF8] p-1 dark:border-slate-700 dark:bg-[#111815]">
                 {(
                   [
                     { id: 'accuracy', label: 'Accuracy %' },
@@ -294,13 +296,25 @@ export function TestAnalyticsPage() {
                     key={m.id}
                     type="button"
                     onClick={() => setTrendMetric(m.id)}
-                    className={`cursor-pointer rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors ${
+                    className={`relative cursor-pointer rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors ${
                       trendMetric === m.id
-                        ? 'bg-[#087F70] text-white'
-                        : 'border border-[#E3E9E5] bg-[#F8FAF8] text-[#626B67] hover:text-[#171B1A] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                        ? 'text-white'
+                        : 'text-[#626B67] hover:text-[#171B1A] dark:text-slate-300'
                     }`}
                   >
-                    {m.label}
+                    {trendMetric === m.id && (
+                      <motion.span
+                        layoutId="analytics-metric-pill"
+                        aria-hidden="true"
+                        transition={
+                          prefersReducedMotion
+                            ? { duration: 0 }
+                            : { type: 'spring', stiffness: 420, damping: 32 }
+                        }
+                        className="absolute inset-0 rounded-lg bg-[#087F70] dark:bg-[#20A889]"
+                      />
+                    )}
+                    <span className="relative z-10">{m.label}</span>
                   </button>
                 ))}
               </div>

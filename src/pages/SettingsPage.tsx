@@ -10,6 +10,11 @@ import {
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
+import {
+  HoldToConfirmButton,
+  ProgressMorphButton,
+  SquashToggle,
+} from '../components/ui/MotionPrimitives'
 import { useAuth } from '../context/AuthContext'
 import type { PreferredLanguage } from '../types/database'
 
@@ -244,7 +249,7 @@ export function SettingsPage() {
             </h2>
           </div>
 
-          <label className="flex cursor-pointer items-center justify-between gap-4 border-b border-[#E3E9E5] pb-3.5 dark:border-slate-800">
+          <div className="flex items-center justify-between gap-4 border-b border-[#E3E9E5] pb-3.5 dark:border-slate-800">
             <div>
               <p className="text-sm font-medium text-[#171B1A] dark:text-white">
                 Daily study &amp; streak reminders
@@ -253,15 +258,14 @@ export function SettingsPage() {
                 Show gentle in-app nudges when today&apos;s PYQ target is pending.
               </p>
             </div>
-            <input
-              type="checkbox"
+            <SquashToggle
               checked={remindersEnabled}
-              onChange={(e) => setRemindersEnabled(e.target.checked)}
-              className="h-4 w-4 accent-[#087F70]"
+              onChange={setRemindersEnabled}
+              label="Daily study & streak reminders"
             />
-          </label>
+          </div>
 
-          <label className="flex cursor-pointer items-center justify-between gap-4 border-b border-[#E3E9E5] pb-3.5 dark:border-slate-800">
+          <div className="flex items-center justify-between gap-4 border-b border-[#E3E9E5] pb-3.5 dark:border-slate-800">
             <div>
               <p className="text-sm font-medium text-[#171B1A] dark:text-white">
                 Auto-advance after answering MCQs
@@ -270,15 +274,14 @@ export function SettingsPage() {
                 Move smoothly to the next question during rapid practice drills.
               </p>
             </div>
-            <input
-              type="checkbox"
+            <SquashToggle
               checked={autoAdvance}
-              onChange={(e) => setAutoAdvance(e.target.checked)}
-              className="h-4 w-4 accent-[#087F70]"
+              onChange={setAutoAdvance}
+              label="Auto-advance after answering MCQs"
             />
-          </label>
+          </div>
 
-          <label className="flex cursor-pointer items-center justify-between gap-4 border-b border-[#E3E9E5] pb-3.5 dark:border-slate-800">
+          <div className="flex items-center justify-between gap-4 border-b border-[#E3E9E5] pb-3.5 dark:border-slate-800">
             <div>
               <p className="text-sm font-medium text-[#171B1A] dark:text-white">
                 View Density: {compactView ? 'Compact' : 'Comfortable'}
@@ -287,15 +290,14 @@ export function SettingsPage() {
                 Switch between spacious comfortable reading or compact high-density lists.
               </p>
             </div>
-            <input
-              type="checkbox"
+            <SquashToggle
               checked={compactView}
-              onChange={(e) => setCompactView(e.target.checked)}
-              className="h-4 w-4 accent-[#087F70]"
+              onChange={setCompactView}
+              label="Compact view density"
             />
-          </label>
+          </div>
 
-          <label className="flex cursor-pointer items-center justify-between gap-4">
+          <div className="flex items-center justify-between gap-4">
             <div>
               <p className="text-sm font-medium text-[#171B1A] dark:text-white">
                 Battery Saver Mode
@@ -304,13 +306,12 @@ export function SettingsPage() {
                 Reduce background animations and visual effects to save battery.
               </p>
             </div>
-            <input
-              type="checkbox"
+            <SquashToggle
               checked={batterySaver}
-              onChange={(e) => setBatterySaver(e.target.checked)}
-              className="h-4 w-4 accent-[#087F70]"
+              onChange={setBatterySaver}
+              label="Battery Saver Mode"
             />
-          </label>
+          </div>
         </section>
 
         {/* 3. Privacy & Security */}
@@ -432,13 +433,14 @@ export function SettingsPage() {
                   Cancel
                 </button>
               )}
-              <button
+              <ProgressMorphButton
                 type="submit"
-                disabled={!isDirty || submitting}
-                className="min-h-[40px] cursor-pointer rounded-xl bg-[#087F70] px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#06695C] disabled:cursor-not-allowed disabled:opacity-40"
+                loading={submitting}
+                disabled={!isDirty}
+                loadingLabel="Saving…"
               >
-                {submitting ? 'Saving...' : 'Save Settings'}
-              </button>
+                Save Settings
+              </ProgressMorphButton>
             </div>
           </div>
         </div>
@@ -466,13 +468,11 @@ export function SettingsPage() {
               >
                 Cancel
               </button>
-              <button
-                type="button"
-                onClick={handleReset}
-                className="rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-700"
-              >
-                Reset
-              </button>
+              <HoldToConfirmButton
+                onConfirm={handleReset}
+                label="Hold to Reset"
+                holdingLabel="Keep holding…"
+              />
             </div>
           </div>
         </div>

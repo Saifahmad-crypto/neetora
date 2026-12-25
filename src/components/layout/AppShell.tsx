@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { OnboardingTourModal } from '../onboarding/OnboardingTourModal'
 import { ToastContainer } from '../ui/Toast'
@@ -520,7 +520,11 @@ export function AppShell({
                 <Menu className="h-4.5 w-4.5" aria-hidden="true" />
               </button>
 
-              <div className="relative min-w-[130px] flex-1 max-w-sm">
+              <div
+                className={`relative min-w-[130px] flex-1 transition-[max-width] duration-200 ease-out ${
+                  searchOpen ? 'max-w-md' : 'max-w-[210px] sm:max-w-[270px]'
+                }`}
+              >
                 <label className="relative flex w-full items-center">
                   <span className="sr-only">Search chapters or pages</span>
                   <Search
@@ -547,10 +551,18 @@ export function AppShell({
                   </kbd>
                 </label>
 
-                {searchOpen &&
-                  (quickResults.pages.length > 0 ||
-                    quickResults.chapters.length > 0) && (
-                    <div className="absolute top-12 left-0 z-50 max-h-80 w-[min(22rem,calc(100vw-2rem))] overflow-y-auto rounded-xl border border-[#E3E9E5] bg-white p-2 shadow-xl sm:right-0 sm:w-full dark:border-slate-700 dark:bg-[#19221E]">
+                <AnimatePresence>
+                  {searchOpen &&
+                    (quickResults.pages.length > 0 ||
+                      quickResults.chapters.length > 0) && (
+                      <motion.div
+                        initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.94, y: -4 }}
+                        animate={{ opacity: 1, scale: 1, y: 0 }}
+                        exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.94, y: -4 }}
+                        transition={{ duration: 0.16, ease: 'easeOut' }}
+                        style={{ transformOrigin: 'top center' }}
+                        className="absolute top-12 left-0 z-50 max-h-80 w-[min(22rem,calc(100vw-2rem))] overflow-y-auto rounded-xl border border-[#E3E9E5] bg-white p-2 shadow-xl sm:right-0 sm:w-full dark:border-slate-700 dark:bg-[#19221E]"
+                      >
                       {quickResults.pages.length > 0 && (
                         <div className="mb-1">
                           <p className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#626B67] dark:text-slate-400">
@@ -604,8 +616,9 @@ export function AppShell({
                           ))}
                         </div>
                       )}
-                    </div>
-                  )}
+                      </motion.div>
+                    )}
+                </AnimatePresence>
               </div>
             </div>
 

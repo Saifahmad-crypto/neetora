@@ -1,3 +1,4 @@
+import { motion, useReducedMotion } from 'framer-motion'
 import { useQuery } from '@tanstack/react-query'
 import { useMemo, useState } from 'react'
 import { Award, Flame, Medal, Trophy, Users } from 'lucide-react'
@@ -33,6 +34,7 @@ function countLocalKeys(key: string): number {
 }
 
 export function LeaderboardPage() {
+  const prefersReducedMotion = useReducedMotion()
   const { user, profile } = useAuth()
   const [tab, setTab] = useState<BoardTab>('weekly')
   const myName = profile?.full_name || 'You'
@@ -175,7 +177,7 @@ export function LeaderboardPage() {
 
         {/* Filter Tabs */}
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex gap-2">
+          <div className="relative inline-flex gap-1 rounded-xl border border-[#E3E9E5] bg-white p-1 dark:border-slate-800 dark:bg-[#19221E]">
             {(
               [
                 { id: 'weekly', label: 'By Streak' },
@@ -187,13 +189,25 @@ export function LeaderboardPage() {
                 key={t.id}
                 type="button"
                 onClick={() => setTab(t.id)}
-                className={`cursor-pointer rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
+                className={`relative cursor-pointer rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                   tab === t.id
-                    ? 'bg-[#087F70] text-white'
-                    : 'border border-[#E3E9E5] bg-white text-[#626B67] hover:text-[#171B1A] dark:border-slate-800 dark:bg-[#19221E] dark:text-slate-300'
+                    ? 'text-white'
+                    : 'text-[#626B67] hover:text-[#171B1A] dark:text-slate-300'
                 }`}
               >
-                {t.label}
+                {tab === t.id && (
+                  <motion.span
+                    layoutId="leaderboard-tab-pill"
+                    aria-hidden="true"
+                    transition={
+                      prefersReducedMotion
+                        ? { duration: 0 }
+                        : { type: 'spring', stiffness: 420, damping: 32 }
+                    }
+                    className="absolute inset-0 rounded-lg bg-[#087F70] dark:bg-[#20A889]"
+                  />
+                )}
+                <span className="relative z-10">{t.label}</span>
               </button>
             ))}
           </div>

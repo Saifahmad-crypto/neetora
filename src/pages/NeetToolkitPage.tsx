@@ -1,3 +1,4 @@
+import { motion, useReducedMotion } from 'framer-motion'
 import { useMemo, useState } from 'react'
 import { Atom, BookOpen, ChevronDown, Search, Sparkles } from 'lucide-react'
 import { Link } from 'react-router-dom'
@@ -10,6 +11,7 @@ import { QuickReferencePack } from '../components/toolkit/QuickReferencePack'
 type ToolkitTab = 'all' | 'bio' | 'phychem'
 
 export function NeetToolkitPage() {
+  const prefersReducedMotion = useReducedMotion()
   const [tab, setTab] = useState<ToolkitTab>('all')
   const [query, setQuery] = useState('')
   const debouncedQuery = useDebounce(query, 180)
@@ -92,14 +94,26 @@ export function NeetToolkitPage() {
                   role="tab"
                   aria-selected={tab === t.id}
                   onClick={() => setTab(t.id)}
-                  className={`inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors sm:flex-initial ${
+                  className={`relative inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors sm:flex-initial ${
                     tab === t.id
-                      ? 'bg-[#087F70] text-white'
+                      ? 'text-white'
                       : 'text-[#626B67] hover:text-[#171B1A] dark:text-slate-300'
                   }`}
                 >
-                  <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{t.label}</span>
+                  {tab === t.id && (
+                    <motion.span
+                      layoutId="toolkit-tab-pill"
+                      aria-hidden="true"
+                      transition={
+                        prefersReducedMotion
+                          ? { duration: 0 }
+                          : { type: 'spring', stiffness: 420, damping: 32 }
+                      }
+                      className="absolute inset-0 rounded-lg bg-[#087F70] dark:bg-[#20A889]"
+                    />
+                  )}
+                  <Icon className="relative z-10 h-3.5 w-3.5" aria-hidden="true" />
+                  <span className="relative z-10">{t.label}</span>
                 </button>
               )
             })}

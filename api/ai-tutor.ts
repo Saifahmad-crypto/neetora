@@ -1,4 +1,9 @@
-import { enforceAiQuota } from './_rateLimit.js'
+import {
+  buildAiTutorSystemInstruction,
+  enforceAiQuota,
+  resolveAiTutorPolicy,
+  type AiTutorSettingsPayload,
+} from './_rateLimit.js'
 
 interface Req {
   method?: string
@@ -65,6 +70,35 @@ export default async function handler(req: Req, res: Res) {
       userId = userData.id
     }
 
+    // Fetch & enforce server-managed AI Tutor settings BEFORE quota check (fail-closed)
+    let lookupSucceeded = false
+    let settingsRow: AiTutorSettingsPayload | null = null
+    if (supabaseUrl && supabaseAnonKey) {
+      try {
+        const settingsRes = await fetch(
+          `${supabaseUrl}/rest/v1/ai_tutor_settings?id=eq.1&select=enabled,guest_daily_limit,student_daily_limit,instructions`,
+          {
+            headers: {
+              apikey: supabaseAnonKey,
+              Authorization: `Bearer ${token || supabaseAnonKey}`,
+            },
+          },
+        )
+        if (settingsRes.ok) {
+          const rows = (await settingsRes.json().catch(() => [])) as AiTutorSettingsPayload[]
+          settingsRow = rows[0] ?? null
+          lookupSucceeded = true
+        }
+      } catch {
+        lookupSucceeded = false
+      }
+    }
+
+    const policy = resolveAiTutorPolicy({ lookupSucceeded, row: settingsRow })
+    if (!policy.allowed) {
+      return res.status(policy.status).json({ error: policy.error })
+    }
+
     const quota = enforceAiQuota({
       req,
       res,
@@ -72,6 +106,8 @@ export default async function handler(req: Req, res: Res) {
       isGuest,
       userId,
       secret: geminiApiKey,
+      dailyLimitOverride: isGuest ? policy.guestDailyLimit : policy.studentDailyLimit,
+      studentDailyLimitHint: policy.studentDailyLimit,
     })
     if (!quota.allowed) {
       return res.status(quota.status ?? 429).json({ error: quota.error })
@@ -85,41 +121,6 @@ export default async function handler(req: Req, res: Res) {
     const imageMimeType = req.body?.imageMimeType?.trim() || 'image/jpeg'
     const shouldStream = req.body?.stream !== false
     const history = Array.isArray(req.body?.history) ? req.body.history : []
-
-    // Fetch server-managed AI Tutor settings from Supabase (safe read-only policy)
-    let adminSubjectPrompt = ''
-    if (supabaseUrl && supabaseAnonKey) {
-      try {
-        const settingsRes = await fetch(
-          `${supabaseUrl}/rest/v1/ai_tutor_settings?id=eq.1&select=enabled,guest_daily_limit,student_daily_limit,instructions`,
-          {
-            headers: {
-              apikey: supabaseAnonKey,
-              Authorization: `Bearer ${token || supabaseAnonKey}`,
-            },
-          },
-        )
-        if (settingsRes.ok) {
-          const rows = (await settingsRes.json().catch(() => [])) as Array<{
-            enabled?: boolean
-            instructions?: Record<string, string>
-          }>
-          const cfg = rows[0]
-          if (cfg && cfg.enabled === false) {
-            return res.status(503).json({
-              error: 'AI Tutor is temporarily paused by the administrator. Please check back shortly.',
-            })
-          }
-          if (cfg?.instructions) {
-            const general = cfg.instructions.General?.trim() ?? ''
-            const specific = cfg.instructions[subject]?.trim() ?? ''
-            adminSubjectPrompt = [general, specific].filter(Boolean).join(' ').slice(0, 800)
-          }
-        }
-      } catch {
-        // Safe fallback: continue with default NCERT instructions if settings lookup fails
-      }
-    }
 
     if (isGuest && imageBase64) {
       return res.status(401).json({
@@ -137,19 +138,11 @@ export default async function handler(req: Req, res: Res) {
       return res.status(400).json({ error: 'Message or question image is required.' })
     }
 
-    const systemInstruction = [
-      'You are NEETORA AI Tutor, a calm, accurate, NCERT-first NEET UG mentor.',
-      `Current subject focus: ${subject}.`,
-      languageMode === 'Hinglish'
-        ? 'Reply in simple, natural Hinglish (Hindi written in Roman script mixed with standard NCERT English terms) so Indian NEET aspirants understand easily.'
-        : 'Explain concepts clearly step-by-step using NCERT Class 11 & 12 terminology.',
-      'Format mathematical formulas and chemical equations cleanly using LaTeX ($...$ for inline and $$...$$ for display).',
-      'Highlight common NEET traps, formulas, and exam-relevant takeaways concisely.',
-      'Never fabricate references or citations.',
-      adminSubjectPrompt,
-    ]
-      .filter(Boolean)
-      .join(' ')
+    const systemInstruction = buildAiTutorSystemInstruction({
+      subject,
+      languageMode,
+      adminInstructions: policy.instructions,
+    })
 
     const userParts: Array<
       | { text: string }

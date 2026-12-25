@@ -168,8 +168,19 @@ export function enforceAiQuota(params: {
   isGuest: boolean
   userId?: string
   secret: string
+  dailyLimitOverride?: number
+  studentDailyLimitHint?: number
 }): { allowed: boolean; status?: number; error?: string } {
-  const { req, res, endpoint, isGuest, userId, secret } = params
+  const {
+    req,
+    res,
+    endpoint,
+    isGuest,
+    userId,
+    secret,
+    dailyLimitOverride,
+    studentDailyLimitHint,
+  } = params
 
   if (!isAllowedOrigin(req.headers)) {
     return { allowed: false, status: 403, error: 'Origin not allowed.' }
@@ -180,7 +191,27 @@ export function enforceAiQuota(params: {
   const cfg = AI_LIMITS[endpoint]
 
   const perMinMax = isGuest ? cfg.guestPerMin : cfg.userPerMin
-  const perDayMax = isGuest ? cfg.guestPerDay : cfg.userPerDay
+  const maxAllowed = isGuest ? 50 : 200
+  const perDayMax =
+    typeof dailyLimitOverride === 'number' && Number.isFinite(dailyLimitOverride)
+      ? Math.max(0, Math.min(maxAllowed, Math.floor(dailyLimitOverride)))
+      : isGuest
+        ? cfg.guestPerDay
+        : cfg.userPerDay
+  const studentHint =
+    typeof studentDailyLimitHint === 'number' && Number.isFinite(studentDailyLimitHint)
+      ? Math.max(0, Math.min(200, Math.floor(studentDailyLimitHint)))
+      : cfg.userPerDay
+
+  if (perDayMax === 0) {
+    return {
+      allowed: false,
+      status: 429,
+      error: isGuest
+        ? `Guest AI ${endpoint === 'tutor' ? 'Tutor' : 'Quiz'} access is currently limited to 0/day. Please sign in free.`
+        : `Daily ${endpoint === 'tutor' ? 'AI Tutor' : 'AI Quiz'} limit is currently set to 0/day by the administrator.`,
+    }
+  }
 
   // 1. Short burst limit (per 60s)
   const burst = hitBucket(`${endpoint}:min:${actorKey}`, perMinMax, 60_000)
@@ -195,7 +226,7 @@ export function enforceAiQuota(params: {
     }
   }
 
-  // 2. Signed cookie daily quota (survives serverless cold starts)
+  // 2. Signed cookie daily quota (survives serverless cold starts; resets at UTC midnight)
   const cookieData = readQuotaCookie(req.headers, secret)
   const currentCookieCount = cookieData[endpoint]
   if (currentCookieCount >= perDayMax) {
@@ -203,7 +234,7 @@ export function enforceAiQuota(params: {
       allowed: false,
       status: 429,
       error: isGuest
-        ? `Free guest daily limit (${perDayMax}/day) reached. Sign in (100% free) for ${cfg.userPerDay}/day!`
+        ? `Free guest daily limit (${perDayMax}/day) reached. Sign in (100% free) for ${studentHint}/day!`
         : `Daily ${endpoint === 'tutor' ? 'AI Tutor' : 'AI Quiz'} limit (${perDayMax}/day) reached. Resets tomorrow UTC.`,
     }
   }
@@ -220,7 +251,7 @@ export function enforceAiQuota(params: {
       allowed: false,
       status: 429,
       error: isGuest
-        ? `Free guest daily limit (${perDayMax}/day) reached. Sign in (100% free) for higher limits!`
+        ? `Free guest daily limit (${perDayMax}/day) reached. Sign in (100% free) for ${studentHint}/day!`
         : `Daily ${endpoint === 'tutor' ? 'AI Tutor' : 'AI Quiz'} limit (${perDayMax}/day) reached. Resets tomorrow UTC.`,
     }
   }
@@ -236,6 +267,94 @@ export function enforceAiQuota(params: {
   )
 
   return { allowed: true }
+}
+
+export interface AiTutorSettingsPayload {
+  enabled?: boolean
+  guest_daily_limit?: number
+  student_daily_limit?: number
+  instructions?: Record<string, string>
+}
+
+export type AiTutorPolicyResult =
+  | {
+      allowed: true
+      guestDailyLimit: number
+      studentDailyLimit: number
+      instructions: Record<string, string>
+    }
+  | {
+      allowed: false
+      status: number
+      error: string
+    }
+
+/**
+ * Explicit fail-closed policy resolver for admin-managed AI Tutor settings.
+ * If database lookup fails or the tutor is explicitly disabled, blocks requests with 503
+ * so disabled state is never silently bypassed.
+ */
+export function resolveAiTutorPolicy(params: {
+  lookupSucceeded: boolean
+  row?: AiTutorSettingsPayload | null
+}): AiTutorPolicyResult {
+  if (!params.lookupSucceeded) {
+    return {
+      allowed: false,
+      status: 503,
+      error: 'AI Tutor configuration could not be verified. Please try again shortly.',
+    }
+  }
+
+  const row = params.row
+  if (row && row.enabled === false) {
+    return {
+      allowed: false,
+      status: 503,
+      error: 'AI Tutor is temporarily paused by the administrator. Please check back shortly.',
+    }
+  }
+
+  const guestDailyLimit =
+    typeof row?.guest_daily_limit === 'number' && Number.isFinite(row.guest_daily_limit)
+      ? Math.max(0, Math.min(50, Math.floor(row.guest_daily_limit)))
+      : AI_LIMITS.tutor.guestPerDay
+  const studentDailyLimit =
+    typeof row?.student_daily_limit === 'number' && Number.isFinite(row.student_daily_limit)
+      ? Math.max(0, Math.min(200, Math.floor(row.student_daily_limit)))
+      : AI_LIMITS.tutor.userPerDay
+
+  return {
+    allowed: true,
+    guestDailyLimit,
+    studentDailyLimit,
+    instructions: row?.instructions ?? {},
+  }
+}
+
+export function buildAiTutorSystemInstruction(params: {
+  subject: string
+  languageMode: 'English' | 'Hinglish'
+  adminInstructions?: Record<string, string>
+}): string {
+  const { subject, languageMode, adminInstructions } = params
+  const general = adminInstructions?.General?.trim() ?? ''
+  const specific = adminInstructions?.[subject]?.trim() ?? ''
+  const addendum = [general, specific].filter(Boolean).join(' ').slice(0, 800)
+
+  return [
+    'You are NEETORA AI Tutor, a calm, accurate, NCERT-first NEET UG mentor.',
+    `Current subject focus: ${subject}.`,
+    languageMode === 'Hinglish'
+      ? 'Reply in simple, natural Hinglish (Hindi written in Roman script mixed with standard NCERT English terms) so Indian NEET aspirants understand easily.'
+      : 'Explain concepts clearly step-by-step using NCERT Class 11 & 12 terminology.',
+    'Format mathematical formulas and chemical equations cleanly using LaTeX ($...$ for inline and $$...$$ for display).',
+    'Highlight common NEET traps, formulas, and exam-relevant takeaways concisely.',
+    'Never fabricate references or citations.',
+    addendum,
+  ]
+    .filter(Boolean)
+    .join(' ')
 }
 
 /**

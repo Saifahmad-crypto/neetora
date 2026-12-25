@@ -1,4 +1,3 @@
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import {
   Archive,
   BarChart3,
@@ -55,7 +54,6 @@ interface CommandPaletteProps {
 }
 
 export function CommandPalette({ open, onClose }: CommandPaletteProps) {
-  const prefersReducedMotion = useReducedMotion()
   const navigate = useNavigate()
   const inputRef = useRef<HTMLInputElement>(null)
   const [query, setQuery] = useState('')
@@ -109,40 +107,36 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
     navigate(item.to)
   }
 
+  if (!open) return null
+
   return (
-    <AnimatePresence>
-      {open && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Command palette"
-          className="fixed inset-0 z-50 flex items-start justify-center bg-black/45 px-4 pt-[12vh] backdrop-blur-[2px]"
-          onClick={onClose}
-        >
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.97, y: -8 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.97, y: -8 }}
-            transition={{ duration: 0.16, ease: 'easeOut' }}
-            onClick={(e) => e.stopPropagation()}
-            onKeyDown={(e) => {
-              if (e.key === 'Escape') {
-                e.preventDefault()
-                onClose()
-              } else if (e.key === 'ArrowDown') {
-                e.preventDefault()
-                setActiveIndex((i) => (results.length ? (i + 1) % results.length : 0))
-              } else if (e.key === 'ArrowUp') {
-                e.preventDefault()
-                setActiveIndex((i) =>
-                  results.length ? (i - 1 + results.length) % results.length : 0,
-                )
-              } else if (e.key === 'Enter' && results[activeIndex]) {
-                e.preventDefault()
-                handleSelect(results[activeIndex])
-              }
-            }}
-            className="w-full max-w-lg overflow-hidden rounded-2xl border border-[#E3E9E5] bg-white shadow-2xl dark:border-[#344139] dark:bg-[#19221E]"
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Command palette"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/45 px-4 pt-[12vh] backdrop-blur-[2px]"
+      onClick={onClose}
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        onKeyDown={(e) => {
+          if (e.key === 'Escape') {
+            e.preventDefault()
+            onClose()
+          } else if (e.key === 'ArrowDown') {
+            e.preventDefault()
+            setActiveIndex((i) => (results.length ? (i + 1) % results.length : 0))
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault()
+            setActiveIndex((i) =>
+              results.length ? (i - 1 + results.length) % results.length : 0,
+            )
+          } else if (e.key === 'Enter' && results[activeIndex]) {
+            e.preventDefault()
+            handleSelect(results[activeIndex])
+          }
+        }}
+        className="w-full max-w-lg overflow-hidden rounded-2xl border border-[#E3E9E5] bg-white shadow-2xl dark:border-[#344139] dark:bg-[#19221E]"
           >
             <div className="flex items-center gap-2.5 border-b border-[#E3E9E5] px-4 py-3 dark:border-[#344139]">
               <Search className="h-4 w-4 shrink-0 text-[#087F70] dark:text-[#20A889]" aria-hidden="true" />
@@ -215,9 +209,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
               <span>↑↓ navigate · ↵ open · Esc close</span>
               <span className="font-semibold">Ctrl/⌘ + K</span>
             </div>
-          </motion.div>
-        </div>
-      )}
-    </AnimatePresence>
+      </div>
+    </div>
   )
 }

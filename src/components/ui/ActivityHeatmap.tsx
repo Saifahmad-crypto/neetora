@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 
 interface ActivityHeatmapProps {
   /** Map of YYYY-MM-DD -> questions / study activities count */
@@ -42,6 +42,7 @@ function formatTooltipDate(d: Date): string {
 
 export function ActivityHeatmap({ dailyCounts, year }: ActivityHeatmapProps) {
   const [hovered, setHovered] = useState<DayCell | null>(null)
+  const scrollRef = useRef<HTMLDivElement | null>(null)
   const displayYear = year ?? new Date().getFullYear()
 
   const { weeks, monthLabels, totalCount, activeDays } = useMemo(() => {
@@ -90,8 +91,15 @@ export function ActivityHeatmap({ dailyCounts, year }: ActivityHeatmapProps) {
     return { weeks: builtWeeks, monthLabels: labels, totalCount: sum, activeDays: active }
   }, [dailyCounts])
 
+  useEffect(() => {
+    const el = scrollRef.current
+    if (el && el.scrollWidth > el.clientWidth) {
+      el.scrollLeft = el.scrollWidth
+    }
+  }, [weeks])
+
   return (
-    <div className="w-full rounded-2xl border border-[#D5DFD9] bg-white p-4 dark:border-[#344139] dark:bg-[#19221E]">
+    <div className="w-full min-w-0 max-w-full overflow-hidden rounded-2xl border border-[#D5DFD9] bg-white p-3.5 sm:p-4 dark:border-[#344139] dark:bg-[#19221E]">
       {/* Header row */}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div className="min-w-0">
@@ -109,8 +117,11 @@ export function ActivityHeatmap({ dailyCounts, year }: ActivityHeatmapProps) {
         </span>
       </div>
 
-      {/* Scrollable grid frame (prevents horizontal overflow on mobile) */}
-      <div className="overflow-x-auto rounded-xl border border-[#E3E9E5] bg-white p-3 dark:border-[#344139] dark:bg-[#111815]">
+      {/* Scrollable grid frame (prevents horizontal overflow on mobile; auto-scrolls to latest month) */}
+      <div
+        ref={scrollRef}
+        className="w-full max-w-full overflow-x-auto rounded-xl border border-[#E3E9E5] bg-white p-2.5 sm:p-3 dark:border-[#344139] dark:bg-[#111815]"
+      >
         <div className="inline-block min-w-max">
           {/* Month labels */}
           <div className="relative mb-1.5 ml-8 h-3.5">

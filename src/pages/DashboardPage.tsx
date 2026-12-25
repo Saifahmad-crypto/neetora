@@ -906,12 +906,12 @@ export function DashboardPage() {
         </button>
 
         {showSecondary && (
-          <div className="mt-4 grid items-stretch gap-4 lg:grid-cols-3">
-            <div className="flex flex-col gap-4">
+          <div className="mt-4 grid min-w-0 items-stretch gap-4 lg:grid-cols-3">
+            <div className="flex min-w-0 flex-col gap-4">
               <QuickResumeCard />
               <DailyNcertFact />
             </div>
-            <div className="flex flex-col gap-4">
+            <div className="flex min-w-0 flex-col gap-4">
               <StudyBadgesWidget
                 questionsSolved={(() => {
                   try {
@@ -924,9 +924,13 @@ export function DashboardPage() {
                 streakDays={1}
                 accuracyPct={85}
               />
+            </div>
+            <div className="min-w-0">
+              <ForestFocusWidget />
+            </div>
+            <div className="min-w-0 lg:col-span-3">
               <ActivityHeatmap dailyCounts={dailyActivityCounts} />
             </div>
-            <ForestFocusWidget />
           </div>
         )}
       </div>

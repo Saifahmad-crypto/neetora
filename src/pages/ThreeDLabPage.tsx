@@ -1,0 +1,328 @@
+import { lazy, Suspense, useMemo, useState } from 'react'
+import { ChevronDown, ChevronUp, RotateCcw } from 'lucide-react'
+import { AppShell } from '../components/layout/AppShell'
+import { useTheme } from '../context/ThemeContext'
+import {
+  VALID_BOND_PAIRS,
+  getValidLonePairsForBondPairs,
+  getVseprEntry,
+} from '../data/chemistry/vseprData'
+
+const VseprCanvas = lazy(() =>
+  import('../components/lab/VseprCanvas').then((m) => ({ default: m.VseprCanvas })),
+)
+
+type LabSubject = 'Chemistry' | 'Physics' | 'Biology'
+
+export function ThreeDLabPage() {
+  const { theme } = useTheme()
+  const isDark = theme === 'dark'
+
+  const [subject, setSubject] = useState<LabSubject>('Chemistry')
+  const [simulatorOpen, setSimulatorOpen] = useState(true)
+  const [bondPairs, setBondPairs] = useState<number>(4)
+  const [lonePairs, setLonePairs] = useState<number>(0)
+  const [showLonePairs, setShowLonePairs] = useState<boolean>(true)
+  const [resetTrigger, setResetTrigger] = useState<number>(0)
+  const [mobileSheetOpen, setMobileSheetOpen] = useState<boolean>(false)
+
+  const validLonePairs = useMemo(
+    () => getValidLonePairsForBondPairs(bondPairs),
+    [bondPairs],
+  )
+
+  const activeEntry = useMemo(
+    () =>
+      getVseprEntry(bondPairs, lonePairs) ??
+      getVseprEntry(bondPairs, validLonePairs[0] ?? 0)!,
+    [bondPairs, lonePairs, validLonePairs],
+  )
+
+  const handleSelectBondPairs = (bp: number) => {
+    setBondPairs(bp)
+    const allowed = getValidLonePairsForBondPairs(bp)
+    if (!allowed.includes(lonePairs)) {
+      setLonePairs(allowed[0] ?? 0)
+    }
+  }
+
+  const controlsBody = (
+    <div className="space-y-4">
+      {/* Bond Pairs */}
+      <div>
+        <div className="flex items-center justify-between text-xs font-medium text-[#434D48] dark:text-[#AAB7AE]">
+          <span>Bond pairs</span>
+          <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+            {bondPairs}
+          </span>
+        </div>
+        <div className="mt-2 grid grid-cols-5 gap-1.5" role="group" aria-label="Bond pairs">
+          {VALID_BOND_PAIRS.map((bp) => {
+            const active = bp === bondPairs
+            return (
+              <button
+                key={bp}
+                type="button"
+                onClick={() => handleSelectBondPairs(bp)}
+                className={`cursor-pointer rounded-lg border py-2 text-sm font-semibold transition-colors ${
+                  active
+                    ? 'border-[#087F70] bg-[#087F70] text-white dark:border-[#20A889] dark:bg-[#20A889] dark:text-[#111815]'
+                    : 'border-[#D5DFD9] bg-[#F8FAF8] text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2] dark:hover:bg-[#222D27]'
+                }`}
+              >
+                {bp}
+              </button>
+            )
+          })}
+        </div>
+      </div>
+
+      {/* Lone Pairs (strictly filtered to valid NCERT combinations) */}
+      <div>
+        <div className="flex items-center justify-between text-xs font-medium text-[#434D48] dark:text-[#AAB7AE]">
+          <span>Lone pairs</span>
+          <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+            {lonePairs}
+          </span>
+        </div>
+        <div className="mt-2 grid grid-cols-4 gap-1.5" role="group" aria-label="Lone pairs">
+          {[0, 1, 2, 3].map((lp) => {
+            const allowed = validLonePairs.includes(lp)
+            const active = lp === lonePairs && allowed
+            return (
+              <button
+                key={lp}
+                type="button"
+                disabled={!allowed}
+                onClick={() => setLonePairs(lp)}
+                className={`rounded-lg border py-2 text-sm font-semibold transition-colors ${
+                  active
+                    ? 'cursor-pointer border-[#087F70] bg-[#087F70] text-white dark:border-[#20A889] dark:bg-[#20A889] dark:text-[#111815]'
+                    : allowed
+                      ? 'cursor-pointer border-[#D5DFD9] bg-[#F8FAF8] text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2] dark:hover:bg-[#222D27]'
+                      : 'cursor-not-allowed border-[#D5DFD9]/60 bg-transparent text-[#4A544F]/40 dark:border-[#344139]/50 dark:text-[#849188]/40'
+                }`}
+              >
+                {lp}
+              </button>
+            )
+          })}
+        </div>
+        <p className="mt-1.5 text-[11px] text-[#4A544F] dark:text-[#849188]">
+          Only valid NCERT combinations are enabled.
+        </p>
+      </div>
+
+      {/* Show lone pairs toggle */}
+      {activeEntry.lonePairs > 0 && (
+        <label className="flex cursor-pointer items-center justify-between rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] px-3 py-2 text-xs font-medium text-[#171B1A] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2]">
+          <span>Show lone pairs</span>
+          <input
+            type="checkbox"
+            checked={showLonePairs}
+            onChange={(e) => setShowLonePairs(e.target.checked)}
+            className="h-4 w-4 accent-[#087F70] dark:accent-[#20A889]"
+          />
+        </label>
+      )}
+
+      {/* NCERT Details */}
+      <dl className="divide-y divide-[#D5DFD9] rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] text-xs dark:divide-[#344139] dark:border-[#344139] dark:bg-[#111815]">
+        <div className="flex items-center justify-between gap-3 px-3 py-2.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Molecular shape</dt>
+          <dd className="text-right font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+            {activeEntry.shapeName}
+          </dd>
+        </div>
+        <div className="flex items-center justify-between gap-3 px-3 py-2.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Electron geometry</dt>
+          <dd className="text-right font-medium text-[#171B1A] dark:text-[#F1F5F2]">
+            {activeEntry.electronGeometry}
+          </dd>
+        </div>
+        <div className="flex items-center justify-between gap-3 px-3 py-2.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Hybridisation</dt>
+          <dd className="text-right font-semibold text-[#087F70] dark:text-[#20A889]">
+            {activeEntry.hybridisation}
+          </dd>
+        </div>
+        <div className="flex items-center justify-between gap-3 px-3 py-2.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Bond angle</dt>
+          <dd className="text-right font-medium text-[#171B1A] dark:text-[#F1F5F2]">
+            {activeEntry.bondAngle}
+          </dd>
+        </div>
+        <div className="flex items-center justify-between gap-3 px-3 py-2.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">NCERT example</dt>
+          <dd className="text-right font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+            {activeEntry.example}
+          </dd>
+        </div>
+      </dl>
+
+      <p className="text-xs leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
+        {activeEntry.note}
+      </p>
+    </div>
+  )
+
+  return (
+    <AppShell
+      title="3D Lab"
+      subtitle="Interactive NCERT models you can rotate and inspect"
+    >
+      <div className="space-y-4">
+        {/* Subject Filters */}
+        <div
+          role="group"
+          aria-label="Filter 3D Lab by subject"
+          className="inline-flex rounded-xl border border-[#D5DFD9] bg-white p-1 dark:border-[#344139] dark:bg-[#19221E]"
+        >
+          {(['Chemistry', 'Physics', 'Biology'] as LabSubject[]).map((subj) => {
+            const active = subject === subj
+            return (
+              <button
+                key={subj}
+                type="button"
+                onClick={() => setSubject(subj)}
+                className={`cursor-pointer rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors ${
+                  active
+                    ? 'bg-[#087F70] text-white dark:bg-[#20A889] dark:text-[#111815]'
+                    : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+                }`}
+              >
+                {subj}
+              </button>
+            )
+          })}
+        </div>
+
+        {subject !== 'Chemistry' ? (
+          <div className="rounded-xl border border-[#D5DFD9] bg-white p-8 text-center dark:border-[#344139] dark:bg-[#19221E]">
+            <p className="text-sm font-medium text-[#171B1A] dark:text-[#F1F5F2]">
+              No {subject} models added yet.
+            </p>
+            <p className="mt-1 text-xs text-[#434D48] dark:text-[#AAB7AE]">
+              Switch to Chemistry to open VSEPR Molecule Shapes.
+            </p>
+          </div>
+        ) : (
+          <div className="space-y-4">
+            {/* Single Molecule Shapes Card */}
+            <button
+              type="button"
+              onClick={() => setSimulatorOpen(true)}
+              aria-expanded={simulatorOpen}
+              className={`flex w-full cursor-pointer items-center justify-between gap-4 rounded-xl border px-4 py-3 text-left transition-colors ${
+                simulatorOpen
+                  ? 'border-[#087F70] bg-white dark:border-[#20A889] dark:bg-[#19221E]'
+                  : 'border-[#D5DFD9] bg-white hover:border-[#087F70] dark:border-[#344139] dark:bg-[#19221E]'
+              }`}
+            >
+              <div>
+                <h2 className="text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                  Molecule Shapes (VSEPR)
+                </h2>
+                <p className="mt-0.5 text-xs text-[#434D48] dark:text-[#AAB7AE]">
+                  Chemistry · 13 NCERT geometries · Drag to rotate, pinch to zoom
+                </p>
+              </div>
+              <span className="shrink-0 rounded-lg bg-[#D9F0E8] px-2.5 py-1 text-[11px] font-semibold text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]">
+                {activeEntry.example}
+              </span>
+            </button>
+
+            {simulatorOpen && (
+              <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+                {/* Large 3D Canvas */}
+                <div className="relative overflow-hidden rounded-xl border border-[#D5DFD9] bg-[#F3F7F4] lg:col-span-8 dark:border-[#344139] dark:bg-[#141C18]">
+                  <div className="flex items-center justify-between border-b border-[#D5DFD9] bg-white px-4 py-2.5 dark:border-[#344139] dark:bg-[#19221E]">
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                        {activeEntry.shapeName}
+                      </p>
+                      <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                        {activeEntry.bondPairs} bond · {activeEntry.lonePairs} lone ·{' '}
+                        {activeEntry.hybridisation} · {activeEntry.bondAngle}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setResetTrigger((n) => n + 1)}
+                      className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] px-2.5 py-1.5 text-xs font-medium text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2] dark:hover:bg-[#222D27]"
+                    >
+                      <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Reset view</span>
+                    </button>
+                  </div>
+
+                  <div className="h-[380px] w-full sm:h-[460px] lg:h-[520px]">
+                    <Suspense
+                      fallback={
+                        <div className="flex h-full w-full items-center justify-center text-xs text-[#434D48] dark:text-[#AAB7AE]">
+                          Loading 3D canvas...
+                        </div>
+                      }
+                    >
+                      <VseprCanvas
+                        entry={activeEntry}
+                        isDark={isDark}
+                        resetTrigger={resetTrigger}
+                        showLonePairs={showLonePairs}
+                      />
+                    </Suspense>
+                  </div>
+
+                  <div className="flex items-center justify-between border-t border-[#D5DFD9] bg-white px-4 py-2 text-[11px] text-[#4A544F] dark:border-[#344139] dark:bg-[#19221E] dark:text-[#849188]">
+                    <span>Drag to rotate · Pinch or scroll to zoom</span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <span
+                        className="h-2.5 w-2.5 rounded-full bg-[#087F70]/40 dark:bg-[#20A889]/50"
+                        aria-hidden="true"
+                      />
+                      <span>Lone pair</span>
+                    </span>
+                  </div>
+                </div>
+
+                {/* Desktop Side Panel */}
+                <aside className="hidden rounded-xl border border-[#D5DFD9] bg-white p-4 lg:col-span-4 lg:block dark:border-[#344139] dark:bg-[#19221E]">
+                  {controlsBody}
+                </aside>
+
+                {/* Mobile Clean Bottom Sheet */}
+                <div className="rounded-xl border border-[#D5DFD9] bg-white lg:hidden dark:border-[#344139] dark:bg-[#19221E]">
+                  <button
+                    type="button"
+                    onClick={() => setMobileSheetOpen((open) => !open)}
+                    aria-expanded={mobileSheetOpen}
+                    className="flex w-full cursor-pointer items-center justify-between px-4 py-3 text-left"
+                  >
+                    <div>
+                      <p className="text-xs font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                        Controls &amp; NCERT info
+                      </p>
+                      <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                        {activeEntry.example} · {activeEntry.bondPairs} BP, {activeEntry.lonePairs} LP · {activeEntry.hybridisation}
+                      </p>
+                    </div>
+                    {mobileSheetOpen ? (
+                      <ChevronDown className="h-4 w-4 text-[#434D48] dark:text-[#AAB7AE]" />
+                    ) : (
+                      <ChevronUp className="h-4 w-4 text-[#434D48] dark:text-[#AAB7AE]" />
+                    )}
+                  </button>
+                  {mobileSheetOpen && (
+                    <div className="border-t border-[#D5DFD9] p-4 dark:border-[#344139]">
+                      {controlsBody}
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    </AppShell>
+  )
+}

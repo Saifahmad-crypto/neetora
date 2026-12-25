@@ -79,6 +79,9 @@ const ChallengePage = lazy(() =>
 const DiagramQuizPage = lazy(() =>
   import('./pages/DiagramQuizPage').then((m) => ({ default: m.DiagramQuizPage })),
 )
+const ThreeDLabPage = lazy(() =>
+  import('./pages/ThreeDLabPage').then((m) => ({ default: m.ThreeDLabPage })),
+)
 const JeePracticePage = lazy(() => import('./pages/JeePracticePage'))
 const PracticeSheetsPage = lazy(() => import('./pages/PracticeSheetsPage'))
 const StaticInfoPage = lazy(() =>
@@ -238,6 +241,7 @@ export function App() {
                   <Route path="/revision-centre" element={<RevisionCentrePage />} />
                   <Route path="/bio-hack" element={<BioHackPage />} />
                   <Route path="/diagram-quiz" element={<DiagramQuizPage />} />
+                  <Route path="/3d-lab" element={<ThreeDLabPage />} />
                   <Route path="/challenge" element={<ChallengePage />} />
                   <Route path="/neet-toolkit" element={<NeetToolkitPage />} />
                   <Route path="/leaderboard" element={<LeaderboardPage />} />

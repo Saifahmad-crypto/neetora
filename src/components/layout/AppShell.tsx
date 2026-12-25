@@ -14,6 +14,7 @@ import {
   BookMarked,
   BookOpen,
   Bot,
+  Box,
   CalendarDays,
   Home,
   LogIn,
@@ -62,6 +63,7 @@ function prefetchRoute(to: string) {
     '/revision-centre': () => import('../../pages/RevisionCentrePage'),
     '/bio-hack': () => import('../../pages/BioHackPage'),
     '/diagram-quiz': () => import('../../pages/DiagramQuizPage'),
+    '/3d-lab': () => import('../../pages/ThreeDLabPage'),
     '/challenge': () => import('../../pages/ChallengePage'),
     '/phy-hack': () => import('../../pages/PhyHackPage'),
     '/chem-hack': () => import('../../pages/ChemHackPage'),
@@ -83,6 +85,7 @@ const STUDENT_NAV = [
   { label: 'Mock Tests', to: '/mock-tests', icon: BarChart3 },
   { label: 'Friend Battle', to: '/challenge', icon: Swords },
   { label: 'Biology Diagrams', to: '/diagram-quiz', icon: BookOpen },
+  { label: '3D Lab', to: '/3d-lab', icon: Box },
   { label: 'Analytics', to: '/analytics', icon: BarChart3 },
   { label: 'Revision Centre', to: '/revision-centre', icon: RotateCcw },
   { label: 'Notes & Formulas', to: '/notes-bank', icon: BookMarked },
@@ -271,6 +274,7 @@ export function AppShell({
                   '/mock-tests',
                   '/challenge',
                   '/diagram-quiz',
+                  '/3d-lab',
                   '/ai-tutor',
                 ].includes(i.to),
               ),
@@ -818,6 +822,7 @@ export function AppShell({
               { label: 'Home', to: '/dashboard', icon: Home },
               { label: 'Practice', to: '/ncert-practice', icon: BookOpen },
               { label: 'Mocks', to: '/mock-tests', icon: BarChart3 },
+              { label: '3D Lab', to: '/3d-lab', icon: Box },
               { label: 'AI Tutor', to: '/ai-tutor', icon: Bot },
             ] as const
           ).map((item) => {
@@ -831,7 +836,7 @@ export function AppShell({
                 to={item.to}
                 onMouseEnter={() => prefetchRoute(item.to)}
                 onFocus={() => prefetchRoute(item.to)}
-                className={`relative flex min-w-[64px] flex-col items-center gap-0.5 rounded-xl px-3 py-1.5 text-[11px] font-semibold transition-colors ${
+                className={`relative flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-xl px-1 py-1.5 text-[11px] font-semibold whitespace-nowrap transition-colors ${
                   active
                     ? 'text-[#087F70] dark:text-[#20A889]'
                     : 'text-[#626B67] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'

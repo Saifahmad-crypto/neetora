@@ -10,6 +10,7 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (id.includes('node_modules')) {
+            if (id.includes('three')) return 'three-vendor'
             if (id.includes('@supabase/')) return 'supabase-vendor'
             if (id.includes('framer-motion')) return 'motion-vendor'
             if (id.includes('lucide-react')) return 'icons-vendor'

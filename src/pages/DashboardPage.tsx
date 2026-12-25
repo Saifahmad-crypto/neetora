@@ -592,6 +592,16 @@ export function DashboardPage() {
                 </div>
                 <span className="shrink-0 font-semibold text-[#087F70] dark:text-emerald-400">Go →</span>
               </Link>
+              <Link
+                to="/3d-lab"
+                className="flex items-center justify-between py-3.5 text-sm transition-colors hover:text-[#087F70] dark:hover:text-emerald-400"
+              >
+                <div>
+                  <span className="font-semibold text-[#171B1A] dark:text-white">4. Explore 3D Lab</span>
+                  <p className="mt-0.5 text-[13px] text-[#2E3732] dark:text-slate-300">Rotate 13 NCERT VSEPR molecule shapes in 3D</p>
+                </div>
+                <span className="shrink-0 font-semibold text-[#087F70] dark:text-emerald-400">Open →</span>
+              </Link>
             </section>
           ) : (
             <StatusStrip profile={profile} />

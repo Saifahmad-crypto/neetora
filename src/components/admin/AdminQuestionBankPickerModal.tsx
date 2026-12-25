@@ -105,6 +105,34 @@ export function AdminQuestionBankPickerModal({
               correctIndex: c.correct_option,
               explanation: c.explanation || undefined,
             }))
+        } else if (chapterKey === 'JEE_MAIN') {
+          const { JEE_PRACTICE_CHAPTERS } = await import('../../data/jee/jeePracticeData')
+          items = JEE_PRACTICE_CHAPTERS.filter((ch) => ch.subject === subject).flatMap((ch) =>
+            ch.items
+              .filter((q) => q.options.length >= 4 && typeof q.answerIndex === 'number')
+              .map((q) => ({
+                id: `jee-${q.id}`,
+                subject: ch.subject,
+                chapter: `${ch.title} (${q.tag})`,
+                question: q.question,
+                options: q.options.slice(0, 4),
+                correctIndex: q.answerIndex,
+              })),
+          )
+        } else if (chapterKey === 'PRACTICE_SHEETS') {
+          const { PRACTICE_SHEETS } = await import('../../data/sheets/practiceSheetsData')
+          items = PRACTICE_SHEETS.filter((sh) => sh.subject === subject).flatMap((sh) =>
+            sh.items
+              .filter((q) => q.options.length >= 4 && typeof q.answerIndex === 'number')
+              .map((q) => ({
+                id: `sheet-${q.id}`,
+                subject: sh.subject,
+                chapter: `${sh.title} (${sh.source})`,
+                question: q.question,
+                options: q.options.slice(0, 4),
+                correctIndex: q.answerIndex as number,
+              })),
+          )
         } else if (chapterKey === 'STARTER') {
           items = NCERT_QUESTION_BANK.filter((q) => q.subject === subject)
             .map(toPickerItem)
@@ -212,7 +240,7 @@ export function AdminQuestionBankPickerModal({
               Full NEET PYQ Bank ({totalCatalogCount.toLocaleString()}+ Questions)
             </h3>
             <p className="text-[11px] text-[#626B67] dark:text-[#849188]">
-              Load any of {CHAPTER_META_INDEX.length} chapters + Custom PYQs into {exam.title}
+              NEET PYQs ({CHAPTER_META_INDEX.length} chapters) + JEE Main + Practice Sheets + Custom PYQs
             </p>
           </div>
           <button
@@ -248,6 +276,8 @@ export function AdminQuestionBankPickerModal({
             className="rounded-xl border border-[#D5DFD9] bg-white px-2.5 py-2 dark:border-[#344139] dark:bg-[#19221E]"
           >
             <option value="ALL_SUBJECT">All {subject} PYQs</option>
+            <option value="JEE_MAIN">JEE Main Practice ({subject})</option>
+            <option value="PRACTICE_SHEETS">Practice Sheets ({subject})</option>
             <option value="CUSTOM_PYQS">Admin Custom PYQs ({customPyqs.filter((c) => c.subject === subject).length})</option>
             <option value="STARTER">Starter NCERT Bank</option>
             {chaptersForSubject.map((c) => (

@@ -130,6 +130,25 @@ export function DashboardPage() {
   const [showSecondary, setShowSecondary] = useState(false)
   const dailyGoalHours = customGoalHours
 
+  const dailyActivityCounts = useMemo(() => {
+    const map: Record<string, number> = {}
+    for (const s of sessions) {
+      const key = (s.session_date || s.created_at || '').slice(0, 10)
+      if (!key) continue
+      const amount =
+        s.questions_solved > 0
+          ? s.questions_solved
+          : Math.max(1, Math.round((s.duration_minutes || 0) / 5))
+      map[key] = (map[key] ?? 0) + amount
+    }
+    for (const p of practices) {
+      const key = (p.created_at || '').slice(0, 10)
+      if (!key) continue
+      map[key] = (map[key] ?? 0) + Math.max(1, p.total_questions || 0)
+    }
+    return map
+  }, [sessions, practices])
+
   const todayMinutes = useMemo(
     () =>
       sessions
@@ -905,7 +924,7 @@ export function DashboardPage() {
                 streakDays={1}
                 accuracyPct={85}
               />
-              <ActivityHeatmap dailyCounts={{}} />
+              <ActivityHeatmap dailyCounts={dailyActivityCounts} />
             </div>
             <ForestFocusWidget />
           </div>

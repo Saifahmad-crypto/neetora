@@ -138,7 +138,7 @@ export function KpiGrid({ timeRange, rangeLabel }: KpiGridProps) {
               <button
                 type="button"
                 aria-label={`Inspect ${card.title}`}
-                className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/65 text-[#111111] transition-colors hover:bg-white"
+                className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/65 text-[#111111] transition-colors hover:bg-white dark:hover:bg-[#222D27]"
               >
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </button>

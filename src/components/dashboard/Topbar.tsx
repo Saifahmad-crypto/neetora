@@ -42,7 +42,7 @@ export function Topbar({
           type="button"
           onClick={onOpenMobileMenu}
           aria-label="Open navigation menu"
-          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/85 text-[#111111] shadow-xs backdrop-blur-md hover:bg-white lg:hidden"
+          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/85 text-[#111111] shadow-xs backdrop-blur-md hover:bg-white dark:hover:bg-[#222D27] lg:hidden"
         >
           <Menu className="h-4.5 w-4.5" aria-hidden="true" />
         </button>
@@ -73,7 +73,7 @@ export function Topbar({
           <button
             type="button"
             onClick={() => navigate('/login')}
-            className="cursor-pointer rounded-full bg-white/85 px-4 py-2 text-xs font-semibold text-[#111111] shadow-xs transition-colors hover:bg-white"
+            className="cursor-pointer rounded-full bg-white/85 px-4 py-2 text-xs font-semibold text-[#111111] shadow-xs transition-colors hover:bg-white dark:hover:bg-[#222D27]"
           >
             Log in
           </button>

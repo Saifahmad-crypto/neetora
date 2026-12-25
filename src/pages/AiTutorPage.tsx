@@ -655,7 +655,7 @@ export function AiTutorPage() {
               type="button"
               onClick={() => setAttachedImage(null)}
               aria-label="Remove attached image"
-              className="cursor-pointer rounded-full p-1 text-slate-500 hover:bg-white/60"
+              className="cursor-pointer rounded-full p-1 text-slate-500 hover:bg-white/60 dark:hover:bg-[#222D27]"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
             </button>

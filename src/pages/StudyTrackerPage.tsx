@@ -153,7 +153,7 @@ export function StudyTrackerPage() {
                   URL.revokeObjectURL(url)
                   showToast('Tracker CSV downloaded!')
                 }}
-                className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200"
+                className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:hover:bg-[#222D27] dark:border-slate-700 dark:text-slate-200"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span>CSV</span>
@@ -161,7 +161,7 @@ export function StudyTrackerPage() {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200"
+                className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:hover:bg-[#222D27] dark:border-slate-700 dark:text-slate-200"
               >
                 <Printer className="h-3.5 w-3.5" />
                 <span>PDF</span>

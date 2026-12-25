@@ -153,7 +153,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                 type="button"
                 onClick={onClose}
                 aria-label="Close command palette"
-                className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-md text-[#626B67] hover:bg-slate-100 hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:bg-[#222D27]"
+                className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-md text-[#626B67] hover:bg-slate-100 hover:text-[#171B1A] dark:hover:text-[#F1F5F2] dark:text-[#AAB7AE] dark:hover:bg-[#222D27]"
               >
                 <X className="h-4 w-4" />
               </button>

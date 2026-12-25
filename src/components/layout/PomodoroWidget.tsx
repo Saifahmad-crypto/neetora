@@ -131,7 +131,7 @@ export function PomodoroWidget() {
         className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
           running
             ? 'border-teal-500 bg-teal-500/15 text-teal-700 dark:text-teal-300'
-            : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-200'
+            : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:hover:bg-[#222D27] dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-200'
         }`}
         title="Pomodoro Focus Timer & Daily Reminder"
       >
@@ -195,7 +195,7 @@ export function PomodoroWidget() {
               type="button"
               onClick={() => switchPreset(presetMinutes)}
               aria-label="Reset timer"
-              className="cursor-pointer rounded-full border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300"
+              className="cursor-pointer rounded-full border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-50 dark:hover:bg-[#222D27] dark:border-slate-700 dark:text-slate-300"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
@@ -205,7 +205,7 @@ export function PomodoroWidget() {
             <button
               type="button"
               onClick={toggleReminder}
-              className="flex w-full cursor-pointer items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-[#222D27] dark:text-slate-200"
+              className="flex w-full cursor-pointer items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] font-semibold text-slate-700 hover:bg-slate-100 dark:hover:bg-[#222D27] dark:border-slate-700 dark:bg-[#222D27] dark:text-slate-200"
             >
               <span>Daily Study Reminder</span>
               {reminderOn ? (

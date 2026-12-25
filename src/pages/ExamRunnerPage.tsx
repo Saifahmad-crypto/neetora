@@ -291,7 +291,7 @@ export function ExamRunnerPage() {
               className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
                 sectionFilter === sec
                   ? 'bg-emerald-600 text-white'
-                  : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:bg-[#19221E] dark:text-slate-200'
+                  : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:hover:bg-[#222D27] dark:border-slate-800 dark:bg-[#19221E] dark:text-slate-200'
               }`}
             >
               {sec === 'All' ? 'All Sections' : sec}

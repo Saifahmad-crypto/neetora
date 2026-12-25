@@ -155,7 +155,7 @@ export function AdminUsersPanel({
               a.click()
               URL.revokeObjectURL(url)
             }}
-            className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-[#222D27] dark:text-slate-200"
+            className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:hover:bg-[#222D27] dark:border-slate-700 dark:bg-[#222D27] dark:text-slate-200"
           >
             <Download className="h-3.5 w-3.5" />
             <span>Export CSV</span>

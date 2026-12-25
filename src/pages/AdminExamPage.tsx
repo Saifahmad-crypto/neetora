@@ -916,7 +916,7 @@ export function AdminExamPage() {
                   />
 
                   <div className="flex flex-wrap items-center gap-3">
-                    <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium hover:bg-slate-100 dark:border-slate-700 dark:bg-[#222D27]">
+                    <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium hover:bg-slate-100 dark:hover:bg-[#222D27] dark:border-slate-700 dark:bg-[#222D27]">
                       <ImagePlus className="h-4 w-4 text-teal-500" aria-hidden="true" />
                       <span>
                         {uploadingImg ? 'Uploading...' : 'Upload diagram image'}

@@ -241,7 +241,7 @@ export function StudyForestSection() {
             <button
               type="button"
               onClick={() => setSelectedPlant(null)}
-              className="cursor-pointer text-[11px] font-medium text-slate-500 hover:text-slate-800 dark:text-slate-400"
+              className="cursor-pointer text-[11px] font-medium text-slate-500 hover:text-slate-800 dark:hover:text-[#F1F5F2] dark:text-slate-400"
             >
               Close
             </button>

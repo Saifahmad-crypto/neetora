@@ -81,7 +81,7 @@ export function SubjectFocusCard({ searchQuery }: SubjectFocusCardProps) {
               className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
                 isActive
                   ? 'bg-[#111111] text-white'
-                  : 'bg-[#f4f5f6] text-[#52525b] hover:bg-[#e5e7eb] hover:text-[#111111]'
+                  : 'bg-[#f4f5f6] text-[#52525b] hover:bg-[#e5e7eb] hover:text-[#111111] dark:hover:text-[#F1F5F2]'
               }`}
             >
               {filter.label}

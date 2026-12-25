@@ -110,7 +110,7 @@ export function DataTable<T>({
                 className={`cursor-pointer rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                   activeChip === 'all'
                     ? 'bg-[#087F70] text-white'
-                    : 'border border-[#E3E9E5] bg-white text-[#626B67] hover:text-[#171B1A] dark:border-[#344139] dark:bg-[#19221E] dark:text-[#AAB7AE]'
+                    : 'border border-[#E3E9E5] bg-white text-[#626B67] hover:text-[#171B1A] dark:hover:text-[#F1F5F2] dark:border-[#344139] dark:bg-[#19221E] dark:text-[#AAB7AE]'
                 }`}
               >
                 All ({rows.length})
@@ -126,7 +126,7 @@ export function DataTable<T>({
                   className={`cursor-pointer rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                     activeChip === chip.id
                       ? 'bg-[#087F70] text-white'
-                      : 'border border-[#E3E9E5] bg-white text-[#626B67] hover:text-[#171B1A] dark:border-[#344139] dark:bg-[#19221E] dark:text-[#AAB7AE]'
+                      : 'border border-[#E3E9E5] bg-white text-[#626B67] hover:text-[#171B1A] dark:hover:text-[#F1F5F2] dark:border-[#344139] dark:bg-[#19221E] dark:text-[#AAB7AE]'
                   }`}
                 >
                   {chip.label}

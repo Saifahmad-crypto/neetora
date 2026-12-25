@@ -246,7 +246,7 @@ export function AppShell({
             type="button"
             onClick={() => setMobileOpen(false)}
             aria-label="Close menu"
-            className="rounded-full p-1.5 text-[#52525b] hover:bg-black/5 lg:hidden dark:text-slate-400"
+            className="rounded-full p-1.5 text-[#52525b] hover:bg-black/5 dark:hover:bg-[#222D27] lg:hidden dark:text-slate-400"
           >
             <X className="h-4.5 w-4.5" aria-hidden="true" />
           </button>
@@ -364,7 +364,7 @@ export function AppShell({
                                 className={`block rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
                                   subActive
                                     ? 'bg-[#111111] text-white dark:bg-violet-600'
-                                    : 'text-[#52525b] hover:bg-black/[0.04] hover:text-[#111111] dark:text-slate-300 dark:hover:bg-slate-800/70'
+                                    : 'text-[#52525b] hover:bg-black/[0.04] hover:text-[#111111] dark:hover:text-[#F1F5F2] dark:text-slate-300 dark:hover:bg-slate-800/70'
                                 }`}
                               >
                                 {sub.label}
@@ -391,7 +391,7 @@ export function AppShell({
             className={`flex items-center justify-between rounded-full px-4 py-2 text-[13px] font-medium transition-colors ${
               location.pathname === '/admin'
                 ? 'bg-[#111111] text-white dark:bg-teal-600'
-                : 'text-[#52525b] hover:bg-black/[0.04] hover:text-[#111111] dark:text-slate-300 dark:hover:bg-slate-800/70'
+                : 'text-[#52525b] hover:bg-black/[0.04] hover:text-[#111111] dark:hover:text-[#F1F5F2] dark:text-slate-300 dark:hover:bg-slate-800/70'
             }`}
           >
             <span className="flex items-center gap-3">
@@ -433,7 +433,7 @@ export function AppShell({
         <button
           type="button"
           onClick={(e) => toggleTheme(e)}
-          className="flex w-full cursor-pointer items-center gap-3 rounded-full px-4 py-2 text-[13px] font-medium text-[#52525b] transition-colors hover:bg-black/[0.04] hover:text-[#111111] dark:text-slate-300 dark:hover:bg-slate-800/70"
+          className="flex w-full cursor-pointer items-center gap-3 rounded-full px-4 py-2 text-[13px] font-medium text-[#52525b] transition-colors hover:bg-black/[0.04] hover:text-[#111111] dark:hover:text-[#F1F5F2] dark:text-slate-300 dark:hover:bg-slate-800/70"
         >
           {theme === 'dark' ? (
             <Sun className="h-4 w-4 text-amber-400" aria-hidden="true" />
@@ -457,7 +457,7 @@ export function AppShell({
           <Link
             to="/login"
             onClick={() => setMobileOpen(false)}
-            className="flex items-center gap-3 rounded-full px-4 py-2 text-[13px] font-medium text-[#52525b] transition-colors hover:bg-black/[0.04] hover:text-[#111111] dark:text-slate-300 dark:hover:bg-slate-800/70"
+            className="flex items-center gap-3 rounded-full px-4 py-2 text-[13px] font-medium text-[#52525b] transition-colors hover:bg-black/[0.04] hover:text-[#111111] dark:hover:text-[#F1F5F2] dark:text-slate-300 dark:hover:bg-slate-800/70"
           >
             <LogIn className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
             <span>Log in</span>
@@ -545,7 +545,7 @@ export function AppShell({
                 type="button"
                 onClick={() => setMobileOpen(true)}
                 aria-label="Open navigation menu"
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/85 text-[#111111] shadow-xs backdrop-blur-md hover:bg-white lg:hidden dark:bg-[#19221E] dark:text-slate-100"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/85 text-[#111111] shadow-xs backdrop-blur-md hover:bg-white dark:hover:bg-[#222D27] lg:hidden dark:bg-[#19221E] dark:text-slate-100"
               >
                 <Menu className="h-4.5 w-4.5" aria-hidden="true" />
               </button>
@@ -706,7 +706,7 @@ export function AppShell({
                 <div className="flex items-center gap-1.5">
                   <Link
                     to="/login"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#111111] shadow-2xs transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-100"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#111111] shadow-2xs transition-colors hover:bg-slate-50 dark:hover:bg-[#222D27] dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-100"
                   >
                     <LogIn className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Log in</span>

@@ -753,7 +753,7 @@ export function DashboardPage() {
                       className={`cursor-pointer rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                         isActive
                           ? 'bg-[#087F70] text-white dark:bg-[#087F70]'
-                          : 'text-[#52525b] hover:text-[#111111] dark:text-slate-300'
+                          : 'text-[#52525b] hover:text-[#111111] dark:hover:text-[#F1F5F2] dark:text-slate-300'
                       }`}
                     >
                       {range.label}
@@ -788,7 +788,7 @@ export function DashboardPage() {
                           <Link
                             to={card.to}
                             aria-label={`Open ${card.title}`}
-                            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-[#111111] transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-[#111111] transition-colors hover:bg-slate-100 dark:hover:bg-[#222D27] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                           >
                             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                           </Link>
@@ -823,7 +823,7 @@ export function DashboardPage() {
                         <Link
                           to={card.to}
                           aria-label={`Open ${card.title}`}
-                          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-[#111111] transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-[#111111] transition-colors hover:bg-slate-100 dark:hover:bg-[#222D27] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                         >
                           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                         </Link>

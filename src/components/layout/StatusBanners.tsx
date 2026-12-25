@@ -55,7 +55,7 @@ export function StatusBanners() {
             type="button"
             onClick={() => setDismissed(true)}
             aria-label="Dismiss announcement"
-            className="rounded p-0.5 hover:bg-white/20"
+            className="rounded p-0.5 hover:bg-white/20 dark:hover:bg-[#222D27]"
           >
             <X className="h-3.5 w-3.5" />
           </button>

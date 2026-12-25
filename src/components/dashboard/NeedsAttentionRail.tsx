@@ -72,7 +72,7 @@ export function NeedsAttentionRail() {
                     <button
                       type="button"
                       aria-label={`More options for ${item.title}`}
-                      className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[#e5e7eb] text-[#6b7280] transition-colors hover:bg-[#f9fafb] hover:text-[#111111]"
+                      className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[#e5e7eb] text-[#6b7280] transition-colors hover:bg-[#f9fafb] hover:text-[#111111] dark:hover:text-[#F1F5F2]"
                     >
                       <MoreHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>

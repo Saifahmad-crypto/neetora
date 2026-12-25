@@ -105,7 +105,7 @@ export function StudyReminderBanner({
           <button
             type="button"
             onClick={() => void enableBrowserReminder()}
-            className="cursor-pointer rounded-lg border border-[#F28C28]/50 bg-white/80 px-2.5 py-1 text-[11px] font-semibold text-[#b45309] hover:bg-white dark:bg-[#19221E] dark:text-[#F0A34A]"
+            className="cursor-pointer rounded-lg border border-[#F28C28]/50 bg-white/80 px-2.5 py-1 text-[11px] font-semibold text-[#b45309] hover:bg-white dark:hover:bg-[#222D27] dark:bg-[#19221E] dark:text-[#F0A34A]"
           >
             Enable Alerts
           </button>

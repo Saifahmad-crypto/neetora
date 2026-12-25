@@ -64,7 +64,7 @@ function FounderSocialLinks() {
             href={item.href}
             target={item.href.startsWith('http') ? '_blank' : undefined}
             rel={item.href.startsWith('http') ? 'noreferrer' : undefined}
-            className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:text-[#111111] dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-200"
+            className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:text-[#111111] dark:hover:text-[#F1F5F2] dark:border-slate-700 dark:bg-[#19221E] dark:text-slate-200"
           >
             <Icon className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{item.label}</span>

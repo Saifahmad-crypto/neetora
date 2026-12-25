@@ -389,7 +389,7 @@ export function NtaMockRunner({
                   className={`cursor-pointer rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors ${
                     reviewFilter === f.id
                       ? 'bg-[#087F70] text-white'
-                      : 'border border-[#E3E9E5] bg-[#F8FAF8] text-[#626B67] hover:text-[#171B1A] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                      : 'border border-[#E3E9E5] bg-[#F8FAF8] text-[#626B67] hover:text-[#171B1A] dark:hover:text-[#F1F5F2] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
                   }`}
                 >
                   {f.label}
@@ -513,7 +513,7 @@ export function NtaMockRunner({
             <button
               type="button"
               onClick={() => setRoughOpen(true)}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-[#222D27] dark:text-slate-200"
+              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:hover:bg-[#222D27] dark:border-slate-700 dark:bg-[#222D27] dark:text-slate-200"
             >
               <PenTool className="h-3 w-3" aria-hidden="true" />
               <span>Rough Pad</span>
@@ -530,7 +530,7 @@ export function NtaMockRunner({
                   className={`cursor-pointer rounded-full px-2.5 py-1 text-xs font-semibold transition ${
                     isActive
                       ? 'bg-emerald-600 text-white'
-                      : 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-[#222D27] dark:text-slate-200'
+                      : 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:hover:bg-[#222D27] dark:border-slate-700 dark:bg-[#222D27] dark:text-slate-200'
                   }`}
                 >
                   {sec}
@@ -540,7 +540,7 @@ export function NtaMockRunner({
             <button
               type="button"
               onClick={() => setFormulaOpen(true)}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-[#222D27] dark:text-slate-200"
+              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:hover:bg-[#222D27] dark:border-slate-700 dark:bg-[#222D27] dark:text-slate-200"
             >
               <Sparkles className="h-3 w-3" aria-hidden="true" />
               <span>Formulas</span>

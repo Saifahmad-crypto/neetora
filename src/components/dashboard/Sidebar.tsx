@@ -85,7 +85,7 @@ export function Sidebar({
             type="button"
             onClick={onCloseMobile}
             aria-label="Close sidebar"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#52525b] hover:bg-black/5 lg:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#52525b] hover:bg-black/5 dark:hover:bg-[#222D27] lg:hidden"
           >
             <X className="h-4.5 w-4.5" aria-hidden="true" />
           </button>
@@ -109,7 +109,7 @@ export function Sidebar({
                     className={`flex w-full cursor-pointer items-center justify-between rounded-full px-4 py-2.5 text-sm font-medium transition-colors ${
                       isActive
                         ? 'bg-[#111111] text-white shadow-xs'
-                        : 'text-[#52525b] hover:bg-black/[0.04] hover:text-[#111111]'
+                        : 'text-[#52525b] hover:bg-black/[0.04] dark:hover:bg-[#222D27] hover:text-[#111111] dark:hover:text-[#F1F5F2]'
                     }`}
                   >
                     <span className="flex items-center gap-3">
@@ -134,7 +134,7 @@ export function Sidebar({
               <Link
                 to="/bio-hack"
                 onClick={onCloseMobile}
-                className="flex w-full items-center justify-between rounded-full px-4 py-2.5 text-sm font-medium text-[#52525b] transition-colors hover:bg-black/[0.04] hover:text-[#111111]"
+                className="flex w-full items-center justify-between rounded-full px-4 py-2.5 text-sm font-medium text-[#52525b] transition-colors hover:bg-black/[0.04] dark:hover:bg-[#222D27] hover:text-[#111111] dark:hover:text-[#F1F5F2]"
               >
                 <span className="flex items-center gap-3">
                   <Sparkles
@@ -160,7 +160,7 @@ export function Sidebar({
                 onSelectSection('syllabus')
                 onCloseMobile()
               }}
-              className="flex w-full cursor-pointer items-center gap-3 rounded-full px-4 py-2 text-sm font-medium text-[#52525b] transition-colors hover:bg-black/[0.04] hover:text-[#111111]"
+              className="flex w-full cursor-pointer items-center gap-3 rounded-full px-4 py-2 text-sm font-medium text-[#52525b] transition-colors hover:bg-black/[0.04] dark:hover:bg-[#222D27] hover:text-[#111111] dark:hover:text-[#F1F5F2]"
             >
               <Layers className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
               <span>Resources</span>
@@ -170,7 +170,7 @@ export function Sidebar({
             <Link
               to="/onboarding"
               onClick={onCloseMobile}
-              className="flex w-full items-center gap-3 rounded-full px-4 py-2 text-sm font-medium text-[#52525b] transition-colors hover:bg-black/[0.04] hover:text-[#111111]"
+              className="flex w-full items-center gap-3 rounded-full px-4 py-2 text-sm font-medium text-[#52525b] transition-colors hover:bg-black/[0.04] dark:hover:bg-[#222D27] hover:text-[#111111] dark:hover:text-[#F1F5F2]"
             >
               <Settings className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
               <span>Settings</span>
@@ -181,7 +181,7 @@ export function Sidebar({
               <Link
                 to="/login"
                 onClick={onCloseMobile}
-                className="flex w-full items-center gap-3 rounded-full px-4 py-2 text-sm font-medium text-[#52525b] transition-colors hover:bg-black/[0.04] hover:text-[#111111]"
+                className="flex w-full items-center gap-3 rounded-full px-4 py-2 text-sm font-medium text-[#52525b] transition-colors hover:bg-black/[0.04] dark:hover:bg-[#222D27] hover:text-[#111111] dark:hover:text-[#F1F5F2]"
               >
                 <LogOut className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                 <span>Log in</span>
@@ -193,7 +193,7 @@ export function Sidebar({
                 type="button"
                 disabled={signingOut}
                 onClick={onSignOut}
-                className="flex w-full cursor-pointer items-center gap-3 rounded-full px-4 py-2 text-sm font-medium text-[#52525b] transition-colors hover:bg-black/[0.04] hover:text-[#111111] disabled:opacity-50"
+                className="flex w-full cursor-pointer items-center gap-3 rounded-full px-4 py-2 text-sm font-medium text-[#52525b] transition-colors hover:bg-black/[0.04] dark:hover:bg-[#222D27] hover:text-[#111111] dark:hover:text-[#F1F5F2] disabled:opacity-50"
               >
                 <LogOut className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                 <span>{signingOut ? 'Logging out...' : 'Log out'}</span>
@@ -204,7 +204,7 @@ export function Sidebar({
             <Link
               to="/"
               onClick={onCloseMobile}
-              className="flex w-full items-center gap-3 rounded-full px-4 py-2 text-sm font-medium text-[#52525b] transition-colors hover:bg-black/[0.04] hover:text-[#111111]"
+              className="flex w-full items-center gap-3 rounded-full px-4 py-2 text-sm font-medium text-[#52525b] transition-colors hover:bg-black/[0.04] dark:hover:bg-[#222D27] hover:text-[#111111] dark:hover:text-[#F1F5F2]"
             >
               <HelpCircle className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
               <span>Help</span>

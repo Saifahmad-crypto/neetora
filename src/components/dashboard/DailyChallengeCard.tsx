@@ -74,7 +74,7 @@ export function DailyChallengeCard() {
                   {q.options.map((opt, optIdx) => {
                     const isSelected = chosen === optIdx
                     const isCorrect = q.answerIndex === optIdx
-                    let cls = 'border-slate-200 bg-slate-50 text-slate-900 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-100'
+                    let cls = 'border-slate-200 bg-slate-50 text-slate-900 hover:bg-slate-100 dark:hover:bg-[#222D27] dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-100'
                     if (hasChosen) {
                       if (isCorrect) cls = 'border-emerald-500 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200'
                       else if (isSelected) cls = 'border-rose-500 bg-rose-50 text-rose-800 dark:bg-rose-950/40 dark:text-rose-200'

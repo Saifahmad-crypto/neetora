@@ -48,7 +48,7 @@ export function InstallAppBanner() {
           type="button"
           onClick={() => setDismissed(true)}
           aria-label="Dismiss install prompt"
-          className="rounded-lg p-1 text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+          className="rounded-lg p-1 text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:hover:text-[#F1F5F2] dark:text-slate-300 dark:hover:bg-slate-800"
         >
           <X className="h-4 w-4" />
         </button>

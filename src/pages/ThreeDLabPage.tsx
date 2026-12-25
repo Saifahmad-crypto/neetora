@@ -13,6 +13,15 @@ import { useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { useTheme } from '../context/ThemeContext'
 import {
+  COORD_GEOMETRIES,
+  COORD_ISOMERS,
+  getCoordGeometry,
+  getCoordIsomer,
+  type CoordGeometryId,
+  type CoordIsomerId,
+  type CoordTab,
+} from '../data/chemistry/coordinationData'
+import {
   GEOMETRICAL_INFO,
   OPTICAL_GROUPS,
   OPTICAL_INFO,
@@ -47,8 +56,14 @@ const IsomerismCanvas = lazy(() =>
   })),
 )
 
+const CoordinationCanvas = lazy(() =>
+  import('../components/lab/CoordinationCanvas').then((m) => ({
+    default: m.CoordinationCanvas,
+  })),
+)
+
 type LabSubject = 'Chemistry' | 'Physics' | 'Biology'
-type SimulatorId = 'vsepr' | 'hybridisation' | 'isomerism'
+type SimulatorId = 'vsepr' | 'hybridisation' | 'isomerism' | 'coordination'
 
 export function ThreeDLabPage() {
   const { theme } = useTheme()
@@ -74,7 +89,9 @@ export function ThreeDLabPage() {
       ? 'hybridisation'
       : simParam === 'isomerism'
         ? 'isomerism'
-        : 'vsepr',
+        : simParam === 'coordination'
+          ? 'coordination'
+          : 'vsepr',
   )
 
   // VSEPR state
@@ -102,6 +119,13 @@ export function ThreeDLabPage() {
   const [isoPlaying, setIsoPlaying] = useState<boolean>(false)
   const [isoSpeed, setIsoSpeed] = useState<0.5 | 1 | 1.5>(1)
   const [overlay, setOverlay] = useState<boolean>(false)
+
+  // Coordination Compounds state
+  const [coordTab, setCoordTab] = useState<CoordTab>('geometries')
+  const [coordGeoId, setCoordGeoId] = useState<CoordGeometryId>('nico4')
+  const [coordIsoId, setCoordIsoId] = useState<CoordIsomerId>('pt_cis_trans')
+  const coordGeo = useMemo(() => getCoordGeometry(coordGeoId), [coordGeoId])
+  const coordIso = useMemo(() => getCoordIsomer(coordIsoId), [coordIsoId])
 
   // Shared UI state
   const [resetTrigger, setResetTrigger] = useState<number>(0)
@@ -637,8 +661,138 @@ export function ThreeDLabPage() {
             </div>
           </dl>
 
+      <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
+        {OPTICAL_INFO.note}
+      </p>
+    </>
+  )}
+</div>
+  )
+
+  const coordinationControls = (
+    <div className="space-y-3">
+      <div
+        role="group"
+        aria-label="Coordination compounds view"
+        className="grid grid-cols-2 gap-1.5 rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] p-1 dark:border-[#344139] dark:bg-[#111815]"
+      >
+        {(['geometries', 'isomers'] as const).map((t) => {
+          const active = coordTab === t
+          return (
+            <button
+              key={t}
+              type="button"
+              onClick={() => setCoordTab(t)}
+              className={`cursor-pointer rounded-md py-1.5 text-xs font-semibold capitalize transition-colors ${
+                active
+                  ? 'bg-[#087F70] text-white dark:bg-[#20A889] dark:text-[#111815]'
+                  : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+              }`}
+            >
+              {t}
+            </button>
+          )
+        })}
+      </div>
+
+      {coordTab === 'geometries' ? (
+        <>
+          <div className="grid grid-cols-2 gap-1.5">
+            {COORD_GEOMETRIES.map((g) => {
+              const active = g.id === coordGeoId
+              return (
+                <button
+                  key={g.id}
+                  type="button"
+                  onClick={() => setCoordGeoId(g.id)}
+                  className={`cursor-pointer rounded-lg border px-2 py-2 text-center transition-colors ${
+                    active
+                      ? 'border-[#087F70] bg-[#087F70] text-white dark:border-[#20A889] dark:bg-[#20A889] dark:text-[#111815]'
+                      : 'border-[#D5DFD9] bg-[#F8FAF8] text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2] dark:hover:bg-[#222D27]'
+                  }`}
+                >
+                  <span className="block text-xs font-semibold">{g.formula}</span>
+                  <span className="block text-[10px] opacity-80">{g.hybridisation}</span>
+                </button>
+              )
+            })}
+          </div>
+
+          <dl className="divide-y divide-[#D5DFD9] rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] text-xs dark:divide-[#344139] dark:border-[#344139] dark:bg-[#111815]">
+            <div className="flex items-center justify-between px-3 py-2">
+              <dt className="text-[#434D48] dark:text-[#AAB7AE]">Geometry</dt>
+              <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{coordGeo.geometry}</dd>
+            </div>
+            <div className="flex items-center justify-between px-3 py-2">
+              <dt className="text-[#434D48] dark:text-[#AAB7AE]">Hybridisation</dt>
+              <dd className="font-semibold text-[#087F70] dark:text-[#20A889]">{coordGeo.hybridisation}</dd>
+            </div>
+            <div className="flex items-center justify-between px-3 py-2">
+              <dt className="text-[#434D48] dark:text-[#AAB7AE]">Coordination no.</dt>
+              <dd className="font-medium text-[#171B1A] dark:text-[#F1F5F2]">{coordGeo.coordinationNumber}</dd>
+            </div>
+            <div className="flex items-center justify-between px-3 py-2">
+              <dt className="text-[#434D48] dark:text-[#AAB7AE]">Oxidation state</dt>
+              <dd className="font-medium text-[#171B1A] dark:text-[#F1F5F2]">{coordGeo.metal} ({coordGeo.oxidationState})</dd>
+            </div>
+            <div className="flex items-center justify-between px-3 py-2">
+              <dt className="text-[#434D48] dark:text-[#AAB7AE]">Ligand</dt>
+              <dd className="font-medium text-[#171B1A] dark:text-[#F1F5F2]">{coordGeo.ligand}</dd>
+            </div>
+            <div className="flex items-center justify-between px-3 py-2">
+              <dt className="text-[#434D48] dark:text-[#AAB7AE]">Magnetic</dt>
+              <dd className="font-medium text-[#171B1A] dark:text-[#F1F5F2]">{coordGeo.magnetic}</dd>
+            </div>
+          </dl>
+
           <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
-            {OPTICAL_INFO.note}
+            {coordGeo.note}
+          </p>
+        </>
+      ) : (
+        <>
+          <div className="space-y-1.5">
+            {COORD_ISOMERS.map((iso) => {
+              const active = iso.id === coordIsoId
+              return (
+                <button
+                  key={iso.id}
+                  type="button"
+                  onClick={() => setCoordIsoId(iso.id)}
+                  className={`flex w-full cursor-pointer items-center justify-between rounded-lg border px-3 py-2 text-left text-xs font-semibold transition-colors ${
+                    active
+                      ? 'border-[#087F70] bg-[#087F70] text-white dark:border-[#20A889] dark:bg-[#20A889] dark:text-[#111815]'
+                      : 'border-[#D5DFD9] bg-[#F8FAF8] text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2] dark:hover:bg-[#222D27]'
+                  }`}
+                >
+                  <span>{iso.formula}</span>
+                  <span className="text-[10px] opacity-85">{iso.leftLabel} / {iso.rightLabel}</span>
+                </button>
+              )
+            })}
+          </div>
+
+          <p className="rounded-lg border border-[#C48A5A]/40 bg-[#C48A5A]/12 px-3 py-2 text-[11px] font-medium text-[#8F5A32] dark:border-[#D49A6A]/40 dark:text-[#E3B287]">
+            {coordIso.highlightNote}
+          </p>
+
+          <dl className="divide-y divide-[#D5DFD9] rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] text-xs dark:divide-[#344139] dark:border-[#344139] dark:bg-[#111815]">
+            <div className="flex items-center justify-between px-3 py-2">
+              <dt className="text-[#434D48] dark:text-[#AAB7AE]">Metal / Oxidation</dt>
+              <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{coordIso.metal} ({coordIso.oxidationState})</dd>
+            </div>
+            <div className="flex items-center justify-between px-3 py-2">
+              <dt className="text-[#434D48] dark:text-[#AAB7AE]">Coordination no.</dt>
+              <dd className="font-medium text-[#171B1A] dark:text-[#F1F5F2]">{coordIso.coordinationNumber}</dd>
+            </div>
+            <div className="flex items-center justify-between px-3 py-2">
+              <dt className="text-[#434D48] dark:text-[#AAB7AE]">Ligands</dt>
+              <dd className="font-medium text-[#171B1A] dark:text-[#F1F5F2]">{coordIso.ligands}</dd>
+            </div>
+          </dl>
+
+          <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
+            {coordIso.note}
           </p>
         </>
       )}
@@ -701,6 +855,21 @@ export function ThreeDLabPage() {
                   }`}
                 >
                   Isomerism
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveSim('coordination')
+                    setPlaying(false)
+                    setIsoPlaying(false)
+                  }}
+                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                    activeSim === 'coordination'
+                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+                  }`}
+                >
+                  Coordination
                 </button>
               </div>
             )}
@@ -772,7 +941,7 @@ export function ThreeDLabPage() {
                         {hybridMol.geometry} · {hybridMol.bondAngle} · {hybridMol.sigmaCount} σ · {hybridMol.piCount} π
                       </p>
                     </>
-                  ) : (
+                  ) : activeSim === 'isomerism' ? (
                     <>
                       <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
                         {isoTab === 'geometrical'
@@ -783,6 +952,19 @@ export function ThreeDLabPage() {
                         {isoTab === 'geometrical'
                           ? 'Restricted rotation around C=C double bond'
                           : 'Non-superimposable mirror images · chiral C*'}
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                        {coordTab === 'geometries'
+                          ? `${coordGeo.formula} · ${coordGeo.geometry}`
+                          : `${coordIso.formula} · ${coordIso.leftLabel} / ${coordIso.rightLabel}`}
+                      </p>
+                      <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                        {coordTab === 'geometries'
+                          ? `${coordGeo.hybridisation} · CN ${coordGeo.coordinationNumber} · ${coordGeo.metal} (${coordGeo.oxidationState})`
+                          : `CN ${coordIso.coordinationNumber} · ${coordIso.metal} (${coordIso.oxidationState})`}
                       </p>
                     </>
                   )}
@@ -868,11 +1050,20 @@ export function ThreeDLabPage() {
                       showSigma={showSigma}
                       showPi={showPi}
                     />
-                  ) : (
+                  ) : activeSim === 'isomerism' ? (
                     <IsomerismCanvas
                       tab={isoTab}
                       twistDeg={twistDeg}
                       overlay={overlay}
+                      isDark={isDark}
+                      resetTrigger={resetTrigger}
+                      autoRotate={autoRotate}
+                    />
+                  ) : (
+                    <CoordinationCanvas
+                      tab={coordTab}
+                      geometrySpec={coordGeo}
+                      isomerSpec={coordIso}
                       isDark={isDark}
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
@@ -918,7 +1109,9 @@ export function ThreeDLabPage() {
                 ? vseprControls
                 : activeSim === 'hybridisation'
                   ? hybridControls
-                  : isomerismControls}
+                  : activeSim === 'isomerism'
+                    ? isomerismControls
+                    : coordinationControls}
             </aside>
 
             {/* Mobile Clean Bottom Sheet */}
@@ -938,9 +1131,13 @@ export function ThreeDLabPage() {
                       ? `${activeEntry.example} · ${activeEntry.bondPairs} BP, ${activeEntry.lonePairs} LP · ${activeEntry.hybridisation}`
                       : activeSim === 'hybridisation'
                         ? `${hybridMol.formula} · ${hybridMol.hybridisation} · Step ${step + 1}/4`
-                        : isoTab === 'geometrical'
-                          ? `Geometrical · cis/trans but-2-ene`
-                          : `Optical · butan-2-ol ${overlay ? '(overlay)' : '(mirror)'}`}
+                        : activeSim === 'isomerism'
+                          ? isoTab === 'geometrical'
+                            ? `Geometrical · cis/trans but-2-ene`
+                            : `Optical · butan-2-ol ${overlay ? '(overlay)' : '(mirror)'}`
+                          : coordTab === 'geometries'
+                            ? `${coordGeo.formula} · ${coordGeo.hybridisation}`
+                            : `${coordIso.formula}`}
                   </p>
                 </div>
                 {mobileSheetOpen ? (
@@ -955,7 +1152,9 @@ export function ThreeDLabPage() {
                     ? vseprControls
                     : activeSim === 'hybridisation'
                       ? hybridControls
-                      : isomerismControls}
+                      : activeSim === 'isomerism'
+                        ? isomerismControls
+                        : coordinationControls}
                 </div>
               )}
             </div>

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Download, Eye, Search, Shield, ShieldCheck, UserCheck, Users } from 'lucide-react'
-import { updateUserRoleAdmin } from '../../services/adminService'
+import { updateStudentActiveStatusAdmin, updateUserRoleAdmin } from '../../services/adminService'
 import type { AdminAttemptRow } from '../../services/examService'
 import type { AdminAuditLog, ContentReport, StudentProfile, UserRole } from '../../types/database'
 import { AdminStudent360Modal } from './AdminStudent360Modal'
@@ -61,6 +61,27 @@ export function AdminUsersPanel({
       )
     } catch (err) {
       onError(err instanceof Error ? err.message : 'Failed to update user role.')
+    } finally {
+      setUpdatingId(null)
+    }
+  }
+
+  const handleToggleActive = async (target: StudentProfile) => {
+    const nextActive = target.is_active === false
+    const msg = nextActive
+      ? `Reactivate "${target.full_name}"?`
+      : `Suspend "${target.full_name}"?`
+    if (!window.confirm(msg)) return
+
+    setUpdatingId(target.id)
+    onError(null)
+    try {
+      await updateStudentActiveStatusAdmin(currentUserId, target.id, nextActive)
+      onUsersChange(
+        users.map((u) => (u.id === target.id ? { ...u, is_active: nextActive } : u)),
+      )
+    } catch (err) {
+      onError(err instanceof Error ? err.message : 'Failed to update account status.')
     } finally {
       setUpdatingId(null)
     }
@@ -239,6 +260,18 @@ export function AdminUsersPanel({
                           >
                             <Eye className="h-3 w-3" />
                             <span>360°</span>
+                          </button>
+                          <button
+                            type="button"
+                            disabled={isSelf || updatingId === u.id}
+                            onClick={() => void handleToggleActive(u)}
+                            className={`inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold transition disabled:cursor-not-allowed disabled:opacity-45 ${
+                              u.is_active === false
+                                ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                                : 'border border-red-200 bg-red-50 text-red-700 hover:bg-red-100 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300'
+                            }`}
+                          >
+                            {u.is_active === false ? 'Reactivate' : 'Suspend'}
                           </button>
                           <button
                             type="button"

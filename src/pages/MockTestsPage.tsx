@@ -402,21 +402,58 @@ export function MockTestsPage() {
               <div className="mt-3 grid grid-cols-1 gap-4 md:grid-cols-2">
                 {exams.map((exam) => {
                   const myAttempt = examAttempts.find((a) => a.exam_id === exam.id)
+                  const now = Date.now()
+                  const startsMs = exam.starts_at ? new Date(exam.starts_at).getTime() : null
+                  const endsMs = exam.ends_at ? new Date(exam.ends_at).getTime() : null
+                  const isUpcoming = Boolean(startsMs && startsMs > now)
+                  const isEnded = Boolean(endsMs && endsMs < now)
+                  const waitMins = isUpcoming && startsMs ? Math.ceil((startsMs - now) / 60000) : 0
+                  const waitLabel =
+                    waitMins >= 1440
+                      ? `${Math.floor(waitMins / 1440)}d ${Math.floor((waitMins % 1440) / 60)}h`
+                      : waitMins >= 60
+                        ? `${Math.floor(waitMins / 60)}h ${waitMins % 60}m`
+                        : `${waitMins}m`
                   return (
                     <article
                       key={exam.id}
                       className="flex flex-col justify-between rounded-xl border border-[#E3E9E5] bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]"
                     >
                       <div>
-                        <h3 className="text-base font-semibold text-[#171B1A] dark:text-white">
-                          {exam.title}
-                        </h3>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h3 className="text-base font-semibold text-[#171B1A] dark:text-white">
+                            {exam.title}
+                          </h3>
+                          {exam.is_surprise && (
+                            <span className="rounded-full bg-[#F28C28]/15 px-2 py-0.5 text-[10px] font-bold uppercase text-[#b45309] dark:text-[#F0A34A]">
+                              Surprise Test
+                            </span>
+                          )}
+                        </div>
                         <p className="mt-1 text-xs font-medium text-[#087F70] dark:text-emerald-400">
                           {exam.duration_minutes} mins · {exam.total_marks} marks
                         </p>
+                        {isUpcoming && startsMs && (
+                          <p className="mt-1 text-[11px] font-semibold text-[#b45309] dark:text-[#F0A34A]">
+                            Starts in {waitLabel} ({new Date(startsMs).toLocaleString()})
+                          </p>
+                        )}
+                        {isEnded && (
+                          <p className="mt-1 text-[11px] font-semibold text-[#626B67] dark:text-[#849188]">
+                            Test window ended
+                          </p>
+                        )}
                       </div>
                       <div className="mt-4">
-                        {!myAttempt || myAttempt.status === 'in_progress' ? (
+                        {isUpcoming ? (
+                          <span className="inline-flex items-center gap-1.5 rounded-xl bg-[#F28C28]/15 px-4 py-2 text-xs font-semibold text-[#b45309] dark:text-[#F0A34A]">
+                            Locked until start
+                          </span>
+                        ) : isEnded && (!myAttempt || myAttempt.status === 'in_progress') ? (
+                          <span className="inline-flex items-center gap-1.5 rounded-xl bg-[#F1F5F2] px-4 py-2 text-xs font-semibold text-[#626B67] dark:bg-[#222D27] dark:text-[#AAB7AE]">
+                            Window Closed
+                          </span>
+                        ) : !myAttempt || myAttempt.status === 'in_progress' ? (
                           <Link
                             to={`/exam/${exam.id}`}
                             className="inline-flex items-center gap-1.5 rounded-xl bg-[#087F70] px-4 py-2 text-xs font-semibold text-white hover:bg-[#06695C]"

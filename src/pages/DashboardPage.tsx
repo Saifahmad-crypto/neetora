@@ -23,6 +23,8 @@ import { LoFiFocusToggle } from '../components/ui/LoFiFocusToggle'
 import { StudyBadgesWidget } from '../components/ui/StudyBadgesWidget'
 import { ActivityHeatmap } from '../components/ui/ActivityHeatmap'
 import { DailyNcertFact } from '../components/ui/DailyNcertFact'
+import { AnnouncementsBanner } from '../components/student/AnnouncementsBanner'
+import { WeeklyReportCard } from '../components/student/WeeklyReportCard'
 import { ForestFocusWidget } from '../components/forest/ForestFocusWidget'
 import { getDailyActivityLog } from '../services/dailyActivityLog'
 import { useAuth } from '../context/AuthContext'
@@ -424,6 +426,7 @@ export function DashboardPage() {
       searchQuery={searchQuery}
       onSearchChange={setSearchQuery}
     >
+      <AnnouncementsBanner />
       {/* Concept 1 + 3: Compact Editorial Header */}
       <header className="border-b border-[#E3E9E5] pb-5 dark:border-slate-800">
         <div className="flex items-center justify-between gap-2">
@@ -949,6 +952,16 @@ export function DashboardPage() {
                 })()}
                 streakDays={1}
                 accuracyPct={85}
+              />
+              <WeeklyReportCard
+                studentName={firstName}
+                dailyCounts={dailyActivityCounts}
+                completedTasksCount={tasks.filter((t) => t.status === 'completed').length}
+                bestAccuracyPct={(() => {
+                  const total = practices.reduce((s, p) => s + p.total_questions, 0)
+                  const correct = practices.reduce((s, p) => s + p.correct_count, 0)
+                  return total > 0 ? Math.round((correct / total) * 100) : null
+                })()}
               />
             </div>
             <div className="min-w-0">

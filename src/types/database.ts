@@ -12,6 +12,7 @@ export interface StudentProfile {
   preferred_language: PreferredLanguage
   daily_study_hours: number
   onboarding_completed: boolean
+  is_active?: boolean
   created_at: string
   updated_at: string
 }

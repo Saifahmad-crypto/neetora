@@ -826,3 +826,101 @@ export async function fetchIntelligenceDataAdmin(): Promise<IntelligenceData> {
     studySessions: (sessionsRes.data ?? []) as IntelligenceData['studySessions'],
   }
 }
+
+/* -------------------------------------------------------------------------- */
+/* Announcements (public.announcements)                                       */
+/* -------------------------------------------------------------------------- */
+
+export type AnnouncementType = 'info' | 'exam' | 'urgent'
+
+export interface AnnouncementRow {
+  id: string
+  title: string
+  message: string
+  type: AnnouncementType
+  active: boolean
+  created_by: string | null
+  created_at: string
+}
+
+export async function fetchAnnouncements(includeInactive = false): Promise<AnnouncementRow[]> {
+  const supabase = getSupabaseClient()
+  let q = supabase
+    .from('announcements')
+    .select('*')
+    .order('created_at', { ascending: false })
+    .limit(20)
+  if (!includeInactive) q = q.eq('active', true)
+  const { data, error } = await q
+  if (error) throw new Error(error.message)
+  return (data ?? []) as AnnouncementRow[]
+}
+
+export async function createAnnouncementAdmin(
+  actorId: string | null,
+  input: { title: string; message: string; type: AnnouncementType },
+): Promise<AnnouncementRow> {
+  const supabase = getSupabaseClient()
+  const { data, error } = await supabase
+    .from('announcements')
+    .insert({
+      title: input.title.trim(),
+      message: input.message.trim(),
+      type: input.type,
+      active: true,
+      created_by: actorId,
+    })
+    .select('*')
+    .single()
+  if (error) throw new Error(error.message)
+  if (actorId) {
+    await logAdminAction(actorId, 'announcement.created', 'announcement', data.id, {
+      type: input.type,
+    })
+  }
+  return data as AnnouncementRow
+}
+
+export async function toggleAnnouncementAdmin(
+  id: string,
+  active: boolean,
+): Promise<void> {
+  const supabase = getSupabaseClient()
+  const { error } = await supabase
+    .from('announcements')
+    .update({ active })
+    .eq('id', id)
+  if (error) throw new Error(error.message)
+}
+
+export async function deleteAnnouncementAdmin(id: string): Promise<void> {
+  const supabase = getSupabaseClient()
+  const { error } = await supabase.from('announcements').delete().eq('id', id)
+  if (error) throw new Error(error.message)
+}
+
+/* -------------------------------------------------------------------------- */
+/* Student Account Activate / Deactivate                                      */
+/* -------------------------------------------------------------------------- */
+
+export async function updateStudentActiveStatusAdmin(
+  actorId: string,
+  targetUserId: string,
+  isActive: boolean,
+): Promise<void> {
+  if (actorId === targetUserId && !isActive) {
+    throw new Error('You cannot deactivate your own active admin account.')
+  }
+  const supabase = getSupabaseClient()
+  const { error } = await supabase
+    .from('student_profiles')
+    .update({ is_active: isActive })
+    .eq('id', targetUserId)
+  if (error) throw new Error(error.message)
+  await logAdminAction(
+    actorId,
+    isActive ? 'user.reactivated' : 'user.suspended',
+    'student_profile',
+    targetUserId,
+  )
+}

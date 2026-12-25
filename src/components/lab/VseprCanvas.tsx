@@ -2,6 +2,22 @@ import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { type Vec3, type VseprEntry } from '../../data/chemistry/vseprData'
+import {
+  addStudioLighting,
+  applyStudioDepthFog,
+  configureStudioRenderer,
+  createAtomMaterial,
+  createBondMaterial,
+  createBrushedMetalMaterial,
+  createFrostedOrbitalMaterial,
+  createStudioEnvironment,
+  createStudioFloor,
+  createTeardropGeometry,
+  detectStudioProfile,
+  makeRetinaTextTexture,
+  type StudioFloorHandle,
+  type StudioProfile,
+} from './studioSetup'
 
 interface VseprCanvasProps {
   entry: VseprEntry
@@ -15,9 +31,10 @@ interface VseprCanvasProps {
 const BOND_LENGTH = 2.0
 const OUTER_RADIUS = 0.36
 const CENTER_RADIUS = 0.56
-const LONE_PAIR_DIST = 1.62
-const LONE_PAIR_EXTENT = 0.68
+const LONE_PAIR_DIST = 0.42
+const LONE_PAIR_EXTENT = 1.65
 const ANGLE_ARC_RADIUS = 1.05
+const STUDIO_FLOOR_Y = -2.42
 const DEFAULT_CAM_DIR = new THREE.Vector3(0.58, 0.4, 0.71).normalize()
 
 function detectWebGL(): boolean {
@@ -33,48 +50,8 @@ function detectWebGL(): boolean {
   }
 }
 
-function makeTextTexture(
-  text: string,
-  fg: string,
-  bg?: string,
-  border?: string,
-): THREE.CanvasTexture {
-  const canvas = document.createElement('canvas')
-  canvas.width = 160
-  canvas.height = 80
-  const ctx = canvas.getContext('2d')!
-  ctx.clearRect(0, 0, canvas.width, canvas.height)
-
-  if (bg) {
-    const r = 18
-    const x = 14
-    const y = 14
-    const w = canvas.width - 28
-    const h = canvas.height - 28
-    ctx.beginPath()
-    ctx.roundRect(x, y, w, h, r)
-    ctx.fillStyle = bg
-    ctx.fill()
-    if (border) {
-      ctx.strokeStyle = border
-      ctx.lineWidth = 3
-      ctx.stroke()
-    }
-  }
-
-  ctx.font = '700 34px Inter, system-ui, sans-serif'
-  ctx.textAlign = 'center'
-  ctx.textBaseline = 'middle'
-  ctx.fillStyle = fg
-  ctx.fillText(text, canvas.width / 2, canvas.height / 2 + 1)
-
-  const tex = new THREE.CanvasTexture(canvas)
-  tex.needsUpdate = true
-  return tex
-}
-
 function createSymbolSprite(symbol: string, textColor: string): THREE.Sprite {
-  const tex = makeTextTexture(symbol, textColor)
+  const tex = makeRetinaTextTexture(symbol, textColor)
   const mat = new THREE.SpriteMaterial({
     map: tex,
     transparent: true,
@@ -94,39 +71,27 @@ function updateSymbolSprite(
 ): void {
   const mat = sprite.material as THREE.SpriteMaterial
   mat.map?.dispose()
-  mat.map = makeTextTexture(symbol, textColor)
+  mat.map = makeRetinaTextTexture(symbol, textColor)
   mat.needsUpdate = true
-}
-
-function createBondMesh(
-  dir: THREE.Vector3,
-  radius: number,
-  material: THREE.Material,
-): THREE.Mesh {
-  const geo = new THREE.CylinderGeometry(radius, radius, BOND_LENGTH, 18)
-  const mesh = new THREE.Mesh(geo, material)
-  const up = new THREE.Vector3(0, 1, 0)
-  mesh.quaternion.setFromUnitVectors(up, dir.clone().normalize())
-  mesh.position.copy(dir.clone().normalize().multiplyScalar(BOND_LENGTH / 2))
-  return mesh
 }
 
 function createLonePairGroup(
   lobeMaterial: THREE.Material,
   electronMaterial: THREE.Material,
+  latheSegs: number,
 ): THREE.Group {
   const group = new THREE.Group()
-  const lobeGeo = new THREE.SphereGeometry(0.44, 22, 18)
-  lobeGeo.scale(0.92, 1.3, 0.92)
+  const lobeGeo = createTeardropGeometry(1.42, 0.44, latheSegs)
   const lobe = new THREE.Mesh(lobeGeo, lobeMaterial)
-  lobe.position.set(0, 0.12, 0)
+  lobe.position.set(0, LONE_PAIR_DIST, 0)
   group.add(lobe)
 
-  const dotGeo = new THREE.SphereGeometry(0.08, 14, 12)
+  // Subtle paired electron dots inside the frosted-glass lone pair lobe
+  const dotGeo = new THREE.SphereGeometry(0.08, 18, 14)
   const d1 = new THREE.Mesh(dotGeo, electronMaterial)
   const d2 = new THREE.Mesh(dotGeo, electronMaterial)
-  d1.position.set(-0.14, 0.36, 0)
-  d2.position.set(0.14, 0.36, 0)
+  d1.position.set(-0.14, LONE_PAIR_DIST + 0.92, 0)
+  d2.position.set(0.14, LONE_PAIR_DIST + 0.92, 0)
   group.add(d1, d2)
 
   return group
@@ -151,26 +116,23 @@ function computeFitDistance(
   }
   if (showLonePairs) {
     for (const v of entry.lonePairVectors) {
-      const p = new THREE.Vector3(v[0], v[1], v[2]).normalize().multiplyScalar(LONE_PAIR_DIST)
-      expandSphere(p, LONE_PAIR_EXTENT)
+      const p = new THREE.Vector3(v[0], v[1], v[2]).normalize().multiplyScalar(LONE_PAIR_EXTENT)
+      expandSphere(p, 0.46)
     }
   }
 
   const size = new THREE.Vector3()
   box.getSize(size)
-  const radius = Math.max(size.length() * 0.5, 1.8)
+  const radius = Math.max(size.length() * 0.5, 1.85)
 
   const vFov = THREE.MathUtils.degToRad(fovDeg)
   const hFov = 2 * Math.atan(Math.tan(vFov / 2) * Math.max(aspect, 0.55))
   const limitingHalfFov = Math.min(vFov, hFov) / 2
   const dist = (radius / Math.sin(limitingHalfFov)) * 1.28
-  return THREE.MathUtils.clamp(dist, 4.4, 13.5)
+  return THREE.MathUtils.clamp(dist, 4.4, 14)
 }
 
-function buildArcGroup(
-  entry: VseprEntry,
-  isDark: boolean,
-): THREE.Group {
+function buildArcGroup(entry: VseprEntry, isDark: boolean): THREE.Group {
   const group = new THREE.Group()
   const arcColor = isDark ? 0x2bc29f : 0x087f70
   const labelBg = isDark ? '#19221E' : '#FFFFFF'
@@ -187,33 +149,31 @@ function buildArcGroup(
     const dot = THREE.MathUtils.clamp(a.dot(b), -1, 1)
     let axis = new THREE.Vector3().crossVectors(a, b)
     if (axis.lengthSq() < 1e-4) {
-      // Opposite vectors (180°): pick a clean perpendicular axis
-      axis = Math.abs(a.y) < 0.9
-        ? new THREE.Vector3(0, 1, 0).cross(a).normalize()
-        : new THREE.Vector3(0, 0, 1).cross(a).normalize()
+      axis =
+        Math.abs(a.y) < 0.9
+          ? new THREE.Vector3(0, 1, 0).cross(a).normalize()
+          : new THREE.Vector3(0, 0, 1).cross(a).normalize()
     } else {
       axis.normalize()
     }
 
     const angle = dot <= -0.999 ? Math.PI : Math.acos(dot)
-    const segments = 28
+    const segments = 32
     const pts: THREE.Vector3[] = []
     for (let i = 0; i <= segments; i++) {
       const t = (i / segments) * angle
-      const p = a.clone().applyAxisAngle(axis, t).multiplyScalar(ANGLE_ARC_RADIUS)
-      pts.push(p)
+      pts.push(a.clone().applyAxisAngle(axis, t).multiplyScalar(ANGLE_ARC_RADIUS))
     }
     const geo = new THREE.BufferGeometry().setFromPoints(pts)
     const mat = new THREE.LineBasicMaterial({ color: arcColor })
-    const line = new THREE.Line(geo, mat)
-    group.add(line)
+    group.add(new THREE.Line(geo, mat))
 
     const midDir = a
       .clone()
       .applyAxisAngle(axis, angle / 2)
       .normalize()
-      .multiplyScalar(ANGLE_ARC_RADIUS + 0.32)
-    const tex = makeTextTexture(arc.label, labelFg, labelBg, labelBorder)
+      .multiplyScalar(ANGLE_ARC_RADIUS + 0.34)
+    const tex = makeRetinaTextTexture(arc.label, labelFg, labelBg, labelBorder, 58)
     const sMat = new THREE.SpriteMaterial({
       map: tex,
       transparent: true,
@@ -234,6 +194,8 @@ interface AnimatedSlot {
   type: 'bond' | 'lone'
   atom?: THREE.Mesh
   bond?: THREE.Mesh
+  collarA?: THREE.Mesh
+  collarB?: THREE.Mesh
   label?: THREE.Sprite
   lobeGroup?: THREE.Group
   currentDir: THREE.Vector3
@@ -261,17 +223,18 @@ export function VseprCanvas({
     renderer?: THREE.WebGLRenderer
     controls?: OrbitControls
     root?: THREE.Group
+    floor?: StudioFloorHandle
+    profile?: StudioProfile
     centerLabel?: THREE.Sprite
     angleGroup?: THREE.Group
     bondSlots: AnimatedSlot[]
     loneSlots: AnimatedSlot[]
-    atomMat?: THREE.MeshStandardMaterial
-    centerMat?: THREE.MeshStandardMaterial
-    bondMat?: THREE.MeshStandardMaterial
-    lobeMat?: THREE.MeshStandardMaterial
+    atomMat?: THREE.MeshPhysicalMaterial
+    centerMat?: THREE.MeshPhysicalMaterial
+    bondMat?: THREE.MeshPhysicalMaterial
+    collarMat?: THREE.MeshPhysicalMaterial
+    lobeMat?: THREE.MeshPhysicalMaterial
     electronMat?: THREE.MeshStandardMaterial
-    hemiLight?: THREE.HemisphereLight
-    keyLight?: THREE.DirectionalLight
     targetCamPos?: THREE.Vector3
   }>({ bondSlots: [], loneSlots: [] })
 
@@ -294,28 +257,28 @@ export function VseprCanvas({
     }
   }
 
-  // Initialize Three.js scene once
+  // Initialize Three.js PBR studio scene once
   useEffect(() => {
     const container = containerRef.current
     if (!container || !webglOk) return
 
+    const profile = detectStudioProfile()
     let renderer: THREE.WebGLRenderer
     try {
       renderer = new THREE.WebGLRenderer({
         antialias: true,
         alpha: false,
-        powerPreference: 'default',
+        powerPreference: profile.lowEnd ? 'low-power' : 'default',
       })
     } catch {
       setWebglOk(false)
       return
     }
 
+    configureStudioRenderer(renderer, profile)
     const w0 = container.clientWidth || 320
     const h0 = Math.max(container.clientHeight || 360, 1)
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75))
     renderer.setSize(w0, h0)
-    renderer.toneMapping = THREE.NoToneMapping
     container.innerHTML = ''
     container.appendChild(renderer.domElement)
     renderer.domElement.style.display = 'block'
@@ -324,61 +287,51 @@ export function VseprCanvas({
     renderer.domElement.style.touchAction = 'none'
 
     const scene = new THREE.Scene()
-    const camera = new THREE.PerspectiveCamera(38, w0 / h0, 0.1, 60)
+    const envTex = createStudioEnvironment(renderer)
+    scene.environment = envTex
+    applyStudioDepthFog(scene, latestRef.current.isDark, profile)
+    addStudioLighting(scene)
 
+    const floor = createStudioFloor(
+      STUDIO_FLOOR_Y,
+      latestRef.current.isDark,
+      profile,
+      2.55,
+    )
+    scene.add(floor.group)
+
+    const camera = new THREE.PerspectiveCamera(38, w0 / h0, 0.1, 60)
     const controls = new OrbitControls(camera, renderer.domElement)
     controls.enableDamping = true
-    controls.dampingFactor = 0.08
+    controls.dampingFactor = 0.065
     controls.enablePan = false
     controls.autoRotate = false
-    controls.autoRotateSpeed = 1.15
+    controls.autoRotateSpeed = 1.05
     controls.minDistance = 3.2
     controls.maxDistance = 16
-    controls.rotateSpeed = 0.75
+    controls.rotateSpeed = 0.72
     controls.zoomSpeed = 0.85
-
-    const hemiLight = new THREE.HemisphereLight(0xffffff, 0x9aa6a0, 1.15)
-    const keyLight = new THREE.DirectionalLight(0xffffff, 0.92)
-    keyLight.position.set(5, 7, 6)
-    const fillLight = new THREE.DirectionalLight(0xeef5f2, 0.45)
-    fillLight.position.set(-5, -2, -4)
-    scene.add(hemiLight, keyLight, fillLight)
 
     const root = new THREE.Group()
     scene.add(root)
 
-    const centerMat = new THREE.MeshStandardMaterial({
-      color: 0x4a524f,
-      roughness: 0.78,
-      metalness: 0.04,
-    })
-    const atomMat = new THREE.MeshStandardMaterial({
-      color: 0xdce5e0,
-      roughness: 0.8,
-      metalness: 0.02,
-    })
-    const bondMat = new THREE.MeshStandardMaterial({
-      color: 0x6f7c76,
-      roughness: 0.86,
-      metalness: 0.02,
-    })
-    const lobeMat = new THREE.MeshStandardMaterial({
-      color: 0x087f70,
-      roughness: 0.75,
-      metalness: 0.0,
-      transparent: true,
-      opacity: 0.28,
-      depthWrite: false,
-    })
+    // PBR Physical materials (slight clearcoat atoms, satin bonds, brushed collars, frosted orbitals)
+    const centerMat = createAtomMaterial(latestRef.current.isDark ? '#20A889' : '#087F70')
+    const atomMat = createAtomMaterial(latestRef.current.isDark ? '#E8EEEC' : '#F8FAF8')
+    const bondMat = createBondMaterial(latestRef.current.isDark ? '#697871' : '#8A9690')
+    const collarMat = createBrushedMetalMaterial(latestRef.current.isDark ? '#5A6B64' : '#3C4A44')
+    const lobeMat = createFrostedOrbitalMaterial(
+      latestRef.current.isDark ? '#20A889' : '#087F70',
+      latestRef.current.isDark ? 0.34 : 0.25,
+    )
     const electronMat = new THREE.MeshStandardMaterial({
-      color: 0x087f70,
-      roughness: 0.6,
-      metalness: 0.0,
+      color: latestRef.current.isDark ? '#2BC29F' : '#087F70',
+      roughness: 0.45,
+      metalness: 0.1,
     })
 
-    const centerGeo = new THREE.SphereGeometry(CENTER_RADIUS, 30, 24)
-    const centerMesh = new THREE.Mesh(centerGeo, centerMat)
-    root.add(centerMesh)
+    const centerGeo = new THREE.SphereGeometry(CENTER_RADIUS, profile.sphereSegW, profile.sphereSegH)
+    root.add(new THREE.Mesh(centerGeo, centerMat))
 
     const centerLabel = createSymbolSprite(
       latestRef.current.entry.centralAtom,
@@ -387,23 +340,29 @@ export function VseprCanvas({
     centerLabel.scale.set(0.95, 0.475, 1)
     root.add(centerLabel)
 
-    const outerAtomGeo = new THREE.SphereGeometry(OUTER_RADIUS, 26, 20)
+    const outerAtomGeo = new THREE.SphereGeometry(OUTER_RADIUS, profile.sphereSegW, profile.sphereSegH)
+    const bondGeo = new THREE.CylinderGeometry(0.095, 0.095, BOND_LENGTH, profile.lowEnd ? 14 : 22)
+    const collarGeo = new THREE.CylinderGeometry(0.142, 0.128, 0.08, profile.lowEnd ? 14 : 20)
+
     const bondSlots: AnimatedSlot[] = Array.from({ length: 6 }, () => {
       const atom = new THREE.Mesh(outerAtomGeo, atomMat)
+      const bond = new THREE.Mesh(bondGeo, bondMat)
+      const collarA = new THREE.Mesh(collarGeo, collarMat)
+      const collarB = new THREE.Mesh(collarGeo, collarMat)
       const initDir = new THREE.Vector3(0, 1, 0)
-      const bond = createBondMesh(initDir, 0.095, bondMat)
-      const label = createSymbolSprite(
-        latestRef.current.entry.outerAtom,
-        '#171B1A',
-      )
+      const label = createSymbolSprite(latestRef.current.entry.outerAtom, '#171B1A')
       atom.visible = false
       bond.visible = false
+      collarA.visible = false
+      collarB.visible = false
       label.visible = false
-      root.add(bond, atom, label)
+      root.add(bond, collarA, collarB, atom, label)
       return {
         type: 'bond',
         atom,
         bond,
+        collarA,
+        collarB,
         label,
         currentDir: initDir.clone(),
         targetDir: initDir.clone(),
@@ -413,7 +372,7 @@ export function VseprCanvas({
     })
 
     const loneSlots: AnimatedSlot[] = Array.from({ length: 3 }, () => {
-      const lobeGroup = createLonePairGroup(lobeMat, electronMat)
+      const lobeGroup = createLonePairGroup(lobeMat, electronMat, profile.latheSegs)
       lobeGroup.visible = false
       root.add(lobeGroup)
       const initDir = new THREE.Vector3(0, 1, 0)
@@ -433,16 +392,17 @@ export function VseprCanvas({
       renderer,
       controls,
       root,
+      floor,
+      profile,
       centerLabel,
       bondSlots,
       loneSlots,
       atomMat,
       centerMat,
       bondMat,
+      collarMat,
       lobeMat,
       electronMat,
-      hemiLight,
-      keyLight,
     }
 
     fitCamera(true)
@@ -455,7 +415,7 @@ export function VseprCanvas({
 
     const animate = () => {
       rafId = window.requestAnimationFrame(animate)
-      const lerpAlpha = reduceMotion ? 1 : 0.14
+      const lerpAlpha = reduceMotion ? 1 : 0.12
       const st = stateRef.current
 
       if (st.targetCamPos) {
@@ -473,9 +433,11 @@ export function VseprCanvas({
         slot.currentDir.lerp(slot.targetDir, lerpAlpha).normalize()
 
         const active = slot.currentScale > 0.02
-        if (slot.atom && slot.bond && slot.label) {
+        if (slot.atom && slot.bond && slot.collarA && slot.collarB && slot.label) {
           slot.atom.visible = active
           slot.bond.visible = active
+          slot.collarA.visible = active
+          slot.collarB.visible = active
           slot.label.visible = active
           if (active) {
             const dist = BOND_LENGTH * slot.currentScale
@@ -483,9 +445,19 @@ export function VseprCanvas({
             slot.atom.position.copy(atomPos)
             slot.atom.scale.setScalar(slot.currentScale)
             slot.label.position.copy(atomPos)
-            slot.bond.position.copy(atomPos.multiplyScalar(0.5))
+
+            const quat = new THREE.Quaternion().setFromUnitVectors(up, slot.currentDir)
+            slot.bond.position.copy(atomPos.clone().multiplyScalar(0.5))
             slot.bond.scale.set(1, slot.currentScale, 1)
-            slot.bond.quaternion.setFromUnitVectors(up, slot.currentDir)
+            slot.bond.quaternion.copy(quat)
+
+            slot.collarA.position.copy(slot.currentDir).multiplyScalar(0.54 * slot.currentScale)
+            slot.collarA.quaternion.copy(quat)
+            slot.collarA.scale.setScalar(slot.currentScale)
+
+            slot.collarB.position.copy(slot.currentDir).multiplyScalar(dist - 0.35 * slot.currentScale)
+            slot.collarB.quaternion.copy(quat)
+            slot.collarB.scale.setScalar(slot.currentScale)
           }
         }
       }
@@ -497,9 +469,6 @@ export function VseprCanvas({
         if (slot.lobeGroup) {
           slot.lobeGroup.visible = active
           if (active) {
-            slot.lobeGroup.position
-              .copy(slot.currentDir)
-              .multiplyScalar(LONE_PAIR_DIST * slot.currentScale)
             slot.lobeGroup.quaternion.setFromUnitVectors(up, slot.currentDir)
             slot.lobeGroup.scale.setScalar(slot.currentScale)
           }
@@ -533,8 +502,12 @@ export function VseprCanvas({
       resizeObserver.disconnect()
       controls.removeEventListener('start', onControlStart)
       controls.dispose()
+      floor.dispose()
+      envTex.dispose()
       centerGeo.dispose()
       outerAtomGeo.dispose()
+      bondGeo.dispose()
+      collarGeo.dispose()
       scene.traverse((obj) => {
         if (obj instanceof THREE.Mesh) obj.geometry?.dispose()
         if (obj instanceof THREE.Line) {
@@ -549,25 +522,26 @@ export function VseprCanvas({
       centerMat.dispose()
       atomMat.dispose()
       bondMat.dispose()
+      collarMat.dispose()
       lobeMat.dispose()
       electronMat.dispose()
       renderer.dispose()
     }
   }, [webglOk])
 
-  // Theme colours (consistent matte brand palette: theme green centre, white outer atoms)
+  // Sync theme colours & studio floor
   useEffect(() => {
     const st = stateRef.current
-    if (!st.scene || !st.centerMat || !st.atomMat || !st.bondMat || !st.lobeMat || !st.electronMat) return
-    st.scene.background = new THREE.Color(isDark ? '#141C18' : '#F3F7F4')
+    if (!st.scene || !st.centerMat || !st.atomMat || !st.bondMat || !st.collarMat || !st.lobeMat || !st.electronMat || !st.profile) return
+    applyStudioDepthFog(st.scene, isDark, st.profile)
+    st.floor?.updateTheme(isDark)
     st.centerMat.color.set(isDark ? '#20A889' : '#087F70')
     st.atomMat.color.set(isDark ? '#E8EEEC' : '#F8FAF8')
     st.bondMat.color.set(isDark ? '#697871' : '#8A9690')
+    st.collarMat.color.set(isDark ? '#5A6B64' : '#3C4A44')
     st.lobeMat.color.set(isDark ? '#20A889' : '#087F70')
     st.lobeMat.opacity = isDark ? 0.34 : 0.25
     st.electronMat.color.set(isDark ? '#2BC29F' : '#087F70')
-    if (st.hemiLight) st.hemiLight.intensity = isDark ? 1.25 : 1.15
-    if (st.keyLight) st.keyLight.intensity = isDark ? 1.0 : 0.9
     if (st.centerLabel) {
       updateSymbolSprite(st.centerLabel, entry.centralAtom, isDark ? '#111815' : '#FFFFFF')
     }
@@ -627,13 +601,11 @@ export function VseprCanvas({
     }
   }, [entry, showBondAngles, isDark, webglOk])
 
-  // Reset view auto-fits cleanly
   useEffect(() => {
     if (resetTrigger === 0) return
     fitCamera(false)
   }, [resetTrigger])
 
-  // Sync calm auto-rotate toggle
   useEffect(() => {
     const st = stateRef.current
     if (st.controls) st.controls.autoRotate = autoRotate

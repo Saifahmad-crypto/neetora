@@ -2,6 +2,22 @@ import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import type { HybridMolecule } from '../../data/chemistry/hybridisationData'
+import {
+  addStudioLighting,
+  applyStudioDepthFog,
+  configureStudioRenderer,
+  createAtomMaterial,
+  createBondMaterial,
+  createBrushedMetalMaterial,
+  createFrostedOrbitalMaterial,
+  createStudioEnvironment,
+  createStudioFloor,
+  createTeardropGeometry,
+  detectStudioProfile,
+  makeRetinaTextTexture,
+  type StudioFloorHandle,
+  type StudioProfile,
+} from './studioSetup'
 
 interface HybridisationCanvasProps {
   molecule: HybridMolecule
@@ -32,90 +48,6 @@ function detectWebGL(): boolean {
   }
 }
 
-function makeTextTexture(
-  text: string,
-  fg: string,
-  bg?: string,
-  border?: string,
-  fontSize = 62,
-): THREE.CanvasTexture {
-  const canvas = document.createElement('canvas')
-  canvas.width = 256
-  canvas.height = 128
-  const ctx = canvas.getContext('2d')!
-  ctx.clearRect(0, 0, canvas.width, canvas.height)
-
-  if (bg) {
-    ctx.beginPath()
-    ctx.roundRect(28, 20, canvas.width - 56, canvas.height - 40, 28)
-    ctx.fillStyle = bg
-    ctx.fill()
-    if (border) {
-      ctx.strokeStyle = border
-      ctx.lineWidth = 5
-      ctx.stroke()
-    }
-  }
-
-  ctx.font = `700 ${fontSize}px Inter, system-ui, sans-serif`
-  ctx.textAlign = 'center'
-  ctx.textBaseline = 'middle'
-  ctx.fillStyle = fg
-  ctx.fillText(text, canvas.width / 2, canvas.height / 2 + 2)
-
-  const tex = new THREE.CanvasTexture(canvas)
-  tex.anisotropy = 4
-  tex.needsUpdate = true
-  return tex
-}
-
-function makeShadowTexture(isDark: boolean): THREE.CanvasTexture {
-  const canvas = document.createElement('canvas')
-  canvas.width = 256
-  canvas.height = 256
-  const ctx = canvas.getContext('2d')!
-  const grad = ctx.createRadialGradient(128, 128, 8, 128, 128, 122)
-  if (isDark) {
-    grad.addColorStop(0, 'rgba(0, 0, 0, 0.34)')
-    grad.addColorStop(0.55, 'rgba(0, 0, 0, 0.12)')
-    grad.addColorStop(1, 'rgba(0, 0, 0, 0)')
-  } else {
-    grad.addColorStop(0, 'rgba(23, 27, 26, 0.16)')
-    grad.addColorStop(0.55, 'rgba(23, 27, 26, 0.05)')
-    grad.addColorStop(1, 'rgba(23, 27, 26, 0)')
-  }
-  ctx.fillStyle = grad
-  ctx.fillRect(0, 0, 256, 256)
-  const tex = new THREE.CanvasTexture(canvas)
-  tex.needsUpdate = true
-  return tex
-}
-
-function makeDottedFloorTexture(isDark: boolean): THREE.CanvasTexture {
-  const canvas = document.createElement('canvas')
-  canvas.width = 512
-  canvas.height = 512
-  const ctx = canvas.getContext('2d')!
-  ctx.clearRect(0, 0, 512, 512)
-
-  const dotColor = isDark ? 'rgba(170, 183, 174, 0.22)' : 'rgba(67, 77, 72, 0.16)'
-  ctx.fillStyle = dotColor
-  const step = 32
-  for (let x = step / 2; x < 512; x += step) {
-    for (let y = step / 2; y < 512; y += step) {
-      const dx = (x - 256) / 248
-      const dy = (y - 256) / 248
-      if (dx * dx + dy * dy > 0.92) continue
-      ctx.beginPath()
-      ctx.arc(x, y, 2, 0, Math.PI * 2)
-      ctx.fill()
-    }
-  }
-  const tex = new THREE.CanvasTexture(canvas)
-  tex.needsUpdate = true
-  return tex
-}
-
 function createLabelSprite(
   text: string,
   fg: string,
@@ -124,7 +56,7 @@ function createLabelSprite(
   border?: string,
   fontSize = 62,
 ): THREE.Sprite {
-  const tex = makeTextTexture(text, fg, bg, border, fontSize)
+  const tex = makeRetinaTextTexture(text, fg, bg, border, fontSize)
   const mat = new THREE.SpriteMaterial({
     map: tex,
     transparent: true,
@@ -137,30 +69,17 @@ function createLabelSprite(
   return sprite
 }
 
-/** True textbook teardrop profile generated with LatheGeometry. */
-function createTeardropGeometry(length = 1.28, maxRadius = 0.37): THREE.LatheGeometry {
-  const pts: THREE.Vector2[] = []
-  const steps = 20
-  for (let i = 0; i <= steps; i++) {
-    const t = i / steps // 0 = base near nucleus, 1 = rounded tip
-    const y = t * length
-    // Smooth teardrop curve: pinches cleanly to 0 at both ends, fullest at t ~ 0.68
-    const r = maxRadius * Math.sin(Math.PI * Math.pow(t, 0.78))
-    pts.push(new THREE.Vector2(Math.max(r, 0.002), y))
-  }
-  return new THREE.LatheGeometry(pts, 28)
-}
-
 function createDumbbell(
   axis: THREE.Vector3,
   material: THREE.Material,
-  length = 1.42,
-  maxRadius = 0.36,
+  length: number,
+  maxRadius: number,
+  latheSegs: number,
   showPhaseLabels = false,
   phaseFg = '#9B5439',
 ): THREE.Group {
   const group = new THREE.Group()
-  const geo = createTeardropGeometry(length, maxRadius)
+  const geo = createTeardropGeometry(length, maxRadius, latheSegs)
 
   const top = new THREE.Mesh(geo, material)
   top.position.set(0, 0.14, 0)
@@ -185,9 +104,10 @@ function createDumbbell(
 function createHybridLobe(
   dir: THREE.Vector3,
   material: THREE.Material,
+  latheSegs: number,
 ): THREE.Group {
   const group = new THREE.Group()
-  const geo = createTeardropGeometry(1.36, 0.36)
+  const geo = createTeardropGeometry(1.36, 0.36, latheSegs)
   const mesh = new THREE.Mesh(geo, material)
   mesh.position.set(0, 0.14, 0)
   group.add(mesh)
@@ -205,6 +125,7 @@ function createBondWithCollars(
   collarMat: THREE.Material,
   collarDistA: number,
   collarDistB: number,
+  radialSegs: number,
 ): THREE.Group {
   const group = new THREE.Group()
   const diff = new THREE.Vector3().subVectors(b, a)
@@ -213,14 +134,18 @@ function createBondWithCollars(
   const up = new THREE.Vector3(0, 1, 0)
   const quat = new THREE.Quaternion().setFromUnitVectors(up, dir)
 
-  const cylGeo = new THREE.CylinderGeometry(radius, radius, len, 20)
+  const cylGeo = new THREE.CylinderGeometry(radius, radius, len, radialSegs)
   const cyl = new THREE.Mesh(cylGeo, bondMat)
   cyl.quaternion.copy(quat)
   cyl.position.copy(a).addScaledVector(diff, 0.5)
   group.add(cyl)
 
-  // Subtle physical ball-and-stick chamfered collars at atom junctions
-  const collarGeo = new THREE.CylinderGeometry(radius * 1.48, radius * 1.32, 0.085, 20)
+  const collarGeo = new THREE.CylinderGeometry(
+    radius * 1.48,
+    radius * 1.32,
+    0.085,
+    radialSegs,
+  )
   const cA = new THREE.Mesh(collarGeo, collarMat)
   cA.quaternion.copy(quat)
   cA.position.copy(a).addScaledVector(dir, collarDistA)
@@ -238,6 +163,7 @@ function createCurvedPiBridge(
   axis: THREE.Vector3,
   offsetSign: 1 | -1,
   material: THREE.Material,
+  lowEnd: boolean,
 ): THREE.Mesh {
   const start = a.clone().addScaledVector(axis, offsetSign * 0.96)
   const end = b.clone().addScaledVector(axis, offsetSign * 0.96)
@@ -247,7 +173,7 @@ function createCurvedPiBridge(
     .multiplyScalar(0.5)
     .addScaledVector(axis, offsetSign * 1.24)
   const curve = new THREE.QuadraticBezierCurve3(start, mid, end)
-  const geo = new THREE.TubeGeometry(curve, 26, 0.19, 16, false)
+  const geo = new THREE.TubeGeometry(curve, lowEnd ? 16 : 30, 0.19, lowEnd ? 12 : 18, false)
   return new THREE.Mesh(geo, material)
 }
 
@@ -323,10 +249,8 @@ export function HybridisationCanvas({
     renderer?: THREE.WebGLRenderer
     controls?: OrbitControls
     contentGroup?: THREE.Group
-    studioGroup?: THREE.Group
-    shadowMat?: THREE.MeshBasicMaterial
-    gridMat?: THREE.MeshBasicMaterial
-    ringMat?: THREE.MeshBasicMaterial
+    floor?: StudioFloorHandle
+    profile?: StudioProfile
     atomicGroup?: THREE.Group
     hybridGroup?: THREE.Group
     pGroup?: THREE.Group
@@ -335,16 +259,16 @@ export function HybridisationCanvas({
     hAtomsGroup?: THREE.Group
     targetCamPos?: THREE.Vector3
     materials?: {
-      cMat: THREE.MeshStandardMaterial
-      hMat: THREE.MeshStandardMaterial
-      hShellMat: THREE.MeshStandardMaterial
-      collarMat: THREE.MeshStandardMaterial
-      atomicSMat: THREE.MeshStandardMaterial
-      atomicPMat: THREE.MeshStandardMaterial
-      hybridMat: THREE.MeshStandardMaterial
-      pOrbMat: THREE.MeshStandardMaterial
-      sigmaMat: THREE.MeshStandardMaterial
-      piMat: THREE.MeshStandardMaterial
+      cMat: THREE.MeshPhysicalMaterial
+      hMat: THREE.MeshPhysicalMaterial
+      hShellMat: THREE.MeshPhysicalMaterial
+      collarMat: THREE.MeshPhysicalMaterial
+      atomicSMat: THREE.MeshPhysicalMaterial
+      atomicPMat: THREE.MeshPhysicalMaterial
+      hybridMat: THREE.MeshPhysicalMaterial
+      pOrbMat: THREE.MeshPhysicalMaterial
+      sigmaMat: THREE.MeshPhysicalMaterial
+      piMat: THREE.MeshPhysicalMaterial
     }
     baseOpacity: {
       atomicS: number
@@ -399,28 +323,28 @@ export function HybridisationCanvas({
     }
   }
 
-  // Initialize Three.js scene once
+  // Initialize Three.js PBR studio scene once
   useEffect(() => {
     const container = containerRef.current
     if (!container || !webglOk) return
 
+    const profile = detectStudioProfile()
     let renderer: THREE.WebGLRenderer
     try {
       renderer = new THREE.WebGLRenderer({
         antialias: true,
         alpha: false,
-        powerPreference: 'default',
+        powerPreference: profile.lowEnd ? 'low-power' : 'default',
       })
     } catch {
       setWebglOk(false)
       return
     }
 
+    configureStudioRenderer(renderer, profile)
     const w0 = container.clientWidth || 320
     const h0 = Math.max(container.clientHeight || 360, 1)
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75))
     renderer.setSize(w0, h0)
-    renderer.toneMapping = THREE.NoToneMapping
     container.innerHTML = ''
     container.appendChild(renderer.domElement)
     renderer.domElement.style.display = 'block'
@@ -429,78 +353,45 @@ export function HybridisationCanvas({
     renderer.domElement.style.touchAction = 'none'
 
     const scene = new THREE.Scene()
+    const envTex = createStudioEnvironment(renderer)
+    scene.environment = envTex
+    applyStudioDepthFog(scene, latestRef.current.isDark, profile)
+    addStudioLighting(scene)
+
+    const floor = createStudioFloor(
+      STUDIO_FLOOR_Y,
+      latestRef.current.isDark,
+      profile,
+      2.75,
+    )
+    scene.add(floor.group)
+
     const camera = new THREE.PerspectiveCamera(38, w0 / h0, 0.1, 60)
     const controls = new OrbitControls(camera, renderer.domElement)
     controls.enableDamping = true
-    controls.dampingFactor = 0.08
+    controls.dampingFactor = 0.065
     controls.enablePan = false
     controls.autoRotate = false
-    controls.autoRotateSpeed = 1.1
+    controls.autoRotateSpeed = 1.05
     controls.minDistance = 3.5
     controls.maxDistance = 18
-    controls.rotateSpeed = 0.75
+    controls.rotateSpeed = 0.72
     controls.zoomSpeed = 0.85
 
-    // Soft studio 3-point lighting (key + fill + crisp back rim for white H atoms)
-    const hemiLight = new THREE.HemisphereLight(0xffffff, 0x8f9d96, 1.15)
-    const keyLight = new THREE.DirectionalLight(0xffffff, 0.95)
-    keyLight.position.set(5, 8, 6)
-    const fillLight = new THREE.DirectionalLight(0xeef5f2, 0.42)
-    fillLight.position.set(-5, -2, 3)
-    const rimLight = new THREE.DirectionalLight(0xd9f0e8, 0.58)
-    rimLight.position.set(-2, 4, -7)
-    scene.add(hemiLight, keyLight, fillLight, rimLight)
-
-    // Studio floor: soft contact shadow + subtle dotted grid + crisp reference ring
-    const studioGroup = new THREE.Group()
-    studioGroup.position.y = STUDIO_FLOOR_Y
-
-    const shadowGeo = new THREE.PlaneGeometry(6.8, 6.8)
-    const shadowMat = new THREE.MeshBasicMaterial({
-      map: makeShadowTexture(latestRef.current.isDark),
-      transparent: true,
-      depthWrite: false,
-    })
-    const shadowMesh = new THREE.Mesh(shadowGeo, shadowMat)
-    shadowMesh.rotation.x = -Math.PI / 2
-
-    const gridGeo = new THREE.PlaneGeometry(11.5, 11.5)
-    const gridMat = new THREE.MeshBasicMaterial({
-      map: makeDottedFloorTexture(latestRef.current.isDark),
-      transparent: true,
-      depthWrite: false,
-    })
-    const gridMesh = new THREE.Mesh(gridGeo, gridMat)
-    gridMesh.rotation.x = -Math.PI / 2
-    gridMesh.position.y = -0.01
-
-    const ringGeo = new THREE.RingGeometry(2.75, 2.79, 64)
-    const ringMat = new THREE.MeshBasicMaterial({
-      color: latestRef.current.isDark ? 0x344139 : 0xc6d3cc,
-      side: THREE.DoubleSide,
-      transparent: true,
-      opacity: 0.55,
-      depthWrite: false,
-    })
-    const ringMesh = new THREE.Mesh(ringGeo, ringMat)
-    ringMesh.rotation.x = -Math.PI / 2
-    ringMesh.position.y = 0.005
-
-    studioGroup.add(gridMesh, shadowMesh, ringMesh)
-    scene.add(studioGroup)
-
     const materials = {
-      cMat: new THREE.MeshStandardMaterial({ color: 0x087f70, roughness: 0.72, metalness: 0.04 }),
-      hMat: new THREE.MeshStandardMaterial({ color: 0xf8faf8, roughness: 0.76, metalness: 0.02 }),
-      hShellMat: new THREE.MeshStandardMaterial({ color: 0x8ea39a, roughness: 0.76, metalness: 0, transparent: true, opacity: 0.2, depthWrite: false }),
-      collarMat: new THREE.MeshStandardMaterial({ color: 0x3d4c46, roughness: 0.65, metalness: 0.08 }),
-      atomicSMat: new THREE.MeshStandardMaterial({ color: 0x6c7c76, roughness: 0.72, metalness: 0, transparent: true, opacity: 0.22, depthWrite: false }),
-      atomicPMat: new THREE.MeshStandardMaterial({ color: 0xb86f52, roughness: 0.72, metalness: 0, transparent: true, opacity: 0.2, depthWrite: false }),
-      hybridMat: new THREE.MeshStandardMaterial({ color: 0x087f70, roughness: 0.74, metalness: 0, transparent: true, opacity: 0.28, depthWrite: false }),
-      pOrbMat: new THREE.MeshStandardMaterial({ color: 0xb86f52, roughness: 0.74, metalness: 0, transparent: true, opacity: 0.3, depthWrite: false }),
-      sigmaMat: new THREE.MeshStandardMaterial({ color: 0x4e6e66, roughness: 0.8, metalness: 0.04, transparent: true, opacity: 1 }),
-      piMat: new THREE.MeshStandardMaterial({ color: 0xb86f52, roughness: 0.76, metalness: 0.02, transparent: true, opacity: 0.54, depthWrite: false }),
+      cMat: createAtomMaterial('#087F70'),
+      hMat: createAtomMaterial('#F8FAF8'),
+      hShellMat: createFrostedOrbitalMaterial('#8EA39A', 0.2),
+      collarMat: createBrushedMetalMaterial('#3C4A44'),
+      atomicSMat: createFrostedOrbitalMaterial('#6C7C76', 0.22),
+      atomicPMat: createFrostedOrbitalMaterial('#B86F52', 0.2),
+      hybridMat: createFrostedOrbitalMaterial('#087F70', 0.28),
+      pOrbMat: createFrostedOrbitalMaterial('#B86F52', 0.3),
+      sigmaMat: createBondMaterial('#4E6E66'),
+      piMat: createFrostedOrbitalMaterial('#B86F52', 0.54),
     }
+    materials.sigmaMat.transparent = true
+    materials.sigmaMat.opacity = 1
 
     const contentGroup = new THREE.Group()
     scene.add(contentGroup)
@@ -510,10 +401,8 @@ export function HybridisationCanvas({
     stateRef.current.renderer = renderer
     stateRef.current.controls = controls
     stateRef.current.contentGroup = contentGroup
-    stateRef.current.studioGroup = studioGroup
-    stateRef.current.shadowMat = shadowMat
-    stateRef.current.gridMat = gridMat
-    stateRef.current.ringMat = ringMat
+    stateRef.current.floor = floor
+    stateRef.current.profile = profile
     stateRef.current.materials = materials
 
     const reduceMotion =
@@ -602,33 +491,28 @@ export function HybridisationCanvas({
       resizeObserver.disconnect()
       controls.removeEventListener('start', onControlStart)
       controls.dispose()
+      floor.dispose()
+      envTex.dispose()
       if (stateRef.current.contentGroup) disposeGroup(stateRef.current.contentGroup)
-      shadowGeo.dispose()
-      shadowMat.map?.dispose()
-      shadowMat.dispose()
-      gridGeo.dispose()
-      gridMat.map?.dispose()
-      gridMat.dispose()
-      ringGeo.dispose()
-      ringMat.dispose()
       Object.values(materials).forEach((m) => m.dispose())
       renderer.dispose()
     }
   }, [webglOk])
 
-  // Sync auto-rotate toggle
   useEffect(() => {
     const st = stateRef.current
     if (st.controls) st.controls.autoRotate = autoRotate
   }, [autoRotate, webglOk])
 
-  // Rebuild molecule geometry cleanly when molecule or theme changes
   useEffect(() => {
     const st = stateRef.current
-    if (!st.scene || !st.contentGroup || !st.materials) return
+    if (!st.scene || !st.contentGroup || !st.materials || !st.profile) return
 
     const mats = st.materials
-    st.scene.background = new THREE.Color(isDark ? '#141C18' : '#F3F7F4')
+    const profile = st.profile
+    applyStudioDepthFog(st.scene, isDark, profile)
+    st.floor?.updateTheme(isDark)
+
     mats.cMat.color.set(isDark ? '#20A889' : '#087F70')
     mats.hMat.color.set(isDark ? '#E8EEEC' : '#F8FAF8')
     mats.collarMat.color.set(isDark ? '#5A6B64' : '#3C4A44')
@@ -638,26 +522,12 @@ export function HybridisationCanvas({
     mats.piMat.color.set(isDark ? '#C98367' : '#B86F52')
     mats.pOrbMat.color.set(isDark ? '#C98367' : '#B86F52')
 
-    if (st.shadowMat) {
-      st.shadowMat.map?.dispose()
-      st.shadowMat.map = makeShadowTexture(isDark)
-      st.shadowMat.needsUpdate = true
-    }
-    if (st.gridMat) {
-      st.gridMat.map?.dispose()
-      st.gridMat.map = makeDottedFloorTexture(isDark)
-      st.gridMat.needsUpdate = true
-    }
-    if (st.ringMat) {
-      st.ringMat.color.set(isDark ? '#344139' : '#C6D3CC')
-    }
-
     disposeGroup(st.contentGroup)
     st.contentGroup.clear()
 
-    const cGeo = new THREE.SphereGeometry(0.46, 28, 22)
-    const hGeo = new THREE.SphereGeometry(0.3, 24, 18)
-    const hShellGeo = new THREE.SphereGeometry(0.56, 22, 16)
+    const cGeo = new THREE.SphereGeometry(0.46, profile.sphereSegW, profile.sphereSegH)
+    const hGeo = new THREE.SphereGeometry(0.3, profile.sphereSegW, profile.sphereSegH)
+    const hShellGeo = new THREE.SphereGeometry(0.56, profile.lowEnd ? 18 : 28, profile.lowEnd ? 14 : 20)
     const atomicGroup = new THREE.Group()
     const hybridGroup = new THREE.Group()
     const pGroup = new THREE.Group()
@@ -669,6 +539,7 @@ export function HybridisationCanvas({
     const phaseFg = isDark ? '#E3A48A' : '#8F4D34'
     const labelBg = isDark ? '#19221E' : '#FFFFFF'
     const labelBorder = isDark ? '#344139' : '#D5DFD9'
+    const radialSegs = profile.lowEnd ? 14 : 22
 
     molecule.atoms.forEach((a) => {
       const pos = new THREE.Vector3(a.position[0], a.position[1], a.position[2])
@@ -680,7 +551,10 @@ export function HybridisationCanvas({
         lbl.position.copy(pos)
         st.contentGroup!.add(lbl)
 
-        const sMesh = new THREE.Mesh(new THREE.SphereGeometry(0.95, 24, 18), mats.atomicSMat)
+        const sMesh = new THREE.Mesh(
+          new THREE.SphereGeometry(0.95, profile.lowEnd ? 18 : 28, profile.lowEnd ? 14 : 20),
+          mats.atomicSMat,
+        )
         sMesh.position.copy(pos)
         atomicGroup.add(sMesh)
         ;([[1, 0, 0], [0, 1, 0], [0, 0, 1]] as const).forEach((ax) => {
@@ -689,6 +563,7 @@ export function HybridisationCanvas({
             mats.atomicPMat,
             1.18,
             0.29,
+            profile.latheSegs,
           )
           d.position.copy(pos)
           atomicGroup.add(d)
@@ -708,18 +583,17 @@ export function HybridisationCanvas({
       }
     })
 
-    // True teardrop hybrid orbitals
     molecule.hybridOrbitals.forEach((orb) => {
       const atom = molecule.atoms[orb.atomIndex]
       const lobe = createHybridLobe(
         new THREE.Vector3(orb.dir[0], orb.dir[1], orb.dir[2]),
         mats.hybridMat,
+        profile.latheSegs,
       )
       lobe.position.set(atom.position[0], atom.position[1], atom.position[2])
       hybridGroup.add(lobe)
     })
 
-    // True teardrop unhybridised p orbitals with + / - phase markers
     molecule.unhybridisedP.forEach((pOrb) => {
       const atom = molecule.atoms[pOrb.atomIndex]
       const d = createDumbbell(
@@ -727,6 +601,7 @@ export function HybridisationCanvas({
         mats.pOrbMat,
         1.42,
         0.36,
+        profile.latheSegs,
         true,
         phaseFg,
       )
@@ -734,7 +609,6 @@ export function HybridisationCanvas({
       pGroup.add(d)
     })
 
-    // Ball-and-stick sigma bonds with subtle junction collars
     molecule.sigmaBonds.forEach((bond, idx) => {
       const atomA = molecule.atoms[bond.a]
       const atomB = molecule.atoms[bond.b]
@@ -742,7 +616,18 @@ export function HybridisationCanvas({
       const b = new THREE.Vector3(atomB.position[0], atomB.position[1], atomB.position[2])
       const distA = atomA.element === 'C' ? 0.45 : 0.29
       const distB = atomB.element === 'C' ? 0.45 : 0.29
-      sigmaGroup.add(createBondWithCollars(a, b, 0.095, mats.sigmaMat, mats.collarMat, distA, distB))
+      sigmaGroup.add(
+        createBondWithCollars(
+          a,
+          b,
+          0.095,
+          mats.sigmaMat,
+          mats.collarMat,
+          distA,
+          distB,
+          radialSegs,
+        ),
+      )
 
       if (idx === 0) {
         const mid = a.clone().add(b).multiplyScalar(0.5)
@@ -758,7 +643,6 @@ export function HybridisationCanvas({
       }
     })
 
-    // Curved sideways π overlap cloud bridges
     molecule.piBonds.forEach((pb) => {
       const pa = molecule.atoms[pb.a].position
       const pbb = molecule.atoms[pb.b].position
@@ -767,8 +651,8 @@ export function HybridisationCanvas({
       const ax = new THREE.Vector3(pb.axis[0], pb.axis[1], pb.axis[2]).normalize()
 
       piGroup.add(
-        createCurvedPiBridge(a, b, ax, 1, mats.piMat),
-        createCurvedPiBridge(a, b, ax, -1, mats.piMat),
+        createCurvedPiBridge(a, b, ax, 1, mats.piMat, profile.lowEnd),
+        createCurvedPiBridge(a, b, ax, -1, mats.piMat, profile.lowEnd),
       )
 
       const midTop = a.clone().add(b).multiplyScalar(0.5).addScaledVector(ax, 1.56)

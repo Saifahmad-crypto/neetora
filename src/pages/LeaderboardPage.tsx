@@ -80,7 +80,8 @@ export function LeaderboardPage() {
     const accuracy = attemptQs > 0 ? Math.round((correctQs / attemptQs) * 100) : 0
 
     const mockScores = examAttempts
-      .map((e) => e.verified_score ?? e.raw_score ?? 0)
+      .filter((e) => e.status === 'released' && typeof e.verified_score === 'number')
+      .map((e) => e.verified_score as number)
       .filter((s) => s > 0)
     const bestScore = mockScores.length > 0 ? Math.max(...mockScores) : 0
     const streak = getStreakState().streakDays

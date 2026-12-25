@@ -86,6 +86,41 @@ export default async function handler(req: Req, res: Res) {
     const shouldStream = req.body?.stream !== false
     const history = Array.isArray(req.body?.history) ? req.body.history : []
 
+    // Fetch server-managed AI Tutor settings from Supabase (safe read-only policy)
+    let adminSubjectPrompt = ''
+    if (supabaseUrl && supabaseAnonKey) {
+      try {
+        const settingsRes = await fetch(
+          `${supabaseUrl}/rest/v1/ai_tutor_settings?id=eq.1&select=enabled,guest_daily_limit,student_daily_limit,instructions`,
+          {
+            headers: {
+              apikey: supabaseAnonKey,
+              Authorization: `Bearer ${token || supabaseAnonKey}`,
+            },
+          },
+        )
+        if (settingsRes.ok) {
+          const rows = (await settingsRes.json().catch(() => [])) as Array<{
+            enabled?: boolean
+            instructions?: Record<string, string>
+          }>
+          const cfg = rows[0]
+          if (cfg && cfg.enabled === false) {
+            return res.status(503).json({
+              error: 'AI Tutor is temporarily paused by the administrator. Please check back shortly.',
+            })
+          }
+          if (cfg?.instructions) {
+            const general = cfg.instructions.General?.trim() ?? ''
+            const specific = cfg.instructions[subject]?.trim() ?? ''
+            adminSubjectPrompt = [general, specific].filter(Boolean).join(' ').slice(0, 800)
+          }
+        }
+      } catch {
+        // Safe fallback: continue with default NCERT instructions if settings lookup fails
+      }
+    }
+
     if (isGuest && imageBase64) {
       return res.status(401).json({
         error: 'Please sign in (100% free) to use Snap & Solve photo doubts.',
@@ -111,7 +146,10 @@ export default async function handler(req: Req, res: Res) {
       'Format mathematical formulas and chemical equations cleanly using LaTeX ($...$ for inline and $$...$$ for display).',
       'Highlight common NEET traps, formulas, and exam-relevant takeaways concisely.',
       'Never fabricate references or citations.',
-    ].join(' ')
+      adminSubjectPrompt,
+    ]
+      .filter(Boolean)
+      .join(' ')
 
     const userParts: Array<
       | { text: string }

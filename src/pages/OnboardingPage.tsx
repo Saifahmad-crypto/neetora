@@ -164,7 +164,8 @@ export function OnboardingPage() {
       practiceAttempts.filter((a) => a.chapter.toLowerCase().includes('mock')).length
 
     const scoredMocks = examAttempts
-      .map((e) => e.verified_score ?? e.raw_score ?? 0)
+      .filter((e) => e.status === 'released' && typeof e.verified_score === 'number')
+      .map((e) => e.verified_score as number)
       .filter((s) => s > 0)
     const bestMockScore = scoredMocks.length > 0 ? Math.max(...scoredMocks) : null
 

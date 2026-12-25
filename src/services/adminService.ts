@@ -527,6 +527,7 @@ export interface AcademicTargetRow {
   subject: NeetSubject | 'All'
   deadline: string
   done: boolean
+  student_id?: string | null
   created_by: string | null
   created_at: string
 }
@@ -548,6 +549,7 @@ export async function createAcademicTargetAdmin(
     cadence: AcademicTargetCadence
     subject: NeetSubject | 'All'
     deadline: string
+    student_id?: string | null
   },
 ): Promise<AcademicTargetRow> {
   const supabase = getSupabaseClient()
@@ -559,6 +561,7 @@ export async function createAcademicTargetAdmin(
       subject: input.subject,
       deadline: input.deadline,
       done: false,
+      student_id: input.student_id ?? null,
       created_by: actorId,
     })
     .select('*')

@@ -62,6 +62,19 @@ export async function deleteExam(examId: string): Promise<void> {
   if (error) throw new Error(error.message)
 }
 
+export type StudentExamQuestion = Omit<ExamQuestion, 'correct_option' | 'explanation'>
+
+export async function fetchStudentExamQuestions(
+  examId: string,
+): Promise<StudentExamQuestion[]> {
+  const supabase = getSupabaseClient()
+  const { data, error } = await supabase.rpc('get_student_exam_questions', {
+    p_exam_id: examId,
+  })
+  if (error) throw new Error(error.message)
+  return (data ?? []) as StudentExamQuestion[]
+}
+
 export async function fetchExamQuestions(
   examId: string,
 ): Promise<ExamQuestion[]> {
@@ -144,15 +157,25 @@ export async function uploadQuestionImage(file: File): Promise<string> {
   return data.publicUrl
 }
 
-export async function fetchMyAttempts(userId: string): Promise<ExamAttempt[]> {
+export async function fetchMyAttempts(_userId: string): Promise<ExamAttempt[]> {
   const supabase = getSupabaseClient()
-  const { data, error } = await supabase
-    .from('exam_attempts')
-    .select('*')
-    .eq('user_id', userId)
-    .order('started_at', { ascending: false })
-
-  if (error) throw new Error(error.message)
+  const { data, error } = await supabase.rpc('get_my_exam_attempts')
+  if (error) {
+    // Graceful fallback before migration: explicitly omit raw_score and mask unreleased verified_score
+    const { data: rows, error: fbErr } = await supabase
+      .from('exam_attempts')
+      .select(
+        'id, exam_id, user_id, answers, started_at, submitted_at, auto_saved_at, time_remaining_seconds, status, verified_score, admin_notes, tab_switches, fullscreen_exits',
+      )
+      .order('started_at', { ascending: false })
+    if (fbErr) throw new Error(fbErr.message)
+    return ((rows ?? []) as Array<Record<string, unknown>>).map((r) => ({
+      ...(r as unknown as ExamAttempt),
+      raw_score: null,
+      verified_score: r.status === 'released' ? (r.verified_score as number | null) : null,
+      admin_notes: r.status === 'released' ? (r.admin_notes as string | null) : null,
+    }))
+  }
   return (data ?? []) as ExamAttempt[]
 }
 
@@ -210,37 +233,17 @@ export async function submitAttempt(
   attemptId: string,
   answers: Record<string, number>,
   timeRemainingSeconds: number,
-  questions: ExamQuestion[],
-): Promise<ExamAttempt> {
+  _questions?: Array<Pick<ExamQuestion, 'id'>>,
+): Promise<Pick<ExamAttempt, 'id' | 'exam_id' | 'status' | 'submitted_at'>> {
   const supabase = getSupabaseClient()
-
-  let rawScore = 0
-  for (const q of questions) {
-    const selected = answers[q.id]
-    if (selected === undefined) continue
-    if (selected === q.correct_option) {
-      rawScore += q.marks
-    } else {
-      rawScore -= q.negative_marks
-    }
-  }
-
-  const { data, error } = await supabase
-    .from('exam_attempts')
-    .update({
-      answers,
-      time_remaining_seconds: Math.max(0, timeRemainingSeconds),
-      submitted_at: new Date().toISOString(),
-      auto_saved_at: new Date().toISOString(),
-      status: 'submitted',
-      raw_score: rawScore,
-    })
-    .eq('id', attemptId)
-    .select()
-    .single()
-
+  const { data, error } = await supabase.rpc('submit_exam_attempt', {
+    p_attempt_id: attemptId,
+    p_answers: answers,
+    p_time_remaining_seconds: Math.max(0, Math.round(timeRemainingSeconds)),
+  })
   if (error) throw new Error(error.message)
-  return data as ExamAttempt
+  const row = Array.isArray(data) ? data[0] : data
+  return row as Pick<ExamAttempt, 'id' | 'exam_id' | 'status' | 'submitted_at'>
 }
 
 export async function logAntiCheatEvent(

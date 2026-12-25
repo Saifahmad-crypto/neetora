@@ -10,6 +10,7 @@ import {
   Trash2,
 } from 'lucide-react'
 import { StudyForestSection } from '../components/forest/StudyForestSection'
+import { AssignedTargetsCard } from '../components/student/AssignedTargetsCard'
 import { AppShell } from '../components/layout/AppShell'
 import { TactileStepper } from '../components/ui/TactileStepper'
 import { CopyButton } from '../components/ui/CopyButton'
@@ -277,6 +278,7 @@ export function StudyPlannerPage() {
         </button>
       }
     >
+      <AssignedTargetsCard userId={user?.id} />
       {error && (
         <div
           role="alert"

@@ -30,6 +30,7 @@ import type {
   StudentProfile,
 } from '../../types/database'
 import { showToast } from '../ui/Toast'
+import { escapeHtml } from '../../utils/escapeHtml'
 
 interface AdminStudent360ModalProps {
   currentUserId: string
@@ -260,10 +261,11 @@ export function AdminStudent360Modal({
     onError(null)
     try {
       await createAcademicTargetAdmin(currentUserId, {
-        title: `[${student.full_name}] ${targetTitle.trim()}`,
+        title: targetTitle.trim(),
         cadence: targetCadence,
         subject: targetSubject,
         deadline: targetDeadline,
+        student_id: student.id,
       })
       setTargetTitle('')
       showToast(`Target assigned to ${student.full_name}`)
@@ -306,17 +308,21 @@ export function AdminStudent360Modal({
       showToast('Please allow pop-ups to print PDF report', 'info')
       return
     }
+    const safeName = escapeHtml(student.full_name)
+    const safeMode = escapeHtml(student.preparation_mode)
+    const safeLang = escapeHtml(student.preferred_language)
+    const safeStatus = escapeHtml(academicStatus.label)
     const attemptRows = userAttempts
       .map(
         (a) =>
-          `<tr><td>${a.exams?.title ?? 'Mock Test'}</td><td>${new Date(a.started_at).toLocaleDateString()}</td><td>${a.status}</td><td><strong>${a.verified_score ?? a.raw_score ?? 0}</strong></td></tr>`,
+          `<tr><td>${escapeHtml(a.exams?.title ?? 'Mock Test')}</td><td>${escapeHtml(new Date(a.started_at).toLocaleDateString())}</td><td>${escapeHtml(a.status)}</td><td><strong>${escapeHtml(a.verified_score ?? a.raw_score ?? 0)}</strong></td></tr>`,
       )
       .join('')
     w.document.write(`
       <!doctype html>
       <html>
         <head>
-          <title>NEETORA Student Report — ${student.full_name}</title>
+          <title>NEETORA Student Report — ${safeName}</title>
           <style>
             body { font-family: system-ui, -apple-system, sans-serif; color: #171B1A; padding: 32px; line-height: 1.5; }
             h1 { color: #087F70; margin-bottom: 4px; font-size: 22px; }
@@ -333,9 +339,9 @@ export function AdminStudent360Modal({
         </head>
         <body>
           <h1>NEETORA Student Performance Report</h1>
-          <div class="meta">${student.full_name} · NEET ${student.neet_attempt_year} · ${student.preparation_mode} · ${student.preferred_language} · Generated ${new Date().toLocaleString()}</div>
+          <div class="meta">${safeName} · NEET ${escapeHtml(student.neet_attempt_year)} · ${safeMode} · ${safeLang} · Generated ${escapeHtml(new Date().toLocaleString())}</div>
           <div class="grid">
-            <div class="card"><div class="label">Status</div><div class="val">${academicStatus.label}</div></div>
+            <div class="card"><div class="label">Status</div><div class="val">${safeStatus}</div></div>
             <div class="card"><div class="label">Mock Attempts</div><div class="val">${userAttempts.length}</div></div>
             <div class="card"><div class="label">Best Score</div><div class="val">${bestScore}</div></div>
             <div class="card"><div class="label">Avg Score</div><div class="val">${avgScore}</div></div>

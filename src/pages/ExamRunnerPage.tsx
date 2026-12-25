@@ -11,14 +11,15 @@ import { useAuth } from '../context/AuthContext'
 import { notifyForestUpdated } from '../services/forestService'
 import {
   autosaveAttempt,
-  fetchExamQuestions,
   fetchPublishedExams,
+  fetchStudentExamQuestions,
   incrementAttemptViolation,
   logAntiCheatEvent,
   startOrResumeAttempt,
   submitAttempt,
+  type StudentExamQuestion,
 } from '../services/examService'
-import type { Exam, ExamAttempt, ExamQuestion } from '../types/database'
+import type { Exam, ExamAttempt } from '../types/database'
 
 function formatTimer(seconds: number): string {
   const m = Math.floor(seconds / 60)
@@ -31,7 +32,7 @@ export function ExamRunnerPage() {
   const { user } = useAuth()
 
   const [exam, setExam] = useState<Exam | null>(null)
-  const [questions, setQuestions] = useState<ExamQuestion[]>([])
+  const [questions, setQuestions] = useState<StudentExamQuestion[]>([])
   const [attempt, setAttempt] = useState<ExamAttempt | null>(null)
   const [answers, setAnswers] = useState<Record<string, number>>({})
   const [timeRemaining, setTimeRemaining] = useState(0)
@@ -56,7 +57,7 @@ export function ExamRunnerPage() {
     if (!examId || !user) return
     let active = true
 
-    Promise.all([fetchPublishedExams(), fetchExamQuestions(examId)])
+    Promise.all([fetchPublishedExams(), fetchStudentExamQuestions(examId)])
       .then(async ([exams, qs]) => {
         if (!active) return
         const found = exams.find((e) => e.id === examId) ?? null

@@ -11,6 +11,7 @@ import {
   Trash2,
 } from 'lucide-react'
 import { QuickReferencePack } from '../components/toolkit/QuickReferencePack'
+import { PublishedMaterialsCard } from '../components/student/PublishedMaterialsCard'
 import { AppShell } from '../components/layout/AppShell'
 import { useAuth } from '../context/AuthContext'
 import { useDebounce } from '../hooks/useDebounce'
@@ -140,6 +141,7 @@ export function NotesBankPage() {
         </button>
       }
     >
+      <PublishedMaterialsCard />
       {error && (
         <div
           role="alert"

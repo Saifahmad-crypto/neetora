@@ -368,8 +368,21 @@ export function AdminStudent360Modal({
   const chartAttempts = [...userAttempts].reverse().slice(-8)
   const maxChartScore = Math.max(1, ...chartAttempts.map((a) => Math.max(0, a.verified_score ?? a.raw_score ?? 0)))
 
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onClose])
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-3 sm:p-4">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${student.full_name} Student 360 profile`}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-3 sm:p-4"
+    >
       <div className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#D5DFD9] bg-white shadow-2xl dark:border-[#344139] dark:bg-[#19221E]">
         {/* Header */}
         <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E3E9E5] p-5 dark:border-[#344139]">

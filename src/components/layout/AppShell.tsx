@@ -30,6 +30,7 @@ import {
 } from 'lucide-react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { BackToTopButton } from './BackToTopButton'
+import { OfflineStatusBadge } from '../ui/OfflineStatusBadge'
 import { useAuth } from '../../context/AuthContext'
 import { useTheme } from '../../context/ThemeContext'
 import { CHAPTER_META_INDEX } from '../../data/pyqs/lazyCatalog'
@@ -490,6 +491,7 @@ export function AppShell({
 
   return (
     <div className="relative min-h-svh overflow-x-clip bg-[#F8FAF8] text-[#171B1A] dark:bg-[#111815] dark:text-[#F1F5F2]">
+      <OfflineStatusBadge />
       {/* Subtle Warm Top-Right Radial Accent */}
       <div
         aria-hidden="true"

@@ -15,6 +15,7 @@ import { CustomTestBuilderCard } from '../components/dashboard/CustomTestBuilder
 import { DigitalOmrCard } from '../components/dashboard/DigitalOmrCard'
 import { SpeedDrillCard } from '../components/dashboard/SpeedDrillCard'
 import { ExamChecklistCard } from '../components/dashboard/ExamChecklistCard'
+import { QuickReportButton } from '../components/student/QuickReportButton'
 import { useAuth } from '../context/AuthContext'
 import { ExamStrategyTools } from '../components/exam/ExamStrategyTools'
 import type { NcertMcq } from '../data/ncertQuestions'
@@ -169,17 +170,20 @@ export function MockTestsPage() {
       title="NTA-Style Mock Tests"
       subtitle="Live countdown timer, OMR question palette, +4 / -1 marking & proctored exams"
       actions={
-        <button
-          type="button"
-          onClick={() => {
-            setActiveSection('mocks')
-            setShowNtaMock((s) => !s)
-          }}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#087F70] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#06695C]"
-        >
-          <Play className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>{showNtaMock ? 'Hide NTA Mock' : 'Start NTA Mock'}</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <QuickReportButton referenceId="mock-tests" label="Report Issue" />
+          <button
+            type="button"
+            onClick={() => {
+              setActiveSection('mocks')
+              setShowNtaMock((s) => !s)
+            }}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#087F70] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#06695C]"
+          >
+            <Play className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{showNtaMock ? 'Hide NTA Mock' : 'Start NTA Mock'}</span>
+          </button>
+        </div>
       }
     >
       {/* Editorial Section Tabs */}

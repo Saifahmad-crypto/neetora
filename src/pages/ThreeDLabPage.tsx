@@ -3,12 +3,20 @@ import {
   ChevronUp,
   Maximize2,
   Minimize2,
+  Pause,
+  Play,
   RotateCcw,
 } from 'lucide-react'
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { useTheme } from '../context/ThemeContext'
+import {
+  HYBRIDISATION_MOLECULES,
+  HYBRIDISATION_STEPS,
+  getHybridMolecule,
+  type HybridMoleculeId,
+} from '../data/chemistry/hybridisationData'
 import {
   VALID_BOND_PAIRS,
   VSEPR_ENTRIES,
@@ -20,7 +28,14 @@ const VseprCanvas = lazy(() =>
   import('../components/lab/VseprCanvas').then((m) => ({ default: m.VseprCanvas })),
 )
 
+const HybridisationCanvas = lazy(() =>
+  import('../components/lab/HybridisationCanvas').then((m) => ({
+    default: m.HybridisationCanvas,
+  })),
+)
+
 type LabSubject = 'Chemistry' | 'Physics' | 'Biology'
+type SimulatorId = 'vsepr' | 'hybridisation'
 
 export function ThreeDLabPage() {
   const { theme } = useTheme()
@@ -33,15 +48,41 @@ export function ThreeDLabPage() {
   )
 
   const [subject, setSubject] = useState<LabSubject>('Chemistry')
-  const [simulatorOpen, setSimulatorOpen] = useState(true)
+  const [activeSim, setActiveSim] = useState<SimulatorId>('vsepr')
+
+  // VSEPR state
   const [bondPairs, setBondPairs] = useState<number>(() => preselected?.bondPairs ?? 4)
   const [lonePairs, setLonePairs] = useState<number>(() => preselected?.lonePairs ?? 0)
   const [showLonePairs, setShowLonePairs] = useState<boolean>(true)
   const [showBondAngles, setShowBondAngles] = useState<boolean>(false)
+
+  // Hybridisation state
+  const [hybridId, setHybridId] = useState<HybridMoleculeId>('c2h4')
+  const [step, setStep] = useState<number>(3)
+  const [playing, setPlaying] = useState<boolean>(false)
+  const [speed, setSpeed] = useState<0.5 | 1 | 1.5>(1)
+  const [showHybrids, setShowHybrids] = useState<boolean>(true)
+  const [showPOrbitals, setShowPOrbitals] = useState<boolean>(true)
+  const [showSigma, setShowSigma] = useState<boolean>(true)
+  const [showPi, setShowPi] = useState<boolean>(true)
+
+  // Shared UI state
   const [resetTrigger, setResetTrigger] = useState<number>(0)
   const [mobileSheetOpen, setMobileSheetOpen] = useState<boolean>(false)
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false)
   const canvasCardRef = useRef<HTMLDivElement | null>(null)
+
+  const hybridMol = useMemo(() => getHybridMolecule(hybridId), [hybridId])
+
+  // Auto-advance step animation when Playing
+  useEffect(() => {
+    if (!playing || activeSim !== 'hybridisation') return
+    const delayMs = Math.round(1800 / speed)
+    const id = window.setInterval(() => {
+      setStep((s) => (s >= 3 ? 0 : s + 1))
+    }, delayMs)
+    return () => window.clearInterval(id)
+  }, [playing, speed, activeSim])
 
   useEffect(() => {
     const onFsChange = () => {
@@ -98,7 +139,7 @@ export function ThreeDLabPage() {
     }
   }
 
-  const controlsBody = (
+  const vseprControls = (
     <div className="space-y-3">
       {/* Bond Pairs */}
       <div>
@@ -229,22 +270,192 @@ export function ThreeDLabPage() {
     </div>
   )
 
+  const hybridControls = (
+    <div className="space-y-3">
+      {/* Molecule selector */}
+      <div>
+        <span className="text-xs font-medium text-[#434D48] dark:text-[#AAB7AE]">
+          Molecule
+        </span>
+        <div className="mt-1.5 grid grid-cols-3 gap-1.5" role="group" aria-label="Molecule">
+          {HYBRIDISATION_MOLECULES.map((m) => {
+            const active = m.id === hybridId
+            return (
+              <button
+                key={m.id}
+                type="button"
+                onClick={() => {
+                  setHybridId(m.id)
+                  setPlaying(false)
+                }}
+                className={`cursor-pointer rounded-lg border py-1.5 text-center transition-colors ${
+                  active
+                    ? 'border-[#087F70] bg-[#087F70] text-white dark:border-[#20A889] dark:bg-[#20A889] dark:text-[#111815]'
+                    : 'border-[#D5DFD9] bg-[#F8FAF8] text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2] dark:hover:bg-[#222D27]'
+                }`}
+              >
+                <span className="block text-xs font-semibold">{m.formula}</span>
+                <span className="block text-[10px] opacity-80">{m.hybridisation}</span>
+              </button>
+            )
+          })}
+        </div>
+      </div>
+
+      {/* Step Slider + Play/Pause + Speed */}
+      <div className="rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-2.5 dark:border-[#344139] dark:bg-[#111815]">
+        <div className="flex items-center justify-between text-xs">
+          <span className="font-medium text-[#434D48] dark:text-[#AAB7AE]">
+            Step {step + 1}/4
+          </span>
+          <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+            {HYBRIDISATION_STEPS[step]?.label}
+          </span>
+        </div>
+        <input
+          type="range"
+          min={0}
+          max={3}
+          step={1}
+          value={step}
+          onChange={(e) => {
+            setPlaying(false)
+            setStep(Number(e.target.value))
+          }}
+          aria-label="Hybridisation step"
+          className="mt-2 w-full accent-[#087F70] dark:accent-[#20A889]"
+        />
+        <div className="mt-2 flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={() => setPlaying((p) => !p)}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#087F70] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#06695C] dark:bg-[#20A889] dark:text-[#111815]"
+          >
+            {playing ? (
+              <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+            ) : (
+              <Play className="h-3.5 w-3.5" aria-hidden="true" />
+            )}
+            <span>{playing ? 'Pause' : 'Play'}</span>
+          </button>
+          <div className="inline-flex rounded-lg border border-[#D5DFD9] bg-white p-0.5 dark:border-[#344139] dark:bg-[#19221E]">
+            {([0.5, 1, 1.5] as const).map((sp) => (
+              <button
+                key={sp}
+                type="button"
+                onClick={() => setSpeed(sp)}
+                className={`cursor-pointer rounded-md px-2 py-0.5 text-[11px] font-semibold transition-colors ${
+                  speed === sp
+                    ? 'bg-[#087F70] text-white dark:bg-[#20A889] dark:text-[#111815]'
+                    : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+                }`}
+              >
+                {sp}×
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Layer toggles */}
+      <div className="grid grid-cols-2 gap-1.5">
+        {[
+          { label: 'Hybrid orbitals', checked: showHybrids, set: setShowHybrids },
+          { label: 'Unhybridised p', checked: showPOrbitals, set: setShowPOrbitals },
+          { label: 'Sigma (σ)', checked: showSigma, set: setShowSigma },
+          { label: 'Pi (π)', checked: showPi, set: setShowPi },
+        ].map((t) => (
+          <label
+            key={t.label}
+            className="flex cursor-pointer items-center justify-between gap-2 rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] px-2.5 py-1.5 text-[11px] font-medium text-[#171B1A] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2]"
+          >
+            <span className="truncate">{t.label}</span>
+            <input
+              type="checkbox"
+              checked={t.checked}
+              onChange={(e) => t.set(e.target.checked)}
+              className="h-3.5 w-3.5 shrink-0 accent-[#087F70] dark:accent-[#20A889]"
+            />
+          </label>
+        ))}
+      </div>
+
+      {/* NCERT Info */}
+      <dl className="divide-y divide-[#D5DFD9] rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] text-xs dark:divide-[#344139] dark:border-[#344139] dark:bg-[#111815]">
+        <div className="flex items-center justify-between gap-3 px-3 py-2">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Geometry</dt>
+          <dd className="text-right font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+            {hybridMol.geometry}
+          </dd>
+        </div>
+        <div className="flex items-center justify-between gap-3 px-3 py-2">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Bond angle</dt>
+          <dd className="text-right font-medium text-[#171B1A] dark:text-[#F1F5F2]">
+            {hybridMol.bondAngle}
+          </dd>
+        </div>
+        <div className="flex items-center justify-between gap-3 px-3 py-2">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Sigma (σ) bonds</dt>
+          <dd className="text-right font-semibold text-[#4E6E66] dark:text-[#709188]">
+            {hybridMol.sigmaCount}
+          </dd>
+        </div>
+        <div className="flex items-center justify-between gap-3 px-3 py-2">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Pi (π) bonds</dt>
+          <dd className="text-right font-semibold text-[#9B5439] dark:text-[#E3A48A]">
+            {hybridMol.piCount}
+          </dd>
+        </div>
+      </dl>
+
+      <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
+        {hybridMol.stepNotes[step]}
+      </p>
+    </div>
+  )
+
   return (
-    <AppShell
-      title="3D Lab"
-      hideDefaultHeader
-      hideFloatingFab
-    >
+    <AppShell title="3D Lab" hideDefaultHeader hideFloatingFab>
       <div className="mt-3 space-y-3">
         {/* Compact single-row header + Subject Filters */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D5DFD9] pb-2.5 dark:border-[#344139]">
-          <div className="flex items-baseline gap-2.5">
+          <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-lg font-bold tracking-tight text-[#171B1A] dark:text-[#F1F5F2]">
               3D Lab
             </h1>
-            <span className="hidden text-xs text-[#434D48] sm:inline dark:text-[#AAB7AE]">
-              Molecule Shapes (VSEPR)
-            </span>
+            {subject === 'Chemistry' && (
+              <div
+                role="group"
+                aria-label="Chemistry simulators"
+                className="inline-flex rounded-lg border border-[#D5DFD9] bg-white p-0.5 dark:border-[#344139] dark:bg-[#19221E]"
+              >
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveSim('vsepr')
+                    setPlaying(false)
+                  }}
+                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                    activeSim === 'vsepr'
+                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+                  }`}
+                >
+                  Molecule Shapes
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveSim('hybridisation')}
+                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                    activeSim === 'hybridisation'
+                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+                  }`}
+                >
+                  Hybridisation
+                </button>
+              </div>
+            )}
           </div>
 
           <div
@@ -278,45 +489,24 @@ export function ThreeDLabPage() {
               No {subject} models added yet.
             </p>
             <p className="mt-1 text-xs text-[#434D48] dark:text-[#AAB7AE]">
-              Switch to Chemistry to open VSEPR Molecule Shapes.
+              Switch to Chemistry to open Molecule Shapes or Hybridisation.
             </p>
           </div>
         ) : (
-          <div className="space-y-3">
-            {/* Compact Molecule Shapes card */}
-            {!simulatorOpen && (
-              <button
-                type="button"
-                onClick={() => setSimulatorOpen(true)}
-                className="flex w-full cursor-pointer items-center justify-between gap-4 rounded-xl border border-[#D5DFD9] bg-white px-4 py-3 text-left transition-colors hover:border-[#087F70] dark:border-[#344139] dark:bg-[#19221E]"
-              >
-                <div>
-                  <h2 className="text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
-                    Molecule Shapes (VSEPR)
-                  </h2>
-                  <p className="mt-0.5 text-xs text-[#434D48] dark:text-[#AAB7AE]">
-                    Chemistry · 13 NCERT geometries
-                  </p>
-                </div>
-                <span className="shrink-0 rounded-lg bg-[#D9F0E8] px-2.5 py-1 text-[11px] font-semibold text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]">
-                  {activeEntry.example}
-                </span>
-              </button>
-            )}
-
-            {simulatorOpen && (
-              <div className="grid grid-cols-1 gap-3 lg:h-[calc(100svh-8.5rem)] lg:min-h-[460px] lg:max-h-[680px] lg:grid-cols-12">
-                {/* Large 3D Canvas */}
-                <div
-                  ref={canvasCardRef}
-                  className={
-                    isFullscreen
-                      ? 'fixed inset-0 z-50 flex flex-col overflow-hidden bg-[#F3F7F4] dark:bg-[#141C18]'
-                      : 'flex min-h-0 flex-col overflow-hidden rounded-xl border border-[#D5DFD9] bg-[#F3F7F4] lg:col-span-8 dark:border-[#344139] dark:bg-[#141C18]'
-                  }
-                >
-                  <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#D5DFD9] bg-white px-3.5 py-2 dark:border-[#344139] dark:bg-[#19221E]">
-                    <div className="min-w-0">
+          <div className="grid grid-cols-1 gap-3 lg:h-[calc(100svh-8.5rem)] lg:min-h-[460px] lg:max-h-[680px] lg:grid-cols-12">
+            {/* Large 3D Canvas */}
+            <div
+              ref={canvasCardRef}
+              className={
+                isFullscreen
+                  ? 'fixed inset-0 z-50 flex flex-col overflow-hidden bg-[#F3F7F4] dark:bg-[#141C18]'
+                  : 'flex min-h-0 flex-col overflow-hidden rounded-xl border border-[#D5DFD9] bg-[#F3F7F4] lg:col-span-8 dark:border-[#344139] dark:bg-[#141C18]'
+              }
+            >
+              <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#D5DFD9] bg-white px-3.5 py-2 dark:border-[#344139] dark:bg-[#19221E]">
+                <div className="min-w-0">
+                  {activeSim === 'vsepr' ? (
+                    <>
                       <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
                         {activeEntry.example} · {activeEntry.shapeName}
                       </p>
@@ -324,108 +514,149 @@ export function ThreeDLabPage() {
                         {activeEntry.bondPairs} bond · {activeEntry.lonePairs} lone ·{' '}
                         {activeEntry.hybridisation} · {activeEntry.bondAngle}
                       </p>
-                    </div>
-                    <div className="flex shrink-0 items-center gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => setResetTrigger((n) => n + 1)}
-                        className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] px-2.5 py-1 text-xs font-medium text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2] dark:hover:bg-[#222D27]"
-                      >
-                        <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span className="hidden sm:inline">Reset view</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => void handleToggleFullscreen()}
-                        aria-label={isFullscreen ? 'Exit fullscreen' : 'Open fullscreen'}
-                        title={isFullscreen ? 'Exit fullscreen (Esc)' : 'Fullscreen'}
-                        className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] px-2.5 py-1 text-xs font-medium text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2] dark:hover:bg-[#222D27]"
-                      >
-                        {isFullscreen ? (
-                          <Minimize2 className="h-3.5 w-3.5" aria-hidden="true" />
-                        ) : (
-                          <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
-                        )}
-                        <span className="hidden sm:inline">
-                          {isFullscreen ? 'Exit' : 'Fullscreen'}
-                        </span>
-                      </button>
-                    </div>
-                  </div>
-
-                  <div
-                    className={
-                      isFullscreen
-                        ? 'min-h-0 flex-1 w-full'
-                        : 'h-[380px] w-full sm:h-[440px] lg:h-auto lg:min-h-0 lg:flex-1'
-                    }
+                    </>
+                  ) : (
+                    <>
+                      <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                        {hybridMol.formula} · {hybridMol.hybridisation} Hybridisation
+                      </p>
+                      <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                        {hybridMol.geometry} · {hybridMol.bondAngle} · {hybridMol.sigmaCount} σ · {hybridMol.piCount} π
+                      </p>
+                    </>
+                  )}
+                </div>
+                <div className="flex shrink-0 items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setResetTrigger((n) => n + 1)}
+                    className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] px-2.5 py-1 text-xs font-medium text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2] dark:hover:bg-[#222D27]"
                   >
-                    <Suspense
-                      fallback={
-                        <div className="flex h-full w-full items-center justify-center text-xs text-[#434D48] dark:text-[#AAB7AE]">
-                          Loading 3D canvas...
-                        </div>
-                      }
-                    >
-                      <VseprCanvas
-                        entry={activeEntry}
-                        isDark={isDark}
-                        resetTrigger={resetTrigger}
-                        showLonePairs={showLonePairs}
-                        showBondAngles={showBondAngles}
-                      />
-                    </Suspense>
-                  </div>
+                    <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span className="hidden sm:inline">Reset view</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => void handleToggleFullscreen()}
+                    aria-label={isFullscreen ? 'Exit fullscreen' : 'Open fullscreen'}
+                    title={isFullscreen ? 'Exit fullscreen (Esc)' : 'Fullscreen'}
+                    className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] px-2.5 py-1 text-xs font-medium text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2] dark:hover:bg-[#222D27]"
+                  >
+                    {isFullscreen ? (
+                      <Minimize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    ) : (
+                      <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    )}
+                    <span className="hidden sm:inline">
+                      {isFullscreen ? 'Exit' : 'Fullscreen'}
+                    </span>
+                  </button>
+                </div>
+              </div>
 
-                  <div className="flex shrink-0 items-center justify-between border-t border-[#D5DFD9] bg-white px-3.5 py-1.5 text-[11px] text-[#4A544F] dark:border-[#344139] dark:bg-[#19221E] dark:text-[#849188]">
-                    <span>Drag to rotate · Pinch or scroll to zoom</span>
-                    {activeEntry.lonePairs > 0 && showLonePairs && (
-                      <span className="inline-flex items-center gap-1.5">
-                        <span
-                          className="h-2.5 w-2.5 rounded-full bg-[#087F70]/45 dark:bg-[#20A889]/55"
-                          aria-hidden="true"
-                        />
-                        <span>Lone pair</span>
+              <div
+                className={
+                  isFullscreen
+                    ? 'min-h-0 flex-1 w-full'
+                    : 'h-[380px] w-full sm:h-[440px] lg:h-auto lg:min-h-0 lg:flex-1'
+                }
+              >
+                <Suspense
+                  fallback={
+                    <div className="flex h-full w-full items-center justify-center text-xs text-[#434D48] dark:text-[#AAB7AE]">
+                      Loading 3D canvas...
+                    </div>
+                  }
+                >
+                  {activeSim === 'vsepr' ? (
+                    <VseprCanvas
+                      entry={activeEntry}
+                      isDark={isDark}
+                      resetTrigger={resetTrigger}
+                      showLonePairs={showLonePairs}
+                      showBondAngles={showBondAngles}
+                    />
+                  ) : (
+                    <HybridisationCanvas
+                      molecule={hybridMol}
+                      step={step}
+                      isDark={isDark}
+                      resetTrigger={resetTrigger}
+                      showHybrids={showHybrids}
+                      showPOrbitals={showPOrbitals}
+                      showSigma={showSigma}
+                      showPi={showPi}
+                    />
+                  )}
+                </Suspense>
+              </div>
+
+              <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-[#D5DFD9] bg-white px-3.5 py-1.5 text-[11px] text-[#4A544F] dark:border-[#344139] dark:bg-[#19221E] dark:text-[#849188]">
+                <span>Drag to rotate · Pinch or scroll to zoom</span>
+                {activeSim === 'vsepr' ? (
+                  activeEntry.lonePairs > 0 && showLonePairs && (
+                    <span className="inline-flex items-center gap-1.5">
+                      <span
+                        className="h-2.5 w-2.5 rounded-full bg-[#087F70]/45 dark:bg-[#20A889]/55"
+                        aria-hidden="true"
+                      />
+                      <span>Lone pair</span>
+                    </span>
+                  )
+                ) : (
+                  <div className="flex items-center gap-3">
+                    {showSigma && step >= 2 && (
+                      <span className="inline-flex items-center gap-1">
+                        <span className="h-2.5 w-2.5 rounded-full bg-[#4E6E66] dark:bg-[#709188]" />
+                        <span>σ bond</span>
+                      </span>
+                    )}
+                    {showPi && step >= 3 && hybridMol.piCount > 0 && (
+                      <span className="inline-flex items-center gap-1">
+                        <span className="h-2.5 w-2.5 rounded-full bg-[#B86F52] dark:bg-[#C98367]" />
+                        <span>π bond</span>
                       </span>
                     )}
                   </div>
-                </div>
-
-                {/* Desktop Side Panel */}
-                <aside className="hidden min-h-0 overflow-y-auto rounded-xl border border-[#D5DFD9] bg-white p-3.5 lg:col-span-4 lg:block dark:border-[#344139] dark:bg-[#19221E]">
-                  {controlsBody}
-                </aside>
-
-                {/* Mobile Clean Bottom Sheet */}
-                <div className="rounded-xl border border-[#D5DFD9] bg-white lg:hidden dark:border-[#344139] dark:bg-[#19221E]">
-                  <button
-                    type="button"
-                    onClick={() => setMobileSheetOpen((open) => !open)}
-                    aria-expanded={mobileSheetOpen}
-                    className="flex w-full cursor-pointer items-center justify-between px-4 py-3 text-left"
-                  >
-                    <div>
-                      <p className="text-xs font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
-                        Controls &amp; NCERT info
-                      </p>
-                      <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
-                        {activeEntry.example} · {activeEntry.bondPairs} BP, {activeEntry.lonePairs} LP · {activeEntry.hybridisation}
-                      </p>
-                    </div>
-                    {mobileSheetOpen ? (
-                      <ChevronDown className="h-4 w-4 text-[#434D48] dark:text-[#AAB7AE]" />
-                    ) : (
-                      <ChevronUp className="h-4 w-4 text-[#434D48] dark:text-[#AAB7AE]" />
-                    )}
-                  </button>
-                  {mobileSheetOpen && (
-                    <div className="border-t border-[#D5DFD9] p-4 dark:border-[#344139]">
-                      {controlsBody}
-                    </div>
-                  )}
-                </div>
+                )}
               </div>
-            )}
+            </div>
+
+            {/* Desktop Side Panel */}
+            <aside className="hidden min-h-0 overflow-y-auto rounded-xl border border-[#D5DFD9] bg-white p-3.5 lg:col-span-4 lg:block dark:border-[#344139] dark:bg-[#19221E]">
+              {activeSim === 'vsepr' ? vseprControls : hybridControls}
+            </aside>
+
+            {/* Mobile Clean Bottom Sheet */}
+            <div className="rounded-xl border border-[#D5DFD9] bg-white lg:hidden dark:border-[#344139] dark:bg-[#19221E]">
+              <button
+                type="button"
+                onClick={() => setMobileSheetOpen((open) => !open)}
+                aria-expanded={mobileSheetOpen}
+                className="flex w-full cursor-pointer items-center justify-between px-4 py-3 text-left"
+              >
+                <div>
+                  <p className="text-xs font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                    Controls &amp; NCERT info
+                  </p>
+                  <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                    {activeSim === 'vsepr'
+                      ? `${activeEntry.example} · ${activeEntry.bondPairs} BP, ${activeEntry.lonePairs} LP · ${activeEntry.hybridisation}`
+                      : `${hybridMol.formula} · ${hybridMol.hybridisation} · Step ${step + 1}/4`}
+                  </p>
+                </div>
+                {mobileSheetOpen ? (
+                  <ChevronDown className="h-4 w-4 text-[#434D48] dark:text-[#AAB7AE]" />
+                ) : (
+                  <ChevronUp className="h-4 w-4 text-[#434D48] dark:text-[#AAB7AE]" />
+                )}
+              </button>
+              {mobileSheetOpen && (
+                <div className="border-t border-[#D5DFD9] p-4 dark:border-[#344139]">
+                  {activeSim === 'vsepr' ? vseprControls : hybridControls}
+                </div>
+              )}
+            </div>
           </div>
         )}
       </div>

@@ -24,6 +24,7 @@ import { StudyBadgesWidget } from '../components/ui/StudyBadgesWidget'
 import { ActivityHeatmap } from '../components/ui/ActivityHeatmap'
 import { DailyNcertFact } from '../components/ui/DailyNcertFact'
 import { AnnouncementsBanner } from '../components/student/AnnouncementsBanner'
+import { StudyReminderBanner } from '../components/student/StudyReminderBanner'
 import { WeeklyReportCard } from '../components/student/WeeklyReportCard'
 import { ForestFocusWidget } from '../components/forest/ForestFocusWidget'
 import { getDailyActivityLog } from '../services/dailyActivityLog'
@@ -427,6 +428,11 @@ export function DashboardPage() {
       onSearchChange={setSearchQuery}
     >
       <AnnouncementsBanner />
+      <StudyReminderBanner
+        exams={exams}
+        todayMinutes={todayMinutes}
+        totalQsToday={totalQuestionsSolved}
+      />
       {/* Concept 1 + 3: Compact Editorial Header */}
       <header className="border-b border-[#E3E9E5] pb-5 dark:border-slate-800">
         <div className="flex items-center justify-between gap-2">

@@ -16,6 +16,7 @@ import {
 import { AdminActivityPanel } from '../components/admin/AdminActivityPanel'
 import { AdminAiControlPanel } from '../components/admin/AdminAiControlPanel'
 import { AdminAnalyticsPanel } from '../components/admin/AdminAnalyticsPanel'
+import { AdminBatchesPanel } from '../components/admin/AdminBatchesPanel'
 import { AdminBulkImportModal } from '../components/admin/AdminBulkImportModal'
 import { AdminExamAnalyticsCard } from '../components/admin/AdminExamAnalyticsCard'
 import { AdminExamSettingsModal } from '../components/admin/AdminExamSettingsModal'
@@ -503,6 +504,12 @@ export function AdminExamPage() {
           reports={reports}
           auditLogs={auditLogs}
           onUsersChange={setUsers}
+          onError={setError}
+        />
+      ) : tab === 'batches' && user ? (
+        <AdminBatchesPanel
+          currentUserId={user.id}
+          users={users}
           onError={setError}
         />
       ) : tab === 'pyq' && user ? (

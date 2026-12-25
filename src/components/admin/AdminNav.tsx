@@ -12,6 +12,7 @@ import {
   FileText,
   Flag,
   FolderOpen,
+  Layers,
   LayoutDashboard,
   Megaphone,
   ShieldCheck,
@@ -24,6 +25,7 @@ export type AdminTab =
   | 'intelligence'
   | 'activity'
   | 'users'
+  | 'batches'
   | 'exams'
   | 'results'
   | 'pyq'
@@ -99,6 +101,7 @@ export function AdminNav({ activeTab, onSelect, counts }: AdminNavProps) {
       title: 'People & AI',
       items: [
         { id: 'users', label: 'Students & Roles', icon: Users, badge: counts.users },
+        { id: 'batches', label: 'Study Batches', icon: Layers },
         { id: 'ai', label: 'AI Tutor Control', icon: Bot },
         { id: 'insights', label: 'Announcements', icon: Megaphone },
       ],

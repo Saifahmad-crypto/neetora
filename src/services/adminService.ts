@@ -924,3 +924,76 @@ export async function updateStudentActiveStatusAdmin(
     targetUserId,
   )
 }
+
+/* -------------------------------------------------------------------------- */
+/* Study Batches (public.study_batches & study_batch_members)                 */
+/* -------------------------------------------------------------------------- */
+
+export interface StudyBatchRow {
+  id: string
+  name: string
+  description: string
+  created_by: string | null
+  created_at: string
+  member_ids: string[]
+}
+
+export async function fetchBatchesAdmin(): Promise<StudyBatchRow[]> {
+  const supabase = getSupabaseClient()
+  const [batchesRes, membersRes] = await Promise.all([
+    supabase.from('study_batches').select('*').order('created_at', { ascending: false }),
+    supabase.from('study_batch_members').select('batch_id, user_id'),
+  ])
+  if (batchesRes.error) throw new Error(batchesRes.error.message)
+  const memberMap = new Map<string, string[]>()
+  for (const m of (membersRes.data ?? []) as Array<{ batch_id: string; user_id: string }>) {
+    const arr = memberMap.get(m.batch_id) ?? []
+    arr.push(m.user_id)
+    memberMap.set(m.batch_id, arr)
+  }
+  return ((batchesRes.data ?? []) as Array<Omit<StudyBatchRow, 'member_ids'>>).map((b) => ({
+    ...b,
+    member_ids: memberMap.get(b.id) ?? [],
+  }))
+}
+
+export async function createBatchAdmin(
+  actorId: string | null,
+  input: { name: string; description: string },
+): Promise<StudyBatchRow> {
+  const supabase = getSupabaseClient()
+  const { data, error } = await supabase
+    .from('study_batches')
+    .insert({
+      name: input.name.trim(),
+      description: input.description.trim(),
+      created_by: actorId,
+    })
+    .select('*')
+    .single()
+  if (error) throw new Error(error.message)
+  return { ...(data as Omit<StudyBatchRow, 'member_ids'>), member_ids: [] }
+}
+
+export async function saveBatchMembersAdmin(
+  batchId: string,
+  userIds: string[],
+): Promise<void> {
+  const supabase = getSupabaseClient()
+  const { error: delErr } = await supabase
+    .from('study_batch_members')
+    .delete()
+    .eq('batch_id', batchId)
+  if (delErr) throw new Error(delErr.message)
+  if (userIds.length === 0) return
+  const { error: insErr } = await supabase
+    .from('study_batch_members')
+    .insert(userIds.map((uid) => ({ batch_id: batchId, user_id: uid })))
+  if (insErr) throw new Error(insErr.message)
+}
+
+export async function deleteBatchAdmin(batchId: string): Promise<void> {
+  const supabase = getSupabaseClient()
+  const { error } = await supabase.from('study_batches').delete().eq('id', batchId)
+  if (error) throw new Error(error.message)
+}

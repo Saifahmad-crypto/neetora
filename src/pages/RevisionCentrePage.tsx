@@ -14,6 +14,7 @@ import {
 import { Link } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { MistakeNotebookCard } from '../components/student/MistakeNotebookCard'
+import { WeakChapterQuizCard } from '../components/student/WeakChapterQuizCard'
 import { AiStudyToolsWidget } from '../components/toolkit/AiStudyToolsWidget'
 import { NeetRevisionHub } from '../components/toolkit/NeetRevisionHub'
 import { PlannerHabitsWidget } from '../components/toolkit/PlannerHabitsWidget'
@@ -185,6 +186,7 @@ export function RevisionCentrePage() {
       title="Revision Tools"
       subtitle="Interactive NCERT flashcards, formula/mnemonic sheets, bookmarks & spaced repetition"
     >
+      <WeakChapterQuizCard />
       <MistakeNotebookCard />
       <div className="mb-6 flex flex-wrap gap-2">
         {(

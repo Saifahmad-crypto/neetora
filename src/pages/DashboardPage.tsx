@@ -132,22 +132,39 @@ export function DashboardPage() {
 
   const dailyActivityCounts = useMemo(() => {
     const map: Record<string, number> = {}
+    const add = (rawDate: string | null | undefined, amount: number) => {
+      const key = (rawDate || '').slice(0, 10)
+      if (!key || amount <= 0) return
+      map[key] = (map[key] ?? 0) + amount
+    }
+
     for (const s of sessions) {
-      const key = (s.session_date || s.created_at || '').slice(0, 10)
-      if (!key) continue
       const amount =
         s.questions_solved > 0
           ? s.questions_solved
           : Math.max(1, Math.round((s.duration_minutes || 0) / 5))
-      map[key] = (map[key] ?? 0) + amount
+      add(s.session_date || s.created_at, amount)
     }
     for (const p of practices) {
-      const key = (p.created_at || '').slice(0, 10)
-      if (!key) continue
-      map[key] = (map[key] ?? 0) + Math.max(1, p.total_questions || 0)
+      add(p.created_at, Math.max(1, p.total_questions || 0))
+    }
+    for (const t of tasks) {
+      if (t.status === 'completed') {
+        add(t.scheduled_date || t.created_at, 1)
+      }
+    }
+    for (const r of revisions) {
+      if (r.last_reviewed_at) {
+        add(r.last_reviewed_at, 1)
+      }
+    }
+    for (const b of backlog) {
+      if (b.status === 'cleared') {
+        add(b.created_at, 1)
+      }
     }
     return map
-  }, [sessions, practices])
+  }, [sessions, practices, tasks, revisions, backlog])
 
   const todayMinutes = useMemo(
     () =>

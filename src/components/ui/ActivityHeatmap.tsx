@@ -182,7 +182,7 @@ export function ActivityHeatmap({ dailyCounts, year }: ActivityHeatmapProps) {
 
           {/* Footer legend */}
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[10px] text-[#626B67] dark:text-[#849188]">
-            <span>Counted from practice attempts &amp; study sessions</span>
+            <span>Counted from practice, study sessions, tasks &amp; revisions</span>
             <div className="flex items-center gap-1">
               <span className="mr-0.5">Less</span>
               <span className="h-[10px] w-[10px] rounded-[2px] bg-[#ebedf0] dark:bg-[#222D27]" />

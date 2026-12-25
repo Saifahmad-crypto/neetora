@@ -185,7 +185,7 @@ export function AdminActivityPanel() {
           {/* Live Activity Timeline */}
           <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#19221E]">
             <div className="mb-4 flex items-center gap-2">
-              <Activity className="h-4 w-4 text-violet-600" />
+              <Activity className="h-4 w-4 text-[#087F70] dark:text-[#20A889]" />
               <h3 className="text-sm font-bold">Recent Student Activity</h3>
             </div>
             {!feed || feed.events.length === 0 ? (
@@ -206,7 +206,7 @@ export function AdminActivityPanel() {
                       key={ev.id}
                       className="flex items-start gap-3 rounded-xl border border-slate-200/80 bg-slate-50/50 p-3 text-xs dark:border-slate-800 dark:bg-[#222D27]"
                     >
-                      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-violet-500/10 text-violet-600 dark:text-violet-300">
+                      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]">
                         <Icon className="h-3.5 w-3.5" />
                       </span>
                       <div className="min-w-0 flex-1">

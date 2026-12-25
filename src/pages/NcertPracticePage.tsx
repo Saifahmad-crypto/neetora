@@ -27,6 +27,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { FormulaDrawer } from '../components/practice/FormulaDrawer'
 import { RoughPadDrawer } from '../components/practice/RoughPadDrawer'
+import { recordMistake } from '../services/mistakeNotebook'
 import { useAuth } from '../context/AuthContext'
 import { isSupabaseConfigured } from '../lib/supabase'
 import { type NcertMcq } from '../data/ncertQuestions'
@@ -373,6 +374,15 @@ export function NcertPracticePage() {
         } else {
           setComboCount(0)
           playWrongSound()
+          recordMistake({
+            id: targetQ.id,
+            subject: targetQ.subject,
+            chapter: targetQ.chapter,
+            question: targetQ.question,
+            pickedOption: targetQ.options[optionIndex] ?? `Option ${String.fromCharCode(65 + optionIndex)}`,
+            correctOption: targetQ.options[targetQ.correctIndex] ?? `Option ${String.fromCharCode(65 + targetQ.correctIndex)}`,
+            explanation: targetQ.explanation || undefined,
+          })
         }
       }
     }

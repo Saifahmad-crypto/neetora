@@ -466,6 +466,28 @@ export function AppShell({
     </div>
   )
 
+  if (user && profile && profile.is_active === false && profile.role !== 'admin') {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[#F8FAF8] p-4 dark:bg-[#111815]">
+        <div className="w-full max-w-md rounded-2xl border border-red-200 bg-white p-6 text-center shadow-sm dark:border-red-900/60 dark:bg-[#19221E]">
+          <h1 className="text-lg font-bold text-[#171B1A] dark:text-[#F1F5F2]">
+            Account Suspended
+          </h1>
+          <p className="mt-2 text-xs text-[#626B67] dark:text-[#AAB7AE]">
+            Your NEETORA account has been temporarily suspended by an administrator. If you believe this is a mistake, please contact support.
+          </p>
+          <button
+            type="button"
+            onClick={() => void handleSignOut()}
+            className="mt-5 cursor-pointer rounded-xl bg-[#087F70] px-4 py-2 text-xs font-semibold text-white hover:bg-[#06695C] dark:bg-[#20A889] dark:text-[#111815]"
+          >
+            Sign Out
+          </button>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className="relative min-h-svh overflow-x-clip bg-[#F8FAF8] text-[#171B1A] dark:bg-[#111815] dark:text-[#F1F5F2]">
       {/* Subtle Warm Top-Right Radial Accent */}

@@ -57,7 +57,7 @@ export async function fetchAllUsersAdmin(): Promise<StudentProfile[]> {
   const { data, error } = await supabase
     .from('student_profiles')
     .select(
-      'id, role, full_name, neet_attempt_year, preparation_mode, preferred_language, daily_study_hours, onboarding_completed, created_at, updated_at',
+      'id, role, full_name, neet_attempt_year, preparation_mode, preferred_language, daily_study_hours, onboarding_completed, is_active, created_at, updated_at',
     )
     .order('created_at', { ascending: false })
 

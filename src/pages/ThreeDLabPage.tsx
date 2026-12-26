@@ -13,6 +13,11 @@ import { useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { useTheme } from '../context/ThemeContext'
 import {
+  EM_SPECTRUM_BANDS,
+  EM_WAVES_NOTE,
+  computeEmWave,
+} from '../data/physics/emWavesData'
+import {
   CAPACITOR_NOTE,
   computeCapacitor,
   type CapacitorParams,
@@ -417,6 +422,12 @@ const CapacitorCanvas = lazy(() =>
   })),
 )
 
+const EmWavesCanvas = lazy(() =>
+  import('../components/lab/EmWavesCanvas').then((m) => ({
+    default: m.EmWavesCanvas,
+  })),
+)
+
 type LabSubject = 'Chemistry' | 'Physics' | 'Biology'
 type SimulatorId =
   | 'vsepr'
@@ -704,6 +715,7 @@ export function ThreeDLabPage() {
     | 'orbits'
     | 'gauss'
     | 'capacitor'
+    | 'em-waves'
   >('charge')
 
   // Physics: Photoelectric Effect state
@@ -779,6 +791,15 @@ export function ThreeDLabPage() {
     storedChargeNc: 0.53,
   })
   const capReadout = useMemo(() => computeCapacitor(capParams), [capParams])
+
+  // Physics: EM Waves state
+  const [emFreqExp, setEmFreqExp] = useState<number>(14.74) // Visible light default
+  const [emPhase, setEmPhase] = useState<number>(0)
+  const [emPlaying, setEmPlaying] = useState<boolean>(true)
+  const [emSpeed, setEmSpeed] = useState<0.5 | 1 | 1.5>(1)
+  const [emShowE, setEmShowE] = useState<boolean>(true)
+  const [emShowB, setEmShowB] = useState<boolean>(true)
+  const emReadout = useMemo(() => computeEmWave(emFreqExp), [emFreqExp])
 
   // Physics: PN Junction state
   const [pnMode, setPnMode] = useState<PnMode>('diode')
@@ -1194,6 +1215,15 @@ export function ThreeDLabPage() {
     }, 45)
     return () => window.clearInterval(id)
   }, [orbitPlaying, subject, physicsSim, orbitSpeed])
+
+  // Animate EM Waves phase
+  useEffect(() => {
+    if (!emPlaying || subject !== 'Physics' || physicsSim !== 'em-waves') return
+    const id = window.setInterval(() => {
+      setEmPhase((ph) => (ph + 0.09 * emSpeed) % (Math.PI * 200))
+    }, 40)
+    return () => window.clearInterval(id)
+  }, [emPlaying, subject, physicsSim, emSpeed])
 
   // Update induced EMF deflection from magnet velocity & pole
   useEffect(() => {
@@ -5529,6 +5559,147 @@ export function ThreeDLabPage() {
     </div>
   )
 
+  const emWavesControls = (
+    <div className="space-y-3.5 text-xs">
+      {/* Play / Pause & Speed */}
+      <div className="flex items-center justify-between gap-2">
+        <button
+          type="button"
+          onClick={() => setEmPlaying((p) => !p)}
+          className="cursor-pointer rounded-lg border border-[#D5DFD9] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#171B1A] transition hover:border-[#087F70] dark:border-[#344139] dark:bg-[#131A17] dark:text-[#F1F5F2] dark:hover:border-[#20A889]"
+        >
+          {emPlaying ? 'Pause' : 'Play'}
+        </button>
+        <div className="flex gap-1 rounded-lg border border-[#D5DFD9] bg-[#F4F7F5] p-0.5 dark:border-[#344139] dark:bg-[#131A17]">
+          {([0.5, 1, 1.5] as const).map((sp) => (
+            <button
+              key={sp}
+              type="button"
+              onClick={() => setEmSpeed(sp)}
+              className={`cursor-pointer rounded-md px-2 py-1 text-[11px] font-medium transition ${
+                emSpeed === sp
+                  ? 'bg-[#087F70] text-white dark:bg-[#20A889] dark:text-[#0F1714]'
+                  : 'text-[#434D48] dark:text-[#AAB7AE]'
+              }`}
+            >
+              {sp}×
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Field toggles */}
+      <div className="grid grid-cols-2 gap-1.5">
+        <button
+          type="button"
+          onClick={() => setEmShowE((v) => !v)}
+          className={`cursor-pointer rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition ${
+            emShowE
+              ? 'border-[#087F70] bg-[#D9F0E8] text-[#087F70] dark:border-[#20A889] dark:bg-[#173D33] dark:text-[#20A889]'
+              : 'border-[#D5DFD9] text-[#434D48] dark:border-[#344139] dark:text-[#AAB7AE]'
+          }`}
+        >
+          E field (y-axis)
+        </button>
+        <button
+          type="button"
+          onClick={() => setEmShowB((v) => !v)}
+          className={`cursor-pointer rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition ${
+            emShowB
+              ? 'border-[#B4652A] bg-[#F6E8DE] text-[#8F4E1E] dark:border-[#E09A63] dark:bg-[#3A281C] dark:text-[#E09A63]'
+              : 'border-[#D5DFD9] text-[#434D48] dark:border-[#344139] dark:text-[#AAB7AE]'
+          }`}
+        >
+          B field (z-axis)
+        </button>
+      </div>
+
+      {/* Logarithmic frequency slider */}
+      <label className="block space-y-1">
+        <div className="flex justify-between text-[11px]">
+          <span className="text-[#434D48] dark:text-[#AAB7AE]">Frequency (ν)</span>
+          <span className="font-semibold text-[#087F70] dark:text-[#20A889]">{emReadout.freqLabel}</span>
+        </div>
+        <input
+          type="range"
+          min={5}
+          max={20.5}
+          step={0.05}
+          value={emFreqExp}
+          onChange={(e) => setEmFreqExp(Number(e.target.value))}
+          className="w-full accent-[#087F70] dark:accent-[#20A889]"
+        />
+        <div className="flex justify-between text-[10px] text-[#4A544F] dark:text-[#849188]">
+          <span>Radio (10⁵ Hz)</span>
+          <span>Visible</span>
+          <span>Gamma (10²⁰ Hz)</span>
+        </div>
+      </label>
+
+      {/* Live readouts */}
+      <dl className="divide-y divide-[#D5DFD9] rounded-lg border border-[#D5DFD9] bg-[#F4F7F5]/60 dark:divide-[#344139] dark:border-[#344139] dark:bg-[#131A17]">
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Spectrum band</dt>
+          <dd className="font-semibold text-[#087F70] dark:text-[#20A889]">{emReadout.band.name}</dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Wavelength (λ = c/ν)</dt>
+          <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{emReadout.wavelengthLabel}</dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Speed (c = E₀/B₀)</dt>
+          <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">3.0 × 10⁸ m/s</dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Phase relation</dt>
+          <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">E ⊥ B ⊥ +x, in phase</dd>
+        </div>
+      </dl>
+
+      {/* EM Spectrum band selector with uses */}
+      <div className="space-y-1.5">
+        <p className="text-[11px] font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+          Electromagnetic Spectrum (click to jump)
+        </p>
+        <div className="grid grid-cols-2 gap-1">
+          {EM_SPECTRUM_BANDS.map((b) => {
+            const active = emReadout.band.id === b.id
+            return (
+              <button
+                key={b.id}
+                type="button"
+                onClick={() => setEmFreqExp(b.sampleExp)}
+                className={`flex cursor-pointer items-center gap-1.5 rounded-md border px-2 py-1 text-left text-[10.5px] font-medium transition ${
+                  active
+                    ? 'border-[#087F70] bg-[#D9F0E8] text-[#087F70] dark:border-[#20A889] dark:bg-[#173D33] dark:text-[#20A889]'
+                    : 'border-[#D5DFD9] text-[#434D48] hover:border-[#087F70]/60 dark:border-[#344139] dark:text-[#AAB7AE]'
+                }`}
+              >
+                <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: b.swatch }} />
+                <span className="truncate">{b.name}</span>
+              </button>
+            )
+          })}
+        </div>
+        <div className="rounded-lg border border-[#D5DFD9] bg-[#F4F7F5]/60 p-2.5 text-[11px] dark:border-[#344139] dark:bg-[#131A17]">
+          <p className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+            {emReadout.band.name} · {emReadout.band.wavelengthRange}
+          </p>
+          <p className="mt-0.5 text-[#434D48] dark:text-[#AAB7AE]">
+            Uses: {emReadout.band.uses}
+          </p>
+          <p className="mt-0.5 text-[10.5px] text-[#4A544F] dark:text-[#849188]">
+            Detection: {emReadout.band.detection}
+          </p>
+        </div>
+      </div>
+
+      <p className="text-[10.5px] leading-relaxed text-[#4A544F] dark:text-[#849188]">
+        {EM_WAVES_NOTE}
+      </p>
+    </div>
+  )
+
   return (
     <AppShell title="3D Lab" hideDefaultHeader hideFloatingFab>
       <div className="mt-3 space-y-3">
@@ -5713,13 +5884,22 @@ export function ThreeDLabPage() {
                         {gaussReadout.qEnclosedLabel} · {gaussReadout.eFieldFormula}
                       </p>
                     </>
-                  ) : (
+                  ) : physicsSim === 'capacitor' ? (
                     <>
                       <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
                         Capacitor · {capReadout.capacitancePf.toFixed(1)} pF
                       </p>
                       <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
                         {capParams.batteryConnected ? 'Battery Connected (V const)' : 'Disconnected (Q const)'} · Q = {capReadout.chargeNc.toFixed(2)} nC · V = {capReadout.voltageV.toFixed(1)} V
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                        EM Waves · {emReadout.band.name}
+                      </p>
+                      <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                        ν = {emReadout.freqLabel} · λ = {emReadout.wavelengthLabel} · E ⊥ B ⊥ +x
                       </p>
                     </>
                   )}
@@ -5931,9 +6111,19 @@ export function ThreeDLabPage() {
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
                     />
-                  ) : (
+                  ) : physicsSim === 'capacitor' ? (
                     <CapacitorCanvas
                       params={capParams}
+                      isDark={isDark}
+                      resetTrigger={resetTrigger}
+                      autoRotate={autoRotate}
+                    />
+                  ) : (
+                    <EmWavesCanvas
+                      freqExp={emFreqExp}
+                      phase={emPhase}
+                      showE={emShowE}
+                      showB={emShowB}
                       isDark={isDark}
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
@@ -5993,7 +6183,9 @@ export function ThreeDLabPage() {
                                         ? orbitControls
                                         : physicsSim === 'gauss'
                                           ? gaussControls
-                                          : capacitorControls}
+                                          : physicsSim === 'capacitor'
+                                            ? capacitorControls
+                                            : emWavesControls}
             </aside>
 
             <div className="rounded-xl border border-[#D5DFD9] bg-white lg:hidden dark:border-[#344139] dark:bg-[#19221E]">
@@ -6046,7 +6238,9 @@ export function ThreeDLabPage() {
                                                 ? `Orbit · ${orbitVRatio.toFixed(2)} v₀`
                                                 : physicsSim === 'gauss'
                                                   ? `Gauss · ${gaussReadout.fluxLabel}`
-                                                  : `Cap · ${capReadout.capacitancePf.toFixed(1)} pF`}
+                                                  : physicsSim === 'capacitor'
+                                                    ? `Cap · ${capReadout.capacitancePf.toFixed(1)} pF`
+                                                    : `EM · ${emReadout.band.name}`}
                   </p>
                 </div>
                 {mobileSheetOpen ? (
@@ -6085,7 +6279,9 @@ export function ThreeDLabPage() {
                                             ? orbitControls
                                             : physicsSim === 'gauss'
                                               ? gaussControls
-                                              : capacitorControls}
+                                              : physicsSim === 'capacitor'
+                                                ? capacitorControls
+                                                : emWavesControls}
                 </div>
               )}
             </div>

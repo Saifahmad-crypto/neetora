@@ -36,6 +36,7 @@ export type LabSimKey =
   | 'orbits'
   | 'gauss'
   | 'capacitor'
+  | 'em-waves'
 
 export interface LabCatalogEntry {
   id: LabSimKey
@@ -268,6 +269,15 @@ export const LAB_CATALOG: LabCatalogEntry[] = [
     subtitle: 'Plate area, separation, dielectric slab & battery toggle',
     classLevel: '12',
     keywords: ['capacitor', 'capacitance', 'dielectric', 'charge', 'voltage', 'energy', 'parallel plate'],
+  },
+  {
+    id: 'em-waves',
+    subject: 'Physics',
+    unit: 'Electromagnetism',
+    title: 'EM Waves',
+    subtitle: 'Perpendicular E & B fields in phase, propagation & EM spectrum uses',
+    classLevel: '12',
+    keywords: ['em wave', 'electromagnetic', 'spectrum', 'radio', 'microwave', 'infrared', 'visible', 'uv', 'x-ray', 'gamma'],
   },
   // Physics — Optics & Waves
   {

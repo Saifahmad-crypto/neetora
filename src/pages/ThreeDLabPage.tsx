@@ -12,6 +12,16 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { useTheme } from '../context/ThemeContext'
+import { ShmGraphs } from '../components/lab/ShmGraphs'
+import {
+  SHM_NOTE,
+  WAVES_NOTE,
+  computePendulumShm,
+  computeSpringShm,
+  computeWaveReadout,
+  type ShmMode,
+  type WaveType,
+} from '../data/physics/shmWavesData'
 import {
   YDSE_NOTE,
   computeYdseReadout,
@@ -190,6 +200,12 @@ const YdseCanvas = lazy(() =>
   })),
 )
 
+const ShmWavesCanvas = lazy(() =>
+  import('../components/lab/ShmWavesCanvas').then((m) => ({
+    default: m.ShmWavesCanvas,
+  })),
+)
+
 type LabSubject = 'Chemistry' | 'Physics' | 'Biology'
 type SimulatorId =
   | 'vsepr'
@@ -308,8 +324,31 @@ export function ThreeDLabPage() {
 
   // Physics simulator switcher & Field of Current state
   const [physicsSim, setPhysicsSim] = useState<
-    'charge' | 'current' | 'emi' | 'electric' | 'rotational' | 'optics' | 'ydse'
+    'charge' | 'current' | 'emi' | 'electric' | 'rotational' | 'optics' | 'ydse' | 'shm'
   >('charge')
+
+  // Physics: SHM and Waves state
+  const [shmMode, setShmMode] = useState<ShmMode>('spring')
+  const [waveType, setWaveType] = useState<WaveType>('standing')
+  const [shmPhase, setShmPhase] = useState<number>(0.6)
+  const [shmPlaying, setShmPlaying] = useState<boolean>(true)
+  const [shmSpeed, setShmSpeed] = useState<0.5 | 1 | 1.5>(1)
+  const [shmAmp, setShmAmp] = useState<number>(1.0)
+  const [harmonicN, setHarmonicN] = useState<number>(2)
+  const [waveFreqHz, setWaveFreqHz] = useState<number>(1.5)
+  const [waveLambdaM, setWaveLambdaM] = useState<number>(2.0)
+
+  const shmReadout = useMemo(
+    () =>
+      shmMode === 'pendulum'
+        ? computePendulumShm(shmPhase, 25 * shmAmp, 1.5, 1.0)
+        : computeSpringShm(shmPhase, shmAmp, 12, 1.0),
+    [shmMode, shmPhase, shmAmp],
+  )
+  const waveReadout = useMemo(
+    () => computeWaveReadout(waveFreqHz, waveLambdaM),
+    [waveFreqHz, waveLambdaM],
+  )
 
   // Physics: Young's Double Slit (YDSE) state
   const [ydseParams, setYdseParams] = useState<YdseParams>({
@@ -515,6 +554,15 @@ export function ThreeDLabPage() {
     }, 45)
     return () => window.clearInterval(id)
   }, [ydsePlaying, subject, physicsSim, ydseSpeed])
+
+  // Continuously animate SHM & Waves phase
+  useEffect(() => {
+    if (!shmPlaying || subject !== 'Physics' || physicsSim !== 'shm') return
+    const id = window.setInterval(() => {
+      setShmPhase((ph) => (ph + 0.065 * shmSpeed) % (Math.PI * 200))
+    }, 45)
+    return () => window.clearInterval(id)
+  }, [shmPlaying, subject, physicsSim, shmSpeed])
 
   // Update induced EMF deflection from magnet velocity & pole
   useEffect(() => {
@@ -2727,6 +2775,222 @@ export function ThreeDLabPage() {
     </div>
   )
 
+  const shmWavesControls = (
+    <div className="space-y-3">
+      {/* Mode selector */}
+      <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-1 dark:border-[#344139] dark:bg-[#111815]">
+        {([
+          { id: 'spring', label: 'Spring-Mass' },
+          { id: 'pendulum', label: 'Pendulum' },
+          { id: 'circle', label: 'Circle Proj.' },
+          { id: 'waves', label: 'Waves' },
+        ] as const).map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => setShmMode(tab.id)}
+            className={`cursor-pointer rounded-lg py-1.5 text-[11px] font-semibold transition-colors ${
+              shmMode === tab.id
+                ? 'bg-[#087F70] text-white dark:bg-[#20A889] dark:text-[#111815]'
+                : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Play / Pause / Speed */}
+      <div className="flex items-center justify-between gap-2 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-2.5 dark:border-[#344139] dark:bg-[#111815]">
+        <button
+          type="button"
+          onClick={() => setShmPlaying((p) => !p)}
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#087F70] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#06695C] dark:bg-[#20A889] dark:text-[#111815]"
+        >
+          {shmPlaying ? (
+            <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+          ) : (
+            <Play className="h-3.5 w-3.5" aria-hidden="true" />
+          )}
+          <span>{shmPlaying ? 'Pause' : 'Play'}</span>
+        </button>
+        <div className="flex items-center gap-1">
+          {([0.5, 1, 1.5] as const).map((sp) => (
+            <button
+              key={sp}
+              type="button"
+              onClick={() => setShmSpeed(sp)}
+              className={`cursor-pointer rounded-md px-2 py-1 text-[11px] font-semibold transition-colors ${
+                shmSpeed === sp
+                  ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                  : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE]'
+              }`}
+            >
+              {sp}×
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {shmMode !== 'waves' ? (
+        <>
+          <div className="rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-2.5 dark:border-[#344139] dark:bg-[#111815]">
+            <label className="block">
+              <div className="mb-1 flex items-center justify-between text-[11px]">
+                <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                  Amplitude (A)
+                </span>
+                <span className="font-semibold text-[#087F70] dark:text-[#20A889]">
+                  {shmAmp.toFixed(2)}×
+                </span>
+              </div>
+              <input
+                type="range"
+                min={0.4}
+                max={1.3}
+                step={0.05}
+                value={shmAmp}
+                onChange={(e) => setShmAmp(Number(e.target.value))}
+                aria-label="SHM amplitude"
+                className="w-full accent-[#087F70] dark:accent-[#20A889]"
+              />
+            </label>
+          </div>
+
+          <ShmGraphs shm={shmReadout} isDark={isDark} />
+
+          <dl className="divide-y divide-[#D5DFD9] rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] text-[11px] dark:divide-[#344139] dark:border-[#344139] dark:bg-[#111815]">
+            <div className="flex items-center justify-between px-3 py-1.5">
+              <dt className="text-[#434D48] dark:text-[#AAB7AE]">Period (T)</dt>
+              <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                {shmReadout.period.toFixed(2)} s
+              </dd>
+            </div>
+            <div className="flex items-center justify-between px-3 py-1.5">
+              <dt className="text-[#434D48] dark:text-[#AAB7AE]">ω = 2π/T</dt>
+              <dd className="font-semibold text-[#087F70] dark:text-[#20A889]">
+                {shmReadout.omega.toFixed(2)} rad/s
+              </dd>
+            </div>
+          </dl>
+
+          <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
+            {SHM_NOTE}
+          </p>
+        </>
+      ) : (
+        <>
+          <div className="grid grid-cols-3 gap-1.5">
+            {([
+              { id: 'transverse', label: 'Transverse' },
+              { id: 'longitudinal', label: 'Longitudinal' },
+              { id: 'standing', label: 'Standing' },
+            ] as const).map((wt) => (
+              <button
+                key={wt.id}
+                type="button"
+                onClick={() => setWaveType(wt.id)}
+                className={`cursor-pointer rounded-lg border py-1.5 text-[11px] font-semibold transition-colors ${
+                  waveType === wt.id
+                    ? 'border-[#087F70] bg-[#D9F0E8] text-[#087F70] dark:border-[#20A889] dark:bg-[#173D33] dark:text-[#20A889]'
+                    : 'border-[#D5DFD9] bg-[#F8FAF8] text-[#434D48] dark:border-[#344139] dark:bg-[#111815] dark:text-[#AAB7AE]'
+                }`}
+              >
+                {wt.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="space-y-2 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-2.5 dark:border-[#344139] dark:bg-[#111815]">
+            {waveType === 'standing' ? (
+              <label className="block">
+                <div className="mb-1 flex items-center justify-between text-[11px]">
+                  <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                    Harmonic (n)
+                  </span>
+                  <span className="font-semibold text-[#087F70] dark:text-[#20A889]">
+                    {harmonicN} ({harmonicN + 1} N, {harmonicN} A)
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min={1}
+                  max={4}
+                  step={1}
+                  value={harmonicN}
+                  onChange={(e) => setHarmonicN(Number(e.target.value))}
+                  aria-label="Standing wave harmonic number"
+                  className="w-full accent-[#087F70] dark:accent-[#20A889]"
+                />
+              </label>
+            ) : (
+              <label className="block">
+                <div className="mb-1 flex items-center justify-between text-[11px]">
+                  <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                    Wavelength (λ)
+                  </span>
+                  <span className="font-semibold text-[#087F70] dark:text-[#20A889]">
+                    {waveLambdaM.toFixed(1)} m
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min={1.0}
+                  max={3.5}
+                  step={0.1}
+                  value={waveLambdaM}
+                  onChange={(e) => setWaveLambdaM(Number(e.target.value))}
+                  aria-label="Wavelength in meters"
+                  className="w-full accent-[#087F70] dark:accent-[#20A889]"
+                />
+              </label>
+            )}
+
+            <label className="block">
+              <div className="mb-1 flex items-center justify-between text-[11px]">
+                <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                  Frequency (f)
+                </span>
+                <span className="font-semibold text-[#087F70] dark:text-[#20A889]">
+                  {waveFreqHz.toFixed(1)} Hz
+                </span>
+              </div>
+              <input
+                type="range"
+                min={0.5}
+                max={4.0}
+                step={0.1}
+                value={waveFreqHz}
+                onChange={(e) => setWaveFreqHz(Number(e.target.value))}
+                aria-label="Frequency in Hz"
+                className="w-full accent-[#087F70] dark:accent-[#20A889]"
+              />
+            </label>
+          </div>
+
+          <dl className="divide-y divide-[#D5DFD9] rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] text-[11px] dark:divide-[#344139] dark:border-[#344139] dark:bg-[#111815]">
+            <div className="flex items-center justify-between px-3 py-2">
+              <dt className="text-[#434D48] dark:text-[#AAB7AE]">Wave speed (v = f λ)</dt>
+              <dd className="font-semibold text-[#087F70] dark:text-[#20A889]">
+                {waveReadout.speed.toFixed(2)} m/s
+              </dd>
+            </div>
+            <div className="flex items-center justify-between px-3 py-2">
+              <dt className="text-[#434D48] dark:text-[#AAB7AE]">Time period (T = 1/f)</dt>
+              <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                {waveReadout.period.toFixed(2)} s
+              </dd>
+            </div>
+          </dl>
+
+          <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
+            {WAVES_NOTE}
+          </p>
+        </>
+      )}
+    </div>
+  )
+
   return (
     <AppShell title="3D Lab" hideDefaultHeader hideFloatingFab>
       <div className="mt-3 space-y-3">
@@ -2818,6 +3082,17 @@ export function ThreeDLabPage() {
                   }`}
                 >
                   YDSE
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPhysicsSim('shm')}
+                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                    physicsSim === 'shm'
+                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+                  }`}
+                >
+                  SHM &amp; Waves
                 </button>
               </div>
             )}
@@ -3044,13 +3319,31 @@ export function ThreeDLabPage() {
                             : ''}
                       </p>
                     </>
-                  ) : (
+                  ) : physicsSim === 'ydse' ? (
                     <>
                       <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
                         Young&apos;s Double Slit · λ = {ydseParams.wavelengthNm} nm
                       </p>
                       <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
                         β = {ydseReadout.fringeWidthMm.toFixed(2)} mm · Δx = {ydseReadout.pathDiffInLambda.toFixed(2)} λ · {ydseReadout.fringeType}
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                        SHM &amp; Waves ·{' '}
+                        {shmMode === 'waves'
+                          ? `${waveType.charAt(0).toUpperCase() + waveType.slice(1)} wave`
+                          : shmMode === 'spring'
+                            ? 'Spring-mass oscillator'
+                            : shmMode === 'pendulum'
+                              ? 'Simple pendulum'
+                              : 'Circular motion projection'}
+                      </p>
+                      <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                        {shmMode === 'waves'
+                          ? `v = fλ = ${waveReadout.speed.toFixed(2)} m/s · f = ${waveFreqHz.toFixed(1)} Hz`
+                          : `T = ${shmReadout.period.toFixed(2)} s · ω = ${shmReadout.omega.toFixed(2)} rad/s`}
                       </p>
                     </>
                   )}
@@ -3177,13 +3470,25 @@ export function ThreeDLabPage() {
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
                     />
-                  ) : (
+                  ) : physicsSim === 'ydse' ? (
                     <YdseCanvas
                       params={ydseParams}
                       onPointYChange={(yMm) =>
                         setYdseParams((p) => ({ ...p, pointYmm: yMm }))
                       }
                       wavePhase={ydsePhase}
+                      isDark={isDark}
+                      resetTrigger={resetTrigger}
+                      autoRotate={autoRotate}
+                    />
+                  ) : (
+                    <ShmWavesCanvas
+                      mode={shmMode}
+                      waveType={waveType}
+                      phaseRad={shmPhase}
+                      amplitudeScale={shmAmp}
+                      harmonicN={harmonicN}
+                      wavelengthM={waveLambdaM}
                       isDark={isDark}
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
@@ -3227,7 +3532,9 @@ export function ThreeDLabPage() {
                         ? rotationalControls
                         : physicsSim === 'optics'
                           ? rayOpticsControls
-                          : ydseControls}
+                          : physicsSim === 'ydse'
+                            ? ydseControls
+                            : shmWavesControls}
             </aside>
 
             <div className="rounded-xl border border-[#D5DFD9] bg-white lg:hidden dark:border-[#344139] dark:bg-[#19221E]">
@@ -3258,7 +3565,11 @@ export function ThreeDLabPage() {
                                 ? opticsTab === 'prism'
                                   ? `Prism · i = ${prismIncidenceDeg.toFixed(0)}°`
                                   : `Optics · u = ${opticsReadout?.u.toFixed(1) ?? '-'} m`
-                                : `YDSE · β = ${ydseReadout.fringeWidthMm.toFixed(2)} mm`}
+                                : physicsSim === 'ydse'
+                                  ? `YDSE · β = ${ydseReadout.fringeWidthMm.toFixed(2)} mm`
+                                  : shmMode === 'waves'
+                                    ? `Waves · v = ${waveReadout.speed.toFixed(1)} m/s`
+                                    : `SHM · T = ${shmReadout.period.toFixed(2)} s`}
                   </p>
                 </div>
                 {mobileSheetOpen ? (
@@ -3281,7 +3592,9 @@ export function ThreeDLabPage() {
                             ? rotationalControls
                             : physicsSim === 'optics'
                               ? rayOpticsControls
-                              : ydseControls}
+                              : physicsSim === 'ydse'
+                                ? ydseControls
+                                : shmWavesControls}
                 </div>
               )}
             </div>

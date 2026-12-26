@@ -51,6 +51,11 @@ export type LabSimKey =
   | 'human-kidney'
   | 'human-cell'
   | 'plant-cell'
+  | 'digestive-system'
+  | 'human-stomach'
+  | 'human-liver'
+  | 'pancreas'
+  | 'human-tooth'
 
 export interface LabCatalogEntry {
   id: LabSimKey
@@ -482,6 +487,51 @@ export const LAB_CATALOG: LabCatalogEntry[] = [
     subtitle: 'Renal cortex, medulla, pelvis & ureter',
     classLevel: '11',
     keywords: ['kidney', 'nephron', 'cortex', 'medulla', 'pelvis', 'ureter', 'excretion', 'biology'],
+  },
+  {
+    id: 'digestive-system',
+    subject: 'Biology',
+    unit: 'Human Anatomy Atlas',
+    title: 'Digestive System',
+    subtitle: 'Alimentary canal · oesophagus, stomach, liver & intestines',
+    classLevel: '11',
+    keywords: ['digestive', 'oesophagus', 'stomach', 'liver', 'intestine', 'colon', 'biology'],
+  },
+  {
+    id: 'human-stomach',
+    subject: 'Biology',
+    unit: 'Human Anatomy Atlas',
+    title: 'Human Stomach',
+    subtitle: 'Cardiac, fundic, body & pyloric regions',
+    classLevel: '11',
+    keywords: ['stomach', 'fundus', 'cardiac', 'pyloric', 'gastric', 'biology'],
+  },
+  {
+    id: 'human-liver',
+    subject: 'Biology',
+    unit: 'Human Anatomy Atlas',
+    title: 'Human Liver',
+    subtitle: 'Right & left hepatic lobes and gall bladder',
+    classLevel: '11',
+    keywords: ['liver', 'hepatic', 'bile', 'gall bladder', 'biology'],
+  },
+  {
+    id: 'pancreas',
+    subject: 'Biology',
+    unit: 'Human Anatomy Atlas',
+    title: 'Pancreas',
+    subtitle: 'Composite (heterocrine) gland · head, body & tail',
+    classLevel: '11',
+    keywords: ['pancreas', 'insulin', 'glucagon', 'islets', 'langerhans', 'biology'],
+  },
+  {
+    id: 'human-tooth',
+    subject: 'Biology',
+    unit: 'Human Anatomy Atlas',
+    title: 'Human Tooth',
+    subtitle: 'Thecodont tooth · enamel crown, neck & root',
+    classLevel: '11',
+    keywords: ['tooth', 'enamel', 'dentine', 'root', 'thecodont', 'biology'],
   },
   // Biology — Cell: The Unit of Life (GLB models)
   {

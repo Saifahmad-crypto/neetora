@@ -1,8 +1,13 @@
 import { BRAIN_ATLAS_CONFIG } from './brainAtlasData'
+import { DIGESTIVE_ATLAS_CONFIG } from './digestiveAtlasData'
 import { HUMAN_CELL_ATLAS_CONFIG } from './humanCellAtlasData'
 import { KIDNEY_ATLAS_CONFIG } from './kidneyAtlasData'
+import { LIVER_ATLAS_CONFIG } from './liverAtlasData'
 import { LUNGS_ATLAS_CONFIG } from './lungsAtlasData'
+import { PANCREAS_ATLAS_CONFIG } from './pancreasAtlasData'
 import { PLANT_CELL_ATLAS_CONFIG } from './plantCellAtlasData'
+import { STOMACH_ATLAS_CONFIG } from './stomachAtlasData'
+import { TOOTH_ATLAS_CONFIG } from './toothAtlasData'
 
 export type BioOrganId =
   | 'human-heart-cutaway'
@@ -11,6 +16,11 @@ export type BioOrganId =
   | 'human-kidney'
   | 'human-cell'
   | 'plant-cell'
+  | 'digestive-system'
+  | 'human-stomach'
+  | 'human-liver'
+  | 'pancreas'
+  | 'human-tooth'
 
 export interface BioOrganPyq {
   year: string
@@ -219,6 +229,11 @@ export const BIO_ORGANS: BioOrganConfig[] = [
   KIDNEY_ATLAS_CONFIG,
   HUMAN_CELL_ATLAS_CONFIG,
   PLANT_CELL_ATLAS_CONFIG,
+  DIGESTIVE_ATLAS_CONFIG,
+  STOMACH_ATLAS_CONFIG,
+  LIVER_ATLAS_CONFIG,
+  PANCREAS_ATLAS_CONFIG,
+  TOOTH_ATLAS_CONFIG,
 ]
 
 export function getBioOrgan(id: string): BioOrganConfig | undefined {

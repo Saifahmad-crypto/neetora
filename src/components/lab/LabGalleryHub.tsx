@@ -1,5 +1,6 @@
-import { Search, ArrowRight, Clock } from 'lucide-react'
+import { Search, ArrowRight, Clock, Play } from 'lucide-react'
 import { useMemo, useState } from 'react'
+import { getBioOrgan } from '../../data/biology/bioOrgansData'
 import {
   LAB_CATALOG,
   LAB_UNITS,
@@ -135,9 +136,31 @@ export function LabGalleryHub({ recentIds, onSelectSim }: LabGalleryHubProps) {
         </div>
       </div>
 
-      {/* Recently Used strip */}
+      {/* Continue Learning + Recently Used strip */}
       {!query && subject === 'All' && classFilter === 'All' && recentEntries.length > 0 && (
-        <section aria-label="Recently used simulators" className="space-y-2.5 pt-1">
+        <section aria-label="Continue learning" className="space-y-3 pt-1">
+          <button
+            type="button"
+            onClick={() => onSelectSim(recentEntries[0].id)}
+            className="group flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl border border-[#087F70]/30 bg-gradient-to-r from-[#E6F6F0] to-[#F8FAF8] p-4 text-left transition-all hover:border-[#087F70] hover:shadow-sm dark:border-[#20A889]/35 dark:from-[#122B24] dark:to-[#161F1B] dark:hover:border-[#20A889]"
+          >
+            <div className="min-w-0">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-[#087F70] dark:text-[#20A889]">
+                Continue Learning
+              </p>
+              <p className="mt-0.5 truncate text-base font-bold text-[#171B1A] dark:text-[#F1F5F2]">
+                {recentEntries[0].title}
+              </p>
+              <p className="truncate text-xs text-[#4A544F] dark:text-[#AAB7AE]">
+                {recentEntries[0].subject} · {recentEntries[0].unit} · Class {recentEntries[0].classLevel}
+              </p>
+            </div>
+            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#087F70] px-3.5 py-2 text-xs font-semibold text-white transition group-hover:bg-[#06695D] dark:bg-[#20A889] dark:text-[#08120E]">
+              <Play className="h-3.5 w-3.5" />
+              Resume
+            </span>
+          </button>
+
           <div className="flex items-center gap-1.5 text-xs font-bold text-[#171B1A] dark:text-[#F1F5F2]">
             <Clock className="h-3.5 w-3.5 text-[#087F70] dark:text-[#20A889]" aria-hidden="true" />
             <span>Recently Used</span>
@@ -227,6 +250,11 @@ export function LabGalleryHub({ recentIds, onSelectSim }: LabGalleryHubProps) {
                           <p className="text-xs leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
                             {entry.subtitle}
                           </p>
+                          <div className="mt-auto pt-1.5">
+                            <span className="inline-block rounded-md border border-[#D5DFD9] bg-[#F8FAF8] px-2 py-0.5 text-[10px] font-medium text-[#4A544F] dark:border-[#344139] dark:bg-[#111815] dark:text-[#849188]">
+                              {getBioOrgan(entry.id) ? '3D Atlas · Hotspots' : 'Interactive 3D Sim'}
+                            </span>
+                          </div>
                         </button>
                       ))}
                     </div>

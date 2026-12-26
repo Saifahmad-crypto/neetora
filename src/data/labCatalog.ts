@@ -40,8 +40,9 @@ export type LabSimKey =
   | 'kinetic-theory'
   | 'bernoulli'
   | 'lcr'
-  // Biology (1)
+  // Biology (2)
   | 'dna'
+  | 'cell-division'
 
 export interface LabCatalogEntry {
   id: LabSimKey
@@ -61,6 +62,7 @@ export const LAB_UNITS: { subject: 'Chemistry' | 'Physics' | 'Biology'; unit: st
   { subject: 'Physics', unit: 'Optics & Waves' },
   { subject: 'Physics', unit: 'Mechanics & Modern' },
   { subject: 'Biology', unit: 'Molecular Basis of Inheritance' },
+  { subject: 'Biology', unit: 'Cell Cycle and Cell Division' },
 ]
 
 export const LAB_CATALOG: LabCatalogEntry[] = [
@@ -404,6 +406,15 @@ export const LAB_CATALOG: LabCatalogEntry[] = [
     subtitle: 'Double helix structure, replication, transcription & translation',
     classLevel: '12',
     keywords: ['dna', 'rna', 'helix', 'replication', 'transcription', 'translation', 'okazaki', 'ribosome', 'trna', 'mrna', 'codon', 'biology'],
+  },
+  {
+    id: 'cell-division',
+    subject: 'Biology',
+    unit: 'Cell Cycle and Cell Division',
+    title: 'Cell Division',
+    subtitle: 'Mitosis, Meiosis I & II (Prophase I substages), crossing over & 2n/4C graph',
+    classLevel: '11',
+    keywords: ['mitosis', 'meiosis', 'prophase', 'leptotene', 'zygotene', 'pachytene', 'diplotene', 'diakinesis', 'chiasmata', 'crossing over', 'synapsis', 'biology'],
   },
 ]
 

@@ -466,6 +466,12 @@ const BioAtlasDnaView = lazy(() =>
   })),
 )
 
+const BioAtlasCellDivisionView = lazy(() =>
+  import('../components/lab/bio/BioAtlasCellDivisionView').then((m) => ({
+    default: m.BioAtlasCellDivisionView,
+  })),
+)
+
 const LcrCanvas = lazy(() =>
   import('../components/lab/LcrCanvas').then((m) => ({
     default: m.LcrCanvas,
@@ -6183,14 +6189,25 @@ export function ThreeDLabPage() {
                 </div>
               }
             >
-              <BioAtlasDnaView
-                labStyle={labStyle}
-                onStyleChange={handleLabStyleChange}
-                isDark={isDark}
-                isFullscreen={isFullscreen}
-                onToggleFullscreen={handleToggleFullscreen}
-                onBackToGallery={backToGallery}
-              />
+              {selectedLabKey === 'cell-division' ? (
+                <BioAtlasCellDivisionView
+                  labStyle={labStyle}
+                  onStyleChange={handleLabStyleChange}
+                  isDark={isDark}
+                  isFullscreen={isFullscreen}
+                  onToggleFullscreen={handleToggleFullscreen}
+                  onBackToGallery={backToGallery}
+                />
+              ) : (
+                <BioAtlasDnaView
+                  labStyle={labStyle}
+                  onStyleChange={handleLabStyleChange}
+                  isDark={isDark}
+                  isFullscreen={isFullscreen}
+                  onToggleFullscreen={handleToggleFullscreen}
+                  onBackToGallery={backToGallery}
+                />
+              )}
             </Suspense>
           </div>
         ) : subject === 'Physics' ? (

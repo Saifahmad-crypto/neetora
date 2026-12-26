@@ -122,6 +122,16 @@ export function StaticInfoPage({ kind }: { kind: StaticPageKind }) {
               mode to try right away and free sign-in to sync your progress
               across devices.
             </p>
+            <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+              NEETORA also includes an interactive{' '}
+              <strong className="font-semibold text-[#111111] dark:text-white">
+                3D Lab
+              </strong>{' '}
+              with 26+ Biology anatomy models, procedural DNA &amp; cell-division
+              simulators, and 36+ Physics &amp; Chemistry 3D simulations so
+              students can visualize tough NCERT concepts directly in the
+              browser.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 gap-4 pt-1 sm:grid-cols-3">

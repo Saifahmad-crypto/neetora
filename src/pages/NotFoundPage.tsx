@@ -102,13 +102,21 @@ export function NotFoundPage() {
           The page you&apos;re looking for drifted away. (Try dragging the 0!)
         </p>
 
-        <Link
-          to="/overview"
-          className="mt-7 inline-flex items-center gap-2 rounded-2xl bg-[#ECEAE4] px-6 py-3 text-xs font-semibold text-slate-900 shadow-[7px_7px_15px_#c5c3bc,-7px_-7px_15px_#ffffff] transition active:shadow-[inset_4px_4px_8px_#c5c3bc,inset_-4px_-4px_8px_#ffffff] dark:bg-[#212A26] dark:text-white dark:shadow-[7px_7px_15px_#080b0a,-7px_-7px_15px_#2c3832]"
-        >
-          <Home className="h-3.5 w-3.5 text-[#087F70]" />
-          <span>Take me home</span>
-        </Link>
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <Link
+            to="/overview"
+            className="inline-flex items-center gap-2 rounded-2xl bg-[#ECEAE4] px-6 py-3 text-xs font-semibold text-slate-900 shadow-[7px_7px_15px_#c5c3bc,-7px_-7px_15px_#ffffff] transition active:shadow-[inset_4px_4px_8px_#c5c3bc,inset_-4px_-4px_8px_#ffffff] dark:bg-[#212A26] dark:text-white dark:shadow-[7px_7px_15px_#080b0a,-7px_-7px_15px_#2c3832]"
+          >
+            <Home className="h-3.5 w-3.5 text-[#087F70]" />
+            <span>Take me home</span>
+          </Link>
+          <Link
+            to="/3d-lab"
+            className="inline-flex items-center gap-2 rounded-2xl bg-[#ECEAE4] px-5 py-3 text-xs font-semibold text-slate-700 shadow-[7px_7px_15px_#c5c3bc,-7px_-7px_15px_#ffffff] transition active:shadow-[inset_4px_4px_8px_#c5c3bc,inset_-4px_-4px_8px_#ffffff] dark:bg-[#212A26] dark:text-slate-200 dark:shadow-[7px_7px_15px_#080b0a,-7px_-7px_15px_#2c3832]"
+          >
+            <span>Explore 3D Lab</span>
+          </Link>
+        </div>
       </div>
     </div>
   )

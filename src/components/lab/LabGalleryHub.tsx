@@ -197,6 +197,17 @@ export function LabGalleryHub({ recentIds, onSelectSim }: LabGalleryHubProps) {
           <p className="mt-1 text-xs text-[#434D48] dark:text-[#AAB7AE]">
             Try clearing your search or switching subject/class filters.
           </p>
+          <button
+            type="button"
+            onClick={() => {
+              setQuery('')
+              setSubject('All')
+              setClassFilter('All')
+            }}
+            className="mt-4 inline-flex cursor-pointer items-center rounded-xl bg-[#087F70] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#06695D] dark:bg-[#20A889] dark:text-[#08120E]"
+          >
+            Clear filters
+          </button>
         </div>
       ) : (
         <div className="space-y-8 pt-2">

@@ -1,4 +1,4 @@
-import { ArrowLeft, ChevronLeft, ChevronRight, Eye, EyeOff, Maximize2, Minimize2, Pause, Play, RotateCcw, X } from 'lucide-react'
+import { ArrowLeft, Check, ChevronLeft, ChevronRight, Eye, EyeOff, Maximize2, Minimize2, Pause, Play, RotateCcw, Share2, X } from 'lucide-react'
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import { getBioAtlasPalette } from '../../../data/biology/bioAtlasTheme'
 import type { BioOrganConfig } from '../../../data/biology/bioOrgansData'
@@ -43,6 +43,7 @@ export function BioAtlasGlbView({
   const [editMode, setEditMode] = useState<boolean>(false)
   const [dragPartId, setDragPartId] = useState<string | null>(null)
   const [copied, setCopied] = useState<boolean>(false)
+  const [linkCopied, setLinkCopied] = useState<boolean>(false)
   const [customAnchors, setCustomAnchors] = useState<Record<string, [number, number, number]>>({})
 
   const storageKey = `neetora_bio_hotspots_v1_${organ.id}`
@@ -292,6 +293,21 @@ export function BioAtlasGlbView({
               </button>
             </>
           )}
+          <button
+            type="button"
+            onClick={() => {
+              navigator.clipboard?.writeText(window.location.href).then(() => {
+                setLinkCopied(true)
+                window.setTimeout(() => setLinkCopied(false), 1800)
+              }).catch(() => {})
+            }}
+            aria-label="Copy simulator link"
+            title="Copy simulator link"
+            style={{ backgroundColor: palette.uiSurface, borderColor: palette.uiBorder, color: linkCopied ? palette.accent : palette.uiText }}
+            className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border backdrop-blur-md"
+          >
+            {linkCopied ? <Check className="h-3.5 w-3.5" /> : <Share2 className="h-3.5 w-3.5" />}
+          </button>
           <button
             type="button"
             onClick={() => setShowLabels((v) => !v)}

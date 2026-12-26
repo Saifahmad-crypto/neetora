@@ -117,6 +117,20 @@ export function AppShell({
   const [localQuery, setLocalQuery] = useState(searchQuery)
   const [searchOpen, setSearchOpen] = useState(false)
   const [paletteOpen, setPaletteOpen] = useState(false)
+  const [isOffline, setIsOffline] = useState(() =>
+    typeof navigator !== 'undefined' ? !navigator.onLine : false,
+  )
+
+  useEffect(() => {
+    const goOffline = () => setIsOffline(true)
+    const goOnline = () => setIsOffline(false)
+    window.addEventListener('offline', goOffline)
+    window.addEventListener('online', goOnline)
+    return () => {
+      window.removeEventListener('offline', goOffline)
+      window.removeEventListener('online', goOnline)
+    }
+  }, [])
   const [feedbackOpen, setFeedbackOpen] = useState(false)
   const searchInputRef = useRef<HTMLInputElement | null>(null)
 
@@ -873,6 +887,14 @@ export function AppShell({
         </nav>
       )}
       <StatusBanners />
+      {isOffline && (
+        <div
+          role="status"
+          className="fixed left-1/2 top-3 z-50 -translate-x-1/2 rounded-full border border-amber-500/30 bg-amber-50 px-4 py-1.5 text-xs font-semibold text-amber-800 shadow-md dark:bg-amber-950/90 dark:text-amber-200"
+        >
+          You&apos;re offline — cached notes still work
+        </div>
+      )}
       {!location.pathname.startsWith('/3d-lab') && <OnboardingTourModal />}
       <ToastContainer />
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />

@@ -323,28 +323,46 @@ export function makeRetinaTextTexture(
   fontSize = 64,
 ): THREE.CanvasTexture {
   const canvas = document.createElement('canvas')
-  canvas.width = 256
+  canvas.width = 512
   canvas.height = 128
   const ctx = canvas.getContext('2d')!
   ctx.clearRect(0, 0, canvas.width, canvas.height)
 
+  const scaledFont = Math.min(64, Math.max(30, fontSize * 1.15))
+  ctx.font = `600 ${scaledFont}px Inter, system-ui, sans-serif`
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'middle'
+
+  // Fit long labels cleanly inside the canvas without clipping
+  const maxTextW = canvas.width - 64
+  const measuredW = ctx.measureText(text).width
+  const finalFont =
+    measuredW > maxTextW ? Math.max(24, Math.floor((scaledFont * maxTextW) / measuredW)) : scaledFont
+  ctx.font = `600 ${finalFont}px Inter, system-ui, sans-serif`
+  const textW = ctx.measureText(text).width
+
   if (bg) {
+    const padX = 28
+    const pillW = Math.min(canvas.width - 16, Math.max(96, textW + padX * 2))
+    const pillH = Math.min(canvas.height - 20, finalFont + 34)
+    const x = (canvas.width - pillW) / 2
+    const y = (canvas.height - pillH) / 2
+
     ctx.beginPath()
-    ctx.roundRect(24, 18, canvas.width - 48, canvas.height - 36, 26)
+    ctx.roundRect(x, y, pillW, pillH, pillH / 2)
     ctx.fillStyle = bg
     ctx.fill()
     if (border) {
       ctx.strokeStyle = border
-      ctx.lineWidth = 5
+      ctx.lineWidth = 2
+      ctx.globalAlpha = 0.28
       ctx.stroke()
+      ctx.globalAlpha = 1
     }
   }
 
-  ctx.font = `700 ${fontSize}px Inter, system-ui, sans-serif`
-  ctx.textAlign = 'center'
-  ctx.textBaseline = 'middle'
   ctx.fillStyle = fg
-  ctx.fillText(text, canvas.width / 2, canvas.height / 2 + 2)
+  ctx.fillText(text, canvas.width / 2, canvas.height / 2 + 1)
 
   const tex = new THREE.CanvasTexture(canvas)
   tex.colorSpace = THREE.SRGBColorSpace

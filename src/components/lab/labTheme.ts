@@ -540,8 +540,7 @@ export function createStyledLabelSprite(
         ? theme.label.onSecondary
         : theme.label.fg
   const bg = variant === 'badge' ? theme.label.bg : undefined
-  const border = variant === 'badge' ? theme.label.border : undefined
-  const tex = makeRetinaTextTexture(text, fg, bg, border, fontSize)
+  const tex = makeRetinaTextTexture(text, fg, bg, undefined, fontSize)
   const mat = new THREE.SpriteMaterial({
     map: tex,
     transparent: true,
@@ -549,7 +548,7 @@ export function createStyledLabelSprite(
     depthWrite: false,
   })
   const sp = new THREE.Sprite(mat)
-  sp.scale.set(scale * 1.65, scale * 0.82, 1)
+  sp.scale.set(scale * 2.35, scale * 0.62, 1)
   sp.renderOrder = 20
   return sp
 }

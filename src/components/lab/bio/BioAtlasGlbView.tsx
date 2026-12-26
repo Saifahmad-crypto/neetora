@@ -1,4 +1,4 @@
-import { ArrowLeft, Camera, Check, ChevronLeft, ChevronRight, Eye, EyeOff, Keyboard, Maximize2, Minimize2, Pause, Play, RotateCcw, Share2, X } from 'lucide-react'
+import { ArrowLeft, Camera, Check, ChevronLeft, ChevronRight, Eye, EyeOff, HelpCircle, Keyboard, Maximize2, Minimize2, Pause, Play, RotateCcw, Share2, X } from 'lucide-react'
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import { getBioAtlasPalette } from '../../../data/biology/bioAtlasTheme'
 import type { BioOrganConfig } from '../../../data/biology/bioOrgansData'
@@ -38,6 +38,10 @@ export function BioAtlasGlbView({
   const [playing, setPlaying] = useState<boolean>(true)
   const [showLabels, setShowLabels] = useState<boolean>(true)
   const [showHint, setShowHint] = useState<boolean>(true)
+  const [quizMode, setQuizMode] = useState<boolean>(false)
+  const [quizTargetId, setQuizTargetId] = useState<string | null>(null)
+  const [quizScore, setQuizScore] = useState<{ correct: number; total: number }>({ correct: 0, total: 0 })
+  const [quizFeedback, setQuizFeedback] = useState<string | null>(null)
   const [resetTrigger, setResetTrigger] = useState<number>(0)
   const [anchors, setAnchors] = useState<LeaderAnchor[]>([])
   const [editMode, setEditMode] = useState<boolean>(false)
@@ -120,6 +124,27 @@ export function BioAtlasGlbView({
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [organ.id, organ.parts, selectedPartId])
 
+  const handleSelectPart = useCallback(
+    (partId: string | null) => {
+      if (quizMode && partId) {
+        const tapped = organ.parts.find((p) => p.id === partId)
+        if (partId === quizTargetId) {
+          setQuizScore((s) => ({ correct: s.correct + 1, total: s.total + 1 }))
+          setQuizFeedback(`Correct! ${tapped?.shortLabel ?? ''}`)
+          const others = organ.parts.filter((p) => p.id !== quizTargetId)
+          const next = others[Math.floor(Math.random() * others.length)] ?? organ.parts[0]
+          setQuizTargetId(next?.id ?? null)
+        } else {
+          setQuizScore((s) => ({ ...s, total: s.total + 1 }))
+          setQuizFeedback(`Not quite — that was ${tapped?.shortLabel ?? 'another part'}`)
+        }
+        return
+      }
+      setSelectedPartId(partId)
+    },
+    [organ.parts, quizMode, quizTargetId],
+  )
+
   const selectedPart = selectedPartId ? organ.parts.find((p) => p.id === selectedPartId) ?? null : null
   const selectedPyqs = selectedPart
     ? selectedPart.pyqs ?? (selectedPart.pyq ? [selectedPart.pyq] : [])
@@ -153,7 +178,7 @@ export function BioAtlasGlbView({
             customAnchors={customAnchors}
             dragPartId={dragPartId}
             onUpdateAnchor={handleUpdateAnchor}
-            onSelectPart={setSelectedPartId}
+            onSelectPart={handleSelectPart}
             onAnchorsUpdate={handleAnchors}
           />
         </Suspense>
@@ -262,6 +287,34 @@ export function BioAtlasGlbView({
               </button>
             ))}
           </div>
+          {organ.parts.length >= 2 && (
+            <button
+              type="button"
+              onClick={() => {
+                setQuizMode((q) => {
+                  const next = !q
+                  if (next) {
+                    setSelectedPartId(null)
+                    setQuizScore({ correct: 0, total: 0 })
+                    setQuizFeedback(null)
+                    setQuizTargetId(organ.parts[0]?.id ?? null)
+                  }
+                  return next
+                })
+              }}
+              aria-label="Toggle 3D Quiz Mode"
+              title="Quiz Me (tap parts without labels)"
+              style={
+                quizMode
+                  ? { backgroundColor: palette.accent, borderColor: palette.accent, color: '#FFFFFF' }
+                  : { backgroundColor: palette.uiSurface, borderColor: palette.uiBorder, color: palette.uiText }
+              }
+              className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-full border px-2.5 text-[10.5px] font-semibold backdrop-blur-md"
+            >
+              <HelpCircle className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Quiz</span>
+            </button>
+          )}
           <button
             type="button"
             onClick={() => {
@@ -279,6 +332,34 @@ export function BioAtlasGlbView({
           >
             <Camera className="h-3.5 w-3.5" />
           </button>
+          {organ.parts.length >= 2 && (
+            <button
+              type="button"
+              onClick={() => {
+                setQuizMode((q) => {
+                  const next = !q
+                  if (next) {
+                    setSelectedPartId(null)
+                    setQuizScore({ correct: 0, total: 0 })
+                    setQuizFeedback(null)
+                    setQuizTargetId(organ.parts[0]?.id ?? null)
+                  }
+                  return next
+                })
+              }}
+              aria-label="Toggle 3D Quiz Mode"
+              title="Quiz Me (tap parts without labels)"
+              style={
+                quizMode
+                  ? { backgroundColor: palette.accent, borderColor: palette.accent, color: '#FFFFFF' }
+                  : { backgroundColor: palette.uiSurface, borderColor: palette.uiBorder, color: palette.uiText }
+              }
+              className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-full border px-2.5 text-[10.5px] font-semibold backdrop-blur-md"
+            >
+              <HelpCircle className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Quiz</span>
+            </button>
+          )}
           <button
             type="button"
             onClick={() => { setEditMode((e) => !e); setSelectedPartId(null) }}
@@ -310,6 +391,34 @@ export function BioAtlasGlbView({
               </button>
             </>
           )}
+          {organ.parts.length >= 2 && (
+            <button
+              type="button"
+              onClick={() => {
+                setQuizMode((q) => {
+                  const next = !q
+                  if (next) {
+                    setSelectedPartId(null)
+                    setQuizScore({ correct: 0, total: 0 })
+                    setQuizFeedback(null)
+                    setQuizTargetId(organ.parts[0]?.id ?? null)
+                  }
+                  return next
+                })
+              }}
+              aria-label="Toggle 3D Quiz Mode"
+              title="Quiz Me (tap parts without labels)"
+              style={
+                quizMode
+                  ? { backgroundColor: palette.accent, borderColor: palette.accent, color: '#FFFFFF' }
+                  : { backgroundColor: palette.uiSurface, borderColor: palette.uiBorder, color: palette.uiText }
+              }
+              className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-full border px-2.5 text-[10.5px] font-semibold backdrop-blur-md"
+            >
+              <HelpCircle className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Quiz</span>
+            </button>
+          )}
           <button
             type="button"
             onClick={() => {
@@ -327,6 +436,34 @@ export function BioAtlasGlbView({
           >
             <Camera className="h-3.5 w-3.5" />
           </button>
+          {organ.parts.length >= 2 && (
+            <button
+              type="button"
+              onClick={() => {
+                setQuizMode((q) => {
+                  const next = !q
+                  if (next) {
+                    setSelectedPartId(null)
+                    setQuizScore({ correct: 0, total: 0 })
+                    setQuizFeedback(null)
+                    setQuizTargetId(organ.parts[0]?.id ?? null)
+                  }
+                  return next
+                })
+              }}
+              aria-label="Toggle 3D Quiz Mode"
+              title="Quiz Me (tap parts without labels)"
+              style={
+                quizMode
+                  ? { backgroundColor: palette.accent, borderColor: palette.accent, color: '#FFFFFF' }
+                  : { backgroundColor: palette.uiSurface, borderColor: palette.uiBorder, color: palette.uiText }
+              }
+              className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-full border px-2.5 text-[10.5px] font-semibold backdrop-blur-md"
+            >
+              <HelpCircle className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Quiz</span>
+            </button>
+          )}
           <button
             type="button"
             onClick={() => {
@@ -361,6 +498,34 @@ export function BioAtlasGlbView({
           >
             {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
           </button>
+          {organ.parts.length >= 2 && (
+            <button
+              type="button"
+              onClick={() => {
+                setQuizMode((q) => {
+                  const next = !q
+                  if (next) {
+                    setSelectedPartId(null)
+                    setQuizScore({ correct: 0, total: 0 })
+                    setQuizFeedback(null)
+                    setQuizTargetId(organ.parts[0]?.id ?? null)
+                  }
+                  return next
+                })
+              }}
+              aria-label="Toggle 3D Quiz Mode"
+              title="Quiz Me (tap parts without labels)"
+              style={
+                quizMode
+                  ? { backgroundColor: palette.accent, borderColor: palette.accent, color: '#FFFFFF' }
+                  : { backgroundColor: palette.uiSurface, borderColor: palette.uiBorder, color: palette.uiText }
+              }
+              className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-full border px-2.5 text-[10.5px] font-semibold backdrop-blur-md"
+            >
+              <HelpCircle className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Quiz</span>
+            </button>
+          )}
           <button
             type="button"
             onClick={() => {
@@ -378,6 +543,34 @@ export function BioAtlasGlbView({
           >
             <Camera className="h-3.5 w-3.5" />
           </button>
+          {organ.parts.length >= 2 && (
+            <button
+              type="button"
+              onClick={() => {
+                setQuizMode((q) => {
+                  const next = !q
+                  if (next) {
+                    setSelectedPartId(null)
+                    setQuizScore({ correct: 0, total: 0 })
+                    setQuizFeedback(null)
+                    setQuizTargetId(organ.parts[0]?.id ?? null)
+                  }
+                  return next
+                })
+              }}
+              aria-label="Toggle 3D Quiz Mode"
+              title="Quiz Me (tap parts without labels)"
+              style={
+                quizMode
+                  ? { backgroundColor: palette.accent, borderColor: palette.accent, color: '#FFFFFF' }
+                  : { backgroundColor: palette.uiSurface, borderColor: palette.uiBorder, color: palette.uiText }
+              }
+              className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-full border px-2.5 text-[10.5px] font-semibold backdrop-blur-md"
+            >
+              <HelpCircle className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Quiz</span>
+            </button>
+          )}
           <button
             type="button"
             onClick={() => { setSelectedPartId(null); setResetTrigger((n) => n + 1) }}
@@ -413,6 +606,26 @@ export function BioAtlasGlbView({
       {showHint && !selectedPart && (
         <div className="pointer-events-none relative z-10 mx-auto mb-2 rounded-full border border-black/10 bg-black/55 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-md dark:border-white/15">
           Drag to rotate · Pinch to zoom · Double-tap to zoom
+        </div>
+      )}
+
+      {quizMode && quizTargetId && (
+        <div
+          style={{ backgroundColor: palette.uiSurface, borderColor: palette.uiBorder, color: palette.uiText }}
+          className="relative z-20 mx-auto mb-3 flex w-[92%] max-w-md flex-col gap-1 rounded-2xl border px-4 py-2.5 text-center shadow-lg backdrop-blur-xl"
+        >
+          <div className="flex items-center justify-between text-[11px] font-semibold">
+            <span style={{ color: palette.accent }}>3D QUIZ MODE</span>
+            <span>
+              Score: {quizScore.correct}/{quizScore.total}
+            </span>
+          </div>
+          <p className="text-sm font-bold">
+            Tap on: {organ.parts.find((p) => p.id === quizTargetId)?.shortLabel}
+          </p>
+          {quizFeedback && (
+            <p className="text-[11px] font-medium opacity-80">{quizFeedback}</p>
+          )}
         </div>
       )}
 

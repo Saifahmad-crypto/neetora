@@ -17,6 +17,7 @@ import {
   createAtomMaterial,
   createBrushedMetalMaterial,
   createFrostedOrbitalMaterial,
+  createLabPlinth,
   createStudioEnvironment,
   createStudioFloor,
   detectStudioProfile,
@@ -357,6 +358,9 @@ export function RayOpticsCanvas({
       const isConvex = activeTab === 'convex-lens' || activeTab === 'convex-mirror'
       const readout = computeOpticsReadout(activeTab, objDist, OBJECT_HEIGHT, absF)
 
+      // Grounded optical bench rail under lenses / mirrors
+      modelGroup.add(createLabPlinth(11.8, 1.85, -1.96, dark, 0.2))
+
       // Principal axis line
       const axis = makeTubeRay(new THREE.Vector3(-6.2, 0, 0), new THREE.Vector3(6.2, 0, 0), axisColor, 0.018, 0.85)
       modelGroup.add(axis)
@@ -505,6 +509,7 @@ export function RayOpticsCanvas({
       }
     } else {
       // PRISM MODE
+      modelGroup.add(createLabPlinth(5.8, 2.4, -1.96, dark, 0.2))
       const side = 3.1
       const h = (Math.sqrt(3) / 2) * side
       const apex = new THREE.Vector2(0, (2 / 3) * h)

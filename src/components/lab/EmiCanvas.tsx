@@ -7,8 +7,11 @@ import {
   applyStudioDepthFog,
   configureStudioRenderer,
   createAtomMaterial,
+  createBrassMaterial,
   createBrushedMetalMaterial,
   createCopperMaterial,
+  createLabPlinth,
+  createPaintedMetalMaterial,
   createStudioEnvironment,
   createStudioFloor,
   detectStudioProfile,
@@ -270,32 +273,52 @@ export function EmiCanvas({
     st.coilRotor = undefined
 
     const copperMat = createCopperMaterial()
-    const nMat = createAtomMaterial(isDark ? '#C97A71' : '#B8645B')
-    const sMat = createAtomMaterial(isDark ? '#7490A8' : '#5B758C')
     const metalMat = createBrushedMetalMaterial(isDark ? '#5A6B64' : '#3C4A44')
     const bg = isDark ? '#19221E' : '#FFFFFF'
     const border = isDark ? '#344139' : '#D5DFD9'
 
     if (tab === 'faraday') {
-      // Copper coil on right
+      const brassMat = createBrassMaterial(isDark)
+      const nPainted = createPaintedMetalMaterial(isDark ? '#C97A71' : '#B8645B')
+      const sPainted = createPaintedMetalMaterial(isDark ? '#7490A8' : '#5B758C')
+      // Grounded lab plinth under Faraday coil & galvanometer
+      st.contentGroup.add(createLabPlinth(6.2, 2.8, -1.65, isDark))
+
+      // Copper coil on right with cylindrical bobbin stand
       const curvePts: THREE.Vector3[] = []
-      const turns = 7
-      for (let i = 0; i <= 140; i++) {
-        const t = i / 140
+      const turns = 8
+      for (let i = 0; i <= 160; i++) {
+        const t = i / 160
         const a = t * turns * Math.PI * 2
         curvePts.push(new THREE.Vector3(0.1 + t * 2.2, Math.cos(a) * 0.92, Math.sin(a) * 0.92))
       }
-      const coilGeo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(curvePts), 120, 0.06, 12, false)
+      const coilGeo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(curvePts), 140, 0.056, 14, false)
       st.contentGroup.add(new THREE.Mesh(coilGeo, copperMat))
+
+      // Coil stand brackets anchored to plinth
+      const standPostGeo = new THREE.CylinderGeometry(0.08, 0.1, 0.85, 20)
+      const sL = new THREE.Mesh(standPostGeo, metalMat)
+      sL.position.set(0.35, -1.18, 0)
+      const sR = new THREE.Mesh(standPostGeo, metalMat)
+      sR.position.set(2.05, -1.18, 0)
+      st.contentGroup.add(sL, sR)
+
+      // Brass binding posts at front of plinth
+      const postGeo = new THREE.CylinderGeometry(0.085, 0.095, 0.18, 24)
+      const bp1 = new THREE.Mesh(postGeo, brassMat)
+      bp1.position.set(0.35, -1.45, 0.85)
+      const bp2 = new THREE.Mesh(postGeo, brassMat)
+      bp2.position.set(2.05, -1.45, 0.85)
+      st.contentGroup.add(bp1, bp2)
 
       // Bar magnet on left (flips N/S based on magnetPole)
       const magnetGroup = new THREE.Group()
       magnetGroup.position.set(-2.2, 0, 0)
       const halfGeo = new THREE.BoxGeometry(0.95, 0.56, 0.56)
       const frontIsN = magnetPole === 'N'
-      const backHalf = new THREE.Mesh(halfGeo, frontIsN ? sMat : nMat)
+      const backHalf = new THREE.Mesh(halfGeo, frontIsN ? sPainted : nPainted)
       backHalf.position.x = -0.475
-      const frontHalf = new THREE.Mesh(halfGeo, frontIsN ? nMat : sMat)
+      const frontHalf = new THREE.Mesh(halfGeo, frontIsN ? nPainted : sPainted)
       frontHalf.position.x = 0.475
       magnetGroup.add(backHalf, frontHalf)
 
@@ -309,19 +332,19 @@ export function EmiCanvas({
 
       // Galvanometer dial mounted above the coil
       const dial = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.68, 0.68, 0.12, 36),
+        new THREE.CylinderGeometry(0.68, 0.68, 0.14, 36),
         createAtomMaterial(isDark ? '#19221E' : '#F8FAF8'),
       )
       dial.rotation.x = Math.PI / 2
       dial.position.set(1.2, 1.72, 0)
       st.contentGroup.add(dial)
 
-      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.69, 0.045, 14, 36), metalMat)
-      rim.position.set(1.2, 1.72, 0.05)
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.69, 0.05, 16, 40), brassMat)
+      rim.position.set(1.2, 1.72, 0.06)
       st.contentGroup.add(rim)
 
       const needlePivot = new THREE.Group()
-      needlePivot.position.set(1.2, 1.72, 0.1)
+      needlePivot.position.set(1.2, 1.72, 0.11)
       const needle = new THREE.Mesh(
         new THREE.BoxGeometry(0.045, 0.52, 0.02),
         createAtomMaterial(isDark ? '#2BC29F' : '#087F70'),

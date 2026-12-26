@@ -13,6 +13,7 @@ import {
   createBrushedMetalMaterial,
   createCopperMaterial,
   createFrostedOrbitalMaterial,
+  createLabPlinth,
   createStudioEnvironment,
   createStudioFloor,
   detectStudioProfile,
@@ -130,6 +131,9 @@ export function PnJunctionCanvas({
     const copperMat = createCopperMaterial()
     const eMat = createAtomMaterial(teal)
     const hMat = createAtomMaterial(amber)
+
+    // Grounded lab plinth beneath PN junction / rectifier apparatus
+    modelGroup.add(createLabPlinth(7.2, 2.8, -1.92, dark))
 
     if (activeMode === 'diode') {
       const readout = computePnReadout(vBias)

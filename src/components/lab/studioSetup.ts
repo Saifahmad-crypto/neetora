@@ -118,6 +118,56 @@ export function createCopperMaterial(): THREE.MeshPhysicalMaterial {
   })
 }
 
+/** Brushed anodized painted metal for bar magnets and pole shoes. */
+export function createPaintedMetalMaterial(
+  color: string | number,
+): THREE.MeshPhysicalMaterial {
+  return new THREE.MeshPhysicalMaterial({
+    color,
+    roughness: 0.36,
+    metalness: 0.48,
+    clearcoat: 0.22,
+    clearcoatRoughness: 0.28,
+    envMapIntensity: 0.88,
+  })
+}
+
+/** Warm machined brass for binding posts, clamps, and slip rings. */
+export function createBrassMaterial(isDark: boolean): THREE.MeshPhysicalMaterial {
+  return new THREE.MeshPhysicalMaterial({
+    color: isDark ? '#D1B36A' : '#B89444',
+    roughness: 0.24,
+    metalness: 0.92,
+    envMapIntensity: 0.95,
+  })
+}
+
+/** Grounded matte laboratory plinth with brushed steel trim. */
+export function createLabPlinth(
+  width: number,
+  depth: number,
+  yPos: number,
+  isDark: boolean,
+  height = 0.22,
+): THREE.Group {
+  const g = new THREE.Group()
+  const baseMat = new THREE.MeshPhysicalMaterial({
+    color: isDark ? '#222C27' : '#D9E2DC',
+    roughness: 0.62,
+    metalness: 0.08,
+    clearcoat: 0.14,
+    clearcoatRoughness: 0.5,
+    envMapIntensity: 0.55,
+  })
+  const trimMat = createBrushedMetalMaterial(isDark ? '#788882' : '#5E6C66')
+  const base = new THREE.Mesh(new THREE.BoxGeometry(width, height, depth), baseMat)
+  base.position.y = yPos
+  const trim = new THREE.Mesh(new THREE.BoxGeometry(width + 0.08, 0.036, depth + 0.08), trimMat)
+  trim.position.y = yPos + height / 2 + 0.015
+  g.add(base, trim)
+  return g
+}
+
 /** Frosted-glass look for orbitals & lone pairs without heavy extra render passes. */
 export function createFrostedOrbitalMaterial(
   color: string | number,

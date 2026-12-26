@@ -11,9 +11,11 @@ import {
   applyStudioDepthFog,
   configureStudioRenderer,
   createAtomMaterial,
+  createBrassMaterial,
   createBrushedMetalMaterial,
   createCopperMaterial,
   createFrostedOrbitalMaterial,
+  createLabPlinth,
   createStudioEnvironment,
   createStudioFloor,
   detectStudioProfile,
@@ -137,6 +139,21 @@ export function PhotoelectricCanvas({
     const copperMat = createCopperMaterial()
     const photonMat = createAtomMaterial(photonHex)
     const elecMat = createAtomMaterial(teal)
+
+    // Grounded lab plinth + twin tube cradle stands + brass binding posts
+    const brassMat = createBrassMaterial(dark)
+    modelGroup.add(createLabPlinth(6.4, 2.8, -1.9, dark))
+    const cradleGeo = new THREE.BoxGeometry(0.28, 0.42, 1.8)
+    const crL = new THREE.Mesh(cradleGeo, metalColMat)
+    crL.position.set(-1.6, -1.58, 0)
+    const crR = new THREE.Mesh(cradleGeo, metalColMat)
+    crR.position.set(1.6, -1.58, 0)
+    const bpGeo = new THREE.CylinderGeometry(0.085, 0.095, 0.18, 22)
+    const bpL = new THREE.Mesh(bpGeo, brassMat)
+    bpL.position.set(-2.6, -1.7, 0.85)
+    const bpR = new THREE.Mesh(bpGeo, brassMat)
+    bpR.position.set(2.6, -1.7, 0.85)
+    modelGroup.add(crL, crR, bpL, bpR)
 
     // Evacuated glass cylinder
     const tube = new THREE.Mesh(

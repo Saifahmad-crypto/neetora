@@ -7,9 +7,11 @@ import {
   applyStudioDepthFog,
   configureStudioRenderer,
   createAtomMaterial,
+  createBrassMaterial,
   createBrushedMetalMaterial,
   createCopperMaterial,
   createFrostedOrbitalMaterial,
+  createLabPlinth,
   createStudioEnvironment,
   createStudioFloor,
   detectStudioProfile,
@@ -132,16 +134,24 @@ export function DaniellCanvas({
     const clIonMat = createAtomMaterial(dark ? '#79A59B' : '#4C7A70')
 
     const beakerX = 2.05
+    const brassMat = createBrassMaterial(dark)
 
-    // Beakers (glass outer shell + solution inside)
-    const bGeo = new THREE.CylinderGeometry(1.18, 1.12, 2.2, 32, 1, true)
-    const bBaseGeo = new THREE.CylinderGeometry(1.12, 1.12, 0.08, 32)
-    const sGeo = new THREE.CylinderGeometry(1.10, 1.07, 1.45, 28)
+    // Grounded lab plinth under both beakers
+    modelGroup.add(createLabPlinth(6.8, 3.0, -1.94, dark))
+
+    // Beakers (glass outer shell + solution inside + glass rim lip)
+    const bGeo = new THREE.CylinderGeometry(1.18, 1.12, 2.2, 36, 1, true)
+    const bBaseGeo = new THREE.CylinderGeometry(1.12, 1.12, 0.08, 36)
+    const sGeo = new THREE.CylinderGeometry(1.10, 1.07, 1.45, 32)
+    const rimGeo = new THREE.TorusGeometry(1.18, 0.042, 12, 40)
 
     const bLeft = new THREE.Mesh(bGeo, glassMat)
     bLeft.position.set(-beakerX, -0.7, 0)
     const bLeftBase = new THREE.Mesh(bBaseGeo, glassMat)
     bLeftBase.position.set(-beakerX, -1.78, 0)
+    const bLeftRim = new THREE.Mesh(rimGeo, glassMat)
+    bLeftRim.rotation.x = Math.PI / 2
+    bLeftRim.position.set(-beakerX, 0.4, 0)
     const sLeft = new THREE.Mesh(sGeo, znSolMat)
     sLeft.position.set(-beakerX, -1.0, 0)
 
@@ -149,9 +159,20 @@ export function DaniellCanvas({
     bRight.position.set(beakerX, -0.7, 0)
     const bRightBase = new THREE.Mesh(bBaseGeo, glassMat)
     bRightBase.position.set(beakerX, -1.78, 0)
+    const bRightRim = new THREE.Mesh(rimGeo, glassMat)
+    bRightRim.rotation.x = Math.PI / 2
+    bRightRim.position.set(beakerX, 0.4, 0)
     const sRight = new THREE.Mesh(sGeo, cuSolMat)
     sRight.position.set(beakerX, -1.0, 0)
-    modelGroup.add(bLeft, bLeftBase, sLeft, bRight, bRightBase, sRight)
+    modelGroup.add(bLeft, bLeftBase, bLeftRim, sLeft, bRight, bRightBase, bRightRim, sRight)
+
+    // Brass electrode clamps on top of electrodes
+    const clampGeo = new THREE.CylinderGeometry(0.11, 0.11, 0.16, 20)
+    const cL = new THREE.Mesh(clampGeo, brassMat)
+    cL.position.set(-beakerX - 0.52, 0.72, 0)
+    const cR = new THREE.Mesh(clampGeo, brassMat)
+    cR.position.set(beakerX + 0.52, 0.72, 0)
+    modelGroup.add(cL, cR)
 
     // Electrodes: Zn (left), Cu (right)
     const eGeo = new THREE.BoxGeometry(0.42, 2.1, 0.14)

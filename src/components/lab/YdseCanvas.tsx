@@ -12,6 +12,7 @@ import {
   configureStudioRenderer,
   createAtomMaterial,
   createBrushedMetalMaterial,
+  createLabPlinth,
   createStudioEnvironment,
   createStudioFloor,
   detectStudioProfile,
@@ -213,6 +214,12 @@ export function YdseCanvas({
     const d3D = mapSlitSepTo3D(p.slitSeparationMm)
     const s1Pos = new THREE.Vector3(slitX, d3D / 2, 0)
     const s2Pos = new THREE.Vector3(slitX, -d3D / 2, 0)
+
+    // Grounded optical bench rail beneath source, slit barrier, and screen
+    const benchW = Math.max(7.2, screenX - sourceX + 1.4)
+    const bench = createLabPlinth(benchW, 2.2, -2.08, dark, 0.18)
+    bench.position.x = (sourceX + screenX) / 2
+    staticGroup.add(bench)
     const pointY3D = mapPointYTo3D(p.pointYmm)
     const pointPos = new THREE.Vector3(screenX - 0.09, pointY3D, 0.06)
 

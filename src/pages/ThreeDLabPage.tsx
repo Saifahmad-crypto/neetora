@@ -86,6 +86,13 @@ import {
   computeMagneticReadout,
   type MagneticParams,
 } from '../data/physics/magneticChargeData'
+import { MoDiagram } from '../components/lab/MoDiagram'
+import {
+  MO_MOLECULES,
+  fillMoElectrons,
+  getMoMolecule,
+  type MoMoleculeId,
+} from '../data/chemistry/moData'
 import { Sn1Sn2EnergyGraph } from '../components/lab/Sn1Sn2EnergyGraph'
 import {
   SN1_CHIRAL_EQUATION,
@@ -176,6 +183,12 @@ const Sn1Sn2Canvas = lazy(() =>
   })),
 )
 
+const MoCanvas = lazy(() =>
+  import('../components/lab/MoCanvas').then((m) => ({
+    default: m.MoCanvas,
+  })),
+)
+
 const MagneticChargeCanvas = lazy(() =>
   import('../components/lab/MagneticChargeCanvas').then((m) => ({
     default: m.MagneticChargeCanvas,
@@ -251,6 +264,7 @@ type SimulatorId =
   | 'orbitals'
   | 'ethane'
   | 'sn1sn2'
+  | 'mo'
 
 export function ThreeDLabPage() {
   const { theme } = useTheme()
@@ -284,7 +298,9 @@ export function ThreeDLabPage() {
               ? 'ethane'
               : simParam === 'sn1sn2'
                 ? 'sn1sn2'
-                : 'vsepr',
+                : simParam === 'mo'
+                  ? 'mo'
+                  : 'vsepr',
   )
 
   // VSEPR state
@@ -344,6 +360,23 @@ export function ThreeDLabPage() {
   const snActiveStep = useMemo(
     () => getActiveMechanismStep(snMech, snProgress),
     [snMech, snProgress],
+  )
+
+  // Molecular Orbitals (MOT) state
+  const [moMolId, setMoMolId] = useState<MoMoleculeId>('N2')
+  const [moElectrons, setMoElectrons] = useState<number>(14)
+  const [moPlaying, setMoPlaying] = useState<boolean>(false)
+  const [moSpeed, setMoSpeed] = useState<0.5 | 1 | 1.5>(1)
+  const moMol = useMemo(() => getMoMolecule(moMolId), [moMolId])
+  const moState = useMemo(
+    () => fillMoElectrons(moMol.usesPiBelowSigma, moElectrons),
+    [moMol, moElectrons],
+  )
+  const moActiveLevel = useMemo(
+    () =>
+      moState.levels.find((l) => l.id === moState.activeLevelId) ??
+      moState.levels[0],
+    [moState],
   )
 
   // Physics: Charge in Magnetic Field state
@@ -593,6 +626,22 @@ export function ThreeDLabPage() {
     }, 45)
     return () => window.clearInterval(id)
   }, [snPlaying, activeSim, snSpeed])
+
+  // Fill Molecular Orbitals electron by electron when playing
+  useEffect(() => {
+    if (!moPlaying || activeSim !== 'mo') return
+    const intervalMs = Math.round(620 / moSpeed)
+    const id = window.setInterval(() => {
+      setMoElectrons((e) => {
+        if (e >= moMol.totalElectrons) {
+          setMoPlaying(false)
+          return e
+        }
+        return e + 1
+      })
+    }, intervalMs)
+    return () => window.clearInterval(id)
+  }, [moPlaying, activeSim, moSpeed, moMol.totalElectrons])
 
   // Animate Ray Optics sweep (object distance or prism incidence angle)
   useEffect(() => {
@@ -1764,6 +1813,109 @@ export function ThreeDLabPage() {
           <span>OH⁻</span>
         </span>
       </div>
+    </div>
+  )
+
+  const moControls = (
+    <div className="space-y-3">
+      {/* Molecule pills: H2, He2, Li2, C2, N2, O2, F2 */}
+      <div className="grid grid-cols-4 gap-1.5">
+        {MO_MOLECULES.map((m) => (
+          <button
+            key={m.id}
+            type="button"
+            onClick={() => {
+              setMoMolId(m.id)
+              setMoElectrons(m.totalElectrons)
+              setMoPlaying(false)
+            }}
+            className={`cursor-pointer rounded-lg border py-1 text-[11px] font-semibold transition-colors ${
+              moMolId === m.id
+                ? 'border-[#087F70] bg-[#D9F0E8] text-[#087F70] dark:border-[#20A889] dark:bg-[#173D33] dark:text-[#20A889]'
+                : 'border-[#D5DFD9] bg-[#F8FAF8] text-[#434D48] dark:border-[#344139] dark:bg-[#111815] dark:text-[#AAB7AE]'
+            }`}
+          >
+            {m.formula}
+          </button>
+        ))}
+      </div>
+
+      {/* Electron filling slider + Play / Pause / Speed */}
+      <div className="rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-2.5 dark:border-[#344139] dark:bg-[#111815]">
+        <div className="mb-1 flex items-center justify-between text-[11px]">
+          <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+            Electrons filled
+          </span>
+          <span className="font-semibold text-[#087F70] dark:text-[#20A889]">
+            {moElectrons} / {moMol.totalElectrons} ({moActiveLevel.label})
+          </span>
+        </div>
+        <input
+          type="range"
+          min={0}
+          max={moMol.totalElectrons}
+          step={1}
+          value={moElectrons}
+          onChange={(e) => {
+            setMoPlaying(false)
+            setMoElectrons(Number(e.target.value))
+          }}
+          aria-label="Electrons filled in molecular orbitals"
+          className="w-full accent-[#087F70] dark:accent-[#20A889]"
+        />
+        <div className="mt-2 flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              if (!moPlaying && moElectrons >= moMol.totalElectrons) setMoElectrons(0)
+              setMoPlaying((p) => !p)
+            }}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#087F70] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#06695C] dark:bg-[#20A889] dark:text-[#111815]"
+          >
+            {moPlaying ? <Pause className="h-3.5 w-3.5" aria-hidden="true" /> : <Play className="h-3.5 w-3.5" aria-hidden="true" />}
+            <span>{moPlaying ? 'Pause' : 'Play'}</span>
+          </button>
+          <div className="flex items-center gap-1">
+            {([0.5, 1, 1.5] as const).map((sp) => (
+              <button
+                key={sp}
+                type="button"
+                onClick={() => setMoSpeed(sp)}
+                className={`cursor-pointer rounded-md px-2 py-1 text-[11px] font-semibold transition-colors ${
+                  moSpeed === sp
+                    ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                    : 'text-[#434D48] dark:text-[#AAB7AE]'
+                }`}
+              >
+                {sp}×
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Synced Energy Level Diagram */}
+      <MoDiagram molecule={moMol} electronsFilled={moElectrons} isDark={isDark} />
+
+      {/* Bond Order & Magnetic Nature */}
+      <dl className="divide-y divide-[#D5DFD9] rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] text-[11px] dark:divide-[#344139] dark:border-[#344139] dark:bg-[#111815]">
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Bond order = (N_b − N_a)/2</dt>
+          <dd className="font-semibold text-[#087F70] dark:text-[#20A889]">{moState.bondOrder.toFixed(1)}</dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Magnetic nature</dt>
+          <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+            {moState.unpairedCount > 0
+              ? `Paramagnetic (${moState.unpairedCount} unpaired)`
+              : 'Diamagnetic'}
+          </dd>
+        </div>
+      </dl>
+
+      <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
+        {moMol.note}
+      </p>
     </div>
   )
 
@@ -3649,6 +3801,7 @@ export function ThreeDLabPage() {
                     setPlaying(false)
                     setIsoPlaying(false)
                     setEthanePlaying(false)
+                    setMoPlaying(false)
                   }}
                   className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                     activeSim === 'sn1sn2'
@@ -3657,6 +3810,23 @@ export function ThreeDLabPage() {
                   }`}
                 >
                   SN1 / SN2
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveSim('mo')
+                    setPlaying(false)
+                    setIsoPlaying(false)
+                    setEthanePlaying(false)
+                    setSnPlaying(false)
+                  }}
+                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                    activeSim === 'mo'
+                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+                  }`}
+                >
+                  MO Theory
                 </button>
               </div>
             )}
@@ -4207,7 +4377,7 @@ export function ThreeDLabPage() {
                         Dihedral: {Math.round(dihedralDeg)}° · {ethaneView === 'newman' ? 'Newman projection' : 'Sawhorse view'} · ΔE = {ETHANE_INFO.barrier}
                       </p>
                     </>
-                  ) : (
+                  ) : activeSim === 'sn1sn2' ? (
                     <>
                       <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
                         {snSpec.label} ·{' '}
@@ -4217,6 +4387,15 @@ export function ThreeDLabPage() {
                       </p>
                       <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
                         {snSpec.rateLaw} · {snSpec.stepsLabel} · {snActiveStep.title}
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                        Molecular Orbitals · {moMol.formula} ({moActiveLevel.label})
+                      </p>
+                      <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                        BO = {moState.bondOrder.toFixed(1)} · {moState.unpairedCount > 0 ? 'Paramagnetic' : 'Diamagnetic'} · {moMol.usesPiBelowSigma ? 'π2p < σ2p₂' : 'σ2p₂ < π2p'}
                       </p>
                     </>
                   )}
@@ -4339,11 +4518,20 @@ export function ThreeDLabPage() {
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
                     />
-                  ) : (
+                  ) : activeSim === 'sn1sn2' ? (
                     <Sn1Sn2Canvas
                       mechanism={snMech}
                       sn1Mode={sn1Mode}
                       progress={snProgress}
+                      isDark={isDark}
+                      resetTrigger={resetTrigger}
+                      autoRotate={autoRotate}
+                    />
+                  ) : (
+                    <MoCanvas
+                      orbitalKind={moActiveLevel.kind}
+                      antibonding={moActiveLevel.antibonding}
+                      activeLabel={moActiveLevel.label}
                       isDark={isDark}
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
@@ -4401,7 +4589,9 @@ export function ThreeDLabPage() {
                         ? orbitalControls
                         : activeSim === 'ethane'
                           ? ethaneControls
-                          : sn1Sn2Controls}
+                          : activeSim === 'sn1sn2'
+                            ? sn1Sn2Controls
+                            : moControls}
             </aside>
 
             {/* Mobile Clean Bottom Sheet */}
@@ -4433,7 +4623,9 @@ export function ThreeDLabPage() {
                               ? `${orbitalSpec.label} · n=${orbitalSpec.n}, l=${orbitalSpec.l}`
                               : activeSim === 'ethane'
                                 ? `Ethane · ${Math.round(dihedralDeg)}° (${classifyEthaneConformation(dihedralDeg)})`
-                                : `${snSpec.label} · ${snActiveStep.title} (${Math.round(snProgress)}%)`}
+                                : activeSim === 'sn1sn2'
+                                  ? `${snSpec.label} · ${snActiveStep.title} (${Math.round(snProgress)}%)`
+                                  : `MOT · ${moMol.formula} (BO ${moState.bondOrder.toFixed(1)})`}
                   </p>
                 </div>
                 {mobileSheetOpen ? (
@@ -4456,7 +4648,9 @@ export function ThreeDLabPage() {
                             ? orbitalControls
                             : activeSim === 'ethane'
                               ? ethaneControls
-                              : sn1Sn2Controls}
+                              : activeSim === 'sn1sn2'
+                                ? sn1Sn2Controls
+                                : moControls}
                 </div>
               )}
             </div>

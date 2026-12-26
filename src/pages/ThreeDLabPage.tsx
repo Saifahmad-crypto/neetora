@@ -13,6 +13,11 @@ import { useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { useTheme } from '../context/ThemeContext'
 import {
+  ROLLING_BODIES,
+  ROTATIONAL_NOTE,
+  computeRollingStats,
+} from '../data/physics/rotationalData'
+import {
   ELECTRIC_FIELD_NOTE,
   computeDipoleReadout,
   type DipoleParams,
@@ -134,6 +139,12 @@ const ElectricFieldCanvas = lazy(() =>
   })),
 )
 
+const RotationalCanvas = lazy(() =>
+  import('../components/lab/RotationalCanvas').then((m) => ({
+    default: m.RotationalCanvas,
+  })),
+)
+
 type LabSubject = 'Chemistry' | 'Physics' | 'Biology'
 type SimulatorId =
   | 'vsepr'
@@ -236,7 +247,7 @@ export function ThreeDLabPage() {
   const magReadout = useMemo(() => computeMagneticReadout(magParams), [magParams])
 
   // Physics simulator switcher & Field of Current state
-  const [physicsSim, setPhysicsSim] = useState<'charge' | 'current' | 'emi' | 'electric'>('charge')
+  const [physicsSim, setPhysicsSim] = useState<'charge' | 'current' | 'emi' | 'electric' | 'rotational'>('charge')
   const [curParams, setCurParams] = useState<CurrentFieldParams>({
     tab: 'straight',
     currentA: 5,
@@ -281,6 +292,22 @@ export function ThreeDLabPage() {
     thetaDeg: 45,
   })
   const dipoleReadout = useMemo(() => computeDipoleReadout(dipoleParams), [dipoleParams])
+
+  // Physics: Rotational Motion race state
+  const [inclineDeg, setInclineDeg] = useState<number>(22)
+  const [rampLengthM, setRampLengthM] = useState<number>(6)
+  const [rotMassKg, setRotMassKg] = useState<number>(1)
+  const [rotRadiusScale, setRotRadiusScale] = useState<number>(1)
+  const [rotTime, setRotTime] = useState<number>(0)
+  const [rotPlaying, setRotPlaying] = useState<boolean>(false)
+  const [rotSlowMo, setRotSlowMo] = useState<boolean>(false)
+  const maxFinishTime = useMemo(
+    () =>
+      Math.max(
+        ...ROLLING_BODIES.map((b) => computeRollingStats(b, inclineDeg, rampLengthM).finishTime),
+      ),
+    [inclineDeg, rampLengthM],
+  )
 
   // Shared UI state
   const [resetTrigger, setResetTrigger] = useState<number>(0)
@@ -371,6 +398,23 @@ export function ThreeDLabPage() {
     }, 45)
     return () => window.clearInterval(id)
   }, [genPlaying, subject, physicsSim, emiTab, genParams.omega])
+
+  // Advance Rotational Motion race clock
+  useEffect(() => {
+    if (!rotPlaying || subject !== 'Physics' || physicsSim !== 'rotational') return
+    const speedFactor = rotSlowMo ? 0.35 : 1
+    const id = window.setInterval(() => {
+      setRotTime((t) => {
+        const next = t + 0.04 * speedFactor
+        if (next >= maxFinishTime + 0.25) {
+          setRotPlaying(false)
+          return maxFinishTime
+        }
+        return next
+      })
+    }, 40)
+    return () => window.clearInterval(id)
+  }, [rotPlaying, subject, physicsSim, rotSlowMo, maxFinishTime])
 
   useEffect(() => {
     const onFsChange = () => {
@@ -1868,6 +1912,105 @@ export function ThreeDLabPage() {
     </div>
   )
 
+  const rotationalControls = (
+    <div className="space-y-3">
+      {/* Play / Pause / Reset / Slow motion */}
+      <div className="flex flex-wrap items-center gap-1.5">
+        <button
+          type="button"
+          onClick={() => {
+            if (rotTime >= maxFinishTime - 0.05) setRotTime(0)
+            setRotPlaying((p) => !p)
+          }}
+          className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-[#087F70] px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-[#06695C] dark:bg-[#20A889] dark:text-[#111815]"
+        >
+          {rotPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+          <span>{rotPlaying ? 'Pause' : 'Play'}</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            setRotPlaying(false)
+            setRotTime(0)
+          }}
+          className="cursor-pointer rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] px-2.5 py-1.5 text-xs font-semibold text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2]"
+        >
+          Reset
+        </button>
+        <button
+          type="button"
+          onClick={() => setRotSlowMo((s) => !s)}
+          aria-pressed={rotSlowMo}
+          className={`cursor-pointer rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+            rotSlowMo
+              ? 'border-[#087F70] bg-[#D9F0E8] text-[#087F70] dark:border-[#20A889] dark:bg-[#173D33] dark:text-[#20A889]'
+              : 'border-[#D5DFD9] bg-[#F8FAF8] text-[#171B1A] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2]'
+          }`}
+        >
+          Slow 0.35×
+        </button>
+      </div>
+
+      {/* Incline, length, plus M & R showing no effect on order */}
+      <div className="grid grid-cols-2 gap-2 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-2.5 text-[11px] dark:border-[#344139] dark:bg-[#111815]">
+        <label>
+          <span className="flex justify-between text-[#434D48] dark:text-[#AAB7AE]">
+            <span>Angle θ</span><strong className="text-[#171B1A] dark:text-[#F1F5F2]">{inclineDeg}°</strong>
+          </span>
+          <input type="range" min={10} max={40} step={2} value={inclineDeg} onChange={(e) => { setRotPlaying(false); setRotTime(0); setInclineDeg(Number(e.target.value)) }} className="mt-1 w-full accent-[#087F70] dark:accent-[#20A889]" />
+        </label>
+        <label>
+          <span className="flex justify-between text-[#434D48] dark:text-[#AAB7AE]">
+            <span>Length L</span><strong className="text-[#171B1A] dark:text-[#F1F5F2]">{rampLengthM} m</strong>
+          </span>
+          <input type="range" min={3} max={10} step={1} value={rampLengthM} onChange={(e) => { setRotPlaying(false); setRotTime(0); setRampLengthM(Number(e.target.value)) }} className="mt-1 w-full accent-[#087F70] dark:accent-[#20A889]" />
+        </label>
+        <label>
+          <span className="flex justify-between text-[#434D48] dark:text-[#AAB7AE]">
+            <span>Mass M</span><strong className="text-[#171B1A] dark:text-[#F1F5F2]">{rotMassKg} kg</strong>
+          </span>
+          <input type="range" min={1} max={5} step={1} value={rotMassKg} onChange={(e) => setRotMassKg(Number(e.target.value))} className="mt-1 w-full accent-[#087F70] dark:accent-[#20A889]" />
+        </label>
+        <label>
+          <span className="flex justify-between text-[#434D48] dark:text-[#AAB7AE]">
+            <span>Radius R</span><strong className="text-[#171B1A] dark:text-[#F1F5F2]">{rotRadiusScale.toFixed(1)}×</strong>
+          </span>
+          <input type="range" min={0.8} max={1.3} step={0.1} value={rotRadiusScale} onChange={(e) => setRotRadiusScale(Number(e.target.value))} className="mt-1 w-full accent-[#087F70] dark:accent-[#20A889]" />
+        </label>
+      </div>
+
+      {/* Finishing Order Table */}
+      <div className="divide-y divide-[#D5DFD9] rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] text-[11px] dark:divide-[#344139] dark:border-[#344139] dark:bg-[#111815]">
+        {ROLLING_BODIES.map((b) => {
+          const { accel, finishTime } = computeRollingStats(b, inclineDeg, rampLengthM)
+          return (
+            <div key={b.id} className="flex items-center justify-between gap-2 px-3 py-1.5">
+              <div className="flex items-center gap-2">
+                <span className="font-bold text-[#087F70] dark:text-[#20A889]">#{b.rank}</span>
+                <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: isDark ? b.colorDark : b.colorLight }} />
+                <div>
+                  <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{b.name}</span>
+                  <span className="ml-1.5 text-[10px] text-[#4A544F] dark:text-[#849188]">I = {b.iFormula}</span>
+                </div>
+              </div>
+              <div className="text-right text-[10px] text-[#434D48] dark:text-[#AAB7AE]">
+                <div>a = {accel.toFixed(2)} m/s²</div>
+                <div>t = {finishTime.toFixed(2)} s</div>
+              </div>
+            </div>
+          )
+        })}
+      </div>
+
+      <p className="text-[11px] font-medium text-[#171B1A] dark:text-[#F1F5F2]">
+        Formula: a = g sinθ / (1 + I/MR²)
+      </p>
+      <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
+        {ROTATIONAL_NOTE}
+      </p>
+    </div>
+  )
+
   return (
     <AppShell title="3D Lab" hideDefaultHeader hideFloatingFab>
       <div className="mt-3 space-y-3">
@@ -1926,6 +2069,17 @@ export function ThreeDLabPage() {
                   }`}
                 >
                   Electric Field
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPhysicsSim('rotational')}
+                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                    physicsSim === 'rotational'
+                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+                  }`}
+                >
+                  Rotational
                 </button>
               </div>
             )}
@@ -2102,7 +2256,7 @@ export function ThreeDLabPage() {
                           : `emf = ${genReadout.emf.toFixed(1)} V · ${classifyCoilAngle(genAngleDeg)}`}
                       </p>
                     </>
-                  ) : (
+                  ) : physicsSim === 'electric' ? (
                     <>
                       <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
                         Electric Field &amp; Dipole · {elecMode === 'single' ? 'Single +q' : elecMode === 'like' ? 'Two like (+q, +q)' : `${dipoleReadout.equilibrium}`}
@@ -2111,6 +2265,15 @@ export function ThreeDLabPage() {
                         {elecMode === 'dipole'
                           ? `θ = ${dipoleParams.thetaDeg}° · p = ${dipoleReadout.dipoleP.toFixed(1)} · τ = ${dipoleReadout.torque.toFixed(2)}`
                           : '3D Coulomb field lines'}
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                        Rotational Motion · Rolling Race
+                      </p>
+                      <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                        θ = {inclineDeg}° · L = {rampLengthM} m · t = {rotTime.toFixed(2)} s (M &amp; R cancel out)
                       </p>
                     </>
                   )}
@@ -2202,11 +2365,22 @@ export function ThreeDLabPage() {
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
                     />
-                  ) : (
+                  ) : physicsSim === 'electric' ? (
                     <ElectricFieldCanvas
                       mode={elecMode}
                       separation={likeSep}
                       dipoleParams={dipoleParams}
+                      isDark={isDark}
+                      resetTrigger={resetTrigger}
+                      autoRotate={autoRotate}
+                    />
+                  ) : (
+                    <RotationalCanvas
+                      inclineDeg={inclineDeg}
+                      lengthM={rampLengthM}
+                      massKg={rotMassKg}
+                      radiusScale={rotRadiusScale}
+                      simTime={rotTime}
                       isDark={isDark}
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
@@ -2228,7 +2402,9 @@ export function ThreeDLabPage() {
                   ? currentFieldControls
                   : physicsSim === 'emi'
                     ? emiControls
-                    : electricControls}
+                    : physicsSim === 'electric'
+                      ? electricControls
+                      : rotationalControls}
             </aside>
 
             <div className="rounded-xl border border-[#D5DFD9] bg-white lg:hidden dark:border-[#344139] dark:bg-[#19221E]">
@@ -2251,7 +2427,9 @@ export function ThreeDLabPage() {
                           ? emiTab === 'faraday'
                             ? `Faraday · ${magnetPole}-pole`
                             : `AC Gen · emf = ${genReadout.emf.toFixed(1)} V`
-                          : `Electric · ${elecMode}`}
+                          : physicsSim === 'electric'
+                            ? `Electric · ${elecMode}`
+                            : `Rolling race · t = ${rotTime.toFixed(2)} s`}
                   </p>
                 </div>
                 {mobileSheetOpen ? (
@@ -2268,7 +2446,9 @@ export function ThreeDLabPage() {
                       ? currentFieldControls
                       : physicsSim === 'emi'
                         ? emiControls
-                        : electricControls}
+                        : physicsSim === 'electric'
+                          ? electricControls
+                          : rotationalControls}
                 </div>
               )}
             </div>

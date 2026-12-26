@@ -33,6 +33,7 @@ export type LabSimKey =
   | 'photoelectric'
   | 'bohr'
   | 'projectile'
+  | 'orbits'
 
 export interface LabCatalogEntry {
   id: LabSimKey
@@ -294,6 +295,15 @@ export const LAB_CATALOG: LabCatalogEntry[] = [
     subtitle: 'Range, height, velocity components & string-cut tangent',
     classLevel: '11',
     keywords: ['projectile', 'range', 'height', 'circular', 'centripetal', 'tangent', 'string cut'],
+  },
+  {
+    id: 'orbits',
+    subject: 'Physics',
+    unit: 'Mechanics & Modern',
+    title: 'Satellite Orbits',
+    subtitle: 'Fall, circular, elliptical & escape paths, Kepler areas & energy',
+    classLevel: '11',
+    keywords: ['orbit', 'satellite', 'kepler', 'escape velocity', 'gravitation', 'elliptical', 'period'],
   },
   {
     id: 'pn',

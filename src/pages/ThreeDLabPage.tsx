@@ -12,6 +12,11 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { useTheme } from '../context/ThemeContext'
+import { OrbitEnergyGraph } from '../components/lab/OrbitEnergyGraph'
+import {
+  ORBIT_NOTE,
+  computeOrbitReadout,
+} from '../data/physics/orbitData'
 import {
   CIRCULAR_NOTE,
   PROJECTILE_NOTE,
@@ -384,6 +389,12 @@ const ProjectileCanvas = lazy(() =>
   })),
 )
 
+const OrbitCanvas = lazy(() =>
+  import('../components/lab/OrbitCanvas').then((m) => ({
+    default: m.OrbitCanvas,
+  })),
+)
+
 type LabSubject = 'Chemistry' | 'Physics' | 'Biology'
 type SimulatorId =
   | 'vsepr'
@@ -668,6 +679,7 @@ export function ThreeDLabPage() {
     | 'photoelectric'
     | 'bohr'
     | 'projectile'
+    | 'orbits'
   >('charge')
 
   // Physics: Photoelectric Effect state
@@ -714,6 +726,14 @@ export function ThreeDLabPage() {
     () => computeProjectile(projSpeed, projAngle, projG),
     [projSpeed, projAngle, projG],
   )
+
+  // Physics: Satellite Orbits state
+  const [orbitVRatio, setOrbitVRatio] = useState<number>(1.0)
+  const [orbitTheta, setOrbitTheta] = useState<number>(0)
+  const [orbitKepler, setOrbitKepler] = useState<boolean>(true)
+  const [orbitPlaying, setOrbitPlaying] = useState<boolean>(true)
+  const [orbitSpeed, setOrbitSpeed] = useState<0.5 | 1 | 1.5>(1)
+  const orbitReadout = useMemo(() => computeOrbitReadout(orbitVRatio), [orbitVRatio])
 
   // Physics: PN Junction state
   const [pnMode, setPnMode] = useState<PnMode>('diode')
@@ -1120,6 +1140,15 @@ export function ThreeDLabPage() {
     }, 45)
     return () => window.clearInterval(id)
   }, [projPlaying, subject, physicsSim, projTab, projPlaySpeed, projReadout.timeOfFlight, circCut])
+
+  // Animate Satellite Orbit anomaly
+  useEffect(() => {
+    if (!orbitPlaying || subject !== 'Physics' || physicsSim !== 'orbits') return
+    const id = window.setInterval(() => {
+      setOrbitTheta((a) => (a + 0.04 * orbitSpeed) % (Math.PI * 200))
+    }, 45)
+    return () => window.clearInterval(id)
+  }, [orbitPlaying, subject, physicsSim, orbitSpeed])
 
   // Update induced EMF deflection from magnet velocity & pole
   useEffect(() => {
@@ -5142,6 +5171,109 @@ export function ThreeDLabPage() {
     </div>
   )
 
+  const orbitControls = (
+    <div className="space-y-3">
+      {/* Quick orbit presets */}
+      <div className="grid grid-cols-4 gap-1">
+        {([
+          { label: 'Fall', v: 0.62 },
+          { label: 'Circle', v: 1.0 },
+          { label: 'Ellipse', v: 1.18 },
+          { label: 'Escape', v: 1.46 },
+        ] as const).map((p) => (
+          <button
+            key={p.label}
+            type="button"
+            onClick={() => setOrbitVRatio(p.v)}
+            className={`cursor-pointer rounded-lg border py-1 text-[11px] font-semibold transition-colors ${
+              Math.abs(orbitVRatio - p.v) < 0.04
+                ? 'border-[#087F70] bg-[#D9F0E8] text-[#087F70] dark:border-[#20A889] dark:bg-[#173D33] dark:text-[#20A889]'
+                : 'border-[#D5DFD9] bg-[#F8FAF8] text-[#434D48] dark:border-[#344139] dark:bg-[#111815] dark:text-[#AAB7AE]'
+            }`}
+          >
+            {p.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Play / Pause / Speed */}
+      <div className="flex items-center justify-between gap-2 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-2 dark:border-[#344139] dark:bg-[#111815]">
+        <button
+          type="button"
+          onClick={() => setOrbitPlaying((p) => !p)}
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#087F70] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#06695C] dark:bg-[#20A889] dark:text-[#111815]"
+        >
+          {orbitPlaying ? <Pause className="h-3.5 w-3.5" aria-hidden="true" /> : <Play className="h-3.5 w-3.5" aria-hidden="true" />}
+          <span>{orbitPlaying ? 'Pause' : 'Play'}</span>
+        </button>
+        <div className="flex items-center gap-1">
+          {([0.5, 1, 1.5] as const).map((sp) => (
+            <button
+              key={sp}
+              type="button"
+              onClick={() => setOrbitSpeed(sp)}
+              className={`cursor-pointer rounded-md px-2 py-1 text-[11px] font-semibold transition-colors ${
+                orbitSpeed === sp
+                  ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                  : 'text-[#434D48] dark:text-[#AAB7AE]'
+              }`}
+            >
+              {sp}×
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Launch speed slider + Kepler toggle */}
+      <div className="space-y-2 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-2.5 dark:border-[#344139] dark:bg-[#111815]">
+        <label className="block">
+          <div className="mb-0.5 flex justify-between text-[11px]">
+            <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">Launch speed (v / v₀)</span>
+            <span className="font-semibold text-[#087F70] dark:text-[#20A889]">{orbitVRatio.toFixed(2)} v₀ ({orbitReadout.vKmS.toFixed(2)} km/s)</span>
+          </div>
+          <input type="range" min={0.45} max={1.6} step={0.01} value={orbitVRatio} onChange={(e) => setOrbitVRatio(Number(e.target.value))} className="w-full accent-[#087F70] dark:accent-[#20A889]" />
+        </label>
+        <button
+          type="button"
+          onClick={() => setOrbitKepler((k) => !k)}
+          aria-pressed={orbitKepler}
+          className={`w-full cursor-pointer rounded-lg border py-1.5 text-[11px] font-semibold transition-colors ${
+            orbitKepler
+              ? 'border-[#087F70] bg-[#D9F0E8] text-[#087F70] dark:border-[#20A889] dark:bg-[#173D33] dark:text-[#20A889]'
+              : 'border-[#D5DFD9] bg-white text-[#434D48] dark:border-[#344139] dark:bg-[#19221E] dark:text-[#AAB7AE]'
+          }`}
+        >
+          Kepler&apos;s Equal Areas: {orbitKepler ? 'ON' : 'OFF'}
+        </button>
+      </div>
+
+      {/* Energy Graph */}
+      <OrbitEnergyGraph orbit={orbitReadout} isDark={isDark} />
+
+      {/* Readouts */}
+      <dl className="divide-y divide-[#D5DFD9] rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] text-[11px] dark:divide-[#344139] dark:border-[#344139] dark:bg-[#111815]">
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Path</dt>
+          <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{orbitReadout.label}</dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Orbital speed (√GM/r)</dt>
+          <dd className="font-semibold text-[#087F70] dark:text-[#20A889]">{orbitReadout.vKmS.toFixed(2)} km/s</dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Period (T)</dt>
+          <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+            {orbitReadout.periodMin ? `${orbitReadout.periodMin.toFixed(1)} min` : '—'}
+          </dd>
+        </div>
+      </dl>
+
+      <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
+        {ORBIT_NOTE}
+      </p>
+    </div>
+  )
+
   return (
     <AppShell title="3D Lab" hideDefaultHeader hideFloatingFab>
       <div className="mt-3 space-y-3">
@@ -5295,7 +5427,7 @@ export function ThreeDLabPage() {
                         {bohrReadout.seriesName} ({bohrReadout.region}) · ΔE = {bohrReadout.deltaEEv.toFixed(2)} eV · λ = {Math.round(bohrReadout.wavelengthNm)} nm
                       </p>
                     </>
-                  ) : (
+                  ) : physicsSim === 'projectile' ? (
                     <>
                       <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
                         {projTab === 'projectile'
@@ -5306,6 +5438,15 @@ export function ThreeDLabPage() {
                         {projTab === 'projectile'
                           ? `R = ${projReadout.range.toFixed(1)} m · H = ${projReadout.maxHeight.toFixed(1)} m · g = ${projG.toFixed(1)} m/s²`
                           : 'v tangent · a_c toward centre'}
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                        Satellite Orbits · {orbitReadout.label}
+                      </p>
+                      <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                        v = {orbitVRatio.toFixed(2)} v₀ ({orbitReadout.vKmS.toFixed(2)} km/s) · {orbitReadout.periodMin ? `T = ${orbitReadout.periodMin.toFixed(1)} min` : 'Unbound / falls'}
                       </p>
                     </>
                   )}
@@ -5485,7 +5626,7 @@ export function ThreeDLabPage() {
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
                     />
-                  ) : (
+                  ) : physicsSim === 'projectile' ? (
                     <ProjectileCanvas
                       tab={projTab}
                       speed={projSpeed}
@@ -5495,6 +5636,15 @@ export function ThreeDLabPage() {
                       circAngle={circAngle}
                       stringCut={circCut}
                       cutTime={circCutTime}
+                      isDark={isDark}
+                      resetTrigger={resetTrigger}
+                      autoRotate={autoRotate}
+                    />
+                  ) : (
+                    <OrbitCanvas
+                      vRatio={orbitVRatio}
+                      thetaRad={orbitTheta}
+                      showKeplerAreas={orbitKepler}
                       isDark={isDark}
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
@@ -5548,7 +5698,9 @@ export function ThreeDLabPage() {
                                   ? photoelectricControls
                                   : physicsSim === 'bohr'
                                     ? bohrControls
-                                    : projectileControls}
+                                    : physicsSim === 'projectile'
+                                      ? projectileControls
+                                      : orbitControls}
             </aside>
 
             <div className="rounded-xl border border-[#D5DFD9] bg-white lg:hidden dark:border-[#344139] dark:bg-[#19221E]">
@@ -5593,9 +5745,11 @@ export function ThreeDLabPage() {
                                         ? `PE · KE = ${peReadout.keMaxEv.toFixed(2)} eV`
                                         : physicsSim === 'bohr'
                                           ? `Bohr · ${bohrReadout.seriesName}`
-                                          : projTab === 'projectile'
+                                          : projTab === 'projectile' && physicsSim === 'projectile'
                                             ? `Proj · R = ${projReadout.range.toFixed(1)} m`
-                                            : `Circular · ${circCut ? 'Cut' : 'Orbiting'}`}
+                                            : physicsSim === 'projectile'
+                                              ? `Circular · ${circCut ? 'Cut' : 'Orbiting'}`
+                                              : `Orbit · ${orbitVRatio.toFixed(2)} v₀`}
                   </p>
                 </div>
                 {mobileSheetOpen ? (
@@ -5628,7 +5782,9 @@ export function ThreeDLabPage() {
                                       ? photoelectricControls
                                       : physicsSim === 'bohr'
                                         ? bohrControls
-                                        : projectileControls}
+                                        : physicsSim === 'projectile'
+                                          ? projectileControls
+                                          : orbitControls}
                 </div>
               )}
             </div>

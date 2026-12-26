@@ -37,6 +37,7 @@ export function BioAtlasGlbView({
   const [selectedPartId, setSelectedPartId] = useState<string | null>(null)
   const [playing, setPlaying] = useState<boolean>(true)
   const [showLabels, setShowLabels] = useState<boolean>(true)
+  const [showHint, setShowHint] = useState<boolean>(true)
   const [resetTrigger, setResetTrigger] = useState<number>(0)
   const [anchors, setAnchors] = useState<LeaderAnchor[]>([])
   const [editMode, setEditMode] = useState<boolean>(false)
@@ -87,6 +88,37 @@ export function BioAtlasGlbView({
   }
 
   const palette = useMemo(() => getBioAtlasPalette(labStyle, isDark), [labStyle, isDark])
+  useEffect(() => {
+    const t = window.setTimeout(() => setShowHint(false), 3500)
+    return () => window.clearTimeout(t)
+  }, [organ.id])
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return
+      if (e.key === 'r' || e.key === 'R') {
+        setSelectedPartId(null)
+        setResetTrigger((n) => n + 1)
+      } else if (e.key === 'l' || e.key === 'L') {
+        setShowLabels((v) => !v)
+      } else if (e.key === ' ') {
+        e.preventDefault()
+        setPlaying((p) => !p)
+      } else if (e.key === 'ArrowRight' && selectedPartId) {
+        const idx = organ.parts.findIndex((p) => p.id === selectedPartId)
+        const next = organ.parts[(idx + 1) % organ.parts.length]
+        if (next) setSelectedPartId(next.id)
+      } else if (e.key === 'ArrowLeft' && selectedPartId) {
+        const idx = organ.parts.findIndex((p) => p.id === selectedPartId)
+        const prev = organ.parts[(idx - 1 + organ.parts.length) % organ.parts.length]
+        if (prev) setSelectedPartId(prev.id)
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [organ.id, organ.parts, selectedPartId])
+
   const selectedPart = selectedPartId ? organ.parts.find((p) => p.id === selectedPartId) ?? null : null
   const selectedPyqs = selectedPart
     ? selectedPart.pyqs ?? (selectedPart.pyq ? [selectedPart.pyq] : [])
@@ -301,6 +333,12 @@ export function BioAtlasGlbView({
       </header>
 
       <div className="flex-1" />
+
+      {showHint && !selectedPart && (
+        <div className="pointer-events-none relative z-10 mx-auto mb-2 rounded-full border border-black/10 bg-black/55 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-md dark:border-white/15">
+          Drag to rotate · Pinch to zoom · Double-tap to zoom
+        </div>
+      )}
 
       {/* Bottom Named-Part Tour Bar */}
       <footer className={`relative z-10 px-3 pb-3 sm:px-5 sm:pb-4 transition-opacity ${selectedPart ? 'pointer-events-none opacity-0' : 'opacity-100'}`}>

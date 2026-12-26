@@ -66,6 +66,7 @@ export function BioGlbCanvas({
   const [loading, setLoading] = useState(true)
   const [loadProgress, setLoadProgress] = useState(0)
   const [loadError, setLoadError] = useState<string | null>(null)
+  const [retryTick, setRetryTick] = useState(0)
 
   const cbRef = useRef({ onSelectPart, onAnchorsUpdate, onUpdateAnchor })
   cbRef.current = { onSelectPart, onAnchorsUpdate, onUpdateAnchor }
@@ -417,7 +418,7 @@ export function BioGlbCanvas({
       cancelled = true
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [organ.modelUrl])
+  }, [organ.modelUrl, retryTick])
 
   useEffect(() => {
     applyStyle(getBioAtlasPalette(labStyle, isDark))
@@ -511,8 +512,15 @@ export function BioGlbCanvas({
         </div>
       )}
       {loadError && (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-6 text-center text-xs text-red-500">
-          {loadError}
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-6 text-center text-xs text-red-500">
+          <span>{loadError}</span>
+          <button
+            type="button"
+            onClick={() => setRetryTick((n) => n + 1)}
+            className="cursor-pointer rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-1.5 font-semibold text-red-600 hover:bg-red-500/20 dark:text-red-300"
+          >
+            Retry
+          </button>
         </div>
       )}
     </div>

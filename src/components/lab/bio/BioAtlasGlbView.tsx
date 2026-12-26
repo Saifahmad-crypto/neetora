@@ -1,4 +1,4 @@
-import { ArrowLeft, Camera, Check, ChevronLeft, ChevronRight, Eye, EyeOff, Maximize2, Minimize2, Pause, Play, RotateCcw, Share2, X } from 'lucide-react'
+import { ArrowLeft, Camera, Check, ChevronLeft, ChevronRight, Eye, EyeOff, Keyboard, Maximize2, Minimize2, Pause, Play, RotateCcw, Share2, X } from 'lucide-react'
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import { getBioAtlasPalette } from '../../../data/biology/bioAtlasTheme'
 import type { BioOrganConfig } from '../../../data/biology/bioOrgansData'
@@ -386,6 +386,15 @@ export function BioAtlasGlbView({
             className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border backdrop-blur-md"
           >
             <RotateCcw className="h-3.5 w-3.5" />
+          </button>
+          <button
+            type="button"
+            aria-label="Keyboard shortcuts: R Reset, L Labels, Space Play/Pause, Left/Right Prev/Next"
+            title="Shortcuts: R Reset · L Labels · Space Play/Pause · ←/→ Prev/Next"
+            style={{ backgroundColor: palette.uiSurface, borderColor: palette.uiBorder, color: palette.uiMuted }}
+            className="hidden h-7 w-7 cursor-help items-center justify-center rounded-full border backdrop-blur-md sm:inline-flex"
+          >
+            <Keyboard className="h-3.5 w-3.5" />
           </button>
           <button
             type="button"

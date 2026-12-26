@@ -18,6 +18,7 @@ export function LabGalleryHub({ recentIds, onSelectSim }: LabGalleryHubProps) {
   const [query, setQuery] = useState('')
   const [subject, setSubject] = useState<LabSubjectFilter>('All')
   const [classFilter, setClassFilter] = useState<LabClassFilter>('All')
+  const [onlySaved, setOnlySaved] = useState(false)
   const [favorites, setFavorites] = useState<LabSimKey[]>(() => {
     try {
       const raw = window.localStorage.getItem('neetora_3d_favorites')
@@ -45,6 +46,7 @@ export function LabGalleryHub({ recentIds, onSelectSim }: LabGalleryHubProps) {
     return LAB_CATALOG.filter((entry) => {
       if (subject !== 'All' && entry.subject !== subject) return false
       if (classFilter !== 'All' && entry.classLevel !== classFilter) return false
+      if (onlySaved && !favorites.includes(entry.id)) return false
       if (!q) return true
       return (
         entry.title.toLowerCase().includes(q) ||
@@ -153,6 +155,19 @@ export function LabGalleryHub({ recentIds, onSelectSim }: LabGalleryHubProps) {
                 </button>
               ))}
             </div>
+
+            <button
+              type="button"
+              onClick={() => setOnlySaved((v) => !v)}
+              className={`inline-flex cursor-pointer items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition-colors ${
+                onlySaved
+                  ? 'border-amber-400 bg-amber-50 text-amber-700 dark:border-amber-500/50 dark:bg-amber-950/40 dark:text-amber-300'
+                  : 'border-[#D5DFD9] bg-white text-[#434D48] hover:text-[#171B1A] dark:border-[#344139] dark:bg-[#19221E] dark:text-[#AAB7AE]'
+              }`}
+            >
+              <Star className={`h-3 w-3 ${onlySaved ? 'fill-amber-400 text-amber-500' : ''}`} />
+              Saved{favorites.length > 0 ? ` (${favorites.length})` : ''}
+            </button>
           </div>
         </div>
       </div>
@@ -265,7 +280,11 @@ export function LabGalleryHub({ recentIds, onSelectSim }: LabGalleryHubProps) {
                           onClick={() => onSelectSim(entry.id)}
                           className="group flex cursor-pointer flex-col justify-between gap-2 rounded-xl border border-[#D5DFD9] bg-white p-3.5 text-left transition-all hover:border-[#087F70] hover:shadow-sm dark:border-[#344139] dark:bg-[#19221E] dark:hover:border-[#20A889]"
                         >
-                          {getBioOrgan(entry.id) && (
+                          {(getBioOrgan(entry.id) ||
+                            entry.id === 'dna' ||
+                            entry.id === 'cell-division' ||
+                            entry.id === 'muscle-contraction' ||
+                            entry.id === 'nerve-impulse') && (
                             <div className="mb-1 h-32 w-full overflow-hidden rounded-lg bg-[#EEF4F0] dark:bg-[#111815]">
                               <img
                                 src={`/thumbnails/${entry.id}.png`}

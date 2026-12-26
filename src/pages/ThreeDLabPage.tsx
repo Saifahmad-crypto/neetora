@@ -87,6 +87,11 @@ import {
   type MagneticParams,
 } from '../data/physics/magneticChargeData'
 import {
+  HBOND_MODES,
+  getHBondSpec,
+  type HBondMode,
+} from '../data/chemistry/hbondData'
+import {
   DANIELL_E0_CELL,
   DANIELL_NOTE,
   computeDaniellReadout,
@@ -200,6 +205,12 @@ const DaniellCanvas = lazy(() =>
   })),
 )
 
+const HBondCanvas = lazy(() =>
+  import('../components/lab/HBondCanvas').then((m) => ({
+    default: m.HBondCanvas,
+  })),
+)
+
 const MagneticChargeCanvas = lazy(() =>
   import('../components/lab/MagneticChargeCanvas').then((m) => ({
     default: m.MagneticChargeCanvas,
@@ -277,6 +288,7 @@ type SimulatorId =
   | 'sn1sn2'
   | 'mo'
   | 'daniell'
+  | 'hbond'
 
 export function ThreeDLabPage() {
   const { theme } = useTheme()
@@ -314,7 +326,9 @@ export function ThreeDLabPage() {
                   ? 'mo'
                   : simParam === 'daniell'
                     ? 'daniell'
-                    : 'vsepr',
+                    : simParam === 'hbond'
+                      ? 'hbond'
+                      : 'vsepr',
   )
 
   // VSEPR state
@@ -402,6 +416,10 @@ export function ThreeDLabPage() {
     () => computeDaniellReadout(daniellExtV),
     [daniellExtV],
   )
+
+  // Hydrogen Bonding state
+  const [hbondMode, setHbondMode] = useState<HBondMode>('ice')
+  const hbondSpec = useMemo(() => getHBondSpec(hbondMode), [hbondMode])
 
   // Physics: Charge in Magnetic Field state
   const [magParams, setMagParams] = useState<MagneticParams>({
@@ -2047,6 +2065,62 @@ export function ThreeDLabPage() {
       <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
         {DANIELL_NOTE}
       </p>
+    </div>
+  )
+
+  const hbondControls = (
+    <div className="space-y-3">
+      {/* Mode selector */}
+      <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-1 dark:border-[#344139] dark:bg-[#111815]">
+        {HBOND_MODES.map((m) => (
+          <button
+            key={m.id}
+            type="button"
+            onClick={() => setHbondMode(m.id)}
+            className={`cursor-pointer rounded-lg py-1.5 text-[11px] font-semibold transition-colors ${
+              hbondMode === m.id
+                ? 'bg-[#087F70] text-white dark:bg-[#20A889] dark:text-[#111815]'
+                : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+            }`}
+          >
+            {m.shortLabel}
+          </button>
+        ))}
+      </div>
+
+      <dl className="divide-y divide-[#D5DFD9] rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] text-[11px] dark:divide-[#344139] dark:border-[#344139] dark:bg-[#111815]">
+        <div className="px-3 py-2">
+          <dt className="text-[#4A544F] dark:text-[#849188]">System</dt>
+          <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{hbondSpec.label}</dd>
+        </div>
+        <div className="px-3 py-2">
+          <dt className="text-[#4A544F] dark:text-[#849188]">H-Bond Type</dt>
+          <dd className="font-semibold text-[#087F70] dark:text-[#20A889]">{hbondSpec.bondType}</dd>
+        </div>
+        <div className="px-3 py-2">
+          <dt className="text-[#4A544F] dark:text-[#849188]">Structure</dt>
+          <dd className="leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">{hbondSpec.summary}</dd>
+        </div>
+        <div className="px-3 py-2">
+          <dt className="text-[#4A544F] dark:text-[#849188]">NCERT Key Fact</dt>
+          <dd className="font-medium leading-relaxed text-[#171B1A] dark:text-[#F1F5F2]">{hbondSpec.keyFact}</dd>
+        </div>
+      </dl>
+
+      <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+        <span className="inline-flex items-center gap-1">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#B4652A] dark:bg-[#E09A63]" />
+          <span>Dashed H-bond</span>
+        </span>
+        <span className="inline-flex items-center gap-1">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#B24A42] dark:bg-[#CF6B62]" />
+          <span>O</span>
+        </span>
+        <span className="inline-flex items-center gap-1">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#087F70] dark:bg-[#20A889]" />
+          <span>F</span>
+        </span>
+      </div>
     </div>
   )
 
@@ -3978,6 +4052,25 @@ export function ThreeDLabPage() {
                 >
                   Daniell Cell
                 </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveSim('hbond')
+                    setPlaying(false)
+                    setIsoPlaying(false)
+                    setEthanePlaying(false)
+                    setSnPlaying(false)
+                    setMoPlaying(false)
+                    setDaniellPlaying(false)
+                  }}
+                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                    activeSim === 'hbond'
+                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+                  }`}
+                >
+                  H-Bonding
+                </button>
               </div>
             )}
           </div>
@@ -4548,13 +4641,22 @@ export function ThreeDLabPage() {
                         BO = {moState.bondOrder.toFixed(1)} · {moState.unpairedCount > 0 ? 'Paramagnetic' : 'Diamagnetic'} · {moMol.usesPiBelowSigma ? 'π2p < σ2p₂' : 'σ2p₂ < π2p'}
                       </p>
                     </>
-                  ) : (
+                  ) : activeSim === 'daniell' ? (
                     <>
                       <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
                         Daniell Cell · E° = 1.10 V ({daniellReadout.modeTitle})
                       </p>
                       <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
                         V_ext = {daniellExtV.toFixed(2)} V · {daniellReadout.electronFlowLabel}
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                        Hydrogen Bonding · {hbondSpec.label}
+                      </p>
+                      <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                        {hbondSpec.bondType} H-bonding
                       </p>
                     </>
                   )}
@@ -4695,10 +4797,17 @@ export function ThreeDLabPage() {
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
                     />
-                  ) : (
+                  ) : activeSim === 'daniell' ? (
                     <DaniellCanvas
                       extVoltageV={daniellExtV}
                       animPhase={daniellPhase}
+                      isDark={isDark}
+                      resetTrigger={resetTrigger}
+                      autoRotate={autoRotate}
+                    />
+                  ) : (
+                    <HBondCanvas
+                      mode={hbondMode}
                       isDark={isDark}
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
@@ -4760,7 +4869,9 @@ export function ThreeDLabPage() {
                             ? sn1Sn2Controls
                             : activeSim === 'mo'
                               ? moControls
-                              : daniellControls}
+                              : activeSim === 'daniell'
+                                ? daniellControls
+                                : hbondControls}
             </aside>
 
             {/* Mobile Clean Bottom Sheet */}
@@ -4796,7 +4907,9 @@ export function ThreeDLabPage() {
                                   ? `${snSpec.label} · ${snActiveStep.title} (${Math.round(snProgress)}%)`
                                   : activeSim === 'mo'
                                     ? `MOT · ${moMol.formula} (BO ${moState.bondOrder.toFixed(1)})`
-                                    : `Daniell · V_ext = ${daniellExtV.toFixed(2)} V`}
+                                    : activeSim === 'daniell'
+                                      ? `Daniell · V_ext = ${daniellExtV.toFixed(2)} V`
+                                      : `H-Bonding · ${hbondSpec.shortLabel}`}
                   </p>
                 </div>
                 {mobileSheetOpen ? (
@@ -4823,7 +4936,9 @@ export function ThreeDLabPage() {
                                 ? sn1Sn2Controls
                                 : activeSim === 'mo'
                                   ? moControls
-                                  : daniellControls}
+                                  : activeSim === 'daniell'
+                                    ? daniellControls
+                                    : hbondControls}
                 </div>
               )}
             </div>

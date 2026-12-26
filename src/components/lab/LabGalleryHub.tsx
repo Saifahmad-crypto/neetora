@@ -1,4 +1,4 @@
-import { Search, ArrowRight, Clock, Play } from 'lucide-react'
+import { Search, ArrowRight, Clock, Play, Star } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { getBioOrgan } from '../../data/biology/bioOrgansData'
 import {
@@ -18,6 +18,27 @@ export function LabGalleryHub({ recentIds, onSelectSim }: LabGalleryHubProps) {
   const [query, setQuery] = useState('')
   const [subject, setSubject] = useState<LabSubjectFilter>('All')
   const [classFilter, setClassFilter] = useState<LabClassFilter>('All')
+  const [favorites, setFavorites] = useState<LabSimKey[]>(() => {
+    try {
+      const raw = window.localStorage.getItem('neetora_3d_favorites')
+      return raw ? (JSON.parse(raw) as LabSimKey[]) : []
+    } catch {
+      return []
+    }
+  })
+
+  const toggleFavorite = (id: LabSimKey, e: React.MouseEvent) => {
+    e.stopPropagation()
+    setFavorites((prev) => {
+      const next = prev.includes(id) ? prev.filter((x) => x !== id) : [id, ...prev]
+      try {
+        window.localStorage.setItem('neetora_3d_favorites', JSON.stringify(next))
+      } catch {
+        /* ignore */
+      }
+      return next
+    })
+  }
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -261,9 +282,30 @@ export function LabGalleryHub({ recentIds, onSelectSim }: LabGalleryHubProps) {
                           <p className="text-xs leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
                             {entry.subtitle}
                           </p>
-                          <div className="mt-auto pt-1.5">
+                          <div className="mt-auto flex items-center justify-between pt-1.5">
                             <span className="inline-block rounded-md border border-[#D5DFD9] bg-[#F8FAF8] px-2 py-0.5 text-[10px] font-medium text-[#4A544F] dark:border-[#344139] dark:bg-[#111815] dark:text-[#849188]">
                               {getBioOrgan(entry.id) ? '3D Atlas · Hotspots' : 'Interactive 3D Sim'}
+                            </span>
+                            <span
+                              role="button"
+                              tabIndex={0}
+                              onClick={(e) => toggleFavorite(entry.id, e)}
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter' || e.key === ' ') {
+                                  e.preventDefault()
+                                  toggleFavorite(entry.id, e as unknown as React.MouseEvent)
+                                }
+                              }}
+                              aria-label={favorites.includes(entry.id) ? 'Remove from favorites' : 'Add to favorites'}
+                              className="inline-flex h-6 w-6 items-center justify-center rounded-full hover:bg-amber-500/10"
+                            >
+                              <Star
+                                className={`h-3.5 w-3.5 ${
+                                  favorites.includes(entry.id)
+                                    ? 'fill-amber-400 text-amber-500'
+                                    : 'text-[#849188]'
+                                }`}
+                              />
                             </span>
                           </div>
                         </button>

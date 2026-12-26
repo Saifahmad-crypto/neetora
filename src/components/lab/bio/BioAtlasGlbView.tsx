@@ -1,4 +1,4 @@
-import { ArrowLeft, Check, ChevronLeft, ChevronRight, Eye, EyeOff, Maximize2, Minimize2, Pause, Play, RotateCcw, Share2, X } from 'lucide-react'
+import { ArrowLeft, Camera, Check, ChevronLeft, ChevronRight, Eye, EyeOff, Maximize2, Minimize2, Pause, Play, RotateCcw, Share2, X } from 'lucide-react'
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import { getBioAtlasPalette } from '../../../data/biology/bioAtlasTheme'
 import type { BioOrganConfig } from '../../../data/biology/bioOrgansData'
@@ -264,6 +264,23 @@ export function BioAtlasGlbView({
           </div>
           <button
             type="button"
+            onClick={() => {
+              const canvas = document.querySelector('canvas')
+              if (!canvas) return
+              const link = document.createElement('a')
+              link.download = `${organ.id}-3d.png`
+              link.href = canvas.toDataURL('image/png')
+              link.click()
+            }}
+            aria-label="Save 3D snapshot"
+            title="Save 3D snapshot (PNG)"
+            style={{ backgroundColor: palette.uiSurface, borderColor: palette.uiBorder, color: palette.uiText }}
+            className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border backdrop-blur-md"
+          >
+            <Camera className="h-3.5 w-3.5" />
+          </button>
+          <button
+            type="button"
             onClick={() => { setEditMode((e) => !e); setSelectedPartId(null) }}
             style={editMode ? { backgroundColor: '#E68A3E', color: '#FFFFFF', borderColor: '#E68A3E' } : { backgroundColor: palette.uiSurface, borderColor: palette.uiBorder, color: palette.uiText }}
             className="inline-flex h-7 cursor-pointer items-center rounded-full border px-2 text-[10px] font-semibold backdrop-blur-md"
@@ -293,6 +310,23 @@ export function BioAtlasGlbView({
               </button>
             </>
           )}
+          <button
+            type="button"
+            onClick={() => {
+              const canvas = document.querySelector('canvas')
+              if (!canvas) return
+              const link = document.createElement('a')
+              link.download = `${organ.id}-3d.png`
+              link.href = canvas.toDataURL('image/png')
+              link.click()
+            }}
+            aria-label="Save 3D snapshot"
+            title="Save 3D snapshot (PNG)"
+            style={{ backgroundColor: palette.uiSurface, borderColor: palette.uiBorder, color: palette.uiText }}
+            className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border backdrop-blur-md"
+          >
+            <Camera className="h-3.5 w-3.5" />
+          </button>
           <button
             type="button"
             onClick={() => {
@@ -326,6 +360,23 @@ export function BioAtlasGlbView({
             className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border backdrop-blur-md"
           >
             {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              const canvas = document.querySelector('canvas')
+              if (!canvas) return
+              const link = document.createElement('a')
+              link.download = `${organ.id}-3d.png`
+              link.href = canvas.toDataURL('image/png')
+              link.click()
+            }}
+            aria-label="Save 3D snapshot"
+            title="Save 3D snapshot (PNG)"
+            style={{ backgroundColor: palette.uiSurface, borderColor: palette.uiBorder, color: palette.uiText }}
+            className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border backdrop-blur-md"
+          >
+            <Camera className="h-3.5 w-3.5" />
           </button>
           <button
             type="button"

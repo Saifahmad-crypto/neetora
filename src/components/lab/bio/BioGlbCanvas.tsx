@@ -187,7 +187,7 @@ export function BioGlbCanvas({
     )
     camera.position.copy(DEFAULT_CAM_DIR.clone().multiplyScalar(6.4))
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' })
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true })
     configureStudioRenderer(renderer, profile)
     renderer.setSize(mount.clientWidth, mount.clientHeight)
     mount.appendChild(renderer.domElement)

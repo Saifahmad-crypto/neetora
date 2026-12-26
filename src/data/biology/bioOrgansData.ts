@@ -6,6 +6,12 @@ export type BioOrganId =
   | 'human-cell'
   | 'plant-cell'
 
+export interface BioOrganPyq {
+  year: string
+  prompt: string
+  answer: string
+}
+
 export interface BioOrganPart {
   id: string
   shortLabel: string
@@ -16,7 +22,9 @@ export interface BioOrganPart {
   side: 'left' | 'right'
   offsetY: number
   ncertNote: string
-  pyq?: { year: string; prompt: string; answer: string }
+  /** Single or multiple verified questions from existing repo data; omit/empty hides PYQ section */
+  pyq?: BioOrganPyq
+  pyqs?: BioOrganPyq[]
 }
 
 export interface BioOrganConfig {
@@ -45,55 +53,158 @@ export const BIO_ORGANS: BioOrganConfig[] = [
       {
         id: 'aorta',
         shortLabel: 'Aorta',
-        name: 'Aorta',
+        name: 'Aorta (Systemic Arch)',
         category: 'Great Artery',
-        anchor: [0.08, 0.72, 0.1],
+        anchor: [0.06, 0.72, 0.08],
         side: 'right',
-        offsetY: -18,
-        ncertNote: 'Largest systemic artery arising from the left ventricle.\nCarries oxygenated blood to all body tissues under high pressure.',
-        pyq: { year: 'NEET 2020', prompt: 'Which valve guards the opening of the left ventricle into the aorta?', answer: 'Semilunar (aortic) valve.' },
+        offsetY: -22,
+        ncertNote: 'Largest systemic artery arising from the left ventricle.\nDistributes oxygenated blood to all body tissues under high pressure; guarded at its base by the aortic semilunar valve.',
+        pyqs: [
+          {
+            year: 'Neetoraa Sheet (sbts8-104)',
+            prompt: 'When is blood pressure in the mammalian aorta maximum?',
+            answer: 'Systole of left ventricle.',
+          },
+          {
+            year: 'BioHack · NEET 2018 (bh-ocr-bfac-31)',
+            prompt: 'Semilunar valves are present between?',
+            answer: 'Ventricle and pulmonary artery & Ventricle and aorta.',
+          },
+        ],
+      },
+      {
+        id: 'vena-cava',
+        shortLabel: 'Vena Cava',
+        name: 'Superior Vena Cava',
+        category: 'Great Vein',
+        anchor: [-0.36, 0.62, 0.05],
+        side: 'left',
+        offsetY: -22,
+        ncertNote: 'Large systemic vein returning deoxygenated blood from the upper body into the right atrium.\nContains no thick muscular wall like arteries because venous blood flows under lower pressure.',
+        pyqs: [],
+      },
+      {
+        id: 'pulmonary-artery',
+        shortLabel: 'Pulm. Artery',
+        name: 'Pulmonary Artery',
+        category: 'Great Artery',
+        anchor: [0.22, 0.48, 0.25],
+        side: 'right',
+        offsetY: -6,
+        ncertNote: 'Emerges from the right ventricle and carries deoxygenated blood to the lungs for oxygenation.\nGuarded at its ventricular opening by a semilunar valve.',
+        pyqs: [
+          {
+            year: 'Neetoraa Sheet (sbts8-b107)',
+            prompt: 'Blood pressure in pulmonary artery is:',
+            answer: 'More than pulmonary vein.',
+          },
+        ],
       },
       {
         id: 'ra',
         shortLabel: 'Right Atrium',
         name: 'Right Atrium',
         category: 'Chamber',
-        anchor: [-0.46, 0.25, 0.2],
+        anchor: [-0.48, 0.22, 0.2],
         side: 'left',
-        offsetY: -14,
-        ncertNote: 'Receives deoxygenated blood from the venae cavae and coronary sinus.\nHouses the SA node (pacemaker) in its right upper corner.',
-        pyq: { year: 'NEET 2019', prompt: 'The pacemaker of the human heart is located in?', answer: 'Right upper corner of the right atrium (SA node).' },
+        offsetY: -6,
+        ncertNote: 'Upper right thin-walled chamber receiving deoxygenated blood from the venae cavae and coronary sinus.\nThe Sino-Atrial Node (SAN / pacemaker) lies in its right upper corner.',
+        pyqs: [
+          {
+            year: 'BioHack (bh-ocr-bfac-29)',
+            prompt: 'Describe location of SAN.',
+            answer: 'Right upper corner of right atrium.',
+          },
+          {
+            year: 'BioHack (bh-bf-4)',
+            prompt: 'The ___ valve guards the opening between the right atrium and the right ventricle.',
+            answer: 'Tricuspid.',
+          },
+        ],
       },
       {
         id: 'la',
         shortLabel: 'Left Atrium',
         name: 'Left Atrium',
         category: 'Chamber',
-        anchor: [0.45, 0.24, 0.18],
+        anchor: [0.46, 0.22, 0.16],
         side: 'right',
-        offsetY: -8,
-        ncertNote: 'Receives oxygenated blood from the lungs via four pulmonary veins.\nPumps blood into the left ventricle through the bicuspid (mitral) valve.',
+        offsetY: 4,
+        ncertNote: 'Upper left chamber receiving oxygenated blood from the lungs through pulmonary veins.\nEmpties into the left ventricle via the bicuspid (mitral) valve.',
+        pyqs: [
+          {
+            year: 'BioHack · NEET (bh-ocr-bfac-30)',
+            prompt: '____ valve is also called ____.',
+            answer: 'Bicuspid, Mitral.',
+          },
+        ],
+      },
+      {
+        id: 'tricuspid',
+        shortLabel: 'Tricuspid Valve',
+        name: 'Tricuspid Valve (Right AV)',
+        category: 'Valve',
+        anchor: [-0.22, -0.04, 0.28],
+        side: 'left',
+        offsetY: 12,
+        ncertNote: 'Three-flapped muscular valve guarding the opening between the right atrium and right ventricle.\nPrevents backflow of blood into the right atrium during ventricular systole (lub sound).',
+        pyqs: [
+          {
+            year: 'Neetoraa Sheet (sbts8-b97)',
+            prompt: 'If chordae tendineae of tricuspid valve are partially non-functional, immediate effect is:',
+            answer: 'Flow into pulmonary artery is reduced.',
+          },
+          {
+            year: 'BioHack (bh-bf-5)',
+            prompt: 'The first heart sound (lub) is associated with the closure of the tricuspid and bicuspid valves.',
+            answer: 'True.',
+          },
+        ],
       },
       {
         id: 'rv',
         shortLabel: 'Right Ventricle',
         name: 'Right Ventricle',
         category: 'Chamber',
-        anchor: [-0.36, -0.35, 0.28],
+        anchor: [-0.32, -0.38, 0.28],
         side: 'left',
-        offsetY: 16,
-        ncertNote: 'Separated from the right atrium by the tricuspid valve.\nPumps deoxygenated blood to the lungs through the pulmonary artery.',
-        pyq: { year: 'NEET 2021', prompt: 'Tricuspid valve is present between?', answer: 'Right atrium and right ventricle.' },
+        offsetY: 22,
+        ncertNote: 'Pumps deoxygenated blood into the pulmonary artery toward the lungs.\nIts muscular wall is thinner than the left ventricle because the pulmonary circuit operates at lower pressure.',
+        pyqs: [],
       },
       {
         id: 'lv',
         shortLabel: 'Left Ventricle',
         name: 'Left Ventricle',
         category: 'Chamber',
-        anchor: [0.32, -0.45, 0.26],
+        anchor: [0.34, -0.44, 0.25],
         side: 'right',
-        offsetY: 18,
-        ncertNote: 'Possesses the thickest muscular wall (myocardium) of all chambers.\nGenerates high pressure to pump oxygenated blood through the systemic aorta.',
+        offsetY: 20,
+        ncertNote: 'Possesses the thickest muscular wall (myocardium) of all four heart chambers.\nGenerates high pressure to pump oxygenated blood throughout the entire systemic circulation via the aorta.',
+        pyqs: [
+          {
+            year: 'Neetoraa Sheet (sbts8-104)',
+            prompt: 'When is blood pressure in mammalian aorta maximum?',
+            answer: 'Systole of left ventricle.',
+          },
+        ],
+      },
+      {
+        id: 'septum',
+        shortLabel: 'Septum',
+        name: 'Interventricular Septum',
+        category: 'Partition Wall',
+        anchor: [0.02, -0.34, 0.28],
+        side: 'right',
+        offsetY: 32,
+        ncertNote: 'Thick muscular wall completely separating the right and left ventricles.\nPrevents mixing of deoxygenated and oxygenated blood, enabling complete double circulation in humans.',
+        pyqs: [
+          {
+            year: 'BioHack (bh-ocr-bfac-28)',
+            prompt: 'Atrio-ventricular septum is made of thick/thin ____ tissue.',
+            answer: 'Thick fibrous.',
+          },
+        ],
       },
     ],
   },

@@ -41,6 +41,9 @@ export function BioAtlasGlbView({
 
   const palette = useMemo(() => getBioAtlasPalette(labStyle, isDark), [labStyle, isDark])
   const selectedPart = selectedPartId ? organ.parts.find((p) => p.id === selectedPartId) ?? null : null
+  const selectedPyqs = selectedPart
+    ? selectedPart.pyqs ?? (selectedPart.pyq ? [selectedPart.pyq] : [])
+    : []
   const handleAnchors = useCallback((next: LeaderAnchor[]) => setAnchors(next), [])
 
   useEffect(() => {
@@ -93,22 +96,38 @@ export function BioAtlasGlbView({
           const active = selectedPartId === a.id
           const dimmed = selectedPartId !== null && !active
           return (
-            <button
-              key={`btn-${a.id}`}
-              type="button"
-              onClick={() => setSelectedPartId(active ? null : a.id)}
-              style={{
-                left: a.labelX,
-                top: a.labelY,
-                transform: a.side === 'left' ? 'translate(-100%, -50%)' : 'translate(0%, -50%)',
-                color: active ? palette.accent : palette.uiText,
-                opacity: dimmed ? 0.24 : 1,
-                textShadow: palette.isDarkField ? '0 1px 6px rgba(0,0,0,0.65)' : '0 1px 4px rgba(255,255,255,0.9)',
-              }}
-              className="pointer-events-auto absolute cursor-pointer whitespace-nowrap px-1.5 py-0.5 text-[11px] font-semibold tracking-tight"
-            >
-              {a.label}
-            </button>
+            <div key={`pin-wrap-${a.id}`}>
+              {/* Tappable hotspot pin sitting directly on the organ surface */}
+              <button
+                type="button"
+                aria-label={`Inspect ${a.label}`}
+                onClick={() => setSelectedPartId(active ? null : a.id)}
+                style={{
+                  left: a.x,
+                  top: a.y,
+                  transform: 'translate(-50%, -50%)',
+                  borderColor: palette.accent,
+                  backgroundColor: active ? palette.accent : palette.uiSurface,
+                  opacity: dimmed ? 0.22 : 1,
+                }}
+                className="pointer-events-auto absolute h-4 w-4 cursor-pointer rounded-full border-2 shadow-sm transition-transform hover:scale-125"
+              />
+              <button
+                type="button"
+                onClick={() => setSelectedPartId(active ? null : a.id)}
+                style={{
+                  left: a.labelX,
+                  top: a.labelY,
+                  transform: a.side === 'left' ? 'translate(-100%, -50%)' : 'translate(0%, -50%)',
+                  color: active ? palette.accent : palette.uiText,
+                  opacity: dimmed ? 0.24 : 1,
+                  textShadow: palette.isDarkField ? '0 1px 6px rgba(0,0,0,0.65)' : '0 1px 4px rgba(255,255,255,0.9)',
+                }}
+                className="pointer-events-auto absolute cursor-pointer whitespace-nowrap px-1.5 py-0.5 text-[11px] font-semibold tracking-tight"
+              >
+                {a.label}
+              </button>
+            </div>
           )
         })}
       </div>
@@ -239,11 +258,17 @@ export function BioAtlasGlbView({
             </div>
           </div>
           <p className="mt-2.5 whitespace-pre-line text-xs leading-relaxed opacity-90">{selectedPart.ncertNote}</p>
-          {selectedPart.pyq && (
-            <div style={{ borderColor: palette.uiBorder }} className="mt-3 rounded-xl border p-2.5 text-[11px]">
-              <p style={{ color: palette.accent }} className="text-[10px] font-bold uppercase tracking-wider">Related NEET PYQ</p>
-              <p className="mt-1"><span className="font-bold">{selectedPart.pyq.year}:</span> <span style={{ color: palette.uiMuted }}>{selectedPart.pyq.prompt}</span></p>
-              <p className="mt-0.5 font-semibold">{selectedPart.pyq.answer}</p>
+          {selectedPyqs.length > 0 && (
+            <div style={{ borderColor: palette.uiBorder }} className="mt-3 space-y-2 rounded-xl border p-2.5 text-[11px]">
+              <p style={{ color: palette.accent }} className="text-[10px] font-bold uppercase tracking-wider">
+                Related PYQ{selectedPyqs.length > 1 ? 's' : ''} (From Question Bank)
+              </p>
+              {selectedPyqs.map((pyq, i) => (
+                <div key={`${pyq.year}-${i}`} className={i > 0 ? 'border-t border-current/10 pt-2' : ''}>
+                  <p><span className="font-bold">{pyq.year}:</span> <span style={{ color: palette.uiMuted }}>{pyq.prompt}</span></p>
+                  <p className="mt-0.5 font-semibold">{pyq.answer}</p>
+                </div>
+              ))}
             </div>
           )}
         </div>

@@ -108,6 +108,26 @@ export const ROUTE_SEO_LIST: RouteSeoMeta[] = [
     summary:
       'Reach out to support@neetora.in for PYQ corrections, NCERT chapter requests, or technical feedback.',
   },
+  {
+    path: '/3d-lab',
+    title: '3D Lab — Interactive NEET Biology, Physics & Chemistry Models | NEETORA',
+    description:
+      'Explore 26+ interactive 3D Biology anatomy models and 36+ Physics & Chemistry NCERT simulations directly in your browser.',
+    canonical: 'https://neetora.vercel.app/3d-lab',
+    heading: 'NEETORA 3D Lab',
+    summary:
+      'Interactive 3D anatomy atlas and NCERT Physics & Chemistry simulations with touch controls and PYQ hotspots.',
+  },
+  {
+    path: '/practice-sheets',
+    title: 'NEET Practice Sheets — Chapter-wise MCQs & Scorecards | NEETORA',
+    description:
+      'Solve chapter-wise NEET practice sheets for Biology, Physics, and Chemistry with instant feedback and shareable scorecards.',
+    canonical: 'https://neetora.vercel.app/practice-sheets',
+    heading: 'NEET Practice Sheets',
+    summary:
+      'Chapter-wise NEET MCQ practice sheets with focus mode, instant explanations, and progress tracking.',
+  },
 ]
 
 export function PrerenderPage({ meta }: { meta: RouteSeoMeta }) {

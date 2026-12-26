@@ -14,6 +14,7 @@ export type LabSimKey =
   | 'sn1sn2'
   | 'daniell'
   | 'collision'
+  | 'resonance'
   // Physics (11)
   | 'charge'
   | 'current'
@@ -92,6 +93,15 @@ export const LAB_CATALOG: LabCatalogEntry[] = [
     subtitle: 'Water, open ice cage, HF chain & nitrophenols',
     classLevel: '11',
     keywords: ['hydrogen bond', 'ice', 'water', 'hf', 'o-nitrophenol', 'p-nitrophenol', 'volatile'],
+  },
+  {
+    id: 'resonance',
+    subject: 'Chemistry',
+    unit: 'Bonding & Structure',
+    title: 'Resonance',
+    subtitle: 'Benzene & ozone canonical forms, hybrid & equal bond lengths',
+    classLevel: '11',
+    keywords: ['resonance', 'benzene', 'ozone', 'o3', 'c6h6', 'kekule', 'hybrid', 'delocalised'],
   },
   // Chemistry — Organic & Coordination
   {

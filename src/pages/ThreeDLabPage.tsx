@@ -95,6 +95,14 @@ import {
   resolveSimParam,
   type LabSimKey,
 } from '../data/labCatalog'
+import {
+  RESONANCE_IMPORTANT_NOTE,
+  RESONANCE_MOLECULES,
+  RESONANCE_STAGES,
+  getResonanceMolecule,
+  type ResonanceMoleculeId,
+  type ResonanceStage,
+} from '../data/chemistry/resonanceData'
 import { CollisionEnergyGraph } from '../components/lab/CollisionEnergyGraph'
 import {
   COLLISION_NOTE,
@@ -231,6 +239,12 @@ const CollisionCanvas = lazy(() =>
   })),
 )
 
+const ResonanceCanvas = lazy(() =>
+  import('../components/lab/ResonanceCanvas').then((m) => ({
+    default: m.ResonanceCanvas,
+  })),
+)
+
 const MagneticChargeCanvas = lazy(() =>
   import('../components/lab/MagneticChargeCanvas').then((m) => ({
     default: m.MagneticChargeCanvas,
@@ -310,6 +324,7 @@ type SimulatorId =
   | 'daniell'
   | 'hbond'
   | 'collision'
+  | 'resonance'
 
 export function ThreeDLabPage() {
   const { theme } = useTheme()
@@ -361,7 +376,9 @@ export function ThreeDLabPage() {
                       ? 'hbond'
                       : simParam === 'collision'
                         ? 'collision'
-                        : 'vsepr',
+                        : simParam === 'resonance'
+                          ? 'resonance'
+                          : 'vsepr',
   )
 
   // VSEPR state
@@ -466,6 +483,13 @@ export function ThreeDLabPage() {
     effective: 0,
     lastOutcome: 'Waiting for collision...',
   })
+
+  // Resonance state
+  const [resMolId, setResMolId] = useState<ResonanceMoleculeId>('benzene')
+  const [resStage, setResStage] = useState<ResonanceStage>('hybrid')
+  const [resPlaying, setResPlaying] = useState<boolean>(false)
+  const [resSpeed, setResSpeed] = useState<0.5 | 1 | 1.5>(1)
+  const resMol = useMemo(() => getResonanceMolecule(resMolId), [resMolId])
 
   // Physics: Charge in Magnetic Field state
   const [magParams, setMagParams] = useState<MagneticParams>({
@@ -740,6 +764,19 @@ export function ThreeDLabPage() {
     return () => window.clearInterval(id)
   }, [daniellPlaying, activeSim, daniellSpeed])
 
+  // Step through Canonical I -> Canonical II -> Resonance Hybrid when playing
+  useEffect(() => {
+    if (!resPlaying || activeSim !== 'resonance') return
+    const order: ResonanceStage[] = ['canonical1', 'canonical2', 'hybrid']
+    const id = window.setInterval(() => {
+      setResStage((prev) => {
+        const idx = order.indexOf(prev)
+        return order[(idx + 1) % order.length]
+      })
+    }, Math.round(1800 / resSpeed))
+    return () => window.clearInterval(id)
+  }, [resPlaying, activeSim, resSpeed])
+
   // Animate Ray Optics sweep (object distance or prism incidence angle)
   useEffect(() => {
     if (!opticsPlaying || subject !== 'Physics' || physicsSim !== 'optics') return
@@ -916,6 +953,7 @@ export function ThreeDLabPage() {
     setMoPlaying(false)
     setDaniellPlaying(false)
     setColPlaying(id === 'collision')
+    setResPlaying(false)
     setMobileSheetOpen(false)
     setRecentLabs(pushRecentLab(id))
     const next = new URLSearchParams(searchParams)
@@ -2311,6 +2349,121 @@ export function ThreeDLabPage() {
       <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
         {COLLISION_NOTE}
       </p>
+    </div>
+  )
+
+  const resonanceControls = (
+    <div className="space-y-3">
+      {/* Molecule selector */}
+      <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-1 dark:border-[#344139] dark:bg-[#111815]">
+        {RESONANCE_MOLECULES.map((m) => (
+          <button
+            key={m.id}
+            type="button"
+            onClick={() => {
+              setResMolId(m.id)
+              setResPlaying(false)
+            }}
+            className={`cursor-pointer rounded-lg py-1.5 text-xs font-semibold transition-colors ${
+              resMolId === m.id
+                ? 'bg-[#087F70] text-white dark:bg-[#20A889] dark:text-[#111815]'
+                : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+            }`}
+          >
+            {m.name} ({m.formula})
+          </button>
+        ))}
+      </div>
+
+      {/* Canonical I / II / Resonance Hybrid selector */}
+      <div className="grid grid-cols-3 gap-1.5">
+        {RESONANCE_STAGES.map((st) => (
+          <button
+            key={st.id}
+            type="button"
+            onClick={() => {
+              setResStage(st.id)
+              setResPlaying(false)
+            }}
+            className={`cursor-pointer rounded-lg border py-1.5 text-[11px] font-semibold transition-colors ${
+              resStage === st.id
+                ? 'border-[#087F70] bg-[#D9F0E8] text-[#087F70] dark:border-[#20A889] dark:bg-[#173D33] dark:text-[#20A889]'
+                : 'border-[#D5DFD9] bg-[#F8FAF8] text-[#434D48] dark:border-[#344139] dark:bg-[#111815] dark:text-[#AAB7AE]'
+            }`}
+          >
+            {st.short}
+          </button>
+        ))}
+      </div>
+
+      {/* Play / Pause / Speed */}
+      <div className="flex items-center justify-between gap-2 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-2 dark:border-[#344139] dark:bg-[#111815]">
+        <button
+          type="button"
+          onClick={() => setResPlaying((p) => !p)}
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#087F70] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#06695C] dark:bg-[#20A889] dark:text-[#111815]"
+        >
+          {resPlaying ? <Pause className="h-3.5 w-3.5" aria-hidden="true" /> : <Play className="h-3.5 w-3.5" aria-hidden="true" />}
+          <span>{resPlaying ? 'Pause' : 'Play'}</span>
+        </button>
+        <div className="flex items-center gap-1">
+          {([0.5, 1, 1.5] as const).map((sp) => (
+            <button
+              key={sp}
+              type="button"
+              onClick={() => setResSpeed(sp)}
+              className={`cursor-pointer rounded-md px-2 py-1 text-[11px] font-semibold transition-colors ${
+                resSpeed === sp
+                  ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                  : 'text-[#434D48] dark:text-[#AAB7AE]'
+              }`}
+            >
+              {sp}×
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Bond lengths & info */}
+      <dl className="divide-y divide-[#D5DFD9] rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] text-[11px] dark:divide-[#344139] dark:border-[#344139] dark:bg-[#111815]">
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">View</dt>
+          <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+            {resStage === 'hybrid'
+              ? 'Resonance Hybrid'
+              : resStage === 'canonical1'
+                ? resMol.canonical1Label
+                : resMol.canonical2Label}
+          </dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Bond order</dt>
+          <dd className="font-semibold text-[#087F70] dark:text-[#20A889]">
+            {resStage === 'hybrid' ? resMol.bondOrderHybrid : resMol.bondOrderCanonical}
+          </dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Bond lengths</dt>
+          <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+            {resStage === 'hybrid'
+              ? `${resMol.hybridBondPm} pm (all equal)`
+              : `${resMol.singleBondPm} pm / ${resMol.doubleBondPm} pm`}
+          </dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Bond angle</dt>
+          <dd className="font-medium text-[#171B1A] dark:text-[#F1F5F2]">{resMol.angleLabel}</dd>
+        </div>
+      </dl>
+
+      <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
+        {resMol.hybridNote}
+      </p>
+
+      {/* Explicit NCERT note: does NOT flip between canonical structures */}
+      <div className="rounded-xl border border-[#B4652A]/35 bg-[#B4652A]/8 p-2.5 text-[11px] leading-relaxed text-[#171B1A] dark:border-[#E09A63]/35 dark:bg-[#E09A63]/10 dark:text-[#F1F5F2]">
+        {RESONANCE_IMPORTANT_NOTE}
+      </div>
     </div>
   )
 
@@ -4527,13 +4680,24 @@ export function ThreeDLabPage() {
                         {hbondSpec.bondType} H-bonding
                       </p>
                     </>
-                  ) : (
+                  ) : activeSim === 'collision' ? (
                     <>
                       <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
                         Collision Theory · {colTempK} K · Eₐ = {activeActivationEnergy(colCatalyst)} kJ/mol
                       </p>
                       <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
                         Effective: {colStats.effective} / {colStats.total} · {colCatalyst ? 'Catalysed' : 'Uncatalysed'} (simplified model)
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                        Resonance · {resMol.name} ({resMol.formula})
+                      </p>
+                      <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                        {resStage === 'hybrid'
+                          ? `Hybrid · equal ${resMol.hybridBondPm} pm bonds · BO = 1.5`
+                          : `${resStage === 'canonical1' ? 'Canonical I' : 'Canonical II'} · ${resMol.singleBondPm}/${resMol.doubleBondPm} pm`}
                       </p>
                     </>
                   )}
@@ -4689,7 +4853,7 @@ export function ThreeDLabPage() {
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
                     />
-                  ) : (
+                  ) : activeSim === 'collision' ? (
                     <CollisionCanvas
                       tempK={colTempK}
                       moleculeCount={colCount}
@@ -4698,6 +4862,14 @@ export function ThreeDLabPage() {
                       speed={colSpeed}
                       counterResetTrigger={colResetTick}
                       onStatsChange={setColStats}
+                      isDark={isDark}
+                      resetTrigger={resetTrigger}
+                      autoRotate={autoRotate}
+                    />
+                  ) : (
+                    <ResonanceCanvas
+                      moleculeId={resMolId}
+                      stage={resStage}
                       isDark={isDark}
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
@@ -4763,7 +4935,9 @@ export function ThreeDLabPage() {
                                 ? daniellControls
                                 : activeSim === 'hbond'
                                   ? hbondControls
-                                  : collisionControls}
+                                  : activeSim === 'collision'
+                                    ? collisionControls
+                                    : resonanceControls}
             </aside>
 
             {/* Mobile Clean Bottom Sheet */}
@@ -4803,7 +4977,9 @@ export function ThreeDLabPage() {
                                       ? `Daniell · V_ext = ${daniellExtV.toFixed(2)} V`
                                       : activeSim === 'hbond'
                                         ? `H-Bonding · ${hbondSpec.shortLabel}`
-                                        : `Collision · ${colStats.effective} eff.`}
+                                        : activeSim === 'collision'
+                                          ? `Collision · ${colStats.effective} eff.`
+                                          : `Resonance · ${resMol.name} (${resStage})`}
                   </p>
                 </div>
                 {mobileSheetOpen ? (
@@ -4834,7 +5010,9 @@ export function ThreeDLabPage() {
                                     ? daniellControls
                                     : activeSim === 'hbond'
                                       ? hbondControls
-                                      : collisionControls}
+                                      : activeSim === 'collision'
+                                        ? collisionControls
+                                        : resonanceControls}
                 </div>
               )}
             </div>

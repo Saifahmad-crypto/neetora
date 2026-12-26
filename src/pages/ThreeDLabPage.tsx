@@ -12,6 +12,11 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { useTheme } from '../context/ThemeContext'
+import {
+  YDSE_NOTE,
+  computeYdseReadout,
+  type YdseParams,
+} from '../data/physics/ydseData'
 import { PrismDeviationGraph } from '../components/lab/PrismDeviationGraph'
 import {
   PRISM_ANGLE_DEG,
@@ -179,6 +184,12 @@ const RayOpticsCanvas = lazy(() =>
   })),
 )
 
+const YdseCanvas = lazy(() =>
+  import('../components/lab/YdseCanvas').then((m) => ({
+    default: m.YdseCanvas,
+  })),
+)
+
 type LabSubject = 'Chemistry' | 'Physics' | 'Biology'
 type SimulatorId =
   | 'vsepr'
@@ -297,8 +308,20 @@ export function ThreeDLabPage() {
 
   // Physics simulator switcher & Field of Current state
   const [physicsSim, setPhysicsSim] = useState<
-    'charge' | 'current' | 'emi' | 'electric' | 'rotational' | 'optics'
+    'charge' | 'current' | 'emi' | 'electric' | 'rotational' | 'optics' | 'ydse'
   >('charge')
+
+  // Physics: Young's Double Slit (YDSE) state
+  const [ydseParams, setYdseParams] = useState<YdseParams>({
+    wavelengthNm: 550,
+    slitSeparationMm: 0.5,
+    screenDistanceM: 1.2,
+    pointYmm: 1.32,
+  })
+  const [ydsePhase, setYdsePhase] = useState<number>(0)
+  const [ydsePlaying, setYdsePlaying] = useState<boolean>(true)
+  const [ydseSpeed, setYdseSpeed] = useState<0.5 | 1 | 1.5>(1)
+  const ydseReadout = useMemo(() => computeYdseReadout(ydseParams), [ydseParams])
 
   // Physics: Ray Optics state
   const [opticsTab, setOpticsTab] = useState<RayOpticsTab>('convex-lens')
@@ -483,6 +506,15 @@ export function ThreeDLabPage() {
     }, 45)
     return () => window.clearInterval(id)
   }, [opticsPlaying, subject, physicsSim, opticsTab, opticsSpeed])
+
+  // Continuously animate YDSE wavefront propagation
+  useEffect(() => {
+    if (!ydsePlaying || subject !== 'Physics' || physicsSim !== 'ydse') return
+    const id = window.setInterval(() => {
+      setYdsePhase((ph) => (ph + 0.045 * ydseSpeed) % 100)
+    }, 45)
+    return () => window.clearInterval(id)
+  }, [ydsePlaying, subject, physicsSim, ydseSpeed])
 
   // Update induced EMF deflection from magnet velocity & pole
   useEffect(() => {
@@ -2528,6 +2560,173 @@ export function ThreeDLabPage() {
     </div>
   )
 
+  const ydseControls = (
+    <div className="space-y-3">
+      {/* Play / Pause / Speed */}
+      <div className="flex items-center justify-between gap-2 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-2.5 dark:border-[#344139] dark:bg-[#111815]">
+        <button
+          type="button"
+          onClick={() => setYdsePlaying((p) => !p)}
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#087F70] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#06695C] dark:bg-[#20A889] dark:text-[#111815]"
+        >
+          {ydsePlaying ? (
+            <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+          ) : (
+            <Play className="h-3.5 w-3.5" aria-hidden="true" />
+          )}
+          <span>{ydsePlaying ? 'Pause' : 'Play'}</span>
+        </button>
+        <div className="flex items-center gap-1">
+          {([0.5, 1, 1.5] as const).map((sp) => (
+            <button
+              key={sp}
+              type="button"
+              onClick={() => setYdseSpeed(sp)}
+              className={`cursor-pointer rounded-md px-2 py-1 text-[11px] font-semibold transition-colors ${
+                ydseSpeed === sp
+                  ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                  : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE]'
+              }`}
+            >
+              {sp}×
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Wavelength, d, D, and point P sliders */}
+      <div className="space-y-2.5 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-2.5 dark:border-[#344139] dark:bg-[#111815]">
+        <label className="block">
+          <div className="mb-1 flex items-center justify-between text-[11px]">
+            <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+              Wavelength (λ)
+            </span>
+            <span className="inline-flex items-center gap-1.5 font-semibold text-[#087F70] dark:text-[#20A889]">
+              <span
+                className="h-2.5 w-2.5 rounded-full border border-black/15"
+                style={{ backgroundColor: ydseReadout.colorHex }}
+              />
+              {ydseParams.wavelengthNm} nm
+            </span>
+          </div>
+          <input
+            type="range"
+            min={400}
+            max={700}
+            step={5}
+            value={ydseParams.wavelengthNm}
+            onChange={(e) =>
+              setYdseParams((p) => ({ ...p, wavelengthNm: Number(e.target.value) }))
+            }
+            aria-label="Wavelength in nanometers"
+            className="w-full accent-[#087F70] dark:accent-[#20A889]"
+          />
+        </label>
+
+        <label className="block">
+          <div className="mb-1 flex items-center justify-between text-[11px]">
+            <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+              Slit separation (d)
+            </span>
+            <span className="font-semibold text-[#087F70] dark:text-[#20A889]">
+              {ydseParams.slitSeparationMm.toFixed(2)} mm
+            </span>
+          </div>
+          <input
+            type="range"
+            min={0.2}
+            max={1.2}
+            step={0.05}
+            value={ydseParams.slitSeparationMm}
+            onChange={(e) =>
+              setYdseParams((p) => ({ ...p, slitSeparationMm: Number(e.target.value) }))
+            }
+            aria-label="Slit separation"
+            className="w-full accent-[#087F70] dark:accent-[#20A889]"
+          />
+        </label>
+
+        <label className="block">
+          <div className="mb-1 flex items-center justify-between text-[11px]">
+            <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+              Screen distance (D)
+            </span>
+            <span className="font-semibold text-[#087F70] dark:text-[#20A889]">
+              {ydseParams.screenDistanceM.toFixed(2)} m
+            </span>
+          </div>
+          <input
+            type="range"
+            min={0.5}
+            max={2.0}
+            step={0.05}
+            value={ydseParams.screenDistanceM}
+            onChange={(e) =>
+              setYdseParams((p) => ({ ...p, screenDistanceM: Number(e.target.value) }))
+            }
+            aria-label="Screen distance"
+            className="w-full accent-[#087F70] dark:accent-[#20A889]"
+          />
+        </label>
+
+        <label className="block">
+          <div className="mb-1 flex items-center justify-between text-[11px]">
+            <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+              Point P position (y)
+            </span>
+            <span className="font-semibold text-[#087F70] dark:text-[#20A889]">
+              {ydseParams.pointYmm >= 0 ? `+${ydseParams.pointYmm.toFixed(2)}` : ydseParams.pointYmm.toFixed(2)} mm
+            </span>
+          </div>
+          <input
+            type="range"
+            min={-4.0}
+            max={4.0}
+            step={0.05}
+            value={ydseParams.pointYmm}
+            onChange={(e) =>
+              setYdseParams((p) => ({ ...p, pointYmm: Number(e.target.value) }))
+            }
+            aria-label="Point P vertical position on screen"
+            className="w-full accent-[#087F70] dark:accent-[#20A889]"
+          />
+        </label>
+      </div>
+
+      {/* Readouts */}
+      <dl className="divide-y divide-[#D5DFD9] rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] text-[11px] dark:divide-[#344139] dark:border-[#344139] dark:bg-[#111815]">
+        <div className="flex items-center justify-between px-3 py-2">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Fringe width (β = λD/d)</dt>
+          <dd className="font-semibold text-[#087F70] dark:text-[#20A889]">
+            {ydseReadout.fringeWidthMm.toFixed(2)} mm
+          </dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-2">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Path diff. (Δx)</dt>
+          <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+            {Math.round(ydseReadout.pathDiffNm)} nm ({ydseReadout.pathDiffInLambda.toFixed(2)} λ)
+          </dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-2">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">At point P</dt>
+          <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+            {ydseReadout.fringeType}
+          </dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-2">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Order</dt>
+          <dd className="font-medium text-[#434D48] dark:text-[#AAB7AE]">
+            {ydseReadout.orderLabel}
+          </dd>
+        </div>
+      </dl>
+
+      <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
+        {YDSE_NOTE}
+      </p>
+    </div>
+  )
+
   return (
     <AppShell title="3D Lab" hideDefaultHeader hideFloatingFab>
       <div className="mt-3 space-y-3">
@@ -2608,6 +2807,17 @@ export function ThreeDLabPage() {
                   }`}
                 >
                   Ray Optics
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPhysicsSim('ydse')}
+                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                    physicsSim === 'ydse'
+                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+                  }`}
+                >
+                  YDSE
                 </button>
               </div>
             )}
@@ -2821,7 +3031,7 @@ export function ThreeDLabPage() {
                         θ = {inclineDeg}° · L = {rampLengthM} m · t = {rotTime.toFixed(2)} s (M &amp; R cancel out)
                       </p>
                     </>
-                  ) : (
+                  ) : physicsSim === 'optics' ? (
                     <>
                       <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
                         Ray Optics · {RAY_OPTICS_TABS.find((t) => t.id === opticsTab)?.label}
@@ -2832,6 +3042,15 @@ export function ThreeDLabPage() {
                           : opticsReadout
                             ? `${opticsReadout.formulaText} · u = ${opticsReadout.u.toFixed(2)} m · ${opticsReadout.atInfinity ? 'v = ∞' : `v = ${opticsReadout.v!.toFixed(2)} m`}`
                             : ''}
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                        Young&apos;s Double Slit · λ = {ydseParams.wavelengthNm} nm
+                      </p>
+                      <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                        β = {ydseReadout.fringeWidthMm.toFixed(2)} mm · Δx = {ydseReadout.pathDiffInLambda.toFixed(2)} λ · {ydseReadout.fringeType}
                       </p>
                     </>
                   )}
@@ -2943,7 +3162,7 @@ export function ThreeDLabPage() {
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
                     />
-                  ) : (
+                  ) : physicsSim === 'optics' ? (
                     <RayOpticsCanvas
                       tab={opticsTab}
                       objectDist={opticsObjDist}
@@ -2958,6 +3177,17 @@ export function ThreeDLabPage() {
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
                     />
+                  ) : (
+                    <YdseCanvas
+                      params={ydseParams}
+                      onPointYChange={(yMm) =>
+                        setYdseParams((p) => ({ ...p, pointYmm: yMm }))
+                      }
+                      wavePhase={ydsePhase}
+                      isDark={isDark}
+                      resetTrigger={resetTrigger}
+                      autoRotate={autoRotate}
+                    />
                   )}
                 </Suspense>
               </div>
@@ -2966,7 +3196,9 @@ export function ThreeDLabPage() {
                 <span>
                   {physicsSim === 'optics' && opticsTab !== 'prism'
                     ? 'Drag object arrow along axis · Drag background to rotate'
-                    : 'Drag to rotate · Pinch or scroll to zoom'}
+                    : physicsSim === 'ydse'
+                      ? 'Drag point P on screen · Drag background to rotate'
+                      : 'Drag to rotate · Pinch or scroll to zoom'}
                 </span>
                 <span>
                   {physicsSim === 'optics'
@@ -2975,7 +3207,9 @@ export function ThreeDLabPage() {
                         ? 'White light dispersion'
                         : `δ = i + e − A`
                       : opticsReadout?.formulaText
-                    : 'B field points along +y'}
+                    : physicsSim === 'ydse'
+                      ? `β = λD/d = ${ydseReadout.fringeWidthMm.toFixed(2)} mm`
+                      : 'B field points along +y'}
                 </span>
               </div>
             </div>
@@ -2991,7 +3225,9 @@ export function ThreeDLabPage() {
                       ? electricControls
                       : physicsSim === 'rotational'
                         ? rotationalControls
-                        : rayOpticsControls}
+                        : physicsSim === 'optics'
+                          ? rayOpticsControls
+                          : ydseControls}
             </aside>
 
             <div className="rounded-xl border border-[#D5DFD9] bg-white lg:hidden dark:border-[#344139] dark:bg-[#19221E]">
@@ -3018,9 +3254,11 @@ export function ThreeDLabPage() {
                             ? `Electric · ${elecMode}`
                             : physicsSim === 'rotational'
                               ? `Rolling race · t = ${rotTime.toFixed(2)} s`
-                              : opticsTab === 'prism'
-                                ? `Prism · i = ${prismIncidenceDeg.toFixed(0)}°`
-                                : `Optics · u = ${opticsReadout?.u.toFixed(1) ?? '-'} m`}
+                              : physicsSim === 'optics'
+                                ? opticsTab === 'prism'
+                                  ? `Prism · i = ${prismIncidenceDeg.toFixed(0)}°`
+                                  : `Optics · u = ${opticsReadout?.u.toFixed(1) ?? '-'} m`
+                                : `YDSE · β = ${ydseReadout.fringeWidthMm.toFixed(2)} mm`}
                   </p>
                 </div>
                 {mobileSheetOpen ? (
@@ -3041,7 +3279,9 @@ export function ThreeDLabPage() {
                           ? electricControls
                           : physicsSim === 'rotational'
                             ? rotationalControls
-                            : rayOpticsControls}
+                            : physicsSim === 'optics'
+                              ? rayOpticsControls
+                              : ydseControls}
                 </div>
               )}
             </div>

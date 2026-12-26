@@ -39,6 +39,7 @@ export type LabSimKey =
   | 'em-waves'
   | 'kinetic-theory'
   | 'bernoulli'
+  | 'lcr'
 
 export interface LabCatalogEntry {
   id: LabSimKey
@@ -280,6 +281,15 @@ export const LAB_CATALOG: LabCatalogEntry[] = [
     subtitle: 'Perpendicular E & B fields in phase, propagation & EM spectrum uses',
     classLevel: '12',
     keywords: ['em wave', 'electromagnetic', 'spectrum', 'radio', 'microwave', 'infrared', 'visible', 'uv', 'x-ray', 'gamma'],
+  },
+  {
+    id: 'lcr',
+    subject: 'Physics',
+    unit: 'Electromagnetism',
+    title: 'LCR Circuit',
+    subtitle: 'R, L, C & frequency sliders, rotating phasors, resonance & Q factor',
+    classLevel: '12',
+    keywords: ['lcr', 'rlc', 'phasor', 'resonance', 'impedance', 'q factor', 'alternating current', 'ac'],
   },
   // Physics — Optics & Waves
   {

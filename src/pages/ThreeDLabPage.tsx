@@ -12,6 +12,12 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { useTheme } from '../context/ThemeContext'
+import { LcrResonanceGraph } from '../components/lab/LcrResonanceGraph'
+import {
+  LCR_NOTE,
+  computeLcr,
+  type LcrParams,
+} from '../data/physics/lcrData'
 import {
   BERNOULLI_NOTE,
   computeBernoulli,
@@ -452,6 +458,12 @@ const BernoulliCanvas = lazy(() =>
   })),
 )
 
+const LcrCanvas = lazy(() =>
+  import('../components/lab/LcrCanvas').then((m) => ({
+    default: m.LcrCanvas,
+  })),
+)
+
 type LabSubject = 'Chemistry' | 'Physics' | 'Biology'
 type SimulatorId =
   | 'vsepr'
@@ -742,6 +754,7 @@ export function ThreeDLabPage() {
     | 'em-waves'
     | 'kinetic-theory'
     | 'bernoulli'
+    | 'lcr'
   >('charge')
 
   // Physics: Photoelectric Effect state
@@ -848,6 +861,17 @@ export function ThreeDLabPage() {
   const [bernPlaying, setBernPlaying] = useState<boolean>(true)
   const [bernSpeed, setBernSpeed] = useState<0.5 | 1 | 1.5>(1)
   const bernReadout = useMemo(() => computeBernoulli(bernParams), [bernParams])
+
+  // Physics: LCR Circuit state
+  const [lcrParams, setLcrParams] = useState<LcrParams>({
+    rOhm: 40,
+    lMh: 35,
+    cUf: 40,
+    freqHz: 135,
+  })
+  const [lcrPlaying, setLcrPlaying] = useState<boolean>(true)
+  const [lcrSpeed, setLcrSpeed] = useState<0.5 | 1 | 1.5>(1)
+  const lcrReadout = useMemo(() => computeLcr(lcrParams), [lcrParams])
 
   // Physics: PN Junction state
   const [pnMode, setPnMode] = useState<PnMode>('diode')
@@ -6017,6 +6041,112 @@ export function ThreeDLabPage() {
     </div>
   )
 
+  const lcrControls = (
+    <div className="space-y-3.5 text-xs">
+      {/* Play / Pause & Speed */}
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setLcrPlaying((p) => !p)}
+            className="cursor-pointer rounded-lg border border-[#D5DFD9] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#171B1A] transition hover:border-[#087F70] dark:border-[#344139] dark:bg-[#131A17] dark:text-[#F1F5F2] dark:hover:border-[#20A889]"
+          >
+            {lcrPlaying ? 'Pause' : 'Play'}
+          </button>
+          <button
+            type="button"
+            onClick={() => setLcrParams((p) => ({ ...p, freqHz: Math.min(400, Math.max(20, Math.round(lcrReadout.f0Hz))) }))}
+            className="cursor-pointer rounded-lg border border-[#B4652A]/50 bg-[#F6E8DE] px-2.5 py-1.5 text-[10.5px] font-semibold text-[#8F4E1E] transition hover:opacity-90 dark:border-[#E09A63]/50 dark:bg-[#3A281C] dark:text-[#E09A63]"
+          >
+            Snap f₀
+          </button>
+        </div>
+        <div className="flex gap-1 rounded-lg border border-[#D5DFD9] bg-[#F4F7F5] p-0.5 dark:border-[#344139] dark:bg-[#131A17]">
+          {([0.5, 1, 1.5] as const).map((sp) => (
+            <button
+              key={sp}
+              type="button"
+              onClick={() => setLcrSpeed(sp)}
+              className={`cursor-pointer rounded-md px-2 py-1 text-[11px] font-medium transition ${
+                lcrSpeed === sp
+                  ? 'bg-[#087F70] text-white dark:bg-[#20A889] dark:text-[#0F1714]'
+                  : 'text-[#434D48] dark:text-[#AAB7AE]'
+              }`}
+            >
+              {sp}×
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* R, L, C, f sliders */}
+      <div className="space-y-2.5">
+        <label className="block space-y-1">
+          <div className="flex justify-between text-[11px]">
+            <span className="text-[#434D48] dark:text-[#AAB7AE]">Resistance (R)</span>
+            <span className="font-semibold text-[#087F70] dark:text-[#20A889]">{lcrParams.rOhm} Ω</span>
+          </div>
+          <input type="range" min={10} max={200} step={5} value={lcrParams.rOhm} onChange={(e) => setLcrParams((p) => ({ ...p, rOhm: Number(e.target.value) }))} className="w-full accent-[#087F70] dark:accent-[#20A889]" />
+        </label>
+
+        <label className="block space-y-1">
+          <div className="flex justify-between text-[11px]">
+            <span className="text-[#434D48] dark:text-[#AAB7AE]">Inductance (L)</span>
+            <span className="font-semibold text-[#087F70] dark:text-[#20A889]">{lcrParams.lMh} mH</span>
+          </div>
+          <input type="range" min={5} max={100} step={1} value={lcrParams.lMh} onChange={(e) => setLcrParams((p) => ({ ...p, lMh: Number(e.target.value) }))} className="w-full accent-[#087F70] dark:accent-[#20A889]" />
+        </label>
+
+        <label className="block space-y-1">
+          <div className="flex justify-between text-[11px]">
+            <span className="text-[#434D48] dark:text-[#AAB7AE]">Capacitance (C)</span>
+            <span className="font-semibold text-[#087F70] dark:text-[#20A889]">{lcrParams.cUf} µF</span>
+          </div>
+          <input type="range" min={10} max={200} step={5} value={lcrParams.cUf} onChange={(e) => setLcrParams((p) => ({ ...p, cUf: Number(e.target.value) }))} className="w-full accent-[#087F70] dark:accent-[#20A889]" />
+        </label>
+
+        <label className="block space-y-1">
+          <div className="flex justify-between text-[11px]">
+            <span className="text-[#434D48] dark:text-[#AAB7AE]">Source frequency (f)</span>
+            <span className="font-semibold text-[#B4652A] dark:text-[#E09A63]">{lcrParams.freqHz} Hz</span>
+          </div>
+          <input type="range" min={20} max={400} step={1} value={lcrParams.freqHz} onChange={(e) => setLcrParams((p) => ({ ...p, freqHz: Number(e.target.value) }))} className="w-full accent-[#087F70] dark:accent-[#20A889]" />
+        </label>
+      </div>
+
+      {/* Synced current-frequency graph */}
+      <LcrResonanceGraph params={lcrParams} readout={lcrReadout} isDark={isDark} />
+
+      {/* Readouts */}
+      <dl className="divide-y divide-[#D5DFD9] rounded-lg border border-[#D5DFD9] bg-[#F4F7F5]/60 dark:divide-[#344139] dark:border-[#344139] dark:bg-[#131A17]">
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Resonance f₀ = 1/(2π√LC)</dt>
+          <dd className="font-semibold text-[#B4652A] dark:text-[#E09A63]">{lcrReadout.f0Hz.toFixed(1)} Hz</dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Quality factor (Q)</dt>
+          <dd className="font-semibold text-[#087F70] dark:text-[#20A889]">{lcrReadout.qFactor.toFixed(2)}</dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Impedance (Z) · Current (I)</dt>
+          <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+            {lcrReadout.zOhm.toFixed(1)} Ω · {lcrReadout.iRmsA.toFixed(2)} A
+          </dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Xʟ / Xᴄ · Phase (φ)</dt>
+          <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+            {lcrReadout.xlOhm.toFixed(0)} / {lcrReadout.xcOhm.toFixed(0)} Ω · {lcrReadout.phiDeg.toFixed(1)}°
+          </dd>
+        </div>
+      </dl>
+
+      <p className="text-[10.5px] leading-relaxed text-[#4A544F] dark:text-[#849188]">
+        {LCR_NOTE}
+      </p>
+    </div>
+  )
+
   return (
     <AppShell title="3D Lab" hideDefaultHeader hideFloatingFab>
       <div className="mt-3 space-y-3">
@@ -6228,13 +6358,22 @@ export function ThreeDLabPage() {
                         T = {ktgParams.temperatureK} K · V = {ktgParams.volumeL} L · vrms = {ktgReadout.vRms.toFixed(0)} m/s
                       </p>
                     </>
-                  ) : (
+                  ) : physicsSim === 'bernoulli' ? (
                     <>
                       <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
                         Bernoulli · Q = {bernReadout.flowRateLs.toFixed(1)} L/s
                       </p>
                       <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
                         v₂ = {bernReadout.v2Ms.toFixed(2)} m/s · P₂ = {bernReadout.p2Kpa.toFixed(0)} kPa · Total = {bernReadout.totalHeadKpa.toFixed(0)} kPa
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                        LCR Circuit · {lcrReadout.regime}
+                      </p>
+                      <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                        f₀ = {lcrReadout.f0Hz.toFixed(1)} Hz · Q = {lcrReadout.qFactor.toFixed(2)} · I = {lcrReadout.iRmsA.toFixed(2)} A
                       </p>
                     </>
                   )}
@@ -6472,11 +6611,20 @@ export function ThreeDLabPage() {
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
                     />
-                  ) : (
+                  ) : physicsSim === 'bernoulli' ? (
                     <BernoulliCanvas
                       params={bernParams}
                       playing={bernPlaying}
                       speedMul={bernSpeed}
+                      isDark={isDark}
+                      resetTrigger={resetTrigger}
+                      autoRotate={autoRotate}
+                    />
+                  ) : (
+                    <LcrCanvas
+                      params={lcrParams}
+                      playing={lcrPlaying}
+                      speedMul={lcrSpeed}
                       isDark={isDark}
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
@@ -6542,7 +6690,9 @@ export function ThreeDLabPage() {
                                               ? emWavesControls
                                               : physicsSim === 'kinetic-theory'
                                                 ? kineticTheoryControls
-                                                : bernoulliControls}
+                                                : physicsSim === 'bernoulli'
+                                                  ? bernoulliControls
+                                                  : lcrControls}
             </aside>
 
             <div className="rounded-xl border border-[#D5DFD9] bg-white lg:hidden dark:border-[#344139] dark:bg-[#19221E]">
@@ -6601,7 +6751,9 @@ export function ThreeDLabPage() {
                                                       ? `EM · ${emReadout.band.name}`
                                                       : physicsSim === 'kinetic-theory'
                                                         ? `KTG · ${ktgReadout.pressureKpa.toFixed(0)} kPa`
-                                                        : `Bernoulli · P₂ = ${bernReadout.p2Kpa.toFixed(0)} kPa`}
+                                                        : physicsSim === 'bernoulli'
+                                                          ? `Bernoulli · P₂ = ${bernReadout.p2Kpa.toFixed(0)} kPa`
+                                                          : `LCR · f₀ = ${lcrReadout.f0Hz.toFixed(1)} Hz`}
                   </p>
                 </div>
                 {mobileSheetOpen ? (
@@ -6646,7 +6798,9 @@ export function ThreeDLabPage() {
                                                   ? emWavesControls
                                                   : physicsSim === 'kinetic-theory'
                                                     ? kineticTheoryControls
-                                                    : bernoulliControls}
+                                                    : physicsSim === 'bernoulli'
+                                                      ? bernoulliControls
+                                                      : lcrControls}
                 </div>
               )}
             </div>

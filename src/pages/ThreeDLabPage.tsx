@@ -96,6 +96,10 @@ import {
   type LabSimKey,
 } from '../data/labCatalog'
 import {
+  OSMOSIS_NOTE,
+  computeOsmosis,
+} from '../data/chemistry/osmosisData'
+import {
   EAS_REACTIONS,
   EAS_STEPS,
   getEasReaction,
@@ -284,6 +288,12 @@ const BenzeneSubCanvas = lazy(() =>
   })),
 )
 
+const OsmosisCanvas = lazy(() =>
+  import('../components/lab/OsmosisCanvas').then((m) => ({
+    default: m.OsmosisCanvas,
+  })),
+)
+
 const MagneticChargeCanvas = lazy(() =>
   import('../components/lab/MagneticChargeCanvas').then((m) => ({
     default: m.MagneticChargeCanvas,
@@ -367,6 +377,7 @@ type SimulatorId =
   | 'dipole'
   | 'cft'
   | 'benzene-sub'
+  | 'osmosis'
 
 export function ThreeDLabPage() {
   const { theme } = useTheme()
@@ -426,7 +437,9 @@ export function ThreeDLabPage() {
                               ? 'cft'
                               : simParam === 'benzene-sub'
                                 ? 'benzene-sub'
-                                : 'vsepr',
+                                : simParam === 'osmosis'
+                                  ? 'osmosis'
+                                  : 'vsepr',
   )
 
   // VSEPR state
@@ -571,6 +584,18 @@ export function ThreeDLabPage() {
   const [easPlaying, setEasPlaying] = useState<boolean>(false)
   const [easSpeed, setEasSpeed] = useState<0.5 | 1 | 1.5>(1)
   const easRxn = useMemo(() => getEasReaction(easReactionId), [easReactionId])
+
+  // Osmosis & Reverse Osmosis state
+  const [osmConcM, setOsmConcM] = useState<number>(0.3)
+  const [osmTempK, setOsmTempK] = useState<number>(298)
+  const [osmPressureAtm, setOsmPressureAtm] = useState<number>(2.0)
+  const [osmPhase, setOsmPhase] = useState<number>(0)
+  const [osmPlaying, setOsmPlaying] = useState<boolean>(true)
+  const [osmSpeed, setOsmSpeed] = useState<0.5 | 1 | 1.5>(1)
+  const osmReadout = useMemo(
+    () => computeOsmosis(osmConcM, osmTempK, osmPressureAtm),
+    [osmConcM, osmTempK, osmPressureAtm],
+  )
 
   // Physics: Charge in Magnetic Field state
   const [magParams, setMagParams] = useState<MagneticParams>({
@@ -868,6 +893,7 @@ export function ThreeDLabPage() {
           setDipPlaying(false)
     setCftPlaying(false)
     setEasPlaying(false)
+    setOsmPlaying(false)
           return 1
         }
         return next
@@ -904,6 +930,15 @@ export function ThreeDLabPage() {
     }, Math.round(1800 / easSpeed))
     return () => window.clearInterval(id)
   }, [easPlaying, activeSim, easSpeed])
+
+  // Animate solvent flow in Osmosis simulator
+  useEffect(() => {
+    if (!osmPlaying || activeSim !== 'osmosis') return
+    const id = window.setInterval(() => {
+      setOsmPhase((p) => (p + 0.08 * osmSpeed) % 100)
+    }, 45)
+    return () => window.clearInterval(id)
+  }, [osmPlaying, activeSim, osmSpeed])
 
   // Animate Ray Optics sweep (object distance or prism incidence angle)
   useEffect(() => {
@@ -1085,6 +1120,7 @@ export function ThreeDLabPage() {
     setDipPlaying(false)
     setCftPlaying(false)
     setEasPlaying(false)
+    setOsmPlaying(id === 'osmosis')
     setMobileSheetOpen(false)
     setRecentLabs(pushRecentLab(id))
     const next = new URLSearchParams(searchParams)
@@ -2497,6 +2533,7 @@ export function ThreeDLabPage() {
     setDipPlaying(false)
     setCftPlaying(false)
     setEasPlaying(false)
+    setOsmPlaying(false)
             }}
             className={`cursor-pointer rounded-lg py-1.5 text-xs font-semibold transition-colors ${
               resMolId === m.id
@@ -2521,6 +2558,7 @@ export function ThreeDLabPage() {
     setDipPlaying(false)
     setCftPlaying(false)
     setEasPlaying(false)
+    setOsmPlaying(false)
             }}
             className={`cursor-pointer rounded-lg border py-1.5 text-[11px] font-semibold transition-colors ${
               resStage === st.id
@@ -2619,6 +2657,7 @@ export function ThreeDLabPage() {
               setDipPlaying(false)
     setCftPlaying(false)
     setEasPlaying(false)
+    setOsmPlaying(false)
             }}
             className={`cursor-pointer rounded-lg border py-1.5 text-xs font-semibold transition-colors ${
               !dipCompare && dipMolId === m.id
@@ -2640,6 +2679,7 @@ export function ThreeDLabPage() {
           setDipPlaying(false)
     setCftPlaying(false)
     setEasPlaying(false)
+    setOsmPlaying(false)
         }}
         aria-pressed={dipCompare}
         className={`w-full cursor-pointer rounded-lg border py-1.5 text-xs font-semibold transition-colors ${
@@ -2667,6 +2707,7 @@ export function ThreeDLabPage() {
             setDipPlaying(false)
     setCftPlaying(false)
     setEasPlaying(false)
+    setOsmPlaying(false)
             setDipSum(Number(e.target.value))
           }}
           aria-label="Animate resultant dipole vector sum"
@@ -2890,6 +2931,7 @@ export function ThreeDLabPage() {
             onClick={() => {
               setEasReactionId(r.id)
               setEasPlaying(false)
+    setOsmPlaying(false)
             }}
             className={`cursor-pointer rounded-lg px-1 py-1.5 text-[11px] font-semibold transition-colors ${
               easReactionId === r.id
@@ -2920,6 +2962,7 @@ export function ThreeDLabPage() {
           value={easStep}
           onChange={(e) => {
             setEasPlaying(false)
+    setOsmPlaying(false)
             setEasStep(Number(e.target.value))
           }}
           aria-label="Electrophilic substitution step"
@@ -2979,6 +3022,108 @@ export function ThreeDLabPage() {
           <span>Curved arrow (e⁻ flow)</span>
         </span>
       </div>
+    </div>
+  )
+
+  const osmosisControls = (
+    <div className="space-y-3">
+      {/* Quick presets: Osmosis, P = pi, Reverse Osmosis */}
+      <div className="grid grid-cols-3 gap-1.5">
+        <button
+          type="button"
+          onClick={() => setOsmPressureAtm(0)}
+          className="cursor-pointer rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] py-1.5 text-[11px] font-semibold text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2]"
+        >
+          Osmosis
+        </button>
+        <button
+          type="button"
+          onClick={() => setOsmPressureAtm(Number(osmReadout.piAtm.toFixed(1)))}
+          className="cursor-pointer rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] py-1.5 text-[11px] font-semibold text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2]"
+        >
+          P = π
+        </button>
+        <button
+          type="button"
+          onClick={() => setOsmPressureAtm(Math.min(25, Number((osmReadout.piAtm + 5).toFixed(1))))}
+          className="cursor-pointer rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] py-1.5 text-[11px] font-semibold text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2]"
+        >
+          Reverse (RO)
+        </button>
+      </div>
+
+      {/* Play / Pause / Speed */}
+      <div className="flex items-center justify-between gap-2 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-2 dark:border-[#344139] dark:bg-[#111815]">
+        <button
+          type="button"
+          onClick={() => setOsmPlaying((p) => !p)}
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#087F70] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#06695C] dark:bg-[#20A889] dark:text-[#111815]"
+        >
+          {osmPlaying ? <Pause className="h-3.5 w-3.5" aria-hidden="true" /> : <Play className="h-3.5 w-3.5" aria-hidden="true" />}
+          <span>{osmPlaying ? 'Pause' : 'Play'}</span>
+        </button>
+        <div className="flex items-center gap-1">
+          {([0.5, 1, 1.5] as const).map((sp) => (
+            <button
+              key={sp}
+              type="button"
+              onClick={() => setOsmSpeed(sp)}
+              className={`cursor-pointer rounded-md px-2 py-1 text-[11px] font-semibold transition-colors ${
+                osmSpeed === sp
+                  ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                  : 'text-[#434D48] dark:text-[#AAB7AE]'
+              }`}
+            >
+              {sp}×
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Sliders: C, T, P */}
+      <div className="space-y-2 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-2.5 dark:border-[#344139] dark:bg-[#111815]">
+        <label className="block">
+          <div className="mb-0.5 flex justify-between text-[11px]">
+            <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">Concentration (C)</span>
+            <span className="font-semibold text-[#087F70] dark:text-[#20A889]">{osmConcM.toFixed(2)} M</span>
+          </div>
+          <input type="range" min={0.05} max={0.8} step={0.05} value={osmConcM} onChange={(e) => setOsmConcM(Number(e.target.value))} className="w-full accent-[#087F70] dark:accent-[#20A889]" />
+        </label>
+        <label className="block">
+          <div className="mb-0.5 flex justify-between text-[11px]">
+            <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">Temperature (T)</span>
+            <span className="font-semibold text-[#087F70] dark:text-[#20A889]">{osmTempK} K</span>
+          </div>
+          <input type="range" min={273} max={350} step={1} value={osmTempK} onChange={(e) => setOsmTempK(Number(e.target.value))} className="w-full accent-[#087F70] dark:accent-[#20A889]" />
+        </label>
+        <label className="block">
+          <div className="mb-0.5 flex justify-between text-[11px]">
+            <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">Applied Pressure (P)</span>
+            <span className="font-semibold text-[#087F70] dark:text-[#20A889]">{osmPressureAtm.toFixed(1)} atm</span>
+          </div>
+          <input type="range" min={0} max={25} step={0.2} value={osmPressureAtm} onChange={(e) => setOsmPressureAtm(Number(e.target.value))} className="w-full accent-[#087F70] dark:accent-[#20A889]" />
+        </label>
+      </div>
+
+      {/* Readouts */}
+      <dl className="divide-y divide-[#D5DFD9] rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] text-[11px] dark:divide-[#344139] dark:border-[#344139] dark:bg-[#111815]">
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Osmotic pressure (π = CRT)</dt>
+          <dd className="font-semibold text-[#087F70] dark:text-[#20A889]">{osmReadout.piAtm.toFixed(2)} atm</dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Process</dt>
+          <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{osmReadout.modeLabel}</dd>
+        </div>
+        <div className="px-3 py-1.5">
+          <dt className="text-[#4A544F] dark:text-[#849188]">Solvent flow</dt>
+          <dd className="font-medium text-[#171B1A] dark:text-[#F1F5F2]">{osmReadout.flowLabel}</dd>
+        </div>
+      </dl>
+
+      <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
+        {OSMOSIS_NOTE}
+      </p>
     </div>
   )
 
@@ -5235,13 +5380,22 @@ export function ThreeDLabPage() {
                         d{cftDCount}: {cftResult.configLabel} · μ = {cftResult.magneticMomentBM.toFixed(2)} BM · CFSE = {cftResult.cfseLabel}
                       </p>
                     </>
-                  ) : (
+                  ) : activeSim === 'benzene-sub' ? (
                     <>
                       <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
                         Benzene Substitution · {easRxn.name}
                       </p>
                       <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
                         {EAS_STEPS[easStep].title} · E⁺ = {easRxn.electrophileSymbol}⁺
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                        Osmosis · {osmReadout.modeLabel}
+                      </p>
+                      <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                        π = CRT = {osmReadout.piAtm.toFixed(2)} atm · P = {osmPressureAtm.toFixed(1)} atm
                       </p>
                     </>
                   )}
@@ -5436,10 +5590,20 @@ export function ThreeDLabPage() {
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
                     />
-                  ) : (
+                  ) : activeSim === 'benzene-sub' ? (
                     <BenzeneSubCanvas
                       reactionId={easReactionId}
                       step={easStep}
+                      isDark={isDark}
+                      resetTrigger={resetTrigger}
+                      autoRotate={autoRotate}
+                    />
+                  ) : (
+                    <OsmosisCanvas
+                      concentrationM={osmConcM}
+                      tempK={osmTempK}
+                      appliedPressureAtm={osmPressureAtm}
+                      animPhase={osmPhase}
                       isDark={isDark}
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
@@ -5513,7 +5677,9 @@ export function ThreeDLabPage() {
                                         ? dipoleControls
                                         : activeSim === 'cft'
                                           ? cftControls
-                                          : benzeneSubControls}
+                                          : activeSim === 'benzene-sub'
+                                            ? benzeneSubControls
+                                            : osmosisControls}
             </aside>
 
             {/* Mobile Clean Bottom Sheet */}
@@ -5563,7 +5729,9 @@ export function ThreeDLabPage() {
                                                 ? `Dipole · ${dipMol.formula} (${dipMol.dipoleDebye} D)`
                                                 : activeSim === 'cft'
                                                   ? `CFT · d${cftDCount} (${cftResult.magneticMomentBM.toFixed(2)} BM)`
-                                                  : `EAS · ${easRxn.shortLabel} (${easStep + 1}/3)`}
+                                                  : activeSim === 'benzene-sub'
+                                                    ? `EAS · ${easRxn.shortLabel} (${easStep + 1}/3)`
+                                                    : `Osmosis · π = ${osmReadout.piAtm.toFixed(1)} atm`}
                   </p>
                 </div>
                 {mobileSheetOpen ? (
@@ -5602,7 +5770,9 @@ export function ThreeDLabPage() {
                                             ? dipoleControls
                                             : activeSim === 'cft'
                                               ? cftControls
-                                              : benzeneSubControls}
+                                              : activeSim === 'benzene-sub'
+                                                ? benzeneSubControls
+                                                : osmosisControls}
                 </div>
               )}
             </div>

@@ -18,6 +18,7 @@ export type LabSimKey =
   | 'dipole'
   | 'cft'
   | 'benzene-sub'
+  | 'osmosis'
   // Physics (11)
   | 'charge'
   | 'current'
@@ -188,6 +189,15 @@ export const LAB_CATALOG: LabCatalogEntry[] = [
     subtitle: 'Activation energy, catalyst, orientation & energy curve',
     classLevel: '12',
     keywords: ['collision', 'kinetics', 'activation energy', 'catalyst', 'maxwell', 'rate'],
+  },
+  {
+    id: 'osmosis',
+    subject: 'Chemistry',
+    unit: 'Physical Chemistry',
+    title: 'Osmosis & RO',
+    subtitle: 'Semipermeable membrane, piston, reverse osmosis & π = CRT',
+    classLevel: '12',
+    keywords: ['osmosis', 'reverse osmosis', 'ro', 'osmotic pressure', 'crt', 'semipermeable', 'solutions'],
   },
 
   // Physics — Electromagnetism

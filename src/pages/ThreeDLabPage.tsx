@@ -86,6 +86,15 @@ import {
   computeMagneticReadout,
   type MagneticParams,
 } from '../data/physics/magneticChargeData'
+import { LabGalleryHub } from '../components/lab/LabGalleryHub'
+import { LabActiveHeader } from '../components/lab/LabActiveHeader'
+import {
+  getLabEntry,
+  pushRecentLab,
+  readRecentLabs,
+  resolveSimParam,
+  type LabSimKey,
+} from '../data/labCatalog'
 import { CollisionEnergyGraph } from '../components/lab/CollisionEnergyGraph'
 import {
   COLLISION_NOTE,
@@ -305,9 +314,17 @@ type SimulatorId =
 export function ThreeDLabPage() {
   const { theme } = useTheme()
   const isDark = theme === 'dark'
-  const [searchParams] = useSearchParams()
+  const [searchParams, setSearchParams] = useSearchParams()
   const simParam = searchParams.get('sim')
   const molParam = searchParams.get('mol')
+  const resolvedParamSim = useMemo(
+    () => resolveSimParam(simParam, molParam),
+    [simParam, molParam],
+  )
+  const [recentLabs, setRecentLabs] = useState<LabSimKey[]>(() => readRecentLabs())
+  const [selectedLabKey, setSelectedLabKey] = useState<LabSimKey | null>(
+    () => resolvedParamSim,
+  )
   const preselected = useMemo(
     () => (molParam ? VSEPR_ENTRIES.find((e) => e.id === molParam) : undefined),
     [molParam],
@@ -320,7 +337,9 @@ export function ThreeDLabPage() {
     [molParam],
   )
 
-  const [subject, setSubject] = useState<LabSubject>('Chemistry')
+  const [subject, setSubject] = useState<LabSubject>(() =>
+    resolvedParamSim ? getLabEntry(resolvedParamSim).subject : 'Chemistry',
+  )
   const [activeSim, setActiveSim] = useState<SimulatorId>(() =>
     simParam === 'hybridisation'
       ? 'hybridisation'
@@ -881,6 +900,57 @@ export function ThreeDLabPage() {
     }
   }, [isFullscreen])
 
+  const selectLabSim = (id: LabSimKey) => {
+    const entry = getLabEntry(id)
+    setSelectedLabKey(id)
+    setSubject(entry.subject)
+    if (entry.subject === 'Physics') {
+      setPhysicsSim(id as typeof physicsSim)
+    } else {
+      setActiveSim(id as SimulatorId)
+    }
+    setPlaying(false)
+    setIsoPlaying(false)
+    setEthanePlaying(false)
+    setSnPlaying(false)
+    setMoPlaying(false)
+    setDaniellPlaying(false)
+    setColPlaying(id === 'collision')
+    setMobileSheetOpen(false)
+    setRecentLabs(pushRecentLab(id))
+    const next = new URLSearchParams(searchParams)
+    next.set('sim', id)
+    if (id !== 'vsepr' && id !== 'hybridisation') next.delete('mol')
+    setSearchParams(next, { replace: false })
+  }
+
+  const backToGallery = () => {
+    setSelectedLabKey(null)
+    setIsFullscreen(false)
+    const next = new URLSearchParams(searchParams)
+    next.delete('sim')
+    next.delete('mol')
+    setSearchParams(next, { replace: false })
+  }
+
+  // Keep local state in sync when user navigates via URL or browser back/forward
+  useEffect(() => {
+    if (!resolvedParamSim) {
+      setSelectedLabKey(null)
+      return
+    }
+    const entry = getLabEntry(resolvedParamSim)
+    setSelectedLabKey(resolvedParamSim)
+    setSubject(entry.subject)
+    if (entry.subject === 'Physics') {
+      setPhysicsSim(resolvedParamSim as typeof physicsSim)
+    } else {
+      setActiveSim(resolvedParamSim as SimulatorId)
+    }
+    setRecentLabs(pushRecentLab(resolvedParamSim))
+  }, [resolvedParamSim])
+
+  // Clear stale unused variable warnings
   const handleToggleFullscreen = async () => {
     if (isFullscreen) {
       setIsFullscreen(false)
@@ -3889,358 +3959,15 @@ export function ThreeDLabPage() {
   return (
     <AppShell title="3D Lab" hideDefaultHeader hideFloatingFab>
       <div className="mt-3 space-y-3">
-        {/* Compact single-row header + Subject Filters */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D5DFD9] pb-2.5 dark:border-[#344139]">
-          <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-lg font-bold tracking-tight text-[#171B1A] dark:text-[#F1F5F2]">
-              3D Lab
-            </h1>
-            {subject === 'Physics' && (
-              <div
-                role="group"
-                aria-label="Physics simulators"
-                className="inline-flex rounded-lg border border-[#D5DFD9] bg-white p-0.5 dark:border-[#344139] dark:bg-[#19221E]"
-              >
-                <button
-                  type="button"
-                  onClick={() => setPhysicsSim('charge')}
-                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                    physicsSim === 'charge'
-                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
-                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
-                  }`}
-                >
-                  Charge in B-Field
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPhysicsSim('current')}
-                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                    physicsSim === 'current'
-                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
-                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
-                  }`}
-                >
-                  Field of Current
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPhysicsSim('emi')}
-                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                    physicsSim === 'emi'
-                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
-                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
-                  }`}
-                >
-                  EMI &amp; AC Gen
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPhysicsSim('electric')}
-                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                    physicsSim === 'electric'
-                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
-                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
-                  }`}
-                >
-                  Electric Field
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPhysicsSim('rotational')}
-                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                    physicsSim === 'rotational'
-                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
-                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
-                  }`}
-                >
-                  Rotational
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPhysicsSim('optics')}
-                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                    physicsSim === 'optics'
-                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
-                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
-                  }`}
-                >
-                  Ray Optics
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPhysicsSim('ydse')}
-                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                    physicsSim === 'ydse'
-                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
-                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
-                  }`}
-                >
-                  YDSE
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPhysicsSim('shm')}
-                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                    physicsSim === 'shm'
-                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
-                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
-                  }`}
-                >
-                  SHM &amp; Waves
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPhysicsSim('pn')}
-                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                    physicsSim === 'pn'
-                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
-                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
-                  }`}
-                >
-                  PN Junction
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPhysicsSim('photoelectric')}
-                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                    physicsSim === 'photoelectric'
-                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
-                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
-                  }`}
-                >
-                  Photoelectric
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPhysicsSim('bohr')}
-                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                    physicsSim === 'bohr'
-                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
-                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
-                  }`}
-                >
-                  Bohr Model
-                </button>
-              </div>
-            )}
-            {subject === 'Chemistry' && (
-              <div
-                role="group"
-                aria-label="Chemistry simulators"
-                className="inline-flex rounded-lg border border-[#D5DFD9] bg-white p-0.5 dark:border-[#344139] dark:bg-[#19221E]"
-              >
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveSim('vsepr')
-                    setPlaying(false)
-                  }}
-                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                    activeSim === 'vsepr'
-                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
-                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
-                  }`}
-                >
-                  Molecule Shapes
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveSim('hybridisation')
-                    setIsoPlaying(false)
-                  }}
-                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                    activeSim === 'hybridisation'
-                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
-                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
-                  }`}
-                >
-                  Hybridisation
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveSim('isomerism')
-                    setPlaying(false)
-                  }}
-                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                    activeSim === 'isomerism'
-                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
-                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
-                  }`}
-                >
-                  Isomerism
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveSim('coordination')
-                    setPlaying(false)
-                    setIsoPlaying(false)
-                  }}
-                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                    activeSim === 'coordination'
-                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
-                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
-                  }`}
-                >
-                  Coordination
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveSim('orbitals')
-                    setPlaying(false)
-                    setIsoPlaying(false)
-                    setEthanePlaying(false)
-                  }}
-                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                    activeSim === 'orbitals'
-                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
-                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
-                  }`}
-                >
-                  Orbitals
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveSim('ethane')
-                    setPlaying(false)
-                    setIsoPlaying(false)
-                    setSnPlaying(false)
-                  }}
-                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                    activeSim === 'ethane'
-                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
-                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
-                  }`}
-                >
-                  Ethane
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveSim('sn1sn2')
-                    setPlaying(false)
-                    setIsoPlaying(false)
-                    setEthanePlaying(false)
-                    setMoPlaying(false)
-                  }}
-                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                    activeSim === 'sn1sn2'
-                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
-                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
-                  }`}
-                >
-                  SN1 / SN2
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveSim('mo')
-                    setPlaying(false)
-                    setIsoPlaying(false)
-                    setEthanePlaying(false)
-                    setSnPlaying(false)
-                    setDaniellPlaying(false)
-                  }}
-                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                    activeSim === 'mo'
-                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
-                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
-                  }`}
-                >
-                  MO Theory
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveSim('daniell')
-                    setPlaying(false)
-                    setIsoPlaying(false)
-                    setEthanePlaying(false)
-                    setSnPlaying(false)
-                    setMoPlaying(false)
-                  }}
-                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                    activeSim === 'daniell'
-                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
-                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
-                  }`}
-                >
-                  Daniell Cell
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveSim('hbond')
-                    setPlaying(false)
-                    setIsoPlaying(false)
-                    setEthanePlaying(false)
-                    setSnPlaying(false)
-                    setMoPlaying(false)
-                    setDaniellPlaying(false)
-                    setColPlaying(false)
-                  }}
-                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                    activeSim === 'hbond'
-                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
-                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
-                  }`}
-                >
-                  H-Bonding
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveSim('collision')
-                    setPlaying(false)
-                    setIsoPlaying(false)
-                    setEthanePlaying(false)
-                    setSnPlaying(false)
-                    setMoPlaying(false)
-                    setDaniellPlaying(false)
-                    setColPlaying(true)
-                  }}
-                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                    activeSim === 'collision'
-                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
-                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
-                  }`}
-                >
-                  Collision
-                </button>
-              </div>
-            )}
-          </div>
-
-          <div
-            role="group"
-            aria-label="Filter 3D Lab by subject"
-            className="inline-flex rounded-lg border border-[#D5DFD9] bg-white p-0.5 dark:border-[#344139] dark:bg-[#19221E]"
-          >
-            {(['Chemistry', 'Physics', 'Biology'] as LabSubject[]).map((subj) => {
-              const active = subject === subj
-              return (
-                <button
-                  key={subj}
-                  type="button"
-                  onClick={() => setSubject(subj)}
-                  className={`cursor-pointer rounded-md px-3 py-1 text-xs font-semibold transition-colors ${
-                    active
-                      ? 'bg-[#087F70] text-white dark:bg-[#20A889] dark:text-[#111815]'
-                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
-                  }`}
-                >
-                  {subj}
-                </button>
-              )
-            })}
-          </div>
-        </div>
-
+        {!selectedLabKey ? (
+          <LabGalleryHub recentIds={recentLabs} onSelectSim={selectLabSim} />
+        ) : (
+          <>
+            <LabActiveHeader
+              activeKey={selectedLabKey}
+              onBackToGallery={backToGallery}
+              onSelectSim={selectLabSim}
+            />
         {subject === 'Biology' ? (
           <div className="rounded-xl border border-[#D5DFD9] bg-white p-8 text-center dark:border-[#344139] dark:bg-[#19221E]">
             <p className="text-sm font-medium text-[#171B1A] dark:text-[#F1F5F2]">
@@ -5112,6 +4839,8 @@ export function ThreeDLabPage() {
               )}
             </div>
           </div>
+        )}
+          </>
         )}
       </div>
     </AppShell>

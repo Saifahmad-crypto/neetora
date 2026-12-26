@@ -1,0 +1,317 @@
+export type LabSubjectFilter = 'All' | 'Chemistry' | 'Physics'
+export type LabClassFilter = 'All' | '11' | '12'
+
+export type LabSimKey =
+  // Chemistry (11)
+  | 'vsepr'
+  | 'hybridisation'
+  | 'mo'
+  | 'orbitals'
+  | 'hbond'
+  | 'isomerism'
+  | 'ethane'
+  | 'coordination'
+  | 'sn1sn2'
+  | 'daniell'
+  | 'collision'
+  // Physics (11)
+  | 'charge'
+  | 'current'
+  | 'emi'
+  | 'electric'
+  | 'rotational'
+  | 'optics'
+  | 'ydse'
+  | 'shm'
+  | 'pn'
+  | 'photoelectric'
+  | 'bohr'
+
+export interface LabCatalogEntry {
+  id: LabSimKey
+  subject: 'Chemistry' | 'Physics'
+  unit: string
+  title: string
+  subtitle: string
+  classLevel: '11' | '12'
+  keywords: string[]
+}
+
+export const LAB_UNITS: { subject: 'Chemistry' | 'Physics'; unit: string }[] = [
+  { subject: 'Chemistry', unit: 'Bonding & Structure' },
+  { subject: 'Chemistry', unit: 'Organic & Coordination' },
+  { subject: 'Chemistry', unit: 'Physical Chemistry' },
+  { subject: 'Physics', unit: 'Electromagnetism' },
+  { subject: 'Physics', unit: 'Optics & Waves' },
+  { subject: 'Physics', unit: 'Mechanics & Modern' },
+]
+
+export const LAB_CATALOG: LabCatalogEntry[] = [
+  // Chemistry — Bonding & Structure
+  {
+    id: 'vsepr',
+    subject: 'Chemistry',
+    unit: 'Bonding & Structure',
+    title: 'VSEPR Molecule Shapes',
+    subtitle: 'Bond pairs, lone pairs, geometries & bond angles',
+    classLevel: '11',
+    keywords: ['vsepr', 'shape', 'geometry', 'bond angle', 'lone pair', 'sf4', 'nh3', 'h2o', 'ch4'],
+  },
+  {
+    id: 'hybridisation',
+    subject: 'Chemistry',
+    unit: 'Bonding & Structure',
+    title: 'Hybridisation',
+    subtitle: 'sp³, sp², sp mixing with σ and π overlaps',
+    classLevel: '11',
+    keywords: ['hybridisation', 'sp3', 'sp2', 'sp', 'sigma', 'pi', 'ch4', 'c2h4', 'c2h2'],
+  },
+  {
+    id: 'mo',
+    subject: 'Chemistry',
+    unit: 'Bonding & Structure',
+    title: 'Molecular Orbitals',
+    subtitle: 'H₂ to F₂ MO energy diagram, bond order & magnetism',
+    classLevel: '11',
+    keywords: ['mot', 'molecular orbital', 'bond order', 'paramagnetic', 'o2', 'n2', 'c2', 'he2'],
+  },
+  {
+    id: 'orbitals',
+    subject: 'Chemistry',
+    unit: 'Bonding & Structure',
+    title: 'Atomic Orbitals',
+    subtitle: '1s, 2s cutaway, 2p & 3d boundary surfaces and nodes',
+    classLevel: '11',
+    keywords: ['orbital', '1s', '2s', '2p', '3d', 'radial node', 'angular node', 'quantum'],
+  },
+  {
+    id: 'hbond',
+    subject: 'Chemistry',
+    unit: 'Bonding & Structure',
+    title: 'Hydrogen Bonding',
+    subtitle: 'Water, open ice cage, HF chain & nitrophenols',
+    classLevel: '11',
+    keywords: ['hydrogen bond', 'ice', 'water', 'hf', 'o-nitrophenol', 'p-nitrophenol', 'volatile'],
+  },
+  // Chemistry — Organic & Coordination
+  {
+    id: 'isomerism',
+    subject: 'Chemistry',
+    unit: 'Organic & Coordination',
+    title: 'Isomerism',
+    subtitle: 'cis/trans but-2-ene & optical butan-2-ol mirror image',
+    classLevel: '11',
+    keywords: ['isomer', 'cis', 'trans', 'optical', 'chiral', 'enantiomer', 'but-2-ene', 'butan-2-ol'],
+  },
+  {
+    id: 'ethane',
+    subject: 'Chemistry',
+    unit: 'Organic & Coordination',
+    title: 'Ethane Conformations',
+    subtitle: 'Eclipsed, staggered, Newman/Sawhorse & 12.5 kJ/mol graph',
+    classLevel: '11',
+    keywords: ['ethane', 'conformation', 'newman', 'sawhorse', 'staggered', 'eclipsed', 'dihedral'],
+  },
+  {
+    id: 'coordination',
+    subject: 'Chemistry',
+    unit: 'Organic & Coordination',
+    title: 'Coordination Compounds',
+    subtitle: 'VBT geometries & cis/trans, fac/mer, optical isomers',
+    classLevel: '12',
+    keywords: ['coordination', 'complex', 'octahedral', 'square planar', 'fac', 'mer', 'ligand'],
+  },
+  {
+    id: 'sn1sn2',
+    subject: 'Chemistry',
+    unit: 'Organic & Coordination',
+    title: 'SN1 & SN2 Mechanisms',
+    subtitle: 'Walden inversion, carbocation, energy profile & rate law',
+    classLevel: '12',
+    keywords: ['sn1', 'sn2', 'substitution', 'nucleophilic', 'carbocation', 'racemic', 'walden', 'inversion'],
+  },
+  // Chemistry — Physical Chemistry
+  {
+    id: 'daniell',
+    subject: 'Chemistry',
+    unit: 'Physical Chemistry',
+    title: 'Daniell Cell',
+    subtitle: 'Zn–Cu electrodes, salt bridge, 1.10 V & external voltage',
+    classLevel: '12',
+    keywords: ['daniell', 'galvanic', 'electrochemistry', 'salt bridge', 'anode', 'cathode', '1.10'],
+  },
+  {
+    id: 'collision',
+    subject: 'Chemistry',
+    unit: 'Physical Chemistry',
+    title: 'Collision Theory',
+    subtitle: 'Activation energy, catalyst, orientation & energy curve',
+    classLevel: '12',
+    keywords: ['collision', 'kinetics', 'activation energy', 'catalyst', 'maxwell', 'rate'],
+  },
+
+  // Physics — Electromagnetism
+  {
+    id: 'charge',
+    subject: 'Physics',
+    unit: 'Electromagnetism',
+    title: 'Charge in Magnetic Field',
+    subtitle: 'Line, circle & helical path with v, B, F vectors',
+    classLevel: '12',
+    keywords: ['lorentz', 'helix', 'cyclotron', 'charge', 'magnetic field', 'radius', 'pitch'],
+  },
+  {
+    id: 'current',
+    subject: 'Physics',
+    unit: 'Electromagnetism',
+    title: 'Magnetic Field of Current',
+    subtitle: 'Straight wire, circular loop & solenoid with probe',
+    classLevel: '12',
+    keywords: ['biot savart', 'solenoid', 'loop', 'straight wire', 'ampere', 'current'],
+  },
+  {
+    id: 'emi',
+    subject: 'Physics',
+    unit: 'Electromagnetism',
+    title: 'EMI & AC Generator',
+    subtitle: 'Faraday–Lenz magnet coil & rotating AC armature',
+    classLevel: '12',
+    keywords: ['emi', 'faraday', 'lenz', 'ac generator', 'flux', 'emf', 'slip rings'],
+  },
+  {
+    id: 'electric',
+    subject: 'Physics',
+    unit: 'Electromagnetism',
+    title: 'Electric Field & Dipole',
+    subtitle: 'Draggable charges, 3D field lines & dipole torque',
+    classLevel: '12',
+    keywords: ['electric field', 'dipole', 'coulomb', 'torque', 'potential energy', 'equilibrium'],
+  },
+  // Physics — Optics & Waves
+  {
+    id: 'optics',
+    subject: 'Physics',
+    unit: 'Optics & Waves',
+    title: 'Ray Optics',
+    subtitle: 'Convex/concave lens & mirror, prism deviation & dispersion',
+    classLevel: '12',
+    keywords: ['ray optics', 'lens', 'mirror', 'prism', 'dispersion', 'deviation', 'focal'],
+  },
+  {
+    id: 'ydse',
+    subject: 'Physics',
+    unit: 'Optics & Waves',
+    title: "Young's Double Slit",
+    subtitle: 'Coherent wavefronts, fringes, path difference & λD/d',
+    classLevel: '12',
+    keywords: ['ydse', 'double slit', 'interference', 'fringe width', 'wavefront', 'wavelength'],
+  },
+  {
+    id: 'shm',
+    subject: 'Physics',
+    unit: 'Optics & Waves',
+    title: 'SHM & Waves',
+    subtitle: 'Spring, pendulum, UCM projection & standing waves',
+    classLevel: '11',
+    keywords: ['shm', 'spring', 'pendulum', 'wave', 'standing wave', 'node', 'antinode', 'transverse'],
+  },
+  // Physics — Mechanics & Modern
+  {
+    id: 'rotational',
+    subject: 'Physics',
+    unit: 'Mechanics & Modern',
+    title: 'Rotational Motion',
+    subtitle: 'Ring, disc, solid & hollow sphere rolling race',
+    classLevel: '11',
+    keywords: ['rotational', 'rolling', 'moment of inertia', 'ring', 'disc', 'sphere', 'incline'],
+  },
+  {
+    id: 'pn',
+    subject: 'Physics',
+    unit: 'Mechanics & Modern',
+    title: 'PN Junction',
+    subtitle: 'Depletion width, forward/reverse bias, I–V & rectifiers',
+    classLevel: '12',
+    keywords: ['pn junction', 'diode', 'depletion', 'rectifier', 'half wave', 'full wave', 'semiconductor'],
+  },
+  {
+    id: 'photoelectric',
+    subject: 'Physics',
+    unit: 'Mechanics & Modern',
+    title: 'Photoelectric Effect',
+    subtitle: 'KEmax = hν − φ₀, stopping potential & metal work function',
+    classLevel: '12',
+    keywords: ['photoelectric', 'einstein', 'work function', 'threshold', 'stopping potential', 'photon'],
+  },
+  {
+    id: 'bohr',
+    subject: 'Physics',
+    unit: 'Mechanics & Modern',
+    title: 'Bohr Model',
+    subtitle: 'Hydrogen orbits n = 1–6, Lyman, Balmer & Paschen series',
+    classLevel: '12',
+    keywords: ['bohr', 'hydrogen', 'lyman', 'balmer', 'paschen', 'orbit', 'spectrum'],
+  },
+]
+
+export function getLabEntry(id: LabSimKey): LabCatalogEntry {
+  return LAB_CATALOG.find((e) => e.id === id) ?? LAB_CATALOG[0]
+}
+
+export function resolveSimParam(simParam: string | null, molParam: string | null): LabSimKey | null {
+  if (simParam) {
+    const normalized = simParam.toLowerCase().trim()
+    const aliases: Record<string, LabSimKey> = {
+      'ray-optics': 'optics',
+      'youngs-double-slit': 'ydse',
+      'shm-waves': 'shm',
+      'pn-junction': 'pn',
+      'daniell-cell': 'daniell',
+      'h-bonding': 'hbond',
+      'collision-theory': 'collision',
+      'mo-theory': 'mo',
+      'sn1-sn2': 'sn1sn2',
+    }
+    if (aliases[normalized]) return aliases[normalized]
+    const direct = LAB_CATALOG.find((e) => e.id === normalized)
+    if (direct) return direct.id
+  }
+  if (molParam) {
+    // PYQ deep links for Chemical Bonding open VSEPR or Hybridisation directly
+    if (['ch4', 'c2h4', 'c2h2'].includes(molParam.toLowerCase())) {
+      return 'hybridisation'
+    }
+    return 'vsepr'
+  }
+  return null
+}
+
+const RECENT_KEY = 'neetora_3d_lab_recent_v1'
+
+export function readRecentLabs(): LabSimKey[] {
+  if (typeof window === 'undefined') return []
+  try {
+    const raw = window.localStorage.getItem(RECENT_KEY)
+    if (!raw) return []
+    const parsed = JSON.parse(raw)
+    if (!Array.isArray(parsed)) return []
+    return parsed
+      .filter((id): id is LabSimKey => LAB_CATALOG.some((e) => e.id === id))
+      .slice(0, 3)
+  } catch {
+    return []
+  }
+}
+
+export function pushRecentLab(id: LabSimKey): LabSimKey[] {
+  const prev = readRecentLabs().filter((item) => item !== id)
+  const next = [id, ...prev].slice(0, 3)
+  if (typeof window !== 'undefined') {
+    try {
+      window.localStorage.setItem(RECENT_KEY, JSON.stringify(next))
+    } catch {
+      // ignore storage quota errors
+    }
+  }
+  return next
+}

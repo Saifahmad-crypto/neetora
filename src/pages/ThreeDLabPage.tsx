@@ -12,6 +12,12 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { useTheme } from '../context/ThemeContext'
+import {
+  ELECTRIC_FIELD_NOTE,
+  computeDipoleReadout,
+  type DipoleParams,
+  type ElectricMode,
+} from '../data/physics/electricFieldData'
 import { EmiGraphs } from '../components/lab/EmiGraphs'
 import {
   FARADAY_NOTE,
@@ -122,6 +128,12 @@ const EmiCanvas = lazy(() =>
   })),
 )
 
+const ElectricFieldCanvas = lazy(() =>
+  import('../components/lab/ElectricFieldCanvas').then((m) => ({
+    default: m.ElectricFieldCanvas,
+  })),
+)
+
 type LabSubject = 'Chemistry' | 'Physics' | 'Biology'
 type SimulatorId =
   | 'vsepr'
@@ -224,7 +236,7 @@ export function ThreeDLabPage() {
   const magReadout = useMemo(() => computeMagneticReadout(magParams), [magParams])
 
   // Physics simulator switcher & Field of Current state
-  const [physicsSim, setPhysicsSim] = useState<'charge' | 'current' | 'emi'>('charge')
+  const [physicsSim, setPhysicsSim] = useState<'charge' | 'current' | 'emi' | 'electric'>('charge')
   const [curParams, setCurParams] = useState<CurrentFieldParams>({
     tab: 'straight',
     currentA: 5,
@@ -258,6 +270,17 @@ export function ThreeDLabPage() {
     () => computeGeneratorAtAngle(genParams, genAngleDeg),
     [genParams, genAngleDeg],
   )
+
+  // Physics: Electric Field & Dipole state
+  const [elecMode, setElecMode] = useState<ElectricMode>('dipole')
+  const [likeSep, setLikeSep] = useState<number>(2.4)
+  const [dipoleParams, setDipoleParams] = useState<DipoleParams>({
+    q: 2,
+    twoA: 2,
+    E: 1.5,
+    thetaDeg: 45,
+  })
+  const dipoleReadout = useMemo(() => computeDipoleReadout(dipoleParams), [dipoleParams])
 
   // Shared UI state
   const [resetTrigger, setResetTrigger] = useState<number>(0)
@@ -1719,6 +1742,132 @@ export function ThreeDLabPage() {
     </div>
   )
 
+  const electricControls = (
+    <div className="space-y-3">
+      {/* Modes */}
+      <div className="grid grid-cols-3 gap-1 rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] p-1 dark:border-[#344139] dark:bg-[#111815]">
+        {(
+          [
+            { id: 'single', label: 'Single' },
+            { id: 'like', label: 'Two like' },
+            { id: 'dipole', label: 'Dipole' },
+          ] as Array<{ id: ElectricMode; label: string }>
+        ).map((m) => {
+          const active = elecMode === m.id
+          return (
+            <button
+              key={m.id}
+              type="button"
+              onClick={() => setElecMode(m.id)}
+              className={`cursor-pointer rounded-md py-1.5 text-xs font-semibold transition-colors ${
+                active
+                  ? 'bg-[#087F70] text-white dark:bg-[#20A889] dark:text-[#111815]'
+                  : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+              }`}
+            >
+              {m.label}
+            </button>
+          )
+        })}
+      </div>
+
+      {elecMode === 'like' && (
+        <div className="rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-3 text-xs dark:border-[#344139] dark:bg-[#111815]">
+          <div className="flex justify-between">
+            <span className="text-[#434D48] dark:text-[#AAB7AE]">Charge separation</span>
+            <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{likeSep.toFixed(1)}</span>
+          </div>
+          <input
+            type="range"
+            min={1.4}
+            max={3.8}
+            step={0.2}
+            value={likeSep}
+            onChange={(e) => setLikeSep(Number(e.target.value))}
+            aria-label="Separation between like charges"
+            className="mt-1 w-full accent-[#087F70] dark:accent-[#20A889]"
+          />
+        </div>
+      )}
+
+      {elecMode === 'dipole' && (
+        <>
+          <div className="grid grid-cols-2 gap-1.5">
+            <button
+              type="button"
+              onClick={() => setDipoleParams((p) => ({ ...p, thetaDeg: 0 }))}
+              className="cursor-pointer rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] py-1.5 text-xs font-semibold text-[#087F70] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#20A889]"
+            >
+              Stable (0°)
+            </button>
+            <button
+              type="button"
+              onClick={() => setDipoleParams((p) => ({ ...p, thetaDeg: 180 }))}
+              className="cursor-pointer rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] py-1.5 text-xs font-semibold text-[#B86F52] hover:border-[#B86F52] dark:border-[#344139] dark:bg-[#111815] dark:text-[#E3A48A]"
+            >
+              Unstable (180°)
+            </button>
+          </div>
+
+          <div className="space-y-2 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-3 text-xs dark:border-[#344139] dark:bg-[#111815]">
+            <label className="block">
+              <span className="flex justify-between text-[#434D48] dark:text-[#AAB7AE]">
+                <span>Angle θ (p &amp; E)</span>
+                <strong className="text-[#171B1A] dark:text-[#F1F5F2]">{dipoleParams.thetaDeg}°</strong>
+              </span>
+              <input type="range" min={0} max={180} step={5} value={dipoleParams.thetaDeg} onChange={(e) => setDipoleParams((p) => ({ ...p, thetaDeg: Number(e.target.value) }))} className="mt-1 w-full accent-[#087F70] dark:accent-[#20A889]" />
+            </label>
+            <div className="grid grid-cols-3 gap-2">
+              <label>
+                <span className="flex justify-between text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                  <span>q</span><strong className="text-[#171B1A] dark:text-[#F1F5F2]">{dipoleParams.q}</strong>
+                </span>
+                <input type="range" min={1} max={5} step={1} value={dipoleParams.q} onChange={(e) => setDipoleParams((p) => ({ ...p, q: Number(e.target.value) }))} className="mt-1 w-full accent-[#087F70] dark:accent-[#20A889]" />
+              </label>
+              <label>
+                <span className="flex justify-between text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                  <span>2a</span><strong className="text-[#171B1A] dark:text-[#F1F5F2]">{dipoleParams.twoA.toFixed(1)}</strong>
+                </span>
+                <input type="range" min={1} max={3} step={0.5} value={dipoleParams.twoA} onChange={(e) => setDipoleParams((p) => ({ ...p, twoA: Number(e.target.value) }))} className="mt-1 w-full accent-[#087F70] dark:accent-[#20A889]" />
+              </label>
+              <label>
+                <span className="flex justify-between text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                  <span>E</span><strong className="text-[#171B1A] dark:text-[#F1F5F2]">{dipoleParams.E.toFixed(1)}</strong>
+                </span>
+                <input type="range" min={0.5} max={3} step={0.5} value={dipoleParams.E} onChange={(e) => setDipoleParams((p) => ({ ...p, E: Number(e.target.value) }))} className="mt-1 w-full accent-[#087F70] dark:accent-[#20A889]" />
+              </label>
+            </div>
+          </div>
+
+          <dl className="divide-y divide-[#D5DFD9] rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] text-xs dark:divide-[#344139] dark:border-[#344139] dark:bg-[#111815]">
+            <div className="flex items-center justify-between px-3 py-2">
+              <dt className="text-[#434D48] dark:text-[#AAB7AE]">State</dt>
+              <dd className={`font-semibold ${dipoleReadout.equilibrium === 'Unstable equilibrium' ? 'text-[#C04A42] dark:text-[#EF7777]' : 'text-[#087F70] dark:text-[#20A889]'}`}>
+                {dipoleReadout.equilibrium}
+              </dd>
+            </div>
+            <div className="flex items-center justify-between px-3 py-2">
+              <dt className="text-[#434D48] dark:text-[#AAB7AE]">p = q × 2a</dt>
+              <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{dipoleReadout.dipoleP.toFixed(2)}</dd>
+            </div>
+            <div className="flex items-center justify-between px-3 py-2">
+              <dt className="text-[#434D48] dark:text-[#AAB7AE]">τ = pE sinθ</dt>
+              <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{dipoleReadout.torque.toFixed(2)}</dd>
+            </div>
+            <div className="flex items-center justify-between px-3 py-2">
+              <dt className="text-[#434D48] dark:text-[#AAB7AE]">U = −pE cosθ</dt>
+              <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{dipoleReadout.energy.toFixed(2)}</dd>
+            </div>
+          </dl>
+        </>
+      )}
+
+      <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
+        {ELECTRIC_FIELD_NOTE}
+      </p>
+    </div>
+  )
+
   return (
     <AppShell title="3D Lab" hideDefaultHeader hideFloatingFab>
       <div className="mt-3 space-y-3">
@@ -1766,6 +1915,17 @@ export function ThreeDLabPage() {
                   }`}
                 >
                   EMI &amp; AC Gen
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPhysicsSim('electric')}
+                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                    physicsSim === 'electric'
+                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+                  }`}
+                >
+                  Electric Field
                 </button>
               </div>
             )}
@@ -1931,7 +2091,7 @@ export function ThreeDLabPage() {
                         {curReadout.formula} · B = {curReadout.formatted}
                       </p>
                     </>
-                  ) : (
+                  ) : physicsSim === 'emi' ? (
                     <>
                       <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
                         {emiTab === 'faraday' ? 'Faraday & Lenz Law' : 'AC Generator'}
@@ -1940,6 +2100,17 @@ export function ThreeDLabPage() {
                         {emiTab === 'faraday'
                           ? `${magnetPole}-pole facing coil · galvanometer live deflection`
                           : `emf = ${genReadout.emf.toFixed(1)} V · ${classifyCoilAngle(genAngleDeg)}`}
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                        Electric Field &amp; Dipole · {elecMode === 'single' ? 'Single +q' : elecMode === 'like' ? 'Two like (+q, +q)' : `${dipoleReadout.equilibrium}`}
+                      </p>
+                      <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                        {elecMode === 'dipole'
+                          ? `θ = ${dipoleParams.thetaDeg}° · p = ${dipoleReadout.dipoleP.toFixed(1)} · τ = ${dipoleReadout.torque.toFixed(2)}`
+                          : '3D Coulomb field lines'}
                       </p>
                     </>
                   )}
@@ -2019,7 +2190,7 @@ export function ThreeDLabPage() {
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
                     />
-                  ) : (
+                  ) : physicsSim === 'emi' ? (
                     <EmiCanvas
                       tab={emiTab}
                       magnetPole={magnetPole}
@@ -2027,6 +2198,15 @@ export function ThreeDLabPage() {
                       inducedEmf={inducedEmf}
                       genParams={genParams}
                       angleDeg={genAngleDeg}
+                      isDark={isDark}
+                      resetTrigger={resetTrigger}
+                      autoRotate={autoRotate}
+                    />
+                  ) : (
+                    <ElectricFieldCanvas
+                      mode={elecMode}
+                      separation={likeSep}
+                      dipoleParams={dipoleParams}
                       isDark={isDark}
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
@@ -2046,7 +2226,9 @@ export function ThreeDLabPage() {
                 ? magneticControls
                 : physicsSim === 'current'
                   ? currentFieldControls
-                  : emiControls}
+                  : physicsSim === 'emi'
+                    ? emiControls
+                    : electricControls}
             </aside>
 
             <div className="rounded-xl border border-[#D5DFD9] bg-white lg:hidden dark:border-[#344139] dark:bg-[#19221E]">
@@ -2065,9 +2247,11 @@ export function ThreeDLabPage() {
                       ? `${magReadout.pathType} · r = ${magReadout.radius.toFixed(2)} · pitch = ${magReadout.pitch.toFixed(2)}`
                       : physicsSim === 'current'
                         ? `${curReadout.formula} · B = ${curReadout.formatted}`
-                        : emiTab === 'faraday'
-                          ? `Faraday · ${magnetPole}-pole`
-                          : `AC Gen · emf = ${genReadout.emf.toFixed(1)} V`}
+                        : physicsSim === 'emi'
+                          ? emiTab === 'faraday'
+                            ? `Faraday · ${magnetPole}-pole`
+                            : `AC Gen · emf = ${genReadout.emf.toFixed(1)} V`
+                          : `Electric · ${elecMode}`}
                   </p>
                 </div>
                 {mobileSheetOpen ? (
@@ -2082,7 +2266,9 @@ export function ThreeDLabPage() {
                     ? magneticControls
                     : physicsSim === 'current'
                       ? currentFieldControls
-                      : emiControls}
+                      : physicsSim === 'emi'
+                        ? emiControls
+                        : electricControls}
                 </div>
               )}
             </div>

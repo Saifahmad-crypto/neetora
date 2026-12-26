@@ -86,6 +86,11 @@ import {
   computeMagneticReadout,
   type MagneticParams,
 } from '../data/physics/magneticChargeData'
+import { CollisionEnergyGraph } from '../components/lab/CollisionEnergyGraph'
+import {
+  COLLISION_NOTE,
+  activeActivationEnergy,
+} from '../data/chemistry/collisionData'
 import {
   HBOND_MODES,
   getHBondSpec,
@@ -211,6 +216,12 @@ const HBondCanvas = lazy(() =>
   })),
 )
 
+const CollisionCanvas = lazy(() =>
+  import('../components/lab/CollisionCanvas').then((m) => ({
+    default: m.CollisionCanvas,
+  })),
+)
+
 const MagneticChargeCanvas = lazy(() =>
   import('../components/lab/MagneticChargeCanvas').then((m) => ({
     default: m.MagneticChargeCanvas,
@@ -289,6 +300,7 @@ type SimulatorId =
   | 'mo'
   | 'daniell'
   | 'hbond'
+  | 'collision'
 
 export function ThreeDLabPage() {
   const { theme } = useTheme()
@@ -328,7 +340,9 @@ export function ThreeDLabPage() {
                     ? 'daniell'
                     : simParam === 'hbond'
                       ? 'hbond'
-                      : 'vsepr',
+                      : simParam === 'collision'
+                        ? 'collision'
+                        : 'vsepr',
   )
 
   // VSEPR state
@@ -420,6 +434,19 @@ export function ThreeDLabPage() {
   // Hydrogen Bonding state
   const [hbondMode, setHbondMode] = useState<HBondMode>('ice')
   const hbondSpec = useMemo(() => getHBondSpec(hbondMode), [hbondMode])
+
+  // Collision Theory state
+  const [colTempK, setColTempK] = useState<number>(420)
+  const [colCount, setColCount] = useState<number>(22)
+  const [colCatalyst, setColCatalyst] = useState<boolean>(false)
+  const [colPlaying, setColPlaying] = useState<boolean>(true)
+  const [colSpeed, setColSpeed] = useState<0.5 | 1 | 1.5>(1)
+  const [colResetTick, setColResetTick] = useState<number>(0)
+  const [colStats, setColStats] = useState({
+    total: 0,
+    effective: 0,
+    lastOutcome: 'Waiting for collision...',
+  })
 
   // Physics: Charge in Magnetic Field state
   const [magParams, setMagParams] = useState<MagneticParams>({
@@ -2121,6 +2148,99 @@ export function ThreeDLabPage() {
           <span>F</span>
         </span>
       </div>
+    </div>
+  )
+
+  const collisionControls = (
+    <div className="space-y-3">
+      {/* Play / Pause / Speed / Reset counters */}
+      <div className="flex items-center justify-between gap-2 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-2 dark:border-[#344139] dark:bg-[#111815]">
+        <button
+          type="button"
+          onClick={() => setColPlaying((p) => !p)}
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#087F70] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#06695C] dark:bg-[#20A889] dark:text-[#111815]"
+        >
+          {colPlaying ? <Pause className="h-3.5 w-3.5" aria-hidden="true" /> : <Play className="h-3.5 w-3.5" aria-hidden="true" />}
+          <span>{colPlaying ? 'Pause' : 'Play'}</span>
+        </button>
+        <div className="flex items-center gap-1">
+          {([0.5, 1, 1.5] as const).map((sp) => (
+            <button
+              key={sp}
+              type="button"
+              onClick={() => setColSpeed(sp)}
+              className={`cursor-pointer rounded-md px-2 py-1 text-[11px] font-semibold transition-colors ${
+                colSpeed === sp
+                  ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                  : 'text-[#434D48] dark:text-[#AAB7AE]'
+              }`}
+            >
+              {sp}×
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Sliders: Temperature, Concentration & Catalyst toggle */}
+      <div className="space-y-2 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-2.5 dark:border-[#344139] dark:bg-[#111815]">
+        <label className="block">
+          <div className="mb-0.5 flex justify-between text-[11px]">
+            <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">Temperature (T)</span>
+            <span className="font-semibold text-[#087F70] dark:text-[#20A889]">{colTempK} K</span>
+          </div>
+          <input type="range" min={250} max={650} step={10} value={colTempK} onChange={(e) => setColTempK(Number(e.target.value))} className="w-full accent-[#087F70] dark:accent-[#20A889]" />
+        </label>
+        <label className="block">
+          <div className="mb-0.5 flex justify-between text-[11px]">
+            <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">Concentration</span>
+            <span className="font-semibold text-[#087F70] dark:text-[#20A889]">{colCount} molecules</span>
+          </div>
+          <input type="range" min={10} max={40} step={2} value={colCount} onChange={(e) => setColCount(Number(e.target.value))} className="w-full accent-[#087F70] dark:accent-[#20A889]" />
+        </label>
+        <div className="flex items-center gap-1.5 pt-0.5">
+          <button
+            type="button"
+            onClick={() => setColCatalyst((c) => !c)}
+            aria-pressed={colCatalyst}
+            className={`flex-1 cursor-pointer rounded-lg border py-1.5 text-[11px] font-semibold transition-colors ${
+              colCatalyst
+                ? 'border-[#087F70] bg-[#D9F0E8] text-[#087F70] dark:border-[#20A889] dark:bg-[#173D33] dark:text-[#20A889]'
+                : 'border-[#D5DFD9] bg-white text-[#434D48] dark:border-[#344139] dark:bg-[#19221E] dark:text-[#AAB7AE]'
+            }`}
+          >
+            Catalyst: {colCatalyst ? 'ON (lowers Eₐ)' : 'OFF'}
+          </button>
+          <button
+            type="button"
+            onClick={() => setColResetTick((n) => n + 1)}
+            className="cursor-pointer rounded-lg border border-[#D5DFD9] bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#171B1A] dark:border-[#344139] dark:bg-[#19221E] dark:text-[#F1F5F2]"
+          >
+            Clear
+          </button>
+        </div>
+      </div>
+
+      {/* Live counts */}
+      <div className="grid grid-cols-2 gap-2">
+        <div className="rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] px-3 py-2 dark:border-[#344139] dark:bg-[#111815]">
+          <p className="text-[10px] text-[#4A544F] dark:text-[#849188]">Effective collisions</p>
+          <p className="text-base font-bold text-[#087F70] dark:text-[#20A889]">{colStats.effective}</p>
+        </div>
+        <div className="rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] px-3 py-2 dark:border-[#344139] dark:bg-[#111815]">
+          <p className="text-[10px] text-[#4A544F] dark:text-[#849188]">Total collisions</p>
+          <p className="text-base font-bold text-[#171B1A] dark:text-[#F1F5F2]">{colStats.total}</p>
+        </div>
+      </div>
+
+      <p className="rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] px-2.5 py-1.5 text-[10px] font-medium text-[#434D48] dark:border-[#344139] dark:bg-[#111815] dark:text-[#AAB7AE]">
+        Last collision: {colStats.lastOutcome}
+      </p>
+
+      <CollisionEnergyGraph tempK={colTempK} catalystOn={colCatalyst} isDark={isDark} />
+
+      <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
+        {COLLISION_NOTE}
+      </p>
     </div>
   )
 
@@ -4062,6 +4182,7 @@ export function ThreeDLabPage() {
                     setSnPlaying(false)
                     setMoPlaying(false)
                     setDaniellPlaying(false)
+                    setColPlaying(false)
                   }}
                   className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                     activeSim === 'hbond'
@@ -4070,6 +4191,26 @@ export function ThreeDLabPage() {
                   }`}
                 >
                   H-Bonding
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveSim('collision')
+                    setPlaying(false)
+                    setIsoPlaying(false)
+                    setEthanePlaying(false)
+                    setSnPlaying(false)
+                    setMoPlaying(false)
+                    setDaniellPlaying(false)
+                    setColPlaying(true)
+                  }}
+                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                    activeSim === 'collision'
+                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+                  }`}
+                >
+                  Collision
                 </button>
               </div>
             )}
@@ -4650,13 +4791,22 @@ export function ThreeDLabPage() {
                         V_ext = {daniellExtV.toFixed(2)} V · {daniellReadout.electronFlowLabel}
                       </p>
                     </>
-                  ) : (
+                  ) : activeSim === 'hbond' ? (
                     <>
                       <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
                         Hydrogen Bonding · {hbondSpec.label}
                       </p>
                       <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
                         {hbondSpec.bondType} H-bonding
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                        Collision Theory · {colTempK} K · Eₐ = {activeActivationEnergy(colCatalyst)} kJ/mol
+                      </p>
+                      <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                        Effective: {colStats.effective} / {colStats.total} · {colCatalyst ? 'Catalysed' : 'Uncatalysed'} (simplified model)
                       </p>
                     </>
                   )}
@@ -4805,9 +4955,22 @@ export function ThreeDLabPage() {
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
                     />
-                  ) : (
+                  ) : activeSim === 'hbond' ? (
                     <HBondCanvas
                       mode={hbondMode}
+                      isDark={isDark}
+                      resetTrigger={resetTrigger}
+                      autoRotate={autoRotate}
+                    />
+                  ) : (
+                    <CollisionCanvas
+                      tempK={colTempK}
+                      moleculeCount={colCount}
+                      catalystOn={colCatalyst}
+                      playing={colPlaying}
+                      speed={colSpeed}
+                      counterResetTrigger={colResetTick}
+                      onStatsChange={setColStats}
                       isDark={isDark}
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
@@ -4871,7 +5034,9 @@ export function ThreeDLabPage() {
                               ? moControls
                               : activeSim === 'daniell'
                                 ? daniellControls
-                                : hbondControls}
+                                : activeSim === 'hbond'
+                                  ? hbondControls
+                                  : collisionControls}
             </aside>
 
             {/* Mobile Clean Bottom Sheet */}
@@ -4909,7 +5074,9 @@ export function ThreeDLabPage() {
                                     ? `MOT · ${moMol.formula} (BO ${moState.bondOrder.toFixed(1)})`
                                     : activeSim === 'daniell'
                                       ? `Daniell · V_ext = ${daniellExtV.toFixed(2)} V`
-                                      : `H-Bonding · ${hbondSpec.shortLabel}`}
+                                      : activeSim === 'hbond'
+                                        ? `H-Bonding · ${hbondSpec.shortLabel}`
+                                        : `Collision · ${colStats.effective} eff.`}
                   </p>
                 </div>
                 {mobileSheetOpen ? (
@@ -4938,7 +5105,9 @@ export function ThreeDLabPage() {
                                   ? moControls
                                   : activeSim === 'daniell'
                                     ? daniellControls
-                                    : hbondControls}
+                                    : activeSim === 'hbond'
+                                      ? hbondControls
+                                      : collisionControls}
                 </div>
               )}
             </div>

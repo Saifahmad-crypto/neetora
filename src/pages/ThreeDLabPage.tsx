@@ -86,6 +86,11 @@ import {
   computeMagneticReadout,
   type MagneticParams,
 } from '../data/physics/magneticChargeData'
+import {
+  DANIELL_E0_CELL,
+  DANIELL_NOTE,
+  computeDaniellReadout,
+} from '../data/chemistry/daniellData'
 import { MoDiagram } from '../components/lab/MoDiagram'
 import {
   MO_MOLECULES,
@@ -189,6 +194,12 @@ const MoCanvas = lazy(() =>
   })),
 )
 
+const DaniellCanvas = lazy(() =>
+  import('../components/lab/DaniellCanvas').then((m) => ({
+    default: m.DaniellCanvas,
+  })),
+)
+
 const MagneticChargeCanvas = lazy(() =>
   import('../components/lab/MagneticChargeCanvas').then((m) => ({
     default: m.MagneticChargeCanvas,
@@ -265,6 +276,7 @@ type SimulatorId =
   | 'ethane'
   | 'sn1sn2'
   | 'mo'
+  | 'daniell'
 
 export function ThreeDLabPage() {
   const { theme } = useTheme()
@@ -300,7 +312,9 @@ export function ThreeDLabPage() {
                 ? 'sn1sn2'
                 : simParam === 'mo'
                   ? 'mo'
-                  : 'vsepr',
+                  : simParam === 'daniell'
+                    ? 'daniell'
+                    : 'vsepr',
   )
 
   // VSEPR state
@@ -377,6 +391,16 @@ export function ThreeDLabPage() {
       moState.levels.find((l) => l.id === moState.activeLevelId) ??
       moState.levels[0],
     [moState],
+  )
+
+  // Daniell Cell state
+  const [daniellExtV, setDaniellExtV] = useState<number>(0)
+  const [daniellPhase, setDaniellPhase] = useState<number>(0)
+  const [daniellPlaying, setDaniellPlaying] = useState<boolean>(true)
+  const [daniellSpeed, setDaniellSpeed] = useState<0.5 | 1 | 1.5>(1)
+  const daniellReadout = useMemo(
+    () => computeDaniellReadout(daniellExtV),
+    [daniellExtV],
   )
 
   // Physics: Charge in Magnetic Field state
@@ -642,6 +666,15 @@ export function ThreeDLabPage() {
     }, intervalMs)
     return () => window.clearInterval(id)
   }, [moPlaying, activeSim, moSpeed, moMol.totalElectrons])
+
+  // Animate electrons & ions in Daniell Cell
+  useEffect(() => {
+    if (!daniellPlaying || activeSim !== 'daniell') return
+    const id = window.setInterval(() => {
+      setDaniellPhase((p) => (p + 0.08 * daniellSpeed) % 100)
+    }, 45)
+    return () => window.clearInterval(id)
+  }, [daniellPlaying, activeSim, daniellSpeed])
 
   // Animate Ray Optics sweep (object distance or prism incidence angle)
   useEffect(() => {
@@ -1915,6 +1948,104 @@ export function ThreeDLabPage() {
 
       <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
         {moMol.note}
+      </p>
+    </div>
+  )
+
+  const daniellControls = (
+    <div className="space-y-3">
+      {/* Quick bias presets: below, equal, above 1.10 V */}
+      <div className="grid grid-cols-3 gap-1.5">
+        {([
+          { label: '< 1.10 V', v: 0 },
+          { label: '= 1.10 V', v: DANIELL_E0_CELL },
+          { label: '> 1.10 V', v: 1.8 },
+        ] as const).map((preset) => (
+          <button
+            key={preset.label}
+            type="button"
+            onClick={() => setDaniellExtV(preset.v)}
+            className={`cursor-pointer rounded-lg border py-1.5 text-[11px] font-semibold transition-colors ${
+              Math.abs(daniellExtV - preset.v) < 0.04
+                ? 'border-[#087F70] bg-[#D9F0E8] text-[#087F70] dark:border-[#20A889] dark:bg-[#173D33] dark:text-[#20A889]'
+                : 'border-[#D5DFD9] bg-[#F8FAF8] text-[#434D48] dark:border-[#344139] dark:bg-[#111815] dark:text-[#AAB7AE]'
+            }`}
+          >
+            {preset.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Play / Pause / Speed */}
+      <div className="flex items-center justify-between gap-2 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-2 dark:border-[#344139] dark:bg-[#111815]">
+        <button
+          type="button"
+          onClick={() => setDaniellPlaying((p) => !p)}
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#087F70] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#06695C] dark:bg-[#20A889] dark:text-[#111815]"
+        >
+          {daniellPlaying ? <Pause className="h-3.5 w-3.5" aria-hidden="true" /> : <Play className="h-3.5 w-3.5" aria-hidden="true" />}
+          <span>{daniellPlaying ? 'Pause' : 'Play'}</span>
+        </button>
+        <div className="flex items-center gap-1">
+          {([0.5, 1, 1.5] as const).map((sp) => (
+            <button
+              key={sp}
+              type="button"
+              onClick={() => setDaniellSpeed(sp)}
+              className={`cursor-pointer rounded-md px-2 py-1 text-[11px] font-semibold transition-colors ${
+                daniellSpeed === sp
+                  ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                  : 'text-[#434D48] dark:text-[#AAB7AE]'
+              }`}
+            >
+              {sp}×
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* External voltage slider */}
+      <div className="rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-2.5 dark:border-[#344139] dark:bg-[#111815]">
+        <div className="mb-1 flex items-center justify-between text-[11px]">
+          <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">External voltage (V_ext)</span>
+          <span className="font-semibold text-[#087F70] dark:text-[#20A889]">{daniellExtV.toFixed(2)} V</span>
+        </div>
+        <input
+          type="range"
+          min={0}
+          max={2.2}
+          step={0.05}
+          value={daniellExtV}
+          onChange={(e) => setDaniellExtV(Number(e.target.value))}
+          aria-label="External opposing voltage"
+          className="w-full accent-[#087F70] dark:accent-[#20A889]"
+        />
+      </div>
+
+      {/* Mode & Half-reactions */}
+      <dl className="divide-y divide-[#D5DFD9] rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] text-[11px] dark:divide-[#344139] dark:border-[#344139] dark:bg-[#111815]">
+        <div className="px-3 py-2">
+          <dt className="text-[#4A544F] dark:text-[#849188]">Mode</dt>
+          <dd className="font-semibold text-[#087F70] dark:text-[#20A889]">{daniellReadout.modeTitle}</dd>
+        </div>
+        <div className="px-3 py-2">
+          <dt className="text-[#4A544F] dark:text-[#849188]">Zn electrode ({daniellReadout.znRole})</dt>
+          <dd className="font-medium text-[#171B1A] dark:text-[#F1F5F2]">{daniellReadout.znHalfReaction}</dd>
+        </div>
+        <div className="px-3 py-2">
+          <dt className="text-[#4A544F] dark:text-[#849188]">Cu electrode ({daniellReadout.cuRole})</dt>
+          <dd className="font-medium text-[#171B1A] dark:text-[#F1F5F2]">{daniellReadout.cuHalfReaction}</dd>
+        </div>
+        <div className="px-3 py-2">
+          <dt className="text-[#4A544F] dark:text-[#849188]">Electron flow &amp; salt bridge</dt>
+          <dd className="font-medium text-[#171B1A] dark:text-[#F1F5F2]">
+            {daniellReadout.electronFlowLabel} · {daniellReadout.saltBridgeLabel}
+          </dd>
+        </div>
+      </dl>
+
+      <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
+        {DANIELL_NOTE}
       </p>
     </div>
   )
@@ -3819,6 +3950,7 @@ export function ThreeDLabPage() {
                     setIsoPlaying(false)
                     setEthanePlaying(false)
                     setSnPlaying(false)
+                    setDaniellPlaying(false)
                   }}
                   className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                     activeSim === 'mo'
@@ -3827,6 +3959,24 @@ export function ThreeDLabPage() {
                   }`}
                 >
                   MO Theory
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveSim('daniell')
+                    setPlaying(false)
+                    setIsoPlaying(false)
+                    setEthanePlaying(false)
+                    setSnPlaying(false)
+                    setMoPlaying(false)
+                  }}
+                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                    activeSim === 'daniell'
+                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+                  }`}
+                >
+                  Daniell Cell
                 </button>
               </div>
             )}
@@ -4389,13 +4539,22 @@ export function ThreeDLabPage() {
                         {snSpec.rateLaw} · {snSpec.stepsLabel} · {snActiveStep.title}
                       </p>
                     </>
-                  ) : (
+                  ) : activeSim === 'mo' ? (
                     <>
                       <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
                         Molecular Orbitals · {moMol.formula} ({moActiveLevel.label})
                       </p>
                       <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
                         BO = {moState.bondOrder.toFixed(1)} · {moState.unpairedCount > 0 ? 'Paramagnetic' : 'Diamagnetic'} · {moMol.usesPiBelowSigma ? 'π2p < σ2p₂' : 'σ2p₂ < π2p'}
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                        Daniell Cell · E° = 1.10 V ({daniellReadout.modeTitle})
+                      </p>
+                      <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                        V_ext = {daniellExtV.toFixed(2)} V · {daniellReadout.electronFlowLabel}
                       </p>
                     </>
                   )}
@@ -4527,11 +4686,19 @@ export function ThreeDLabPage() {
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
                     />
-                  ) : (
+                  ) : activeSim === 'mo' ? (
                     <MoCanvas
                       orbitalKind={moActiveLevel.kind}
                       antibonding={moActiveLevel.antibonding}
                       activeLabel={moActiveLevel.label}
+                      isDark={isDark}
+                      resetTrigger={resetTrigger}
+                      autoRotate={autoRotate}
+                    />
+                  ) : (
+                    <DaniellCanvas
+                      extVoltageV={daniellExtV}
+                      animPhase={daniellPhase}
                       isDark={isDark}
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
@@ -4591,7 +4758,9 @@ export function ThreeDLabPage() {
                           ? ethaneControls
                           : activeSim === 'sn1sn2'
                             ? sn1Sn2Controls
-                            : moControls}
+                            : activeSim === 'mo'
+                              ? moControls
+                              : daniellControls}
             </aside>
 
             {/* Mobile Clean Bottom Sheet */}
@@ -4625,7 +4794,9 @@ export function ThreeDLabPage() {
                                 ? `Ethane · ${Math.round(dihedralDeg)}° (${classifyEthaneConformation(dihedralDeg)})`
                                 : activeSim === 'sn1sn2'
                                   ? `${snSpec.label} · ${snActiveStep.title} (${Math.round(snProgress)}%)`
-                                  : `MOT · ${moMol.formula} (BO ${moState.bondOrder.toFixed(1)})`}
+                                  : activeSim === 'mo'
+                                    ? `MOT · ${moMol.formula} (BO ${moState.bondOrder.toFixed(1)})`
+                                    : `Daniell · V_ext = ${daniellExtV.toFixed(2)} V`}
                   </p>
                 </div>
                 {mobileSheetOpen ? (
@@ -4650,7 +4821,9 @@ export function ThreeDLabPage() {
                               ? ethaneControls
                               : activeSim === 'sn1sn2'
                                 ? sn1Sn2Controls
-                                : moControls}
+                                : activeSim === 'mo'
+                                  ? moControls
+                                  : daniellControls}
                 </div>
               )}
             </div>

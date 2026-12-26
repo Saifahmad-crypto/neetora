@@ -56,6 +56,11 @@ export type LabSimKey =
   | 'human-liver'
   | 'pancreas'
   | 'human-tooth'
+  | 'human-ear-anatomy'
+  | 'human-skin-layers'
+  | 'blood-cells'
+  | 'chloroplast'
+  | 'cell-membrane'
 
 export interface LabCatalogEntry {
   id: LabSimKey
@@ -533,6 +538,33 @@ export const LAB_CATALOG: LabCatalogEntry[] = [
     classLevel: '11',
     keywords: ['tooth', 'enamel', 'dentine', 'root', 'thecodont', 'biology'],
   },
+  {
+    id: 'human-ear-anatomy',
+    subject: 'Biology',
+    unit: 'Human Anatomy Atlas',
+    title: 'Human Ear',
+    subtitle: 'Pinna, tympanic membrane, ear ossicles & cochlea',
+    classLevel: '11',
+    keywords: ['ear', 'pinna', 'cochlea', 'ossicles', 'tympanum', 'biology'],
+  },
+  {
+    id: 'human-skin-layers',
+    subject: 'Biology',
+    unit: 'Human Anatomy Atlas',
+    title: 'Human Skin Layers',
+    subtitle: 'Epidermis, dermis & subcutaneous adipose tissue',
+    classLevel: '11',
+    keywords: ['skin', 'epidermis', 'dermis', 'hypodermis', 'biology'],
+  },
+  {
+    id: 'blood-cells',
+    subject: 'Biology',
+    unit: 'Human Anatomy Atlas',
+    title: 'Blood Cells',
+    subtitle: 'Erythrocytes (RBC), Leucocytes (WBC) & Platelets',
+    classLevel: '11',
+    keywords: ['blood', 'rbc', 'wbc', 'platelets', 'biology'],
+  },
   // Biology — Cell: The Unit of Life (GLB models)
   {
     id: 'human-cell',
@@ -551,6 +583,24 @@ export const LAB_CATALOG: LabCatalogEntry[] = [
     subtitle: 'Cell wall, central vacuole, chloroplast & peripheral nucleus',
     classLevel: '11',
     keywords: ['plant cell', 'cell wall', 'vacuole', 'chloroplast', 'tonoplast', 'biology'],
+  },
+  {
+    id: 'chloroplast',
+    subject: 'Biology',
+    unit: 'Cell: The Unit of Life',
+    title: 'Chloroplast',
+    subtitle: 'Double membrane, grana thylakoids & stroma',
+    classLevel: '11',
+    keywords: ['chloroplast', 'grana', 'thylakoid', 'stroma', 'biology'],
+  },
+  {
+    id: 'cell-membrane',
+    subject: 'Biology',
+    unit: 'Cell: The Unit of Life',
+    title: 'Cell Membrane',
+    subtitle: 'Phospholipid bilayer, integral proteins & glycoprotein',
+    classLevel: '11',
+    keywords: ['cell membrane', 'fluid mosaic', 'phospholipid', 'bilayer', 'biology'],
   },
 ]
 

@@ -1,11 +1,16 @@
+import { BLOOD_CELLS_ATLAS_CONFIG } from './bloodCellsAtlasData'
 import { BRAIN_ATLAS_CONFIG } from './brainAtlasData'
+import { CELL_MEMBRANE_ATLAS_CONFIG } from './cellMembraneAtlasData'
+import { CHLOROPLAST_ATLAS_CONFIG } from './chloroplastAtlasData'
 import { DIGESTIVE_ATLAS_CONFIG } from './digestiveAtlasData'
+import { EAR_ATLAS_CONFIG } from './earAtlasData'
 import { HUMAN_CELL_ATLAS_CONFIG } from './humanCellAtlasData'
 import { KIDNEY_ATLAS_CONFIG } from './kidneyAtlasData'
 import { LIVER_ATLAS_CONFIG } from './liverAtlasData'
 import { LUNGS_ATLAS_CONFIG } from './lungsAtlasData'
 import { PANCREAS_ATLAS_CONFIG } from './pancreasAtlasData'
 import { PLANT_CELL_ATLAS_CONFIG } from './plantCellAtlasData'
+import { SKIN_ATLAS_CONFIG } from './skinAtlasData'
 import { STOMACH_ATLAS_CONFIG } from './stomachAtlasData'
 import { TOOTH_ATLAS_CONFIG } from './toothAtlasData'
 
@@ -21,6 +26,11 @@ export type BioOrganId =
   | 'human-liver'
   | 'pancreas'
   | 'human-tooth'
+  | 'human-ear-anatomy'
+  | 'human-skin-layers'
+  | 'blood-cells'
+  | 'chloroplast'
+  | 'cell-membrane'
 
 export interface BioOrganPyq {
   year: string
@@ -234,6 +244,11 @@ export const BIO_ORGANS: BioOrganConfig[] = [
   LIVER_ATLAS_CONFIG,
   PANCREAS_ATLAS_CONFIG,
   TOOTH_ATLAS_CONFIG,
+  EAR_ATLAS_CONFIG,
+  SKIN_ATLAS_CONFIG,
+  BLOOD_CELLS_ATLAS_CONFIG,
+  CHLOROPLAST_ATLAS_CONFIG,
+  CELL_MEMBRANE_ATLAS_CONFIG,
 ]
 
 export function getBioOrgan(id: string): BioOrganConfig | undefined {

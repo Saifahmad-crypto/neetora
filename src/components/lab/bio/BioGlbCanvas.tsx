@@ -29,6 +29,9 @@ interface BioGlbCanvasProps {
   playing: boolean
   selectedPartId: string | null
   resetTrigger: number
+  customAnchors?: Record<string, [number, number, number]>
+  dragPartId?: string | null
+  onUpdateAnchor?: (partId: string, anchor: [number, number, number]) => void
   onSelectPart: (partId: string | null) => void
   onAnchorsUpdate: (anchors: LeaderAnchor[]) => void
 }
@@ -52,6 +55,9 @@ export function BioGlbCanvas({
   playing,
   selectedPartId,
   resetTrigger,
+  customAnchors,
+  dragPartId,
+  onUpdateAnchor,
   onSelectPart,
   onAnchorsUpdate,
 }: BioGlbCanvasProps) {
@@ -60,10 +66,10 @@ export function BioGlbCanvas({
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState<string | null>(null)
 
-  const cbRef = useRef({ onSelectPart, onAnchorsUpdate })
-  cbRef.current = { onSelectPart, onAnchorsUpdate }
-  const propsRef = useRef({ organ, labStyle, isDark, playing, selectedPartId })
-  propsRef.current = { organ, labStyle, isDark, playing, selectedPartId }
+  const cbRef = useRef({ onSelectPart, onAnchorsUpdate, onUpdateAnchor })
+  cbRef.current = { onSelectPart, onAnchorsUpdate, onUpdateAnchor }
+  const propsRef = useRef({ organ, labStyle, isDark, playing, selectedPartId, customAnchors, dragPartId })
+  propsRef.current = { organ, labStyle, isDark, playing, selectedPartId, customAnchors, dragPartId }
 
   const stateRef = useRef<{
     scene: THREE.Scene
@@ -228,6 +234,8 @@ export function BioGlbCanvas({
 
     const tmpW = new THREE.Vector3()
     const tmpP = new THREE.Vector3()
+    const tmpNormal = new THREE.Vector3()
+    const tmpToCam = new THREE.Vector3()
     let lastTime = performance.now()
     let elapsed = 0
     let frame = 0
@@ -268,11 +276,19 @@ export function BioGlbCanvas({
         const w = mount.clientWidth || 1
         const h = mount.clientHeight || 1
         const ext = st.halfExtents
+        const overrides = propsRef.current.customAnchors
         const projected: LeaderAnchor[] = propsRef.current.organ.parts.map((part) => {
+          const anc = overrides?.[part.id] ?? part.anchor
           tmpW
-            .set(part.anchor[0] * ext.x, part.anchor[1] * ext.y, part.anchor[2] * ext.z)
+            .set(anc[0] * ext.x, anc[1] * ext.y, anc[2] * ext.z)
             .applyMatrix4(st.modelPivot.matrixWorld)
           tmpP.copy(tmpW).project(camera)
+
+          // Hide dots cleanly when that side of the organ rotates away from the camera
+          tmpNormal.copy(tmpW).sub(st.modelPivot.position).normalize()
+          tmpToCam.copy(camera.position).sub(tmpW).normalize()
+          const facingFront = tmpNormal.dot(tmpToCam) >= -0.06
+
           const x = (tmpP.x * 0.5 + 0.5) * w
           const y = (-tmpP.y * 0.5 + 0.5) * h
           const edge = w < 480 ? 44 : 92
@@ -284,7 +300,7 @@ export function BioGlbCanvas({
             labelX: part.side === 'left' ? Math.max(72, x - edge) : Math.min(w - 72, x + edge),
             labelY: Math.max(102, Math.min(h - 148, y + part.offsetY)),
             side: part.side,
-            visible: tmpP.z < 1 && x > -20 && x < w + 20 && y > -20 && y < h + 20,
+            visible: facingFront && tmpP.z < 1 && x > -20 && x < w + 20 && y > -20 && y < h + 20,
           }
         })
         cbRef.current.onAnchorsUpdate(projected)
@@ -408,6 +424,43 @@ export function BioGlbCanvas({
       st.camGoalPos = target.clone().addScaledVector(dir, 3.8)
     }
   }, [selectedPartId, organ.parts])
+
+  useEffect(() => {
+    const st = stateRef.current
+    if (!st) return
+    st.controls.enabled = !dragPartId
+  }, [dragPartId])
+
+  // Raycast dragged hotspot pin directly onto the 3D GLB mesh surface
+  useEffect(() => {
+    if (!dragPartId) return
+    const st = stateRef.current
+    const mount = mountRef.current
+    if (!st || !mount) return
+    const raycaster = new THREE.Raycaster()
+    const ptr = new THREE.Vector2()
+    const invPivot = new THREE.Matrix4()
+
+    const onMove = (e: PointerEvent) => {
+      if (!st.loadedModel) return
+      const rect = mount.getBoundingClientRect()
+      ptr.x = ((e.clientX - rect.left) / rect.width) * 2 - 1
+      ptr.y = -((e.clientY - rect.top) / rect.height) * 2 + 1
+      raycaster.setFromCamera(ptr, st.camera)
+      const hits = raycaster.intersectObject(st.loadedModel, true)
+      if (hits.length > 0) {
+        invPivot.copy(st.modelPivot.matrixWorld).invert()
+        const local = hits[0].point.clone().applyMatrix4(invPivot)
+        const ext = st.halfExtents
+        const nx = Number((local.x / Math.max(0.01, ext.x)).toFixed(3))
+        const ny = Number((local.y / Math.max(0.01, ext.y)).toFixed(3))
+        const nz = Number((local.z / Math.max(0.01, ext.z)).toFixed(3))
+        cbRef.current.onUpdateAnchor?.(dragPartId, [nx, ny, nz])
+      }
+    }
+    window.addEventListener('pointermove', onMove)
+    return () => window.removeEventListener('pointermove', onMove)
+  }, [dragPartId])
 
   useEffect(() => {
     const st = stateRef.current

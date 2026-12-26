@@ -38,6 +38,52 @@ export function BioAtlasGlbView({
   const [playing, setPlaying] = useState<boolean>(true)
   const [resetTrigger, setResetTrigger] = useState<number>(0)
   const [anchors, setAnchors] = useState<LeaderAnchor[]>([])
+  const [editMode, setEditMode] = useState<boolean>(false)
+  const [dragPartId, setDragPartId] = useState<string | null>(null)
+  const [copied, setCopied] = useState<boolean>(false)
+  const [customAnchors, setCustomAnchors] = useState<Record<string, [number, number, number]>>({})
+
+  const storageKey = `neetora_bio_hotspots_v1_${organ.id}`
+
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(storageKey)
+      setCustomAnchors(raw ? JSON.parse(raw) : {})
+    } catch {
+      setCustomAnchors({})
+    }
+  }, [storageKey])
+
+  useEffect(() => {
+    if (!dragPartId) return
+    const stop = () => setDragPartId(null)
+    window.addEventListener('pointerup', stop)
+    return () => window.removeEventListener('pointerup', stop)
+  }, [dragPartId])
+
+  const handleUpdateAnchor = useCallback(
+    (partId: string, anchor: [number, number, number]) => {
+      setCustomAnchors((prev) => {
+        const next = { ...prev, [partId]: anchor }
+        try {
+          window.localStorage.setItem(storageKey, JSON.stringify(next))
+        } catch {
+          // ignore
+        }
+        return next
+      })
+    },
+    [storageKey],
+  )
+
+  const handleCopyAnchors = () => {
+    const payload = Object.fromEntries(
+      organ.parts.map((p) => [p.id, customAnchors[p.id] ?? p.anchor]),
+    )
+    navigator.clipboard?.writeText(JSON.stringify(payload, null, 2)).catch(() => {})
+    setCopied(true)
+    window.setTimeout(() => setCopied(false), 1800)
+  }
 
   const palette = useMemo(() => getBioAtlasPalette(labStyle, isDark), [labStyle, isDark])
   const selectedPart = selectedPartId ? organ.parts.find((p) => p.id === selectedPartId) ?? null : null
@@ -67,9 +113,12 @@ export function BioAtlasGlbView({
             organ={organ}
             labStyle={labStyle}
             isDark={isDark}
-            playing={playing}
+            playing={playing && !editMode}
             selectedPartId={selectedPartId}
             resetTrigger={resetTrigger}
+            customAnchors={customAnchors}
+            dragPartId={dragPartId}
+            onUpdateAnchor={handleUpdateAnchor}
             onSelectPart={setSelectedPartId}
             onAnchorsUpdate={handleAnchors}
           />
@@ -100,17 +149,25 @@ export function BioAtlasGlbView({
               {/* Tappable hotspot pin sitting directly on the organ surface */}
               <button
                 type="button"
-                aria-label={`Inspect ${a.label}`}
-                onClick={() => setSelectedPartId(active ? null : a.id)}
+                aria-label={editMode ? `Drag ${a.label} dot` : `Inspect ${a.label}`}
+                onPointerDown={(e) => {
+                  if (editMode) {
+                    e.stopPropagation()
+                    setDragPartId(a.id)
+                  }
+                }}
+                onClick={() => {
+                  if (!editMode) setSelectedPartId(active ? null : a.id)
+                }}
                 style={{
                   left: a.x,
                   top: a.y,
                   transform: 'translate(-50%, -50%)',
-                  borderColor: palette.accent,
-                  backgroundColor: active ? palette.accent : palette.uiSurface,
-                  opacity: dimmed ? 0.22 : 1,
+                  borderColor: editMode ? '#E68A3E' : palette.accent,
+                  backgroundColor: editMode ? '#E68A3E' : active ? palette.accent : palette.uiSurface,
+                  opacity: dimmed && !editMode ? 0.22 : 1,
                 }}
-                className="pointer-events-auto absolute h-4 w-4 cursor-pointer rounded-full border-2 shadow-sm transition-transform hover:scale-125"
+                className={`pointer-events-auto absolute h-4 w-4 rounded-full border-2 shadow-sm transition-transform hover:scale-125 ${editMode ? 'cursor-grab active:cursor-grabbing' : 'cursor-pointer'}`}
               />
               <button
                 type="button"
@@ -171,6 +228,37 @@ export function BioAtlasGlbView({
               </button>
             ))}
           </div>
+          <button
+            type="button"
+            onClick={() => { setEditMode((e) => !e); setSelectedPartId(null) }}
+            style={editMode ? { backgroundColor: '#E68A3E', color: '#FFFFFF', borderColor: '#E68A3E' } : { backgroundColor: palette.uiSurface, borderColor: palette.uiBorder, color: palette.uiText }}
+            className="inline-flex h-7 cursor-pointer items-center rounded-full border px-2 text-[10px] font-semibold backdrop-blur-md"
+          >
+            {editMode ? 'Done' : 'Edit Dots'}
+          </button>
+          {editMode && (
+            <>
+              <button
+                type="button"
+                onClick={handleCopyAnchors}
+                style={{ backgroundColor: palette.uiSurface, borderColor: palette.uiBorder, color: palette.accent }}
+                className="inline-flex h-7 cursor-pointer items-center rounded-full border px-2 text-[10px] font-semibold backdrop-blur-md"
+              >
+                {copied ? 'Copied!' : 'Copy JSON'}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setCustomAnchors({})
+                  try { window.localStorage.removeItem(storageKey) } catch { /* ignore */ }
+                }}
+                style={{ backgroundColor: palette.uiSurface, borderColor: palette.uiBorder, color: palette.uiMuted }}
+                className="inline-flex h-7 cursor-pointer items-center rounded-full border px-2 text-[10px] font-semibold backdrop-blur-md"
+              >
+                Reset
+              </button>
+            </>
+          )}
           <button
             type="button"
             onClick={() => setPlaying((p) => !p)}

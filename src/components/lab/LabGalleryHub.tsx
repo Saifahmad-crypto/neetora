@@ -265,6 +265,16 @@ export function LabGalleryHub({ recentIds, onSelectSim }: LabGalleryHubProps) {
                           onClick={() => onSelectSim(entry.id)}
                           className="group flex cursor-pointer flex-col justify-between gap-2 rounded-xl border border-[#D5DFD9] bg-white p-3.5 text-left transition-all hover:border-[#087F70] hover:shadow-sm dark:border-[#344139] dark:bg-[#19221E] dark:hover:border-[#20A889]"
                         >
+                          {getBioOrgan(entry.id) && (
+                            <div className="mb-1 h-32 w-full overflow-hidden rounded-lg bg-[#EEF4F0] dark:bg-[#111815]">
+                              <img
+                                src={`/thumbnails/${entry.id}.png`}
+                                alt={entry.title}
+                                loading="lazy"
+                                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                              />
+                            </div>
+                          )}
                           <div className="flex items-start justify-between gap-2">
                             <h4 className="text-[14.5px] font-bold leading-snug text-[#171B1A] group-hover:text-[#087F70] dark:text-[#F1F5F2] dark:group-hover:text-[#20A889]">
                               {entry.title}

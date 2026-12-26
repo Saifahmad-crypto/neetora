@@ -12,6 +12,11 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { useTheme } from '../context/ThemeContext'
+import {
+  GAUSS_NOTE,
+  computeGaussReadout,
+  type GaussMode,
+} from '../data/physics/gaussData'
 import { OrbitEnergyGraph } from '../components/lab/OrbitEnergyGraph'
 import {
   ORBIT_NOTE,
@@ -395,6 +400,12 @@ const OrbitCanvas = lazy(() =>
   })),
 )
 
+const GaussCanvas = lazy(() =>
+  import('../components/lab/GaussCanvas').then((m) => ({
+    default: m.GaussCanvas,
+  })),
+)
+
 type LabSubject = 'Chemistry' | 'Physics' | 'Biology'
 type SimulatorId =
   | 'vsepr'
@@ -680,6 +691,7 @@ export function ThreeDLabPage() {
     | 'bohr'
     | 'projectile'
     | 'orbits'
+    | 'gauss'
   >('charge')
 
   // Physics: Photoelectric Effect state
@@ -734,6 +746,15 @@ export function ThreeDLabPage() {
   const [orbitPlaying, setOrbitPlaying] = useState<boolean>(true)
   const [orbitSpeed, setOrbitSpeed] = useState<0.5 | 1 | 1.5>(1)
   const orbitReadout = useMemo(() => computeOrbitReadout(orbitVRatio), [orbitVRatio])
+
+  // Physics: Gauss Law state
+  const [gaussMode, setGaussMode] = useState<GaussMode>('point')
+  const [gaussRadius, setGaussRadius] = useState<number>(1.5)
+  const [gaussOffset, setGaussOffset] = useState<number>(0)
+  const gaussReadout = useMemo(
+    () => computeGaussReadout(gaussMode, gaussRadius, gaussOffset),
+    [gaussMode, gaussRadius, gaussOffset],
+  )
 
   // Physics: PN Junction state
   const [pnMode, setPnMode] = useState<PnMode>('diode')
@@ -5274,6 +5295,84 @@ export function ThreeDLabPage() {
     </div>
   )
 
+  const gaussControls = (
+    <div className="space-y-3">
+      {/* 4 charge distributions */}
+      <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-1 dark:border-[#344139] dark:bg-[#111815]">
+        {([
+          { id: 'point', label: 'Point Charge' },
+          { id: 'line', label: 'Line Charge' },
+          { id: 'sheet', label: 'Plane Sheet' },
+          { id: 'shell', label: 'Spherical Shell' },
+        ] as const).map((m) => (
+          <button
+            key={m.id}
+            type="button"
+            onClick={() => {
+              setGaussMode(m.id)
+              setGaussOffset(0)
+            }}
+            className={`cursor-pointer rounded-lg py-1.5 text-[11px] font-semibold transition-colors ${
+              gaussMode === m.id
+                ? 'bg-[#087F70] text-white dark:bg-[#20A889] dark:text-[#111815]'
+                : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+            }`}
+          >
+            {m.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Movable Gaussian surface sliders */}
+      <div className="space-y-2 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-2.5 dark:border-[#344139] dark:bg-[#111815]">
+        <label className="block">
+          <div className="mb-0.5 flex justify-between text-[11px]">
+            <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+              {gaussMode === 'sheet' ? 'Pillbox half-length' : 'Surface radius (r)'}
+            </span>
+            <span className="font-semibold text-[#087F70] dark:text-[#20A889]">{gaussRadius.toFixed(2)} m</span>
+          </div>
+          <input type="range" min={0.75} max={2.35} step={0.05} value={gaussRadius} onChange={(e) => setGaussRadius(Number(e.target.value))} className="w-full accent-[#087F70] dark:accent-[#20A889]" />
+        </label>
+
+        {gaussMode === 'point' && (
+          <label className="block">
+            <div className="mb-0.5 flex justify-between text-[11px]">
+              <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">Move surface offset</span>
+              <span className="font-semibold text-[#087F70] dark:text-[#20A889]">{gaussOffset.toFixed(2)} m</span>
+            </div>
+            <input type="range" min={-2.3} max={2.3} step={0.05} value={gaussOffset} onChange={(e) => setGaussOffset(Number(e.target.value))} className="w-full accent-[#087F70] dark:accent-[#20A889]" />
+          </label>
+        )}
+      </div>
+
+      {/* Flux & Field readouts */}
+      <dl className="divide-y divide-[#D5DFD9] rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] text-[11px] dark:divide-[#344139] dark:border-[#344139] dark:bg-[#111815]">
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Enclosed charge</dt>
+          <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{gaussReadout.qEnclosedLabel}</dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Net flux (Φ)</dt>
+          <dd className={`font-semibold ${gaussReadout.isZeroFlux ? 'text-[#B4652A] dark:text-[#E09A63]' : 'text-[#087F70] dark:text-[#20A889]'}`}>
+            {gaussReadout.fluxLabel}
+          </dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Electric field</dt>
+          <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{gaussReadout.eFieldFormula}</dd>
+        </div>
+      </dl>
+
+      <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
+        {gaussReadout.eFieldNote}
+      </p>
+      <p className="text-[10.5px] leading-relaxed text-[#4A544F] dark:text-[#849188]">
+        {GAUSS_NOTE}
+      </p>
+    </div>
+  )
+
   return (
     <AppShell title="3D Lab" hideDefaultHeader hideFloatingFab>
       <div className="mt-3 space-y-3">
@@ -5440,13 +5539,22 @@ export function ThreeDLabPage() {
                           : 'v tangent · a_c toward centre'}
                       </p>
                     </>
-                  ) : (
+                  ) : physicsSim === 'orbits' ? (
                     <>
                       <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
                         Satellite Orbits · {orbitReadout.label}
                       </p>
                       <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
                         v = {orbitVRatio.toFixed(2)} v₀ ({orbitReadout.vKmS.toFixed(2)} km/s) · {orbitReadout.periodMin ? `T = ${orbitReadout.periodMin.toFixed(1)} min` : 'Unbound / falls'}
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                        Gauss&apos;s Law · {gaussReadout.fluxLabel}
+                      </p>
+                      <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                        {gaussReadout.qEnclosedLabel} · {gaussReadout.eFieldFormula}
                       </p>
                     </>
                   )}
@@ -5640,11 +5748,20 @@ export function ThreeDLabPage() {
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
                     />
-                  ) : (
+                  ) : physicsSim === 'orbits' ? (
                     <OrbitCanvas
                       vRatio={orbitVRatio}
                       thetaRad={orbitTheta}
                       showKeplerAreas={orbitKepler}
+                      isDark={isDark}
+                      resetTrigger={resetTrigger}
+                      autoRotate={autoRotate}
+                    />
+                  ) : (
+                    <GaussCanvas
+                      mode={gaussMode}
+                      surfaceRadius={gaussRadius}
+                      surfaceOffset={gaussOffset}
                       isDark={isDark}
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
@@ -5700,7 +5817,9 @@ export function ThreeDLabPage() {
                                     ? bohrControls
                                     : physicsSim === 'projectile'
                                       ? projectileControls
-                                      : orbitControls}
+                                      : physicsSim === 'orbits'
+                                        ? orbitControls
+                                        : gaussControls}
             </aside>
 
             <div className="rounded-xl border border-[#D5DFD9] bg-white lg:hidden dark:border-[#344139] dark:bg-[#19221E]">
@@ -5749,7 +5868,9 @@ export function ThreeDLabPage() {
                                             ? `Proj · R = ${projReadout.range.toFixed(1)} m`
                                             : physicsSim === 'projectile'
                                               ? `Circular · ${circCut ? 'Cut' : 'Orbiting'}`
-                                              : `Orbit · ${orbitVRatio.toFixed(2)} v₀`}
+                                              : physicsSim === 'orbits'
+                                                ? `Orbit · ${orbitVRatio.toFixed(2)} v₀`
+                                                : `Gauss · ${gaussReadout.fluxLabel}`}
                   </p>
                 </div>
                 {mobileSheetOpen ? (
@@ -5784,7 +5905,9 @@ export function ThreeDLabPage() {
                                         ? bohrControls
                                         : physicsSim === 'projectile'
                                           ? projectileControls
-                                          : orbitControls}
+                                          : physicsSim === 'orbits'
+                                            ? orbitControls
+                                            : gaussControls}
                 </div>
               )}
             </div>

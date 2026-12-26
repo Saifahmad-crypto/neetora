@@ -34,6 +34,7 @@ export type LabSimKey =
   | 'bohr'
   | 'projectile'
   | 'orbits'
+  | 'gauss'
 
 export interface LabCatalogEntry {
   id: LabSimKey
@@ -248,6 +249,15 @@ export const LAB_CATALOG: LabCatalogEntry[] = [
     subtitle: 'Draggable charges, 3D field lines & dipole torque',
     classLevel: '12',
     keywords: ['electric field', 'dipole', 'coulomb', 'torque', 'potential energy', 'equilibrium'],
+  },
+  {
+    id: 'gauss',
+    subject: 'Physics',
+    unit: 'Electromagnetism',
+    title: 'Gauss Law',
+    subtitle: 'Point, line, plane sheet & shell Gaussian surfaces with flux q/ε₀',
+    classLevel: '12',
+    keywords: ['gauss', 'flux', 'epsilon', 'shell', 'line charge', 'plane sheet', 'electrostatics'],
   },
   // Physics — Optics & Waves
   {

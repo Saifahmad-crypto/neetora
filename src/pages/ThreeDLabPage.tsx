@@ -41,6 +41,16 @@ import {
   computeMagneticReadout,
   type MagneticParams,
 } from '../data/physics/magneticChargeData'
+import { Sn1Sn2EnergyGraph } from '../components/lab/Sn1Sn2EnergyGraph'
+import {
+  SN1_CHIRAL_EQUATION,
+  SN1_CHIRAL_NOTE,
+  SN1_SPEC,
+  SN2_SPEC,
+  getActiveMechanismStep,
+  type MechanismId,
+  type Sn1SubstrateMode,
+} from '../data/chemistry/sn1Sn2Data'
 import { EthaneEnergyGraph } from '../components/lab/EthaneEnergyGraph'
 import {
   ETHANE_INFO,
@@ -115,6 +125,12 @@ const EthaneCanvas = lazy(() =>
   })),
 )
 
+const Sn1Sn2Canvas = lazy(() =>
+  import('../components/lab/Sn1Sn2Canvas').then((m) => ({
+    default: m.Sn1Sn2Canvas,
+  })),
+)
+
 const MagneticChargeCanvas = lazy(() =>
   import('../components/lab/MagneticChargeCanvas').then((m) => ({
     default: m.MagneticChargeCanvas,
@@ -153,6 +169,7 @@ type SimulatorId =
   | 'coordination'
   | 'orbitals'
   | 'ethane'
+  | 'sn1sn2'
 
 export function ThreeDLabPage() {
   const { theme } = useTheme()
@@ -184,7 +201,9 @@ export function ThreeDLabPage() {
             ? 'orbitals'
             : simParam === 'ethane'
               ? 'ethane'
-              : 'vsepr',
+              : simParam === 'sn1sn2'
+                ? 'sn1sn2'
+                : 'vsepr',
   )
 
   // VSEPR state
@@ -233,6 +252,18 @@ export function ThreeDLabPage() {
   const [ethaneViewTrigger, setEthaneViewTrigger] = useState<number>(0)
   const [ethanePlaying, setEthanePlaying] = useState<boolean>(false)
   const [ethaneSpeed, setEthaneSpeed] = useState<0.5 | 1 | 1.5>(1)
+
+  // SN1 & SN2 mechanism state
+  const [snMech, setSnMech] = useState<MechanismId>('sn2')
+  const [sn1Mode, setSn1Mode] = useState<Sn1SubstrateMode>('tbutyl')
+  const [snProgress, setSnProgress] = useState<number>(50)
+  const [snPlaying, setSnPlaying] = useState<boolean>(false)
+  const [snSpeed, setSnSpeed] = useState<0.5 | 1 | 1.5>(1)
+  const snSpec = snMech === 'sn2' ? SN2_SPEC : SN1_SPEC
+  const snActiveStep = useMemo(
+    () => getActiveMechanismStep(snMech, snProgress),
+    [snMech, snProgress],
+  )
 
   // Physics: Charge in Magnetic Field state
   const [magParams, setMagParams] = useState<MagneticParams>({
@@ -356,6 +387,22 @@ export function ThreeDLabPage() {
     }, 45)
     return () => window.clearInterval(id)
   }, [ethanePlaying, activeSim, ethaneSpeed])
+
+  // Advance SN1/SN2 mechanism progress when playing
+  useEffect(() => {
+    if (!snPlaying || activeSim !== 'sn1sn2') return
+    const id = window.setInterval(() => {
+      setSnProgress((p) => {
+        const next = p + 0.85 * snSpeed
+        if (next >= 100) {
+          setSnPlaying(false)
+          return 100
+        }
+        return next
+      })
+    }, 45)
+    return () => window.clearInterval(id)
+  }, [snPlaying, activeSim, snSpeed])
 
   // Update induced EMF deflection from magnet velocity & pole
   useEffect(() => {
@@ -1283,6 +1330,172 @@ export function ThreeDLabPage() {
     </div>
   )
 
+  const sn1Sn2Controls = (
+    <div className="space-y-3">
+      {/* SN2 / SN1 tabs */}
+      <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-1 dark:border-[#344139] dark:bg-[#111815]">
+        {(['sn2', 'sn1'] as const).map((m) => (
+          <button
+            key={m}
+            type="button"
+            onClick={() => {
+              setSnMech(m)
+              setSnPlaying(false)
+              setSnProgress(m === 'sn2' ? 50 : 52)
+            }}
+            className={`cursor-pointer rounded-lg py-1.5 text-xs font-semibold transition-colors ${
+              snMech === m
+                ? 'bg-[#087F70] text-white dark:bg-[#20A889] dark:text-[#111815]'
+                : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+            }`}
+          >
+            {m === 'sn2' ? 'SN2 (1-step)' : 'SN1 (2-step)'}
+          </button>
+        ))}
+      </div>
+
+      {/* SN1 substrate toggle */}
+      {snMech === 'sn1' && (
+        <div className="grid grid-cols-2 gap-1.5">
+          <button
+            type="button"
+            onClick={() => setSn1Mode('tbutyl')}
+            className={`cursor-pointer rounded-lg border px-2 py-1.5 text-[11px] font-semibold transition-colors ${
+              sn1Mode === 'tbutyl'
+                ? 'border-[#087F70] bg-[#D9F0E8] text-[#087F70] dark:border-[#20A889] dark:bg-[#173D33] dark:text-[#20A889]'
+                : 'border-[#D5DFD9] bg-[#F8FAF8] text-[#434D48] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#AAB7AE]'
+            }`}
+          >
+            (CH₃)₃CBr (steps)
+          </button>
+          <button
+            type="button"
+            onClick={() => setSn1Mode('chiral')}
+            className={`cursor-pointer rounded-lg border px-2 py-1.5 text-[11px] font-semibold transition-colors ${
+              sn1Mode === 'chiral'
+                ? 'border-[#087F70] bg-[#D9F0E8] text-[#087F70] dark:border-[#20A889] dark:bg-[#173D33] dark:text-[#20A889]'
+                : 'border-[#D5DFD9] bg-[#F8FAF8] text-[#434D48] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#AAB7AE]'
+            }`}
+          >
+            Chiral halide (±)
+          </button>
+        </div>
+      )}
+
+      {/* Step slider + Play / Pause / Speed */}
+      <div className="rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-2.5 dark:border-[#344139] dark:bg-[#111815]">
+        <div className="mb-1 flex items-center justify-between text-[11px]">
+          <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+            {snActiveStep.title}
+          </span>
+          <span className="font-semibold text-[#087F70] dark:text-[#20A889]">
+            {Math.round(snProgress)}%
+          </span>
+        </div>
+        <input
+          type="range"
+          min={0}
+          max={100}
+          step={1}
+          value={snProgress}
+          onChange={(e) => {
+            setSnPlaying(false)
+            setSnProgress(Number(e.target.value))
+          }}
+          aria-label="Reaction coordinate progress"
+          className="w-full accent-[#087F70] dark:accent-[#20A889]"
+        />
+        <div className="mt-2 flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              if (!snPlaying && snProgress >= 99) setSnProgress(0)
+              setSnPlaying((p) => !p)
+            }}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#087F70] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#06695C] dark:bg-[#20A889] dark:text-[#111815]"
+          >
+            {snPlaying ? (
+              <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+            ) : (
+              <Play className="h-3.5 w-3.5" aria-hidden="true" />
+            )}
+            <span>{snPlaying ? 'Pause' : 'Play'}</span>
+          </button>
+          <div className="flex items-center gap-1">
+            {([0.5, 1, 1.5] as const).map((sp) => (
+              <button
+                key={sp}
+                type="button"
+                onClick={() => setSnSpeed(sp)}
+                className={`cursor-pointer rounded-md px-2 py-1 text-[11px] font-semibold transition-colors ${
+                  snSpeed === sp
+                    ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                    : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE]'
+                }`}
+              >
+                {sp}×
+              </button>
+            ))}
+          </div>
+        </div>
+        <p className="mt-2 text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
+          {snActiveStep.summary}
+        </p>
+      </div>
+
+      {/* Live Energy Profile */}
+      <Sn1Sn2EnergyGraph mechanism={snMech} progress={snProgress} isDark={isDark} />
+
+      {/* Rate Law & NCERT Summary */}
+      <div className="space-y-1.5 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-2.5 text-[11px] dark:border-[#344139] dark:bg-[#111815]">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[#4A544F] dark:text-[#849188]">Rate law</span>
+          <span className="font-semibold text-[#087F70] dark:text-[#20A889]">
+            {snSpec.rateLaw}
+          </span>
+        </div>
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[#4A544F] dark:text-[#849188]">Order</span>
+          <span className="font-medium text-[#171B1A] dark:text-[#F1F5F2]">
+            {snSpec.orderLabel}
+          </span>
+        </div>
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[#4A544F] dark:text-[#849188]">Reactivity</span>
+          <span className="font-medium text-[#171B1A] dark:text-[#F1F5F2]">
+            {snSpec.reactivityOrder}
+          </span>
+        </div>
+        <div className="border-t border-[#D5DFD9] pt-1.5 dark:border-[#344139]">
+          <p className="font-medium text-[#171B1A] dark:text-[#F1F5F2]">
+            {snSpec.stereochemistry}
+          </p>
+          <p className="mt-1 text-[#434D48] dark:text-[#AAB7AE]">
+            {snMech === 'sn1' && sn1Mode === 'chiral'
+              ? SN1_CHIRAL_NOTE
+              : snSpec.solventHint}
+          </p>
+        </div>
+      </div>
+
+      {/* Legend */}
+      <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+        <span className="inline-flex items-center gap-1">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#B4652A] dark:bg-[#E09A63]" />
+          <span>Curved arrow (e⁻ flow)</span>
+        </span>
+        <span className="inline-flex items-center gap-1">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#9E5346] dark:bg-[#B86A5C]" />
+          <span>Br⁻</span>
+        </span>
+        <span className="inline-flex items-center gap-1">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#B24A42] dark:bg-[#CF6B62]" />
+          <span>OH⁻</span>
+        </span>
+      </div>
+    </div>
+  )
+
   const magneticControls = (
     <div className="space-y-3">
       {/* Play / Pause / Speed */}
@@ -2168,6 +2381,7 @@ export function ThreeDLabPage() {
                     setActiveSim('ethane')
                     setPlaying(false)
                     setIsoPlaying(false)
+                    setSnPlaying(false)
                   }}
                   className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                     activeSim === 'ethane'
@@ -2176,6 +2390,22 @@ export function ThreeDLabPage() {
                   }`}
                 >
                   Ethane
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveSim('sn1sn2')
+                    setPlaying(false)
+                    setIsoPlaying(false)
+                    setEthanePlaying(false)
+                  }}
+                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                    activeSim === 'sn1sn2'
+                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+                  }`}
+                >
+                  SN1 / SN2
                 </button>
               </div>
             )}
@@ -2520,13 +2750,25 @@ export function ThreeDLabPage() {
                         n = {orbitalSpec.n} · l = {orbitalSpec.l} · Angular: {orbitalSpec.angularNodes} · Radial: {orbitalSpec.radialNodes}
                       </p>
                     </>
-                  ) : (
+                  ) : activeSim === 'ethane' ? (
                     <>
                       <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
                         {ETHANE_INFO.formula} · {classifyEthaneConformation(dihedralDeg)}
                       </p>
                       <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
                         Dihedral: {Math.round(dihedralDeg)}° · {ethaneView === 'newman' ? 'Newman projection' : 'Sawhorse view'} · ΔE = {ETHANE_INFO.barrier}
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                        {snSpec.label} ·{' '}
+                        {snMech === 'sn1' && sn1Mode === 'chiral'
+                          ? SN1_CHIRAL_EQUATION
+                          : snSpec.equation}
+                      </p>
+                      <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                        {snSpec.rateLaw} · {snSpec.stepsLabel} · {snActiveStep.title}
                       </p>
                     </>
                   )}
@@ -2640,11 +2882,20 @@ export function ThreeDLabPage() {
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
                     />
-                  ) : (
+                  ) : activeSim === 'ethane' ? (
                     <EthaneCanvas
                       dihedralDeg={dihedralDeg}
                       viewPreset={ethaneView}
                       viewTrigger={ethaneViewTrigger}
+                      isDark={isDark}
+                      resetTrigger={resetTrigger}
+                      autoRotate={autoRotate}
+                    />
+                  ) : (
+                    <Sn1Sn2Canvas
+                      mechanism={snMech}
+                      sn1Mode={sn1Mode}
+                      progress={snProgress}
                       isDark={isDark}
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
@@ -2665,7 +2916,7 @@ export function ThreeDLabPage() {
                       <span>Lone pair</span>
                     </span>
                   )
-                ) : (
+                ) : activeSim === 'hybridisation' ? (
                   <div className="flex items-center gap-3">
                     {showSigma && step >= 2 && (
                       <span className="inline-flex items-center gap-1">
@@ -2680,7 +2931,11 @@ export function ThreeDLabPage() {
                       </span>
                     )}
                   </div>
-                )}
+                ) : activeSim === 'sn1sn2' ? (
+                  <span className="font-medium text-[#087F70] dark:text-[#20A889]">
+                    {snSpec.rateLaw}
+                  </span>
+                ) : null}
               </div>
             </div>
 
@@ -2696,7 +2951,9 @@ export function ThreeDLabPage() {
                       ? coordinationControls
                       : activeSim === 'orbitals'
                         ? orbitalControls
-                        : ethaneControls}
+                        : activeSim === 'ethane'
+                          ? ethaneControls
+                          : sn1Sn2Controls}
             </aside>
 
             {/* Mobile Clean Bottom Sheet */}
@@ -2726,7 +2983,9 @@ export function ThreeDLabPage() {
                               : `${coordIso.formula}`
                             : activeSim === 'orbitals'
                               ? `${orbitalSpec.label} · n=${orbitalSpec.n}, l=${orbitalSpec.l}`
-                              : `Ethane · ${Math.round(dihedralDeg)}° (${classifyEthaneConformation(dihedralDeg)})`}
+                              : activeSim === 'ethane'
+                                ? `Ethane · ${Math.round(dihedralDeg)}° (${classifyEthaneConformation(dihedralDeg)})`
+                                : `${snSpec.label} · ${snActiveStep.title} (${Math.round(snProgress)}%)`}
                   </p>
                 </div>
                 {mobileSheetOpen ? (
@@ -2747,7 +3006,9 @@ export function ThreeDLabPage() {
                           ? coordinationControls
                           : activeSim === 'orbitals'
                             ? orbitalControls
-                            : ethaneControls}
+                            : activeSim === 'ethane'
+                              ? ethaneControls
+                              : sn1Sn2Controls}
                 </div>
               )}
             </div>

@@ -1,5 +1,5 @@
 import { ArrowLeft, Maximize2, Minimize2, Pause, Play, RotateCcw, X } from 'lucide-react'
-import { lazy, Suspense, useCallback, useMemo, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import { getBioAtlasPalette } from '../../../data/biology/bioAtlasTheme'
 import {
   DNA_NOTE,
@@ -50,6 +50,16 @@ export function BioAtlasDnaView({
   const maxStep = tabCfg.steps.length - 1
   const currentStep = tabCfg.steps[Math.min(step, maxStep)] ?? tabCfg.steps[0]
   const selectedPart = selectedPartId ? DNA_PARTS[selectedPartId] ?? null : null
+
+  // Auto-advance named story stages when playing on Replication / Transcription / Translation
+  useEffect(() => {
+    if (!playing || tab === 'structure' || selectedPartId) return
+    const delayMs = Math.round(2200 / speed)
+    const id = window.setInterval(() => {
+      setStep((s) => (s >= maxStep ? 0 : s + 1))
+    }, delayMs)
+    return () => window.clearInterval(id)
+  }, [playing, tab, speed, maxStep, selectedPartId])
 
   const handleAnchors = useCallback((next: LeaderAnchor[]) => {
     setAnchors(next)

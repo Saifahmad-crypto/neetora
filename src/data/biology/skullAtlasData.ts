@@ -1,0 +1,47 @@
+import type { BioOrganConfig } from './bioOrgansData'
+
+export const SKULL_ATLAS_CONFIG: BioOrganConfig = {
+  id: 'human-skull',
+  title: 'Human Skull',
+  subtitle: 'Cranium (8), facial bones (14) & mandible',
+  unit: 'Locomotion and Movement',
+  classLevel: '11',
+  modelUrl: '/models/human-skull.glb',
+  chapterNote: 'NCERT Class 11 Ch. 20 · Axial skeleton — skull (22 bones)',
+  keywords: ['skull', 'cranium', 'facial', 'mandible', 'axial skeleton', 'biology'],
+  parts: [
+    {
+      id: 'cranium',
+      shortLabel: 'Cranium',
+      name: 'Cranium (8 Bones)',
+      category: 'Braincase',
+      anchor: [0.0, 0.45, 0.2],
+      side: 'right',
+      offsetY: -22,
+      ncertNote: 'Eight cranial bones form the hard protective outer covering for the brain.\nJoined together by immovable fibrous joints called sutures.',
+      pyqs: [],
+    },
+    {
+      id: 'facial-region',
+      shortLabel: 'Facial Bones',
+      name: 'Facial Region (14 Bones)',
+      category: 'Facial Skeleton',
+      anchor: [0.0, 0.05, 0.45],
+      side: 'left',
+      offsetY: 0,
+      ncertNote: 'Made up of 14 skeletal elements that form the front part of the skull, including the orbits, nasal cavity, and maxilla.',
+      pyqs: [],
+    },
+    {
+      id: 'mandible',
+      shortLabel: 'Mandible',
+      name: 'Mandible (Lower Jaw)',
+      category: 'Movable Jaw',
+      anchor: [0.0, -0.32, 0.4],
+      side: 'right',
+      offsetY: 22,
+      ncertNote: 'The only movable bone in the skull.\nArticulates with the temporal bone to allow chewing and speech.',
+      pyqs: [],
+    },
+  ],
+}

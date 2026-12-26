@@ -1,0 +1,47 @@
+import type { BioOrganConfig } from './bioOrgansData'
+
+export const PROKARYOTIC_CELL_ATLAS_CONFIG: BioOrganConfig = {
+  id: 'prokaryotic-cell',
+  title: 'Prokaryotic Cell',
+  subtitle: 'Bacterial ultrastructure, 70S ribosomes & plasmid',
+  unit: 'Cell: The Unit of Life',
+  classLevel: '11',
+  modelUrl: '/models/prokaryotic-cell.glb',
+  chapterNote: 'NCERT Class 11 Ch. 8 · Ultrastructure of a prokaryotic cell',
+  keywords: ['prokaryotic', 'cell', 'ribosome', '70S', 'plasmid', 'mesosome', 'biology'],
+  parts: [
+    {
+      id: 'plasma-membrane',
+      shortLabel: 'Plasma Membrane',
+      name: 'Plasma Membrane & Mesosome',
+      category: 'Cell Envelope',
+      anchor: [0.0, 0.3, 0.35],
+      side: 'right',
+      offsetY: -20,
+      ncertNote: 'Selectively permeable inner layer of the cell envelope.\nIts infoldings form mesosomes that help in cell wall formation and DNA replication.',
+      pyqs: [],
+    },
+    {
+      id: 'ribosomes',
+      shortLabel: '70S Ribosomes',
+      name: '70S Ribosomes (50S + 30S)',
+      category: 'Protein Synthesis',
+      anchor: [-0.25, 0.05, 0.25],
+      side: 'left',
+      offsetY: 0,
+      ncertNote: 'Associated with the plasma membrane, 70S ribosomes are the site of protein synthesis.\nSeveral ribosomes attach to a single mRNA to form a polyribosome.',
+      pyqs: [],
+    },
+    {
+      id: 'plasmid',
+      shortLabel: 'Plasmid',
+      name: 'Plasmid DNA',
+      category: 'Extrachromosomal DNA',
+      anchor: [0.25, -0.05, 0.25],
+      side: 'right',
+      offsetY: 20,
+      ncertNote: 'Small circular DNA outside the genomic DNA.\nConfers unique phenotypic characters such as resistance to antibiotics.',
+      pyqs: [],
+    },
+  ],
+}

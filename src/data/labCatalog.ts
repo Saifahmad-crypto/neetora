@@ -61,6 +61,11 @@ export type LabSimKey =
   | 'blood-cells'
   | 'chloroplast'
   | 'cell-membrane'
+  | 'bacteria'
+  | 'prokaryotic-cell'
+  | 'virus'
+  | 'human-ribcage'
+  | 'human-skull'
 
 export interface LabCatalogEntry {
   id: LabSimKey
@@ -601,6 +606,51 @@ export const LAB_CATALOG: LabCatalogEntry[] = [
     subtitle: 'Phospholipid bilayer, integral proteins & glycoprotein',
     classLevel: '11',
     keywords: ['cell membrane', 'fluid mosaic', 'phospholipid', 'bilayer', 'biology'],
+  },
+  {
+    id: 'bacteria',
+    subject: 'Biology',
+    unit: 'Biological Classification & Cell',
+    title: 'Bacteria',
+    subtitle: 'Prokaryotic cell envelope, nucleoid & flagellum',
+    classLevel: '11',
+    keywords: ['bacteria', 'prokaryote', 'cell envelope', 'nucleoid', 'flagellum', 'biology'],
+  },
+  {
+    id: 'prokaryotic-cell',
+    subject: 'Biology',
+    unit: 'Cell: The Unit of Life',
+    title: 'Prokaryotic Cell',
+    subtitle: 'Bacterial ultrastructure, 70S ribosomes & plasmid',
+    classLevel: '11',
+    keywords: ['prokaryotic', 'cell', 'ribosome', '70S', 'plasmid', 'mesosome', 'biology'],
+  },
+  {
+    id: 'virus',
+    subject: 'Biology',
+    unit: 'Biological Classification',
+    title: 'Virus (Bacteriophage)',
+    subtitle: 'Capsid head, contractile sheath & tail fibres',
+    classLevel: '11',
+    keywords: ['virus', 'bacteriophage', 'capsid', 'capsomere', 'tail fibre', 'biology'],
+  },
+  {
+    id: 'human-ribcage',
+    subject: 'Biology',
+    unit: 'Locomotion and Movement',
+    title: 'Human Rib Cage',
+    subtitle: 'Sternum, true ribs, false ribs & floating ribs',
+    classLevel: '11',
+    keywords: ['rib', 'ribcage', 'sternum', 'thorax', 'true ribs', 'floating ribs', 'biology'],
+  },
+  {
+    id: 'human-skull',
+    subject: 'Biology',
+    unit: 'Locomotion and Movement',
+    title: 'Human Skull',
+    subtitle: 'Cranium (8), facial bones (14) & mandible',
+    classLevel: '11',
+    keywords: ['skull', 'cranium', 'facial', 'mandible', 'axial skeleton', 'biology'],
   },
 ]
 

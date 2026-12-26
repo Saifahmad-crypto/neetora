@@ -1,0 +1,47 @@
+import type { BioOrganConfig } from './bioOrgansData'
+
+export const RIBCAGE_ATLAS_CONFIG: BioOrganConfig = {
+  id: 'human-ribcage',
+  title: 'Human Rib Cage',
+  subtitle: 'Sternum, true ribs, false ribs & floating ribs',
+  unit: 'Locomotion and Movement',
+  classLevel: '11',
+  modelUrl: '/models/human-ribcage.glb',
+  chapterNote: 'NCERT Class 11 Ch. 20 · Axial skeleton — thoracic cage',
+  keywords: ['rib', 'ribcage', 'sternum', 'thorax', 'true ribs', 'floating ribs', 'skeleton', 'biology'],
+  parts: [
+    {
+      id: 'sternum',
+      shortLabel: 'Sternum',
+      name: 'Sternum (Breastbone)',
+      category: 'Axial Skeleton',
+      anchor: [0.0, 0.15, 0.4],
+      side: 'right',
+      offsetY: -20,
+      ncertNote: 'Flat bone on the ventral midline of the thorax.\nThe first seven pairs of ribs (true ribs) attach to it ventrally via hyaline cartilage.',
+      pyqs: [],
+    },
+    {
+      id: 'true-ribs',
+      shortLabel: 'True Ribs',
+      name: 'True Ribs (Pairs 1–7)',
+      category: 'Thoracic Cage',
+      anchor: [0.42, 0.2, 0.25],
+      side: 'right',
+      offsetY: 0,
+      ncertNote: 'First seven pairs of ribs attached dorsally to the thoracic vertebrae and ventrally to the sternum with hyaline cartilage.',
+      pyqs: [],
+    },
+    {
+      id: 'false-floating-ribs',
+      shortLabel: 'False & Floating Ribs',
+      name: 'False (8–10) & Floating (11–12) Ribs',
+      category: 'Thoracic Cage',
+      anchor: [-0.4, -0.25, 0.2],
+      side: 'left',
+      offsetY: 20,
+      ncertNote: '8th, 9th and 10th pairs (false ribs) join the 7th rib.\n11th and 12th pairs (floating ribs) are not connected ventrally.',
+      pyqs: [],
+    },
+  ],
+}

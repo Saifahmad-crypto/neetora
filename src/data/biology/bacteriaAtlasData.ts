@@ -1,0 +1,47 @@
+import type { BioOrganConfig } from './bioOrgansData'
+
+export const BACTERIA_ATLAS_CONFIG: BioOrganConfig = {
+  id: 'bacteria',
+  title: 'Bacteria',
+  subtitle: 'Prokaryotic cell envelope, nucleoid & flagellum',
+  unit: 'Biological Classification & Cell',
+  classLevel: '11',
+  modelUrl: '/models/bacteria.glb',
+  chapterNote: 'NCERT Class 11 Ch. 2 & 8 · Prokaryotic cell envelope and appendages',
+  keywords: ['bacteria', 'prokaryote', 'cell envelope', 'nucleoid', 'flagellum', 'glycocalyx', 'biology'],
+  parts: [
+    {
+      id: 'cell-envelope',
+      shortLabel: 'Cell Envelope',
+      name: 'Cell Envelope (Glycocalyx, Wall, Membrane)',
+      category: 'Protective Layer',
+      anchor: [0.0, 0.35, 0.35],
+      side: 'right',
+      offsetY: -20,
+      ncertNote: 'Tightly bound three-layered structure: outermost glycocalyx, cell wall, and plasma membrane.\nActs together as a single protective unit.',
+      pyqs: [],
+    },
+    {
+      id: 'nucleoid',
+      shortLabel: 'Nucleoid',
+      name: 'Nucleoid (Genomic DNA)',
+      category: 'Genetic Material',
+      anchor: [0.0, 0.0, 0.25],
+      side: 'left',
+      offsetY: 0,
+      ncertNote: 'Prokaryotes lack a membrane-bound nucleus.\nThe genetic material is basically naked and lies coiled in the nucleoid region.',
+      pyqs: [],
+    },
+    {
+      id: 'flagellum',
+      shortLabel: 'Flagellum',
+      name: 'Bacterial Flagellum',
+      category: 'Motility Appendage',
+      anchor: [0.6, -0.05, 0.15],
+      side: 'right',
+      offsetY: 20,
+      ncertNote: 'Thin filamentous extension from the cell wall that enables motility.\nComposed of three parts: filament, hook, and basal body.',
+      pyqs: [],
+    },
+  ],
+}

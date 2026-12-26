@@ -1,3 +1,4 @@
+import { BACTERIA_ATLAS_CONFIG } from './bacteriaAtlasData'
 import { BLOOD_CELLS_ATLAS_CONFIG } from './bloodCellsAtlasData'
 import { BRAIN_ATLAS_CONFIG } from './brainAtlasData'
 import { CELL_MEMBRANE_ATLAS_CONFIG } from './cellMembraneAtlasData'
@@ -10,9 +11,13 @@ import { LIVER_ATLAS_CONFIG } from './liverAtlasData'
 import { LUNGS_ATLAS_CONFIG } from './lungsAtlasData'
 import { PANCREAS_ATLAS_CONFIG } from './pancreasAtlasData'
 import { PLANT_CELL_ATLAS_CONFIG } from './plantCellAtlasData'
+import { PROKARYOTIC_CELL_ATLAS_CONFIG } from './prokaryoticCellAtlasData'
+import { RIBCAGE_ATLAS_CONFIG } from './ribcageAtlasData'
 import { SKIN_ATLAS_CONFIG } from './skinAtlasData'
+import { SKULL_ATLAS_CONFIG } from './skullAtlasData'
 import { STOMACH_ATLAS_CONFIG } from './stomachAtlasData'
 import { TOOTH_ATLAS_CONFIG } from './toothAtlasData'
+import { VIRUS_ATLAS_CONFIG } from './virusAtlasData'
 
 export type BioOrganId =
   | 'human-heart-cutaway'
@@ -31,6 +36,11 @@ export type BioOrganId =
   | 'blood-cells'
   | 'chloroplast'
   | 'cell-membrane'
+  | 'bacteria'
+  | 'prokaryotic-cell'
+  | 'virus'
+  | 'human-ribcage'
+  | 'human-skull'
 
 export interface BioOrganPyq {
   year: string
@@ -249,6 +259,11 @@ export const BIO_ORGANS: BioOrganConfig[] = [
   BLOOD_CELLS_ATLAS_CONFIG,
   CHLOROPLAST_ATLAS_CONFIG,
   CELL_MEMBRANE_ATLAS_CONFIG,
+  BACTERIA_ATLAS_CONFIG,
+  PROKARYOTIC_CELL_ATLAS_CONFIG,
+  VIRUS_ATLAS_CONFIG,
+  RIBCAGE_ATLAS_CONFIG,
+  SKULL_ATLAS_CONFIG,
 ]
 
 export function getBioOrgan(id: string): BioOrganConfig | undefined {

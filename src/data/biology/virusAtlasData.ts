@@ -1,0 +1,47 @@
+import type { BioOrganConfig } from './bioOrgansData'
+
+export const VIRUS_ATLAS_CONFIG: BioOrganConfig = {
+  id: 'virus',
+  title: 'Virus (Bacteriophage)',
+  subtitle: 'Capsid head, contractile sheath & tail fibres',
+  unit: 'Biological Classification',
+  classLevel: '11',
+  modelUrl: '/models/virus.glb',
+  chapterNote: 'NCERT Class 11 Ch. 2 · Viruses, capsid and bacteriophage structure',
+  keywords: ['virus', 'bacteriophage', 'capsid', 'capsomere', 'tail fibre', 'biology'],
+  parts: [
+    {
+      id: 'capsid',
+      shortLabel: 'Capsid',
+      name: 'Protein Coat (Capsid)',
+      category: 'Head',
+      anchor: [0.0, 0.45, 0.25],
+      side: 'right',
+      offsetY: -22,
+      ncertNote: 'Protective protein coat made of small subunits called capsomeres.\nEncloses the viral nucleic acid (DNA or RNA) and protects it.',
+      pyqs: [],
+    },
+    {
+      id: 'collar-sheath',
+      shortLabel: 'Tail Sheath',
+      name: 'Collar & Contractile Sheath',
+      category: 'Injection Apparatus',
+      anchor: [0.0, 0.0, 0.2],
+      side: 'left',
+      offsetY: 0,
+      ncertNote: 'Contractile protein sheath below the head.\nContracts to inject viral DNA into the host bacterial cell upon attachment.',
+      pyqs: [],
+    },
+    {
+      id: 'tail-fibres',
+      shortLabel: 'Tail Fibres',
+      name: 'Tail Fibres',
+      category: 'Attachment',
+      anchor: [0.35, -0.45, 0.2],
+      side: 'right',
+      offsetY: 22,
+      ncertNote: 'Six slender protein fibres at the base of the bacteriophage.\nRecognise and bind to specific receptor sites on the host bacterium.',
+      pyqs: [],
+    },
+  ],
+}

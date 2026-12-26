@@ -1,4 +1,4 @@
-const CACHE_NAME = 'neetora-offline-v10'
+const CACHE_NAME = 'neetora-offline-v11'
 const PRECACHE_URLS = [
   '/manifest.webmanifest',
   '/favicon.svg',

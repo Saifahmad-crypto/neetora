@@ -95,6 +95,12 @@ import {
   resolveSimParam,
   type LabSimKey,
 } from '../data/labCatalog'
+import { LeChatelierGraph } from '../components/lab/LeChatelierGraph'
+import {
+  LE_CHATELIER_NOTE,
+  computeEquilibriumTarget,
+  type ConcSample,
+} from '../data/chemistry/leChatelierData'
 import {
   OSMOSIS_NOTE,
   computeOsmosis,
@@ -294,6 +300,12 @@ const OsmosisCanvas = lazy(() =>
   })),
 )
 
+const LeChatelierCanvas = lazy(() =>
+  import('../components/lab/LeChatelierCanvas').then((m) => ({
+    default: m.LeChatelierCanvas,
+  })),
+)
+
 const MagneticChargeCanvas = lazy(() =>
   import('../components/lab/MagneticChargeCanvas').then((m) => ({
     default: m.MagneticChargeCanvas,
@@ -378,6 +390,7 @@ type SimulatorId =
   | 'cft'
   | 'benzene-sub'
   | 'osmosis'
+  | 'le-chatelier'
 
 export function ThreeDLabPage() {
   const { theme } = useTheme()
@@ -439,7 +452,9 @@ export function ThreeDLabPage() {
                                 ? 'benzene-sub'
                                 : simParam === 'osmosis'
                                   ? 'osmosis'
-                                  : 'vsepr',
+                                  : simParam === 'le-chatelier'
+                                    ? 'le-chatelier'
+                                    : 'vsepr',
   )
 
   // VSEPR state
@@ -596,6 +611,24 @@ export function ThreeDLabPage() {
     () => computeOsmosis(osmConcM, osmTempK, osmPressureAtm),
     [osmConcM, osmTempK, osmPressureAtm],
   )
+
+  // Le Chatelier (Haber Process) state
+  const [lcPressure, setLcPressure] = useState<number>(150)
+  const [lcTempK, setLcTempK] = useState<number>(550)
+  const [lcNBias, setLcNBias] = useState<number>(1.0)
+  const [lcHBias, setLcHBias] = useState<number>(1.0)
+  const [lcCatalyst, setLcCatalyst] = useState<boolean>(false)
+  const [lcPlaying, setLcPlaying] = useState<boolean>(true)
+  const [lcSpeed, setLcSpeed] = useState<0.5 | 1 | 1.5>(1)
+  const [lcPhase, setLcPhase] = useState<number>(0)
+  const [lcShiftLabel, setLcShiftLabel] = useState<string>('At equilibrium')
+  const [lcConc, setLcConc] = useState<ConcSample>(() =>
+    computeEquilibriumTarget(150, 550, 1.0, 1.0),
+  )
+  const [lcHistory, setLcHistory] = useState<ConcSample[]>(() => {
+    const base = computeEquilibriumTarget(150, 550, 1.0, 1.0)
+    return Array.from({ length: 20 }, () => base)
+  })
 
   // Physics: Charge in Magnetic Field state
   const [magParams, setMagParams] = useState<MagneticParams>({
@@ -940,6 +973,26 @@ export function ThreeDLabPage() {
     return () => window.clearInterval(id)
   }, [osmPlaying, activeSim, osmSpeed])
 
+  // Continuously relax concentrations toward Le Chatelier equilibrium
+  useEffect(() => {
+    if (!lcPlaying || activeSim !== 'le-chatelier') return
+    const target = computeEquilibriumTarget(lcPressure, lcTempK, lcNBias, lcHBias)
+    const rate = lcCatalyst ? 0.24 : 0.12
+    const id = window.setInterval(() => {
+      setLcPhase((p) => (p + 0.09 * lcSpeed) % 200)
+      setLcConc((prev) => {
+        const next: ConcSample = {
+          n2: prev.n2 + (target.n2 - prev.n2) * rate,
+          h2: prev.h2 + (target.h2 - prev.h2) * rate,
+          nh3: prev.nh3 + (target.nh3 - prev.nh3) * rate,
+        }
+        setLcHistory((hist) => [...hist.slice(-39), next])
+        return next
+      })
+    }, 120)
+    return () => window.clearInterval(id)
+  }, [lcPlaying, activeSim, lcSpeed, lcPressure, lcTempK, lcNBias, lcHBias, lcCatalyst])
+
   // Animate Ray Optics sweep (object distance or prism incidence angle)
   useEffect(() => {
     if (!opticsPlaying || subject !== 'Physics' || physicsSim !== 'optics') return
@@ -1121,6 +1174,7 @@ export function ThreeDLabPage() {
     setCftPlaying(false)
     setEasPlaying(false)
     setOsmPlaying(id === 'osmosis')
+    setLcPlaying(id === 'le-chatelier')
     setMobileSheetOpen(false)
     setRecentLabs(pushRecentLab(id))
     const next = new URLSearchParams(searchParams)
@@ -3123,6 +3177,140 @@ export function ThreeDLabPage() {
 
       <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
         {OSMOSIS_NOTE}
+      </p>
+    </div>
+  )
+
+  const leChatelierControls = (
+    <div className="space-y-3">
+      {/* Play / Pause / Speed */}
+      <div className="flex items-center justify-between gap-2 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-2 dark:border-[#344139] dark:bg-[#111815]">
+        <button
+          type="button"
+          onClick={() => setLcPlaying((p) => !p)}
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#087F70] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#06695C] dark:bg-[#20A889] dark:text-[#111815]"
+        >
+          {lcPlaying ? <Pause className="h-3.5 w-3.5" aria-hidden="true" /> : <Play className="h-3.5 w-3.5" aria-hidden="true" />}
+          <span>{lcPlaying ? 'Pause' : 'Play'}</span>
+        </button>
+        <div className="flex items-center gap-1">
+          {([0.5, 1, 1.5] as const).map((sp) => (
+            <button
+              key={sp}
+              type="button"
+              onClick={() => setLcSpeed(sp)}
+              className={`cursor-pointer rounded-md px-2 py-1 text-[11px] font-semibold transition-colors ${
+                lcSpeed === sp
+                  ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                  : 'text-[#434D48] dark:text-[#AAB7AE]'
+              }`}
+            >
+              {sp}×
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Concentration spikes */}
+      <div className="grid grid-cols-3 gap-1.5">
+        <button
+          type="button"
+          onClick={() => {
+            setLcNBias((b) => Math.min(1.6, b + 0.25))
+            setLcConc((c) => ({ ...c, n2: Math.min(0.98, c.n2 + 0.22) }))
+            setLcShiftLabel('Shifts → NH₃')
+          }}
+          className="cursor-pointer rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] py-1.5 text-[11px] font-semibold text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2]"
+        >
+          + Add N₂
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            setLcHBias((b) => Math.min(1.6, b + 0.25))
+            setLcConc((c) => ({ ...c, h2: Math.min(0.98, c.h2 + 0.22) }))
+            setLcShiftLabel('Shifts → NH₃')
+          }}
+          className="cursor-pointer rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] py-1.5 text-[11px] font-semibold text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2]"
+        >
+          + Add H₂
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            setLcConc((c) => ({ ...c, nh3: Math.min(0.98, c.nh3 + 0.24) }))
+            setLcShiftLabel('Shifts ← N₂+H₂')
+          }}
+          className="cursor-pointer rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] py-1.5 text-[11px] font-semibold text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2]"
+        >
+          + Add NH₃
+        </button>
+      </div>
+
+      {/* Pressure, Temperature & Catalyst */}
+      <div className="space-y-2 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-2.5 dark:border-[#344139] dark:bg-[#111815]">
+        <label className="block">
+          <div className="mb-0.5 flex justify-between text-[11px]">
+            <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">Pressure (P)</span>
+            <span className="font-semibold text-[#087F70] dark:text-[#20A889]">{lcPressure} atm</span>
+          </div>
+          <input
+            type="range"
+            min={50}
+            max={300}
+            step={10}
+            value={lcPressure}
+            onChange={(e) => {
+              const next = Number(e.target.value)
+              setLcShiftLabel(next > lcPressure ? 'Shifts → NH₃' : 'Shifts ← N₂+H₂')
+              setLcPressure(next)
+            }}
+            className="w-full accent-[#087F70] dark:accent-[#20A889]"
+          />
+        </label>
+        <label className="block">
+          <div className="mb-0.5 flex justify-between text-[11px]">
+            <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">Temperature (T)</span>
+            <span className="font-semibold text-[#087F70] dark:text-[#20A889]">{lcTempK} K</span>
+          </div>
+          <input
+            type="range"
+            min={400}
+            max={800}
+            step={10}
+            value={lcTempK}
+            onChange={(e) => {
+              const next = Number(e.target.value)
+              setLcShiftLabel(next > lcTempK ? 'Shifts ← N₂+H₂' : 'Shifts → NH₃')
+              setLcTempK(next)
+            }}
+            className="w-full accent-[#087F70] dark:accent-[#20A889]"
+          />
+        </label>
+        <button
+          type="button"
+          onClick={() => {
+            setLcCatalyst((c) => {
+              setLcShiftLabel(!c ? 'Faster (no shift)' : 'At equilibrium')
+              return !c
+            })
+          }}
+          aria-pressed={lcCatalyst}
+          className={`w-full cursor-pointer rounded-lg border py-1.5 text-[11px] font-semibold transition-colors ${
+            lcCatalyst
+              ? 'border-[#087F70] bg-[#D9F0E8] text-[#087F70] dark:border-[#20A889] dark:bg-[#173D33] dark:text-[#20A889]'
+              : 'border-[#D5DFD9] bg-white text-[#434D48] dark:border-[#344139] dark:bg-[#19221E] dark:text-[#AAB7AE]'
+          }`}
+        >
+          Fe Catalyst: {lcCatalyst ? 'ON (faster, no shift)' : 'OFF'}
+        </button>
+      </div>
+
+      {/* Synced Concentration vs Time Graph */}
+      <LeChatelierGraph history={lcHistory} shiftLabel={lcShiftLabel} isDark={isDark} />
+
+      <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
+        {LE_CHATELIER_NOTE}
       </p>
     </div>
   )
@@ -5389,13 +5577,22 @@ export function ThreeDLabPage() {
                         {EAS_STEPS[easStep].title} · E⁺ = {easRxn.electrophileSymbol}⁺
                       </p>
                     </>
-                  ) : (
+                  ) : activeSim === 'osmosis' ? (
                     <>
                       <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
                         Osmosis · {osmReadout.modeLabel}
                       </p>
                       <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
                         π = CRT = {osmReadout.piAtm.toFixed(2)} atm · P = {osmPressureAtm.toFixed(1)} atm
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                        Le Chatelier · N₂ + 3H₂ ⇌ 2NH₃
+                      </p>
+                      <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                        P = {lcPressure} atm · T = {lcTempK} K · {lcShiftLabel}
                       </p>
                     </>
                   )}
@@ -5598,12 +5795,23 @@ export function ThreeDLabPage() {
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
                     />
-                  ) : (
+                  ) : activeSim === 'osmosis' ? (
                     <OsmosisCanvas
                       concentrationM={osmConcM}
                       tempK={osmTempK}
                       appliedPressureAtm={osmPressureAtm}
                       animPhase={osmPhase}
+                      isDark={isDark}
+                      resetTrigger={resetTrigger}
+                      autoRotate={autoRotate}
+                    />
+                  ) : (
+                    <LeChatelierCanvas
+                      concentrations={lcConc}
+                      pressureAtm={lcPressure}
+                      tempK={lcTempK}
+                      catalystOn={lcCatalyst}
+                      animPhase={lcPhase}
                       isDark={isDark}
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
@@ -5679,7 +5887,9 @@ export function ThreeDLabPage() {
                                           ? cftControls
                                           : activeSim === 'benzene-sub'
                                             ? benzeneSubControls
-                                            : osmosisControls}
+                                            : activeSim === 'osmosis'
+                                              ? osmosisControls
+                                              : leChatelierControls}
             </aside>
 
             {/* Mobile Clean Bottom Sheet */}
@@ -5731,7 +5941,9 @@ export function ThreeDLabPage() {
                                                   ? `CFT · d${cftDCount} (${cftResult.magneticMomentBM.toFixed(2)} BM)`
                                                   : activeSim === 'benzene-sub'
                                                     ? `EAS · ${easRxn.shortLabel} (${easStep + 1}/3)`
-                                                    : `Osmosis · π = ${osmReadout.piAtm.toFixed(1)} atm`}
+                                                    : activeSim === 'osmosis'
+                                                      ? `Osmosis · π = ${osmReadout.piAtm.toFixed(1)} atm`
+                                                      : `Haber · ${lcShiftLabel}`}
                   </p>
                 </div>
                 {mobileSheetOpen ? (
@@ -5772,7 +5984,9 @@ export function ThreeDLabPage() {
                                               ? cftControls
                                               : activeSim === 'benzene-sub'
                                                 ? benzeneSubControls
-                                                : osmosisControls}
+                                                : activeSim === 'osmosis'
+                                                  ? osmosisControls
+                                                  : leChatelierControls}
                 </div>
               )}
             </div>

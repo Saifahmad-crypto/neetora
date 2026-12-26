@@ -19,6 +19,7 @@ export type LabSimKey =
   | 'cft'
   | 'benzene-sub'
   | 'osmosis'
+  | 'le-chatelier'
   // Physics (11)
   | 'charge'
   | 'current'
@@ -198,6 +199,15 @@ export const LAB_CATALOG: LabCatalogEntry[] = [
     subtitle: 'Semipermeable membrane, piston, reverse osmosis & π = CRT',
     classLevel: '12',
     keywords: ['osmosis', 'reverse osmosis', 'ro', 'osmotic pressure', 'crt', 'semipermeable', 'solutions'],
+  },
+  {
+    id: 'le-chatelier',
+    subject: 'Chemistry',
+    unit: 'Physical Chemistry',
+    title: 'Le Chatelier',
+    subtitle: 'N₂ + 3H₂ ⇌ 2NH₃ piston, stress shifts & concentration graph',
+    classLevel: '11',
+    keywords: ['le chatelier', 'equilibrium', 'haber', 'nh3', 'pressure', 'temperature', 'catalyst'],
   },
 
   // Physics — Electromagnetism

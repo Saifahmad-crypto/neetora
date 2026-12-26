@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react'
+import { motion } from 'framer-motion'
 import { CheckCircle2, ChevronLeft, ChevronRight, Maximize2, Minimize2, RotateCcw, Sparkles, XCircle } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
@@ -232,9 +233,18 @@ export default function PracticeSheetsPage() {
                           }
                         }
                         return (
-                          <button
+                          <motion.button
                             key={optIdx}
                             type="button"
+                            whileTap={{ scale: 0.985 }}
+                            animate={
+                              hasChosen && isSelected && !isCorrect
+                                ? { x: [0, -4, 4, -2, 2, 0] }
+                                : hasChosen && isSelected && isCorrect
+                                  ? { scale: [1, 1.015, 1] }
+                                  : undefined
+                            }
+                            transition={{ duration: 0.28 }}
                             onClick={() =>
                               setAnswers((prev) => ({
                                 ...prev,
@@ -258,7 +268,7 @@ export default function PracticeSheetsPage() {
                                 aria-hidden="true"
                               />
                             )}
-                          </button>
+                          </motion.button>
                         )
                       })}
                     </div>

@@ -63,7 +63,6 @@ function prefetchRoute(to: string) {
     '/analytics': () => import('../../pages/TestAnalyticsPage'),
     '/revision-centre': () => import('../../pages/RevisionCentrePage'),
     '/bio-hack': () => import('../../pages/BioHackPage'),
-    '/diagram-quiz': () => import('../../pages/DiagramQuizPage'),
     '/3d-lab': () => import('../../pages/ThreeDLabPage'),
     '/challenge': () => import('../../pages/ChallengePage'),
     '/phy-hack': () => import('../../pages/PhyHackPage'),

@@ -12,6 +12,17 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { useTheme } from '../context/ThemeContext'
+import { PhotoelectricGraphs } from '../components/lab/PhotoelectricGraphs'
+import {
+  PHOTOELECTRIC_METALS,
+  PHOTOELECTRIC_NOTE,
+  computePhotoelectric,
+} from '../data/physics/photoelectricData'
+import {
+  BOHR_MODEL_NOTE,
+  bohrEnergyEv,
+  computeBohrTransition,
+} from '../data/physics/bohrData'
 import { PnIvGraph } from '../components/lab/PnIvGraph'
 import {
   PN_NOTE,
@@ -219,6 +230,18 @@ const PnJunctionCanvas = lazy(() =>
   })),
 )
 
+const PhotoelectricCanvas = lazy(() =>
+  import('../components/lab/PhotoelectricCanvas').then((m) => ({
+    default: m.PhotoelectricCanvas,
+  })),
+)
+
+const BohrCanvas = lazy(() =>
+  import('../components/lab/BohrCanvas').then((m) => ({
+    default: m.BohrCanvas,
+  })),
+)
+
 type LabSubject = 'Chemistry' | 'Physics' | 'Biology'
 type SimulatorId =
   | 'vsepr'
@@ -337,8 +360,47 @@ export function ThreeDLabPage() {
 
   // Physics simulator switcher & Field of Current state
   const [physicsSim, setPhysicsSim] = useState<
-    'charge' | 'current' | 'emi' | 'electric' | 'rotational' | 'optics' | 'ydse' | 'shm' | 'pn'
+    | 'charge'
+    | 'current'
+    | 'emi'
+    | 'electric'
+    | 'rotational'
+    | 'optics'
+    | 'ydse'
+    | 'shm'
+    | 'pn'
+    | 'photoelectric'
+    | 'bohr'
   >('charge')
+
+  // Physics: Photoelectric Effect state
+  const [peMetalId, setPeMetalId] = useState<'cs' | 'k' | 'na' | 'zn' | 'pt'>('na')
+  const [peFreq14, setPeFreq14] = useState<number>(8.5)
+  const [peIntensity, setPeIntensity] = useState<number>(65)
+  const [peVoltageV, setPeVoltageV] = useState<number>(1.2)
+  const [pePhase, setPePhase] = useState<number>(0)
+  const [pePlaying, setPePlaying] = useState<boolean>(true)
+  const [peSpeed, setPeSpeed] = useState<0.5 | 1 | 1.5>(1)
+  const peMetal = useMemo(
+    () => PHOTOELECTRIC_METALS.find((m) => m.id === peMetalId) ?? PHOTOELECTRIC_METALS[2],
+    [peMetalId],
+  )
+  const peReadout = useMemo(
+    () => computePhotoelectric(peFreq14, peIntensity, peVoltageV, peMetal),
+    [peFreq14, peIntensity, peVoltageV, peMetal],
+  )
+
+  // Physics: Bohr Model state
+  const [bohrNi, setBohrNi] = useState<number>(3)
+  const [bohrNf, setBohrNf] = useState<number>(2)
+  const [bohrJump, setBohrJump] = useState<number>(0.65)
+  const [bohrOrbitPhase, setBohrOrbitPhase] = useState<number>(0)
+  const [bohrPlaying, setBohrPlaying] = useState<boolean>(true)
+  const [bohrSpeed, setBohrSpeed] = useState<0.5 | 1 | 1.5>(1)
+  const bohrReadout = useMemo(
+    () => computeBohrTransition(bohrNi, bohrNf),
+    [bohrNi, bohrNf],
+  )
 
   // Physics: PN Junction state
   const [pnMode, setPnMode] = useState<PnMode>('diode')
@@ -593,6 +655,25 @@ export function ThreeDLabPage() {
     }, 45)
     return () => window.clearInterval(id)
   }, [pnPlaying, subject, physicsSim, pnSpeed])
+
+  // Animate Photoelectric photons & electrons
+  useEffect(() => {
+    if (!pePlaying || subject !== 'Physics' || physicsSim !== 'photoelectric') return
+    const id = window.setInterval(() => {
+      setPePhase((p) => (p + 0.055 * peSpeed) % 100)
+    }, 45)
+    return () => window.clearInterval(id)
+  }, [pePlaying, subject, physicsSim, peSpeed])
+
+  // Animate Bohr orbit & photon emission jump
+  useEffect(() => {
+    if (!bohrPlaying || subject !== 'Physics' || physicsSim !== 'bohr') return
+    const id = window.setInterval(() => {
+      setBohrOrbitPhase((p) => (p + 0.045 * bohrSpeed) % (Math.PI * 200))
+      setBohrJump((j) => (j >= 1 ? 0 : Math.min(1, j + 0.018 * bohrSpeed)))
+    }, 45)
+    return () => window.clearInterval(id)
+  }, [bohrPlaying, subject, physicsSim, bohrSpeed])
 
   // Update induced EMF deflection from magnet velocity & pole
   useEffect(() => {
@@ -3144,6 +3225,190 @@ export function ThreeDLabPage() {
     </div>
   )
 
+  const photoelectricControls = (
+    <div className="space-y-3">
+      {/* Metal selector */}
+      <div className="grid grid-cols-5 gap-1">
+        {PHOTOELECTRIC_METALS.map((m) => (
+          <button
+            key={m.id}
+            type="button"
+            onClick={() => setPeMetalId(m.id)}
+            className={`cursor-pointer rounded-lg border py-1 text-[11px] font-semibold transition-colors ${
+              peMetalId === m.id
+                ? 'border-[#087F70] bg-[#D9F0E8] text-[#087F70] dark:border-[#20A889] dark:bg-[#173D33] dark:text-[#20A889]'
+                : 'border-[#D5DFD9] bg-[#F8FAF8] text-[#434D48] dark:border-[#344139] dark:bg-[#111815] dark:text-[#AAB7AE]'
+            }`}
+          >
+            {m.symbol}
+          </button>
+        ))}
+      </div>
+
+      {/* Play / Pause / Speed */}
+      <div className="flex items-center justify-between gap-2 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-2 dark:border-[#344139] dark:bg-[#111815]">
+        <button
+          type="button"
+          onClick={() => setPePlaying((p) => !p)}
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#087F70] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#06695C] dark:bg-[#20A889] dark:text-[#111815]"
+        >
+          {pePlaying ? <Pause className="h-3.5 w-3.5" aria-hidden="true" /> : <Play className="h-3.5 w-3.5" aria-hidden="true" />}
+          <span>{pePlaying ? 'Pause' : 'Play'}</span>
+        </button>
+        <div className="flex items-center gap-1">
+          {([0.5, 1, 1.5] as const).map((sp) => (
+            <button
+              key={sp}
+              type="button"
+              onClick={() => setPeSpeed(sp)}
+              className={`cursor-pointer rounded-md px-2 py-1 text-[11px] font-semibold transition-colors ${
+                peSpeed === sp
+                  ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                  : 'text-[#434D48] dark:text-[#AAB7AE]'
+              }`}
+            >
+              {sp}×
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="space-y-2 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-2.5 dark:border-[#344139] dark:bg-[#111815]">
+        <label className="block">
+          <div className="mb-0.5 flex justify-between text-[11px]">
+            <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">Frequency (ν)</span>
+            <span className="font-semibold text-[#087F70] dark:text-[#20A889]">{peFreq14.toFixed(1)}×10¹⁴ Hz</span>
+          </div>
+          <input type="range" min={3.0} max={16.0} step={0.2} value={peFreq14} onChange={(e) => setPeFreq14(Number(e.target.value))} className="w-full accent-[#087F70] dark:accent-[#20A889]" />
+        </label>
+        <label className="block">
+          <div className="mb-0.5 flex justify-between text-[11px]">
+            <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">Intensity</span>
+            <span className="font-semibold text-[#087F70] dark:text-[#20A889]">{peIntensity}%</span>
+          </div>
+          <input type="range" min={10} max={100} step={5} value={peIntensity} onChange={(e) => setPeIntensity(Number(e.target.value))} className="w-full accent-[#087F70] dark:accent-[#20A889]" />
+        </label>
+        <label className="block">
+          <div className="mb-0.5 flex justify-between text-[11px]">
+            <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">Collector Voltage (V)</span>
+            <span className="font-semibold text-[#087F70] dark:text-[#20A889]">{peVoltageV > 0 ? `+${peVoltageV.toFixed(2)}` : peVoltageV.toFixed(2)} V</span>
+          </div>
+          <input type="range" min={-5.0} max={5.0} step={0.1} value={peVoltageV} onChange={(e) => setPeVoltageV(Number(e.target.value))} className="w-full accent-[#087F70] dark:accent-[#20A889]" />
+        </label>
+      </div>
+
+      <PhotoelectricGraphs freq14={peFreq14} intensityPct={peIntensity} voltageV={peVoltageV} metal={peMetal} isDark={isDark} />
+
+      <div className="rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] px-3 py-2 text-[11px] dark:border-[#344139] dark:bg-[#111815]">
+        <span className="text-[#4A544F] dark:text-[#849188]">
+          {peMetal.name}: φ₀ = {peMetal.workFunctionEv.toFixed(2)} eV · hν = {peReadout.photonEnergyEv.toFixed(2)} eV
+        </span>
+      </div>
+
+      <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
+        {PHOTOELECTRIC_NOTE}
+      </p>
+    </div>
+  )
+
+  const bohrControls = (
+    <div className="space-y-3">
+      {/* Series quick presets */}
+      <div className="grid grid-cols-3 gap-1.5">
+        {([
+          { label: 'Lyman', ni: 2, nf: 1 },
+          { label: 'Balmer', ni: 3, nf: 2 },
+          { label: 'Paschen', ni: 4, nf: 3 },
+        ] as const).map((s) => (
+          <button
+            key={s.label}
+            type="button"
+            onClick={() => {
+              setBohrNi(s.ni)
+              setBohrNf(s.nf)
+              setBohrJump(0)
+            }}
+            className={`cursor-pointer rounded-lg border py-1.5 text-[11px] font-semibold transition-colors ${
+              bohrNf === s.nf
+                ? 'border-[#087F70] bg-[#D9F0E8] text-[#087F70] dark:border-[#20A889] dark:bg-[#173D33] dark:text-[#20A889]'
+                : 'border-[#D5DFD9] bg-[#F8FAF8] text-[#434D48] dark:border-[#344139] dark:bg-[#111815] dark:text-[#AAB7AE]'
+            }`}
+          >
+            {s.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Play / Pause / Speed */}
+      <div className="flex items-center justify-between gap-2 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-2 dark:border-[#344139] dark:bg-[#111815]">
+        <button
+          type="button"
+          onClick={() => setBohrPlaying((p) => !p)}
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#087F70] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#06695C] dark:bg-[#20A889] dark:text-[#111815]"
+        >
+          {bohrPlaying ? <Pause className="h-3.5 w-3.5" aria-hidden="true" /> : <Play className="h-3.5 w-3.5" aria-hidden="true" />}
+          <span>{bohrPlaying ? 'Pause' : 'Play'}</span>
+        </button>
+        <div className="flex items-center gap-1">
+          {([0.5, 1, 1.5] as const).map((sp) => (
+            <button
+              key={sp}
+              type="button"
+              onClick={() => setBohrSpeed(sp)}
+              className={`cursor-pointer rounded-md px-2 py-1 text-[11px] font-semibold transition-colors ${
+                bohrSpeed === sp
+                  ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                  : 'text-[#434D48] dark:text-[#AAB7AE]'
+              }`}
+            >
+              {sp}×
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="space-y-2 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-2.5 dark:border-[#344139] dark:bg-[#111815]">
+        <label className="block">
+          <div className="mb-0.5 flex justify-between text-[11px]">
+            <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">Initial orbit (nᵢ)</span>
+            <span className="font-semibold text-[#087F70] dark:text-[#20A889]">n = {bohrNi} ({bohrEnergyEv(bohrNi).toFixed(2)} eV)</span>
+          </div>
+          <input type="range" min={2} max={6} step={1} value={bohrNi} onChange={(e) => { const v = Number(e.target.value); setBohrNi(v); if (bohrNf >= v) setBohrNf(v - 1); setBohrJump(0) }} className="w-full accent-[#087F70] dark:accent-[#20A889]" />
+        </label>
+        <label className="block">
+          <div className="mb-0.5 flex justify-between text-[11px]">
+            <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">Final orbit (n_f)</span>
+            <span className="font-semibold text-[#087F70] dark:text-[#20A889]">n = {bohrNf} ({bohrEnergyEv(bohrNf).toFixed(2)} eV)</span>
+          </div>
+          <input type="range" min={1} max={5} step={1} value={bohrNf} onChange={(e) => { const v = Number(e.target.value); setBohrNf(v); if (bohrNi <= v) setBohrNi(v + 1); setBohrJump(0) }} className="w-full accent-[#087F70] dark:accent-[#20A889]" />
+        </label>
+      </div>
+
+      <dl className="divide-y divide-[#D5DFD9] rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] text-[11px] dark:divide-[#344139] dark:border-[#344139] dark:bg-[#111815]">
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Series</dt>
+          <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{bohrReadout.seriesName} ({bohrReadout.region})</dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Photon energy (ΔE)</dt>
+          <dd className="font-semibold text-[#087F70] dark:text-[#20A889]">{bohrReadout.deltaEEv.toFixed(2)} eV</dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Wavelength (λ)</dt>
+          <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{Math.round(bohrReadout.wavelengthNm)} nm</dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Formula</dt>
+          <dd className="font-medium text-[#434D48] dark:text-[#AAB7AE]">Eₙ = −13.6 / n² eV</dd>
+        </div>
+      </dl>
+
+      <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
+        {BOHR_MODEL_NOTE}
+      </p>
+    </div>
+  )
+
   return (
     <AppShell title="3D Lab" hideDefaultHeader hideFloatingFab>
       <div className="mt-3 space-y-3">
@@ -3257,6 +3522,28 @@ export function ThreeDLabPage() {
                   }`}
                 >
                   PN Junction
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPhysicsSim('photoelectric')}
+                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                    physicsSim === 'photoelectric'
+                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+                  }`}
+                >
+                  Photoelectric
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPhysicsSim('bohr')}
+                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                    physicsSim === 'bohr'
+                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+                  }`}
+                >
+                  Bohr Model
                 </button>
               </div>
             )}
@@ -3510,7 +3797,7 @@ export function ThreeDLabPage() {
                           : `T = ${shmReadout.period.toFixed(2)} s · ω = ${shmReadout.omega.toFixed(2)} rad/s`}
                       </p>
                     </>
-                  ) : (
+                  ) : physicsSim === 'pn' ? (
                     <>
                       <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
                         PN Junction · {pnMode === 'diode' ? pnReadout.biasLabel : pnMode === 'half-wave' ? 'Half-Wave Rectifier' : 'Full-Wave Rectifier'}
@@ -3521,6 +3808,24 @@ export function ThreeDLabPage() {
                           : pnMode === 'half-wave'
                             ? '1 diode · conducts positive half-cycles'
                             : '2 diodes · conducts both half-cycles'}
+                      </p>
+                    </>
+                  ) : physicsSim === 'photoelectric' ? (
+                    <>
+                      <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                        Photoelectric Effect · {peMetal.name} (φ₀ = {peMetal.workFunctionEv.toFixed(2)} eV)
+                      </p>
+                      <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                        KEmax = hν − φ₀ = {peReadout.keMaxEv.toFixed(2)} eV · V₀ = {peReadout.stoppingPotentialV.toFixed(2)} V
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                        Bohr Model (Hydrogen) · n = {bohrNi} → {bohrNf}
+                      </p>
+                      <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                        {bohrReadout.seriesName} ({bohrReadout.region}) · ΔE = {bohrReadout.deltaEEv.toFixed(2)} eV · λ = {Math.round(bohrReadout.wavelengthNm)} nm
                       </p>
                     </>
                   )}
@@ -3670,11 +3975,32 @@ export function ThreeDLabPage() {
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
                     />
-                  ) : (
+                  ) : physicsSim === 'pn' ? (
                     <PnJunctionCanvas
                       mode={pnMode}
                       voltageV={pnVoltageV}
                       acPhase={pnAcPhase}
+                      isDark={isDark}
+                      resetTrigger={resetTrigger}
+                      autoRotate={autoRotate}
+                    />
+                  ) : physicsSim === 'photoelectric' ? (
+                    <PhotoelectricCanvas
+                      freq14={peFreq14}
+                      intensityPct={peIntensity}
+                      voltageV={peVoltageV}
+                      metal={peMetal}
+                      animPhase={pePhase}
+                      isDark={isDark}
+                      resetTrigger={resetTrigger}
+                      autoRotate={autoRotate}
+                    />
+                  ) : (
+                    <BohrCanvas
+                      nInitial={bohrNi}
+                      nFinal={bohrNf}
+                      jumpProgress={bohrJump}
+                      orbitPhase={bohrOrbitPhase}
                       isDark={isDark}
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
@@ -3722,7 +4048,11 @@ export function ThreeDLabPage() {
                             ? ydseControls
                             : physicsSim === 'shm'
                               ? shmWavesControls
-                              : pnControls}
+                              : physicsSim === 'pn'
+                                ? pnControls
+                                : physicsSim === 'photoelectric'
+                                  ? photoelectricControls
+                                  : bohrControls}
             </aside>
 
             <div className="rounded-xl border border-[#D5DFD9] bg-white lg:hidden dark:border-[#344139] dark:bg-[#19221E]">
@@ -3759,9 +4089,13 @@ export function ThreeDLabPage() {
                                     ? shmMode === 'waves'
                                       ? `Waves · v = ${waveReadout.speed.toFixed(1)} m/s`
                                       : `SHM · T = ${shmReadout.period.toFixed(2)} s`
-                                    : pnMode === 'diode'
-                                      ? `PN · ${pnVoltageV.toFixed(2)} V`
-                                      : `Rectifier · ${pnMode}`}
+                                    : physicsSim === 'pn'
+                                      ? pnMode === 'diode'
+                                        ? `PN · ${pnVoltageV.toFixed(2)} V`
+                                        : `Rectifier · ${pnMode}`
+                                      : physicsSim === 'photoelectric'
+                                        ? `PE · KE = ${peReadout.keMaxEv.toFixed(2)} eV`
+                                        : `Bohr · ${bohrReadout.seriesName}`}
                   </p>
                 </div>
                 {mobileSheetOpen ? (
@@ -3788,7 +4122,11 @@ export function ThreeDLabPage() {
                                 ? ydseControls
                                 : physicsSim === 'shm'
                                   ? shmWavesControls
-                                  : pnControls}
+                                  : physicsSim === 'pn'
+                                    ? pnControls
+                                    : physicsSim === 'photoelectric'
+                                      ? photoelectricControls
+                                      : bohrControls}
                 </div>
               )}
             </div>

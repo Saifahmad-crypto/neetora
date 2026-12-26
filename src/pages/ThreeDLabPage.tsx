@@ -12,6 +12,18 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { useTheme } from '../context/ThemeContext'
+import { PrismDeviationGraph } from '../components/lab/PrismDeviationGraph'
+import {
+  PRISM_ANGLE_DEG,
+  PRISM_MEAN_N,
+  PRISM_NOTE,
+  RAY_OPTICS_SIGN_NOTE,
+  RAY_OPTICS_TABS,
+  computeOpticsReadout,
+  computePrismMinimumDeviation,
+  computePrismRay,
+  type RayOpticsTab,
+} from '../data/physics/rayOpticsData'
 import {
   ROLLING_BODIES,
   ROTATIONAL_NOTE,
@@ -161,6 +173,12 @@ const RotationalCanvas = lazy(() =>
   })),
 )
 
+const RayOpticsCanvas = lazy(() =>
+  import('../components/lab/RayOpticsCanvas').then((m) => ({
+    default: m.RayOpticsCanvas,
+  })),
+)
+
 type LabSubject = 'Chemistry' | 'Physics' | 'Biology'
 type SimulatorId =
   | 'vsepr'
@@ -278,7 +296,34 @@ export function ThreeDLabPage() {
   const magReadout = useMemo(() => computeMagneticReadout(magParams), [magParams])
 
   // Physics simulator switcher & Field of Current state
-  const [physicsSim, setPhysicsSim] = useState<'charge' | 'current' | 'emi' | 'electric' | 'rotational'>('charge')
+  const [physicsSim, setPhysicsSim] = useState<
+    'charge' | 'current' | 'emi' | 'electric' | 'rotational' | 'optics'
+  >('charge')
+
+  // Physics: Ray Optics state
+  const [opticsTab, setOpticsTab] = useState<RayOpticsTab>('convex-lens')
+  const [opticsObjDist, setOpticsObjDist] = useState<number>(3.6)
+  const [opticsFocalAbs, setOpticsFocalAbs] = useState<number>(2.0)
+  const [prismIncidenceDeg, setPrismIncidenceDeg] = useState<number>(48)
+  const [prismDispersion, setPrismDispersion] = useState<boolean>(true)
+  const [opticsPlaying, setOpticsPlaying] = useState<boolean>(false)
+  const [opticsSpeed, setOpticsSpeed] = useState<0.5 | 1 | 1.5>(1)
+  const opticsDirRef = useRef<1 | -1>(1)
+  const opticsReadout = useMemo(
+    () =>
+      opticsTab === 'prism'
+        ? null
+        : computeOpticsReadout(opticsTab, opticsObjDist, 1.0, opticsFocalAbs),
+    [opticsTab, opticsObjDist, opticsFocalAbs],
+  )
+  const prismReadout = useMemo(
+    () => computePrismRay(prismIncidenceDeg, PRISM_MEAN_N, PRISM_ANGLE_DEG),
+    [prismIncidenceDeg],
+  )
+  const prismMinInfo = useMemo(
+    () => computePrismMinimumDeviation(PRISM_MEAN_N, PRISM_ANGLE_DEG),
+    [],
+  )
   const [curParams, setCurParams] = useState<CurrentFieldParams>({
     tab: 'straight',
     currentA: 5,
@@ -403,6 +448,41 @@ export function ThreeDLabPage() {
     }, 45)
     return () => window.clearInterval(id)
   }, [snPlaying, activeSim, snSpeed])
+
+  // Animate Ray Optics sweep (object distance or prism incidence angle)
+  useEffect(() => {
+    if (!opticsPlaying || subject !== 'Physics' || physicsSim !== 'optics') return
+    const id = window.setInterval(() => {
+      if (opticsTab === 'prism') {
+        setPrismIncidenceDeg((deg) => {
+          const next = deg + opticsDirRef.current * 0.7 * opticsSpeed
+          if (next >= 82) {
+            opticsDirRef.current = -1
+            return 82
+          }
+          if (next <= 30) {
+            opticsDirRef.current = 1
+            return 30
+          }
+          return next
+        })
+      } else {
+        setOpticsObjDist((d) => {
+          const next = d + opticsDirRef.current * 0.05 * opticsSpeed
+          if (next >= 5.5) {
+            opticsDirRef.current = -1
+            return 5.5
+          }
+          if (next <= 0.7) {
+            opticsDirRef.current = 1
+            return 0.7
+          }
+          return Number(next.toFixed(2))
+        })
+      }
+    }, 45)
+    return () => window.clearInterval(id)
+  }, [opticsPlaying, subject, physicsSim, opticsTab, opticsSpeed])
 
   // Update induced EMF deflection from magnet velocity & pole
   useEffect(() => {
@@ -2224,6 +2304,230 @@ export function ThreeDLabPage() {
     </div>
   )
 
+  const rayOpticsControls = (
+    <div className="space-y-3">
+      {/* 5 Tabs: Convex/Concave Lens, Convex/Concave Mirror, Prism */}
+      <div className="grid grid-cols-3 gap-1.5 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-1 dark:border-[#344139] dark:bg-[#111815]">
+        {RAY_OPTICS_TABS.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            onClick={() => {
+              setOpticsTab(t.id)
+              setOpticsPlaying(false)
+            }}
+            className={`cursor-pointer rounded-lg px-1.5 py-1.5 text-[11px] font-semibold transition-colors ${
+              opticsTab === t.id
+                ? 'bg-[#087F70] text-white dark:bg-[#20A889] dark:text-[#111815]'
+                : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+            }`}
+          >
+            {t.shortLabel}
+          </button>
+        ))}
+      </div>
+
+      {/* Play / Pause / Speed */}
+      <div className="flex items-center justify-between gap-2 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-2.5 dark:border-[#344139] dark:bg-[#111815]">
+        <button
+          type="button"
+          onClick={() => setOpticsPlaying((p) => !p)}
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#087F70] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#06695C] dark:bg-[#20A889] dark:text-[#111815]"
+        >
+          {opticsPlaying ? (
+            <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+          ) : (
+            <Play className="h-3.5 w-3.5" aria-hidden="true" />
+          )}
+          <span>{opticsPlaying ? 'Pause' : 'Play'}</span>
+        </button>
+        <div className="flex items-center gap-1">
+          {([0.5, 1, 1.5] as const).map((sp) => (
+            <button
+              key={sp}
+              type="button"
+              onClick={() => setOpticsSpeed(sp)}
+              className={`cursor-pointer rounded-md px-2 py-1 text-[11px] font-semibold transition-colors ${
+                opticsSpeed === sp
+                  ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                  : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE]'
+              }`}
+            >
+              {sp}×
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {opticsTab !== 'prism' && opticsReadout ? (
+        <>
+          {/* Object distance slider (syncs with 3D dragging!) */}
+          <div className="space-y-2 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-2.5 dark:border-[#344139] dark:bg-[#111815]">
+            <label className="block">
+              <div className="mb-1 flex items-center justify-between text-[11px]">
+                <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                  Object distance (u)
+                </span>
+                <span className="font-semibold text-[#087F70] dark:text-[#20A889]">
+                  {opticsReadout.u.toFixed(2)} m
+                </span>
+              </div>
+              <input
+                type="range"
+                min={0.6}
+                max={5.6}
+                step={0.05}
+                value={opticsObjDist}
+                onChange={(e) => {
+                  setOpticsPlaying(false)
+                  setOpticsObjDist(Number(e.target.value))
+                }}
+                aria-label="Object distance"
+                className="w-full accent-[#087F70] dark:accent-[#20A889]"
+              />
+            </label>
+
+            <label className="block">
+              <div className="mb-1 flex items-center justify-between text-[11px]">
+                <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                  Focal length |f|
+                </span>
+                <span className="font-semibold text-[#087F70] dark:text-[#20A889]">
+                  {opticsReadout.f > 0 ? `+${opticsReadout.f.toFixed(1)}` : opticsReadout.f.toFixed(1)} m
+                </span>
+              </div>
+              <input
+                type="range"
+                min={1.2}
+                max={3.0}
+                step={0.1}
+                value={opticsFocalAbs}
+                onChange={(e) => setOpticsFocalAbs(Number(e.target.value))}
+                aria-label="Focal length magnitude"
+                className="w-full accent-[#087F70] dark:accent-[#20A889]"
+              />
+            </label>
+          </div>
+
+          {/* Readouts table */}
+          <dl className="divide-y divide-[#D5DFD9] rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] text-[11px] dark:divide-[#344139] dark:border-[#344139] dark:bg-[#111815]">
+            <div className="flex items-center justify-between px-3 py-2">
+              <dt className="text-[#434D48] dark:text-[#AAB7AE]">Formula</dt>
+              <dd className="font-semibold text-[#087F70] dark:text-[#20A889]">
+                {opticsReadout.formulaText}
+              </dd>
+            </div>
+            <div className="flex items-center justify-between px-3 py-2">
+              <dt className="text-[#434D48] dark:text-[#AAB7AE]">Image position (v)</dt>
+              <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                {opticsReadout.atInfinity
+                  ? '∞'
+                  : `${opticsReadout.v! > 0 ? '+' : ''}${opticsReadout.v!.toFixed(2)} m`}
+              </dd>
+            </div>
+            <div className="flex items-center justify-between px-3 py-2">
+              <dt className="text-[#434D48] dark:text-[#AAB7AE]">Magnification (m)</dt>
+              <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                {opticsReadout.atInfinity ? '∞' : `${opticsReadout.magnification!.toFixed(2)}×`}
+              </dd>
+            </div>
+            <div className="flex items-center justify-between px-3 py-2">
+              <dt className="text-[#434D48] dark:text-[#AAB7AE]">Nature</dt>
+              <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                {opticsReadout.nature}, {opticsReadout.orientationLabel}, {opticsReadout.sizeLabel}
+              </dd>
+            </div>
+          </dl>
+
+          <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
+            {RAY_OPTICS_SIGN_NOTE}
+          </p>
+        </>
+      ) : (
+        <>
+          {/* Prism controls */}
+          <div className="space-y-2 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-2.5 dark:border-[#344139] dark:bg-[#111815]">
+            <label className="block">
+              <div className="mb-1 flex items-center justify-between text-[11px]">
+                <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                  Angle of incidence (i)
+                </span>
+                <span className="font-semibold text-[#087F70] dark:text-[#20A889]">
+                  {prismIncidenceDeg.toFixed(1)}°
+                </span>
+              </div>
+              <input
+                type="range"
+                min={28}
+                max={85}
+                step={0.5}
+                value={prismIncidenceDeg}
+                onChange={(e) => {
+                  setOpticsPlaying(false)
+                  setPrismIncidenceDeg(Number(e.target.value))
+                }}
+                aria-label="Angle of incidence"
+                className="w-full accent-[#087F70] dark:accent-[#20A889]"
+              />
+            </label>
+
+            <div className="flex items-center justify-between gap-2 pt-0.5">
+              <button
+                type="button"
+                onClick={() => setPrismDispersion((v) => !v)}
+                aria-pressed={prismDispersion}
+                className={`flex-1 cursor-pointer rounded-lg border px-2 py-1.5 text-[11px] font-semibold transition-colors ${
+                  prismDispersion
+                    ? 'border-[#087F70] bg-[#D9F0E8] text-[#087F70] dark:border-[#20A889] dark:bg-[#173D33] dark:text-[#20A889]'
+                    : 'border-[#D5DFD9] bg-white text-[#434D48] dark:border-[#344139] dark:bg-[#19221E] dark:text-[#AAB7AE]'
+                }`}
+              >
+                Dispersion (VIBGYOR)
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setOpticsPlaying(false)
+                  setPrismIncidenceDeg(Number(prismMinInfo.iMinDeg.toFixed(1)))
+                }}
+                className="cursor-pointer rounded-lg border border-[#D5DFD9] bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#19221E] dark:text-[#F1F5F2]"
+              >
+                Min δₘ
+              </button>
+            </div>
+          </div>
+
+          <PrismDeviationGraph incidenceDeg={prismIncidenceDeg} isDark={isDark} />
+
+          <dl className="divide-y divide-[#D5DFD9] rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] text-[11px] dark:divide-[#344139] dark:border-[#344139] dark:bg-[#111815]">
+            <div className="flex items-center justify-between px-3 py-1.5">
+              <dt className="text-[#434D48] dark:text-[#AAB7AE]">Refraction r₁ / r₂</dt>
+              <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                {prismReadout.r1Deg.toFixed(1)}° / {prismReadout.r2Deg.toFixed(1)}°
+              </dd>
+            </div>
+            <div className="flex items-center justify-between px-3 py-1.5">
+              <dt className="text-[#434D48] dark:text-[#AAB7AE]">Emergence (e)</dt>
+              <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                {prismReadout.tir ? 'TIR (no emergence)' : `${prismReadout.eDeg!.toFixed(1)}°`}
+              </dd>
+            </div>
+            <div className="flex items-center justify-between px-3 py-1.5">
+              <dt className="text-[#434D48] dark:text-[#AAB7AE]">Deviation (δ = i + e − A)</dt>
+              <dd className="font-semibold text-[#087F70] dark:text-[#20A889]">
+                {prismReadout.tir ? '—' : `${prismReadout.deviationDeg!.toFixed(1)}°`}
+              </dd>
+            </div>
+          </dl>
+
+          <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
+            {PRISM_NOTE}
+          </p>
+        </>
+      )}
+    </div>
+  )
+
   return (
     <AppShell title="3D Lab" hideDefaultHeader hideFloatingFab>
       <div className="mt-3 space-y-3">
@@ -2293,6 +2597,17 @@ export function ThreeDLabPage() {
                   }`}
                 >
                   Rotational
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPhysicsSim('optics')}
+                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                    physicsSim === 'optics'
+                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+                  }`}
+                >
+                  Ray Optics
                 </button>
               </div>
             )}
@@ -2497,13 +2812,26 @@ export function ThreeDLabPage() {
                           : '3D Coulomb field lines'}
                       </p>
                     </>
-                  ) : (
+                  ) : physicsSim === 'rotational' ? (
                     <>
                       <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
                         Rotational Motion · Rolling Race
                       </p>
                       <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
                         θ = {inclineDeg}° · L = {rampLengthM} m · t = {rotTime.toFixed(2)} s (M &amp; R cancel out)
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                        Ray Optics · {RAY_OPTICS_TABS.find((t) => t.id === opticsTab)?.label}
+                      </p>
+                      <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                        {opticsTab === 'prism'
+                          ? `i = ${prismIncidenceDeg.toFixed(1)}° · ${prismReadout.tir ? 'TIR' : `δ = ${prismReadout.deviationDeg!.toFixed(1)}°`} · A = ${PRISM_ANGLE_DEG}°`
+                          : opticsReadout
+                            ? `${opticsReadout.formulaText} · u = ${opticsReadout.u.toFixed(2)} m · ${opticsReadout.atInfinity ? 'v = ∞' : `v = ${opticsReadout.v!.toFixed(2)} m`}`
+                            : ''}
                       </p>
                     </>
                   )}
@@ -2604,7 +2932,7 @@ export function ThreeDLabPage() {
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
                     />
-                  ) : (
+                  ) : physicsSim === 'rotational' ? (
                     <RotationalCanvas
                       inclineDeg={inclineDeg}
                       lengthM={rampLengthM}
@@ -2615,13 +2943,40 @@ export function ThreeDLabPage() {
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
                     />
+                  ) : (
+                    <RayOpticsCanvas
+                      tab={opticsTab}
+                      objectDist={opticsObjDist}
+                      onObjectDistChange={(d) => {
+                        setOpticsPlaying(false)
+                        setOpticsObjDist(d)
+                      }}
+                      focalLengthAbs={opticsFocalAbs}
+                      incidenceDeg={prismIncidenceDeg}
+                      dispersion={prismDispersion}
+                      isDark={isDark}
+                      resetTrigger={resetTrigger}
+                      autoRotate={autoRotate}
+                    />
                   )}
                 </Suspense>
               </div>
 
               <div className="flex shrink-0 items-center justify-between border-t border-[#D5DFD9] bg-white px-3.5 py-1.5 text-[11px] text-[#4A544F] dark:border-[#344139] dark:bg-[#19221E] dark:text-[#849188]">
-                <span>Drag to rotate · Pinch or scroll to zoom</span>
-                <span>B field points along +y</span>
+                <span>
+                  {physicsSim === 'optics' && opticsTab !== 'prism'
+                    ? 'Drag object arrow along axis · Drag background to rotate'
+                    : 'Drag to rotate · Pinch or scroll to zoom'}
+                </span>
+                <span>
+                  {physicsSim === 'optics'
+                    ? opticsTab === 'prism'
+                      ? prismDispersion
+                        ? 'White light dispersion'
+                        : `δ = i + e − A`
+                      : opticsReadout?.formulaText
+                    : 'B field points along +y'}
+                </span>
               </div>
             </div>
 
@@ -2634,7 +2989,9 @@ export function ThreeDLabPage() {
                     ? emiControls
                     : physicsSim === 'electric'
                       ? electricControls
-                      : rotationalControls}
+                      : physicsSim === 'rotational'
+                        ? rotationalControls
+                        : rayOpticsControls}
             </aside>
 
             <div className="rounded-xl border border-[#D5DFD9] bg-white lg:hidden dark:border-[#344139] dark:bg-[#19221E]">
@@ -2659,7 +3016,11 @@ export function ThreeDLabPage() {
                             : `AC Gen · emf = ${genReadout.emf.toFixed(1)} V`
                           : physicsSim === 'electric'
                             ? `Electric · ${elecMode}`
-                            : `Rolling race · t = ${rotTime.toFixed(2)} s`}
+                            : physicsSim === 'rotational'
+                              ? `Rolling race · t = ${rotTime.toFixed(2)} s`
+                              : opticsTab === 'prism'
+                                ? `Prism · i = ${prismIncidenceDeg.toFixed(0)}°`
+                                : `Optics · u = ${opticsReadout?.u.toFixed(1) ?? '-'} m`}
                   </p>
                 </div>
                 {mobileSheetOpen ? (
@@ -2678,7 +3039,9 @@ export function ThreeDLabPage() {
                         ? emiControls
                         : physicsSim === 'electric'
                           ? electricControls
-                          : rotationalControls}
+                          : physicsSim === 'rotational'
+                            ? rotationalControls
+                            : rayOpticsControls}
                 </div>
               )}
             </div>

@@ -17,6 +17,7 @@ export type LabSimKey =
   | 'resonance'
   | 'dipole'
   | 'cft'
+  | 'benzene-sub'
   // Physics (11)
   | 'charge'
   | 'current'
@@ -159,6 +160,15 @@ export const LAB_CATALOG: LabCatalogEntry[] = [
     subtitle: 'Walden inversion, carbocation, energy profile & rate law',
     classLevel: '12',
     keywords: ['sn1', 'sn2', 'substitution', 'nucleophilic', 'carbocation', 'racemic', 'walden', 'inversion'],
+  },
+  {
+    id: 'benzene-sub',
+    subject: 'Chemistry',
+    unit: 'Organic & Coordination',
+    title: 'Benzene Substitution',
+    subtitle: 'Nitration, halogenation & Friedel–Crafts with curved arrows',
+    classLevel: '11',
+    keywords: ['benzene', 'nitration', 'halogenation', 'friedel crafts', 'arenium', 'eas', 'electrophile', 'no2'],
   },
   // Chemistry — Physical Chemistry
   {

@@ -95,6 +95,12 @@ import {
   resolveSimParam,
   type LabSimKey,
 } from '../data/labCatalog'
+import {
+  EAS_REACTIONS,
+  EAS_STEPS,
+  getEasReaction,
+  type EasReactionId,
+} from '../data/chemistry/benzeneSubData'
 import { CftDiagram } from '../components/lab/CftDiagram'
 import {
   CFT_NOTE,
@@ -272,6 +278,12 @@ const CftCanvas = lazy(() =>
   })),
 )
 
+const BenzeneSubCanvas = lazy(() =>
+  import('../components/lab/BenzeneSubCanvas').then((m) => ({
+    default: m.BenzeneSubCanvas,
+  })),
+)
+
 const MagneticChargeCanvas = lazy(() =>
   import('../components/lab/MagneticChargeCanvas').then((m) => ({
     default: m.MagneticChargeCanvas,
@@ -354,6 +366,7 @@ type SimulatorId =
   | 'resonance'
   | 'dipole'
   | 'cft'
+  | 'benzene-sub'
 
 export function ThreeDLabPage() {
   const { theme } = useTheme()
@@ -411,7 +424,9 @@ export function ThreeDLabPage() {
                             ? 'dipole'
                             : simParam === 'cft'
                               ? 'cft'
-                              : 'vsepr',
+                              : simParam === 'benzene-sub'
+                                ? 'benzene-sub'
+                                : 'vsepr',
   )
 
   // VSEPR state
@@ -549,6 +564,13 @@ export function ThreeDLabPage() {
     () => CFT_ORBITALS.find((o) => o.id === cftOrbital) ?? CFT_ORBITALS[0],
     [cftOrbital],
   )
+
+  // Benzene Substitution (EAS) state
+  const [easReactionId, setEasReactionId] = useState<EasReactionId>('nitration')
+  const [easStep, setEasStep] = useState<number>(0)
+  const [easPlaying, setEasPlaying] = useState<boolean>(false)
+  const [easSpeed, setEasSpeed] = useState<0.5 | 1 | 1.5>(1)
+  const easRxn = useMemo(() => getEasReaction(easReactionId), [easReactionId])
 
   // Physics: Charge in Magnetic Field state
   const [magParams, setMagParams] = useState<MagneticParams>({
@@ -845,6 +867,7 @@ export function ThreeDLabPage() {
         if (next >= 1) {
           setDipPlaying(false)
     setCftPlaying(false)
+    setEasPlaying(false)
           return 1
         }
         return next
@@ -872,6 +895,15 @@ export function ThreeDLabPage() {
     }, 45)
     return () => window.clearInterval(id)
   }, [cftPlaying, activeSim, cftSpeed])
+
+  // Step through EAS mechanism when playing
+  useEffect(() => {
+    if (!easPlaying || activeSim !== 'benzene-sub') return
+    const id = window.setInterval(() => {
+      setEasStep((prev) => (prev + 1) % 3)
+    }, Math.round(1800 / easSpeed))
+    return () => window.clearInterval(id)
+  }, [easPlaying, activeSim, easSpeed])
 
   // Animate Ray Optics sweep (object distance or prism incidence angle)
   useEffect(() => {
@@ -1052,6 +1084,7 @@ export function ThreeDLabPage() {
     setResPlaying(false)
     setDipPlaying(false)
     setCftPlaying(false)
+    setEasPlaying(false)
     setMobileSheetOpen(false)
     setRecentLabs(pushRecentLab(id))
     const next = new URLSearchParams(searchParams)
@@ -2463,6 +2496,7 @@ export function ThreeDLabPage() {
               setResPlaying(false)
     setDipPlaying(false)
     setCftPlaying(false)
+    setEasPlaying(false)
             }}
             className={`cursor-pointer rounded-lg py-1.5 text-xs font-semibold transition-colors ${
               resMolId === m.id
@@ -2486,6 +2520,7 @@ export function ThreeDLabPage() {
               setResPlaying(false)
     setDipPlaying(false)
     setCftPlaying(false)
+    setEasPlaying(false)
             }}
             className={`cursor-pointer rounded-lg border py-1.5 text-[11px] font-semibold transition-colors ${
               resStage === st.id
@@ -2583,6 +2618,7 @@ export function ThreeDLabPage() {
               setDipSum(1)
               setDipPlaying(false)
     setCftPlaying(false)
+    setEasPlaying(false)
             }}
             className={`cursor-pointer rounded-lg border py-1.5 text-xs font-semibold transition-colors ${
               !dipCompare && dipMolId === m.id
@@ -2603,6 +2639,7 @@ export function ThreeDLabPage() {
           setDipSum(1)
           setDipPlaying(false)
     setCftPlaying(false)
+    setEasPlaying(false)
         }}
         aria-pressed={dipCompare}
         className={`w-full cursor-pointer rounded-lg border py-1.5 text-xs font-semibold transition-colors ${
@@ -2629,6 +2666,7 @@ export function ThreeDLabPage() {
           onChange={(e) => {
             setDipPlaying(false)
     setCftPlaying(false)
+    setEasPlaying(false)
             setDipSum(Number(e.target.value))
           }}
           aria-label="Animate resultant dipole vector sum"
@@ -2838,6 +2876,109 @@ export function ThreeDLabPage() {
       <p className="text-[10.5px] leading-relaxed text-[#4A544F] dark:text-[#849188]">
         {CFT_NOTE}
       </p>
+    </div>
+  )
+
+  const benzeneSubControls = (
+    <div className="space-y-3">
+      {/* Reaction tabs: Nitration, Halogenation, Friedel-Crafts */}
+      <div className="grid grid-cols-3 gap-1.5 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-1 dark:border-[#344139] dark:bg-[#111815]">
+        {EAS_REACTIONS.map((r) => (
+          <button
+            key={r.id}
+            type="button"
+            onClick={() => {
+              setEasReactionId(r.id)
+              setEasPlaying(false)
+            }}
+            className={`cursor-pointer rounded-lg px-1 py-1.5 text-[11px] font-semibold transition-colors ${
+              easReactionId === r.id
+                ? 'bg-[#087F70] text-white dark:bg-[#20A889] dark:text-[#111815]'
+                : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+            }`}
+          >
+            {r.shortLabel}
+          </button>
+        ))}
+      </div>
+
+      {/* Step slider + Play / Pause / Speed */}
+      <div className="rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-2.5 dark:border-[#344139] dark:bg-[#111815]">
+        <div className="mb-1 flex items-center justify-between text-[11px]">
+          <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+            {EAS_STEPS[easStep].title}
+          </span>
+          <span className="font-semibold text-[#087F70] dark:text-[#20A889]">
+            {easStep + 1} / 3
+          </span>
+        </div>
+        <input
+          type="range"
+          min={0}
+          max={2}
+          step={1}
+          value={easStep}
+          onChange={(e) => {
+            setEasPlaying(false)
+            setEasStep(Number(e.target.value))
+          }}
+          aria-label="Electrophilic substitution step"
+          className="w-full accent-[#087F70] dark:accent-[#20A889]"
+        />
+        <div className="mt-2 flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={() => setEasPlaying((p) => !p)}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#087F70] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#06695C] dark:bg-[#20A889] dark:text-[#111815]"
+          >
+            {easPlaying ? <Pause className="h-3.5 w-3.5" aria-hidden="true" /> : <Play className="h-3.5 w-3.5" aria-hidden="true" />}
+            <span>{easPlaying ? 'Pause' : 'Play'}</span>
+          </button>
+          <div className="flex items-center gap-1">
+            {([0.5, 1, 1.5] as const).map((sp) => (
+              <button
+                key={sp}
+                type="button"
+                onClick={() => setEasSpeed(sp)}
+                className={`cursor-pointer rounded-md px-2 py-1 text-[11px] font-semibold transition-colors ${
+                  easSpeed === sp
+                    ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                    : 'text-[#434D48] dark:text-[#AAB7AE]'
+                }`}
+              >
+                {sp}×
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Reaction summary & step explanation */}
+      <dl className="divide-y divide-[#D5DFD9] rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] text-[11px] dark:divide-[#344139] dark:border-[#344139] dark:bg-[#111815]">
+        <div className="px-3 py-1.5">
+          <dt className="text-[#4A544F] dark:text-[#849188]">Overall equation</dt>
+          <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{easRxn.equation}</dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Electrophile (E⁺)</dt>
+          <dd className="font-semibold text-[#087F70] dark:text-[#20A889]">{easRxn.electrophile}</dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Base / Catalyst</dt>
+          <dd className="font-medium text-[#171B1A] dark:text-[#F1F5F2]">{easRxn.baseSymbol} · {easRxn.catalyst}</dd>
+        </div>
+      </dl>
+
+      <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
+        {easStep === 0 ? easRxn.step1Text : easStep === 1 ? easRxn.step2Text : easRxn.step3Text}
+      </p>
+
+      <div className="flex items-center gap-3 text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+        <span className="inline-flex items-center gap-1">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#B4652A] dark:bg-[#E09A63]" />
+          <span>Curved arrow (e⁻ flow)</span>
+        </span>
+      </div>
     </div>
   )
 
@@ -5085,13 +5226,22 @@ export function ThreeDLabPage() {
                           : `μ = ${dipMol.dipoleDebye.toFixed(2)} D · ${dipMol.polarLabel} · ${dipMol.geometry}`}
                       </p>
                     </>
-                  ) : (
+                  ) : activeSim === 'cft' ? (
                     <>
                       <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
                         Crystal Field Splitting · {cftGeo === 'octahedral' ? 'Octahedral' : 'Tetrahedral'} ({cftOrbSpec.label})
                       </p>
                       <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
                         d{cftDCount}: {cftResult.configLabel} · μ = {cftResult.magneticMomentBM.toFixed(2)} BM · CFSE = {cftResult.cfseLabel}
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                        Benzene Substitution · {easRxn.name}
+                      </p>
+                      <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                        {EAS_STEPS[easStep].title} · E⁺ = {easRxn.electrophileSymbol}⁺
                       </p>
                     </>
                   )}
@@ -5277,11 +5427,19 @@ export function ThreeDLabPage() {
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
                     />
-                  ) : (
+                  ) : activeSim === 'cft' ? (
                     <CftCanvas
                       geometry={cftGeo}
                       orbitalId={cftOrbital}
                       ligandApproach={cftApproach}
+                      isDark={isDark}
+                      resetTrigger={resetTrigger}
+                      autoRotate={autoRotate}
+                    />
+                  ) : (
+                    <BenzeneSubCanvas
+                      reactionId={easReactionId}
+                      step={easStep}
                       isDark={isDark}
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
@@ -5353,7 +5511,9 @@ export function ThreeDLabPage() {
                                       ? resonanceControls
                                       : activeSim === 'dipole'
                                         ? dipoleControls
-                                        : cftControls}
+                                        : activeSim === 'cft'
+                                          ? cftControls
+                                          : benzeneSubControls}
             </aside>
 
             {/* Mobile Clean Bottom Sheet */}
@@ -5401,7 +5561,9 @@ export function ThreeDLabPage() {
                                               ? 'Dipole · NH₃ vs NF₃'
                                               : activeSim === 'dipole'
                                                 ? `Dipole · ${dipMol.formula} (${dipMol.dipoleDebye} D)`
-                                                : `CFT · d${cftDCount} (${cftResult.magneticMomentBM.toFixed(2)} BM)`}
+                                                : activeSim === 'cft'
+                                                  ? `CFT · d${cftDCount} (${cftResult.magneticMomentBM.toFixed(2)} BM)`
+                                                  : `EAS · ${easRxn.shortLabel} (${easStep + 1}/3)`}
                   </p>
                 </div>
                 {mobileSheetOpen ? (
@@ -5438,7 +5600,9 @@ export function ThreeDLabPage() {
                                           ? resonanceControls
                                           : activeSim === 'dipole'
                                             ? dipoleControls
-                                            : cftControls}
+                                            : activeSim === 'cft'
+                                              ? cftControls
+                                              : benzeneSubControls}
                 </div>
               )}
             </div>

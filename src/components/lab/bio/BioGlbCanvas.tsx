@@ -64,6 +64,7 @@ export function BioGlbCanvas({
   const mountRef = useRef<HTMLDivElement>(null)
   const [webglOk, setWebglOk] = useState(true)
   const [loading, setLoading] = useState(true)
+  const [loadProgress, setLoadProgress] = useState(0)
   const [loadError, setLoadError] = useState<string | null>(null)
 
   const cbRef = useRef({ onSelectPart, onAnchorsUpdate, onUpdateAnchor })
@@ -211,7 +212,15 @@ export function BioGlbCanvas({
     }
     controls.minDistance = 2.6
     controls.maxDistance = 12
-    renderer.domElement.style.touchAction = 'none'
+    const onDoubleClick = () => {
+      const s = stateRef.current
+      if (!s) return
+      const dist = s.camera.position.distanceTo(s.controls.target)
+      const targetDist = dist > 4.2 ? 3.2 : 5.4
+      const dir = s.camera.position.clone().sub(s.controls.target).normalize()
+      s.camGoalPos = s.controls.target.clone().add(dir.multiplyScalar(targetDist))
+    }
+    renderer.domElement.addEventListener('dblclick', onDoubleClick)
 
     stateRef.current = {
       scene,
@@ -350,6 +359,7 @@ export function BioGlbCanvas({
     if (!st) return
     let cancelled = false
     setLoading(true)
+    setLoadProgress(0)
     setLoadError(null)
 
     if (st.loadedModel) {
@@ -391,7 +401,11 @@ export function BioGlbCanvas({
         applyStyle(getBioAtlasPalette(propsRef.current.labStyle, propsRef.current.isDark))
         setLoading(false)
       },
-      undefined,
+      (xhr) => {
+        if (!cancelled && xhr.total > 0) {
+          setLoadProgress(Math.min(99, Math.round((xhr.loaded / xhr.total) * 100)))
+        }
+      },
       (err) => {
         if (cancelled) return
         setLoadError(String(err instanceof Error ? err.message : 'Failed to load 3D model'))
@@ -486,8 +500,14 @@ export function BioGlbCanvas({
     <div className="relative h-full w-full">
       <div ref={mountRef} className="h-full w-full touch-none" />
       {loading && (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center text-xs font-medium opacity-75">
-          Loading {organ.title} (optimized WebP/Meshopt)...
+        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 text-xs font-medium opacity-80">
+          <span>Loading {organ.title}{loadProgress > 0 ? ` (${loadProgress}%)` : ''}...</span>
+          <div className="h-1 w-36 overflow-hidden rounded-full bg-black/10 dark:bg-white/10">
+            <div
+              className="h-full bg-[#087F70] transition-all duration-200 dark:bg-[#20A889]"
+              style={{ width: `${Math.max(12, loadProgress)}%` }}
+            />
+          </div>
         </div>
       )}
       {loadError && (

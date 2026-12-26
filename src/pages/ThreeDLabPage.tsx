@@ -13,6 +13,11 @@ import { useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { useTheme } from '../context/ThemeContext'
 import {
+  CAPACITOR_NOTE,
+  computeCapacitor,
+  type CapacitorParams,
+} from '../data/physics/capacitorData'
+import {
   GAUSS_NOTE,
   computeGaussReadout,
   type GaussMode,
@@ -406,6 +411,12 @@ const GaussCanvas = lazy(() =>
   })),
 )
 
+const CapacitorCanvas = lazy(() =>
+  import('../components/lab/CapacitorCanvas').then((m) => ({
+    default: m.CapacitorCanvas,
+  })),
+)
+
 type LabSubject = 'Chemistry' | 'Physics' | 'Biology'
 type SimulatorId =
   | 'vsepr'
@@ -692,6 +703,7 @@ export function ThreeDLabPage() {
     | 'projectile'
     | 'orbits'
     | 'gauss'
+    | 'capacitor'
   >('charge')
 
   // Physics: Photoelectric Effect state
@@ -755,6 +767,18 @@ export function ThreeDLabPage() {
     () => computeGaussReadout(gaussMode, gaussRadius, gaussOffset),
     [gaussMode, gaussRadius, gaussOffset],
   )
+
+  // Physics: Capacitor state
+  const [capParams, setCapParams] = useState<CapacitorParams>({
+    areaCm2: 100,
+    separationMm: 2.0,
+    dielectricK: 3.5,
+    slabInsert: 0.0,
+    batteryConnected: true,
+    baseVoltageV: 12,
+    storedChargeNc: 0.53,
+  })
+  const capReadout = useMemo(() => computeCapacitor(capParams), [capParams])
 
   // Physics: PN Junction state
   const [pnMode, setPnMode] = useState<PnMode>('diode')
@@ -5373,6 +5397,138 @@ export function ThreeDLabPage() {
     </div>
   )
 
+  const capacitorControls = (
+    <div className="space-y-3.5 text-xs">
+      {/* Battery Connected / Disconnected toggle */}
+      <div className="grid grid-cols-2 gap-1.5 rounded-lg border border-[#D5DFD9] bg-[#F4F7F5] p-1 dark:border-[#344139] dark:bg-[#131A17]">
+        {[
+          { val: true, label: 'Battery Connected' },
+          { val: false, label: 'Battery Disconnected' },
+        ].map((opt) => (
+          <button
+            key={opt.label}
+            type="button"
+            onClick={() =>
+              setCapParams((p) => {
+                if (p.batteryConnected === opt.val) return p
+                return {
+                  ...p,
+                  batteryConnected: opt.val,
+                  storedChargeNc: opt.val ? p.storedChargeNc : capReadout.chargeNc,
+                }
+              })
+            }
+            className={`cursor-pointer rounded-md px-2 py-1.5 text-[11px] font-medium transition ${
+              capParams.batteryConnected === opt.val
+                ? 'bg-[#087F70] text-white dark:bg-[#20A889] dark:text-[#0F1714]'
+                : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+            }`}
+          >
+            {opt.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Plate & dielectric sliders */}
+      <div className="space-y-2.5">
+        <label className="block space-y-1">
+          <div className="flex justify-between text-[11px]">
+            <span className="text-[#434D48] dark:text-[#AAB7AE]">Plate area (A)</span>
+            <span className="font-semibold text-[#087F70] dark:text-[#20A889]">{capParams.areaCm2} cm²</span>
+          </div>
+          <input
+            type="range"
+            min={40}
+            max={200}
+            step={5}
+            value={capParams.areaCm2}
+            onChange={(e) => setCapParams((p) => ({ ...p, areaCm2: Number(e.target.value) }))}
+            className="w-full accent-[#087F70] dark:accent-[#20A889]"
+          />
+        </label>
+
+        <label className="block space-y-1">
+          <div className="flex justify-between text-[11px]">
+            <span className="text-[#434D48] dark:text-[#AAB7AE]">Plate separation (d)</span>
+            <span className="font-semibold text-[#087F70] dark:text-[#20A889]">{capParams.separationMm.toFixed(1)} mm</span>
+          </div>
+          <input
+            type="range"
+            min={1.0}
+            max={5.0}
+            step={0.1}
+            value={capParams.separationMm}
+            onChange={(e) => setCapParams((p) => ({ ...p, separationMm: Number(e.target.value) }))}
+            className="w-full accent-[#087F70] dark:accent-[#20A889]"
+          />
+        </label>
+
+        <label className="block space-y-1">
+          <div className="flex justify-between text-[11px]">
+            <span className="text-[#434D48] dark:text-[#AAB7AE]">Dielectric constant (K)</span>
+            <span className="font-semibold text-[#087F70] dark:text-[#20A889]">{capParams.dielectricK.toFixed(1)}</span>
+          </div>
+          <input
+            type="range"
+            min={1}
+            max={8}
+            step={0.5}
+            value={capParams.dielectricK}
+            onChange={(e) => setCapParams((p) => ({ ...p, dielectricK: Number(e.target.value) }))}
+            className="w-full accent-[#087F70] dark:accent-[#20A889]"
+          />
+        </label>
+
+        <label className="block space-y-1">
+          <div className="flex justify-between text-[11px]">
+            <span className="text-[#434D48] dark:text-[#AAB7AE]">Slab insertion</span>
+            <span className="font-semibold text-[#087F70] dark:text-[#20A889]">{Math.round(capParams.slabInsert * 100)}%</span>
+          </div>
+          <input
+            type="range"
+            min={0}
+            max={1}
+            step={0.05}
+            value={capParams.slabInsert}
+            onChange={(e) => setCapParams((p) => ({ ...p, slabInsert: Number(e.target.value) }))}
+            className="w-full accent-[#087F70] dark:accent-[#20A889]"
+          />
+        </label>
+      </div>
+
+      {/* Live readouts */}
+      <dl className="divide-y divide-[#D5DFD9] rounded-lg border border-[#D5DFD9] bg-[#F4F7F5]/60 dark:divide-[#344139] dark:border-[#344139] dark:bg-[#131A17]">
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Capacitance (C)</dt>
+          <dd className="font-semibold text-[#087F70] dark:text-[#20A889]">{capReadout.capacitancePf.toFixed(1)} pF</dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Charge (Q)</dt>
+          <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{capReadout.chargeNc.toFixed(2)} nC</dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Voltage (V)</dt>
+          <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{capReadout.voltageV.toFixed(2)} V</dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Electric field (E)</dt>
+          <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{Math.round(capReadout.eFieldVpm).toLocaleString()} V/m</dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Energy stored (U)</dt>
+          <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{(capReadout.energyUj * 1000).toFixed(2)} nJ</dd>
+        </div>
+      </dl>
+
+      <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
+        {capReadout.constantNote}
+      </p>
+      <p className="text-[10.5px] leading-relaxed text-[#4A544F] dark:text-[#849188]">
+        {CAPACITOR_NOTE}
+      </p>
+    </div>
+  )
+
   return (
     <AppShell title="3D Lab" hideDefaultHeader hideFloatingFab>
       <div className="mt-3 space-y-3">
@@ -5548,13 +5704,22 @@ export function ThreeDLabPage() {
                         v = {orbitVRatio.toFixed(2)} v₀ ({orbitReadout.vKmS.toFixed(2)} km/s) · {orbitReadout.periodMin ? `T = ${orbitReadout.periodMin.toFixed(1)} min` : 'Unbound / falls'}
                       </p>
                     </>
-                  ) : (
+                  ) : physicsSim === 'gauss' ? (
                     <>
                       <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
                         Gauss&apos;s Law · {gaussReadout.fluxLabel}
                       </p>
                       <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
                         {gaussReadout.qEnclosedLabel} · {gaussReadout.eFieldFormula}
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                        Capacitor · {capReadout.capacitancePf.toFixed(1)} pF
+                      </p>
+                      <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                        {capParams.batteryConnected ? 'Battery Connected (V const)' : 'Disconnected (Q const)'} · Q = {capReadout.chargeNc.toFixed(2)} nC · V = {capReadout.voltageV.toFixed(1)} V
                       </p>
                     </>
                   )}
@@ -5757,11 +5922,18 @@ export function ThreeDLabPage() {
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
                     />
-                  ) : (
+                  ) : physicsSim === 'gauss' ? (
                     <GaussCanvas
                       mode={gaussMode}
                       surfaceRadius={gaussRadius}
                       surfaceOffset={gaussOffset}
+                      isDark={isDark}
+                      resetTrigger={resetTrigger}
+                      autoRotate={autoRotate}
+                    />
+                  ) : (
+                    <CapacitorCanvas
+                      params={capParams}
                       isDark={isDark}
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
@@ -5819,7 +5991,9 @@ export function ThreeDLabPage() {
                                       ? projectileControls
                                       : physicsSim === 'orbits'
                                         ? orbitControls
-                                        : gaussControls}
+                                        : physicsSim === 'gauss'
+                                          ? gaussControls
+                                          : capacitorControls}
             </aside>
 
             <div className="rounded-xl border border-[#D5DFD9] bg-white lg:hidden dark:border-[#344139] dark:bg-[#19221E]">
@@ -5870,7 +6044,9 @@ export function ThreeDLabPage() {
                                               ? `Circular · ${circCut ? 'Cut' : 'Orbiting'}`
                                               : physicsSim === 'orbits'
                                                 ? `Orbit · ${orbitVRatio.toFixed(2)} v₀`
-                                                : `Gauss · ${gaussReadout.fluxLabel}`}
+                                                : physicsSim === 'gauss'
+                                                  ? `Gauss · ${gaussReadout.fluxLabel}`
+                                                  : `Cap · ${capReadout.capacitancePf.toFixed(1)} pF`}
                   </p>
                 </div>
                 {mobileSheetOpen ? (
@@ -5907,7 +6083,9 @@ export function ThreeDLabPage() {
                                           ? projectileControls
                                           : physicsSim === 'orbits'
                                             ? orbitControls
-                                            : gaussControls}
+                                            : physicsSim === 'gauss'
+                                              ? gaussControls
+                                              : capacitorControls}
                 </div>
               )}
             </div>

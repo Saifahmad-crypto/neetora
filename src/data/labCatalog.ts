@@ -35,6 +35,7 @@ export type LabSimKey =
   | 'projectile'
   | 'orbits'
   | 'gauss'
+  | 'capacitor'
 
 export interface LabCatalogEntry {
   id: LabSimKey
@@ -258,6 +259,15 @@ export const LAB_CATALOG: LabCatalogEntry[] = [
     subtitle: 'Point, line, plane sheet & shell Gaussian surfaces with flux q/ε₀',
     classLevel: '12',
     keywords: ['gauss', 'flux', 'epsilon', 'shell', 'line charge', 'plane sheet', 'electrostatics'],
+  },
+  {
+    id: 'capacitor',
+    subject: 'Physics',
+    unit: 'Electromagnetism',
+    title: 'Capacitor',
+    subtitle: 'Plate area, separation, dielectric slab & battery toggle',
+    classLevel: '12',
+    keywords: ['capacitor', 'capacitance', 'dielectric', 'charge', 'voltage', 'energy', 'parallel plate'],
   },
   // Physics — Optics & Waves
   {

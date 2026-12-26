@@ -39,10 +39,55 @@ export function detectStudioProfile(): StudioProfile {
   }
 }
 
+let activeRendererRef: THREE.WebGLRenderer | null = null
+const activeStudioScenes = new Set<THREE.Scene>()
+let registeredStyleApplicator:
+  | ((
+      scene: THREE.Scene,
+      renderer: THREE.WebGLRenderer,
+      envTex: THREE.Texture | null,
+      isDark: boolean,
+      profile: StudioProfile,
+    ) => void)
+  | null = null
+
+export function registerStudioStyleApplicator(
+  fn: (
+    scene: THREE.Scene,
+    renderer: THREE.WebGLRenderer,
+    envTex: THREE.Texture | null,
+    isDark: boolean,
+    profile: StudioProfile,
+  ) => void,
+): void {
+  registeredStyleApplicator = fn
+}
+
+export function reapplyStyleToAllStudioScenes(): void {
+  if (!registeredStyleApplicator || !activeRendererRef) return
+  if (!activeRendererRef.domElement?.isConnected) return
+  activeStudioScenes.forEach((scene) => {
+    const meta = scene.userData.__studioMeta as { isDark: boolean; profile: StudioProfile } | undefined
+    if (!meta) return
+    if (scene.children.length === 0) {
+      activeStudioScenes.delete(scene)
+      return
+    }
+    // Skip DipoleCanvas which handles its own semantic token system natively
+    if (scene.userData.__nativeLabTheme) return
+    const envTex = (scene.environment as THREE.Texture | null) ?? (scene.userData.__studioEnvTex as THREE.Texture | null) ?? null
+    if (envTex && !scene.userData.__studioEnvTex) {
+      scene.userData.__studioEnvTex = envTex
+    }
+    registeredStyleApplicator?.(scene, activeRendererRef!, envTex, meta.isDark, meta.profile)
+  })
+}
+
 export function configureStudioRenderer(
   renderer: THREE.WebGLRenderer,
   profile: StudioProfile,
 ): void {
+  activeRendererRef = renderer
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, profile.maxPixelRatio))
   renderer.outputColorSpace = THREE.SRGBColorSpace
   renderer.toneMapping = THREE.ACESFilmicToneMapping
@@ -50,6 +95,7 @@ export function configureStudioRenderer(
 }
 
 export function createStudioEnvironment(renderer: THREE.WebGLRenderer): THREE.Texture {
+  activeRendererRef = renderer
   const pmrem = new THREE.PMREMGenerator(renderer)
   const room = new RoomEnvironment()
   const envTarget = pmrem.fromScene(room, 0.04)
@@ -69,6 +115,23 @@ export function applyStudioDepthFog(
     scene.fog = new THREE.Fog(bg, 10.5, 22)
   } else {
     scene.fog = null
+  }
+  scene.userData.__studioMeta = { isDark, profile }
+  activeStudioScenes.add(scene)
+  // After the simulator finishes adding meshes on initial mount, apply current style
+  if (registeredStyleApplicator && !scene.userData.__nativeLabTheme) {
+    queueMicrotask(() => {
+      if (!activeRendererRef?.domElement?.isConnected) return
+      if (scene.children.length === 0) return
+      const envTex =
+        (scene.environment as THREE.Texture | null) ??
+        (scene.userData.__studioEnvTex as THREE.Texture | null) ??
+        null
+      if (envTex && !scene.userData.__studioEnvTex) {
+        scene.userData.__studioEnvTex = envTex
+      }
+      registeredStyleApplicator?.(scene, activeRendererRef, envTex, isDark, profile)
+    })
   }
 }
 

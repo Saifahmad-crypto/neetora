@@ -3,18 +3,28 @@ import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import type { DipoleMoleculeId } from '../../data/chemistry/dipoleData'
 import {
-  addStudioLighting,
-  applyStudioDepthFog,
+  FpsQualityGuard,
+  addCartoonOutline,
+  addNeonEdges,
+  applyLabStyleEnvironment,
+  attachVisibilityPause,
+  createLabStyleFloor,
+  createLabStyleLights,
+  createNeonHaloSprite,
+  createStyledLabelSprite,
+  createTokenMaterial,
+  getLabTheme,
+  type LabStyle,
+  type LabThemeTokens,
+  type SemanticToken,
+  type StyleFloorHandle,
+  type StyleLightsHandle,
+} from './labTheme'
+import {
   configureStudioRenderer,
-  createAtomMaterial,
-  createBondMaterial,
-  createFrostedOrbitalMaterial,
   createStudioEnvironment,
-  createStudioFloor,
   createTeardropGeometry,
   detectStudioProfile,
-  makeRetinaTextTexture,
-  type StudioFloorHandle,
   type StudioProfile,
 } from './studioSetup'
 
@@ -22,6 +32,7 @@ interface DipoleCanvasProps {
   moleculeId: DipoleMoleculeId
   compareMode: boolean // side-by-side NH3 vs NF3
   sumProgress: number // 0..1 animates vector sum / resultant reveal
+  labStyle: LabStyle
   isDark: boolean
   resetTrigger: number
   autoRotate: boolean
@@ -43,48 +54,40 @@ function detectWebGL(): boolean {
   }
 }
 
-function makeSprite(
-  text: string,
-  fg: string,
-  scale = 0.36,
-  bg?: string,
-  border?: string,
-  fontSize = 46,
-): THREE.Sprite {
-  const tex = makeRetinaTextTexture(text, fg, bg, border, fontSize)
-  const mat = new THREE.SpriteMaterial({
-    map: tex,
-    transparent: true,
-    depthTest: false,
-    depthWrite: false,
-  })
-  const sp = new THREE.Sprite(mat)
-  sp.scale.set(scale * 1.65, scale * 0.82, 1)
-  sp.renderOrder = 14
-  return sp
-}
-
-function addBond(group: THREE.Group, a: THREE.Vector3, b: THREE.Vector3, radius: number, mat: THREE.Material) {
+function addBond(
+  group: THREE.Group,
+  a: THREE.Vector3,
+  b: THREE.Vector3,
+  radius: number,
+  mat: THREE.Material,
+  theme: LabThemeTokens,
+) {
   const diff = new THREE.Vector3().subVectors(b, a)
   const len = Math.max(diff.length(), 0.02)
   const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, len, 14), mat)
   mesh.position.copy(a).addScaledVector(diff, 0.5)
   mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), diff.normalize())
+  if (theme.style === 'cartoon') {
+    addCartoonOutline(mesh, theme.outlineColor, 1.14)
+  } else if (theme.style === 'neon') {
+    addNeonEdges(mesh, theme.edgeColor, 0.35, 35)
+  }
   group.add(mesh)
 }
 
-/** Draws a classic chemistry dipole arrow (+→) from start in direction dir. */
+/** Draws classic chemistry dipole arrow (+→) from start in direction dir. */
 function addDipoleArrow(
   group: THREE.Group,
   start: THREE.Vector3,
   dir: THREE.Vector3,
   length: number,
-  color: string | number,
+  token: SemanticToken,
+  theme: LabThemeTokens,
   radius = 0.036,
   withCrossTail = true,
 ) {
   const unit = dir.clone().normalize()
-  const mat = createAtomMaterial(color)
+  const mat = createTokenMaterial(token, theme)
   const headLen = Math.min(0.28, length * 0.38)
   const shaftLen = Math.max(0.08, length - headLen)
 
@@ -94,11 +97,17 @@ function addDipoleArrow(
 
   const shaft = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, shaftLen, 12), mat)
   shaft.position.y = shaftLen / 2
-  arrowGroup.add(shaft)
-
   const head = new THREE.Mesh(new THREE.ConeGeometry(radius * 2.4, headLen, 14), mat)
   head.position.y = shaftLen + headLen / 2
-  arrowGroup.add(head)
+
+  if (theme.style === 'cartoon') {
+    addCartoonOutline(shaft, theme.outlineColor, 1.2)
+    addCartoonOutline(head, theme.outlineColor, 1.12)
+  } else if (theme.style === 'neon') {
+    addNeonEdges(head, theme.emissive[token] ?? theme.edgeColor, 0.65, 24)
+  }
+
+  arrowGroup.add(shaft, head)
 
   if (withCrossTail) {
     const cross = new THREE.Mesh(
@@ -107,6 +116,9 @@ function addDipoleArrow(
     )
     cross.rotation.z = Math.PI / 2
     cross.position.y = shaftLen * 0.18
+    if (theme.style === 'cartoon') {
+      addCartoonOutline(cross, theme.outlineColor, 1.2)
+    }
     arrowGroup.add(cross)
   }
 
@@ -136,21 +148,16 @@ function clearGroup(group: THREE.Group): void {
 function buildDipoleMolecule(
   molId: DipoleMoleculeId,
   sumT: number,
-  dark: boolean,
+  theme: LabThemeTokens,
   profile: StudioProfile,
+  allowHalo: boolean,
 ): THREE.Group {
   const g = new THREE.Group()
-  const fgText = dark ? '#F1F5F2' : '#171B1A'
-  const bgBadge = dark ? 'rgba(20, 28, 24, 0.9)' : 'rgba(255, 255, 255, 0.94)'
-  const borderBadge = dark ? '#344139' : '#C8D6CE'
-  const teal = dark ? '#20A889' : '#087F70'
-  const amber = dark ? '#E09A63' : '#B4652A'
-  const resultCol = dark ? '#CF6B62' : '#B24A42'
 
-  const centerMat = createAtomMaterial(teal)
-  const outerMat = createAtomMaterial(dark ? '#E8EEEC' : '#F8FAF8')
-  const bondMat = createBondMaterial(dark ? '#7E8C84' : '#9AA8A0')
-  const lpMat = createFrostedOrbitalMaterial(teal, 0.34)
+  const centerMat = createTokenMaterial('atomPrimary', theme)
+  const outerMat = createTokenMaterial('atomSecondary', theme)
+  const bondMat = createTokenMaterial('bond', theme)
+  const lpMat = createTokenMaterial('lonePair', theme, { opacity: 0.34, transparent: true })
 
   const cGeo = new THREE.SphereGeometry(0.38, profile.sphereSegW, profile.sphereSegH)
   const oGeo = new THREE.SphereGeometry(0.24, profile.sphereSegW, profile.sphereSegH)
@@ -171,8 +178,17 @@ function buildDipoleMolecule(
         : 'H'
 
   const cMesh = new THREE.Mesh(cGeo, centerMat)
+  if (theme.style === 'cartoon') {
+    addCartoonOutline(cMesh, theme.outlineColor, 1.07)
+  } else if (theme.style === 'neon') {
+    addNeonEdges(cMesh, theme.emissive.atomPrimary ?? theme.edgeColor, 0.36, 26)
+    if (allowHalo) {
+      cMesh.add(createNeonHaloSprite(theme.emissive.atomPrimary ?? theme.edgeColor, 1.45, 0.22))
+    }
+  }
   g.add(cMesh)
-  g.add(makeSprite(centerLabel, '#FFFFFF', 0.34))
+  const cLbl = createStyledLabelSprite(centerLabel, theme, 'onPrimary', 0.34, 46)
+  g.add(cLbl)
 
   let bondVecs: THREE.Vector3[] = []
   let arrowsTowardCenter = true
@@ -218,29 +234,33 @@ function buildDipoleMolecule(
       const a = (i * 2 * Math.PI) / 3
       return new THREE.Vector3(Math.cos(a) * 1.32, -0.58, Math.sin(a) * 1.32)
     })
-    arrowsTowardCenter = true // N > H, so bond dipoles point UP toward N
+    arrowsTowardCenter = true
     lpVecs = [new THREE.Vector3(0, 1, 0)]
     netDir = new THREE.Vector3(0, 1, 0)
     netLen = 1.75
   } else {
-    // NF3
     bondVecs = [0, 1, 2].map((i) => {
       const a = (i * 2 * Math.PI) / 3
       return new THREE.Vector3(Math.cos(a) * 1.38, -0.62, Math.sin(a) * 1.38)
     })
-    arrowsTowardCenter = false // F > N, so bond dipoles point DOWN toward F
+    arrowsTowardCenter = false
     lpVecs = [new THREE.Vector3(0, 1, 0)]
     netDir = new THREE.Vector3(0, -1, 0)
     netLen = 0.68
   }
 
-  // Outer atoms, bonds, and bond dipole arrows
+  // Outer atoms, bonds, and bond dipole arrows (+→ convention unchanged)
   bondVecs.forEach((pos) => {
     const atom = new THREE.Mesh(oGeo, outerMat)
     atom.position.copy(pos)
+    if (theme.style === 'cartoon') {
+      addCartoonOutline(atom, theme.outlineColor, 1.09)
+    } else if (theme.style === 'neon') {
+      addNeonEdges(atom, theme.emissive.atomSecondary ?? theme.edgeColor, 0.42, 28)
+    }
     g.add(atom)
-    addBond(g, new THREE.Vector3(0, 0, 0), pos, 0.06, bondMat)
-    const lbl = makeSprite(outerLabel, '#171B1A', 0.26)
+    addBond(g, new THREE.Vector3(0, 0, 0), pos, 0.06, bondMat, theme)
+    const lbl = createStyledLabelSprite(outerLabel, theme, 'onSecondary', 0.26, 46)
     lbl.position.copy(pos)
     g.add(lbl)
 
@@ -249,15 +269,20 @@ function buildDipoleMolecule(
     const base = arrowsTowardCenter
       ? pos.clone().multiplyScalar(0.86).add(offset)
       : pos.clone().multiplyScalar(0.24).add(offset)
-    addDipoleArrow(g, base, dir, 0.92, amber, 0.032, true)
+    addDipoleArrow(g, base, dir, 0.92, 'vectorPrimary', theme, 0.032, true)
   })
 
-  // Lone pairs & lone-pair orbital dipole
+  // Lone pairs & lone-pair orbital dipole (+→)
   lpVecs.forEach((dir) => {
     const lobe = new THREE.Mesh(createTeardropGeometry(1.18, 0.36, profile.latheSegs), lpMat)
     lobe.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir)
+    if (theme.style === 'cartoon') {
+      addCartoonOutline(lobe, theme.outlineColor, 1.05)
+    } else if (theme.style === 'neon') {
+      addNeonEdges(lobe, theme.emissive.lonePair ?? theme.edgeColor, 0.32, 30)
+    }
     g.add(lobe)
-    addDipoleArrow(g, dir.clone().multiplyScalar(0.45), dir, 0.98, teal, 0.03, true)
+    addDipoleArrow(g, dir.clone().multiplyScalar(0.45), dir, 0.98, 'vectorSecondary', theme, 0.03, true)
   })
 
   // Animated resultant vector sum reveal
@@ -270,28 +295,28 @@ function buildDipoleMolecule(
         new THREE.Vector3(1.65, -0.2, 0),
         netDir,
         Math.max(0.35, scaledLen),
-        resultCol,
+        'vectorResultant',
+        theme,
         0.052,
         false,
       )
       if (showSum > 0.45) {
-        const resLbl = makeSprite(
+        const resLbl = createStyledLabelSprite(
           molId === 'NH3'
             ? 'μ = 1.47 D ↑'
             : molId === 'NF3'
               ? 'μ = 0.23 D ↓'
               : 'μ = 1.85 D ↑',
-          fgText,
+          theme,
+          'badge',
           0.46,
-          bgBadge,
-          borderBadge,
           36,
         )
         resLbl.position.set(1.65, netDir.y * (scaledLen * 0.5 + 0.45), 0.1)
         g.add(resLbl)
       }
     } else if (showSum > 0.35) {
-      const zeroLbl = makeSprite('μ_net = 0 (Cancel!)', fgText, 0.56, bgBadge, borderBadge, 34)
+      const zeroLbl = createStyledLabelSprite('μnet = 0 (Cancel)', theme, 'badge', 0.56, 34)
       zeroLbl.position.set(0, 1.85, 0)
       g.add(zeroLbl)
     }
@@ -304,6 +329,7 @@ export function DipoleCanvas({
   moleculeId,
   compareMode,
   sumProgress,
+  labStyle,
   isDark,
   resetTrigger,
   autoRotate,
@@ -311,8 +337,10 @@ export function DipoleCanvas({
   const mountRef = useRef<HTMLDivElement>(null)
   const [webglOk, setWebglOk] = useState(true)
 
-  const propsRef = useRef({ moleculeId, compareMode, sumProgress, isDark, autoRotate })
-  propsRef.current = { moleculeId, compareMode, sumProgress, isDark, autoRotate }
+  const propsRef = useRef({ moleculeId, compareMode, sumProgress, labStyle, isDark, autoRotate })
+  propsRef.current = { moleculeId, compareMode, sumProgress, labStyle, isDark, autoRotate }
+
+  const bounceRef = useRef(0) // 1..0 subtle scale bounce ONLY on selection/shape change in Cartoon
 
   const stateRef = useRef<{
     scene: THREE.Scene
@@ -320,46 +348,53 @@ export function DipoleCanvas({
     renderer: THREE.WebGLRenderer
     controls: OrbitControls
     envTex: THREE.Texture
-    floor: StudioFloorHandle
+    lights: StyleLightsHandle
+    floor: StyleFloorHandle
     modelGroup: THREE.Group
     profile: StudioProfile
-    lastKey: string
+    fpsGuard: FpsQualityGuard
+    active: boolean
+    lastFitKey: string
   } | null>(null)
 
   const rebuildScene = () => {
     const st = stateRef.current
     if (!st) return
-    const { moleculeId: molId, compareMode: cmp, sumProgress: sumT, isDark: dark } = propsRef.current
-    const { modelGroup, profile } = st
+    const { moleculeId: molId, compareMode: cmp, sumProgress: sumT, labStyle: style, isDark: dark } =
+      propsRef.current
+    const theme = getLabTheme(style, dark)
+    const { modelGroup, profile, fpsGuard } = st
+    const allowHalo = !profile.lowEnd && !fpsGuard.degraded
+
     clearGroup(modelGroup)
 
-    const fgText = dark ? '#F1F5F2' : '#171B1A'
-    const bgBadge = dark ? 'rgba(20, 28, 24, 0.90)' : 'rgba(255, 255, 255, 0.94)'
-    const borderBadge = dark ? '#344139' : '#C8D6CE'
-
     if (cmp) {
-      const nh3 = buildDipoleMolecule('NH3', sumT, dark, profile)
+      const nh3 = buildDipoleMolecule('NH3', sumT, theme, profile, allowHalo)
       nh3.position.set(-2.35, 0, 0)
-      const nf3 = buildDipoleMolecule('NF3', sumT, dark, profile)
+      const nf3 = buildDipoleMolecule('NF3', sumT, theme, profile, allowHalo)
       nf3.position.set(2.05, 0, 0)
       modelGroup.add(nh3, nf3)
 
-      const l1 = makeSprite('NH₃ (adds · 1.47 D)', fgText, 0.54, bgBadge, borderBadge, 34)
+      const l1 = createStyledLabelSprite('NH₃ (adds · 1.47 D)', theme, 'badge', 0.54, 34)
       l1.position.set(-2.35, -1.65, 0)
-      const l2 = makeSprite('NF₃ (opposes · 0.23 D)', fgText, 0.56, bgBadge, borderBadge, 34)
+      const l2 = createStyledLabelSprite('NF₃ (opposes · 0.23 D)', theme, 'badge', 0.56, 34)
       l2.position.set(2.05, -1.65, 0)
       modelGroup.add(l1, l2)
     } else {
-      modelGroup.add(buildDipoleMolecule(molId, sumT, dark, profile))
+      modelGroup.add(buildDipoleMolecule(molId, sumT, theme, profile, allowHalo))
     }
 
-    const fitKey = `${cmp ? 'cmp' : molId}`
-    if (st.lastKey !== fitKey) {
-      st.lastKey = fitKey
+    // Only auto-fit camera when molecule/compare mode changes (NOT when switching styles!)
+    const fitKey = cmp ? 'cmp' : molId
+    if (st.lastFitKey !== fitKey) {
+      st.lastFitKey = fitKey
       const dist = cmp ? 10.6 : 7.6
       st.controls.target.set(cmp ? 0 : 0.3, 0, 0)
       st.camera.position.copy(st.controls.target).addScaledVector(DEFAULT_CAM_DIR, dist)
       st.controls.update()
+      if (style === 'cartoon') {
+        bounceRef.current = 1
+      }
     }
   }
 
@@ -372,8 +407,8 @@ export function DipoleCanvas({
     }
 
     const profile = detectStudioProfile()
+    const initTheme = getLabTheme(propsRef.current.labStyle, propsRef.current.isDark)
     const scene = new THREE.Scene()
-    applyStudioDepthFog(scene, propsRef.current.isDark, profile)
 
     const camera = new THREE.PerspectiveCamera(
       40,
@@ -389,10 +424,9 @@ export function DipoleCanvas({
     mount.appendChild(renderer.domElement)
 
     const envTex = createStudioEnvironment(renderer)
-    scene.environment = envTex
-    addStudioLighting(scene)
-
-    const floor = createStudioFloor(STUDIO_FLOOR_Y, propsRef.current.isDark, profile, 3.6)
+    applyLabStyleEnvironment(scene, renderer, envTex, initTheme, profile)
+    const lights = createLabStyleLights(scene, initTheme)
+    const floor = createLabStyleFloor(STUDIO_FLOOR_Y, initTheme, 3.6)
     scene.add(floor.group)
 
     const modelGroup = new THREE.Group()
@@ -405,27 +439,59 @@ export function DipoleCanvas({
     controls.minDistance = 3.5
     controls.maxDistance = 16
 
+    const fpsGuard = new FpsQualityGuard()
     stateRef.current = {
       scene,
       camera,
       renderer,
       controls,
       envTex,
+      lights,
       floor,
       modelGroup,
       profile,
-      lastKey: '',
+      fpsGuard,
+      active: true,
+      lastFitKey: '',
     }
     rebuildScene()
 
+    const detachVis = attachVisibilityPause(mount, (active) => {
+      if (stateRef.current) stateRef.current.active = active
+    })
+
+    let lastTime = performance.now()
     let rafId = 0
-    const animate = () => {
+    const animate = (now: number) => {
       rafId = requestAnimationFrame(animate)
+      const st = stateRef.current
+      if (!st || !st.active) {
+        lastTime = now
+        return
+      }
+      const dt = Math.min(0.1, (now - lastTime) / 1000)
+      lastTime = now
+
+      if (!st.fpsGuard.degraded && st.fpsGuard.sample(dt)) {
+        // Step down shadows/halos automatically on frame drops
+        const t = getLabTheme(propsRef.current.labStyle, propsRef.current.isDark)
+        st.floor.update(t, false)
+        rebuildScene()
+      }
+
+      if (bounceRef.current > 0.005) {
+        bounceRef.current = Math.max(0, bounceRef.current - dt * 3.8)
+        const s = 1 + Math.sin(bounceRef.current * Math.PI) * 0.055
+        st.modelGroup.scale.setScalar(s)
+      } else if (st.modelGroup.scale.x !== 1) {
+        st.modelGroup.scale.setScalar(1)
+      }
+
       controls.autoRotate = propsRef.current.autoRotate
       controls.update()
       renderer.render(scene, camera)
     }
-    animate()
+    rafId = requestAnimationFrame(animate)
 
     const ro = new ResizeObserver(() => {
       const w = Math.max(mount.clientWidth, 1)
@@ -438,9 +504,11 @@ export function DipoleCanvas({
 
     return () => {
       cancelAnimationFrame(rafId)
+      detachVis()
       ro.disconnect()
       controls.dispose()
       clearGroup(modelGroup)
+      lights.dispose()
       floor.dispose()
       envTex.dispose()
       renderer.dispose()
@@ -453,11 +521,13 @@ export function DipoleCanvas({
   useEffect(() => {
     const st = stateRef.current
     if (!st) return
-    applyStudioDepthFog(st.scene, isDark, st.profile)
-    st.floor.updateTheme(isDark)
+    const theme = getLabTheme(labStyle, isDark)
+    applyLabStyleEnvironment(st.scene, st.renderer, st.envTex, theme, st.profile)
+    st.lights.update(theme)
+    st.floor.update(theme, !st.fpsGuard.degraded)
     rebuildScene()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [moleculeId, compareMode, sumProgress, isDark])
+  }, [moleculeId, compareMode, sumProgress, labStyle, isDark])
 
   useEffect(() => {
     const st = stateRef.current

@@ -12,6 +12,8 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { useTheme } from '../context/ThemeContext'
+import { LabStyleSwitcher } from '../components/lab/LabStyleSwitcher'
+import { readLabStyle, setActiveLabStyle, type LabStyle } from '../components/lab/labTheme'
 import { LcrResonanceGraph } from '../components/lab/LcrResonanceGraph'
 import {
   LCR_NOTE,
@@ -563,6 +565,11 @@ export function ThreeDLabPage() {
   const [playing, setPlaying] = useState<boolean>(false)
   const [speed, setSpeed] = useState<0.5 | 1 | 1.5>(1)
   const [autoRotate, setAutoRotate] = useState<boolean>(false)
+  const [labStyle, setLabStyle] = useState<LabStyle>(() => readLabStyle())
+  const handleLabStyleChange = (next: LabStyle) => {
+    setLabStyle(next)
+    setActiveLabStyle(next)
+  }
   const [showHybrids, setShowHybrids] = useState<boolean>(true)
   const [showPOrbitals, setShowPOrbitals] = useState<boolean>(true)
   const [showSigma, setShowSigma] = useState<boolean>(true)
@@ -6378,7 +6385,8 @@ export function ThreeDLabPage() {
                     </>
                   )}
                 </div>
-                <div className="flex shrink-0 items-center gap-1.5">
+                <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5">
+                  <LabStyleSwitcher value={labStyle} onChange={handleLabStyleChange} />
                   <button
                     type="button"
                     onClick={() => setAutoRotate((r) => !r)}
@@ -6989,7 +6997,8 @@ export function ThreeDLabPage() {
                     </>
                   )}
                 </div>
-                <div className="flex shrink-0 items-center gap-1.5">
+                <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5">
+                  <LabStyleSwitcher value={labStyle} onChange={handleLabStyleChange} />
                   <button
                     type="button"
                     onClick={() => setAutoRotate((r) => !r)}
@@ -7166,6 +7175,7 @@ export function ThreeDLabPage() {
                       moleculeId={dipMolId}
                       compareMode={dipCompare}
                       sumProgress={dipSum}
+                      labStyle={labStyle}
                       isDark={isDark}
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}

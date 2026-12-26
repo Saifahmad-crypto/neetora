@@ -40,11 +40,17 @@ export type LabSimKey =
   | 'kinetic-theory'
   | 'bernoulli'
   | 'lcr'
-  // Biology (4)
+  // Biology (10)
   | 'dna'
   | 'cell-division'
   | 'muscle-contraction'
   | 'nerve-impulse'
+  | 'human-heart-cutaway'
+  | 'human-brain'
+  | 'human-lungs'
+  | 'human-kidney'
+  | 'human-cell'
+  | 'plant-cell'
 
 export interface LabCatalogEntry {
   id: LabSimKey
@@ -67,6 +73,8 @@ export const LAB_UNITS: { subject: 'Chemistry' | 'Physics' | 'Biology'; unit: st
   { subject: 'Biology', unit: 'Cell Cycle and Cell Division' },
   { subject: 'Biology', unit: 'Locomotion and Movement' },
   { subject: 'Biology', unit: 'Neural Control and Coordination' },
+  { subject: 'Biology', unit: 'Human Anatomy Atlas' },
+  { subject: 'Biology', unit: 'Cell: The Unit of Life' },
 ]
 
 export const LAB_CATALOG: LabCatalogEntry[] = [
@@ -437,6 +445,62 @@ export const LAB_CATALOG: LabCatalogEntry[] = [
     subtitle: 'Neuron, Na⁺/K⁺ pump, action potential, saltatory conduction & synapse',
     classLevel: '11',
     keywords: ['neuron', 'nerve', 'axon', 'myelin', 'ranvier', 'synapse', 'neurotransmitter', 'action potential', 'depolarisation', 'pump', 'biology'],
+  },
+  // Biology — Human Anatomy Atlas (GLB models, optimized WebP + Meshopt)
+  {
+    id: 'human-heart-cutaway',
+    subject: 'Biology',
+    unit: 'Human Anatomy Atlas',
+    title: 'Human Heart',
+    subtitle: 'Four-chambered cutaway · valves, aorta & myocardium',
+    classLevel: '11',
+    keywords: ['heart', 'ventricle', 'atrium', 'aorta', 'valve', 'cardiac', 'circulation', 'biology'],
+  },
+  {
+    id: 'human-brain',
+    subject: 'Biology',
+    unit: 'Human Anatomy Atlas',
+    title: 'Human Brain',
+    subtitle: 'Cerebrum, frontal lobe, cerebellum & brainstem',
+    classLevel: '11',
+    keywords: ['brain', 'cerebrum', 'cerebellum', 'medulla', 'pons', 'cns', 'biology'],
+  },
+  {
+    id: 'human-lungs',
+    subject: 'Biology',
+    unit: 'Human Anatomy Atlas',
+    title: 'Human Lungs',
+    subtitle: 'Trachea, bronchi & left/right pulmonary lobes',
+    classLevel: '11',
+    keywords: ['lungs', 'trachea', 'bronchi', 'alveoli', 'breathing', 'respiration', 'biology'],
+  },
+  {
+    id: 'human-kidney',
+    subject: 'Biology',
+    unit: 'Human Anatomy Atlas',
+    title: 'Human Kidney',
+    subtitle: 'Renal cortex, medulla, pelvis & ureter',
+    classLevel: '11',
+    keywords: ['kidney', 'nephron', 'cortex', 'medulla', 'pelvis', 'ureter', 'excretion', 'biology'],
+  },
+  // Biology — Cell: The Unit of Life (GLB models)
+  {
+    id: 'human-cell',
+    subject: 'Biology',
+    unit: 'Cell: The Unit of Life',
+    title: 'Animal Cell',
+    subtitle: 'Plasma membrane, nucleus, mitochondria, ER & Golgi',
+    classLevel: '11',
+    keywords: ['animal cell', 'human cell', 'nucleus', 'mitochondria', 'golgi', 'er', 'biology'],
+  },
+  {
+    id: 'plant-cell',
+    subject: 'Biology',
+    unit: 'Cell: The Unit of Life',
+    title: 'Plant Cell',
+    subtitle: 'Cell wall, central vacuole, chloroplast & peripheral nucleus',
+    classLevel: '11',
+    keywords: ['plant cell', 'cell wall', 'vacuole', 'chloroplast', 'tonoplast', 'biology'],
   },
 ]
 

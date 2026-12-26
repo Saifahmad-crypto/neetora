@@ -12,6 +12,7 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { useTheme } from '../context/ThemeContext'
+import { getBioOrgan } from '../data/biology/bioOrgansData'
 import { LabStyleSwitcher } from '../components/lab/LabStyleSwitcher'
 import { readLabStyle, setActiveLabStyle, type LabStyle } from '../components/lab/labTheme'
 import { LcrResonanceGraph } from '../components/lab/LcrResonanceGraph'
@@ -481,6 +482,12 @@ const BioAtlasMuscleView = lazy(() =>
 const BioAtlasNerveView = lazy(() =>
   import('../components/lab/bio/BioAtlasNerveView').then((m) => ({
     default: m.BioAtlasNerveView,
+  })),
+)
+
+const BioAtlasGlbView = lazy(() =>
+  import('../components/lab/bio/BioAtlasGlbView').then((m) => ({
+    default: m.BioAtlasGlbView,
   })),
 )
 
@@ -6221,6 +6228,16 @@ export function ThreeDLabPage() {
                 />
               ) : selectedLabKey === 'nerve-impulse' ? (
                 <BioAtlasNerveView
+                  labStyle={labStyle}
+                  onStyleChange={handleLabStyleChange}
+                  isDark={isDark}
+                  isFullscreen={isFullscreen}
+                  onToggleFullscreen={handleToggleFullscreen}
+                  onBackToGallery={backToGallery}
+                />
+              ) : getBioOrgan(selectedLabKey) ? (
+                <BioAtlasGlbView
+                  organ={getBioOrgan(selectedLabKey)!}
                   labStyle={labStyle}
                   onStyleChange={handleLabStyleChange}
                   isDark={isDark}

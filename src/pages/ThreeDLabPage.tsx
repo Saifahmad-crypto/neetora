@@ -12,6 +12,14 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { useTheme } from '../context/ThemeContext'
+import { EmiGraphs } from '../components/lab/EmiGraphs'
+import {
+  FARADAY_NOTE,
+  classifyCoilAngle,
+  computeGeneratorAtAngle,
+  type EmiTab,
+  type GeneratorParams,
+} from '../data/physics/emiData'
 import {
   computeCurrentFieldT,
   type CurrentFieldParams,
@@ -105,6 +113,12 @@ const MagneticChargeCanvas = lazy(() =>
 const CurrentFieldCanvas = lazy(() =>
   import('../components/lab/CurrentFieldCanvas').then((m) => ({
     default: m.CurrentFieldCanvas,
+  })),
+)
+
+const EmiCanvas = lazy(() =>
+  import('../components/lab/EmiCanvas').then((m) => ({
+    default: m.EmiCanvas,
   })),
 )
 
@@ -210,7 +224,7 @@ export function ThreeDLabPage() {
   const magReadout = useMemo(() => computeMagneticReadout(magParams), [magParams])
 
   // Physics simulator switcher & Field of Current state
-  const [physicsSim, setPhysicsSim] = useState<'charge' | 'current'>('charge')
+  const [physicsSim, setPhysicsSim] = useState<'charge' | 'current' | 'emi'>('charge')
   const [curParams, setCurParams] = useState<CurrentFieldParams>({
     tab: 'straight',
     currentA: 5,
@@ -222,6 +236,28 @@ export function ThreeDLabPage() {
   })
   const [curPlaying, setCurPlaying] = useState<boolean>(true)
   const curReadout = useMemo(() => computeCurrentFieldT(curParams), [curParams])
+
+  // Physics: EMI & AC Generator state
+  const [emiTab, setEmiTab] = useState<EmiTab>('faraday')
+  const [magnetPole, setMagnetPole] = useState<'N' | 'S'>('N')
+  const [magnetPos, setMagnetPos] = useState<number>(-0.4)
+  const [magnetSpeed, setMagnetSpeed] = useState<number>(1.5)
+  const [emiPlaying, setEmiPlaying] = useState<boolean>(false)
+  const [inducedEmf, setInducedEmf] = useState<number>(0)
+  const prevMagPosRef = useRef<number>(-0.4)
+
+  const [genParams, setGenParams] = useState<GeneratorParams>({
+    N: 50,
+    B: 0.8,
+    A: 0.2,
+    omega: 3,
+  })
+  const [genAngleDeg, setGenAngleDeg] = useState<number>(0)
+  const [genPlaying, setGenPlaying] = useState<boolean>(true)
+  const genReadout = useMemo(
+    () => computeGeneratorAtAngle(genParams, genAngleDeg),
+    [genParams, genAngleDeg],
+  )
 
   // Shared UI state
   const [resetTrigger, setResetTrigger] = useState<number>(0)
@@ -270,6 +306,48 @@ export function ThreeDLabPage() {
     }, 45)
     return () => window.clearInterval(id)
   }, [ethanePlaying, activeSim, ethaneSpeed])
+
+  // Update induced EMF deflection from magnet velocity & pole
+  useEffect(() => {
+    const delta = magnetPos - prevMagPosRef.current
+    prevMagPosRef.current = magnetPos
+    const sign = magnetPole === 'N' ? 1 : -1
+    if (Math.abs(delta) > 0.001) {
+      setInducedEmf(Math.max(-1, Math.min(1, delta * 24 * sign)))
+    }
+    const id = window.setTimeout(() => setInducedEmf(0), 260)
+    return () => window.clearTimeout(id)
+  }, [magnetPos, magnetPole])
+
+  // Auto-oscillate magnet when playing Faraday tab
+  useEffect(() => {
+    if (!emiPlaying || subject !== 'Physics' || physicsSim !== 'emi' || emiTab !== 'faraday') return
+    let dir = 1
+    const id = window.setInterval(() => {
+      setMagnetPos((pos) => {
+        const next = pos + dir * 0.04 * magnetSpeed
+        if (next >= 1) {
+          dir = -1
+          return 1
+        }
+        if (next <= -1) {
+          dir = 1
+          return -1
+        }
+        return next
+      })
+    }, 45)
+    return () => window.clearInterval(id)
+  }, [emiPlaying, subject, physicsSim, emiTab, magnetSpeed])
+
+  // Rotate AC generator coil at omega when playing
+  useEffect(() => {
+    if (!genPlaying || subject !== 'Physics' || physicsSim !== 'emi' || emiTab !== 'generator') return
+    const id = window.setInterval(() => {
+      setGenAngleDeg((deg) => (deg + genParams.omega * 1.4) % 360)
+    }, 45)
+    return () => window.clearInterval(id)
+  }, [genPlaying, subject, physicsSim, emiTab, genParams.omega])
 
   useEffect(() => {
     const onFsChange = () => {
@@ -1471,6 +1549,176 @@ export function ThreeDLabPage() {
     </div>
   )
 
+  const emiControls = (
+    <div className="space-y-3">
+      <div className="grid grid-cols-2 gap-1.5 rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] p-1 dark:border-[#344139] dark:bg-[#111815]">
+        {(
+          [
+            { id: 'faraday', label: 'Magnet & Coil' },
+            { id: 'generator', label: 'AC Generator' },
+          ] as Array<{ id: EmiTab; label: string }>
+        ).map((t) => {
+          const active = emiTab === t.id
+          return (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => setEmiTab(t.id)}
+              className={`cursor-pointer rounded-md py-1.5 text-xs font-semibold transition-colors ${
+                active
+                  ? 'bg-[#087F70] text-white dark:bg-[#20A889] dark:text-[#111815]'
+                  : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+              }`}
+            >
+              {t.label}
+            </button>
+          )
+        })}
+      </div>
+
+      {emiTab === 'faraday' ? (
+        <>
+          <div className="grid grid-cols-2 gap-1.5">
+            {(['N', 'S'] as const).map((p) => (
+              <button
+                key={p}
+                type="button"
+                onClick={() => setMagnetPole(p)}
+                className={`cursor-pointer rounded-lg border py-1.5 text-xs font-semibold transition-colors ${
+                  magnetPole === p
+                    ? 'border-[#087F70] bg-[#087F70] text-white dark:border-[#20A889] dark:bg-[#20A889] dark:text-[#111815]'
+                    : 'border-[#D5DFD9] bg-[#F8FAF8] text-[#171B1A] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2]'
+                }`}
+              >
+                {p}-pole facing coil
+              </button>
+            ))}
+          </div>
+
+          <div className="space-y-2.5 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-3 text-xs dark:border-[#344139] dark:bg-[#111815]">
+            <div>
+              <div className="flex justify-between">
+                <span className="text-[#434D48] dark:text-[#AAB7AE]">Move magnet</span>
+                <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                  {magnetPos > 0.2 ? 'Inside coil' : magnetPos < -0.4 ? 'Outside' : 'Entering'}
+                </span>
+              </div>
+              <input
+                type="range"
+                min={-1}
+                max={1}
+                step={0.04}
+                value={magnetPos}
+                onChange={(e) => {
+                  setEmiPlaying(false)
+                  setMagnetPos(Number(e.target.value))
+                }}
+                aria-label="Magnet position"
+                className="mt-1 w-full accent-[#087F70] dark:accent-[#20A889]"
+              />
+            </div>
+            <div>
+              <div className="flex justify-between">
+                <span className="text-[#434D48] dark:text-[#AAB7AE]">Speed</span>
+                <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{magnetSpeed.toFixed(1)}×</span>
+              </div>
+              <input
+                type="range"
+                min={0.5}
+                max={3}
+                step={0.5}
+                value={magnetSpeed}
+                onChange={(e) => setMagnetSpeed(Number(e.target.value))}
+                aria-label="Magnet speed"
+                className="mt-1 w-full accent-[#087F70] dark:accent-[#20A889]"
+              />
+            </div>
+            <button
+              type="button"
+              onClick={() => setEmiPlaying((p) => !p)}
+              className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-[#087F70] px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-[#06695C] dark:bg-[#20A889] dark:text-[#111815]"
+            >
+              {emiPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+              <span>{emiPlaying ? 'Pause motion' : 'Auto move magnet'}</span>
+            </button>
+          </div>
+
+          <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
+            {FARADAY_NOTE}
+          </p>
+        </>
+      ) : (
+        <>
+          <div className="flex items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={() => setGenPlaying((p) => !p)}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#087F70] px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-[#06695C] dark:bg-[#20A889] dark:text-[#111815]"
+            >
+              {genPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+              <span>{genPlaying ? 'Pause' : 'Play'}</span>
+            </button>
+            <div className="flex gap-1.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setGenPlaying(false)
+                  setGenAngleDeg(0)
+                }}
+                className="cursor-pointer rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] px-2 py-1 text-[11px] font-semibold text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2]"
+              >
+                0° (Zero)
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setGenPlaying(false)
+                  setGenAngleDeg(90)
+                }}
+                className="cursor-pointer rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] px-2 py-1 text-[11px] font-semibold text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2]"
+              >
+                90° (Max)
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-2.5 text-[11px] dark:border-[#344139] dark:bg-[#111815]">
+            <label>
+              <span className="flex justify-between text-[#434D48] dark:text-[#AAB7AE]">
+                <span>N</span><strong className="text-[#171B1A] dark:text-[#F1F5F2]">{genParams.N}</strong>
+              </span>
+              <input type="range" min={10} max={200} step={10} value={genParams.N} onChange={(e) => setGenParams((p) => ({ ...p, N: Number(e.target.value) }))} className="mt-1 w-full accent-[#087F70] dark:accent-[#20A889]" />
+            </label>
+            <label>
+              <span className="flex justify-between text-[#434D48] dark:text-[#AAB7AE]">
+                <span>B (T)</span><strong className="text-[#171B1A] dark:text-[#F1F5F2]">{genParams.B.toFixed(1)}</strong>
+              </span>
+              <input type="range" min={0.2} max={2} step={0.2} value={genParams.B} onChange={(e) => setGenParams((p) => ({ ...p, B: Number(e.target.value) }))} className="mt-1 w-full accent-[#087F70] dark:accent-[#20A889]" />
+            </label>
+            <label>
+              <span className="flex justify-between text-[#434D48] dark:text-[#AAB7AE]">
+                <span>A (m²)</span><strong className="text-[#171B1A] dark:text-[#F1F5F2]">{genParams.A.toFixed(2)}</strong>
+              </span>
+              <input type="range" min={0.05} max={0.5} step={0.05} value={genParams.A} onChange={(e) => setGenParams((p) => ({ ...p, A: Number(e.target.value) }))} className="mt-1 w-full accent-[#087F70] dark:accent-[#20A889]" />
+            </label>
+            <label>
+              <span className="flex justify-between text-[#434D48] dark:text-[#AAB7AE]">
+                <span>ω (rad/s)</span><strong className="text-[#171B1A] dark:text-[#F1F5F2]">{genParams.omega}</strong>
+              </span>
+              <input type="range" min={1} max={8} step={1} value={genParams.omega} onChange={(e) => setGenParams((p) => ({ ...p, omega: Number(e.target.value) }))} className="mt-1 w-full accent-[#087F70] dark:accent-[#20A889]" />
+            </label>
+          </div>
+
+          <EmiGraphs params={genParams} angleDeg={genAngleDeg} isDark={isDark} />
+
+          <p className="text-[11px] font-medium text-[#434D48] dark:text-[#AAB7AE]">
+            {classifyCoilAngle(genAngleDeg)} · ε₀ = {genReadout.maxEmf.toFixed(1)} V (emf = NBAω sin ωt)
+          </p>
+        </>
+      )}
+    </div>
+  )
+
   return (
     <AppShell title="3D Lab" hideDefaultHeader hideFloatingFab>
       <div className="mt-3 space-y-3">
@@ -1507,6 +1755,17 @@ export function ThreeDLabPage() {
                   }`}
                 >
                   Field of Current
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPhysicsSim('emi')}
+                  className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                    physicsSim === 'emi'
+                      ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                      : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+                  }`}
+                >
+                  EMI &amp; AC Gen
                 </button>
               </div>
             )}
@@ -1663,13 +1922,24 @@ export function ThreeDLabPage() {
                         q = {magParams.q > 0 ? `+${magParams.q}` : magParams.q} · θ = {magParams.thetaDeg}° · r = {magReadout.radius.toFixed(2)} · T = {magReadout.period.toFixed(2)}
                       </p>
                     </>
-                  ) : (
+                  ) : physicsSim === 'current' ? (
                     <>
                       <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
                         Magnetic Field of Current · {curParams.tab === 'straight' ? 'Straight wire' : curParams.tab === 'loop' ? 'Circular loop' : 'Solenoid'}
                       </p>
                       <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
                         {curReadout.formula} · B = {curReadout.formatted}
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                        {emiTab === 'faraday' ? 'Faraday & Lenz Law' : 'AC Generator'}
+                      </p>
+                      <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                        {emiTab === 'faraday'
+                          ? `${magnetPole}-pole facing coil · galvanometer live deflection`
+                          : `emf = ${genReadout.emf.toFixed(1)} V · ${classifyCoilAngle(genAngleDeg)}`}
                       </p>
                     </>
                   )}
@@ -1741,10 +2011,22 @@ export function ThreeDLabPage() {
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
                     />
-                  ) : (
+                  ) : physicsSim === 'current' ? (
                     <CurrentFieldCanvas
                       params={curParams}
                       playing={curPlaying}
+                      isDark={isDark}
+                      resetTrigger={resetTrigger}
+                      autoRotate={autoRotate}
+                    />
+                  ) : (
+                    <EmiCanvas
+                      tab={emiTab}
+                      magnetPole={magnetPole}
+                      magnetPos={magnetPos}
+                      inducedEmf={inducedEmf}
+                      genParams={genParams}
+                      angleDeg={genAngleDeg}
                       isDark={isDark}
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
@@ -1760,7 +2042,11 @@ export function ThreeDLabPage() {
             </div>
 
             <aside className="hidden min-h-0 overflow-y-auto rounded-xl border border-[#D5DFD9] bg-white p-3.5 lg:col-span-4 lg:block dark:border-[#344139] dark:bg-[#19221E]">
-              {physicsSim === 'charge' ? magneticControls : currentFieldControls}
+              {physicsSim === 'charge'
+                ? magneticControls
+                : physicsSim === 'current'
+                  ? currentFieldControls
+                  : emiControls}
             </aside>
 
             <div className="rounded-xl border border-[#D5DFD9] bg-white lg:hidden dark:border-[#344139] dark:bg-[#19221E]">
@@ -1777,7 +2063,11 @@ export function ThreeDLabPage() {
                   <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
                     {physicsSim === 'charge'
                       ? `${magReadout.pathType} · r = ${magReadout.radius.toFixed(2)} · pitch = ${magReadout.pitch.toFixed(2)}`
-                      : `${curReadout.formula} · B = ${curReadout.formatted}`}
+                      : physicsSim === 'current'
+                        ? `${curReadout.formula} · B = ${curReadout.formatted}`
+                        : emiTab === 'faraday'
+                          ? `Faraday · ${magnetPole}-pole`
+                          : `AC Gen · emf = ${genReadout.emf.toFixed(1)} V`}
                   </p>
                 </div>
                 {mobileSheetOpen ? (
@@ -1788,7 +2078,11 @@ export function ThreeDLabPage() {
               </button>
               {mobileSheetOpen && (
                 <div className="border-t border-[#D5DFD9] p-4 dark:border-[#344139]">
-                  {physicsSim === 'charge' ? magneticControls : currentFieldControls}
+                  {physicsSim === 'charge'
+                    ? magneticControls
+                    : physicsSim === 'current'
+                      ? currentFieldControls
+                      : emiControls}
                 </div>
               )}
             </div>

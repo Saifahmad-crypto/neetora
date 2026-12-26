@@ -40,10 +40,11 @@ export type LabSimKey =
   | 'kinetic-theory'
   | 'bernoulli'
   | 'lcr'
-  // Biology (3)
+  // Biology (4)
   | 'dna'
   | 'cell-division'
   | 'muscle-contraction'
+  | 'nerve-impulse'
 
 export interface LabCatalogEntry {
   id: LabSimKey
@@ -65,6 +66,7 @@ export const LAB_UNITS: { subject: 'Chemistry' | 'Physics' | 'Biology'; unit: st
   { subject: 'Biology', unit: 'Molecular Basis of Inheritance' },
   { subject: 'Biology', unit: 'Cell Cycle and Cell Division' },
   { subject: 'Biology', unit: 'Locomotion and Movement' },
+  { subject: 'Biology', unit: 'Neural Control and Coordination' },
 ]
 
 export const LAB_CATALOG: LabCatalogEntry[] = [
@@ -426,6 +428,15 @@ export const LAB_CATALOG: LabCatalogEntry[] = [
     subtitle: 'Muscle → sarcomere zoom, sliding filament, cross-bridge cycle & A/I/H bands',
     classLevel: '11',
     keywords: ['muscle', 'sarcomere', 'actin', 'myosin', 'troponin', 'tropomyosin', 'cross bridge', 'z line', 'm line', 'a band', 'i band', 'h zone', 'biology'],
+  },
+  {
+    id: 'nerve-impulse',
+    subject: 'Biology',
+    unit: 'Neural Control and Coordination',
+    title: 'Nerve Impulse',
+    subtitle: 'Neuron, Na⁺/K⁺ pump, action potential, saltatory conduction & synapse',
+    classLevel: '11',
+    keywords: ['neuron', 'nerve', 'axon', 'myelin', 'ranvier', 'synapse', 'neurotransmitter', 'action potential', 'depolarisation', 'pump', 'biology'],
   },
 ]
 

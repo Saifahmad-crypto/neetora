@@ -478,6 +478,12 @@ const BioAtlasMuscleView = lazy(() =>
   })),
 )
 
+const BioAtlasNerveView = lazy(() =>
+  import('../components/lab/bio/BioAtlasNerveView').then((m) => ({
+    default: m.BioAtlasNerveView,
+  })),
+)
+
 const LcrCanvas = lazy(() =>
   import('../components/lab/LcrCanvas').then((m) => ({
     default: m.LcrCanvas,
@@ -6206,6 +6212,15 @@ export function ThreeDLabPage() {
                 />
               ) : selectedLabKey === 'muscle-contraction' ? (
                 <BioAtlasMuscleView
+                  labStyle={labStyle}
+                  onStyleChange={handleLabStyleChange}
+                  isDark={isDark}
+                  isFullscreen={isFullscreen}
+                  onToggleFullscreen={handleToggleFullscreen}
+                  onBackToGallery={backToGallery}
+                />
+              ) : selectedLabKey === 'nerve-impulse' ? (
+                <BioAtlasNerveView
                   labStyle={labStyle}
                   onStyleChange={handleLabStyleChange}
                   isDark={isDark}

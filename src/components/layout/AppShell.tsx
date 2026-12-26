@@ -873,11 +873,11 @@ export function AppShell({
         </nav>
       )}
       <StatusBanners />
-      <OnboardingTourModal />
+      {!location.pathname.startsWith('/3d-lab') && <OnboardingTourModal />}
       <ToastContainer />
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
       <KeyboardShortcutsModal />
-      <WhatsNewModal />
+      {!location.pathname.startsWith('/3d-lab') && <WhatsNewModal />}
       <InstallAppBanner />
       {!hideFloatingFab && <QuickStudyFab />}
       <BackToTopButton />

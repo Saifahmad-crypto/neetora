@@ -1,11 +1,20 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Home } from 'lucide-react'
+import { Home, Moon, Sun } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 export function NotFoundPage() {
   const cardRef = useRef<HTMLDivElement | null>(null)
   const [pupil, setPupil] = useState({ x: 0, y: 0 })
+  const [isDark, setIsDark] = useState(() =>
+    typeof document !== 'undefined' && document.documentElement.classList.contains('dark'),
+  )
+
+  const toggleTheme = () => {
+    const next = !isDark
+    setIsDark(next)
+    document.documentElement.classList.toggle('dark', next)
+  }
 
   useEffect(() => {
     const handleMove = (e: MouseEvent) => {
@@ -36,9 +45,19 @@ export function NotFoundPage() {
             <span className="h-2.5 w-2.5 rounded-full bg-[#E2DFD7] shadow-inner dark:bg-[#26302B]" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#E2DFD7] shadow-inner dark:bg-[#26302B]" />
           </div>
-          <span className="rounded-full bg-[#ECEAE4] px-3 py-1 text-[10px] font-medium text-slate-500 shadow-[inset_2px_2px_5px_#d5d3cc,inset_-2px_-2px_5px_#ffffff] dark:bg-[#121815] dark:text-slate-400 dark:shadow-none">
-            neetoraa / 404
-          </span>
+          <div className="flex items-center gap-2">
+            <span className="rounded-full bg-[#ECEAE4] px-3 py-1 text-[10px] font-medium text-slate-500 shadow-[inset_2px_2px_5px_#d5d3cc,inset_-2px_-2px_5px_#ffffff] dark:bg-[#121815] dark:text-slate-400 dark:shadow-none">
+              neetoraa / 404
+            </span>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label="Toggle theme"
+              className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-[#ECEAE4] text-slate-600 shadow-[3px_3px_6px_#d5d3cc,-3px_-3px_6px_#ffffff] transition active:shadow-[inset_2px_2px_4px_#d5d3cc,inset_-2px_-2px_4px_#ffffff] dark:bg-[#1D2521] dark:text-amber-300 dark:shadow-[3px_3px_6px_#080b0a,-3px_-3px_6px_#2c3832]"
+            >
+              {isDark ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
+            </button>
+          </div>
         </div>
 
         {/* Extruded 4 0 4 with draggable googly-eye 0 */}

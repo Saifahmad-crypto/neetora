@@ -32,6 +32,7 @@ export type LabSimKey =
   | 'pn'
   | 'photoelectric'
   | 'bohr'
+  | 'projectile'
 
 export interface LabCatalogEntry {
   id: LabSimKey
@@ -284,6 +285,15 @@ export const LAB_CATALOG: LabCatalogEntry[] = [
     subtitle: 'Ring, disc, solid & hollow sphere rolling race',
     classLevel: '11',
     keywords: ['rotational', 'rolling', 'moment of inertia', 'ring', 'disc', 'sphere', 'incline'],
+  },
+  {
+    id: 'projectile',
+    subject: 'Physics',
+    unit: 'Mechanics & Modern',
+    title: 'Projectile & Circular Motion',
+    subtitle: 'Range, height, velocity components & string-cut tangent',
+    classLevel: '11',
+    keywords: ['projectile', 'range', 'height', 'circular', 'centripetal', 'tangent', 'string cut'],
   },
   {
     id: 'pn',

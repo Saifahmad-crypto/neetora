@@ -12,6 +12,12 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { useTheme } from '../context/ThemeContext'
+import {
+  CIRCULAR_NOTE,
+  PROJECTILE_NOTE,
+  computeProjectile,
+  type ProjectileTab,
+} from '../data/physics/projectileData'
 import { PhotoelectricGraphs } from '../components/lab/PhotoelectricGraphs'
 import {
   PHOTOELECTRIC_METALS,
@@ -372,6 +378,12 @@ const BohrCanvas = lazy(() =>
   })),
 )
 
+const ProjectileCanvas = lazy(() =>
+  import('../components/lab/ProjectileCanvas').then((m) => ({
+    default: m.ProjectileCanvas,
+  })),
+)
+
 type LabSubject = 'Chemistry' | 'Physics' | 'Biology'
 type SimulatorId =
   | 'vsepr'
@@ -655,6 +667,7 @@ export function ThreeDLabPage() {
     | 'pn'
     | 'photoelectric'
     | 'bohr'
+    | 'projectile'
   >('charge')
 
   // Physics: Photoelectric Effect state
@@ -684,6 +697,22 @@ export function ThreeDLabPage() {
   const bohrReadout = useMemo(
     () => computeBohrTransition(bohrNi, bohrNf),
     [bohrNi, bohrNf],
+  )
+
+  // Physics: Projectile & Circular Motion state
+  const [projTab, setProjTab] = useState<ProjectileTab>('projectile')
+  const [projSpeed, setProjSpeed] = useState<number>(22)
+  const [projAngle, setProjAngle] = useState<number>(45)
+  const [projG, setProjG] = useState<number>(9.8)
+  const [projTime, setProjTime] = useState<number>(1.0)
+  const [circAngle, setCircAngle] = useState<number>(0)
+  const [circCut, setCircCut] = useState<boolean>(false)
+  const [circCutTime, setCircCutTime] = useState<number>(0)
+  const [projPlaying, setProjPlaying] = useState<boolean>(true)
+  const [projPlaySpeed, setProjPlaySpeed] = useState<0.5 | 1 | 1.5>(1)
+  const projReadout = useMemo(
+    () => computeProjectile(projSpeed, projAngle, projG),
+    [projSpeed, projAngle, projG],
   )
 
   // Physics: PN Junction state
@@ -1073,6 +1102,24 @@ export function ThreeDLabPage() {
     }, 45)
     return () => window.clearInterval(id)
   }, [bohrPlaying, subject, physicsSim, bohrSpeed])
+
+  // Animate Projectile & Circular Motion
+  useEffect(() => {
+    if (!projPlaying || subject !== 'Physics' || physicsSim !== 'projectile') return
+    const id = window.setInterval(() => {
+      if (projTab === 'projectile') {
+        setProjTime((t) => {
+          const next = t + 0.055 * projPlaySpeed
+          return next > projReadout.timeOfFlight ? 0 : next
+        })
+      } else if (!circCut) {
+        setCircAngle((a) => (a + 0.055 * projPlaySpeed) % (Math.PI * 2))
+      } else {
+        setCircCutTime((t) => Math.min(2.2, t + 0.045 * projPlaySpeed))
+      }
+    }, 45)
+    return () => window.clearInterval(id)
+  }, [projPlaying, subject, physicsSim, projTab, projPlaySpeed, projReadout.timeOfFlight, circCut])
 
   // Update induced EMF deflection from magnet velocity & pole
   useEffect(() => {
@@ -4957,6 +5004,144 @@ export function ThreeDLabPage() {
     </div>
   )
 
+  const projectileControls = (
+    <div className="space-y-3">
+      {/* Projectile / Circular tabs */}
+      <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-1 dark:border-[#344139] dark:bg-[#111815]">
+        {(['projectile', 'circular'] as const).map((t) => (
+          <button
+            key={t}
+            type="button"
+            onClick={() => {
+              setProjTab(t)
+              setCircCut(false)
+              setCircCutTime(0)
+            }}
+            className={`cursor-pointer rounded-lg py-1.5 text-xs font-semibold capitalize transition-colors ${
+              projTab === t
+                ? 'bg-[#087F70] text-white dark:bg-[#20A889] dark:text-[#111815]'
+                : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+            }`}
+          >
+            {t === 'projectile' ? 'Projectile' : 'Circular Motion'}
+          </button>
+        ))}
+      </div>
+
+      {/* Play / Pause / Speed */}
+      <div className="flex items-center justify-between gap-2 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-2 dark:border-[#344139] dark:bg-[#111815]">
+        <button
+          type="button"
+          onClick={() => setProjPlaying((p) => !p)}
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#087F70] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#06695C] dark:bg-[#20A889] dark:text-[#111815]"
+        >
+          {projPlaying ? <Pause className="h-3.5 w-3.5" aria-hidden="true" /> : <Play className="h-3.5 w-3.5" aria-hidden="true" />}
+          <span>{projPlaying ? 'Pause' : 'Play'}</span>
+        </button>
+        <div className="flex items-center gap-1">
+          {([0.5, 1, 1.5] as const).map((sp) => (
+            <button
+              key={sp}
+              type="button"
+              onClick={() => setProjPlaySpeed(sp)}
+              className={`cursor-pointer rounded-md px-2 py-1 text-[11px] font-semibold transition-colors ${
+                projPlaySpeed === sp
+                  ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                  : 'text-[#434D48] dark:text-[#AAB7AE]'
+              }`}
+            >
+              {sp}×
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {projTab === 'projectile' ? (
+        <>
+          <div className="space-y-2 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-2.5 dark:border-[#344139] dark:bg-[#111815]">
+            <label className="block">
+              <div className="mb-0.5 flex justify-between text-[11px]">
+                <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">Launch angle (θ)</span>
+                <span className="font-semibold text-[#087F70] dark:text-[#20A889]">{projAngle}°</span>
+              </div>
+              <input type="range" min={10} max={85} step={1} value={projAngle} onChange={(e) => { setProjAngle(Number(e.target.value)); setProjTime(0) }} className="w-full accent-[#087F70] dark:accent-[#20A889]" />
+            </label>
+            <label className="block">
+              <div className="mb-0.5 flex justify-between text-[11px]">
+                <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">Speed (u)</span>
+                <span className="font-semibold text-[#087F70] dark:text-[#20A889]">{projSpeed} m/s</span>
+              </div>
+              <input type="range" min={10} max={40} step={1} value={projSpeed} onChange={(e) => { setProjSpeed(Number(e.target.value)); setProjTime(0) }} className="w-full accent-[#087F70] dark:accent-[#20A889]" />
+            </label>
+            <label className="block">
+              <div className="mb-0.5 flex justify-between text-[11px]">
+                <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">Gravity (g)</span>
+                <span className="font-semibold text-[#087F70] dark:text-[#20A889]">{projG.toFixed(1)} m/s²</span>
+              </div>
+              <input type="range" min={1.6} max={20} step={0.2} value={projG} onChange={(e) => { setProjG(Number(e.target.value)); setProjTime(0) }} className="w-full accent-[#087F70] dark:accent-[#20A889]" />
+            </label>
+          </div>
+
+          <dl className="divide-y divide-[#D5DFD9] rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] text-[11px] dark:divide-[#344139] dark:border-[#344139] dark:bg-[#111815]">
+            <div className="flex items-center justify-between px-3 py-1.5">
+              <dt className="text-[#434D48] dark:text-[#AAB7AE]">Range (R)</dt>
+              <dd className="font-semibold text-[#087F70] dark:text-[#20A889]">{projReadout.range.toFixed(1)} m</dd>
+            </div>
+            <div className="flex items-center justify-between px-3 py-1.5">
+              <dt className="text-[#434D48] dark:text-[#AAB7AE]">Max height (H)</dt>
+              <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{projReadout.maxHeight.toFixed(1)} m</dd>
+            </div>
+            <div className="flex items-center justify-between px-3 py-1.5">
+              <dt className="text-[#434D48] dark:text-[#AAB7AE]">Time of flight (T)</dt>
+              <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{projReadout.timeOfFlight.toFixed(2)} s</dd>
+            </div>
+          </dl>
+
+          <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
+            {PROJECTILE_NOTE}
+          </p>
+        </>
+      ) : (
+        <>
+          <button
+            type="button"
+            onClick={() => {
+              if (!circCut) {
+                setCircCut(true)
+                setCircCutTime(0)
+              } else {
+                setCircCut(false)
+                setCircCutTime(0)
+              }
+            }}
+            className={`w-full cursor-pointer rounded-lg border py-2 text-xs font-semibold transition-colors ${
+              circCut
+                ? 'border-[#087F70] bg-[#D9F0E8] text-[#087F70] dark:border-[#20A889] dark:bg-[#173D33] dark:text-[#20A889]'
+                : 'border-[#B4652A] bg-[#B4652A] text-white hover:opacity-90 dark:border-[#E09A63] dark:bg-[#E09A63] dark:text-[#111815]'
+            }`}
+          >
+            {circCut ? 'Reattach String' : 'Cut String'}
+          </button>
+
+          <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+            <span className="inline-flex items-center gap-1">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#B4652A] dark:bg-[#E09A63]" />
+              <span>Velocity (v, tangent)</span>
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#087F70] dark:bg-[#20A889]" />
+              <span>Centripetal (a_c, inward)</span>
+            </span>
+          </div>
+
+          <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
+            {CIRCULAR_NOTE}
+          </p>
+        </>
+      )}
+    </div>
+  )
+
   return (
     <AppShell title="3D Lab" hideDefaultHeader hideFloatingFab>
       <div className="mt-3 space-y-3">
@@ -5101,13 +5286,26 @@ export function ThreeDLabPage() {
                         KEmax = hν − φ₀ = {peReadout.keMaxEv.toFixed(2)} eV · V₀ = {peReadout.stoppingPotentialV.toFixed(2)} V
                       </p>
                     </>
-                  ) : (
+                  ) : physicsSim === 'bohr' ? (
                     <>
                       <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
                         Bohr Model (Hydrogen) · n = {bohrNi} → {bohrNf}
                       </p>
                       <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
                         {bohrReadout.seriesName} ({bohrReadout.region}) · ΔE = {bohrReadout.deltaEEv.toFixed(2)} eV · λ = {Math.round(bohrReadout.wavelengthNm)} nm
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                        {projTab === 'projectile'
+                          ? `Projectile Motion · θ = ${projAngle}°, u = ${projSpeed} m/s`
+                          : `Circular Motion · ${circCut ? 'String Cut (Tangent)' : 'Centripetal Force'}`}
+                      </p>
+                      <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                        {projTab === 'projectile'
+                          ? `R = ${projReadout.range.toFixed(1)} m · H = ${projReadout.maxHeight.toFixed(1)} m · g = ${projG.toFixed(1)} m/s²`
+                          : 'v tangent · a_c toward centre'}
                       </p>
                     </>
                   )}
@@ -5277,12 +5475,26 @@ export function ThreeDLabPage() {
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
                     />
-                  ) : (
+                  ) : physicsSim === 'bohr' ? (
                     <BohrCanvas
                       nInitial={bohrNi}
                       nFinal={bohrNf}
                       jumpProgress={bohrJump}
                       orbitPhase={bohrOrbitPhase}
+                      isDark={isDark}
+                      resetTrigger={resetTrigger}
+                      autoRotate={autoRotate}
+                    />
+                  ) : (
+                    <ProjectileCanvas
+                      tab={projTab}
+                      speed={projSpeed}
+                      angleDeg={projAngle}
+                      gravity={projG}
+                      projTime={projTime}
+                      circAngle={circAngle}
+                      stringCut={circCut}
+                      cutTime={circCutTime}
                       isDark={isDark}
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
@@ -5334,7 +5546,9 @@ export function ThreeDLabPage() {
                                 ? pnControls
                                 : physicsSim === 'photoelectric'
                                   ? photoelectricControls
-                                  : bohrControls}
+                                  : physicsSim === 'bohr'
+                                    ? bohrControls
+                                    : projectileControls}
             </aside>
 
             <div className="rounded-xl border border-[#D5DFD9] bg-white lg:hidden dark:border-[#344139] dark:bg-[#19221E]">
@@ -5377,7 +5591,11 @@ export function ThreeDLabPage() {
                                         : `Rectifier · ${pnMode}`
                                       : physicsSim === 'photoelectric'
                                         ? `PE · KE = ${peReadout.keMaxEv.toFixed(2)} eV`
-                                        : `Bohr · ${bohrReadout.seriesName}`}
+                                        : physicsSim === 'bohr'
+                                          ? `Bohr · ${bohrReadout.seriesName}`
+                                          : projTab === 'projectile'
+                                            ? `Proj · R = ${projReadout.range.toFixed(1)} m`
+                                            : `Circular · ${circCut ? 'Cut' : 'Orbiting'}`}
                   </p>
                 </div>
                 {mobileSheetOpen ? (
@@ -5408,7 +5626,9 @@ export function ThreeDLabPage() {
                                     ? pnControls
                                     : physicsSim === 'photoelectric'
                                       ? photoelectricControls
-                                      : bohrControls}
+                                      : physicsSim === 'bohr'
+                                        ? bohrControls
+                                        : projectileControls}
                 </div>
               )}
             </div>

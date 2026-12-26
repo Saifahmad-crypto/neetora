@@ -1,32 +1,34 @@
-# React + TypeScript + Vite
+# NEETORA
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A NEET preparation platform built with React, TypeScript, Vite, Tailwind CSS, Three.js, and Supabase.
 
-Currently, two official plugins are available:
+## Key Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **3D Lab (`/3d-lab`):**
+  - **Biology Digital Anatomy Atlas:** 26+ meshopt/WebP-compressed GLB models (Human Heart, Brain, Lungs, Kidney, Human & Plant Cells, Digestive System, Ear, Skin, Blood Cells, Chloroplast, Cell Membrane, Bacteria, Virus, Skeleton, Spine, Muscles, etc.) plus procedural simulators (DNA, Cell Division, Muscle Contraction, Nerve Impulse).
+  - **Physics & Chemistry Simulators:** 36+ interactive Three.js simulators with **Realistic**, **Cartoon**, and **Neon** styles.
+  - **Touch-First Controls:** 1-finger rotate, 2-finger pinch-zoom & pan, Labels on/off toggle, Previous/Next structure navigation, and Continue Learning.
+- **Practice & Mocks:** NCERT Practice, PYQ Practice, Practice Sheets, Mock Tests, BioHack / PhyHack / ChemHack, and Friend Battle.
+- **Track & Revise:** Study Planner, Analytics, Revision Centre, Notes & Formulas, Backlog Manager, NEET Toolkit, and Leaderboard.
+- **AI NEET Tutor:** Interactive doubt-solving assistant.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend:** React 19, TypeScript, Vite, Tailwind CSS, Framer Motion, Lucide React
+- **3D:** Three.js (`OrbitControls`, `GLTFLoader`, `MeshoptDecoder`, `RoomEnvironment`)
+- **Backend & Auth:** Supabase
+- **Testing:** Vitest, Playwright
 
-## Expanding the Oxlint configuration
+## Local Development
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Build & Test
+
+```bash
+npm run build   # TypeScript check, Vite client + SSR build, and route prerendering
+npm test        # Run Vitest unit tests
+```

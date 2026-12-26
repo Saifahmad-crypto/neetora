@@ -38,6 +38,7 @@ export type LabSimKey =
   | 'capacitor'
   | 'em-waves'
   | 'kinetic-theory'
+  | 'bernoulli'
 
 export interface LabCatalogEntry {
   id: LabSimKey
@@ -344,6 +345,15 @@ export const LAB_CATALOG: LabCatalogEntry[] = [
     subtitle: 'Gas particles in a box, T/V/n sliders, pressure & vrms = √(3RT/M)',
     classLevel: '11',
     keywords: ['kinetic theory', 'ktg', 'gas', 'maxwell', 'boltzmann', 'vrms', 'pressure', 'temperature', 'ideal gas'],
+  },
+  {
+    id: 'bernoulli',
+    subject: 'Physics',
+    unit: 'Mechanics & Modern',
+    title: 'Bernoulli',
+    subtitle: 'Pipe flow, changing width & height, pressure tubes & continuity',
+    classLevel: '11',
+    keywords: ['bernoulli', 'fluid', 'continuity', 'pipe', 'pressure', 'venturi', 'streamline', 'ideal fluid'],
   },
   {
     id: 'pn',

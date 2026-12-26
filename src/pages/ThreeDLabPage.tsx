@@ -12,6 +12,11 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { useTheme } from '../context/ThemeContext'
+import {
+  BERNOULLI_NOTE,
+  computeBernoulli,
+  type BernoulliParams,
+} from '../data/physics/bernoulliData'
 import { KineticSpeedGraph } from '../components/lab/KineticSpeedGraph'
 import {
   GAS_PRESETS,
@@ -441,6 +446,12 @@ const KineticTheoryCanvas = lazy(() =>
   })),
 )
 
+const BernoulliCanvas = lazy(() =>
+  import('../components/lab/BernoulliCanvas').then((m) => ({
+    default: m.BernoulliCanvas,
+  })),
+)
+
 type LabSubject = 'Chemistry' | 'Physics' | 'Biology'
 type SimulatorId =
   | 'vsepr'
@@ -730,6 +741,7 @@ export function ThreeDLabPage() {
     | 'capacitor'
     | 'em-waves'
     | 'kinetic-theory'
+    | 'bernoulli'
   >('charge')
 
   // Physics: Photoelectric Effect state
@@ -825,6 +837,17 @@ export function ThreeDLabPage() {
   const [ktgPlaying, setKtgPlaying] = useState<boolean>(true)
   const [ktgSpeed, setKtgSpeed] = useState<0.5 | 1 | 1.5>(1)
   const ktgReadout = useMemo(() => computeKineticReadout(ktgParams), [ktgParams])
+
+  // Physics: Bernoulli state
+  const [bernParams, setBernParams] = useState<BernoulliParams>({
+    r1Cm: 7.5,
+    r2Cm: 4.5,
+    h2M: 1.0,
+    v1Ms: 1.5,
+  })
+  const [bernPlaying, setBernPlaying] = useState<boolean>(true)
+  const [bernSpeed, setBernSpeed] = useState<0.5 | 1 | 1.5>(1)
+  const bernReadout = useMemo(() => computeBernoulli(bernParams), [bernParams])
 
   // Physics: PN Junction state
   const [pnMode, setPnMode] = useState<PnMode>('diode')
@@ -5856,6 +5879,144 @@ export function ThreeDLabPage() {
     </div>
   )
 
+  const bernoulliControls = (
+    <div className="space-y-3.5 text-xs">
+      {/* Play / Pause & Speed */}
+      <div className="flex items-center justify-between gap-2">
+        <button
+          type="button"
+          onClick={() => setBernPlaying((p) => !p)}
+          className="cursor-pointer rounded-lg border border-[#D5DFD9] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#171B1A] transition hover:border-[#087F70] dark:border-[#344139] dark:bg-[#131A17] dark:text-[#F1F5F2] dark:hover:border-[#20A889]"
+        >
+          {bernPlaying ? 'Pause' : 'Play'}
+        </button>
+        <div className="flex gap-1 rounded-lg border border-[#D5DFD9] bg-[#F4F7F5] p-0.5 dark:border-[#344139] dark:bg-[#131A17]">
+          {([0.5, 1, 1.5] as const).map((sp) => (
+            <button
+              key={sp}
+              type="button"
+              onClick={() => setBernSpeed(sp)}
+              className={`cursor-pointer rounded-md px-2 py-1 text-[11px] font-medium transition ${
+                bernSpeed === sp
+                  ? 'bg-[#087F70] text-white dark:bg-[#20A889] dark:text-[#0F1714]'
+                  : 'text-[#434D48] dark:text-[#AAB7AE]'
+              }`}
+            >
+              {sp}×
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Sliders */}
+      <div className="space-y-2.5">
+        <label className="block space-y-1">
+          <div className="flex justify-between text-[11px]">
+            <span className="text-[#434D48] dark:text-[#AAB7AE]">Radius 1 (r₁)</span>
+            <span className="font-semibold text-[#087F70] dark:text-[#20A889]">{bernParams.r1Cm.toFixed(1)} cm</span>
+          </div>
+          <input
+            type="range"
+            min={4}
+            max={10}
+            step={0.5}
+            value={bernParams.r1Cm}
+            onChange={(e) => setBernParams((p) => ({ ...p, r1Cm: Number(e.target.value) }))}
+            className="w-full accent-[#087F70] dark:accent-[#20A889]"
+          />
+        </label>
+
+        <label className="block space-y-1">
+          <div className="flex justify-between text-[11px]">
+            <span className="text-[#434D48] dark:text-[#AAB7AE]">Radius 2 (r₂)</span>
+            <span className="font-semibold text-[#087F70] dark:text-[#20A889]">{bernParams.r2Cm.toFixed(1)} cm</span>
+          </div>
+          <input
+            type="range"
+            min={2.5}
+            max={10}
+            step={0.5}
+            value={bernParams.r2Cm}
+            onChange={(e) => setBernParams((p) => ({ ...p, r2Cm: Number(e.target.value) }))}
+            className="w-full accent-[#087F70] dark:accent-[#20A889]"
+          />
+        </label>
+
+        <label className="block space-y-1">
+          <div className="flex justify-between text-[11px]">
+            <span className="text-[#434D48] dark:text-[#AAB7AE]">Height difference (h₂ − h₁)</span>
+            <span className="font-semibold text-[#087F70] dark:text-[#20A889]">{bernParams.h2M.toFixed(1)} m</span>
+          </div>
+          <input
+            type="range"
+            min={0}
+            max={3.0}
+            step={0.1}
+            value={bernParams.h2M}
+            onChange={(e) => setBernParams((p) => ({ ...p, h2M: Number(e.target.value) }))}
+            className="w-full accent-[#087F70] dark:accent-[#20A889]"
+          />
+        </label>
+
+        <label className="block space-y-1">
+          <div className="flex justify-between text-[11px]">
+            <span className="text-[#434D48] dark:text-[#AAB7AE]">Inlet speed (v₁)</span>
+            <span className="font-semibold text-[#087F70] dark:text-[#20A889]">{bernParams.v1Ms.toFixed(1)} m/s</span>
+          </div>
+          <input
+            type="range"
+            min={0.5}
+            max={3.5}
+            step={0.1}
+            value={bernParams.v1Ms}
+            onChange={(e) => setBernParams((p) => ({ ...p, v1Ms: Number(e.target.value) }))}
+            className="w-full accent-[#087F70] dark:accent-[#20A889]"
+          />
+        </label>
+      </div>
+
+      {/* Continuity & Bernoulli readouts */}
+      <dl className="divide-y divide-[#D5DFD9] rounded-lg border border-[#D5DFD9] bg-[#F4F7F5]/60 dark:divide-[#344139] dark:border-[#344139] dark:bg-[#131A17]">
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Flow rate (Q = A₁v₁)</dt>
+          <dd className="font-semibold text-[#087F70] dark:text-[#20A889]">{bernReadout.flowRateLs.toFixed(1)} L/s</dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Speed (v₁ → v₂)</dt>
+          <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+            {bernReadout.v1Ms.toFixed(2)} → {bernReadout.v2Ms.toFixed(2)} m/s
+          </dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Static pressure (P₁ → P₂)</dt>
+          <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+            {bernReadout.p1Kpa.toFixed(0)} → {bernReadout.p2Kpa.toFixed(0)} kPa
+          </dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">½ρv₂² / ρgh₂</dt>
+          <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+            {bernReadout.dynamic2Kpa.toFixed(1)} / {bernReadout.potential2Kpa.toFixed(1)} kPa
+          </dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Total head (const.)</dt>
+          <dd className="font-semibold text-[#B4652A] dark:text-[#E09A63]">{bernReadout.totalHeadKpa.toFixed(1)} kPa</dd>
+        </div>
+      </dl>
+
+      {bernReadout.cavitationNote && (
+        <p className="rounded-md border border-[#B4652A]/40 bg-[#F6E8DE] px-2.5 py-1.5 text-[10.5px] text-[#8F4E1E] dark:border-[#E09A63]/40 dark:bg-[#3A281C] dark:text-[#E09A63]">
+          Computed P₂ dropped below 0 kPa — clamped to 0 kPa (cavitation / low-pressure limit).
+        </p>
+      )}
+
+      <p className="text-[10.5px] leading-relaxed text-[#4A544F] dark:text-[#849188]">
+        {BERNOULLI_NOTE}
+      </p>
+    </div>
+  )
+
   return (
     <AppShell title="3D Lab" hideDefaultHeader hideFloatingFab>
       <div className="mt-3 space-y-3">
@@ -6058,13 +6219,22 @@ export function ThreeDLabPage() {
                         ν = {emReadout.freqLabel} · λ = {emReadout.wavelengthLabel} · E ⊥ B ⊥ +x
                       </p>
                     </>
-                  ) : (
+                  ) : physicsSim === 'kinetic-theory' ? (
                     <>
                       <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
                         Kinetic Theory · {ktgReadout.pressureKpa.toFixed(0)} kPa
                       </p>
                       <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
                         T = {ktgParams.temperatureK} K · V = {ktgParams.volumeL} L · vrms = {ktgReadout.vRms.toFixed(0)} m/s
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                        Bernoulli · Q = {bernReadout.flowRateLs.toFixed(1)} L/s
+                      </p>
+                      <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                        v₂ = {bernReadout.v2Ms.toFixed(2)} m/s · P₂ = {bernReadout.p2Kpa.toFixed(0)} kPa · Total = {bernReadout.totalHeadKpa.toFixed(0)} kPa
                       </p>
                     </>
                   )}
@@ -6293,11 +6463,20 @@ export function ThreeDLabPage() {
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
                     />
-                  ) : (
+                  ) : physicsSim === 'kinetic-theory' ? (
                     <KineticTheoryCanvas
                       params={ktgParams}
                       playing={ktgPlaying}
                       speedMul={ktgSpeed}
+                      isDark={isDark}
+                      resetTrigger={resetTrigger}
+                      autoRotate={autoRotate}
+                    />
+                  ) : (
+                    <BernoulliCanvas
+                      params={bernParams}
+                      playing={bernPlaying}
+                      speedMul={bernSpeed}
                       isDark={isDark}
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
@@ -6361,7 +6540,9 @@ export function ThreeDLabPage() {
                                             ? capacitorControls
                                             : physicsSim === 'em-waves'
                                               ? emWavesControls
-                                              : kineticTheoryControls}
+                                              : physicsSim === 'kinetic-theory'
+                                                ? kineticTheoryControls
+                                                : bernoulliControls}
             </aside>
 
             <div className="rounded-xl border border-[#D5DFD9] bg-white lg:hidden dark:border-[#344139] dark:bg-[#19221E]">
@@ -6418,7 +6599,9 @@ export function ThreeDLabPage() {
                                                     ? `Cap · ${capReadout.capacitancePf.toFixed(1)} pF`
                                                     : physicsSim === 'em-waves'
                                                       ? `EM · ${emReadout.band.name}`
-                                                      : `KTG · ${ktgReadout.pressureKpa.toFixed(0)} kPa`}
+                                                      : physicsSim === 'kinetic-theory'
+                                                        ? `KTG · ${ktgReadout.pressureKpa.toFixed(0)} kPa`
+                                                        : `Bernoulli · P₂ = ${bernReadout.p2Kpa.toFixed(0)} kPa`}
                   </p>
                 </div>
                 {mobileSheetOpen ? (
@@ -6461,7 +6644,9 @@ export function ThreeDLabPage() {
                                                 ? capacitorControls
                                                 : physicsSim === 'em-waves'
                                                   ? emWavesControls
-                                                  : kineticTheoryControls}
+                                                  : physicsSim === 'kinetic-theory'
+                                                    ? kineticTheoryControls
+                                                    : bernoulliControls}
                 </div>
               )}
             </div>

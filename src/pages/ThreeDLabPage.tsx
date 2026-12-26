@@ -12,6 +12,12 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { useTheme } from '../context/ThemeContext'
+import {
+  DNA_NOTE,
+  DNA_TABS,
+  type DnaPartInfo,
+  type DnaTab,
+} from '../data/biology/dnaData'
 import { LabStyleSwitcher } from '../components/lab/LabStyleSwitcher'
 import { readLabStyle, setActiveLabStyle, type LabStyle } from '../components/lab/labTheme'
 import { LcrResonanceGraph } from '../components/lab/LcrResonanceGraph'
@@ -460,6 +466,12 @@ const BernoulliCanvas = lazy(() =>
   })),
 )
 
+const DnaCanvas = lazy(() =>
+  import('../components/lab/DnaCanvas').then((m) => ({
+    default: m.DnaCanvas,
+  })),
+)
+
 const LcrCanvas = lazy(() =>
   import('../components/lab/LcrCanvas').then((m) => ({
     default: m.LcrCanvas,
@@ -570,6 +582,19 @@ export function ThreeDLabPage() {
     setLabStyle(next)
     setActiveLabStyle(next)
   }
+
+  // Biology: DNA simulator state
+  const [dnaTab, setDnaTab] = useState<DnaTab>('structure')
+  const [dnaStep, setDnaStep] = useState<number>(3)
+  const [dnaPlaying, setDnaPlaying] = useState<boolean>(false)
+  const [dnaSpeed, setDnaSpeed] = useState<0.5 | 1 | 1.5>(1)
+  const [dnaSelectedPart, setDnaSelectedPart] = useState<DnaPartInfo | null>(null)
+  const dnaTabConfig = useMemo(
+    () => DNA_TABS.find((t) => t.id === dnaTab) ?? DNA_TABS[0],
+    [dnaTab],
+  )
+  const dnaMaxStep = dnaTabConfig.steps.length - 1
+  const dnaCurrentStep = dnaTabConfig.steps[Math.min(dnaStep, dnaMaxStep)] ?? dnaTabConfig.steps[0]
   const [showHybrids, setShowHybrids] = useState<boolean>(true)
   const [showPOrbitals, setShowPOrbitals] = useState<boolean>(true)
   const [showSigma, setShowSigma] = useState<boolean>(true)
@@ -1294,6 +1319,16 @@ export function ThreeDLabPage() {
     }, 45)
     return () => window.clearInterval(id)
   }, [orbitPlaying, subject, physicsSim, orbitSpeed])
+
+  // Auto-step DNA process when playing (on non-structure tabs)
+  useEffect(() => {
+    if (!dnaPlaying || subject !== 'Biology' || dnaTab === 'structure') return
+    const delayMs = Math.round(1800 / dnaSpeed)
+    const id = window.setInterval(() => {
+      setDnaStep((s) => (s >= dnaMaxStep ? 0 : s + 1))
+    }, delayMs)
+    return () => window.clearInterval(id)
+  }, [dnaPlaying, subject, dnaTab, dnaSpeed, dnaMaxStep])
 
   // Animate EM Waves phase
   useEffect(() => {
@@ -6167,13 +6202,195 @@ export function ThreeDLabPage() {
               onSelectSim={selectLabSim}
             />
         {subject === 'Biology' ? (
-          <div className="rounded-xl border border-[#D5DFD9] bg-white p-8 text-center dark:border-[#344139] dark:bg-[#19221E]">
-            <p className="text-sm font-medium text-[#171B1A] dark:text-[#F1F5F2]">
-              No Biology models added yet.
-            </p>
-            <p className="mt-1 text-xs text-[#434D48] dark:text-[#AAB7AE]">
-              Switch to Chemistry or Physics to explore 3D simulators.
-            </p>
+          <div className="grid grid-cols-1 gap-3 lg:h-[calc(100svh-8.5rem)] lg:min-h-[460px] lg:max-h-[680px] lg:grid-cols-12">
+            <div
+              ref={canvasCardRef}
+              className={
+                isFullscreen
+                  ? 'fixed inset-0 z-50 flex flex-col overflow-hidden bg-[#F3F7F4] dark:bg-[#141C18]'
+                  : 'flex min-h-0 flex-col overflow-hidden rounded-xl border border-[#D5DFD9] bg-[#F3F7F4] lg:col-span-8 dark:border-[#344139] dark:bg-[#141C18]'
+              }
+            >
+              <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#D5DFD9] bg-white px-3.5 py-2 dark:border-[#344139] dark:bg-[#19221E]">
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                    DNA · {dnaTabConfig.label}
+                  </p>
+                  <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                    {dnaTabConfig.subtitle}
+                  </p>
+                </div>
+                <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5">
+                  <LabStyleSwitcher value={labStyle} onChange={handleLabStyleChange} />
+                  <button
+                    type="button"
+                    onClick={() => setResetTrigger((n) => n + 1)}
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] px-2.5 py-1 text-xs font-medium text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2]"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" />
+                    <span className="hidden sm:inline">Reset</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleToggleFullscreen}
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#D5DFD9] bg-[#F8FAF8] px-2.5 py-1 text-xs font-medium text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2]"
+                  >
+                    {isFullscreen ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
+                    <span className="hidden sm:inline">{isFullscreen ? 'Exit' : 'Full'}</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="relative min-h-[300px] flex-1">
+                <Suspense
+                  fallback={
+                    <div className="flex h-full items-center justify-center text-xs text-[#434D48] dark:text-[#AAB7AE]">
+                      Loading DNA 3D simulator...
+                    </div>
+                  }
+                >
+                  <DnaCanvas
+                    tab={dnaTab}
+                    step={Math.min(dnaStep, dnaMaxStep)}
+                    playing={dnaPlaying}
+                    speedMul={dnaSpeed}
+                    labStyle={labStyle}
+                    isDark={isDark}
+                    resetTrigger={resetTrigger}
+                    autoRotate={autoRotate}
+                    onSelectPart={setDnaSelectedPart}
+                  />
+                </Suspense>
+                {dnaSelectedPart && (
+                  <div className="pointer-events-auto absolute bottom-2.5 left-2.5 right-2.5 max-w-md rounded-lg border border-[#087F70]/40 bg-white/95 p-2.5 text-xs shadow-sm dark:border-[#20A889]/40 dark:bg-[#141C18]/95">
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="font-semibold text-[#087F70] dark:text-[#20A889]">{dnaSelectedPart.name}</p>
+                      <button
+                        type="button"
+                        onClick={() => setDnaSelectedPart(null)}
+                        className="cursor-pointer text-[11px] text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE]"
+                      >
+                        Close
+                      </button>
+                    </div>
+                    <p className="mt-0.5 text-[11px] leading-snug text-[#434D48] dark:text-[#C5D0C9]">
+                      {dnaSelectedPart.ncertLine}
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              <div className="flex shrink-0 items-center justify-between border-t border-[#D5DFD9] bg-white px-3.5 py-1.5 text-[11px] text-[#4A544F] dark:border-[#344139] dark:bg-[#19221E] dark:text-[#849188]">
+                <span>Tap any part to inspect · Drag to rotate</span>
+                <span>Class 12 · Ch. 6</span>
+              </div>
+            </div>
+
+            <aside className="min-h-0 overflow-y-auto rounded-xl border border-[#D5DFD9] bg-white p-3.5 lg:col-span-4 dark:border-[#344139] dark:bg-[#19221E]">
+              <div className="space-y-3.5 text-xs">
+                {/* 4 Tabs */}
+                <div className="grid grid-cols-2 gap-1 rounded-lg border border-[#D5DFD9] bg-[#F4F7F5] p-1 dark:border-[#344139] dark:bg-[#131A17]">
+                  {DNA_TABS.map((t) => (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => {
+                        setDnaTab(t.id)
+                        setDnaStep(t.id === 'structure' ? t.steps.length - 1 : 0)
+                        setDnaSelectedPart(null)
+                      }}
+                      className={`cursor-pointer rounded-md px-2 py-1.5 text-[11px] font-semibold transition ${
+                        dnaTab === t.id
+                          ? 'bg-[#087F70] text-white dark:bg-[#20A889] dark:text-[#0F1714]'
+                          : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+                      }`}
+                    >
+                      {t.label}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Play / Pause & Speed */}
+                <div className="flex items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setDnaPlaying((p) => !p)}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#D5DFD9] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#131A17] dark:text-[#F1F5F2]"
+                  >
+                    {dnaPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+                    {dnaPlaying ? 'Pause' : 'Play'}
+                  </button>
+                  <div className="flex gap-1 rounded-lg border border-[#D5DFD9] bg-[#F4F7F5] p-0.5 dark:border-[#344139] dark:bg-[#131A17]">
+                    {([0.5, 1, 1.5] as const).map((sp) => (
+                      <button
+                        key={sp}
+                        type="button"
+                        onClick={() => setDnaSpeed(sp)}
+                        className={`cursor-pointer rounded-md px-2 py-1 text-[11px] font-medium transition ${
+                          dnaSpeed === sp
+                            ? 'bg-[#087F70] text-white dark:bg-[#20A889] dark:text-[#0F1714]'
+                            : 'text-[#434D48] dark:text-[#AAB7AE]'
+                        }`}
+                      >
+                        {sp}×
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Step Slider */}
+                <label className="block space-y-1">
+                  <div className="flex justify-between text-[11px]">
+                    <span className="text-[#434D48] dark:text-[#AAB7AE]">Step</span>
+                    <span className="font-semibold text-[#087F70] dark:text-[#20A889]">
+                      {Math.min(dnaStep, dnaMaxStep) + 1} / {dnaMaxStep + 1}
+                    </span>
+                  </div>
+                  <input
+                    type="range"
+                    min={0}
+                    max={dnaMaxStep}
+                    step={1}
+                    value={Math.min(dnaStep, dnaMaxStep)}
+                    onChange={(e) => setDnaStep(Number(e.target.value))}
+                    className="w-full accent-[#087F70] dark:accent-[#20A889]"
+                  />
+                </label>
+
+                {/* Active Step Card */}
+                <div className="rounded-lg border border-[#D5DFD9] bg-[#F4F7F5]/70 p-2.5 dark:border-[#344139] dark:bg-[#131A17]">
+                  <p className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{dnaCurrentStep.title}</p>
+                  <p className="mt-1 text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
+                    {dnaCurrentStep.summary}
+                  </p>
+                </div>
+
+                {/* Step Checklist */}
+                <div className="space-y-1">
+                  {dnaTabConfig.steps.map((s, idx) => (
+                    <button
+                      key={s.title}
+                      type="button"
+                      onClick={() => setDnaStep(idx)}
+                      className={`flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1 text-left text-[11px] transition ${
+                        idx === Math.min(dnaStep, dnaMaxStep)
+                          ? 'bg-[#D9F0E8] font-semibold text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                          : 'text-[#434D48] hover:bg-[#F4F7F5] dark:text-[#AAB7AE] dark:hover:bg-[#131A17]'
+                      }`}
+                    >
+                      <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-current text-[9.5px]">
+                        {idx + 1}
+                      </span>
+                      <span className="truncate">{s.title}</span>
+                    </button>
+                  ))}
+                </div>
+
+                <p className="text-[10.5px] leading-relaxed text-[#4A544F] dark:text-[#849188]">
+                  {DNA_NOTE}
+                </p>
+              </div>
+            </aside>
           </div>
         ) : subject === 'Physics' ? (
           <div className="grid grid-cols-1 gap-3 lg:h-[calc(100svh-8.5rem)] lg:min-h-[460px] lg:max-h-[680px] lg:grid-cols-12">

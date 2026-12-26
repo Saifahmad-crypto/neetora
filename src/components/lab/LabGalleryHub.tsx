@@ -42,7 +42,7 @@ export function LabGalleryHub({ recentIds, onSelectSim }: LabGalleryHubProps) {
   )
 
   const groupedBySubject = useMemo(() => {
-    const subjects: ('Chemistry' | 'Physics')[] = ['Chemistry', 'Physics']
+    const subjects: ('Chemistry' | 'Physics' | 'Biology')[] = ['Chemistry', 'Physics', 'Biology']
     return subjects
       .map((subj) => {
         const units = LAB_UNITS.filter((u) => u.subject === subj)
@@ -67,7 +67,7 @@ export function LabGalleryHub({ recentIds, onSelectSim }: LabGalleryHubProps) {
           3D Lab
         </h1>
         <p className="text-xs text-[#434D48] sm:text-sm dark:text-[#AAB7AE]">
-          Interactive NCERT simulations for Chemistry and Physics — choose a model to launch.
+          Interactive NCERT simulations for Chemistry, Physics and Biology — choose a model to launch.
         </p>
       </div>
 
@@ -95,7 +95,7 @@ export function LabGalleryHub({ recentIds, onSelectSim }: LabGalleryHubProps) {
               aria-label="Filter by subject"
               className="inline-flex rounded-lg border border-[#D5DFD9] bg-white p-0.5 dark:border-[#344139] dark:bg-[#19221E]"
             >
-              {(['All', 'Chemistry', 'Physics'] as const).map((sub) => (
+              {(['All', 'Chemistry', 'Physics', 'Biology'] as const).map((sub) => (
                 <button
                   key={sub}
                   type="button"

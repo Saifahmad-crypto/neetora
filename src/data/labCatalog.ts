@@ -1,4 +1,4 @@
-export type LabSubjectFilter = 'All' | 'Chemistry' | 'Physics'
+export type LabSubjectFilter = 'All' | 'Chemistry' | 'Physics' | 'Biology'
 export type LabClassFilter = 'All' | '11' | '12'
 
 export type LabSimKey =
@@ -40,10 +40,12 @@ export type LabSimKey =
   | 'kinetic-theory'
   | 'bernoulli'
   | 'lcr'
+  // Biology (1)
+  | 'dna'
 
 export interface LabCatalogEntry {
   id: LabSimKey
-  subject: 'Chemistry' | 'Physics'
+  subject: 'Chemistry' | 'Physics' | 'Biology'
   unit: string
   title: string
   subtitle: string
@@ -51,13 +53,14 @@ export interface LabCatalogEntry {
   keywords: string[]
 }
 
-export const LAB_UNITS: { subject: 'Chemistry' | 'Physics'; unit: string }[] = [
+export const LAB_UNITS: { subject: 'Chemistry' | 'Physics' | 'Biology'; unit: string }[] = [
   { subject: 'Chemistry', unit: 'Bonding & Structure' },
   { subject: 'Chemistry', unit: 'Organic & Coordination' },
   { subject: 'Chemistry', unit: 'Physical Chemistry' },
   { subject: 'Physics', unit: 'Electromagnetism' },
   { subject: 'Physics', unit: 'Optics & Waves' },
   { subject: 'Physics', unit: 'Mechanics & Modern' },
+  { subject: 'Biology', unit: 'Molecular Basis of Inheritance' },
 ]
 
 export const LAB_CATALOG: LabCatalogEntry[] = [
@@ -391,6 +394,16 @@ export const LAB_CATALOG: LabCatalogEntry[] = [
     subtitle: 'Hydrogen orbits n = 1–6, Lyman, Balmer & Paschen series',
     classLevel: '12',
     keywords: ['bohr', 'hydrogen', 'lyman', 'balmer', 'paschen', 'orbit', 'spectrum'],
+  },
+  // Biology — Molecular Basis of Inheritance
+  {
+    id: 'dna',
+    subject: 'Biology',
+    unit: 'Molecular Basis of Inheritance',
+    title: 'DNA',
+    subtitle: 'Double helix structure, replication, transcription & translation',
+    classLevel: '12',
+    keywords: ['dna', 'rna', 'helix', 'replication', 'transcription', 'translation', 'okazaki', 'ribosome', 'trna', 'mrna', 'codon', 'biology'],
   },
 ]
 

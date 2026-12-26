@@ -96,6 +96,12 @@ import {
   type LabSimKey,
 } from '../data/labCatalog'
 import {
+  DIPOLE_MOLECULES,
+  NH3_NF3_COMPARE_NOTE,
+  getDipoleMolecule,
+  type DipoleMoleculeId,
+} from '../data/chemistry/dipoleData'
+import {
   RESONANCE_IMPORTANT_NOTE,
   RESONANCE_MOLECULES,
   RESONANCE_STAGES,
@@ -245,6 +251,12 @@ const ResonanceCanvas = lazy(() =>
   })),
 )
 
+const DipoleCanvas = lazy(() =>
+  import('../components/lab/DipoleCanvas').then((m) => ({
+    default: m.DipoleCanvas,
+  })),
+)
+
 const MagneticChargeCanvas = lazy(() =>
   import('../components/lab/MagneticChargeCanvas').then((m) => ({
     default: m.MagneticChargeCanvas,
@@ -325,6 +337,7 @@ type SimulatorId =
   | 'hbond'
   | 'collision'
   | 'resonance'
+  | 'dipole'
 
 export function ThreeDLabPage() {
   const { theme } = useTheme()
@@ -378,7 +391,9 @@ export function ThreeDLabPage() {
                         ? 'collision'
                         : simParam === 'resonance'
                           ? 'resonance'
-                          : 'vsepr',
+                          : simParam === 'dipole'
+                            ? 'dipole'
+                            : 'vsepr',
   )
 
   // VSEPR state
@@ -490,6 +505,14 @@ export function ThreeDLabPage() {
   const [resPlaying, setResPlaying] = useState<boolean>(false)
   const [resSpeed, setResSpeed] = useState<0.5 | 1 | 1.5>(1)
   const resMol = useMemo(() => getResonanceMolecule(resMolId), [resMolId])
+
+  // Dipole Moment state
+  const [dipMolId, setDipMolId] = useState<DipoleMoleculeId>('NH3')
+  const [dipCompare, setDipCompare] = useState<boolean>(false)
+  const [dipSum, setDipSum] = useState<number>(1)
+  const [dipPlaying, setDipPlaying] = useState<boolean>(false)
+  const [dipSpeed, setDipSpeed] = useState<0.5 | 1 | 1.5>(1)
+  const dipMol = useMemo(() => getDipoleMolecule(dipMolId), [dipMolId])
 
   // Physics: Charge in Magnetic Field state
   const [magParams, setMagParams] = useState<MagneticParams>({
@@ -777,6 +800,22 @@ export function ThreeDLabPage() {
     return () => window.clearInterval(id)
   }, [resPlaying, activeSim, resSpeed])
 
+  // Animate Dipole vector sum reveal when playing
+  useEffect(() => {
+    if (!dipPlaying || activeSim !== 'dipole') return
+    const id = window.setInterval(() => {
+      setDipSum((v) => {
+        const next = v + 0.025 * dipSpeed
+        if (next >= 1) {
+          setDipPlaying(false)
+          return 1
+        }
+        return next
+      })
+    }, 45)
+    return () => window.clearInterval(id)
+  }, [dipPlaying, activeSim, dipSpeed])
+
   // Animate Ray Optics sweep (object distance or prism incidence angle)
   useEffect(() => {
     if (!opticsPlaying || subject !== 'Physics' || physicsSim !== 'optics') return
@@ -954,6 +993,7 @@ export function ThreeDLabPage() {
     setDaniellPlaying(false)
     setColPlaying(id === 'collision')
     setResPlaying(false)
+    setDipPlaying(false)
     setMobileSheetOpen(false)
     setRecentLabs(pushRecentLab(id))
     const next = new URLSearchParams(searchParams)
@@ -2363,6 +2403,7 @@ export function ThreeDLabPage() {
             onClick={() => {
               setResMolId(m.id)
               setResPlaying(false)
+    setDipPlaying(false)
             }}
             className={`cursor-pointer rounded-lg py-1.5 text-xs font-semibold transition-colors ${
               resMolId === m.id
@@ -2384,6 +2425,7 @@ export function ThreeDLabPage() {
             onClick={() => {
               setResStage(st.id)
               setResPlaying(false)
+    setDipPlaying(false)
             }}
             className={`cursor-pointer rounded-lg border py-1.5 text-[11px] font-semibold transition-colors ${
               resStage === st.id
@@ -2463,6 +2505,158 @@ export function ThreeDLabPage() {
       {/* Explicit NCERT note: does NOT flip between canonical structures */}
       <div className="rounded-xl border border-[#B4652A]/35 bg-[#B4652A]/8 p-2.5 text-[11px] leading-relaxed text-[#171B1A] dark:border-[#E09A63]/35 dark:bg-[#E09A63]/10 dark:text-[#F1F5F2]">
         {RESONANCE_IMPORTANT_NOTE}
+      </div>
+    </div>
+  )
+
+  const dipoleControls = (
+    <div className="space-y-3">
+      {/* Molecule pills */}
+      <div className="grid grid-cols-3 gap-1.5">
+        {DIPOLE_MOLECULES.map((m) => (
+          <button
+            key={m.id}
+            type="button"
+            onClick={() => {
+              setDipCompare(false)
+              setDipMolId(m.id)
+              setDipSum(1)
+              setDipPlaying(false)
+            }}
+            className={`cursor-pointer rounded-lg border py-1.5 text-xs font-semibold transition-colors ${
+              !dipCompare && dipMolId === m.id
+                ? 'border-[#087F70] bg-[#D9F0E8] text-[#087F70] dark:border-[#20A889] dark:bg-[#173D33] dark:text-[#20A889]'
+                : 'border-[#D5DFD9] bg-[#F8FAF8] text-[#434D48] dark:border-[#344139] dark:bg-[#111815] dark:text-[#AAB7AE]'
+            }`}
+          >
+            {m.formula}
+          </button>
+        ))}
+      </div>
+
+      {/* Compare NH3 vs NF3 side-by-side button */}
+      <button
+        type="button"
+        onClick={() => {
+          setDipCompare((c) => !c)
+          setDipSum(1)
+          setDipPlaying(false)
+        }}
+        aria-pressed={dipCompare}
+        className={`w-full cursor-pointer rounded-lg border py-1.5 text-xs font-semibold transition-colors ${
+          dipCompare
+            ? 'border-[#087F70] bg-[#087F70] text-white dark:border-[#20A889] dark:bg-[#20A889] dark:text-[#111815]'
+            : 'border-[#D5DFD9] bg-[#F8FAF8] text-[#171B1A] hover:border-[#087F70] dark:border-[#344139] dark:bg-[#111815] dark:text-[#F1F5F2]'
+        }`}
+      >
+        {dipCompare ? 'Showing NH₃ vs NF₃ Comparison' : 'Compare NH₃ vs NF₃'}
+      </button>
+
+      {/* Animated Vector Sum slider + Play / Pause / Speed */}
+      <div className="rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-2.5 dark:border-[#344139] dark:bg-[#111815]">
+        <div className="mb-1 flex items-center justify-between text-[11px]">
+          <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">Vector sum reveal</span>
+          <span className="font-semibold text-[#087F70] dark:text-[#20A889]">{Math.round(dipSum * 100)}%</span>
+        </div>
+        <input
+          type="range"
+          min={0}
+          max={1}
+          step={0.02}
+          value={dipSum}
+          onChange={(e) => {
+            setDipPlaying(false)
+            setDipSum(Number(e.target.value))
+          }}
+          aria-label="Animate resultant dipole vector sum"
+          className="w-full accent-[#087F70] dark:accent-[#20A889]"
+        />
+        <div className="mt-2 flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              if (!dipPlaying && dipSum >= 0.99) setDipSum(0)
+              setDipPlaying((p) => !p)
+            }}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#087F70] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#06695C] dark:bg-[#20A889] dark:text-[#111815]"
+          >
+            {dipPlaying ? <Pause className="h-3.5 w-3.5" aria-hidden="true" /> : <Play className="h-3.5 w-3.5" aria-hidden="true" />}
+            <span>{dipPlaying ? 'Pause' : 'Play'}</span>
+          </button>
+          <div className="flex items-center gap-1">
+            {([0.5, 1, 1.5] as const).map((sp) => (
+              <button
+                key={sp}
+                type="button"
+                onClick={() => setDipSpeed(sp)}
+                className={`cursor-pointer rounded-md px-2 py-1 text-[11px] font-semibold transition-colors ${
+                  dipSpeed === sp
+                    ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                    : 'text-[#434D48] dark:text-[#AAB7AE]'
+                }`}
+              >
+                {sp}×
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Readouts */}
+      {!dipCompare ? (
+        <>
+          <dl className="divide-y divide-[#D5DFD9] rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] text-[11px] dark:divide-[#344139] dark:border-[#344139] dark:bg-[#111815]">
+            <div className="flex items-center justify-between px-3 py-1.5">
+              <dt className="text-[#434D48] dark:text-[#AAB7AE]">Geometry</dt>
+              <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{dipMol.geometry} ({dipMol.bondAngle})</dd>
+            </div>
+            <div className="flex items-center justify-between px-3 py-1.5">
+              <dt className="text-[#434D48] dark:text-[#AAB7AE]">Dipole moment (μ)</dt>
+              <dd className="font-semibold text-[#087F70] dark:text-[#20A889]">{dipMol.dipoleDebye.toFixed(2)} D ({dipMol.dipoleSI})</dd>
+            </div>
+            <div className="flex items-center justify-between px-3 py-1.5">
+              <dt className="text-[#434D48] dark:text-[#AAB7AE]">Nature</dt>
+              <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{dipMol.polarLabel}</dd>
+            </div>
+            <div className="flex items-center justify-between px-3 py-1.5">
+              <dt className="text-[#434D48] dark:text-[#AAB7AE]">Lone pairs</dt>
+              <dd className="font-medium text-[#171B1A] dark:text-[#F1F5F2]">{dipMol.lonePairs}</dd>
+            </div>
+          </dl>
+          <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
+            {dipMol.bondDipoleNote} {dipMol.reason}
+          </p>
+        </>
+      ) : (
+        <div className="space-y-2 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-2.5 text-[11px] dark:border-[#344139] dark:bg-[#111815]">
+          <div className="flex items-center justify-between">
+            <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">NH₃</span>
+            <span className="font-semibold text-[#087F70] dark:text-[#20A889]">1.47 D (4.90×10⁻³⁰ C·m)</span>
+          </div>
+          <div className="flex items-center justify-between border-t border-[#D5DFD9] pt-1.5 dark:border-[#344139]">
+            <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">NF₃</span>
+            <span className="font-semibold text-[#B4652A] dark:text-[#E09A63]">0.23 D (0.80×10⁻³⁰ C·m)</span>
+          </div>
+          <p className="border-t border-[#D5DFD9] pt-1.5 leading-relaxed text-[#434D48] dark:border-[#344139] dark:text-[#AAB7AE]">
+            {NH3_NF3_COMPARE_NOTE}
+          </p>
+        </div>
+      )}
+
+      {/* Legend */}
+      <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+        <span className="inline-flex items-center gap-1">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#B4652A] dark:bg-[#E09A63]" />
+          <span>Bond dipole</span>
+        </span>
+        <span className="inline-flex items-center gap-1">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#087F70] dark:bg-[#20A889]" />
+          <span>Lone pair dipole</span>
+        </span>
+        <span className="inline-flex items-center gap-1">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#B24A42] dark:bg-[#CF6B62]" />
+          <span>Net μ</span>
+        </span>
       </div>
     </div>
   )
@@ -4689,7 +4883,7 @@ export function ThreeDLabPage() {
                         Effective: {colStats.effective} / {colStats.total} · {colCatalyst ? 'Catalysed' : 'Uncatalysed'} (simplified model)
                       </p>
                     </>
-                  ) : (
+                  ) : activeSim === 'resonance' ? (
                     <>
                       <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
                         Resonance · {resMol.name} ({resMol.formula})
@@ -4698,6 +4892,17 @@ export function ThreeDLabPage() {
                         {resStage === 'hybrid'
                           ? `Hybrid · equal ${resMol.hybridBondPm} pm bonds · BO = 1.5`
                           : `${resStage === 'canonical1' ? 'Canonical I' : 'Canonical II'} · ${resMol.singleBondPm}/${resMol.doubleBondPm} pm`}
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                        {dipCompare ? 'Dipole Comparison · NH₃ vs NF₃' : `Dipole Moment · ${dipMol.formula}`}
+                      </p>
+                      <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                        {dipCompare
+                          ? 'μ(NH₃) = 1.47 D vs μ(NF₃) = 0.23 D'
+                          : `μ = ${dipMol.dipoleDebye.toFixed(2)} D · ${dipMol.polarLabel} · ${dipMol.geometry}`}
                       </p>
                     </>
                   )}
@@ -4866,10 +5071,19 @@ export function ThreeDLabPage() {
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
                     />
-                  ) : (
+                  ) : activeSim === 'resonance' ? (
                     <ResonanceCanvas
                       moleculeId={resMolId}
                       stage={resStage}
+                      isDark={isDark}
+                      resetTrigger={resetTrigger}
+                      autoRotate={autoRotate}
+                    />
+                  ) : (
+                    <DipoleCanvas
+                      moleculeId={dipMolId}
+                      compareMode={dipCompare}
+                      sumProgress={dipSum}
                       isDark={isDark}
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
@@ -4937,7 +5151,9 @@ export function ThreeDLabPage() {
                                   ? hbondControls
                                   : activeSim === 'collision'
                                     ? collisionControls
-                                    : resonanceControls}
+                                    : activeSim === 'resonance'
+                                      ? resonanceControls
+                                      : dipoleControls}
             </aside>
 
             {/* Mobile Clean Bottom Sheet */}
@@ -4979,7 +5195,11 @@ export function ThreeDLabPage() {
                                         ? `H-Bonding · ${hbondSpec.shortLabel}`
                                         : activeSim === 'collision'
                                           ? `Collision · ${colStats.effective} eff.`
-                                          : `Resonance · ${resMol.name} (${resStage})`}
+                                          : activeSim === 'resonance'
+                                            ? `Resonance · ${resMol.name} (${resStage})`
+                                            : dipCompare
+                                              ? 'Dipole · NH₃ vs NF₃'
+                                              : `Dipole · ${dipMol.formula} (${dipMol.dipoleDebye} D)`}
                   </p>
                 </div>
                 {mobileSheetOpen ? (
@@ -5012,7 +5232,9 @@ export function ThreeDLabPage() {
                                       ? hbondControls
                                       : activeSim === 'collision'
                                         ? collisionControls
-                                        : resonanceControls}
+                                        : activeSim === 'resonance'
+                                          ? resonanceControls
+                                          : dipoleControls}
                 </div>
               )}
             </div>

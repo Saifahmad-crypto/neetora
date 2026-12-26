@@ -15,6 +15,7 @@ export type LabSimKey =
   | 'daniell'
   | 'collision'
   | 'resonance'
+  | 'dipole'
   // Physics (11)
   | 'charge'
   | 'current'
@@ -102,6 +103,15 @@ export const LAB_CATALOG: LabCatalogEntry[] = [
     subtitle: 'Benzene & ozone canonical forms, hybrid & equal bond lengths',
     classLevel: '11',
     keywords: ['resonance', 'benzene', 'ozone', 'o3', 'c6h6', 'kekule', 'hybrid', 'delocalised'],
+  },
+  {
+    id: 'dipole',
+    subject: 'Chemistry',
+    unit: 'Bonding & Structure',
+    title: 'Dipole Moment',
+    subtitle: 'CO₂, H₂O, BF₃, CH₄, NH₃ & NF₃ vector sum and lone pairs',
+    classLevel: '11',
+    keywords: ['dipole', 'polarity', 'nh3', 'nf3', 'co2', 'h2o', 'bf3', 'ch4', 'debye'],
   },
   // Chemistry — Organic & Coordination
   {

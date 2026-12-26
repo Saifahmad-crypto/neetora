@@ -95,6 +95,15 @@ import {
   resolveSimParam,
   type LabSimKey,
 } from '../data/labCatalog'
+import { CftDiagram } from '../components/lab/CftDiagram'
+import {
+  CFT_NOTE,
+  CFT_ORBITALS,
+  computeCftFilling,
+  type CftField,
+  type CftGeometry,
+  type CftOrbitalId,
+} from '../data/chemistry/cftData'
 import {
   DIPOLE_MOLECULES,
   NH3_NF3_COMPARE_NOTE,
@@ -257,6 +266,12 @@ const DipoleCanvas = lazy(() =>
   })),
 )
 
+const CftCanvas = lazy(() =>
+  import('../components/lab/CftCanvas').then((m) => ({
+    default: m.CftCanvas,
+  })),
+)
+
 const MagneticChargeCanvas = lazy(() =>
   import('../components/lab/MagneticChargeCanvas').then((m) => ({
     default: m.MagneticChargeCanvas,
@@ -338,6 +353,7 @@ type SimulatorId =
   | 'collision'
   | 'resonance'
   | 'dipole'
+  | 'cft'
 
 export function ThreeDLabPage() {
   const { theme } = useTheme()
@@ -393,7 +409,9 @@ export function ThreeDLabPage() {
                           ? 'resonance'
                           : simParam === 'dipole'
                             ? 'dipole'
-                            : 'vsepr',
+                            : simParam === 'cft'
+                              ? 'cft'
+                              : 'vsepr',
   )
 
   // VSEPR state
@@ -513,6 +531,24 @@ export function ThreeDLabPage() {
   const [dipPlaying, setDipPlaying] = useState<boolean>(false)
   const [dipSpeed, setDipSpeed] = useState<0.5 | 1 | 1.5>(1)
   const dipMol = useMemo(() => getDipoleMolecule(dipMolId), [dipMolId])
+
+  // Crystal Field Splitting (CFT) state
+  const [cftGeo, setCftGeo] = useState<CftGeometry>('octahedral')
+  const [cftField, setCftField] = useState<CftField>('weak')
+  const [cftOrbital, setCftOrbital] = useState<CftOrbitalId>('dx2y2')
+  const [cftDCount, setCftDCount] = useState<number>(6)
+  const [cftApproach, setCftApproach] = useState<number>(0.75)
+  const [cftPlaying, setCftPlaying] = useState<boolean>(false)
+  const [cftSpeed, setCftSpeed] = useState<0.5 | 1 | 1.5>(1)
+  const cftDirRef = useRef<1 | -1>(1)
+  const cftResult = useMemo(
+    () => computeCftFilling(cftGeo, cftField, cftDCount),
+    [cftGeo, cftField, cftDCount],
+  )
+  const cftOrbSpec = useMemo(
+    () => CFT_ORBITALS.find((o) => o.id === cftOrbital) ?? CFT_ORBITALS[0],
+    [cftOrbital],
+  )
 
   // Physics: Charge in Magnetic Field state
   const [magParams, setMagParams] = useState<MagneticParams>({
@@ -808,6 +844,7 @@ export function ThreeDLabPage() {
         const next = v + 0.025 * dipSpeed
         if (next >= 1) {
           setDipPlaying(false)
+    setCftPlaying(false)
           return 1
         }
         return next
@@ -815,6 +852,26 @@ export function ThreeDLabPage() {
     }, 45)
     return () => window.clearInterval(id)
   }, [dipPlaying, activeSim, dipSpeed])
+
+  // Animate ligand approach in CFT simulator
+  useEffect(() => {
+    if (!cftPlaying || activeSim !== 'cft') return
+    const id = window.setInterval(() => {
+      setCftApproach((v) => {
+        const next = v + cftDirRef.current * 0.025 * cftSpeed
+        if (next >= 1) {
+          cftDirRef.current = -1
+          return 1
+        }
+        if (next <= 0) {
+          cftDirRef.current = 1
+          return 0
+        }
+        return next
+      })
+    }, 45)
+    return () => window.clearInterval(id)
+  }, [cftPlaying, activeSim, cftSpeed])
 
   // Animate Ray Optics sweep (object distance or prism incidence angle)
   useEffect(() => {
@@ -994,6 +1051,7 @@ export function ThreeDLabPage() {
     setColPlaying(id === 'collision')
     setResPlaying(false)
     setDipPlaying(false)
+    setCftPlaying(false)
     setMobileSheetOpen(false)
     setRecentLabs(pushRecentLab(id))
     const next = new URLSearchParams(searchParams)
@@ -2404,6 +2462,7 @@ export function ThreeDLabPage() {
               setResMolId(m.id)
               setResPlaying(false)
     setDipPlaying(false)
+    setCftPlaying(false)
             }}
             className={`cursor-pointer rounded-lg py-1.5 text-xs font-semibold transition-colors ${
               resMolId === m.id
@@ -2426,6 +2485,7 @@ export function ThreeDLabPage() {
               setResStage(st.id)
               setResPlaying(false)
     setDipPlaying(false)
+    setCftPlaying(false)
             }}
             className={`cursor-pointer rounded-lg border py-1.5 text-[11px] font-semibold transition-colors ${
               resStage === st.id
@@ -2522,6 +2582,7 @@ export function ThreeDLabPage() {
               setDipMolId(m.id)
               setDipSum(1)
               setDipPlaying(false)
+    setCftPlaying(false)
             }}
             className={`cursor-pointer rounded-lg border py-1.5 text-xs font-semibold transition-colors ${
               !dipCompare && dipMolId === m.id
@@ -2541,6 +2602,7 @@ export function ThreeDLabPage() {
           setDipCompare((c) => !c)
           setDipSum(1)
           setDipPlaying(false)
+    setCftPlaying(false)
         }}
         aria-pressed={dipCompare}
         className={`w-full cursor-pointer rounded-lg border py-1.5 text-xs font-semibold transition-colors ${
@@ -2566,6 +2628,7 @@ export function ThreeDLabPage() {
           value={dipSum}
           onChange={(e) => {
             setDipPlaying(false)
+    setCftPlaying(false)
             setDipSum(Number(e.target.value))
           }}
           aria-label="Animate resultant dipole vector sum"
@@ -2658,6 +2721,123 @@ export function ThreeDLabPage() {
           <span>Net μ</span>
         </span>
       </div>
+    </div>
+  )
+
+  const cftControls = (
+    <div className="space-y-3">
+      {/* Geometry & Field toggles */}
+      <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-1 dark:border-[#344139] dark:bg-[#111815]">
+        {(['octahedral', 'tetrahedral'] as const).map((g) => (
+          <button
+            key={g}
+            type="button"
+            onClick={() => setCftGeo(g)}
+            className={`cursor-pointer rounded-lg py-1.5 text-xs font-semibold capitalize transition-colors ${
+              cftGeo === g
+                ? 'bg-[#087F70] text-white dark:bg-[#20A889] dark:text-[#111815]'
+                : 'text-[#434D48] hover:text-[#171B1A] dark:text-[#AAB7AE] dark:hover:text-[#F1F5F2]'
+            }`}
+          >
+            {g}
+          </button>
+        ))}
+      </div>
+
+      {/* 5 d orbitals selector */}
+      <div className="grid grid-cols-5 gap-1">
+        {CFT_ORBITALS.map((o) => (
+          <button
+            key={o.id}
+            type="button"
+            onClick={() => setCftOrbital(o.id)}
+            className={`cursor-pointer rounded-lg border py-1 text-[10px] font-semibold transition-colors ${
+              cftOrbital === o.id
+                ? 'border-[#087F70] bg-[#D9F0E8] text-[#087F70] dark:border-[#20A889] dark:bg-[#173D33] dark:text-[#20A889]'
+                : 'border-[#D5DFD9] bg-[#F8FAF8] text-[#434D48] dark:border-[#344139] dark:bg-[#111815] dark:text-[#AAB7AE]'
+            }`}
+          >
+            {o.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Weak vs Strong field toggle (octahedral) */}
+      <div className="grid grid-cols-2 gap-1.5">
+        {(['weak', 'strong'] as const).map((f) => {
+          const disabled = cftGeo === 'tetrahedral' && f === 'strong'
+          return (
+            <button
+              key={f}
+              type="button"
+              disabled={disabled}
+              onClick={() => setCftField(f)}
+              className={`cursor-pointer rounded-lg border py-1.5 text-[11px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
+                (cftGeo === 'tetrahedral' ? f === 'weak' : cftField === f)
+                  ? 'border-[#087F70] bg-[#D9F0E8] text-[#087F70] dark:border-[#20A889] dark:bg-[#173D33] dark:text-[#20A889]'
+                  : 'border-[#D5DFD9] bg-[#F8FAF8] text-[#434D48] dark:border-[#344139] dark:bg-[#111815] dark:text-[#AAB7AE]'
+              }`}
+            >
+              {f === 'weak' ? 'Weak field (High spin)' : 'Strong field (Low spin)'}
+            </button>
+          )
+        })}
+      </div>
+
+      {/* Sliders: d electron count + Ligand approach + Play / Pause / Speed */}
+      <div className="space-y-2 rounded-xl border border-[#D5DFD9] bg-[#F8FAF8] p-2.5 dark:border-[#344139] dark:bg-[#111815]">
+        <label className="block">
+          <div className="mb-0.5 flex justify-between text-[11px]">
+            <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">d-electron count</span>
+            <span className="font-semibold text-[#087F70] dark:text-[#20A889]">d{cftDCount} · {cftResult.spinLabel}</span>
+          </div>
+          <input type="range" min={1} max={10} step={1} value={cftDCount} onChange={(e) => setCftDCount(Number(e.target.value))} aria-label="d electron count" className="w-full accent-[#087F70] dark:accent-[#20A889]" />
+        </label>
+        <label className="block">
+          <div className="mb-0.5 flex justify-between text-[11px]">
+            <span className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">Ligand approach</span>
+            <span className="font-semibold text-[#087F70] dark:text-[#20A889]">{Math.round(cftApproach * 100)}%</span>
+          </div>
+          <input type="range" min={0} max={1} step={0.02} value={cftApproach} onChange={(e) => { setCftPlaying(false); setCftApproach(Number(e.target.value)) }} aria-label="Ligand approach distance" className="w-full accent-[#087F70] dark:accent-[#20A889]" />
+        </label>
+        <div className="flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={() => setCftPlaying((p) => !p)}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#087F70] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#06695C] dark:bg-[#20A889] dark:text-[#111815]"
+          >
+            {cftPlaying ? <Pause className="h-3.5 w-3.5" aria-hidden="true" /> : <Play className="h-3.5 w-3.5" aria-hidden="true" />}
+            <span>{cftPlaying ? 'Pause' : 'Play'}</span>
+          </button>
+          <div className="flex items-center gap-1">
+            {([0.5, 1, 1.5] as const).map((sp) => (
+              <button
+                key={sp}
+                type="button"
+                onClick={() => setCftSpeed(sp)}
+                className={`cursor-pointer rounded-md px-2 py-1 text-[11px] font-semibold transition-colors ${
+                  cftSpeed === sp
+                    ? 'bg-[#D9F0E8] text-[#087F70] dark:bg-[#173D33] dark:text-[#20A889]'
+                    : 'text-[#434D48] dark:text-[#AAB7AE]'
+                }`}
+              >
+                {sp}×
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Synced t2g / eg Energy Diagram */}
+      <CftDiagram geometry={cftGeo} field={cftField} dCount={cftDCount} isDark={isDark} />
+
+      <p className="text-[11px] leading-relaxed text-[#434D48] dark:text-[#AAB7AE]">
+        <strong>{cftOrbSpec.label}:</strong>{' '}
+        {cftGeo === 'octahedral' ? cftOrbSpec.axisNoteOct : cftOrbSpec.axisNoteTet}
+      </p>
+      <p className="text-[10.5px] leading-relaxed text-[#4A544F] dark:text-[#849188]">
+        {CFT_NOTE}
+      </p>
     </div>
   )
 
@@ -4894,7 +5074,7 @@ export function ThreeDLabPage() {
                           : `${resStage === 'canonical1' ? 'Canonical I' : 'Canonical II'} · ${resMol.singleBondPm}/${resMol.doubleBondPm} pm`}
                       </p>
                     </>
-                  ) : (
+                  ) : activeSim === 'dipole' ? (
                     <>
                       <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
                         {dipCompare ? 'Dipole Comparison · NH₃ vs NF₃' : `Dipole Moment · ${dipMol.formula}`}
@@ -4903,6 +5083,15 @@ export function ThreeDLabPage() {
                         {dipCompare
                           ? 'μ(NH₃) = 1.47 D vs μ(NF₃) = 0.23 D'
                           : `μ = ${dipMol.dipoleDebye.toFixed(2)} D · ${dipMol.polarLabel} · ${dipMol.geometry}`}
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                        Crystal Field Splitting · {cftGeo === 'octahedral' ? 'Octahedral' : 'Tetrahedral'} ({cftOrbSpec.label})
+                      </p>
+                      <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                        d{cftDCount}: {cftResult.configLabel} · μ = {cftResult.magneticMomentBM.toFixed(2)} BM · CFSE = {cftResult.cfseLabel}
                       </p>
                     </>
                   )}
@@ -5079,11 +5268,20 @@ export function ThreeDLabPage() {
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
                     />
-                  ) : (
+                  ) : activeSim === 'dipole' ? (
                     <DipoleCanvas
                       moleculeId={dipMolId}
                       compareMode={dipCompare}
                       sumProgress={dipSum}
+                      isDark={isDark}
+                      resetTrigger={resetTrigger}
+                      autoRotate={autoRotate}
+                    />
+                  ) : (
+                    <CftCanvas
+                      geometry={cftGeo}
+                      orbitalId={cftOrbital}
+                      ligandApproach={cftApproach}
                       isDark={isDark}
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
@@ -5153,7 +5351,9 @@ export function ThreeDLabPage() {
                                     ? collisionControls
                                     : activeSim === 'resonance'
                                       ? resonanceControls
-                                      : dipoleControls}
+                                      : activeSim === 'dipole'
+                                        ? dipoleControls
+                                        : cftControls}
             </aside>
 
             {/* Mobile Clean Bottom Sheet */}
@@ -5199,7 +5399,9 @@ export function ThreeDLabPage() {
                                             ? `Resonance · ${resMol.name} (${resStage})`
                                             : dipCompare
                                               ? 'Dipole · NH₃ vs NF₃'
-                                              : `Dipole · ${dipMol.formula} (${dipMol.dipoleDebye} D)`}
+                                              : activeSim === 'dipole'
+                                                ? `Dipole · ${dipMol.formula} (${dipMol.dipoleDebye} D)`
+                                                : `CFT · d${cftDCount} (${cftResult.magneticMomentBM.toFixed(2)} BM)`}
                   </p>
                 </div>
                 {mobileSheetOpen ? (
@@ -5234,7 +5436,9 @@ export function ThreeDLabPage() {
                                         ? collisionControls
                                         : activeSim === 'resonance'
                                           ? resonanceControls
-                                          : dipoleControls}
+                                          : activeSim === 'dipole'
+                                            ? dipoleControls
+                                            : cftControls}
                 </div>
               )}
             </div>

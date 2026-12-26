@@ -16,6 +16,7 @@ export type LabSimKey =
   | 'collision'
   | 'resonance'
   | 'dipole'
+  | 'cft'
   // Physics (11)
   | 'charge'
   | 'current'
@@ -140,6 +141,15 @@ export const LAB_CATALOG: LabCatalogEntry[] = [
     subtitle: 'VBT geometries & cis/trans, fac/mer, optical isomers',
     classLevel: '12',
     keywords: ['coordination', 'complex', 'octahedral', 'square planar', 'fac', 'mer', 'ligand'],
+  },
+  {
+    id: 'cft',
+    subject: 'Chemistry',
+    unit: 'Organic & Coordination',
+    title: 'Crystal Field Splitting',
+    subtitle: 'Octahedral/tetrahedral d orbitals, t₂g/eg, weak/strong field & μ',
+    classLevel: '12',
+    keywords: ['cft', 'crystal field', 't2g', 'eg', 'octahedral', 'tetrahedral', 'magnetic moment', 'high spin', 'low spin'],
   },
   {
     id: 'sn1sn2',

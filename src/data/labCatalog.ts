@@ -40,9 +40,10 @@ export type LabSimKey =
   | 'kinetic-theory'
   | 'bernoulli'
   | 'lcr'
-  // Biology (2)
+  // Biology (3)
   | 'dna'
   | 'cell-division'
+  | 'muscle-contraction'
 
 export interface LabCatalogEntry {
   id: LabSimKey
@@ -63,6 +64,7 @@ export const LAB_UNITS: { subject: 'Chemistry' | 'Physics' | 'Biology'; unit: st
   { subject: 'Physics', unit: 'Mechanics & Modern' },
   { subject: 'Biology', unit: 'Molecular Basis of Inheritance' },
   { subject: 'Biology', unit: 'Cell Cycle and Cell Division' },
+  { subject: 'Biology', unit: 'Locomotion and Movement' },
 ]
 
 export const LAB_CATALOG: LabCatalogEntry[] = [
@@ -415,6 +417,15 @@ export const LAB_CATALOG: LabCatalogEntry[] = [
     subtitle: 'Mitosis, Meiosis I & II (Prophase I substages), crossing over & 2n/4C graph',
     classLevel: '11',
     keywords: ['mitosis', 'meiosis', 'prophase', 'leptotene', 'zygotene', 'pachytene', 'diplotene', 'diakinesis', 'chiasmata', 'crossing over', 'synapsis', 'biology'],
+  },
+  {
+    id: 'muscle-contraction',
+    subject: 'Biology',
+    unit: 'Locomotion and Movement',
+    title: 'Muscle Contraction',
+    subtitle: 'Muscle → sarcomere zoom, sliding filament, cross-bridge cycle & A/I/H bands',
+    classLevel: '11',
+    keywords: ['muscle', 'sarcomere', 'actin', 'myosin', 'troponin', 'tropomyosin', 'cross bridge', 'z line', 'm line', 'a band', 'i band', 'h zone', 'biology'],
   },
 ]
 

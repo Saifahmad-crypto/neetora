@@ -472,6 +472,12 @@ const BioAtlasCellDivisionView = lazy(() =>
   })),
 )
 
+const BioAtlasMuscleView = lazy(() =>
+  import('../components/lab/bio/BioAtlasMuscleView').then((m) => ({
+    default: m.BioAtlasMuscleView,
+  })),
+)
+
 const LcrCanvas = lazy(() =>
   import('../components/lab/LcrCanvas').then((m) => ({
     default: m.LcrCanvas,
@@ -6191,6 +6197,15 @@ export function ThreeDLabPage() {
             >
               {selectedLabKey === 'cell-division' ? (
                 <BioAtlasCellDivisionView
+                  labStyle={labStyle}
+                  onStyleChange={handleLabStyleChange}
+                  isDark={isDark}
+                  isFullscreen={isFullscreen}
+                  onToggleFullscreen={handleToggleFullscreen}
+                  onBackToGallery={backToGallery}
+                />
+              ) : selectedLabKey === 'muscle-contraction' ? (
+                <BioAtlasMuscleView
                   labStyle={labStyle}
                   onStyleChange={handleLabStyleChange}
                   isDark={isDark}

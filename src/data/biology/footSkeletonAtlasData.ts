@@ -1,0 +1,47 @@
+import type { BioOrganConfig } from './bioOrgansData'
+
+export const FOOT_SKELETON_ATLAS_CONFIG: BioOrganConfig = {
+  id: 'human-foot-skeleton',
+  title: 'Foot Skeleton',
+  subtitle: 'Tarsals (7), metatarsals (5) & phalanges (14)',
+  unit: 'Locomotion and Movement',
+  classLevel: '11',
+  modelUrl: '/models/human-foot-skeleton.glb',
+  chapterNote: 'NCERT Class 11 Ch. 20 · Bones of the hindlimb — ankle and foot',
+  keywords: ['foot', 'tarsals', 'metatarsals', 'phalanges', 'ankle', 'hindlimb', 'biology'],
+  parts: [
+    {
+      id: 'tarsals',
+      shortLabel: 'Tarsals (7)',
+      name: 'Tarsals (Ankle Bones — 7)',
+      category: 'Ankle',
+      anchor: [-0.25, 0.15, 0.2],
+      side: 'left',
+      offsetY: -20,
+      ncertNote: 'Seven tarsal bones form the ankle and heel, bearing body weight.\nArticulate with the tibia and fibula of the lower leg.',
+      pyqs: [],
+    },
+    {
+      id: 'metatarsals',
+      shortLabel: 'Metatarsals (5)',
+      name: 'Metatarsals (5)',
+      category: 'Midfoot',
+      anchor: [0.1, -0.05, 0.22],
+      side: 'right',
+      offsetY: 0,
+      ncertNote: 'Five long bones forming the arch of the foot.\nProvide leverage and shock absorption during walking and running.',
+      pyqs: [],
+    },
+    {
+      id: 'foot-phalanges',
+      shortLabel: 'Phalanges (14)',
+      name: 'Phalanges (Toes — 14)',
+      category: 'Toes',
+      anchor: [0.42, -0.15, 0.2],
+      side: 'right',
+      offsetY: 20,
+      ncertNote: 'Fourteen bones forming the toes: 2 in the big toe and 3 in each of the other four toes.',
+      pyqs: [],
+    },
+  ],
+}

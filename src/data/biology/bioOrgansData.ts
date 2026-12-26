@@ -5,7 +5,12 @@ import { CELL_MEMBRANE_ATLAS_CONFIG } from './cellMembraneAtlasData'
 import { CHLOROPLAST_ATLAS_CONFIG } from './chloroplastAtlasData'
 import { DIGESTIVE_ATLAS_CONFIG } from './digestiveAtlasData'
 import { EAR_ATLAS_CONFIG } from './earAtlasData'
+import { FOOT_SKELETON_ATLAS_CONFIG } from './footSkeletonAtlasData'
+import { HAND_SKELETON_ATLAS_CONFIG } from './handSkeletonAtlasData'
 import { HUMAN_CELL_ATLAS_CONFIG } from './humanCellAtlasData'
+import { HUMAN_MUSCLES_ATLAS_CONFIG } from './humanMusclesAtlasData'
+import { HUMAN_SKELETON_ATLAS_CONFIG } from './humanSkeletonAtlasData'
+import { HUMAN_SPINE_ATLAS_CONFIG } from './humanSpineAtlasData'
 import { KIDNEY_ATLAS_CONFIG } from './kidneyAtlasData'
 import { LIVER_ATLAS_CONFIG } from './liverAtlasData'
 import { LUNGS_ATLAS_CONFIG } from './lungsAtlasData'
@@ -41,6 +46,11 @@ export type BioOrganId =
   | 'virus'
   | 'human-ribcage'
   | 'human-skull'
+  | 'human-skeleton'
+  | 'human-spine'
+  | 'human-muscles'
+  | 'hand-skeleton'
+  | 'human-foot-skeleton'
 
 export interface BioOrganPyq {
   year: string
@@ -264,6 +274,11 @@ export const BIO_ORGANS: BioOrganConfig[] = [
   VIRUS_ATLAS_CONFIG,
   RIBCAGE_ATLAS_CONFIG,
   SKULL_ATLAS_CONFIG,
+  HUMAN_SKELETON_ATLAS_CONFIG,
+  HUMAN_SPINE_ATLAS_CONFIG,
+  HUMAN_MUSCLES_ATLAS_CONFIG,
+  HAND_SKELETON_ATLAS_CONFIG,
+  FOOT_SKELETON_ATLAS_CONFIG,
 ]
 
 export function getBioOrgan(id: string): BioOrganConfig | undefined {

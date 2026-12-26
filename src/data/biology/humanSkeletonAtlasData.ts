@@ -1,0 +1,47 @@
+import type { BioOrganConfig } from './bioOrgansData'
+
+export const HUMAN_SKELETON_ATLAS_CONFIG: BioOrganConfig = {
+  id: 'human-skeleton',
+  title: 'Human Skeleton',
+  subtitle: 'Axial & appendicular skeleton (206 bones)',
+  unit: 'Locomotion and Movement',
+  classLevel: '11',
+  modelUrl: '/models/human-skeleton.glb',
+  chapterNote: 'NCERT Class 11 Ch. 20 · Human skeletal system — axial (80) & appendicular (126) bones',
+  keywords: ['skeleton', 'axial', 'appendicular', 'femur', 'pelvic girdle', 'pectoral girdle', 'biology'],
+  parts: [
+    {
+      id: 'axial-skeleton',
+      shortLabel: 'Axial Skeleton',
+      name: 'Axial Skeleton (80 Bones)',
+      category: 'Central Axis',
+      anchor: [0.0, 0.5, 0.15],
+      side: 'right',
+      offsetY: -20,
+      ncertNote: 'Comprises 80 bones distributed along the main axis of the body.\nIncludes the skull, vertebral column, sternum, and ribs.',
+      pyqs: [],
+    },
+    {
+      id: 'pectoral-girdle',
+      shortLabel: 'Pectoral Girdle',
+      name: 'Pectoral Girdle & Forelimb',
+      category: 'Appendicular',
+      anchor: [0.35, 0.35, 0.1],
+      side: 'right',
+      offsetY: 0,
+      ncertNote: 'Each half consists of a clavicle (collar bone) and a scapula.\nThe glenoid cavity of the scapula articulates with the head of the humerus to form the shoulder joint.',
+      pyqs: [],
+    },
+    {
+      id: 'pelvic-girdle-femur',
+      shortLabel: 'Pelvic Girdle & Femur',
+      name: 'Pelvic Girdle & Femur',
+      category: 'Appendicular',
+      anchor: [-0.2, -0.15, 0.15],
+      side: 'left',
+      offsetY: 20,
+      ncertNote: 'Pelvic girdle consists of two coxal bones (ilium, ischium, pubis).\nThe acetabulum cavity articulates with the thigh bone (femur — the longest bone).',
+      pyqs: [],
+    },
+  ],
+}

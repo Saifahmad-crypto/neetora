@@ -66,6 +66,11 @@ export type LabSimKey =
   | 'virus'
   | 'human-ribcage'
   | 'human-skull'
+  | 'human-skeleton'
+  | 'human-spine'
+  | 'human-muscles'
+  | 'hand-skeleton'
+  | 'human-foot-skeleton'
 
 export interface LabCatalogEntry {
   id: LabSimKey
@@ -651,6 +656,51 @@ export const LAB_CATALOG: LabCatalogEntry[] = [
     subtitle: 'Cranium (8), facial bones (14) & mandible',
     classLevel: '11',
     keywords: ['skull', 'cranium', 'facial', 'mandible', 'axial skeleton', 'biology'],
+  },
+  {
+    id: 'human-skeleton',
+    subject: 'Biology',
+    unit: 'Locomotion and Movement',
+    title: 'Human Skeleton',
+    subtitle: 'Axial & appendicular skeleton (206 bones)',
+    classLevel: '11',
+    keywords: ['skeleton', 'axial', 'appendicular', 'femur', 'pelvic girdle', 'biology'],
+  },
+  {
+    id: 'human-spine',
+    subject: 'Biology',
+    unit: 'Locomotion and Movement',
+    title: 'Vertebral Column',
+    subtitle: 'Cervical, thoracic, lumbar, sacral & coccygeal regions',
+    classLevel: '11',
+    keywords: ['spine', 'vertebrae', 'cervical', 'thoracic', 'lumbar', 'sacrum', 'biology'],
+  },
+  {
+    id: 'human-muscles',
+    subject: 'Biology',
+    unit: 'Locomotion and Movement',
+    title: 'Human Muscular System',
+    subtitle: 'Skeletal muscles, tendons & antagonistic pairs',
+    classLevel: '11',
+    keywords: ['muscle', 'muscular', 'skeletal muscle', 'tendon', 'biceps', 'biology'],
+  },
+  {
+    id: 'hand-skeleton',
+    subject: 'Biology',
+    unit: 'Locomotion and Movement',
+    title: 'Hand Skeleton',
+    subtitle: 'Carpals (8), metacarpals (5) & phalanges (14)',
+    classLevel: '11',
+    keywords: ['hand', 'carpals', 'metacarpals', 'phalanges', 'wrist', 'biology'],
+  },
+  {
+    id: 'human-foot-skeleton',
+    subject: 'Biology',
+    unit: 'Locomotion and Movement',
+    title: 'Foot Skeleton',
+    subtitle: 'Tarsals (7), metatarsals (5) & phalanges (14)',
+    classLevel: '11',
+    keywords: ['foot', 'tarsals', 'metatarsals', 'phalanges', 'ankle', 'biology'],
   },
 ]
 

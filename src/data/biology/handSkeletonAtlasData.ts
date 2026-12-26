@@ -1,0 +1,47 @@
+import type { BioOrganConfig } from './bioOrgansData'
+
+export const HAND_SKELETON_ATLAS_CONFIG: BioOrganConfig = {
+  id: 'hand-skeleton',
+  title: 'Hand Skeleton',
+  subtitle: 'Carpals (8), metacarpals (5) & phalanges (14)',
+  unit: 'Locomotion and Movement',
+  classLevel: '11',
+  modelUrl: '/models/hand-skeleton.glb',
+  chapterNote: 'NCERT Class 11 Ch. 20 · Bones of the forelimb — wrist and hand',
+  keywords: ['hand', 'carpals', 'metacarpals', 'phalanges', 'wrist', 'forelimb', 'biology'],
+  parts: [
+    {
+      id: 'carpals',
+      shortLabel: 'Carpals (8)',
+      name: 'Carpals (Wrist Bones — 8)',
+      category: 'Wrist',
+      anchor: [0.0, -0.38, 0.18],
+      side: 'left',
+      offsetY: 20,
+      ncertNote: 'Eight small bones arranged in two rows forming the wrist.\nAllow gliding movements and connect the forearm (radius/ulna) to the palm.',
+      pyqs: [],
+    },
+    {
+      id: 'metacarpals',
+      shortLabel: 'Metacarpals (5)',
+      name: 'Metacarpals (Palm Bones — 5)',
+      category: 'Palm',
+      anchor: [0.0, -0.05, 0.2],
+      side: 'right',
+      offsetY: 0,
+      ncertNote: 'Five long bones forming the framework of the palm.\nArticulate proximally with the carpals and distally with the phalanges.',
+      pyqs: [],
+    },
+    {
+      id: 'phalanges',
+      shortLabel: 'Phalanges (14)',
+      name: 'Phalanges (Digits — 14)',
+      category: 'Fingers',
+      anchor: [0.05, 0.42, 0.18],
+      side: 'right',
+      offsetY: -20,
+      ncertNote: 'Fourteen bones forming the fingers (digits): 2 in the thumb and 3 in each of the other four fingers.\nForm hinge joints for grasping.',
+      pyqs: [],
+    },
+  ],
+}

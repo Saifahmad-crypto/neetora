@@ -1,0 +1,47 @@
+import type { BioOrganConfig } from './bioOrgansData'
+
+export const HUMAN_SPINE_ATLAS_CONFIG: BioOrganConfig = {
+  id: 'human-spine',
+  title: 'Vertebral Column',
+  subtitle: 'Cervical, thoracic, lumbar, sacral & coccygeal regions',
+  unit: 'Locomotion and Movement',
+  classLevel: '11',
+  modelUrl: '/models/human-spine.glb',
+  chapterNote: 'NCERT Class 11 Ch. 20 · Vertebral column (26 serially arranged units)',
+  keywords: ['spine', 'vertebrae', 'cervical', 'thoracic', 'lumbar', 'sacrum', 'atlas', 'biology'],
+  parts: [
+    {
+      id: 'cervical-vertebrae',
+      shortLabel: 'Cervical (7)',
+      name: 'Cervical Vertebrae (7)',
+      category: 'Neck Region',
+      anchor: [0.0, 0.6, 0.15],
+      side: 'right',
+      offsetY: -22,
+      ncertNote: 'Seven cervical vertebrae in the neck region of almost all mammals, including humans.\nThe first vertebra is the atlas, which articulates with the occipital condyles.',
+      pyqs: [],
+    },
+    {
+      id: 'thoracic-vertebrae',
+      shortLabel: 'Thoracic (12)',
+      name: 'Thoracic Vertebrae (12)',
+      category: 'Chest Region',
+      anchor: [0.0, 0.15, 0.18],
+      side: 'left',
+      offsetY: 0,
+      ncertNote: 'Twelve thoracic vertebrae that articulate with the twelve pairs of ribs dorsally.\nForms the posterior wall of the thoracic cage.',
+      pyqs: [],
+    },
+    {
+      id: 'lumbar-sacral',
+      shortLabel: 'Lumbar & Sacral',
+      name: 'Lumbar (5), Sacral (1-fused) & Coccyx',
+      category: 'Lower Back',
+      anchor: [0.0, -0.45, 0.15],
+      side: 'right',
+      offsetY: 22,
+      ncertNote: 'Five large weight-bearing lumbar vertebrae in the lower back, followed by 1 fused sacrum and 1 fused coccyx.\nProtects the spinal cord and supports the head.',
+      pyqs: [],
+    },
+  ],
+}

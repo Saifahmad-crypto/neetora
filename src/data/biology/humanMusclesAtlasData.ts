@@ -1,0 +1,47 @@
+import type { BioOrganConfig } from './bioOrgansData'
+
+export const HUMAN_MUSCLES_ATLAS_CONFIG: BioOrganConfig = {
+  id: 'human-muscles',
+  title: 'Human Muscular System',
+  subtitle: 'Skeletal muscles, tendons & antagonistic pairs',
+  unit: 'Locomotion and Movement',
+  classLevel: '11',
+  modelUrl: '/models/human-muscles.glb',
+  chapterNote: 'NCERT Class 11 Ch. 20 · Skeletal muscles — voluntary, striated & multinucleated',
+  keywords: ['muscle', 'muscular', 'skeletal muscle', 'tendon', 'biceps', 'pectoralis', 'biology'],
+  parts: [
+    {
+      id: 'pectoralis-deltoid',
+      shortLabel: 'Pectoralis & Deltoid',
+      name: 'Thoracic & Shoulder Muscles',
+      category: 'Upper Trunk',
+      anchor: [0.22, 0.38, 0.25],
+      side: 'right',
+      offsetY: -20,
+      ncertNote: 'Skeletal muscles are closely associated with the skeletal components of the body.\nThey have a striped (striated) appearance under the microscope and are under voluntary control.',
+      pyqs: [],
+    },
+    {
+      id: 'biceps-brachii',
+      shortLabel: 'Biceps & Forearm',
+      name: 'Arm Flexors & Extensors',
+      category: 'Upper Limb',
+      anchor: [-0.38, 0.15, 0.15],
+      side: 'left',
+      offsetY: 0,
+      ncertNote: 'Muscles work in antagonistic pairs (e.g., biceps flexes the arm while triceps extends it).\nAttached to bones via dense regular connective tissue called tendons.',
+      pyqs: [],
+    },
+    {
+      id: 'quadriceps',
+      shortLabel: 'Quadriceps',
+      name: 'Thigh & Lower Limb Muscles',
+      category: 'Lower Limb',
+      anchor: [0.18, -0.35, 0.2],
+      side: 'right',
+      offsetY: 20,
+      ncertNote: 'Powerful skeletal muscles of the thigh that extend the knee and support posture and locomotion.\nMade of muscle bundles (fascicles) held together by fascia.',
+      pyqs: [],
+    },
+  ],
+}

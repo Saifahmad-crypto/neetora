@@ -12,6 +12,13 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { useTheme } from '../context/ThemeContext'
+import { KineticSpeedGraph } from '../components/lab/KineticSpeedGraph'
+import {
+  GAS_PRESETS,
+  KINETIC_NOTE,
+  computeKineticReadout,
+  type KineticParams,
+} from '../data/physics/kineticTheoryData'
 import {
   EM_SPECTRUM_BANDS,
   EM_WAVES_NOTE,
@@ -428,6 +435,12 @@ const EmWavesCanvas = lazy(() =>
   })),
 )
 
+const KineticTheoryCanvas = lazy(() =>
+  import('../components/lab/KineticTheoryCanvas').then((m) => ({
+    default: m.KineticTheoryCanvas,
+  })),
+)
+
 type LabSubject = 'Chemistry' | 'Physics' | 'Biology'
 type SimulatorId =
   | 'vsepr'
@@ -716,6 +729,7 @@ export function ThreeDLabPage() {
     | 'gauss'
     | 'capacitor'
     | 'em-waves'
+    | 'kinetic-theory'
   >('charge')
 
   // Physics: Photoelectric Effect state
@@ -800,6 +814,17 @@ export function ThreeDLabPage() {
   const [emShowE, setEmShowE] = useState<boolean>(true)
   const [emShowB, setEmShowB] = useState<boolean>(true)
   const emReadout = useMemo(() => computeEmWave(emFreqExp), [emFreqExp])
+
+  // Physics: Kinetic Theory state
+  const [ktgParams, setKtgParams] = useState<KineticParams>({
+    gasId: 'n2',
+    temperatureK: 300,
+    volumeL: 24,
+    moles: 1.5,
+  })
+  const [ktgPlaying, setKtgPlaying] = useState<boolean>(true)
+  const [ktgSpeed, setKtgSpeed] = useState<0.5 | 1 | 1.5>(1)
+  const ktgReadout = useMemo(() => computeKineticReadout(ktgParams), [ktgParams])
 
   // Physics: PN Junction state
   const [pnMode, setPnMode] = useState<PnMode>('diode')
@@ -5700,6 +5725,137 @@ export function ThreeDLabPage() {
     </div>
   )
 
+  const kineticTheoryControls = (
+    <div className="space-y-3.5 text-xs">
+      {/* Play / Pause & Speed */}
+      <div className="flex items-center justify-between gap-2">
+        <button
+          type="button"
+          onClick={() => setKtgPlaying((p) => !p)}
+          className="cursor-pointer rounded-lg border border-[#D5DFD9] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#171B1A] transition hover:border-[#087F70] dark:border-[#344139] dark:bg-[#131A17] dark:text-[#F1F5F2] dark:hover:border-[#20A889]"
+        >
+          {ktgPlaying ? 'Pause' : 'Play'}
+        </button>
+        <div className="flex gap-1 rounded-lg border border-[#D5DFD9] bg-[#F4F7F5] p-0.5 dark:border-[#344139] dark:bg-[#131A17]">
+          {([0.5, 1, 1.5] as const).map((sp) => (
+            <button
+              key={sp}
+              type="button"
+              onClick={() => setKtgSpeed(sp)}
+              className={`cursor-pointer rounded-md px-2 py-1 text-[11px] font-medium transition ${
+                ktgSpeed === sp
+                  ? 'bg-[#087F70] text-white dark:bg-[#20A889] dark:text-[#0F1714]'
+                  : 'text-[#434D48] dark:text-[#AAB7AE]'
+              }`}
+            >
+              {sp}×
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Gas selector */}
+      <div className="grid grid-cols-3 gap-1">
+        {GAS_PRESETS.map((g) => (
+          <button
+            key={g.id}
+            type="button"
+            onClick={() => setKtgParams((p) => ({ ...p, gasId: g.id }))}
+            className={`cursor-pointer rounded-md border px-1.5 py-1 text-[10.5px] font-medium transition ${
+              ktgParams.gasId === g.id
+                ? 'border-[#087F70] bg-[#D9F0E8] text-[#087F70] dark:border-[#20A889] dark:bg-[#173D33] dark:text-[#20A889]'
+                : 'border-[#D5DFD9] text-[#434D48] dark:border-[#344139] dark:text-[#AAB7AE]'
+            }`}
+          >
+            {g.label.split(' ')[0]} ({g.molarMassG})
+          </button>
+        ))}
+      </div>
+
+      {/* T, V, n sliders */}
+      <div className="space-y-2.5">
+        <label className="block space-y-1">
+          <div className="flex justify-between text-[11px]">
+            <span className="text-[#434D48] dark:text-[#AAB7AE]">Temperature (T)</span>
+            <span className="font-semibold text-[#087F70] dark:text-[#20A889]">{ktgParams.temperatureK} K</span>
+          </div>
+          <input
+            type="range"
+            min={150}
+            max={600}
+            step={10}
+            value={ktgParams.temperatureK}
+            onChange={(e) => setKtgParams((p) => ({ ...p, temperatureK: Number(e.target.value) }))}
+            className="w-full accent-[#087F70] dark:accent-[#20A889]"
+          />
+        </label>
+
+        <label className="block space-y-1">
+          <div className="flex justify-between text-[11px]">
+            <span className="text-[#434D48] dark:text-[#AAB7AE]">Volume (V)</span>
+            <span className="font-semibold text-[#087F70] dark:text-[#20A889]">{ktgParams.volumeL} L</span>
+          </div>
+          <input
+            type="range"
+            min={10}
+            max={40}
+            step={1}
+            value={ktgParams.volumeL}
+            onChange={(e) => setKtgParams((p) => ({ ...p, volumeL: Number(e.target.value) }))}
+            className="w-full accent-[#087F70] dark:accent-[#20A889]"
+          />
+        </label>
+
+        <label className="block space-y-1">
+          <div className="flex justify-between text-[11px]">
+            <span className="text-[#434D48] dark:text-[#AAB7AE]">Amount / particles (n)</span>
+            <span className="font-semibold text-[#087F70] dark:text-[#20A889]">{ktgParams.moles.toFixed(1)} mol</span>
+          </div>
+          <input
+            type="range"
+            min={0.5}
+            max={3.0}
+            step={0.1}
+            value={ktgParams.moles}
+            onChange={(e) => setKtgParams((p) => ({ ...p, moles: Number(e.target.value) }))}
+            className="w-full accent-[#087F70] dark:accent-[#20A889]"
+          />
+        </label>
+      </div>
+
+      {/* Live speed distribution graph */}
+      <KineticSpeedGraph temperatureK={ktgParams.temperatureK} readout={ktgReadout} isDark={isDark} />
+
+      {/* Readouts */}
+      <dl className="divide-y divide-[#D5DFD9] rounded-lg border border-[#D5DFD9] bg-[#F4F7F5]/60 dark:divide-[#344139] dark:border-[#344139] dark:bg-[#131A17]">
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Pressure (P = nRT/V)</dt>
+          <dd className="font-semibold text-[#087F70] dark:text-[#20A889]">
+            {ktgReadout.pressureKpa.toFixed(0)} kPa ({ktgReadout.pressureAtm.toFixed(2)} atm)
+          </dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">vrms = √(3RT/M)</dt>
+          <dd className="font-semibold text-[#B4652A] dark:text-[#E09A63]">{ktgReadout.vRms.toFixed(0)} m/s</dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">vavg / vmp</dt>
+          <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+            {ktgReadout.vAvg.toFixed(0)} / {ktgReadout.vMp.toFixed(0)} m/s
+          </dd>
+        </div>
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <dt className="text-[#434D48] dark:text-[#AAB7AE]">Mean KE (3/2 kT)</dt>
+          <dd className="font-semibold text-[#171B1A] dark:text-[#F1F5F2]">{ktgReadout.avgKeEv.toFixed(3)} eV</dd>
+        </div>
+      </dl>
+
+      <p className="text-[10.5px] leading-relaxed text-[#4A544F] dark:text-[#849188]">
+        {KINETIC_NOTE}
+      </p>
+    </div>
+  )
+
   return (
     <AppShell title="3D Lab" hideDefaultHeader hideFloatingFab>
       <div className="mt-3 space-y-3">
@@ -5893,13 +6049,22 @@ export function ThreeDLabPage() {
                         {capParams.batteryConnected ? 'Battery Connected (V const)' : 'Disconnected (Q const)'} · Q = {capReadout.chargeNc.toFixed(2)} nC · V = {capReadout.voltageV.toFixed(1)} V
                       </p>
                     </>
-                  ) : (
+                  ) : physicsSim === 'em-waves' ? (
                     <>
                       <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
                         EM Waves · {emReadout.band.name}
                       </p>
                       <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
                         ν = {emReadout.freqLabel} · λ = {emReadout.wavelengthLabel} · E ⊥ B ⊥ +x
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="truncate text-sm font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+                        Kinetic Theory · {ktgReadout.pressureKpa.toFixed(0)} kPa
+                      </p>
+                      <p className="text-[11px] text-[#434D48] dark:text-[#AAB7AE]">
+                        T = {ktgParams.temperatureK} K · V = {ktgParams.volumeL} L · vrms = {ktgReadout.vRms.toFixed(0)} m/s
                       </p>
                     </>
                   )}
@@ -6118,12 +6283,21 @@ export function ThreeDLabPage() {
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
                     />
-                  ) : (
+                  ) : physicsSim === 'em-waves' ? (
                     <EmWavesCanvas
                       freqExp={emFreqExp}
                       phase={emPhase}
                       showE={emShowE}
                       showB={emShowB}
+                      isDark={isDark}
+                      resetTrigger={resetTrigger}
+                      autoRotate={autoRotate}
+                    />
+                  ) : (
+                    <KineticTheoryCanvas
+                      params={ktgParams}
+                      playing={ktgPlaying}
+                      speedMul={ktgSpeed}
                       isDark={isDark}
                       resetTrigger={resetTrigger}
                       autoRotate={autoRotate}
@@ -6185,7 +6359,9 @@ export function ThreeDLabPage() {
                                           ? gaussControls
                                           : physicsSim === 'capacitor'
                                             ? capacitorControls
-                                            : emWavesControls}
+                                            : physicsSim === 'em-waves'
+                                              ? emWavesControls
+                                              : kineticTheoryControls}
             </aside>
 
             <div className="rounded-xl border border-[#D5DFD9] bg-white lg:hidden dark:border-[#344139] dark:bg-[#19221E]">
@@ -6240,7 +6416,9 @@ export function ThreeDLabPage() {
                                                   ? `Gauss · ${gaussReadout.fluxLabel}`
                                                   : physicsSim === 'capacitor'
                                                     ? `Cap · ${capReadout.capacitancePf.toFixed(1)} pF`
-                                                    : `EM · ${emReadout.band.name}`}
+                                                    : physicsSim === 'em-waves'
+                                                      ? `EM · ${emReadout.band.name}`
+                                                      : `KTG · ${ktgReadout.pressureKpa.toFixed(0)} kPa`}
                   </p>
                 </div>
                 {mobileSheetOpen ? (
@@ -6281,7 +6459,9 @@ export function ThreeDLabPage() {
                                               ? gaussControls
                                               : physicsSim === 'capacitor'
                                                 ? capacitorControls
-                                                : emWavesControls}
+                                                : physicsSim === 'em-waves'
+                                                  ? emWavesControls
+                                                  : kineticTheoryControls}
                 </div>
               )}
             </div>

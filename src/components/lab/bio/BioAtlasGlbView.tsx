@@ -1,4 +1,4 @@
-import { ArrowLeft, Maximize2, Minimize2, Pause, Play, RotateCcw, X } from 'lucide-react'
+import { ArrowLeft, ChevronLeft, ChevronRight, Eye, EyeOff, Maximize2, Minimize2, Pause, Play, RotateCcw, X } from 'lucide-react'
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import { getBioAtlasPalette } from '../../../data/biology/bioAtlasTheme'
 import type { BioOrganConfig } from '../../../data/biology/bioOrgansData'
@@ -36,6 +36,7 @@ export function BioAtlasGlbView({
 }: BioAtlasGlbViewProps) {
   const [selectedPartId, setSelectedPartId] = useState<string | null>(null)
   const [playing, setPlaying] = useState<boolean>(true)
+  const [showLabels, setShowLabels] = useState<boolean>(true)
   const [resetTrigger, setResetTrigger] = useState<number>(0)
   const [anchors, setAnchors] = useState<LeaderAnchor[]>([])
   const [editMode, setEditMode] = useState<boolean>(false)
@@ -261,6 +262,16 @@ export function BioAtlasGlbView({
           )}
           <button
             type="button"
+            onClick={() => setShowLabels((v) => !v)}
+            aria-label={showLabels ? 'Hide labels' : 'Show labels'}
+            title={showLabels ? 'Hide labels' : 'Show labels'}
+            style={{ backgroundColor: palette.uiSurface, borderColor: palette.uiBorder, color: showLabels ? palette.accent : palette.uiMuted }}
+            className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border backdrop-blur-md"
+          >
+            {showLabels ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
+          </button>
+          <button
+            type="button"
             onClick={() => setPlaying((p) => !p)}
             aria-label={playing ? 'Pause rotation' : 'Play rotation'}
             style={{ backgroundColor: palette.uiSurface, borderColor: palette.uiBorder, color: palette.uiText }}
@@ -326,6 +337,34 @@ export function BioAtlasGlbView({
               <h2 className="font-display text-base font-bold leading-tight">{selectedPart.name}</h2>
             </div>
             <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => {
+                  const idx = organ.parts.findIndex((p) => p.id === selectedPart.id)
+                  const prev = organ.parts[(idx - 1 + organ.parts.length) % organ.parts.length]
+                  if (prev) setSelectedPartId(prev.id)
+                }}
+                aria-label="Previous structure"
+                title="Previous structure"
+                style={{ borderColor: palette.uiBorder, color: palette.uiText }}
+                className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border"
+              >
+                <ChevronLeft className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const idx = organ.parts.findIndex((p) => p.id === selectedPart.id)
+                  const next = organ.parts[(idx + 1) % organ.parts.length]
+                  if (next) setSelectedPartId(next.id)
+                }}
+                aria-label="Next structure"
+                title="Next structure"
+                style={{ borderColor: palette.uiBorder, color: palette.uiText }}
+                className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border"
+              >
+                <ChevronRight className="h-3.5 w-3.5" />
+              </button>
               <button
                 type="button"
                 onClick={() => setSelectedPartId(null)}

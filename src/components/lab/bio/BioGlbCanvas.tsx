@@ -204,9 +204,14 @@ export function BioGlbCanvas({
     const controls = new OrbitControls(camera, renderer.domElement)
     controls.enableDamping = true
     controls.dampingFactor = 0.08
-    controls.enablePan = false
+    controls.enablePan = true
+    controls.touches = {
+      ONE: THREE.TOUCH.ROTATE,
+      TWO: THREE.TOUCH.DOLLY_PAN,
+    }
     controls.minDistance = 2.6
     controls.maxDistance = 12
+    renderer.domElement.style.touchAction = 'none'
 
     stateRef.current = {
       scene,

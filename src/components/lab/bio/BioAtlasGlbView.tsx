@@ -1,4 +1,4 @@
-import { ArrowLeft, Camera, Check, ChevronLeft, ChevronRight, Eye, EyeOff, HelpCircle, Keyboard, Maximize2, Minimize2, Pause, Play, RotateCcw, Share2, X } from 'lucide-react'
+import { ArrowLeft, Camera, Check, ChevronLeft, ChevronRight, Eye, EyeOff, HelpCircle, Keyboard, Maximize2, Minimize2, Pause, Play, RotateCcw, Share2, Volume2, VolumeX, X } from 'lucide-react'
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import { getBioAtlasPalette } from '../../../data/biology/bioAtlasTheme'
 import type { BioOrganConfig } from '../../../data/biology/bioOrgansData'
@@ -42,6 +42,7 @@ export function BioAtlasGlbView({
   const [quizTargetId, setQuizTargetId] = useState<string | null>(null)
   const [quizScore, setQuizScore] = useState<{ correct: number; total: number }>({ correct: 0, total: 0 })
   const [quizFeedback, setQuizFeedback] = useState<string | null>(null)
+  const [speaking, setSpeaking] = useState<boolean>(false)
   const [resetTrigger, setResetTrigger] = useState<number>(0)
   const [anchors, setAnchors] = useState<LeaderAnchor[]>([])
   const [editMode, setEditMode] = useState<boolean>(false)
@@ -571,7 +572,35 @@ export function BioAtlasGlbView({
               </button>
             </div>
           </div>
-          <p className="mt-2.5 whitespace-pre-line text-xs leading-relaxed opacity-90">{selectedPart.ncertNote}</p>
+          <div className="mt-2.5 flex items-start justify-between gap-2">
+            <p className="whitespace-pre-line text-xs leading-relaxed opacity-90">{selectedPart.ncertNote}</p>
+            {typeof window !== 'undefined' && 'speechSynthesis' in window && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (speaking) {
+                    window.speechSynthesis.cancel()
+                    setSpeaking(false)
+                    return
+                  }
+                  window.speechSynthesis.cancel()
+                  const utter = new SpeechSynthesisUtterance(`${selectedPart.name}. ${selectedPart.ncertNote}`)
+                  utter.rate = 0.95
+                  utter.onend = () => setSpeaking(false)
+                  utter.onerror = () => setSpeaking(false)
+                  setSpeaking(true)
+                  window.speechSynthesis.speak(utter)
+                }}
+                aria-label={speaking ? 'Stop audio' : 'Listen to NCERT note'}
+                title={speaking ? 'Stop audio' : 'Listen'}
+                style={{ borderColor: palette.uiBorder, color: speaking ? palette.accent : palette.uiText }}
+                className="inline-flex h-7 shrink-0 cursor-pointer items-center gap-1 rounded-full border px-2.5 text-[11px] font-semibold"
+              >
+                {speaking ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
+                <span>{speaking ? 'Stop' : 'Listen'}</span>
+              </button>
+            )}
+          </div>
           {selectedPyqs.length > 0 && (
             <div style={{ borderColor: palette.uiBorder }} className="mt-3 space-y-2 rounded-xl border p-2.5 text-[11px]">
               <p style={{ color: palette.accent }} className="text-[10px] font-bold uppercase tracking-wider">

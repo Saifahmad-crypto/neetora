@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react'
 import { motion } from 'framer-motion'
-import { CheckCircle2, ChevronLeft, ChevronRight, Maximize2, Minimize2, RotateCcw, Sparkles, XCircle } from 'lucide-react'
+import { Bookmark, CheckCircle2, ChevronLeft, ChevronRight, Maximize2, Minimize2, RotateCcw, Sparkles, XCircle } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { QuestionPalette } from '../components/practice/QuestionPalette'
@@ -15,6 +15,26 @@ export default function PracticeSheetsPage() {
   const [listLimit, setListLimit] = useState(20)
   const [answers, setAnswers] = usePersistedAnswers('neetora_sheets_answers')
   const [confirmReset, setConfirmReset] = useState(false)
+  const [bookmarks, setBookmarks] = useState<string[]>(() => {
+    try {
+      const raw = window.localStorage.getItem('neetora_question_bookmarks')
+      return raw ? (JSON.parse(raw) as string[]) : []
+    } catch {
+      return []
+    }
+  })
+
+  const toggleBookmark = (id: string) => {
+    setBookmarks((prev) => {
+      const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+      try {
+        window.localStorage.setItem('neetora_question_bookmarks', JSON.stringify(next))
+      } catch {
+        /* ignore */
+      }
+      return next
+    })
+  }
 
   const activeSheet = selectedSlug
     ? PRACTICE_SHEETS.find((s) => s.slug === selectedSlug) ?? null
@@ -229,6 +249,17 @@ export default function PracticeSheetsPage() {
                       <span className="rounded-lg bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                         Q{displayNum}
                       </span>
+                      <button
+                        type="button"
+                        onClick={() => toggleBookmark(item.id)}
+                        aria-label={bookmarks.includes(item.id) ? 'Remove bookmark' : 'Save for revision'}
+                        title={bookmarks.includes(item.id) ? 'Saved for revision' : 'Save for revision'}
+                        className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border border-slate-200 text-slate-500 transition hover:border-[#087F70] hover:text-[#087F70] dark:border-slate-700 dark:text-slate-400"
+                      >
+                        <Bookmark
+                          className={`h-3.5 w-3.5 ${bookmarks.includes(item.id) ? 'fill-[#087F70] text-[#087F70]' : ''}`}
+                        />
+                      </button>
                     </div>
                     <p className="text-sm font-medium leading-relaxed text-slate-900 dark:text-slate-100">
                       {item.question}

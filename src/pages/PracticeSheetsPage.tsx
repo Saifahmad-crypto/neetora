@@ -15,6 +15,7 @@ export default function PracticeSheetsPage() {
   const [listLimit, setListLimit] = useState(20)
   const [answers, setAnswers] = usePersistedAnswers('neetora_sheets_answers')
   const [confirmReset, setConfirmReset] = useState(false)
+  const [onlyMistakes, setOnlyMistakes] = useState(false)
   const [bookmarks, setBookmarks] = useState<string[]>(() => {
     try {
       const raw = window.localStorage.getItem('neetora_question_bookmarks')
@@ -158,6 +159,17 @@ export default function PracticeSheetsPage() {
                 >
                   {zenMode ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
                   {zenMode ? 'Exit Zen' : 'Zen'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setOnlyMistakes((v) => !v)}
+                  className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition ${
+                    onlyMistakes
+                      ? 'border-rose-500 bg-rose-50 text-rose-700 dark:border-rose-500/50 dark:bg-rose-950/40 dark:text-rose-300'
+                      : 'border-slate-200 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-[#222D27]'
+                  }`}
+                >
+                  Mistakes Only
                 </button>
                 <ShareScorecardButton
                   title={activeSheet.title}

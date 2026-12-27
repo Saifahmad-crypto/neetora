@@ -50,6 +50,8 @@ export function TestAnalyticsPage() {
   const [loading, setLoading] = useState(Boolean(user))
   const [error, setError] = useState<string | null>(null)
   const [trendMetric, setTrendMetric] = useState<TrendMetric>('accuracy')
+  const [simCorrect, setSimCorrect] = useState(145)
+  const [simWrong, setSimWrong] = useState(20)
   const [selectedAttempt, setSelectedAttempt] = useState<NormalizedAttempt | null>(null)
 
   useEffect(() => {
@@ -682,6 +684,55 @@ export function TestAnalyticsPage() {
           </div>
         </div>
       )}
+      {/* Negative Marking & NEET Score Simulator */}
+      <section className="mt-6 rounded-2xl border border-[#D5DFD9] bg-white p-5 dark:border-[#344139] dark:bg-[#19221E]">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-base font-bold text-[#171B1A] dark:text-[#F1F5F2]">
+              Negative Marking &amp; Score Simulator
+            </h2>
+            <p className="text-xs text-[#434D48] dark:text-[#AAB7AE]">
+              Adjust Correct (+4) and Wrong (-1) answers out of 180 NEET questions
+            </p>
+          </div>
+          <div className="rounded-xl bg-[#D9F0E8] px-3.5 py-2 text-right dark:bg-[#173D33]">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-[#087F70] dark:text-[#20A889]">
+              Simulated Score
+            </p>
+            <p className="text-xl font-black text-[#087F70] dark:text-[#20A889]">
+              {simCorrect * 4 - simWrong} / 720
+            </p>
+          </div>
+        </div>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <label className="block text-xs font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+            Correct (+4): <span className="text-[#087F70]">{simCorrect}</span>
+            <input
+              type="range"
+              min={0}
+              max={180}
+              value={simCorrect}
+              onChange={(e) => {
+                const v = Number(e.target.value)
+                setSimCorrect(v)
+                if (v + simWrong > 180) setSimWrong(180 - v)
+              }}
+              className="mt-1.5 w-full accent-[#087F70]"
+            />
+          </label>
+          <label className="block text-xs font-semibold text-[#171B1A] dark:text-[#F1F5F2]">
+            Wrong (-1): <span className="text-rose-600">{simWrong}</span>
+            <input
+              type="range"
+              min={0}
+              max={180 - simCorrect}
+              value={simWrong}
+              onChange={(e) => setSimWrong(Number(e.target.value))}
+              className="mt-1.5 w-full accent-rose-600"
+            />
+          </label>
+        </div>
+      </section>
     </AppShell>
   )
 }

@@ -743,7 +743,7 @@ export function TestAnalyticsPage() {
         </p>
         <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
           {(['Biology', 'Physics', 'Chemistry'] as const).map((subj) => {
-            const subjAttempts = sortedDesc.filter((a) => a.subject === subj)
+            const subjAttempts = analytics.recentAttempts.filter((a) => a.subject === subj)
             const avgAcc =
               subjAttempts.length > 0
                 ? Math.round(subjAttempts.reduce((s, a) => s + a.accuracy, 0) / subjAttempts.length)

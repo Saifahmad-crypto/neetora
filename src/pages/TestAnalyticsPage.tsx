@@ -733,6 +733,43 @@ export function TestAnalyticsPage() {
           </label>
         </div>
       </section>
+      {/* Subject-Wise Chapter Accuracy Heatmap */}
+      <section className="mt-6 rounded-2xl border border-[#D5DFD9] bg-white p-5 dark:border-[#344139] dark:bg-[#19221E]">
+        <h2 className="text-base font-bold text-[#171B1A] dark:text-[#F1F5F2]">
+          Subject-Wise Accuracy Heatmap
+        </h2>
+        <p className="text-xs text-[#434D48] dark:text-[#AAB7AE]">
+          Strong (&ge;75% green) · Average (50–74% amber) · Weak (&lt;50% rose)
+        </p>
+        <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+          {(['Biology', 'Physics', 'Chemistry'] as const).map((subj) => {
+            const subjAttempts = sortedDesc.filter((a) => a.subject === subj)
+            const avgAcc =
+              subjAttempts.length > 0
+                ? Math.round(subjAttempts.reduce((s, a) => s + a.accuracy, 0) / subjAttempts.length)
+                : null
+            const tone =
+              avgAcc === null
+                ? 'border-[#D5DFD9] bg-[#F8FAF8] text-[#434D48] dark:border-[#344139] dark:bg-[#111815] dark:text-[#AAB7AE]'
+                : avgAcc >= 75
+                  ? 'border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-700/50 dark:bg-emerald-950/40 dark:text-emerald-200'
+                  : avgAcc >= 50
+                    ? 'border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-700/50 dark:bg-amber-950/40 dark:text-amber-200'
+                    : 'border-rose-300 bg-rose-50 text-rose-800 dark:border-rose-700/50 dark:bg-rose-950/40 dark:text-rose-200'
+            return (
+              <div key={subj} className={`rounded-xl border p-3.5 ${tone}`}>
+                <div className="flex items-center justify-between text-xs font-bold">
+                  <span>{subj}</span>
+                  <span>{avgAcc === null ? 'No data' : `${avgAcc}%`}</span>
+                </div>
+                <p className="mt-1 text-[11px] opacity-80">
+                  {subjAttempts.length} {subjAttempts.length === 1 ? 'attempt' : 'attempts'}
+                </p>
+              </div>
+            )
+          })}
+        </div>
+      </section>
     </AppShell>
   )
 }

@@ -71,6 +71,10 @@ export type LabSimKey =
   | 'human-muscles'
   | 'hand-skeleton'
   | 'human-foot-skeleton'
+  | 'butterfly'
+  | 'great-white-shark'
+  | 'jellyfish'
+  | 'octopus'
 
 export interface LabCatalogEntry {
   id: LabSimKey
@@ -701,6 +705,42 @@ export const LAB_CATALOG: LabCatalogEntry[] = [
     subtitle: 'Tarsals (7), metatarsals (5) & phalanges (14)',
     classLevel: '11',
     keywords: ['foot', 'tarsals', 'metatarsals', 'phalanges', 'ankle', 'biology'],
+  },
+  {
+    id: 'butterfly',
+    subject: 'Biology',
+    unit: 'Animal Kingdom',
+    title: 'Butterfly (Arthropoda)',
+    subtitle: 'Jointed appendages, chitinous exoskeleton & wings',
+    classLevel: '11',
+    keywords: ['butterfly', 'arthropoda', 'insect', 'chitin', 'animal kingdom', 'biology'],
+  },
+  {
+    id: 'great-white-shark',
+    subject: 'Biology',
+    unit: 'Animal Kingdom',
+    title: 'Great White Shark (Chondrichthyes)',
+    subtitle: 'Cartilaginous endoskeleton, gill slits & placoid scales',
+    classLevel: '11',
+    keywords: ['shark', 'carcharodon', 'chondrichthyes', 'cartilage', 'animal kingdom', 'biology'],
+  },
+  {
+    id: 'jellyfish',
+    subject: 'Biology',
+    unit: 'Animal Kingdom',
+    title: 'Jellyfish (Coelenterata)',
+    subtitle: 'Medusa body form, radial symmetry & cnidoblasts',
+    classLevel: '11',
+    keywords: ['jellyfish', 'aurelia', 'coelenterata', 'cnidaria', 'medusa', 'biology'],
+  },
+  {
+    id: 'octopus',
+    subject: 'Biology',
+    unit: 'Animal Kingdom',
+    title: 'Octopus (Mollusca)',
+    subtitle: 'Soft unsegmented body, muscular foot & mantle',
+    classLevel: '11',
+    keywords: ['octopus', 'mollusca', 'devil fish', 'mantle', 'radula', 'biology'],
   },
 ]
 

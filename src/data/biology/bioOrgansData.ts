@@ -1,6 +1,7 @@
 import { BACTERIA_ATLAS_CONFIG } from './bacteriaAtlasData'
 import { BLOOD_CELLS_ATLAS_CONFIG } from './bloodCellsAtlasData'
 import { BRAIN_ATLAS_CONFIG } from './brainAtlasData'
+import { BUTTERFLY_ATLAS_CONFIG } from './butterflyAtlasData'
 import { CELL_MEMBRANE_ATLAS_CONFIG } from './cellMembraneAtlasData'
 import { CHLOROPLAST_ATLAS_CONFIG } from './chloroplastAtlasData'
 import { DIGESTIVE_ATLAS_CONFIG } from './digestiveAtlasData'
@@ -11,13 +12,16 @@ import { HUMAN_CELL_ATLAS_CONFIG } from './humanCellAtlasData'
 import { HUMAN_MUSCLES_ATLAS_CONFIG } from './humanMusclesAtlasData'
 import { HUMAN_SKELETON_ATLAS_CONFIG } from './humanSkeletonAtlasData'
 import { HUMAN_SPINE_ATLAS_CONFIG } from './humanSpineAtlasData'
+import { JELLYFISH_ATLAS_CONFIG } from './jellyfishAtlasData'
 import { KIDNEY_ATLAS_CONFIG } from './kidneyAtlasData'
 import { LIVER_ATLAS_CONFIG } from './liverAtlasData'
 import { LUNGS_ATLAS_CONFIG } from './lungsAtlasData'
+import { OCTOPUS_ATLAS_CONFIG } from './octopusAtlasData'
 import { PANCREAS_ATLAS_CONFIG } from './pancreasAtlasData'
 import { PLANT_CELL_ATLAS_CONFIG } from './plantCellAtlasData'
 import { PROKARYOTIC_CELL_ATLAS_CONFIG } from './prokaryoticCellAtlasData'
 import { RIBCAGE_ATLAS_CONFIG } from './ribcageAtlasData'
+import { SHARK_ATLAS_CONFIG } from './sharkAtlasData'
 import { SKIN_ATLAS_CONFIG } from './skinAtlasData'
 import { SKULL_ATLAS_CONFIG } from './skullAtlasData'
 import { STOMACH_ATLAS_CONFIG } from './stomachAtlasData'
@@ -51,6 +55,10 @@ export type BioOrganId =
   | 'human-muscles'
   | 'hand-skeleton'
   | 'human-foot-skeleton'
+  | 'butterfly'
+  | 'great-white-shark'
+  | 'jellyfish'
+  | 'octopus'
 
 export interface BioOrganPyq {
   year: string
@@ -279,6 +287,10 @@ export const BIO_ORGANS: BioOrganConfig[] = [
   HUMAN_MUSCLES_ATLAS_CONFIG,
   HAND_SKELETON_ATLAS_CONFIG,
   FOOT_SKELETON_ATLAS_CONFIG,
+  BUTTERFLY_ATLAS_CONFIG,
+  SHARK_ATLAS_CONFIG,
+  JELLYFISH_ATLAS_CONFIG,
+  OCTOPUS_ATLAS_CONFIG,
 ]
 
 export function getBioOrgan(id: string): BioOrganConfig | undefined {

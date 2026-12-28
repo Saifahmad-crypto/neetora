@@ -1,0 +1,47 @@
+import type { BioOrganConfig } from './bioOrgansData'
+
+export const BUTTERFLY_ATLAS_CONFIG: BioOrganConfig = {
+  id: 'butterfly',
+  title: 'Butterfly (Arthropoda)',
+  subtitle: 'Jointed appendages, chitinous exoskeleton & wings',
+  unit: 'Animal Kingdom',
+  classLevel: '11',
+  modelUrl: '/models/butterfly.glb',
+  chapterNote: 'NCERT Class 11 Ch. 4 · Phylum Arthropoda — largest phylum of Animalia',
+  keywords: ['butterfly', 'arthropoda', 'insect', 'chitin', 'jointed appendages', 'animal kingdom', 'biology'],
+  parts: [
+    {
+      id: 'head-antennae',
+      shortLabel: 'Head & Antennae',
+      name: 'Head, Compound Eyes & Antennae',
+      category: 'Sensory',
+      anchor: [0.0, 0.2, 0.35],
+      side: 'right',
+      offsetY: -20,
+      ncertNote: 'Body is divided into head, thorax, and abdomen.\nPossesses sensory organs like antennae and compound eyes.',
+      pyqs: [],
+    },
+    {
+      id: 'thorax-wings',
+      shortLabel: 'Thorax & Wings',
+      name: 'Thorax & Paired Wings',
+      category: 'Locomotion',
+      anchor: [0.35, 0.1, 0.1],
+      side: 'right',
+      offsetY: 0,
+      ncertNote: 'Arthropods have jointed appendages and a chitinous exoskeleton.\nInsects bear three pairs of jointed legs and usually two pairs of wings on the thorax.',
+      pyqs: [],
+    },
+    {
+      id: 'abdomen',
+      shortLabel: 'Abdomen',
+      name: 'Segmented Abdomen',
+      category: 'Body Region',
+      anchor: [0.0, -0.15, -0.25],
+      side: 'left',
+      offsetY: 20,
+      ncertNote: 'Organ-system level of organisation with bilateral symmetry and open circulatory system.\nExcretion takes place through Malpighian tubules.',
+      pyqs: [],
+    },
+  ],
+}

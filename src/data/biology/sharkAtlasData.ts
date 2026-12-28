@@ -1,0 +1,47 @@
+import type { BioOrganConfig } from './bioOrgansData'
+
+export const SHARK_ATLAS_CONFIG: BioOrganConfig = {
+  id: 'great-white-shark',
+  title: 'Great White Shark (Chondrichthyes)',
+  subtitle: 'Cartilaginous endoskeleton, gill slits & placoid scales',
+  unit: 'Animal Kingdom',
+  classLevel: '11',
+  modelUrl: '/models/great-white-shark.glb',
+  chapterNote: 'NCERT Class 11 Ch. 4 · Class Chondrichthyes — cartilaginous fishes (Carcharodon)',
+  keywords: ['shark', 'carcharodon', 'chondrichthyes', 'cartilage', 'placoid', 'gill slits', 'animal kingdom', 'biology'],
+  parts: [
+    {
+      id: 'ventral-mouth',
+      shortLabel: 'Ventral Mouth & Teeth',
+      name: 'Ventral Mouth & Placoid Teeth',
+      category: 'Predatory Adaptation',
+      anchor: [0.0, -0.05, 0.55],
+      side: 'right',
+      offsetY: -20,
+      ncertNote: 'Mouth is located ventrally; teeth are modified placoid scales which are backwardly directed.\nJaws are very powerful and these animals are predaceous.',
+      pyqs: [],
+    },
+    {
+      id: 'gill-slits',
+      shortLabel: 'Gill Slits',
+      name: 'Separate Gill Slits (No Operculum)',
+      category: 'Respiration',
+      anchor: [0.18, 0.02, 0.3],
+      side: 'right',
+      offsetY: 0,
+      ncertNote: 'Gill slits are separate and without operculum (gill cover).\nAir bladder is absent, so they have to swim constantly to avoid sinking.',
+      pyqs: [],
+    },
+    {
+      id: 'heterocercal-tail',
+      shortLabel: 'Caudal Fin',
+      name: 'Heterocercal Caudal Fin',
+      category: 'Locomotion',
+      anchor: [0.0, 0.05, -0.6],
+      side: 'left',
+      offsetY: 20,
+      ncertNote: 'Streamlined body with cartilaginous endoskeleton and tough skin containing minute placoid scales.\nPoikilothermous (cold-blooded) with a two-chambered heart.',
+      pyqs: [],
+    },
+  ],
+}

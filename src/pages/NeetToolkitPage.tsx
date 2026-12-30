@@ -395,6 +395,20 @@ export function NeetToolkitPage() {
 
             {matches.sciencePack && (
               <div className="grid gap-4 sm:grid-cols-2">
+                <div className="mb-3 flex justify-end print:hidden">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const wasDark = document.documentElement.classList.contains('dark')
+                      if (wasDark) document.documentElement.classList.remove('dark')
+                      window.print()
+                      if (wasDark) document.documentElement.classList.add('dark')
+                    }}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#D5DFD9] bg-white px-3 py-1.5 text-xs font-semibold text-[#171B1A] transition hover:border-[#087F70] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                  >
+                    Print OMR (Light A4)
+                  </button>
+                </div>
                 <ScienceAndOmrTools />
                 <QuickReferencePack />
               </div>

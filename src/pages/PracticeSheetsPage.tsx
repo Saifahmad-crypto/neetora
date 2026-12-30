@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Bookmark, CheckCircle2, ChevronLeft, ChevronRight, Maximize2, Minimize2, RotateCcw, Sparkles, XCircle } from 'lucide-react'
+import { Bookmark, CheckCircle2, ChevronLeft, ChevronRight, Flag, Maximize2, Minimize2, RotateCcw, Sparkles, XCircle } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { QuestionPalette } from '../components/practice/QuestionPalette'
@@ -16,6 +16,7 @@ export default function PracticeSheetsPage() {
   const [answers, setAnswers] = usePersistedAnswers('neetora_sheets_answers')
   const [confirmReset, setConfirmReset] = useState(false)
   const [onlyMistakes, setOnlyMistakes] = useState(false)
+  const [reportedIds, setReportedIds] = useState<string[]>([])
   const [bookmarks, setBookmarks] = useState<string[]>(() => {
     try {
       const raw = window.localStorage.getItem('neetora_question_bookmarks')
@@ -261,9 +262,28 @@ export default function PracticeSheetsPage() {
                       <span className="rounded-lg bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                         Q{displayNum}
                       </span>
-                      <button
-                        type="button"
-                        onClick={() => toggleBookmark(item.id)}
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (!reportedIds.includes(item.id)) {
+                              setReportedIds((prev) => [...prev, item.id])
+                            }
+                          }}
+                          aria-label={reportedIds.includes(item.id) ? 'Reported' : 'Report question'}
+                          title={reportedIds.includes(item.id) ? 'Reported for review' : 'Report typo or wrong answer'}
+                          className={`inline-flex h-7 cursor-pointer items-center gap-1 rounded-lg border px-2 text-[11px] font-medium transition ${
+                            reportedIds.includes(item.id)
+                              ? 'border-amber-300 bg-amber-50 text-amber-700 dark:border-amber-600/50 dark:bg-amber-950/40 dark:text-amber-300'
+                              : 'border-slate-200 text-slate-500 hover:border-amber-400 hover:text-amber-600 dark:border-slate-700 dark:text-slate-400'
+                          }`}
+                        >
+                          <Flag className="h-3 w-3" />
+                          {reportedIds.includes(item.id) && <span>Reported</span>}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => toggleBookmark(item.id)}
                         aria-label={bookmarks.includes(item.id) ? 'Remove bookmark' : 'Save for revision'}
                         title={bookmarks.includes(item.id) ? 'Saved for revision' : 'Save for revision'}
                         className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border border-slate-200 text-slate-500 transition hover:border-[#087F70] hover:text-[#087F70] dark:border-slate-700 dark:text-slate-400"
@@ -272,6 +292,7 @@ export default function PracticeSheetsPage() {
                           className={`h-3.5 w-3.5 ${bookmarks.includes(item.id) ? 'fill-[#087F70] text-[#087F70]' : ''}`}
                         />
                       </button>
+                      </div>
                     </div>
                     <p className="text-sm font-medium leading-relaxed text-slate-900 dark:text-slate-100">
                       {item.question}

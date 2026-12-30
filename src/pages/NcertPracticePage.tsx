@@ -184,16 +184,6 @@ export function NcertPracticePage() {
       /* ignore */
     }
   }, [answers, selectedSubject, selectedChapter, sprintMode])
-
-  useEffect(() => {
-    if (sprintMode || selectedChapter === 'All' || baseQuestions.length === 0) return
-    const firstUnanswered = baseQuestions.findIndex((q) => answers[q.id] === undefined)
-    if (firstUnanswered > 0) {
-      setActiveIndex(firstUnanswered)
-    }
-    // Only jump when chapter or question list changes
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedSubject, selectedChapter, baseQuestions.length, sprintMode])
   const [questionTimes, setQuestionTimes] = useState<Record<string, number>>({})
   const [submitted, setSubmitted] = useState(false)
   const [secondsSpent, setSecondsSpent] = useState(0)
@@ -327,6 +317,16 @@ export function NcertPracticePage() {
     bookmarkedOnly,
     bookmarks,
   ])
+
+  useEffect(() => {
+    if (sprintMode || selectedChapter === 'All' || baseQuestions.length === 0) return
+    const firstUnanswered = baseQuestions.findIndex((q) => answers[q.id] === undefined)
+    if (firstUnanswered > 0) {
+      setActiveIndex(firstUnanswered)
+    }
+    // Only jump when chapter or question list changes
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedSubject, selectedChapter, baseQuestions.length, sprintMode])
 
   const questions = useMemo(() => {
     let list = baseQuestions

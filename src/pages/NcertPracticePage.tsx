@@ -163,7 +163,27 @@ export function NcertPracticePage() {
   const [activeIndex, setActiveIndex] = useState(0)
   const [showPalette, setShowPalette] = useState(false)
 
-  const [answers, setAnswers] = useState<Record<string, number>>({})
+  const [answers, setAnswers] = useState<Record<string, number>>(() => {
+    if (typeof window === 'undefined' || selectedChapter === 'All') return {}
+    try {
+      const raw = window.localStorage.getItem(`neetora_ncert_answers_${selectedSubject}_${selectedChapter}`)
+      return raw ? (JSON.parse(raw) as Record<string, number>) : {}
+    } catch {
+      return {}
+    }
+  })
+
+  useEffect(() => {
+    if (sprintMode || selectedChapter === 'All') return
+    try {
+      window.localStorage.setItem(
+        `neetora_ncert_answers_${selectedSubject}_${selectedChapter}`,
+        JSON.stringify(answers),
+      )
+    } catch {
+      /* ignore */
+    }
+  }, [answers, selectedSubject, selectedChapter, sprintMode])
   const [questionTimes, setQuestionTimes] = useState<Record<string, number>>({})
   const [submitted, setSubmitted] = useState(false)
   const [secondsSpent, setSecondsSpent] = useState(0)
@@ -590,7 +610,18 @@ export function NcertPracticePage() {
       setSearchParams({}, { replace: true })
     }
 
-    setAnswers({})
+    let restoredAnswers: Record<string, number> = {}
+    if (resolvedChapter !== 'All') {
+      try {
+        const raw = window.localStorage.getItem(
+          `neetora_ncert_answers_${resolvedSubject}_${resolvedChapter}`,
+        )
+        if (raw) restoredAnswers = JSON.parse(raw) as Record<string, number>
+      } catch {
+        restoredAnswers = {}
+      }
+    }
+    setAnswers(restoredAnswers)
     setQuestionTimes({})
     setSubmitted(false)
     setSecondsSpent(0)
@@ -609,7 +640,18 @@ export function NcertPracticePage() {
     setBookmarkedOnly(false)
     setSelectedChapter('All')
     setSelectedYear('All')
-    setAnswers({})
+    let restoredAnswers: Record<string, number> = {}
+    if (resolvedChapter !== 'All') {
+      try {
+        const raw = window.localStorage.getItem(
+          `neetora_ncert_answers_${resolvedSubject}_${resolvedChapter}`,
+        )
+        if (raw) restoredAnswers = JSON.parse(raw) as Record<string, number>
+      } catch {
+        restoredAnswers = {}
+      }
+    }
+    setAnswers(restoredAnswers)
     setQuestionTimes({})
     setSubmitted(false)
     setSecondsSpent(0)

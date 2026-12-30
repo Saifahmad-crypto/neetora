@@ -640,18 +640,7 @@ export function NcertPracticePage() {
     setBookmarkedOnly(false)
     setSelectedChapter('All')
     setSelectedYear('All')
-    let restoredAnswers: Record<string, number> = {}
-    if (resolvedChapter !== 'All') {
-      try {
-        const raw = window.localStorage.getItem(
-          `neetora_ncert_answers_${resolvedSubject}_${resolvedChapter}`,
-        )
-        if (raw) restoredAnswers = JSON.parse(raw) as Record<string, number>
-      } catch {
-        restoredAnswers = {}
-      }
-    }
-    setAnswers(restoredAnswers)
+    setAnswers({})
     setQuestionTimes({})
     setSubmitted(false)
     setSecondsSpent(0)

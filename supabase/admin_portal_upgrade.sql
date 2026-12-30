@@ -77,3 +77,7 @@ create policy "Admins manage AI tutor settings"
   on public.ai_tutor_settings for all
   using (public.is_admin())
   with check (public.is_admin());
+
+grant select, insert, update, delete on table public.admin_student_notes to authenticated;
+grant select, insert, update, delete on table public.academic_targets to authenticated;
+grant select, insert, update, delete on table public.ai_tutor_settings to authenticated;

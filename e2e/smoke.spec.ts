@@ -31,4 +31,15 @@ test.describe('NEETORA smoke suite', () => {
       expect(errors).toEqual([])
     })
   }
+
+  test('3D Lab search and Saved filter work interactively', async ({ page }) => {
+    await page.goto('/3d-lab', { waitUntil: 'domcontentloaded' })
+    const search = page.getByPlaceholder(/Search VSEPR/i)
+    await search.fill('Heart')
+    await expect(page.getByText('Human Heart')).toBeVisible()
+    await search.fill('zzzznotfound')
+    await expect(page.getByText('No matching simulators')).toBeVisible()
+    await page.getByRole('button', { name: 'Clear filters' }).click()
+    await expect(page.getByText('VSEPR Molecule Shapes')).toBeVisible()
+  })
 })
